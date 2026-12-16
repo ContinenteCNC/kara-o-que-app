@@ -1,0 +1,17 @@
+[package]
+name = "koq-prep"
+description = "Preparo de músicas: baixar, separar, extrair curva"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+koq-core.workspace = true
+koq-media.workspace = true
+koq-store.workspace = true
+koq-platform.workspace = true

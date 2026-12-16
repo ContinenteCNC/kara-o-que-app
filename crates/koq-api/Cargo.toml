@@ -1,0 +1,23 @@
+[package]
+name = "koq-api"
+description = "Única crate que o Flutter enxerga (flutter_rust_bridge)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+koq-core.workspace = true
+koq-audio.workspace = true
+koq-media.workspace = true
+koq-store.workspace = true
+koq-prep.workspace = true
+koq-platform.workspace = true
+flutter_rust_bridge = "=2.13.0"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]

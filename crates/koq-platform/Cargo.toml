@@ -1,0 +1,19 @@
+[package]
+name = "koq-platform"
+description = "O que muda por sistema: avisos de dispositivos, programas externos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+koq-core.workspace = true
+
+[features]
+# Recursos que só existem no PC (UVR externo, yt-dlp...).
+default = ["desktop"]
+desktop = []

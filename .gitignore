@@ -1,0 +1,19 @@
+/target/
+*.log
+config.json
+*.db
+*.db-journal
+recordings/
+
+# Músicas NUNCA entram no repositório (.txt do UltraStar ou áudio).
+songs/
+*.txt
+!CMakeLists.txt
+*.mp3
+*.ogg
+*.flac
+*.wav
+*.m4a
+*.opus
+*.webm
+*.mp4

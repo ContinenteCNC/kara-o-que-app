@@ -1,0 +1,14 @@
+[package]
+name = "koq-media"
+description = "Decodificação, reamostragem, LUFS e mudança de tom"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+koq-core.workspace = true

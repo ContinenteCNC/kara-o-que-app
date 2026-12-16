@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+# Cada mudança sobe esta versão, junto com app/pubspec.yaml e CHANGELOG.md.
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/ContinenteCNC/kara-o-que-app"
+
+[workspace.dependencies]
+koq-core = { path = "crates/koq-core" }
+koq-audio = { path = "crates/koq-audio" }
+koq-media = { path = "crates/koq-media" }
+koq-store = { path = "crates/koq-store" }
+koq-prep = { path = "crates/koq-prep" }
+koq-platform = { path = "crates/koq-platform" }
+
+[workspace.lints.rust]
+# A ponte gera código com este cfg.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(frb_expand)"] }
+
+[workspace.lints.cargo]
+# As crates ainda vazias declaram de quem podem depender. Tirar quando tiverem codigo.
+unused_dependencies = "allow"

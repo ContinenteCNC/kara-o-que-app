@@ -1,0 +1,23 @@
+[package]
+name = "koq-cli"
+description = "Medições e testes em linha de comando"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+koq-core.workspace = true
+koq-audio.workspace = true
+koq-media.workspace = true
+koq-store.workspace = true
+koq-prep.workspace = true
+koq-platform.workspace = true
+
+[[bin]]
+name = "koq"
+path = "src/main.rs"

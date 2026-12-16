@@ -1,0 +1,13 @@
+[package]
+name = "koq-core"
+description = "Núcleo sem E/S: UltraStar, afinação, pontuação e efeitos de voz"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
