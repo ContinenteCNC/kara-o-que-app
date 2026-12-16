@@ -31,7 +31,25 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Medir antes de propor heurística; a mesma entrada deve dar o resultado do Python, ou melhor, medido.
 - Código copiado do Open Karaoke (MIT) leva aviso em `THIRD_PARTY.md`. Não copiar código GPL.
 
+## Áudio: decisões e medidas (2026-12-16)
+- Dois streams do cpal. O ponto da música de cada amostra do microfone vem dos instantes que o WASAPI
+  informa (`clock.rs`), não da contagem de blocos. Só o atraso fora do Windows (conversores, ar, rádio)
+  precisa ser medido, e ele não muda com o tamanho do buffer.
+- `koq latency` mostra esse atraso e a ida e volta total. O total NÃO é comparável direto com os
+  68-69 ms do Python: o PortAudio usa outros buffers. Comparar o alinhamento de uma gravação nos dois.
+- O cpal não pede MMCSS por padrão, e a feature `realtime` pede só "Audio"; `koq-platform` pede "Pro Audio".
+- O cpal não avisa underrun da saída no WASAPI. Regra nossa: pediram o buffer inteiro de novo = esvaziou.
+- Retorno ao vivo: correção de até ±0,2% (o plano dizia 0,1%, que só empata com relógios a 1000 ppm).
+- `--loopback` ouve a própria saída: `koq stress --loopback` confere amostra por amostra o que tocou.
+- Open Karaoke, simulado com as chamadas tremendo só ±0,2 ms e blocos de 480: ~2000 estalos em 30 min,
+  em rajadas, quando as chamadas do mic e da saída coincidem. O nosso: zero. Falta ouvir no PC real.
+- mp3: symphonia bate com o ffmpeg (até 1 amostra, 16 arquivos). O pygame do Python NÃO: começa
+  47-51 ms atrasado (não corta o silêncio do codificador) e, quando o mp3 é 44,1 kHz e a placa 48 kHz,
+  adianta ~0,5 ms por segundo (~110 ms em 220 s; confirmado com mp3 sintético). Importa na etapa 2
+  (nota, #GAP) e na 3 (gravações antigas foram alinhadas com a música do pygame).
+
 ## Comandos
+- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`)
 - `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo fmt --all`
 - Depois de mudar `crates/koq-api/src/api`: `flutter_rust_bridge_codegen generate` em `app/`.
 - `flutter test` e `flutter build windows` em `app/`.

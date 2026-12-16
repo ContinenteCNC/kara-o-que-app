@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.2.0 (2026-12-16)
+
+- Motor de áudio (`koq-audio`), ainda sem interface: música na memória, fila de 2 s do microfone,
+  gravação alinhada pelos relógios das placas, retorno ao vivo com folga que se ajusta, contadores de
+  falha com hora e teste de latência portado do Python.
+- Decodificação de mp3, ogg, flac, wav e m4a já na taxa da placa (`koq-media`).
+- Comandos `koq devices`, `latency`, `stress`, `play`, `decode` e `sim`.
+- Estresse simulado em todo commit: 12 cenários de 30 min, e o arranjo do Open Karaoke nos mesmos.
+
 ## 0.1.0 (2026-12-16)
 
 - Esqueleto: workspace Rust, app Flutter para Windows que mostra a versão vinda do Rust, script de

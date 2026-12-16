@@ -4,7 +4,7 @@ members = ["crates/*"]
 
 [workspace.package]
 # Cada mudança sobe esta versão, junto com app/pubspec.yaml e CHANGELOG.md.
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/ContinenteCNC/kara-o-que-app"
@@ -24,3 +24,9 @@ unexpected_cfgs = { level = "warn", check-cfg = ["cfg(frb_expand)"] }
 [workspace.lints.cargo]
 # As crates ainda vazias declaram de quem podem depender. Tirar quando tiverem codigo.
 unused_dependencies = "allow"
+
+# Os testes simulam horas de áudio: sem otimização levariam minutos.
+[profile.dev.package.koq-audio]
+opt-level = 3
+[profile.dev.package."*"]
+opt-level = 2

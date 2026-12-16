@@ -4,7 +4,8 @@ Karaokê compatível com as músicas do UltraStar Deluxe (`.txt` + áudio) que d
 canta como **curva contínua**. É a versão nova, com núcleo em Rust e interface em Flutter, do
 [Karaokê em Python](https://github.com/ContinenteCNC/Kara-oque), que continua sendo o programa de uso.
 
-**Estado: esqueleto.** O programa abre e mostra a versão do núcleo; ainda não canta.
+**Estado: motor de áudio em prova.** O programa abre e mostra a versão do núcleo; ainda não canta.
+O motor de áudio já roda pela linha de comando: `cargo run --release -p koq-cli`.
 
 ## Compilar no Windows
 

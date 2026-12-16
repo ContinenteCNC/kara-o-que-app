@@ -17,6 +17,7 @@ koq-media.workspace = true
 koq-store.workspace = true
 koq-prep.workspace = true
 koq-platform.workspace = true
+hound = "3.5.1"
 
 [[bin]]
 name = "koq"

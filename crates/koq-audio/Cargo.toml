@@ -12,3 +12,9 @@ workspace = true
 
 [dependencies]
 koq-core.workspace = true
+koq-platform.workspace = true
+# Sem a feature "realtime": ela pede a classe "Audio" do MMCSS; koq-platform pede "Pro Audio".
+cpal = "0.18.2"
+hound = "3.5.1"
+realfft = "3.5.1"
+rtrb = "0.4.1"

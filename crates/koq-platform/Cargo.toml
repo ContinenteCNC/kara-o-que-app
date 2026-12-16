@@ -17,3 +17,6 @@ koq-core.workspace = true
 # Recursos que só existem no PC (UVR externo, yt-dlp...).
 default = ["desktop"]
 desktop = []
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading"] }

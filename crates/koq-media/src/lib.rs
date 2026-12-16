@@ -1,1 +1,3 @@
-//! Mídia (etapa 1): decodificação, reamostragem, LUFS e mudança de tom.
+//! Mídia: decodificação e reamostragem (etapa 1); LUFS e mudança de tom depois.
+
+pub mod decode;
