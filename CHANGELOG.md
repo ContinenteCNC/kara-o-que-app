@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.2.1 (2026-12-16)
+
+- `koq stress --with` reprovava à toa: contava a fila do microfone que enchia depois da medição, enquanto
+  esperava o outro programa terminar.
+
 ## 0.2.0 (2026-12-16)
 
 - Motor de áudio (`koq-audio`), ainda sem interface: música na memória, fila de 2 s do microfone,

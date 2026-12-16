@@ -355,6 +355,14 @@ pub fn stress(args: &Args) -> Res {
             false
         },
     );
+    // A medição acaba aqui: daqui em diante ninguém esvazia a fila do microfone.
+    let clean = [
+        Fault::OutputUnderrun,
+        Fault::MicOverrun,
+        Fault::MicDeviceGap,
+    ]
+    .iter()
+    .all(|k| engine.control.faults.count(*k) == 0);
     stop.store(true, Relaxed);
     for b in burners {
         let _ = b.join();
@@ -376,14 +384,7 @@ pub fn stress(args: &Args) -> Res {
         return Err(text(e));
     }
     println!("microfone: {lost} amostras perdidas na gravação");
-    let mut ok = lost == 0
-        && [
-            Fault::OutputUnderrun,
-            Fault::MicOverrun,
-            Fault::MicDeviceGap,
-        ]
-        .iter()
-        .all(|k| engine.control.faults.count(*k) == 0);
+    let mut ok = lost == 0 && clean;
     if let Some(c) = &check {
         println!(
             "conferência do que tocou: {} amostras, {} erradas, {} sincronismos, volume {:.3}",

@@ -41,6 +41,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - O cpal não avisa underrun da saída no WASAPI. Regra nossa: pediram o buffer inteiro de novo = esvaziou.
 - Retorno ao vivo: correção de até ±0,2% (o plano dizia 0,1%, que só empata com relógios a 1000 ppm).
 - `--loopback` ouve a própria saída: `koq stress --loopback` confere amostra por amostra o que tocou.
+- 30 min na S/PDIF do PC do Bruno com `--loopback`, 8 threads de carga e 21 separações de voz na placa de
+  vídeo: zero falhas, 86,4 milhões de amostras conferidas iguais, retorno estável em 13 ms de folga.
+  Maior intervalo entre chamadas 16,2 ms (normal 10). FALTA repetir com o SYNCO e o line-out.
 - Open Karaoke, simulado com as chamadas tremendo só ±0,2 ms e blocos de 480: ~2000 estalos em 30 min,
   em rajadas, quando as chamadas do mic e da saída coincidem. O nosso: zero. Falta ouvir no PC real.
 - mp3: symphonia bate com o ffmpeg (até 1 amostra, 16 arquivos). O pygame do Python NÃO: começa
