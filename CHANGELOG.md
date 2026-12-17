@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.2.2 (2026-12-16)
+
+- `koq latency` e `stress` mostram, em cada salto do microfone avisado pelo Windows, quantos ms faltam e o
+  intervalo entre as chamadas: separa perda antes do programa (USB, driver) de atraso do nosso lado.
+
 ## 0.2.1 (2026-12-16)
 
 - `koq stress --with` reprovava à toa: contava a fila do microfone que enchia depois da medição, enquanto

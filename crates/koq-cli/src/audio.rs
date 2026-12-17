@@ -92,6 +92,11 @@ fn report(engine: &Engine, worker: &MicWorker) {
             .collect();
         println!("  {kind:?}: {n}  {}", at.join(" "));
     }
+    for (hole, gap) in t.mic_jumps_ms() {
+        println!(
+            "    salto do microfone: faltam {hole:.2} ms; chamada {gap:.1} ms depois da anterior"
+        );
+    }
 }
 
 fn temp_wav(args: &Args) -> PathBuf {

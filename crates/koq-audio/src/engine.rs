@@ -6,7 +6,7 @@ use crate::worker::MicWorker;
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{BufferSize, Device, ErrorKind, SampleFormat, StreamConfig};
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, AtomicU64, Ordering::Relaxed};
 use std::time::Instant;
 
 /// Acima disso não melhora a voz e multiplica memória e processamento (regra do Python).
@@ -55,6 +55,11 @@ pub struct Timing {
     broken: AtomicBool,
     out_pro: AtomicBool,
     in_pro: AtomicBool,
+    /// Windows avisou que o próximo bloco do microfone não emenda com o anterior.
+    in_jumped: AtomicBool,
+    in_jumps: AtomicU32,
+    /// (tempo que falta entre os blocos, intervalo entre as chamadas), em us, de cada salto.
+    in_jump: [(AtomicI32, AtomicU32); 32],
 }
 
 impl Timing {
@@ -68,6 +73,29 @@ impl Timing {
     pub fn longest_gaps_ms(&self) -> (f64, f64) {
         let ms = |a: &AtomicU32| f64::from(a.load(Relaxed)) / 1000.0;
         (ms(&self.out_gap), ms(&self.in_gap))
+    }
+
+    /// De cada salto avisado pelo Windows (os 32 primeiros): quanto falta entre o fim de um bloco e o
+    /// começo do seguinte, pelos instantes de captação, e o intervalo entre as duas chamadas (ms).
+    /// Intervalo normal = a perda foi antes do nosso programa.
+    pub fn mic_jumps_ms(&self) -> Vec<(f64, f64)> {
+        let n = (self.in_jumps.load(Relaxed) as usize).min(self.in_jump.len());
+        self.in_jump[..n]
+            .iter()
+            .map(|(hole, gap)| {
+                let (hole, gap) = (hole.load(Relaxed), gap.load(Relaxed));
+                (f64::from(hole) / 1000.0, f64::from(gap) / 1000.0)
+            })
+            .collect()
+    }
+
+    fn add_jump(&self, hole_us: i32, gap_us: u32) {
+        let n = self.in_jumps.load(Relaxed);
+        if let Some((hole, gap)) = self.in_jump.get(n as usize) {
+            hole.store(hole_us, Relaxed);
+            gap.store(gap_us, Relaxed);
+        }
+        self.in_jumps.store(n + 1, Relaxed);
     }
 
     pub fn in_block(&self) -> u32 {
@@ -215,6 +243,8 @@ pub fn open(opts: &Options) -> Result<(Engine, MicWorker), AudioError> {
     let (mut path, t) = (w.input, timing.clone());
     let (mut first, mut gaps) = (true, Gaps::default());
     let (broken, faults): (_, Arc<Faults>) = (timing.clone(), w.control.faults.clone());
+    // Fim do bloco anterior (instante de captação) e hora em que ele chegou.
+    let (mut expected_ns, mut arrived_ns) = (0i64, 0u64);
     let input = in_dev.build_input_stream(
         StreamConfig {
             channels: in_cfg.channels(),
@@ -236,12 +266,21 @@ pub fn open(opts: &Options) -> Result<(Engine, MicWorker), AudioError> {
             t.in_blocks.fetch_add(1, Relaxed);
             let now = now();
             gaps.tick(now, &t.in_gap);
+            let capture = ts.capture.as_nanos() as i64;
+            if t.in_jumped.swap(false, Relaxed) {
+                let hole = (capture - expected_ns) / 1000;
+                t.add_jump(hole as i32, ((now - arrived_ns) / 1000) as u32);
+            }
+            let frames = (data.len() / in_channels) as i64;
+            expected_ns = capture + frames * 1_000_000_000 / i64::from(in_rate);
+            arrived_ns = now;
             path.process(data, in_channels, now, ts.capture.as_nanos() as u64);
         },
         move |e| match e.kind() {
             // No primeiro segundo os streams ainda estão assentando; a música não começou.
             ErrorKind::Xrun if opened.elapsed().as_secs() < 1 => {}
             ErrorKind::Xrun => {
+                broken.in_jumped.store(true, Relaxed);
                 faults.add(Fault::MicDeviceGap, opened.elapsed().as_nanos() as u64);
             }
             _ => broken.broken.store(true, Relaxed),
