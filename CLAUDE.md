@@ -124,8 +124,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   que há paridade, conferir tecla por tecla do 1.x.
 - A caixa da nota tem 1,5 semitom, exatamente a tolerância (0,75 para cada lado). No 1.x ela tem pouco menos de 1
   semitom e o acerto passa da borda. A tolerância é a mesma nos dois.
-- Compressão, ganho e volume mínimo mais baixo NÃO ajudam a detecção. Medido em 3 gravações inteiras de Miss You Love:
-  de -50 para -60 dB, ou +12 dB, a nota muda no máximo 2 pontos; os quadros fracos também não são periódicos.
-  Compressão rápida 4:1 tira de 7 a 42 pontos, ou dá +4 num caso. Corte de graves em 80 Hz: de 1 a 20 pontos a mais.
-  O YIN não depende do volume.
+- Nível do microfone e detecção, medido em 4 gravações de Miss You Love. Com bom nível (mediana -18 a -31 dB), baixar o
+  volume mínimo de -50 para -60 dB ou dar +12 dB muda a nota em até 2 pontos: os quadros fracos também não são
+  periódicos. Com o SYNCO em 0 dB (mediana -46, pico -21) o volume mínimo barrou 20% do tempo das notas, e -60 dB ou
+  +12 dB dão 240 pontos a mais. Com o SYNCO em 15 dB a gravação estourou. Compressão não soma nada além do ganho
+  (de -42 a +4 pontos sozinha). Efeitos ficam só na escuta; a detecção usa a voz limpa.
 - O programa usa o canal 0 do microfone; o 1.x recebia a média dos dois canais, 6 dB mais baixa.

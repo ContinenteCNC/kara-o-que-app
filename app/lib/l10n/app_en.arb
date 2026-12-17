@@ -352,5 +352,7 @@
   "diagCoverage": "{part} of the vocals has a pitch with these limits",
   "diagLatency": "Windows: input {input} ms, output {output} ms · delay {delay} ms",
   "diagFaults": "Dropouts: {output} in the output, {mic} in the microphone",
-  "diagNoFaults": "No audio dropouts"
+  "diagNoFaults": "No audio dropouts",
+  "diagStalls": "Screen freezes (over 0.1 s): {count}",
+  "diagNoStalls": "No screen freezes"
 }

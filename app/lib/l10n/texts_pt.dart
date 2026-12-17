@@ -1191,4 +1191,12 @@ class TextsPt extends Texts {
 
   @override
   String get diagNoFaults => 'Nenhuma falha de áudio';
+
+  @override
+  String diagStalls(String count) {
+    return 'Travadas da tela (mais de 0,1 s): $count';
+  }
+
+  @override
+  String get diagNoStalls => 'Nenhuma travada da tela';
 }

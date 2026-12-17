@@ -38,6 +38,8 @@ const MAX_GUESS: f64 = 0.1;
 const MAX_RATE: u32 = 48_000;
 /// Volta automática: quanto antes da frase (s), como nos pulos do cantor.
 const LEAD: f64 = 1.5;
+/// Quantas músicas o registro de travadas guarda.
+const LOG_LINES: usize = 200;
 /// Mais que os pontos de uma tela comum.
 const WAVE_BARS: usize = 2000;
 /// Bytes por amostra de um FLAC de voz, para prever o espaço.
@@ -129,6 +131,9 @@ impl Opened {
 
 pub struct Running {
     opened: Arc<Opened>,
+    started: String,
+    /// Travadas da tela: ponto da música (s) e duração (ms).
+    stalls: Mutex<Vec<(f64, f64)>>,
     orders: Mutex<Option<Sender<Order>>>,
     thread: Mutex<Option<JoinHandle<()>>>,
 }
@@ -159,6 +164,8 @@ impl Running {
         let opened = opened.recv().unwrap_or_else(stopped)?;
         Ok(Self {
             opened,
+            started: koq_store::now(),
+            stalls: Mutex::default(),
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
         })
@@ -268,7 +275,36 @@ impl Running {
         lock(&self.orders).take();
         if let Some(t) = lock(&self.thread).take() {
             let _ = t.join();
+            self.log();
         }
+    }
+
+    pub fn note_stall(&self, t: f64, ms: f64) {
+        lock(&self.stalls).push((t, ms));
+    }
+
+    /// Uma linha em `travadas.log`, para saber depois se a tela ou o áudio falhou. Sem ela nada se perde.
+    fn log(&self) {
+        let s = self.audio_status();
+        let stalls = lock(&self.stalls);
+        let shown = stalls.iter().take(50);
+        let shown: Vec<String> = shown.map(|(t, ms)| format!("{t:.1}s={ms:.0}ms")).collect();
+        let line = format!(
+            "{} {} | tela: {} [{}] | falhas: saída {}, microfone {}\n",
+            self.started,
+            self.opened.tag("TITLE"),
+            stalls.len(),
+            shown.join(" "),
+            s.out_faults,
+            s.mic_faults
+        );
+        let Ok(path) = data().map(|d| d.dir.join("travadas.log")) else {
+            return;
+        };
+        let old = std::fs::read_to_string(&path).unwrap_or_default();
+        let keep = old.lines().count().saturating_sub(LOG_LINES - 1);
+        let old: String = old.split_inclusive('\n').skip(keep).collect();
+        let _ = std::fs::write(path, old + &line);
     }
 
     pub fn view(&self) -> Result<SongView, AppError> {

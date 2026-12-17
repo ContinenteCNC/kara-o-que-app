@@ -684,5 +684,14 @@
       }
     }
   },
-  "diagNoFaults": "Nenhuma falha de áudio"
+  "diagNoFaults": "Nenhuma falha de áudio",
+  "diagStalls": "Travadas da tela (mais de 0,1 s): {count}",
+  "diagNoStalls": "Nenhuma travada da tela",
+  "@diagStalls": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

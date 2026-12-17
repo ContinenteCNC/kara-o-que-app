@@ -246,6 +246,12 @@ impl Stage {
         self.0.discard();
     }
 
+    /// Anota que a tela ficou `ms` sem quadro novo no ponto `t` da música.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn note_stall(&self, t: f64, ms: f64) {
+        self.0.note_stall(t, ms);
+    }
+
     /// Desliga o áudio. O que não foi salvo se perde.
     pub fn close(&self) {
         self.0.close();

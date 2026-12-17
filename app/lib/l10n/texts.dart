@@ -2211,6 +2211,18 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Nenhuma falha de áudio'**
   String get diagNoFaults;
+
+  /// No description provided for @diagStalls.
+  ///
+  /// In pt, this message translates to:
+  /// **'Travadas da tela (mais de 0,1 s): {count}'**
+  String diagStalls(String count);
+
+  /// No description provided for @diagNoStalls.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma travada da tela'**
+  String get diagNoStalls;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

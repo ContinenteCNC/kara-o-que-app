@@ -50,6 +50,11 @@ class _SingScreenState extends State<SingScreen>
   late bool _showOriginal = _song.showOriginal;
   bool _diagnostics = false;
 
+  /// Tempo sem quadro novo que já se percebe.
+  static const _stallMs = 100;
+  Duration _lastTick = Duration.zero;
+  int _stalls = 0;
+
   /// Aviso passageiro (volume), com a hora de sumir.
   String? _hint;
   int _hintId = 0;
@@ -61,7 +66,7 @@ class _SingScreenState extends State<SingScreen>
   void initState() {
     super.initState();
     _frame = ValueNotifier(_read());
-    _ticker = createTicker((_) => _tick())..start();
+    _ticker = createTicker(_tick)..start();
     if (_song.hasVocal) unawaited(_loadOriginal());
     _lifecycle = AppLifecycleListener(
       onExitRequested: () async {
@@ -91,8 +96,14 @@ class _SingScreenState extends State<SingScreen>
     unawaited(_show(_showOriginal ? tr.originalShown : tr.originalHidden));
   }
 
-  void _tick() {
+  void _tick(Duration now) {
     final f = _read();
+    final gap = (now - _lastTick).inMicroseconds / 1000;
+    _lastTick = now;
+    if (gap > _stallMs && f.playing && _frame.value.playing) {
+      _stalls++;
+      _stage.noteStall(t: f.t, ms: gap);
+    }
     _frame.value = f;
     if (f.ended && !_asking) _end(SingEnd.result);
     if (f.lost && !_asking) _pause();
@@ -413,6 +424,7 @@ class _SingScreenState extends State<SingScreen>
             frame: _frame,
             original: _original,
             status: _stage.audioStatus,
+            stalls: () => _stalls,
           ),
         ),
       if (_hint != null)

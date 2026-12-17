@@ -15,6 +15,7 @@ class Diagnostics extends StatefulWidget {
     required this.frame,
     required this.original,
     required this.status,
+    required this.stalls,
   });
 
   final SongView song;
@@ -23,6 +24,9 @@ class Diagnostics extends StatefulWidget {
   /// `null` = sem vocal separado, ou ainda calculando.
   final OriginalVoice? original;
   final AudioStatus Function() status;
+
+  /// Quantas vezes a tela travou nesta música.
+  final int Function() stalls;
 
   @override
   State<Diagnostics> createState() => _DiagnosticsState();
@@ -70,6 +74,7 @@ class _DiagnosticsState extends State<Diagnostics> {
     final voiced = f.hz == null
         ? null
         : '${f.hz!.round()} Hz · ${_note(69 + 12 * math.log(f.hz! / 440) / math.ln2)}';
+    final stalls = widget.stalls();
     final faults = s.outFaults + s.micFaults > 0;
     return Container(
       width: 400,
@@ -113,6 +118,10 @@ class _DiagnosticsState extends State<Diagnostics> {
                 ? tr.diagFaults('${s.outFaults}', '${s.micFaults}')
                 : tr.diagNoFaults,
             color: faults ? Palco.amber : Palco.good,
+          ),
+          _text(
+            stalls > 0 ? tr.diagStalls('$stalls') : tr.diagNoStalls,
+            color: stalls > 0 ? Palco.amber : Palco.good,
           ),
         ],
       ),

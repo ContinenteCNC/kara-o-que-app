@@ -20,6 +20,9 @@ abstract class Stage implements RustOpaqueInterface {
   /// Retrato de agora, com a curva de `before` segundos atrás até `after` segundos à frente.
   Frame frame({required double before, required double after});
 
+  /// Anota que a tela ficou `ms` sem quadro novo no ponto `t` da música.
+  void noteStall({required double t, required double ms});
+
   /// Abre o áudio e carrega a música inteira na memória.
   static Future<Stage> open({required String txt, PlatformInt64? singer}) =>
       RustLib.instance.api.crateApiStageStageOpen(txt: txt, singer: singer);

@@ -428,6 +428,10 @@ class _Stage extends Fake implements Stage {
   );
 
   @override
+  void noteStall({required double t, required double ms}) => stalls.add(ms);
+  final stalls = <double>[];
+
+  @override
   Future<OriginalVoice?> original() async => _original;
   @override
   AudioStatus audioStatus() => const AudioStatus(
@@ -722,6 +726,10 @@ void main() {
     expect(find.text('220 Hz · A3'), findsOneWidget);
     expect(find.text('Com tom'), findsOneWidget);
     expect(find.text('Falhas: 0 na saída, 2 no microfone'), findsOneWidget);
+    final before = rust.stage.stalls.length;
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(rust.stage.stalls.skip(before), [250]);
     await key(tester, LogicalKeyboardKey.keyD);
     expect(find.text('Periodicidade'), findsNothing);
     await tester.pump(const Duration(seconds: 2));

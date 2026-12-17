@@ -1192,4 +1192,12 @@ class TextsEn extends Texts {
 
   @override
   String get diagNoFaults => 'No audio dropouts';
+
+  @override
+  String diagStalls(String count) {
+    return 'Screen freezes (over 0.1 s): $count';
+  }
+
+  @override
+  String get diagNoStalls => 'No screen freezes';
 }
