@@ -1,7 +1,9 @@
 //! Gravações: um FLAC com a voz já alinhada e um JSON ao lado, no formato do Karaokê 1.x.
 
 use crate::config::Config;
-use crate::{Result, StoreError, song_key, write_atomic};
+use crate::songs::Files;
+use crate::{Result, StoreError, now, song_key, write_atomic};
+use koq_core::ultrastar::Song;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::path::{Path, PathBuf};
@@ -111,7 +113,62 @@ pub struct Meta {
     pub other: Map<String, Value>,
 }
 
+/// O que se sabe só depois de cantar.
+#[derive(Clone, Copy, Debug)]
+pub struct Sung<'a> {
+    /// Amostras por segundo, e amostras da música inteira.
+    pub rate: u32,
+    pub length: usize,
+    /// Trechos no tempo do FLAC: ponto da música e duração, em amostras.
+    pub segments: &'a [[i64; 2]],
+    pub retakes: bool,
+    /// Atraso total já descontado.
+    pub latency_ms: f64,
+}
+
 impl Meta {
+    /// Uma gravação desta música, terminada agora. Faltam cantor, nota e programa.
+    pub fn new(
+        txt: &Path,
+        song: &Song,
+        files: &Files,
+        started_at: String,
+        sung: &Sung,
+    ) -> Result<Self> {
+        let mark = |p: &Option<PathBuf>| p.as_deref().map(FileMark::of).transpose();
+        let latency = (sung.latency_ms / 1000.0 * f64::from(sung.rate)).round() as i64;
+        let total: i64 = sung.segments.iter().map(|s| s[1]).sum();
+        let hundredths = |v: f64| (v * 100.0).round() / 100.0;
+        // O 1.x anota o ponto da música quando a voz chega; o nosso já vem sem a latência.
+        let segments = sung.segments.iter().map(|s| [s[0] + latency, s[1]]);
+        let mut meta = Self {
+            song_txt: std::path::absolute(txt)?,
+            artist: song.tag("ARTIST").unwrap_or("?").into(),
+            title: song.tag("TITLE").unwrap_or("?").into(),
+            mix: mark(&files.mix)?,
+            started_at,
+            finished_at: Some(now()),
+            samplerate: sung.rate,
+            channels: 1,
+            length_samples: sung.length as u64,
+            sung_seconds: hundredths(total as f64 / f64::from(sung.rate)),
+            retakes: sung.retakes,
+            segments: segments.collect(),
+            latency_applied_samples: latency,
+            latency_applied_ms: hundredths(sung.latency_ms),
+            ..Self::default()
+        };
+        // Só as faixas que tocaram: sem a voz separada, foi a música completa.
+        if files
+            .playable()
+            .is_some_and(|p| Some(p.0) != files.mix.as_deref())
+        {
+            meta.instrumental = mark(&files.instrumental)?;
+            meta.vocals_original = mark(&files.vocals)?;
+        }
+        Ok(meta)
+    }
+
     /// 0 a 10000; as gravações mais antigas só tinham a nota em %.
     pub fn points(&self) -> Option<i64> {
         self.score
@@ -243,7 +300,7 @@ pub fn save<E: Into<StoreError>>(
     let stamp: String = meta
         .started_at
         .chars()
-        .filter(|c| !matches!(c, '-' | ':'))
+        .filter(|c| *c != ':')
         .map(|c| if c == 'T' { '_' } else { c })
         .collect();
     let base = format!(
@@ -330,7 +387,11 @@ mod tests {
         std::fs::write(d.join("quebrado.json"), "{").unwrap();
         let all = list(&[d]);
         assert_eq!(all.len(), 3);
-        assert!(all[0].flac.ends_with("20261203_100000_AC_DC - O quê_.flac"));
+        assert!(
+            all[0]
+                .flac
+                .ends_with("2026-12-03_100000_AC_DC - O quê_.flac")
+        );
         assert!(all[0].bytes > 1_000_000);
         assert_eq!(of(all.clone(), None, Some("ana")).len(), 2);
         assert_eq!(of(all, Some(Path::new("./musica.txt")), None).len(), 3);

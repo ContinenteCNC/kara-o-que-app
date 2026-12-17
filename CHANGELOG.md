@@ -1,5 +1,16 @@
 # Histórico
 
+## 0.5.0 (2026-12-17)
+
+- Primeira interface, com o tema Palco: quem vai cantar, biblioteca com busca pela letra, antes de cantar, tela de
+  canto com a curva contínua da voz e resultado. Tudo funciona só com o teclado.
+- Canto ao vivo (`koq-audio/live.rs`): a nota é calculada pelo ponto da música que o cantor ouviu, 60 vezes por
+  segundo de voz, sem depender da velocidade da tela.
+- Salva a nota e a gravação nos formatos do 1.x; a gravação leva o nome de arquivo igual ao de lá.
+- Na primeira vez, oferece trazer os dados do Karaokê 1.x. Se a pasta de gravações foi escolhida lá, as novas vão
+  para a subpasta `Kara-o-que` dela.
+- Exemplo `sing` (`koq-api`): canta sem interface e sem microfone, para comparar a nota ao vivo com `koq score`.
+
 ## 0.4.0 (2026-12-17)
 
 - Dados (`koq-store`), ainda sem interface: banco com as mesmas tabelas do 1.x, `config.json` com as mesmas

@@ -66,8 +66,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Analisar 3 min de voz: 0,8 s (Python 4 s). Bloco de 512 dos efeitos: 0,25 ms em média, pior 5,8 ms numa
   thread comum (tem 10,7 ms).
 - A nota recalculada fica a até 5% da salva ao vivo (outros instantes de quadro), menos numa gravação com a saída
-  no SYNCO (1066 contra 1190), que bate se a voz for adiantada ~35 ms. Causa não confirmada: olhar na etapa 4,
-  com o microfone ao vivo.
+  no SYNCO (1066 contra 1190), que bate se a voz for adiantada ~35 ms. Causa não confirmada.
 - No JSON do Python, `segments` é [posição, DURAÇÃO], em amostras.
 - O reverb usa o mesmo ruído do numpy (PCG64, semente 7), para soar igual: não trocar o gerador.
 - Ajustes dos efeitos: `Update::new` (lento) fora da thread de áudio, `VoiceFx::apply` nela, e o `Retired` volta
@@ -91,3 +90,18 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo fmt --all`
 - Depois de mudar `crates/koq-api/src/api`: `flutter_rust_bridge_codegen generate` em `app/`.
 - `flutter test` e `flutter build windows` em `app/`.
+
+## Cantar e interface: decisões e medidas (2026-12-17)
+- Uma thread (`koq-api/src/stage.rs`) é dona do áudio, da gravação e da análise; o Flutter pede um retrato por
+  quadro (`Stage.frame`, síncrono; o mais lento levou 2 ms). Banco e configurações abrem uma vez (`data.rs`).
+- Nota ao vivo conferida sem microfone: `cargo run --release -p koq-api --example sing -- MUSICA.txt --voice VOZ.flac
+  --output "S/PDIF"` toca a voz gravada e ouve a própria saída. Duas gravações inteiras: 6233 (salva pelo Python
+  6234, `koq score` 6220) e 5280 (5312 e 5293). Usar `KOQ_DATA` numa pasta temporária.
+- `mic.delay_ms` é o atraso TOTAL, como no 1.x: descontamos o que o Windows informa e o resto vira `hardware_s`.
+- A caixa da nota tem 1,5 semitom de altura = tolerância de ±0,75: curva dentro da caixa é acerto.
+- `StageScale` desenha tudo num palco de 1280x760 e amplia para a janela. Textos em português ficam nas telas; o
+  inglês é da etapa 5.
+- Erros do Rust: `AppError { problem, detail }`. Enum com dados exigiria o pacote freezed.
+- Testes da interface usam `RustLib.initMock` e carregam as fontes de verdade (sem elas nada cabe). Depois de mexer
+  em `crates/koq-api/src/api`, rodar `flutter_rust_bridge_codegen generate` em `app/`.
+- Fontes Sora e Inter em `app/assets/fonts`, com a licença OFL ao lado (`.md`, porque `.txt` é proibido aqui).

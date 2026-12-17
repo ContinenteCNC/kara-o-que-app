@@ -9,6 +9,7 @@ pub mod engine;
 pub mod faults;
 pub mod input;
 pub mod latency;
+pub mod live;
 pub mod monitor;
 pub mod output;
 pub mod record;

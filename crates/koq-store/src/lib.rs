@@ -4,6 +4,7 @@ pub mod config;
 pub mod db;
 pub mod import;
 pub mod recordings;
+pub mod songs;
 
 use std::path::{Path, PathBuf};
 

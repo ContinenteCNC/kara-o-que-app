@@ -23,12 +23,25 @@ pub struct Score {
     pub coverage: f64,
 }
 
+/// Uma nota dourada conta como acertada com pelo menos esta parte do tempo no tom.
+const GOLDEN_HIT: f64 = 0.5;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Golden {
+    pub hit: u32,
+    pub total: u32,
+    /// Pontos que vieram delas, já dentro da nota.
+    pub points: u32,
+}
+
 /// O que um quadro de voz virou, para a curva na tela.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Frame {
     /// Semitons, já na oitava da nota se a opção estiver ligada. `None` = sem voz.
     pub pitch: Option<f64>,
     pub hit: bool,
+    /// Altura da nota que soava, se havia uma.
+    pub note: Option<f64>,
 }
 
 #[derive(Clone, Debug)]
@@ -140,7 +153,11 @@ impl Scorer {
                 }
             }
         }
-        Frame { pitch, hit }
+        Frame {
+            pitch,
+            hit,
+            note: active.map(|i| self.targets[i].pitch),
+        }
     }
 
     /// Pulo do cantor para `t`: cada nota guarda o que tinha até ser cantada de novo.
@@ -189,6 +206,26 @@ impl Scorer {
             precision: ratio(got, total),
             coverage: ratio(total, self.weight),
         }
+    }
+
+    fn points(&self, got: f64) -> u32 {
+        (MAX_POINTS * (got / self.weight).clamp(0.0, 1.0)).round_ties_even() as u32
+    }
+
+    pub fn golden(&self) -> Golden {
+        let golden = || self.targets.iter().filter(|n| n.weight > 1.0);
+        let hit = |n: &&Target| n.got >= GOLDEN_HIT * (n.end - n.start) * n.weight;
+        Golden {
+            hit: golden().filter(hit).count() as u32,
+            total: golden().count() as u32,
+            points: self.points(golden().map(|n| n.got).sum()),
+        }
+    }
+
+    /// Pontos que uma frase (intervalo de `Song::notes`) já deu.
+    pub fn line_points(&self, notes: &Range<usize>) -> u32 {
+        let line = self.targets.iter().filter(|n| notes.contains(&n.note));
+        self.points(line.map(|n| n.got).sum())
     }
 
     /// Precisão de uma frase (intervalo de `Song::notes`); `None` se nada dela foi cantado.

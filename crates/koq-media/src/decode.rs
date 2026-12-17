@@ -7,7 +7,7 @@ use std::path::Path;
 use symphonia::core::codecs::audio::AudioDecoderOptions;
 use symphonia::core::errors::Error;
 use symphonia::core::formats::probe::Hint;
-use symphonia::core::formats::{FormatOptions, TrackType};
+use symphonia::core::formats::{FormatOptions, FormatReader, TrackType};
 use symphonia::core::io::MediaSourceStream;
 use symphonia::core::meta::MetadataOptions;
 
@@ -26,19 +26,17 @@ impl From<Error> for MediaError {
     }
 }
 
+/// Duração pelo cabeçalho, sem decodificar (s). `None` se o arquivo não a informa.
+pub fn duration(path: &Path) -> Option<f64> {
+    let format = open(path).ok()?;
+    let track = format.default_track(TrackType::Audio)?;
+    let rate = track.codec_params.as_ref()?.audio()?.sample_rate?;
+    Some(track.num_frames? as f64 / f64::from(rate))
+}
+
 /// Estéreo intercalado na taxa `rate`. Mono vira dois canais iguais; acima de 2, ficam os 2 primeiros.
 pub fn load_stereo(path: &Path, rate: u32) -> Result<Vec<f32>, MediaError> {
-    let file = File::open(path).map_err(MediaError::Open)?;
-    let mut hint = Hint::new();
-    if let Some(ext) = path.extension().and_then(|e| e.to_str()) {
-        hint.with_extension(ext);
-    }
-    let mut format = symphonia::default::get_probe().probe(
-        &hint,
-        MediaSourceStream::new(Box::new(file), Default::default()),
-        FormatOptions::default(),
-        MetadataOptions::default(),
-    )?;
+    let mut format = open(path)?;
     let track = format
         .default_track(TrackType::Audio)
         .ok_or(MediaError::NoAudio)?;
@@ -77,6 +75,20 @@ pub fn load_stereo(path: &Path, rate: u32) -> Result<Vec<f32>, MediaError> {
     } else {
         resample(&stereo, from, rate).map_err(MediaError::Resample)
     }
+}
+
+fn open(path: &Path) -> Result<Box<dyn FormatReader>, MediaError> {
+    let file = File::open(path).map_err(MediaError::Open)?;
+    let mut hint = Hint::new();
+    if let Some(ext) = path.extension().and_then(|e| e.to_str()) {
+        hint.with_extension(ext);
+    }
+    Ok(symphonia::default::get_probe().probe(
+        &hint,
+        MediaSourceStream::new(Box::new(file), Default::default()),
+        FormatOptions::default(),
+        MetadataOptions::default(),
+    )?)
 }
 
 fn resample(stereo: &[f32], from: u32, to: u32) -> Result<Vec<f32>, String> {

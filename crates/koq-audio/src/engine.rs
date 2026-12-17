@@ -151,6 +151,13 @@ pub struct Engine {
     _output: cpal::Stream,
 }
 
+impl Engine {
+    /// Agora (s), no relógio dos instantes que a placa informa.
+    pub fn now_s(&self) -> f64 {
+        self._output.now().as_nanos() as f64 * 1e-9
+    }
+}
+
 fn name(d: &Device) -> String {
     d.description()
         .map_or_else(|_| "?".into(), |d| d.name().to_owned())

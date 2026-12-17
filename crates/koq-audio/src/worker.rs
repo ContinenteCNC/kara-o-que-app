@@ -60,8 +60,19 @@ impl MicWorker {
         })
     }
 
+    /// Ponto da música (amostras) que está sendo ouvido no instante `now_s` do sistema; `None` = parada.
+    pub fn heard(&self, now_s: f64) -> Option<f64> {
+        if !self.out_clock.ready() {
+            return None;
+        }
+        self.music_at_out(self.out_clock.frame_at(now_s))
+    }
+
     fn music_at(&self, mic_frame: f64) -> Option<f64> {
-        let f = self.out_frame(mic_frame)?;
+        self.music_at_out(self.out_frame(mic_frame)?)
+    }
+
+    fn music_at_out(&self, f: f64) -> Option<f64> {
         let (start, pos) = self.segments.iter().rev().find(|s| s.0 as f64 <= f)?;
         pos.map(|p| p as f64 + (f - *start as f64))
     }
