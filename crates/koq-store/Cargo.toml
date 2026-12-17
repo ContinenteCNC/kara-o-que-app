@@ -12,3 +12,8 @@ workspace = true
 
 [dependencies]
 koq-core.workspace = true
+chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+rusqlite = { version = "0.44.0", features = ["bundled", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+unicode-normalization = "0.1.26"

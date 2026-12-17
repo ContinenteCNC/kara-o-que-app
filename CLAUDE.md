@@ -73,8 +73,21 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Ajustes dos efeitos: `Update::new` (lento) fora da thread de áudio, `VoiceFx::apply` nela, e o `Retired` volta
   para ser liberado fora.
 
+## Dados: decisões e medidas (2026-12-17)
+- `python scripts/compare_data.py ../karaoke-project` (antes, `cargo build --release -p koq-cli`): rodar ao mexer no
+  koq-store. Trabalha numa cópia. Na 0.4.0: 32 sessões, recordes de 7 músicas e 24 gravações iguais nos dois sentidos.
+- Pasta de dados `%APPDATA%\Kara-o-que` (`KOQ_DATA` troca; testes DEVEM usar, ou `--data`). A do 1.x é só lida.
+- Repetir a importação: entra só o que é novo; valor já existente aqui (configuração, tom, volume) não é trocado.
+- Gravações do 1.x ficam onde estão (`recordings.old_dirs` no config.json), sem copiar (disco C quase cheio). As
+  novas vão para `recordings.dir` (padrão: pasta de dados), e o limite de espaço só vale para elas.
+- `latency` do 1.x não é importada (outro motor). `mic.delay_ms` é: conferir na etapa 4 se ainda serve.
+- FLAC das gravações: no máximo 48 kHz. O flacenc 0.5.1 declara o último bloco como o menor do arquivo, e o symphonia
+  0.6.1 não abre; `flac.rs` corrige o cabeçalho.
+- No JSON, o nosso `segments` soma a latência informada, como o 1.x: no FLAC a voz está `latency_applied_samples` antes.
+
 ## Comandos
-- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`, `song`, `curve`, `score`, `fx`)
+- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`, `song`, `curve`, `score`, `fx`, `import`, `history`, `top`,
+  `recordings`, `record`, `resave`)
 - `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo fmt --all`
 - Depois de mudar `crates/koq-api/src/api`: `flutter_rust_bridge_codegen generate` em `app/`.
 - `flutter test` e `flutter build windows` em `app/`.

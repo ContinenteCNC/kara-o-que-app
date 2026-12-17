@@ -1,3 +1,4 @@
-//! Mídia: decodificação e reamostragem (etapa 1); LUFS e mudança de tom depois.
+//! Mídia: decodificação reamostragem e FLAC; LUFS e mudança de tom depois.
 
 pub mod decode;
+pub mod flac;

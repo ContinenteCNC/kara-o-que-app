@@ -370,6 +370,6 @@ pub fn record_song(
     }
     match failed {
         Some(e) => Err(e),
-        None => rec.finish(song.len()),
+        None => Ok(rec.finish(song.len(), 1.0)?.voice),
     }
 }

@@ -1,0 +1,398 @@
+//! Gravações: um FLAC com a voz já alinhada e um JSON ao lado, no formato do Karaokê 1.x.
+
+use crate::config::Config;
+use crate::{Result, StoreError, song_key, write_atomic};
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+use std::path::{Path, PathBuf};
+use std::time::UNIX_EPOCH;
+
+/// Só arquivos com este `type` no JSON são nossos, e só eles podem ser apagados.
+const MARKER: &str = "karaoke_recording";
+pub const DEFAULT_MAX_MB: f64 = 2000.0;
+/// Tamanho estimado do FLAC por segundo de música a 48 kHz (medido no 1.x: ~14 MB por música).
+pub const BYTES_PER_SECOND: u64 = 60_000;
+
+/// Arquivo usado na gravação; tamanho e data dizem depois se ainda é o mesmo.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FileMark {
+    pub path: PathBuf,
+    pub size: Option<u64>,
+    pub mtime: Option<u64>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FileState {
+    Same,
+    Changed,
+    Missing,
+}
+
+impl FileMark {
+    pub fn of(path: &Path) -> Result<Self> {
+        let path = std::path::absolute(path)?;
+        let (size, mtime) = stat(&path).unzip();
+        Ok(Self { path, size, mtime })
+    }
+
+    pub fn check(&self) -> FileState {
+        match stat(&self.path) {
+            None => FileState::Missing,
+            Some((size, mtime)) if self.size == Some(size) && self.mtime == Some(mtime) => {
+                FileState::Same
+            }
+            Some(_) if self.size.is_none() => FileState::Same,
+            Some(_) => FileState::Changed,
+        }
+    }
+}
+
+fn stat(path: &Path) -> Option<(u64, u64)> {
+    let m = std::fs::metadata(path).ok()?;
+    let mtime = m.modified().ok()?.duration_since(UNIX_EPOCH).ok()?;
+    Some((m.len(), mtime.as_secs()))
+}
+
+/// O JSON da gravação. O que não é usado aqui fica em `other`.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Meta {
+    /// Preenchidos por [`save`]: a marca de que é nosso e o nome do FLAC, na mesma pasta.
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub file: String,
+    pub song_txt: PathBuf,
+    pub artist: String,
+    pub title: String,
+    /// `None` = sem faixas separadas: tocou a música completa.
+    pub instrumental: Option<FileMark>,
+    pub vocals_original: Option<FileMark>,
+    pub mix: Option<FileMark>,
+    pub user: Option<String>,
+    /// Hora local, `2026-12-17T21:30:00`.
+    pub started_at: String,
+    pub finished_at: Option<String>,
+    pub samplerate: u32,
+    pub channels: u32,
+    pub length_samples: u64,
+    pub sung_seconds: f64,
+    /// Trechos cantados, na ordem: ponto da música quando a voz CHEGOU ao programa e duração, em
+    /// amostras. No FLAC ela está `latency_applied_samples` antes.
+    pub segments: Vec<[i64; 2]>,
+    /// Algum trecho foi cantado mais de uma vez.
+    pub retakes: bool,
+    pub latency_applied_samples: i64,
+    pub latency_applied_ms: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub score: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub score_pct: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub score_calc: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub precision: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub coverage: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completed: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ranked: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seeks: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transpose: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fold_octave: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mic_delay_ms: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub karaoke_version: Option<String>,
+    #[serde(flatten)]
+    pub other: Map<String, Value>,
+}
+
+impl Meta {
+    /// 0 a 10000; as gravações mais antigas só tinham a nota em %.
+    pub fn points(&self) -> Option<i64> {
+        self.score
+            .or_else(|| Some((self.score_pct? * 100.0).round_ties_even() as i64))
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Recording {
+    pub flac: PathBuf,
+    pub json: PathBuf,
+    /// Espaço em disco, com o JSON e o cache da curva.
+    pub bytes: u64,
+    pub meta: Meta,
+}
+
+/// Por que uma gravação não pode ser ouvida.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Problem {
+    VoiceMissing,
+    SongMissing,
+    MusicMissing,
+}
+
+impl Recording {
+    pub fn open(json: &Path) -> Result<Self> {
+        let meta: Meta = serde_json::from_slice(&std::fs::read(json)?)?;
+        if meta.kind != MARKER {
+            return Err(StoreError::NotFound);
+        }
+        let file = if meta.file.is_empty() {
+            json.with_extension("flac")
+        } else {
+            json.with_file_name(&meta.file)
+        };
+        let mut r = Self {
+            flac: file,
+            json: json.to_owned(),
+            bytes: 0,
+            meta,
+        };
+        r.bytes = r.files().iter().filter_map(|p| stat(p)).map(|s| s.0).sum();
+        Ok(r)
+    }
+
+    fn files(&self) -> [PathBuf; 3] {
+        let mut curve = self.flac.clone().into_os_string();
+        curve.push(".pitch.npz");
+        [self.flac.clone(), self.json.clone(), curve.into()]
+    }
+
+    pub fn problem(&self) -> Option<Problem> {
+        let m = &self.meta;
+        let music = m.instrumental.as_ref().or(m.mix.as_ref());
+        if !self.flac.is_file() {
+            Some(Problem::VoiceMissing)
+        } else if !m.song_txt.is_file() {
+            Some(Problem::SongMissing)
+        } else if music.is_none_or(|f| f.check() == FileState::Missing) {
+            Some(Problem::MusicMissing)
+        } else {
+            None
+        }
+    }
+
+    /// Apaga o FLAC, o JSON e o cache da curva.
+    pub fn delete(&self) -> Result<()> {
+        for path in self.files() {
+            match std::fs::remove_file(path) {
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.into()),
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Pasta das gravações novas.
+pub fn folder(config: &Config, data_dir: &Path) -> PathBuf {
+    let dir: Option<PathBuf> = config.get("recordings", "dir");
+    data_dir.join(dir.unwrap_or_else(|| "recordings".into()))
+}
+
+/// Pastas do Karaokê 1.x: as gravações são ouvidas lá, e o limite de espaço não vale para elas.
+pub fn old_folders(config: &Config) -> Vec<PathBuf> {
+    config.get("recordings", "old_dirs").unwrap_or_default()
+}
+
+/// Gravações das pastas dadas, da mais nova para a mais antiga. Arquivo que não é nosso é ignorado.
+pub fn list<P: AsRef<Path>>(folders: &[P]) -> Vec<Recording> {
+    let files = folders.iter().filter_map(|f| std::fs::read_dir(f).ok());
+    let mut all: Vec<Recording> = files
+        .flatten()
+        .filter_map(|e| Some(e.ok()?.path()))
+        .filter(|p| {
+            p.extension()
+                .is_some_and(|e| e.eq_ignore_ascii_case("json"))
+        })
+        .filter_map(|p| Recording::open(&p).ok())
+        .collect();
+    all.sort_by(|a, b| (&b.meta.started_at, &b.flac).cmp(&(&a.meta.started_at, &a.flac)));
+    all
+}
+
+/// As mais antigas que precisam sair de `folder` para caberem mais `incoming` bytes em `max_mb`.
+/// Não apaga nada: a tela avisa antes, e só se apaga depois de salvar a nova.
+pub fn plan_cleanup(folder: &Path, max_mb: f64, incoming: u64) -> Vec<Recording> {
+    let mut all = list(&[folder]);
+    let limit = (max_mb * 1_048_576.0) as u64;
+    let mut total = incoming + all.iter().map(|r| r.bytes).sum::<u64>();
+    let mut out = Vec::new();
+    while total > limit
+        && let Some(oldest) = all.pop()
+    {
+        total -= oldest.bytes;
+        out.push(oldest);
+    }
+    out
+}
+
+/// Salva uma gravação em `folder`. `write_flac` grava a voz no caminho que recebe. O JSON vem por
+/// último: se algo falhar no meio, não sobra uma gravação pela metade na lista.
+pub fn save<E: Into<StoreError>>(
+    folder: &Path,
+    mut meta: Meta,
+    write_flac: impl FnOnce(&Path) -> std::result::Result<(), E>,
+) -> Result<Recording> {
+    std::fs::create_dir_all(folder)?;
+    let stamp: String = meta
+        .started_at
+        .chars()
+        .filter(|c| !matches!(c, '-' | ':'))
+        .map(|c| if c == 'T' { '_' } else { c })
+        .collect();
+    let base = format!(
+        "{stamp}_{}",
+        safe_name(&format!("{} - {}", meta.artist, meta.title))
+    );
+    let name = (1..)
+        .map(|i| match i {
+            1 => base.clone(),
+            _ => format!("{base} ({i})"),
+        })
+        .find(|n| !folder.join(format!("{n}.flac")).exists())
+        .expect("sempre há um nome livre");
+    let flac = folder.join(format!("{name}.flac"));
+    let part = folder.join(format!("{name}.flac.parte"));
+    if let Err(e) = write_flac(&part) {
+        let _ = std::fs::remove_file(&part);
+        return Err(e.into());
+    }
+    std::fs::rename(&part, &flac)?;
+    meta.kind = MARKER.into();
+    meta.file = format!("{name}.flac");
+    let json = folder.join(format!("{name}.json"));
+    write_atomic(&json, &serde_json::to_vec_pretty(&meta)?)?;
+    Recording::open(&json)
+}
+
+/// Troca o que o Windows não aceita em nomes de arquivo.
+fn safe_name(text: &str) -> String {
+    let clean: String = text
+        .chars()
+        .map(|c| match c {
+            '<' | '>' | ':' | '"' | '/' | '\\' | '|' | '?' | '*' | '\0'..='\x1f' => '_',
+            c => c,
+        })
+        .collect();
+    let clean: String = clean.trim_matches([' ', '.']).chars().take(80).collect();
+    let clean = clean.trim_end_matches([' ', '.']);
+    if clean.is_empty() { "musica" } else { clean }.to_owned()
+}
+
+/// Gravações de uma música e/ou de um cantor.
+pub fn of(all: Vec<Recording>, song_txt: Option<&Path>, user: Option<&str>) -> Vec<Recording> {
+    let song = song_txt.and_then(|s| song_key(s).ok());
+    let mut all = all;
+    all.retain(|r| {
+        let name = r.meta.user.as_deref().unwrap_or("");
+        song.as_ref()
+            .is_none_or(|s| song_key(&r.meta.song_txt).is_ok_and(|k| k == *s))
+            && user.is_none_or(|u| name.to_lowercase() == u.to_lowercase())
+    });
+    all
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::tests::Folder;
+
+    fn meta(at: &str, user: &str) -> Meta {
+        Meta {
+            started_at: at.into(),
+            artist: "AC/DC".into(),
+            title: "O quê?".into(),
+            user: Some(user.into()),
+            song_txt: "musica.txt".into(),
+            ..Meta::default()
+        }
+    }
+
+    fn write(bytes: usize) -> impl FnOnce(&Path) -> std::io::Result<()> {
+        move |p| std::fs::write(p, vec![0; bytes])
+    }
+
+    #[test]
+    fn saves_lists_and_makes_room_from_the_oldest() {
+        let dir = Folder::new("recordings");
+        let d = &dir.path;
+        for (i, user) in ["Ana", "Beto", "Ana"].iter().enumerate() {
+            let m = meta(&format!("2026-12-0{}T10:00:00", i + 1), user);
+            save(d, m, write(1_000_000)).unwrap();
+        }
+        std::fs::write(d.join("outro.json"), r#"{"type": "x"}"#).unwrap();
+        std::fs::write(d.join("quebrado.json"), "{").unwrap();
+        let all = list(&[d]);
+        assert_eq!(all.len(), 3);
+        assert!(all[0].flac.ends_with("20261203_100000_AC_DC - O quê_.flac"));
+        assert!(all[0].bytes > 1_000_000);
+        assert_eq!(of(all.clone(), None, Some("ana")).len(), 2);
+        assert_eq!(of(all, Some(Path::new("./musica.txt")), None).len(), 3);
+
+        assert!(plan_cleanup(d, 10.0, 1_000_000).is_empty());
+        let out = plan_cleanup(d, 3.0, 1_000_000);
+        assert_eq!(out.len(), 1);
+        assert_eq!(out[0].meta.started_at, "2026-12-01T10:00:00");
+        out[0].delete().unwrap();
+        assert_eq!(list(&[d]).len(), 2);
+        assert!(d.join("outro.json").exists());
+    }
+
+    #[test]
+    fn failing_or_repeating_never_loses_a_recording() {
+        let dir = Folder::new("recordings-fail");
+        let d = &dir.path;
+        let m = meta("2026-12-01T10:00:00", "Ana");
+        let fail = |p: &Path| {
+            std::fs::write(p, "x")?;
+            Err(std::io::Error::other("disco cheio"))
+        };
+        assert!(save(d, m.clone(), fail).is_err());
+        assert_eq!(std::fs::read_dir(d).unwrap().count(), 0);
+        let a = save(d, m.clone(), write(1)).unwrap();
+        let b = save(d, m, write(2)).unwrap();
+        assert_ne!(a.flac, b.flac);
+        assert_eq!(list(&[d]).len(), 2);
+    }
+
+    #[test]
+    fn reads_the_old_json_and_keeps_its_extras() {
+        let text = r#"{"type": "karaoke_recording", "file": "a.flac", "instrumental": null,
+            "user": null, "score_pct": 62.345, "segments": [[0, 10], [5, 3]], "error": null,
+            "mic_delay_ms": 60, "gain_baked_db": 3}"#;
+        let m: Meta = serde_json::from_str(text).unwrap();
+        assert_eq!(m.points(), Some(6234));
+        assert_eq!(m.segments[1], [5, 3]);
+        assert_eq!(m.other["gain_baked_db"], 3);
+        let again: Meta = serde_json::from_str(&serde_json::to_string(&m).unwrap()).unwrap();
+        assert_eq!(again, m);
+    }
+
+    #[test]
+    fn says_why_it_cannot_play() {
+        let dir = Folder::new("recordings-problem");
+        let d = &dir.path;
+        let (txt, mp3) = (d.join("m.txt"), d.join("m.mp3"));
+        std::fs::write(&txt, "x").unwrap();
+        std::fs::write(&mp3, "x").unwrap();
+        let mut m = meta("2026-12-01T10:00:00", "Ana");
+        m.song_txt = txt.clone();
+        m.mix = Some(FileMark::of(&mp3).unwrap());
+        let r = save(d, m, write(1)).unwrap();
+        assert_eq!(r.problem(), None);
+        std::fs::write(&mp3, "mudou").unwrap();
+        assert_eq!(r.meta.mix.as_ref().unwrap().check(), FileState::Changed);
+        std::fs::remove_file(&mp3).unwrap();
+        assert_eq!(r.problem(), Some(Problem::MusicMissing));
+        std::fs::remove_file(&txt).unwrap();
+        assert_eq!(r.problem(), Some(Problem::SongMissing));
+        std::fs::remove_file(&r.flac).unwrap();
+        assert_eq!(r.problem(), Some(Problem::VoiceMissing));
+    }
+}

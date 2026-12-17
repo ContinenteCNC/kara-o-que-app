@@ -3,6 +3,7 @@
 mod analyze;
 mod args;
 mod audio;
+mod data;
 
 use args::Args;
 use std::process::ExitCode;
@@ -26,6 +27,15 @@ const USAGE: &str = "uso: koq COMANDO [opções]
   fx ARQ --wav SAIDA [--gain DB] [--reverb N] [--room sala|palco|igreja] [--comp N]
         [--low N] [--mid N] [--high N] [--no-low-cut]
                                  voz com efeitos
+  import [--from PASTA]          copia os dados do Karaokê 1.x (pode repetir)
+  history [TXT] [--user NOME]    sessões cantadas
+  top TXT                        recordes de uma música
+  recordings [--user NOME]       gravações, inclusive as do 1.x
+  record TXT [--user NOME] [--from S] [--seconds N] [--volume 0..1] [--hardware-ms N]
+         [--dir PASTA] [--wav ARQ]
+                                 toca a música e grava o microfone
+  resave JSON --dir PASTA        abre uma gravação e salva outra igual
+dados: --data PASTA (padrão: %APPDATA%\\Kara-o-que)
 dispositivos: --in NOME  --out NOME (parte do nome)  --buffer AMOSTRAS (saída)
               --loopback = ouve a própria saída em vez do microfone";
 
@@ -80,6 +90,21 @@ fn run() -> Result<(), String> {
             "high",
             "no-low-cut",
         ])?),
+        "import" => data::import(&args(&["from", "data"])?),
+        "history" => data::history(&args(&["user", "data"])?),
+        "top" => data::top(&args(&["data"])?),
+        "recordings" => data::list(&args(&["user", "data"])?),
+        "record" => data::record(&args(&[
+            "user",
+            "from",
+            "seconds",
+            "volume",
+            "hardware-ms",
+            "dir",
+            "wav",
+            "data",
+        ])?),
+        "resave" => data::resave(&args(&["dir"])?),
         _ => Err(USAGE.into()),
     }
 }

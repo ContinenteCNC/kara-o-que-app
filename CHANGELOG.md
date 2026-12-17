@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.4.0 (2026-12-17)
+
+- Dados (`koq-store`), ainda sem interface: banco com as mesmas tabelas do 1.x, `config.json` com as mesmas
+  chaves, gravações em FLAC + JSON no mesmo formato e limite de espaço que só apaga as gravações novas.
+- Importação do Karaokê 1.x por cópia, que pode ser repetida sem duplicar e não altera nada do 1.x.
+- Comandos `koq import`, `history`, `top`, `recordings`, `record` e `resave`.
+- `scripts/compare_data.py` confere tudo contra o Python numa cópia dos dados do PC.
+
 ## 0.3.0 (2026-12-17)
 
 - Núcleo (`koq-core`), ainda sem interface: leitura do `.txt` do UltraStar, detector YIN e curva de

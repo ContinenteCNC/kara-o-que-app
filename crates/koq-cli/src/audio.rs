@@ -28,7 +28,7 @@ pub fn list() -> Res {
     Ok(())
 }
 
-fn start(args: &Args) -> Result<(Engine, MicWorker), String> {
+pub fn start(args: &Args) -> Result<(Engine, MicWorker), String> {
     let opts = Options {
         input: args.get("in"),
         output: args.get("out"),
@@ -42,7 +42,7 @@ fn start(args: &Args) -> Result<(Engine, MicWorker), String> {
 }
 
 /// Entrega o microfone a `sink` até `done` ou `limit`.
-fn pump(
+pub fn pump(
     engine: &Engine,
     worker: &mut MicWorker,
     limit: Duration,
@@ -63,7 +63,7 @@ fn pump(
     Ok(())
 }
 
-fn report(engine: &Engine, worker: &MicWorker) {
+pub fn report(engine: &Engine, worker: &MicWorker) {
     let t = &engine.timing;
     let (buffer, block) = engine.control.output.buffer();
     let (out_ms, in_ms) = t.reported_ms();
@@ -99,7 +99,7 @@ fn report(engine: &Engine, worker: &MicWorker) {
     }
 }
 
-fn temp_wav(args: &Args) -> PathBuf {
+pub fn temp_wav(args: &Args) -> PathBuf {
     args.get("wav").map_or_else(
         || std::env::temp_dir().join(format!("koq-{}.wav", std::process::id())),
         PathBuf::from,
@@ -140,7 +140,7 @@ pub fn latency(args: &Args) -> Res {
     if let Some(e) = failed {
         return Err(text(e));
     }
-    let heard = rec.finish(frames as usize).map_err(text)?;
+    let heard = rec.finish(frames as usize, 1.0).map_err(text)?.voice;
     if !args.has("wav") {
         let _ = std::fs::remove_file(&wav);
     }
