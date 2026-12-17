@@ -1200,4 +1200,12 @@ class TextsEn extends Texts {
 
   @override
   String get diagNoStalls => 'No screen freezes';
+
+  @override
+  String diagPeak(String db) {
+    return 'Peak in this song: $db dB (0 = clips)';
+  }
+
+  @override
+  String get diagClipped => 'Clipped: lower the microphone gain';
 }

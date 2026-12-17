@@ -2800,6 +2800,8 @@ impl SseDecode for crate::api::stage::AudioStatus {
         let mut var_delayMs = <f64>::sse_decode(deserializer);
         let mut var_outFaults = <u32>::sse_decode(deserializer);
         let mut var_micFaults = <u32>::sse_decode(deserializer);
+        let mut var_micPeakDb = <f64>::sse_decode(deserializer);
+        let mut var_clipped = <u32>::sse_decode(deserializer);
         return crate::api::stage::AudioStatus {
             in_rate: var_inRate,
             out_rate: var_outRate,
@@ -2808,6 +2810,8 @@ impl SseDecode for crate::api::stage::AudioStatus {
             delay_ms: var_delayMs,
             out_faults: var_outFaults,
             mic_faults: var_micFaults,
+            mic_peak_db: var_micPeakDb,
+            clipped: var_clipped,
         };
     }
 }
@@ -3894,6 +3898,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::AudioStatus {
             self.delay_ms.into_into_dart().into_dart(),
             self.out_faults.into_into_dart().into_dart(),
             self.mic_faults.into_into_dart().into_dart(),
+            self.mic_peak_db.into_into_dart().into_dart(),
+            self.clipped.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -4673,6 +4679,8 @@ impl SseEncode for crate::api::stage::AudioStatus {
         <f64>::sse_encode(self.delay_ms, serializer);
         <u32>::sse_encode(self.out_faults, serializer);
         <u32>::sse_encode(self.mic_faults, serializer);
+        <f64>::sse_encode(self.mic_peak_db, serializer);
+        <u32>::sse_encode(self.clipped, serializer);
     }
 }
 

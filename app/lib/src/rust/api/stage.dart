@@ -75,6 +75,10 @@ class AudioStatus {
   final int outFaults;
   final int micFaults;
 
+  /// Maior nível do microfone nesta música (dB, 0 = máximo) e amostras que estouraram.
+  final double micPeakDb;
+  final int clipped;
+
   const AudioStatus({
     required this.inRate,
     required this.outRate,
@@ -83,6 +87,8 @@ class AudioStatus {
     required this.delayMs,
     required this.outFaults,
     required this.micFaults,
+    required this.micPeakDb,
+    required this.clipped,
   });
 
   @override
@@ -93,7 +99,9 @@ class AudioStatus {
       outMs.hashCode ^
       delayMs.hashCode ^
       outFaults.hashCode ^
-      micFaults.hashCode;
+      micFaults.hashCode ^
+      micPeakDb.hashCode ^
+      clipped.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -106,7 +114,9 @@ class AudioStatus {
           outMs == other.outMs &&
           delayMs == other.delayMs &&
           outFaults == other.outFaults &&
-          micFaults == other.micFaults;
+          micFaults == other.micFaults &&
+          micPeakDb == other.micPeakDb &&
+          clipped == other.clipped;
 }
 
 /// Um retrato do canto, para desenhar um quadro.

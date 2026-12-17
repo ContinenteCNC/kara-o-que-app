@@ -230,6 +230,7 @@ impl Running {
 
     pub fn audio_status(&self) -> AudioStatus {
         let o = &self.opened;
+        let (mic_peak_db, clipped) = lock(&o.view).live.peak();
         let (timing, faults) = &*lock(&o.health);
         let (out_ms, in_ms) = timing.reported_ms();
         let count = |f| faults.count(f) as u32;
@@ -241,6 +242,8 @@ impl Running {
             delay_ms: o.delay_ms,
             out_faults: count(Fault::OutputUnderrun),
             mic_faults: count(Fault::MicDeviceGap) + count(Fault::MicOverrun),
+            mic_peak_db,
+            clipped,
         }
     }
 
@@ -290,13 +293,15 @@ impl Running {
         let shown = stalls.iter().take(50);
         let shown: Vec<String> = shown.map(|(t, ms)| format!("{t:.1}s={ms:.0}ms")).collect();
         let line = format!(
-            "{} {} | tela: {} [{}] | falhas: saída {}, microfone {}\n",
+            "{} {} | tela: {} [{}] | falhas: saída {}, microfone {} | pico {:.0} dB, {} estouradas\n",
             self.started,
             self.opened.tag("TITLE"),
             stalls.len(),
             shown.join(" "),
             s.out_faults,
-            s.mic_faults
+            s.mic_faults,
+            s.mic_peak_db,
+            s.clipped
         );
         let Ok(path) = data().map(|d| d.dir.join("travadas.log")) else {
             return;

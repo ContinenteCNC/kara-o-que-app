@@ -1199,4 +1199,12 @@ class TextsPt extends Texts {
 
   @override
   String get diagNoStalls => 'Nenhuma travada da tela';
+
+  @override
+  String diagPeak(String db) {
+    return 'Pico nesta música: $db dB (0 = estoura)';
+  }
+
+  @override
+  String get diagClipped => 'Estourou: diminua o ganho do microfone';
 }

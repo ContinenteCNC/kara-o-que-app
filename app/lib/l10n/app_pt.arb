@@ -693,5 +693,14 @@
         "type": "String"
       }
     }
+  },
+  "diagPeak": "Pico nesta música: {db} dB (0 = estoura)",
+  "diagClipped": "Estourou: diminua o ganho do microfone",
+  "@diagPeak": {
+    "placeholders": {
+      "db": {
+        "type": "String"
+      }
+    }
   }
 }

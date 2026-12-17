@@ -2223,6 +2223,18 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Nenhuma travada da tela'**
   String get diagNoStalls;
+
+  /// No description provided for @diagPeak.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pico nesta música: {db} dB (0 = estoura)'**
+  String diagPeak(String db);
+
+  /// No description provided for @diagClipped.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estourou: diminua o ganho do microfone'**
+  String get diagClipped;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

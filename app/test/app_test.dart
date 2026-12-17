@@ -442,6 +442,8 @@ class _Stage extends Fake implements Stage {
     delayMs: 70,
     outFaults: 0,
     micFaults: 2,
+    micPeakDb: -8,
+    clipped: 0,
   );
 
   @override
@@ -725,6 +727,7 @@ void main() {
     expect(find.text('Periodicidade'), findsNWidgets(2));
     expect(find.text('220 Hz · A3'), findsOneWidget);
     expect(find.text('Com tom'), findsOneWidget);
+    expect(find.text('Pico nesta música: -8 dB (0 = estoura)'), findsOneWidget);
     expect(find.text('Falhas: 0 na saída, 2 no microfone'), findsOneWidget);
     final before = rust.stage.stalls.length;
     await tester.pump(const Duration(milliseconds: 250));

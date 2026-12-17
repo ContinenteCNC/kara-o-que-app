@@ -354,5 +354,7 @@
   "diagFaults": "Dropouts: {output} in the output, {mic} in the microphone",
   "diagNoFaults": "No audio dropouts",
   "diagStalls": "Screen freezes (over 0.1 s): {count}",
-  "diagNoStalls": "No screen freezes"
+  "diagNoStalls": "No screen freezes",
+  "diagPeak": "Peak in this song: {db} dB (0 = clips)",
+  "diagClipped": "Clipped: lower the microphone gain"
 }

@@ -44,6 +44,9 @@ pub struct Point {
     pub hit: bool,
 }
 
+/// Daqui para cima a amostra está no máximo da escala: o som foi cortado.
+const FULL: f32 = 0.999;
+
 pub struct Live {
     pub scorer: Scorer,
     settings: Settings,
@@ -62,6 +65,8 @@ pub struct Live {
     level: f64,
     /// Última análise: aperiodicidade (`NaN` = o volume barrou) e frequência.
     heard: (f64, Option<f64>),
+    /// Maior amostra desde o começo da música (0 a 1) e quantas chegaram ao máximo da escala.
+    peak: (f32, u32),
     jumps: u32,
     /// Soma do |desvio| nos quadros acertados e quantos foram.
     deviation: (f64, u32),
@@ -87,6 +92,7 @@ impl Live {
             restarting: false,
             level: 0.0,
             heard: (f64::NAN, None),
+            peak: (0.0, 0),
             jumps: 0,
             deviation: (0.0, 0),
         }
@@ -106,6 +112,8 @@ impl Live {
             self.restarting = false;
         }
         for (k, s) in b.samples.iter().enumerate() {
+            self.peak.0 = self.peak.0.max(s.abs());
+            self.peak.1 += u32::from(s.abs() >= FULL);
             self.window.pop_front();
             self.window.push_back(f64::from(*s));
             self.left -= 1;
@@ -160,6 +168,7 @@ impl Live {
         self.points.clear();
         self.last = None;
         self.restarting = true;
+        self.peak = (0.0, 0);
         self.jumps = 0;
         self.deviation = (0.0, 0);
     }
@@ -190,6 +199,11 @@ impl Live {
     /// Volume do microfone agora, em dB (0 = máximo).
     pub fn level_db(&self) -> f64 {
         20.0 * self.level.max(1e-6).log10()
+    }
+
+    /// Pico do microfone desde o começo da música (dB) e quantas amostras estouraram.
+    pub fn peak(&self) -> (f64, u32) {
+        (20.0 * f64::from(self.peak.0).max(1e-6).log10(), self.peak.1)
     }
 
     /// Aperiodicidade (`NaN` = o volume barrou) e frequência de agora.

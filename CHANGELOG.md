@@ -2,6 +2,7 @@
 
 ## 0.6.2 (2026-12-17)
 
+- O diagnóstico mostra o pico do microfone na música e avisa se ele estourou.
 - O diagnóstico conta as travadas da tela (mais de 0,1 s sem quadro novo durante a música), e cada música aberta deixa
   uma linha em `travadas.log`, na pasta de dados, com as travadas e as falhas de áudio.
 

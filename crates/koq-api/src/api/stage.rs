@@ -91,6 +91,9 @@ pub struct AudioStatus {
     /// Vezes em que faltou áudio na saída, e em que se perdeu voz do microfone.
     pub out_faults: u32,
     pub mic_faults: u32,
+    /// Maior nível do microfone nesta música (dB, 0 = máximo) e amostras que estouraram.
+    pub mic_peak_db: f64,
+    pub clipped: u32,
 }
 
 /// Um retrato do canto, para desenhar um quadro.

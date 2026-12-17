@@ -2343,8 +2343,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   AudioStatus dco_decode_audio_status(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return AudioStatus(
       inRate: dco_decode_u_32(arr[0]),
       outRate: dco_decode_u_32(arr[1]),
@@ -2353,6 +2353,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       delayMs: dco_decode_f_64(arr[4]),
       outFaults: dco_decode_u_32(arr[5]),
       micFaults: dco_decode_u_32(arr[6]),
+      micPeakDb: dco_decode_f_64(arr[7]),
+      clipped: dco_decode_u_32(arr[8]),
     );
   }
 
@@ -3115,6 +3117,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_delayMs = sse_decode_f_64(deserializer);
     var var_outFaults = sse_decode_u_32(deserializer);
     var var_micFaults = sse_decode_u_32(deserializer);
+    var var_micPeakDb = sse_decode_f_64(deserializer);
+    var var_clipped = sse_decode_u_32(deserializer);
     return AudioStatus(
       inRate: var_inRate,
       outRate: var_outRate,
@@ -3123,6 +3127,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       delayMs: var_delayMs,
       outFaults: var_outFaults,
       micFaults: var_micFaults,
+      micPeakDb: var_micPeakDb,
+      clipped: var_clipped,
     );
   }
 
@@ -4086,6 +4092,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_f_64(self.delayMs, serializer);
     sse_encode_u_32(self.outFaults, serializer);
     sse_encode_u_32(self.micFaults, serializer);
+    sse_encode_f_64(self.micPeakDb, serializer);
+    sse_encode_u_32(self.clipped, serializer);
   }
 
   @protected

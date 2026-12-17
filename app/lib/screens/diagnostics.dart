@@ -97,6 +97,12 @@ class _DiagnosticsState extends State<Diagnostics> {
             threshold: song.threshold,
             voiced: voiced ?? tr.diagVoice,
           ),
+          _text(
+            s.clipped > 0
+                ? tr.diagClipped
+                : tr.diagPeak('${s.micPeakDb.round()}'),
+            color: s.clipped > 0 ? Palco.bad : Palco.secondary,
+          ),
           const SizedBox(height: 6),
           if (o == null)
             _text(song.hasVocal ? tr.diagAnalyzing : tr.diagNoOriginal)
