@@ -1,5 +1,6 @@
 //! `koq`: medições e testes sem abrir a interface.
 
+mod analyze;
 mod args;
 mod audio;
 
@@ -16,6 +17,15 @@ const USAGE: &str = "uso: koq COMANDO [opções]
   play ARQ [--seconds N]         toca um arquivo
   decode ARQ --wav SAIDA         grava o que foi decodificado, a 48 kHz
   sim      [--minutes 30]        retorno ao vivo em placas simuladas, contra o do Open Karaoke
+  song TXT [--csv ARQ]           notas de uma música do UltraStar
+  curve ARQ [--gate F] [--yin F] [--csv ARQ]
+                                 curva de afinação de uma voz
+  score TXT --voice ARQ [--tone N] [--delay MS] [--latency MS] [--segments A-B,...]
+        [--gate-db N] [--yin F] [--exact-octave] [--csv ARQ]
+                                 nota de uma gravação
+  fx ARQ --wav SAIDA [--gain DB] [--reverb N] [--room sala|palco|igreja] [--comp N]
+        [--low N] [--mid N] [--high N] [--no-low-cut]
+                                 voz com efeitos
 dispositivos: --in NOME  --out NOME (parte do nome)  --buffer AMOSTRAS (saída)
               --loopback = ouve a própria saída em vez do microfone";
 
@@ -46,6 +56,30 @@ fn run() -> Result<(), String> {
         "play" => audio::play(&args(&["seconds"])?),
         "decode" => audio::decode(&args(&["wav"])?),
         "sim" => audio::sim(&args(&["minutes"])?),
+        "song" => analyze::song(&args(&["csv"])?),
+        "curve" => analyze::curve(&args(&["gate", "yin", "csv"])?),
+        "score" => analyze::score(&args(&[
+            "voice",
+            "tone",
+            "delay",
+            "latency",
+            "segments",
+            "gate-db",
+            "yin",
+            "exact-octave",
+            "csv",
+        ])?),
+        "fx" => analyze::effects(&args(&[
+            "wav",
+            "gain",
+            "reverb",
+            "room",
+            "comp",
+            "low",
+            "mid",
+            "high",
+            "no-low-cut",
+        ])?),
         _ => Err(USAGE.into()),
     }
 }

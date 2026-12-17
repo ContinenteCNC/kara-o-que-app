@@ -19,7 +19,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - **Nenhuma música no repositório**, nem `.txt` do UltraStar nem áudio. O repositório é público. Testes
   usam arquivos sintéticos. O `.gitignore` barra essas extensões: não usar `git add -f`.
 - Commits com o e-mail noreply do GitHub (já configurado neste clone).
-- **koq-core sem E/S**: nada de arquivo, dispositivo, rede ou relógio, e nenhuma dependência de outra crate.
+- **koq-core sem E/S**: nada de arquivo, dispositivo, rede ou relógio, e nenhuma dependência de outra crate nossa
+  (de fora, só `realfft`).
 - **Dependências só para baixo**: koq-api usa as outras; nenhuma usa koq-api. O Flutter nunca vê cpal,
   SQLite nem caminhos do Windows.
 - **Callbacks de áudio**: sem alocar, sem trava, sem arquivo, sem log, sem chamar o Dart. Parâmetros por
@@ -56,8 +57,24 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   adianta ~0,5 ms por segundo (~110 ms em 220 s; confirmado com mp3 sintético). Importa na etapa 2
   (nota, #GAP) e na 3 (gravações antigas foram alinhadas com a música do pygame).
 
+## Núcleo: decisões e medidas (2026-12-17)
+- `python scripts/compare_python.py ../karaoke-project` (antes, `cargo build --release -p koq-cli`; `--quick` =
+  3 gravações): rodar ao mexer no koq-core. Só lê as gravações. Resultado na 0.3.0: 22 `.txt` iguais; nas 13
+  gravações, 100% dos pontos da curva (maior diferença 0,000001 semitom) e a mesma nota; efeitos -125 dB ou menos.
+- Vocal original em mp3, cada programa com o seu decodificador, a 48 kHz: 99,94-99,97% da curva igual (2 músicas).
+  O Python analisa na taxa do mixer: comparar sempre na mesma taxa (a 44,1 kHz o passo da curva é outro).
+- Analisar 3 min de voz: 0,8 s (Python 4 s). Bloco de 512 dos efeitos: 0,25 ms em média, pior 5,8 ms numa
+  thread comum (tem 10,7 ms).
+- A nota recalculada fica a até 5% da salva ao vivo (outros instantes de quadro), menos numa gravação com a saída
+  no SYNCO (1066 contra 1190), que bate se a voz for adiantada ~35 ms. Causa não confirmada: olhar na etapa 4,
+  com o microfone ao vivo.
+- No JSON do Python, `segments` é [posição, DURAÇÃO], em amostras.
+- O reverb usa o mesmo ruído do numpy (PCG64, semente 7), para soar igual: não trocar o gerador.
+- Ajustes dos efeitos: `Update::new` (lento) fora da thread de áudio, `VoiceFx::apply` nela, e o `Retired` volta
+  para ser liberado fora.
+
 ## Comandos
-- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`)
+- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`, `song`, `curve`, `score`, `fx`)
 - `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo fmt --all`
 - Depois de mudar `crates/koq-api/src/api`: `flutter_rust_bridge_codegen generate` em `app/`.
 - `flutter test` e `flutter build windows` em `app/`.

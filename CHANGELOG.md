@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.3.0 (2026-12-17)
+
+- Núcleo (`koq-core`), ainda sem interface: leitura do `.txt` do UltraStar, detector YIN e curva de
+  afinação, pontuação (pulos, recomeço, volta automática, tom, oitava) e efeitos da voz (equalizador,
+  compressor, ganho com limitador, reverb), todos com a mesma conta do Python.
+- Comandos `koq song`, `curve`, `score` e `fx`.
+- `scripts/compare_python.py` confere tudo contra o programa em Python, nas gravações do PC.
+
 ## 0.2.3 (2026-12-16)
 
 - `koq stress --monitor-gain 0..1`: volume do retorno ao vivo, para testar com o fone perto do microfone.

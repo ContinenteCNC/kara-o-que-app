@@ -3,6 +3,13 @@
 //! Sem arquivo, dispositivo, rede ou relógio, e sem depender das outras crates.
 #![forbid(unsafe_code)]
 
+pub mod conv;
+pub mod fx;
+pub mod noise;
+pub mod pitch;
+pub mod score;
+pub mod ultrastar;
+
 /// Versão do programa, única para todo o workspace.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 

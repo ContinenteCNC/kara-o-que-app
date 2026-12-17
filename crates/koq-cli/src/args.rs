@@ -3,7 +3,7 @@
 pub struct Args(Vec<String>);
 
 /// Opções sem valor; as outras sempre pedem um.
-const FLAGS: [&str; 2] = ["loopback", "no-monitor"];
+const FLAGS: [&str; 4] = ["loopback", "no-monitor", "exact-octave", "no-low-cut"];
 
 impl Args {
     /// Recusa opção que não existe no comando, para um erro de digitação não virar medida errada.
