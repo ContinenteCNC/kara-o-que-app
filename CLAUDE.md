@@ -46,8 +46,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   Maior intervalo entre chamadas 16,2 ms (normal 10).
 - SYNCO G2 PRO -> line-out (2026-12-16): ida e volta 66,6 ms estável; 30 min com 8 threads: no carregador e
   com retorno ao vivo, música 0 falhas mas 5 saltos do mic avisados pelo Windows e 3 faltas no retorno;
-  só na bateria e sem retorno, 0 falhas com carga e 0 sem carga. Suspeito: o carregador (não isolado:
-  o retorno também mudou). Escuta de 3 min sem estalo nem picote. Bruno: latência fica para depois, o
+  só na bateria, 0 falhas em 3 testes de 30 min (com carga; sem carga; com carga e retorno a 10%, folga
+  sempre em 13 ms). Causa muito provável: o carregador. Testar o SYNCO sempre fora dele. Escuta de 3 min sem estalo nem picote. Bruno: latência fica para depois, o
   SYNCO é só para testes; testes de escuta com Silverchair, não Linkin Park (alto demais).
 - Open Karaoke, simulado com as chamadas tremendo só ±0,2 ms e blocos de 480: ~2000 estalos em 30 min,
   em rajadas, quando as chamadas do mic e da saída coincidem. O nosso: zero. Falta ouvir no PC real.

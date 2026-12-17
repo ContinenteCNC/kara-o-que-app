@@ -11,7 +11,7 @@ const USAGE: &str = "uso: koq COMANDO [opções]
   devices                        lista microfones e saídas
   latency  [--seconds N] [--warmup N] [--wav ARQ]
                                  ida e volta: encoste o fone no microfone
-  stress   [--minutes 30] [--load N] [--with \"COMANDO\"] [--music ARQ] [--no-monitor] [--wav ARQ]
+  stress   [--minutes 30] [--load N] [--with \"COMANDO\"] [--music ARQ] [--no-monitor] [--monitor-gain 0..1] [--wav ARQ]
                                  motor inteiro com N threads ocupando o processador
   play ARQ [--seconds N]         toca um arquivo
   decode ARQ --wav SAIDA         grava o que foi decodificado, a 48 kHz
@@ -40,6 +40,7 @@ fn run() -> Result<(), String> {
             "with",
             "music",
             "no-monitor",
+            "monitor-gain",
             "wav",
         ])?),
         "play" => audio::play(&args(&["seconds"])?),

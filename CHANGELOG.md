@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.2.3 (2026-12-16)
+
+- `koq stress --monitor-gain 0..1`: volume do retorno ao vivo, para testar com o fone perto do microfone.
+
 ## 0.2.2 (2026-12-16)
 
 - `koq latency` e `stress` mostram, em cada salto do microfone avisado pelo Windows, quantos ms faltam e o

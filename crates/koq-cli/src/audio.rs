@@ -288,7 +288,12 @@ pub fn stress(args: &Args) -> Res {
     }));
     engine.control.send(Command::Play);
     // No laço o retorno realimentaria: roda com volume zero, só para contar as falhas.
-    let gain = if loopback { 0.0 } else { 1.0 };
+    // Com o fone perto do microfone, volume baixo evita a microfonia sem mudar o caminho medido.
+    let gain = match args.number("monitor-gain")? {
+        _ if loopback => 0.0,
+        Some(g) if !(0.0..=1.0).contains(&g) => return Err("--monitor-gain vai de 0 a 1".into()),
+        g => g.unwrap_or(1.0) as f32,
+    };
     engine.control.monitor.set(!args.has("no-monitor"), gain);
     let stop = Arc::new(AtomicBool::new(false));
     let burners: Vec<_> = (0..threads)
