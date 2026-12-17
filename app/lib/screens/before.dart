@@ -1,0 +1,462 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../home.dart';
+import '../rows.dart';
+import '../src/rust/api/recordings.dart' show busyProgress, cancelBusy;
+import '../texts.dart';
+import '../theme.dart';
+import '../widgets.dart';
+
+class BeforeScreen extends StatefulWidget {
+  const BeforeScreen({
+    super.key,
+    required this.open,
+    required this.onSing,
+    required this.onRetry,
+    required this.onBack,
+  });
+
+  final OpenSong open;
+  final VoidCallback onSing;
+  final VoidCallback onRetry;
+  final VoidCallback onBack;
+
+  @override
+  State<BeforeScreen> createState() => _BeforeScreenState();
+}
+
+class _BeforeScreenState extends State<BeforeScreen> {
+  late final Timer _timer;
+  double _levelDb = -120;
+
+  /// O tom escolhido já está pronto no disco.
+  bool _toneReady = true;
+
+  void _tone(int by) {
+    final open = widget.open;
+    if (open.preparing || !(open.view?.canChangeTone ?? false)) return;
+    _setTone((open.tone + by).clamp(-6, 6).toInt());
+  }
+
+  Future<void> _setTone(int tone) async {
+    final open = widget.open;
+    setState(() => open.tone = tone);
+    final ready = await open.stage!.toneReady(tone: tone);
+    if (mounted && open.tone == tone) setState(() => _toneReady = ready);
+  }
+
+  @override
+  void didUpdateWidget(BeforeScreen old) {
+    super.didUpdateWidget(old);
+    final open = widget.open;
+    // A música acabou de abrir no tom lembrado.
+    if (open.view != null && !_asked) {
+      _asked = true;
+      _setTone(open.tone);
+    }
+  }
+
+  bool _asked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      final stage = widget.open.stage;
+      if (stage == null) return;
+      setState(() => _levelDb = stage.frame(before: 0, after: 0).levelDb);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  void _toggleRecord() {
+    if (widget.open.view == null) return;
+    setState(() => widget.open.record = !widget.open.record);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final open = widget.open;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyG, includeRepeats: false):
+            _toggleRecord,
+        const SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false):
+            widget.open.preparing ? cancelBusy : widget.onBack,
+        for (final key in const [
+          SingleActivator(LogicalKeyboardKey.add),
+          SingleActivator(LogicalKeyboardKey.numpadAdd),
+          SingleActivator(LogicalKeyboardKey.equal),
+          SingleActivator(LogicalKeyboardKey.equal, shift: true),
+        ])
+          key: () => _tone(1),
+        for (final key in const [
+          SingleActivator(LogicalKeyboardKey.minus),
+          SingleActivator(LogicalKeyboardKey.numpadSubtract),
+        ])
+          key: () => _tone(-1),
+      },
+      child: StagePage(
+        keys: [
+          ('Tab', tr.keyNextField),
+          ('← →', tr.keyAdjust),
+          ('+ −', tr.keyTone),
+          ('G', tr.keyRecord),
+          ('Enter', tr.keySing),
+          ('Esc', tr.keyChangeSong),
+        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Steps(3),
+            const SizedBox(height: 22),
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 24,
+                children: [
+                  SizedBox(width: 300, child: _song()),
+                  Expanded(
+                    child: Panel(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 30,
+                        vertical: 26,
+                      ),
+                      child: open.error != null ? _failed() : _options(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _song() {
+    final OpenSong(:card, :view, :singer) = widget.open;
+    final bpm = view == null || view.bpm <= 0
+        ? ''
+        : ' · ${view.bpm.round()} BPM';
+    Widget fact(String name, String value, [Color color = Palco.text]) => Row(
+      spacing: 12,
+      children: [
+        Text(name, style: inter(13, color: Palco.secondary)),
+        Expanded(
+          child: Text(
+            value,
+            textAlign: TextAlign.right,
+            overflow: TextOverflow.ellipsis,
+            style: inter(13, color: color),
+          ),
+        ),
+      ],
+    );
+    final best = view?.best;
+    return Panel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Flexible(
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF2A3558), Palco.surface],
+                  ),
+                ),
+                child: const Icon(
+                  Icons.music_note_rounded,
+                  size: 72,
+                  color: Color(0xFF3D4A70),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            card.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: sora(26, FontWeight.w800),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${card.artist} · ${clock(view?.seconds ?? card.seconds)}$bpm',
+            style: inter(14, color: Palco.secondary),
+          ),
+          const SizedBox(height: 16),
+          fact(tr.singer, singer.name),
+          const SizedBox(height: 8),
+          fact(
+            tr.yourRecord,
+            best == null ? '–' : points(best),
+            best == null ? Palco.text : Palco.amber,
+          ),
+          const SizedBox(height: 8),
+          fact(tr.goldenNotes, view == null ? '' : '${view.golden}'),
+        ],
+      ),
+    );
+  }
+
+  Widget _failed() {
+    final (title, detail) = problemText(widget.open.error!);
+    return Notice(
+      title,
+      detail: detail,
+      action: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 12,
+        children: [
+          StageButton(tr.changeSong, onPressed: widget.onBack),
+          StageButton(
+            tr.tryAgain,
+            primary: true,
+            autofocus: true,
+            onPressed: widget.onRetry,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _options() {
+    final open = widget.open;
+    final view = open.view;
+    if (view == null) {
+      return Notice(tr.openingSong, busy: true);
+    }
+    if (open.preparing) return _preparing();
+    final delete = view.recordingsToDelete;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(tr.step3, style: sora(22, FontWeight.w700)),
+        const SizedBox(height: 24),
+        // Enter canta de qualquer campo; nos botões, aciona o botão.
+        CallbackShortcuts(
+          bindings: {
+            const SingleActivator(
+              LogicalKeyboardKey.enter,
+              includeRepeats: false,
+            ): widget.onSing,
+          },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  color: Palco.veil(.03),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 2,
+                        children: [
+                          Mnemonic(
+                            tr.recordMyVoice,
+                            letter: 'G',
+                            style: inter(14, weight: FontWeight.w600),
+                          ),
+                          Text(
+                            open.record && delete > 0
+                                ? tr.recordLimit(
+                                    points(view.recordingsMaxMb.round()),
+                                    '$delete',
+                                  )
+                                : tr.recordHint,
+                            style: inter(
+                              12,
+                              color: open.record && delete > 0
+                                  ? Palco.amber
+                                  : Palco.secondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Switch(
+                      value: open.record,
+                      activeTrackColor: Palco.coral,
+                      onChanged: (_) => _toggleRecord(),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              ChoiceRow<int>(
+                tr.tone,
+                hint: !view.canChangeTone
+                    ? tr.toneNoTool
+                    : (_toneReady ? tr.toneHint : tr.toneSlow),
+                hintColor: view.canChangeTone && !_toneReady
+                    ? Palco.amber
+                    : null,
+                options: [
+                  for (
+                    var n = view.canChangeTone ? -6 : 0;
+                    n <= (view.canChangeTone ? 6 : 0);
+                    n++
+                  )
+                    (
+                      n,
+                      n == 0
+                          ? tr.toneOriginal
+                          : n.abs() == 1
+                          ? tr.toneValueOne(signed(n))
+                          : tr.toneValue(signed(n)),
+                    ),
+                ],
+                value: open.tone,
+                onEnter: widget.onSing,
+                onChanged: _setTone,
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'VOLUMES',
+                style: inter(
+                  12,
+                  weight: FontWeight.w600,
+                  color: Palco.secondary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              _volume(tr.music, null, open.music, (v) => open.music = v),
+              _volume(
+                tr.originalVoice,
+                view.hasVocal ? tr.guideHint : tr.noVocal,
+                open.vocal,
+                view.hasVocal ? (v) => open.vocal = v : null,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        _device(Icons.mic_none_rounded, view.microphone, LevelBars(_levelDb)),
+        const SizedBox(height: 8),
+        _device(Icons.headphones_rounded, view.output, null),
+        if (view.fallback) ...[
+          const SizedBox(height: 8),
+          Text(tr.deviceFallback, style: inter(13, color: Palco.amber)),
+        ],
+        const Spacer(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          spacing: 12,
+          children: [
+            StageButton(
+              tr.changeSong,
+              icon: Icons.chevron_left_rounded,
+              onPressed: widget.onBack,
+            ),
+            StageButton(
+              tr.sectionSing,
+              icon: Icons.play_arrow_rounded,
+              primary: true,
+              autofocus: true,
+              onPressed: widget.onSing,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _preparing() => Focus(
+    autofocus: true,
+    child: Notice(
+      tr.preparingTone(signed(widget.open.tone)),
+      action: SizedBox(
+        width: 420,
+        child: Column(
+          spacing: 20,
+          children: [
+            LinearProgressIndicator(
+              value: busyProgress(),
+              minHeight: 10,
+              borderRadius: BorderRadius.circular(5),
+              color: Palco.turquoise,
+              backgroundColor: Palco.veil(.06),
+            ),
+            StageButton(tr.cancel, onPressed: cancelBusy),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _volume(
+    String name,
+    String? hint,
+    double value,
+    void Function(double)? onChanged,
+  ) => Row(
+    children: [
+      SizedBox(
+        width: 230,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 2,
+          children: [
+            Text(name, style: inter(14, weight: FontWeight.w600)),
+            if (hint != null)
+              Text(hint, style: inter(12, color: Palco.secondary)),
+          ],
+        ),
+      ),
+      Expanded(
+        child: Slider(
+          value: value,
+          divisions: 20,
+          onChanged: onChanged == null
+              ? null
+              : (v) => setState(() => onChanged(v)),
+        ),
+      ),
+      SizedBox(
+        width: 56,
+        child: Text(
+          percent(value),
+          textAlign: TextAlign.right,
+          style: inter(14, color: Palco.secondary),
+        ),
+      ),
+    ],
+  );
+
+  Widget _device(IconData icon, String name, Widget? trailing) => Row(
+    spacing: 10,
+    children: [
+      Icon(icon, size: 18, color: Palco.secondary),
+      Flexible(
+        child: Text(
+          name,
+          overflow: TextOverflow.ellipsis,
+          style: inter(13, color: Palco.secondary),
+        ),
+      ),
+      ?trailing,
+    ],
+  );
+}

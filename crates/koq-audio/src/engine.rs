@@ -151,6 +151,13 @@ pub struct Engine {
     _output: cpal::Stream,
 }
 
+impl Engine {
+    /// Agora (s), no relógio dos instantes que a placa informa.
+    pub fn now_s(&self) -> f64 {
+        self._output.now().as_nanos() as f64 * 1e-9
+    }
+}
+
 fn name(d: &Device) -> String {
     d.description()
         .map_or_else(|_| "?".into(), |d| d.name().to_owned())
@@ -178,14 +185,32 @@ fn find(mut all: impl Iterator<Item = Device>, part: &str) -> Option<Device> {
     all.find(|d| name(d).to_lowercase().contains(&part))
 }
 
-/// Abre os dois streams e começa a tocar silêncio. O [`MicWorker`] deve rodar numa thread própria.
-pub fn open(opts: &Options) -> Result<(Engine, MicWorker), AudioError> {
+/// Nomes dos microfones e das saídas ligados agora.
+pub fn device_names() -> Result<(Vec<String>, Vec<String>), AudioError> {
     let host = cpal::default_host();
-    let out_dev = match &opts.output {
+    let inputs = host.input_devices()?.map(|d| name(&d)).collect();
+    let outputs = host.output_devices()?.map(|d| name(&d)).collect();
+    Ok((inputs, outputs))
+}
+
+/// Saída com esse nome (ou a padrão), o nome dela e a taxa a usar. O próprio WASAPI converte desta
+/// para a da placa.
+pub(crate) fn output_device(part: Option<&str>) -> Result<(Device, String, u32), AudioError> {
+    let host = cpal::default_host();
+    let device = match part {
         Some(n) => find(host.output_devices()?, n),
         None => host.default_output_device(),
     }
-    .ok_or_else(|| AudioError::NoOutput(opts.output.clone()))?;
+    .ok_or_else(|| AudioError::NoOutput(part.map(Into::into)))?;
+    let rate = device.default_output_config()?.sample_rate().min(MAX_RATE);
+    let name = name(&device);
+    Ok((device, name, rate))
+}
+
+/// Abre os dois streams e começa a tocar silêncio. O [`MicWorker`] deve rodar numa thread própria.
+pub fn open(opts: &Options) -> Result<(Engine, MicWorker), AudioError> {
+    let host = cpal::default_host();
+    let (out_dev, out_name, out_rate) = output_device(opts.output.as_deref())?;
     let in_dev = if opts.loopback {
         out_dev.clone()
     } else {
@@ -205,8 +230,6 @@ pub fn open(opts: &Options) -> Result<(Engine, MicWorker), AudioError> {
     }
     let in_rate = in_cfg.sample_rate();
     let in_channels = usize::from(in_cfg.channels());
-    // Na saída o próprio WASAPI converte da taxa pedida para a da placa.
-    let out_rate = out_dev.default_output_config()?.sample_rate().min(MAX_RATE);
 
     let w = wire(in_rate, out_rate);
     let timing = Arc::new(Timing::default());
@@ -293,7 +316,7 @@ pub fn open(opts: &Options) -> Result<(Engine, MicWorker), AudioError> {
         control: w.control,
         timing,
         in_name: name(&in_dev),
-        out_name: name(&out_dev),
+        out_name,
         in_rate,
         out_rate,
         opened,

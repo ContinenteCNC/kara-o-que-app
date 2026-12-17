@@ -1,0 +1,326 @@
+//! Configurações, dispositivos e calibração do áudio. Cada ajuste é guardado na hora.
+
+use super::recordings::export_folder;
+use super::{AppError, Problem};
+use crate::data::{DELAY_MS, GATE_DB, MAX_MB, data};
+use crate::mic::Mic;
+use koq_core::pitch::THRESHOLD;
+use koq_store::config::Config;
+use koq_store::{recordings, songs};
+use std::path::{Path, PathBuf};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Number {
+    /// Volume mínimo para haver voz (dB).
+    GateDb,
+    /// Rigor da detecção: limiar do YIN.
+    Threshold,
+    /// Compensação de atraso (ms).
+    DelayMs,
+    /// Limite de espaço das gravações novas (MB).
+    MaxMb,
+    /// Volumes ao abrir, de 0 a 1.
+    SingMusic,
+    SingVocal,
+    PlaybackVoice,
+    PlaybackMusic,
+    PlaybackVocal,
+}
+
+impl Number {
+    fn key(self) -> (&'static str, &'static str, f64) {
+        match self {
+            Self::GateDb => ("mic", "gate_db", GATE_DB),
+            Self::Threshold => ("mic", "yin", THRESHOLD),
+            Self::DelayMs => ("mic", "delay_ms", DELAY_MS),
+            Self::MaxMb => ("recordings", "max_mb", MAX_MB),
+            Self::SingMusic => ("start", "sing_instrumental", 1.0),
+            Self::SingVocal => ("start", "sing_vocal", 0.0),
+            Self::PlaybackVoice => ("start", "review_voice", 1.0),
+            Self::PlaybackMusic => ("start", "review_instrumental", 1.0),
+            Self::PlaybackVocal => ("start", "review_vocal", 0.0),
+        }
+    }
+
+    fn read(self, c: &Config) -> f64 {
+        let (section, key, default) = self.key();
+        c.get(section, key).unwrap_or(default)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Toggle {
+    AnyOctave,
+    /// A gravação começa ligada.
+    Record,
+    SameVolume,
+    FullScreen,
+    /// A curva da voz original começa à mostra.
+    ShowOriginal,
+}
+
+impl Toggle {
+    fn key(self) -> (&'static str, &'static str, bool) {
+        match self {
+            Self::AnyOctave => ("score", "fold_octave", true),
+            Self::Record => ("start", "record", false),
+            Self::SameVolume => ("audio", "same_volume", true),
+            Self::FullScreen => ("ui", "fullscreen", false),
+            Self::ShowOriginal => ("start", "show_orig", true),
+        }
+    }
+
+    pub(crate) fn read(self, c: &Config) -> bool {
+        let (section, key, default) = self.key();
+        c.get(section, key).unwrap_or(default)
+    }
+}
+
+/// Textos que podem faltar: aí vale o padrão do sistema.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Choice {
+    Microphone,
+    Output,
+    Language,
+    ExportFolder,
+    RecordingsFolder,
+}
+
+impl Choice {
+    fn key(self) -> (&'static str, &'static str) {
+        match self {
+            Self::Microphone => ("audio", "input"),
+            Self::Output => ("audio", "output"),
+            Self::Language => ("ui", "lang"),
+            Self::ExportFolder => ("export", "dir"),
+            Self::RecordingsFolder => ("recordings", "dir"),
+        }
+    }
+
+    fn read(self, c: &Config) -> Option<String> {
+        let (section, key) = self.key();
+        c.get(section, key)
+    }
+}
+
+pub struct SettingsView {
+    pub gate_db: f64,
+    pub threshold: f64,
+    pub delay_ms: f64,
+    /// Quando a compensação foi medida; `None` = ajustada à mão ou nunca.
+    pub calibrated_at: Option<String>,
+    pub max_mb: f64,
+    pub sing_music: f64,
+    pub sing_vocal: f64,
+    pub playback_voice: f64,
+    pub playback_music: f64,
+    pub playback_vocal: f64,
+    pub any_octave: bool,
+    pub record: bool,
+    pub same_volume: bool,
+    pub full_screen: bool,
+    pub show_original: bool,
+    pub microphone: Option<String>,
+    pub output: Option<String>,
+    pub language: Option<String>,
+    pub export_folder: String,
+    pub recordings_folder: String,
+    /// Espaço usado pelas gravações novas (MB).
+    pub used_mb: f64,
+    pub song_folders: Vec<String>,
+    /// Onde está o UVR, que separa as vozes e muda o tom.
+    pub uvr: Option<String>,
+    pub version: String,
+}
+
+fn shown(path: &Path) -> String {
+    path.to_string_lossy().into_owned()
+}
+
+pub fn settings() -> Result<SettingsView, AppError> {
+    let exports = export_folder()?;
+    let d = data()?;
+    let c = &d.config;
+    let folder = recordings::folder(c, &d.dir);
+    let used: u64 = recordings::list(&[&folder]).iter().map(|r| r.bytes).sum();
+    Ok(SettingsView {
+        gate_db: Number::GateDb.read(c),
+        threshold: Number::Threshold.read(c),
+        delay_ms: Number::DelayMs.read(c),
+        calibrated_at: c.get("mic", "calibrated_at"),
+        max_mb: Number::MaxMb.read(c),
+        sing_music: Number::SingMusic.read(c),
+        sing_vocal: Number::SingVocal.read(c),
+        playback_voice: Number::PlaybackVoice.read(c),
+        playback_music: Number::PlaybackMusic.read(c),
+        playback_vocal: Number::PlaybackVocal.read(c),
+        any_octave: Toggle::AnyOctave.read(c),
+        record: Toggle::Record.read(c),
+        same_volume: Toggle::SameVolume.read(c),
+        full_screen: Toggle::FullScreen.read(c),
+        show_original: Toggle::ShowOriginal.read(c),
+        microphone: Choice::Microphone.read(c),
+        output: Choice::Output.read(c),
+        language: Choice::Language.read(c),
+        export_folder: shown(&exports),
+        recordings_folder: shown(&folder),
+        used_mb: used as f64 / 1_048_576.0,
+        song_folders: songs::folders(c).iter().map(|f| shown(f)).collect(),
+        uvr: koq_platform::uvr_folder(c.get("uvr", "dir")).map(|p| shown(&p)),
+        version: koq_core::VERSION.into(),
+    })
+}
+
+/// Só o que a janela precisa ao abrir.
+pub struct Startup {
+    pub language: Option<String>,
+    pub full_screen: bool,
+}
+
+pub fn startup() -> Result<Startup, AppError> {
+    let c = &data()?.config;
+    Ok(Startup {
+        language: Choice::Language.read(c),
+        full_screen: Toggle::FullScreen.read(c),
+    })
+}
+
+pub fn set_number(which: Number, value: f64) -> Result<(), AppError> {
+    let c = &mut data()?.config;
+    let (section, key, _) = which.key();
+    c.set(section, key, value)?;
+    if which == Number::DelayMs {
+        c.set("mic", "calibrated_at", None::<String>)?;
+    }
+    Ok(())
+}
+
+pub fn set_switch(which: Toggle, on: bool) -> Result<(), AppError> {
+    let (section, key, _) = which.key();
+    Ok(data()?.config.set(section, key, on)?)
+}
+
+/// `None` = voltar ao padrão.
+pub fn set_choice(which: Choice, value: Option<String>) -> Result<(), AppError> {
+    let (section, key) = which.key();
+    let d = &mut *data()?;
+    if which == Choice::RecordingsFolder {
+        // As que já existem continuam na lista, na pasta em que estão.
+        let now = recordings::folder(&d.config, &d.dir);
+        let mut old = recordings::old_folders(&d.config);
+        let next = value.as_ref().map(PathBuf::from);
+        old.retain(|f| Some(f) != next.as_ref());
+        if Some(&now) != next.as_ref() && !old.contains(&now) && now.is_dir() {
+            old.push(now);
+        }
+        d.config.set("recordings", "old_dirs", old)?;
+    }
+    Ok(d.config.set(section, key, value)?)
+}
+
+pub fn add_song_folder(path: String) -> Result<(), AppError> {
+    let c = &mut data()?.config;
+    let mut all = songs::folders(c);
+    let path = PathBuf::from(path);
+    if !all.contains(&path) {
+        all.push(path);
+    }
+    Ok(c.set("songs", "dirs", all)?)
+}
+
+/// Tira da lista; nada é apagado do disco. A última não sai.
+pub fn remove_song_folder(path: String) -> Result<(), AppError> {
+    let c = &mut data()?.config;
+    let mut all = songs::folders(c);
+    if all.len() > 1 {
+        all.retain(|f| *f != Path::new(&path));
+        c.set("songs", "dirs", all)?;
+    }
+    Ok(())
+}
+
+/// Pergunta uma pasta numa janela do sistema. `None` = desistiu.
+pub fn pick_folder(title: String, from: Option<String>) -> Option<String> {
+    let mut dialog = rfd::FileDialog::new().set_title(title);
+    if let Some(dir) = from.filter(|d| Path::new(d).is_dir()) {
+        dialog = dialog.set_directory(dir);
+    }
+    Some(shown(&dialog.pick_folder()?))
+}
+
+/// Tira um cantor da lista. As notas e gravações dele ficam; cadastrar o mesmo nome traz tudo de volta.
+pub fn remove_singer(id: i64) -> Result<(), AppError> {
+    let d = data()?;
+    d.db.deactivate_user(id)?;
+    if d.db.last_user()?.is_some_and(|u| u.id == id) {
+        d.db.set_last_user(None)?;
+    }
+    Ok(())
+}
+
+pub struct Devices {
+    pub microphones: Vec<String>,
+    pub outputs: Vec<String>,
+}
+
+/// Dispositivos ligados agora.
+pub fn devices() -> Result<Devices, AppError> {
+    let (microphones, outputs) = koq_audio::engine::device_names()
+        .map_err(|e| Problem::AudioDevice.with(format!("{e:?}")))?;
+    Ok(Devices {
+        microphones,
+        outputs,
+    })
+}
+
+/// Muda quando um dispositivo de áudio é ligado, desligado ou vira o padrão.
+#[flutter_rust_bridge::frb(sync)]
+pub fn devices_revision() -> u64 {
+    koq_platform::devices_revision()
+}
+
+/// Tela cheia ou janela.
+pub fn set_full_screen(on: bool) {
+    koq_platform::set_full_screen(on);
+}
+
+pub struct Calibration {
+    /// Ida e volta (ms): o valor para a compensação de atraso.
+    pub ms: f64,
+    /// Sons ouvidos pelo microfone, de quantos tocados.
+    pub heard: u32,
+    pub played: u32,
+    /// Firme o bastante para usar.
+    pub steady: bool,
+}
+
+/// Microfone aberto sem música: para o medidor de nível e a calibração.
+#[flutter_rust_bridge::frb(opaque)]
+pub struct MicTest(Mic);
+
+impl MicTest {
+    pub fn open() -> Result<MicTest, AppError> {
+        Mic::open().map(MicTest)
+    }
+
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn level_db(&self) -> f64 {
+        self.0.level_db()
+    }
+
+    /// Toca sons curtos e procura cada um no microfone, que deve estar encostado no fone. Leva 13 s.
+    pub fn calibrate(&self) -> Result<Calibration, AppError> {
+        self.0.calibrate()
+    }
+
+    pub fn close(&self) {
+        self.0.close();
+    }
+}
+
+/// Usa o valor medido como compensação de atraso.
+pub fn use_calibration(ms: f64) -> Result<(), AppError> {
+    let c = &mut data()?.config;
+    c.set("mic", "delay_ms", ms.round())?;
+    Ok(c.set("mic", "calibrated_at", koq_store::now())?)
+}

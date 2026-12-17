@@ -1,0 +1,106 @@
+//! Microfone aberto sem música: nível e calibração.
+
+use crate::api::settings::Calibration;
+use crate::api::{AppError, Problem};
+use crate::data::lock;
+use crate::stage::{audio_options, open_audio};
+use koq_audio::engine::Engine;
+use koq_audio::latency::{MeasureError, measure};
+use koq_audio::worker::MicWorker;
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
+use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
+use std::sync::{Arc, Mutex};
+use std::thread::JoinHandle;
+use std::time::Duration;
+
+const POLL: Duration = Duration::from_millis(10);
+/// O medidor cai devagar, para dar tempo de ler (dB por leitura).
+const FALL_DB: f64 = 0.6;
+
+type Reply = Sender<Result<Calibration, AppError>>;
+
+pub struct Mic {
+    level: Arc<AtomicU64>,
+    orders: Mutex<Option<Sender<Reply>>>,
+    thread: Mutex<Option<JoinHandle<()>>>,
+}
+
+impl Mic {
+    pub fn open() -> Result<Self, AppError> {
+        let options = audio_options(None)?;
+        let level = Arc::new(AtomicU64::new((-120f64).to_bits()));
+        let (orders, inbox) = channel::<Reply>();
+        let (ready, opened) = channel();
+        let shown = level.clone();
+        let thread = std::thread::spawn(move || {
+            let (mut engine, mut worker) = match open_audio(options) {
+                Ok((e, w, _)) => (e, w),
+                Err(e) => return drop(ready.send(Err(e))),
+            };
+            if ready.send(Ok(())).is_err() {
+                return;
+            }
+            let mut now = -120.0;
+            loop {
+                match inbox.recv_timeout(POLL) {
+                    Ok(reply) => drop(reply.send(calibrate(&mut engine, &mut worker))),
+                    Err(RecvTimeoutError::Timeout) => {}
+                    Err(RecvTimeoutError::Disconnected) => return,
+                }
+                worker.poll(&mut |b| {
+                    let power: f32 = b.samples.iter().map(|s| s * s).sum();
+                    let rms = (power / b.samples.len().max(1) as f32).sqrt();
+                    let db = 20.0 * f64::from(rms.max(1e-6)).log10();
+                    now = db.max(now - FALL_DB);
+                });
+                shown.store(now.to_bits(), Relaxed);
+            }
+        });
+        let stopped = |_| Err(Problem::AudioDevice.with("a thread do áudio parou"));
+        opened.recv().unwrap_or_else(stopped)?;
+        Ok(Self {
+            level,
+            orders: Mutex::new(Some(orders)),
+            thread: Mutex::new(Some(thread)),
+        })
+    }
+
+    pub fn level_db(&self) -> f64 {
+        f64::from_bits(self.level.load(Relaxed))
+    }
+
+    pub fn calibrate(&self) -> Result<Calibration, AppError> {
+        let (reply, answer) = channel();
+        if let Some(tx) = &*lock(&self.orders) {
+            let _ = tx.send(reply);
+        }
+        let stopped = |_| Err(Problem::AudioDevice.with("o microfone já foi fechado"));
+        answer.recv().unwrap_or_else(stopped)
+    }
+
+    pub fn close(&self) {
+        lock(&self.orders).take();
+        if let Some(t) = lock(&self.thread).take() {
+            let _ = t.join();
+        }
+    }
+}
+
+impl Drop for Mic {
+    fn drop(&mut self) {
+        self.close();
+    }
+}
+
+fn calibrate(engine: &mut Engine, worker: &mut MicWorker) -> Result<Calibration, AppError> {
+    let m = measure(engine, worker).map_err(|e| match e {
+        MeasureError::Lost => Problem::AudioDevice.with("o dispositivo parou"),
+        MeasureError::Silent => Problem::NotHeard.into(),
+    })?;
+    Ok(Calibration {
+        ms: m.roundtrip_ms,
+        heard: m.latency.heard as u32,
+        played: m.latency.played as u32,
+        steady: m.latency.ok,
+    })
+}

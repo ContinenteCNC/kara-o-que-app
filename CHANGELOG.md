@@ -1,5 +1,46 @@
 # Histórico
 
+## 0.6.2 (2026-12-17)
+
+- O diagnóstico mostra o pico do microfone na música e avisa se ele estourou.
+- O diagnóstico conta as travadas da tela (mais de 0,1 s sem quadro novo durante a música), e cada música aberta deixa
+  uma linha em `travadas.log`, na pasta de dados, com as travadas e as falhas de áudio.
+
+## 0.6.1 (2026-12-17)
+
+Do primeiro teste do Bruno, o que o 1.x tinha e faltava aqui:
+
+- Curva da voz original no canto e nas gravações (C mostra e esconde; configuração para começar ligada ou não).
+- Forma de onda com duas camadas na mesma escala: música e voz original (na gravação, música e a sua voz), com a
+  precisão de cada frase embaixo.
+- Painel de diagnóstico (D): volume e periodicidade contra os limiares, no microfone e na voz original, e o estado do
+  áudio.
+
+## 0.6.0 (2026-12-17)
+
+- Gravações: lista por cantor, ouvir com a curva da voz, volumes, efeitos e ganho (geral e por música), exportar em
+  MP3 ou WAV (só a voz ou com a música) e apagar.
+- Placar: recordes por música com os melhores de cada cantor, e histórico de todas as sessões.
+- Configurações: dispositivos, medidor e sensibilidade do microfone, calibração do atraso, voz e efeitos, volumes
+  ao abrir, gravações, pastas, idioma, tela cheia (F11) e cantores.
+- Tom de -6 a +6 semitons antes de cantar, lembrado por cantor e música (usa o `rubberband` do UVR).
+- Mesmo volume em todas as músicas (-18 LUFS), sem mudar os arquivos.
+- Dispositivos: avisa o que foi ligado e desligado. Se o microfone ou a saída cair no meio da música, ela para, volta
+  sozinha ao começo da frase quando o dispositivo voltar e não conta como pulo.
+- Português e inglês, escolhidos pelo idioma do Windows ou nas configurações.
+- Exemplo `listen` (`koq-api`): ouve e exporta uma gravação sem interface.
+
+## 0.5.0 (2026-12-17)
+
+- Primeira interface, com o tema Palco: quem vai cantar, biblioteca com busca pela letra, antes de cantar, tela de
+  canto com a curva contínua da voz e resultado. Tudo funciona só com o teclado.
+- Canto ao vivo (`koq-audio/live.rs`): a nota é calculada pelo ponto da música que o cantor ouviu, 60 vezes por
+  segundo de voz, sem depender da velocidade da tela.
+- Salva a nota e a gravação nos formatos do 1.x; a gravação leva o nome de arquivo igual ao de lá.
+- Na primeira vez, oferece trazer os dados do Karaokê 1.x. Se a pasta de gravações foi escolhida lá, as novas vão
+  para a subpasta `Kara-o-que` dela.
+- Exemplo `sing` (`koq-api`): canta sem interface e sem microfone, para comparar a nota ao vivo com `koq score`.
+
 ## 0.4.0 (2026-12-17)
 
 - Dados (`koq-store`), ainda sem interface: banco com as mesmas tabelas do 1.x, `config.json` com as mesmas

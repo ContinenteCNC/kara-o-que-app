@@ -9,7 +9,8 @@ use koq_core::ultrastar::Song;
 use koq_store::StoreError;
 use koq_store::config::Config;
 use koq_store::db::Db;
-use koq_store::recordings::{self, FileMark, Meta, Recording};
+use koq_store::recordings::{self, Meta, Recording, Sung};
+use koq_store::songs::Files;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
@@ -150,15 +151,8 @@ fn write(dir: &Path, meta: Meta, voice: &[f32], rate: u32) -> Result<Recording, 
 pub fn record(args: &Args) -> Res {
     let txt = PathBuf::from(args.first().ok_or("qual .txt?")?);
     let song = Song::parse(&std::fs::read(&txt).map_err(text)?).map_err(text)?;
-    let file = |tags: &[&str]| {
-        let name = tags.iter().find_map(|t| song.tag(t))?;
-        Some(txt.with_file_name(name)).filter(|p| p.is_file())
-    };
-    let (instrumental, mix) = (file(&["INSTRUMENTAL"]), file(&["MP3", "AUDIO"]));
-    let music = instrumental
-        .as_ref()
-        .or(mix.as_ref())
-        .ok_or("não achei o áudio da música")?;
+    let files = Files::of(&txt, &song);
+    let (music, _) = files.playable().ok_or("não achei o áudio da música")?;
     let volume = args.number("volume")?.unwrap_or(1.0) as f32;
     let hardware_ms = args.number("hardware-ms")?.unwrap_or(0.0);
 
@@ -202,42 +196,23 @@ pub fn record(args: &Args) -> Res {
     let length = (frames as f64 * scale).round() as usize;
     let (out_ms, in_ms) = engine.timing.reported_ms();
     let latency_ms = hardware_ms + out_ms + in_ms;
-    let latency = (latency_ms / 1000.0 * f64::from(rate)).round() as i64;
     let take = rec.finish(length, scale).map_err(text)?;
     if !args.has("wav") {
         let _ = std::fs::remove_file(&wav);
     }
-    let sung: i64 = take.segments.iter().map(|s| s[1]).sum();
-    if sung == 0 {
+    if take.segments.is_empty() {
         return Err("nada foi gravado".into());
     }
-    let mark = |p: &Option<PathBuf>| p.as_deref().map(FileMark::of).transpose().map_err(text);
-    let mut meta = Meta {
-        song_txt: std::path::absolute(&txt).map_err(text)?,
-        artist: song.tag("ARTIST").unwrap_or("?").into(),
-        title: song.tag("TITLE").unwrap_or("?").into(),
-        instrumental: mark(&instrumental)?,
-        vocals_original: mark(&file(&["VOCALS"]))?,
-        mix: mark(&mix)?,
-        user: args.get("user"),
-        started_at,
-        finished_at: Some(koq_store::now()),
-        samplerate: rate,
-        channels: 1,
-        length_samples: length as u64,
-        sung_seconds: (sung as f64 / f64::from(rate) * 100.0).round() / 100.0,
+    let sung = Sung {
+        rate,
+        length,
+        segments: &take.segments,
         retakes: take.retakes(),
-        // O 1.x anota o ponto da música quando a voz chega; o nosso já vem sem a latência.
-        segments: take
-            .segments
-            .iter()
-            .map(|s| [s[0] + latency, s[1]])
-            .collect(),
-        latency_applied_samples: latency,
-        latency_applied_ms: (latency_ms * 100.0).round() / 100.0,
-        karaoke_version: Some(koq_core::VERSION.into()),
-        ..Meta::default()
+        latency_ms,
     };
+    let mut meta = Meta::new(&txt, &song, &files, started_at, &sung).map_err(text)?;
+    meta.user = args.get("user");
+    meta.karaoke_version = Some(koq_core::VERSION.into());
     for (key, value) in [
         ("program", "kara-o-que"),
         ("input_device", &engine.in_name),

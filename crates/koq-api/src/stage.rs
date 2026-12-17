@@ -1,0 +1,1011 @@
+//! O canto: uma thread é dona do áudio, da gravação e da análise; a interface pede retratos.
+
+use crate::api::settings::Toggle;
+use crate::api::stage::{
+    AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, SongView,
+};
+use crate::api::{AppError, Problem};
+use crate::data::{DELAY_MS, data, lock};
+use crate::original::Original;
+use crate::tracks::{self, Loaded};
+use koq_audio::engine::{self, AudioError, Engine, Timing};
+use koq_audio::faults::{Fault, Faults};
+use koq_audio::live::{Live, Settings};
+use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
+use koq_audio::record::Recorder;
+use koq_audio::worker::MicWorker;
+use koq_core::score::Scorer;
+use koq_core::ultrastar::{Kind, Song, SongError};
+use koq_media::tone;
+use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session};
+use koq_store::recordings::{self, Meta, Sung};
+use koq_store::songs::Files;
+use std::ops::Range;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicI32, Ordering::Relaxed};
+use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
+use std::sync::{Arc, Mutex};
+use std::thread::JoinHandle;
+use std::time::{Duration, Instant};
+
+/// Intervalo das leituras do microfone.
+const POLL: Duration = Duration::from_millis(5);
+/// Depois de parar a música, o resto da voz ainda está chegando.
+const TAIL: Duration = Duration::from_millis(250);
+/// Entre duas leituras, o ponto da música só é estimado até aqui (s).
+const MAX_GUESS: f64 = 0.1;
+/// Taxa máxima das gravações, como no 1.x.
+const MAX_RATE: u32 = 48_000;
+/// Volta automática: quanto antes da frase (s), como nos pulos do cantor.
+const LEAD: f64 = 1.5;
+/// Quantas músicas o registro de travadas guarda.
+const LOG_LINES: usize = 200;
+/// Mais que os pontos de uma tela comum.
+const WAVE_BARS: usize = 2000;
+/// Bytes por amostra de um FLAC de voz, para prever o espaço.
+const FLAC_BYTES: f64 = 1.1;
+
+/// Para testar sem microfone.
+#[derive(Default)]
+pub struct Options {
+    /// Ouve a própria saída.
+    pub loopback: bool,
+    /// Toca este arquivo no lugar da música.
+    pub music: Option<PathBuf>,
+    pub output: Option<String>,
+}
+
+enum Order {
+    Sing {
+        record: bool,
+    },
+    Play,
+    Pause,
+    Seek(f64),
+    /// Troca a música pela mesma em outro tom.
+    Tone {
+        tone: i32,
+        loaded: Loaded,
+        reply: Sender<()>,
+    },
+    Save {
+        ranked: bool,
+        reply: Sender<Result<u32, AppError>>,
+    },
+    /// Reabre os mesmos dispositivos depois que um deles foi desligado.
+    Reconnect {
+        reply: Sender<Result<(), AppError>>,
+    },
+    Discard {
+        reply: Sender<()>,
+    },
+}
+
+/// O que a thread do canto mostra à interface.
+struct View {
+    live: Live,
+    /// Ponto da música (s) ouvido num instante, e se ela andava.
+    heard: (Instant, f64, bool),
+    ended: bool,
+    lost: bool,
+    recording: bool,
+    record_failed: bool,
+}
+
+/// O que não muda enquanto a música está aberta.
+struct Opened {
+    txt: PathBuf,
+    song: Song,
+    files: Files,
+    singer: Option<i64>,
+    seconds: f64,
+    /// Picos da música e da voz original.
+    waves: [Vec<f32>; 2],
+    original: Original,
+    show_original: bool,
+    has_vocal: bool,
+    volumes: (f64, f64),
+    microphone: String,
+    output: String,
+    fallback: bool,
+    rate: u32,
+    mic_rate: u32,
+    /// Tom em que a música está carregada, em semitons.
+    tone: AtomicI32,
+    delay_ms: f64,
+    sound: Mutex<(Arc<OutputShared>, [f32; 2])>,
+    /// Troca quando os dispositivos são reabertos.
+    health: Mutex<(Arc<Timing>, Arc<Faults>)>,
+    view: Mutex<View>,
+}
+
+impl Opened {
+    fn tag(&self, key: &str) -> String {
+        self.song.tag(key).unwrap_or("?").to_owned()
+    }
+
+    fn completed(&self, v: &View) -> bool {
+        v.ended || v.heard.1 > self.song.end()
+    }
+}
+
+pub struct Running {
+    opened: Arc<Opened>,
+    started: String,
+    /// Travadas da tela: ponto da música (s) e duração (ms).
+    stalls: Mutex<Vec<(f64, f64)>>,
+    orders: Mutex<Option<Sender<Order>>>,
+    thread: Mutex<Option<JoinHandle<()>>>,
+}
+
+impl Running {
+    pub fn open(txt: PathBuf, singer: Option<i64>, options: Options) -> Result<Self, AppError> {
+        let bytes = std::fs::read(&txt).map_err(|_| Problem::BrokenSong)?;
+        let song = Song::parse(&bytes).map_err(|e| match e {
+            SongError::Note(line) => Problem::BrokenSong.with(line),
+            _ => Problem::BrokenSong.into(),
+        })?;
+        let files = Files::of(&txt, &song);
+        if files.playable().is_none() {
+            return Err(Problem::MusicMissing.into());
+        }
+        let (orders, inbox) = channel();
+        let (ready, opened) = channel();
+        // Os streams nascem e morrem na mesma thread.
+        let thread = std::thread::spawn(move || match start(txt, song, files, singer, &options) {
+            Ok((thread, opened)) => {
+                if ready.send(Ok(opened)).is_ok() {
+                    thread.run(&inbox);
+                }
+            }
+            Err(e) => drop(ready.send(Err(e))),
+        });
+        let stopped = |_| Err(Problem::AudioDevice.with("a thread do áudio parou"));
+        let opened = opened.recv().unwrap_or_else(stopped)?;
+        Ok(Self {
+            opened,
+            started: koq_store::now(),
+            stalls: Mutex::default(),
+            orders: Mutex::new(Some(orders)),
+            thread: Mutex::new(Some(thread)),
+        })
+    }
+
+    fn send(&self, order: Order) {
+        if let Some(tx) = &*lock(&self.orders) {
+            let _ = tx.send(order);
+        }
+    }
+
+    pub fn sing(&self, record: bool) {
+        self.send(Order::Sing { record });
+    }
+
+    pub fn play(&self) {
+        self.send(Order::Play);
+    }
+
+    pub fn pause(&self) {
+        self.send(Order::Pause);
+    }
+
+    pub fn seek(&self, t: f64) {
+        self.send(Order::Seek(t));
+    }
+
+    /// Carrega a música em outro tom. Demora na primeira vez; ver [`tracks::progress`].
+    pub fn set_tone(&self, tone: i32) -> Result<(), AppError> {
+        let o = &self.opened;
+        if tone == o.tone.load(Relaxed) {
+            return Ok(());
+        }
+        let (music, vocal) = o.files.playable().ok_or(Problem::MusicMissing)?;
+        let loaded = tracks::load_song(music, vocal, tone, o.rate)?;
+        let (reply, answer) = channel();
+        self.send(Order::Tone {
+            tone,
+            loaded,
+            reply,
+        });
+        let _ = answer.recv();
+        Ok(())
+    }
+
+    pub fn tone_ready(&self, tone: i32) -> bool {
+        let o = &self.opened;
+        let files = o.files.playable().map(|(m, v)| [Some(m), v]);
+        let files: Vec<&Path> = files.into_iter().flatten().flatten().collect();
+        tracks::tone_ready(&files, tone, o.rate)
+    }
+
+    pub fn original(&self) -> Option<OriginalVoice> {
+        let o = &self.opened;
+        let tone = o.tone.load(Relaxed);
+        let mut song = o.song.clone();
+        song.transpose(tone);
+        let any_octave = lock(&o.view).live.scorer.any_octave;
+        let vocal = o.files.playable()?.1?;
+        o.original.voice(vocal, &song, tone, any_octave)
+    }
+
+    pub fn audio_status(&self) -> AudioStatus {
+        let o = &self.opened;
+        let (mic_peak_db, clipped) = lock(&o.view).live.peak();
+        let (timing, faults) = &*lock(&o.health);
+        let (out_ms, in_ms) = timing.reported_ms();
+        let count = |f| faults.count(f) as u32;
+        AudioStatus {
+            in_rate: o.mic_rate,
+            out_rate: o.rate,
+            in_ms,
+            out_ms,
+            delay_ms: o.delay_ms,
+            out_faults: count(Fault::OutputUnderrun),
+            mic_faults: count(Fault::MicDeviceGap) + count(Fault::MicOverrun),
+            mic_peak_db,
+            clipped,
+        }
+    }
+
+    pub fn set_volumes(&self, music: f32, vocal: f32) {
+        let mut s = lock(&self.opened.sound);
+        s.1 = [music, vocal];
+        s.0.set_volumes(music, vocal);
+    }
+
+    pub fn save(&self, ranked: bool) -> Result<u32, AppError> {
+        let (reply, answer) = channel();
+        self.send(Order::Save { ranked, reply });
+        let stopped = |_| Problem::Storage.with("o canto já foi fechado");
+        answer.recv().map_err(stopped)?
+    }
+
+    /// Depois de `lost`: volta ao começo da frase, em pausa, sem contar como pulo.
+    pub fn reconnect(&self) -> Result<(), AppError> {
+        let (reply, answer) = channel();
+        self.send(Order::Reconnect { reply });
+        let stopped = |_| Problem::AudioDevice.with("o canto já foi fechado");
+        answer.recv().map_err(stopped)?
+    }
+
+    pub fn discard(&self) {
+        let (reply, answer) = channel();
+        self.send(Order::Discard { reply });
+        let _ = answer.recv();
+    }
+
+    pub fn close(&self) {
+        lock(&self.orders).take();
+        if let Some(t) = lock(&self.thread).take() {
+            let _ = t.join();
+            self.log();
+        }
+    }
+
+    pub fn note_stall(&self, t: f64, ms: f64) {
+        lock(&self.stalls).push((t, ms));
+    }
+
+    /// Uma linha em `travadas.log`, para saber depois se a tela ou o áudio falhou. Sem ela nada se perde.
+    fn log(&self) {
+        let s = self.audio_status();
+        let stalls = lock(&self.stalls);
+        let shown = stalls.iter().take(50);
+        let shown: Vec<String> = shown.map(|(t, ms)| format!("{t:.1}s={ms:.0}ms")).collect();
+        let line = format!(
+            "{} {} | tela: {} [{}] | falhas: saída {}, microfone {} | pico {:.0} dB, {} estouradas\n",
+            self.started,
+            self.opened.tag("TITLE"),
+            stalls.len(),
+            shown.join(" "),
+            s.out_faults,
+            s.mic_faults,
+            s.mic_peak_db,
+            s.clipped
+        );
+        let Ok(path) = data().map(|d| d.dir.join("travadas.log")) else {
+            return;
+        };
+        let old = std::fs::read_to_string(&path).unwrap_or_default();
+        let keep = old.lines().count().saturating_sub(LOG_LINES - 1);
+        let old: String = old.split_inclusive('\n').skip(keep).collect();
+        let _ = std::fs::write(path, old + &line);
+    }
+
+    pub fn view(&self) -> Result<SongView, AppError> {
+        let o = &self.opened;
+        let (golden, (gate_db, threshold)) = {
+            let live = &lock(&o.view).live;
+            (live.scorer.golden().total, live.limits())
+        };
+        // Antes de `data`: ela também consulta as configurações.
+        let can_change_tone = tracks::can_change_tone();
+        let d = data()?;
+        let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
+        let incoming = o.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
+        let (max_mb, victims) = d.cleanup(incoming as u64);
+        let loaded_tone = o.tone.load(Relaxed);
+        let (low, high) = o.song.range().unwrap_or((0, 12));
+        let (notes, lines) = sheet(&o.song, loaded_tone);
+        let tone = d.db.song_tone(o.singer, &o.txt)? as i32;
+        Ok(SongView {
+            artist: o.tag("ARTIST"),
+            title: o.tag("TITLE"),
+            seconds: o.seconds,
+            bpm: o.tag("BPM").replace(',', ".").parse().unwrap_or(0.0),
+            notes,
+            lines,
+            low: low + loaded_tone,
+            high: high + loaded_tone,
+            tone: tone.clamp(-tone::MAX, tone::MAX),
+            can_change_tone,
+            golden,
+            wave: o.waves[0].clone(),
+            voice_wave: o.waves[1].clone(),
+            show_original: o.show_original,
+            gate_db,
+            threshold,
+            has_vocal: o.has_vocal,
+            music_volume: o.volumes.0,
+            vocal_volume: o.volumes.1,
+            record: d.config.get("start", "record").unwrap_or(false),
+            best: best.flatten(),
+            microphone: o.microphone.clone(),
+            output: o.output.clone(),
+            fallback: o.fallback,
+            recordings_to_delete: victims.len() as u32,
+            recordings_max_mb: max_mb,
+        })
+    }
+
+    pub fn frame(&self, before: f64, after: f64) -> Frame {
+        let o = &self.opened;
+        let v = lock(&o.view);
+        let scorer = &v.live.scorer;
+        let (at, t, playing) = v.heard;
+        let since = at.elapsed().as_secs_f64().min(MAX_GUESS);
+        let t = if playing { t + since } else { t };
+        let (from, to) = (t - before, t + after);
+        let (mut curve_t, mut curve_pitch) = (Vec::new(), Vec::new());
+        for p in v.live.points(from, to) {
+            curve_t.push(p.t as f32);
+            curve_pitch.push(p.pitch.map_or(f32::NAN, |p| p as f32));
+        }
+        let mut hits = Vec::new();
+        for (note, parts) in scorer.hits() {
+            for (a, b) in parts.iter().filter(|h| h.1 > from && h.0 < to) {
+                hits.extend([note as f32, *a as f32, *b as f32]);
+            }
+        }
+        let ended = |l: &Range<usize>| o.song.notes[l.end - 1].end < t;
+        let line = o.song.lines.partition_point(ended).checked_sub(1);
+        let notes = line.map(|l| &o.song.lines[l]);
+        Frame {
+            t,
+            playing,
+            ended: v.ended,
+            sung_all: t > o.song.end(),
+            lost: v.lost,
+            recording: v.recording,
+            record_failed: v.record_failed,
+            points: scorer.score().points,
+            golden: scorer.golden().hit,
+            jumps: v.live.jumps(),
+            level_db: v.live.level_db(),
+            cmin: v.live.heard().0,
+            hz: v.live.heard().1,
+            curve_t,
+            curve_pitch,
+            hits,
+            line: line.map(|l| l as u32),
+            line_points: notes.map_or(0, |l| scorer.line_points(l)),
+            line_precision: notes.and_then(|l| scorer.line(l)).unwrap_or(0.0),
+            lines: line_scores(&o.song, scorer),
+        }
+    }
+
+    pub fn outcome(&self) -> Result<Outcome, AppError> {
+        let o = &self.opened;
+        let (mut places, previous_best, name) = {
+            let d = data()?;
+            let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
+            (
+                d.db.top(&o.txt, 6)?,
+                best.flatten(),
+                d.singer_name(o.singer)?,
+            )
+        };
+        let v = lock(&o.view);
+        let (score, golden) = (v.live.scorer.score(), v.live.scorer.golden());
+        let completed = o.completed(&v);
+        let points = i64::from(score.points);
+        let counts = completed && v.live.jumps() == 0 && previous_best.is_none_or(|b| points > b);
+        let mut now = None;
+        if let Some(user_name) = name.filter(|_| counts) {
+            places.retain(|p| p.user_name != user_name);
+            let at = places.partition_point(|p| p.score >= points);
+            let record = Record {
+                user_name,
+                score: points,
+                transpose: i64::from(o.tone.load(Relaxed)),
+                last_at: koq_store::now(),
+            };
+            places.insert(at, record);
+            now = Some(at);
+        }
+        // Frase curta demais acerta por sorte.
+        let long = |l: &&Range<usize>| {
+            let notes = &o.song.notes[(*l).clone()];
+            notes.iter().filter(|n| n.kind.pitched()).count() >= 3
+        };
+        let lines = o.song.lines.iter().filter(long);
+        let best_line = lines
+            .filter_map(|l| Some((v.live.scorer.line(l)?, l)))
+            .filter(|l| l.0 > 0.0)
+            .max_by(|a, b| a.0.total_cmp(&b.0));
+        let words = |l: &Range<usize>| {
+            let text = o.song.notes[l.clone()].iter().map(|n| &*n.text);
+            text.collect::<String>().replace('~', "").trim().to_owned()
+        };
+        let places = places.into_iter().enumerate().map(|(i, p)| Place {
+            name: p.user_name,
+            tone: p.transpose as i32,
+            points: p.score,
+            now: now == Some(i),
+        });
+        Ok(Outcome {
+            points: score.points,
+            precision: score.precision,
+            coverage: score.coverage,
+            completed,
+            jumps: v.live.jumps(),
+            practice: score.coverage < PRACTICE_COVERAGE,
+            golden: golden.hit,
+            golden_total: golden.total,
+            golden_points: golden.points,
+            best_line: best_line.map(|l| words(l.1)),
+            best_line_precision: best_line.map_or(0.0, |l| l.0),
+            cents: v.live.deviation().map(|d| (d * 100.0).round() as u32),
+            seconds: o.seconds,
+            recorded: v.recording,
+            previous_best,
+            places: places.collect(),
+        })
+    }
+}
+
+/// Precisão de cada frase; `NaN` = ainda não passou por ela.
+pub fn line_scores(song: &Song, scorer: &Scorer) -> Vec<f32> {
+    let lines = song.lines.iter();
+    lines
+        .map(|l| scorer.line(l).map_or(f32::NAN, |p| p as f32))
+        .collect()
+}
+
+/// Notas e frases para a tela, `tone` semitons acima.
+pub fn sheet(song: &Song, tone: i32) -> (Vec<NoteView>, Vec<LineView>) {
+    let notes = song.notes.iter().map(|n| NoteView {
+        start: n.start,
+        end: n.end,
+        pitch: n.pitch + tone,
+        kind: match n.kind {
+            Kind::Normal => NoteKind::Normal,
+            Kind::Golden => NoteKind::Golden,
+            _ => NoteKind::Free,
+        },
+        text: n.text.clone(),
+    });
+    let lines = song.lines.iter().map(|l| LineView {
+        first: l.start as u32,
+        end: l.end as u32,
+    });
+    (notes.collect(), lines.collect())
+}
+
+impl Drop for Running {
+    fn drop(&mut self) {
+        self.close();
+    }
+}
+
+/// Dispositivos do config.json. `output` manda sobre a saída escolhida.
+pub fn audio_options(output: Option<String>) -> Result<engine::Options, AppError> {
+    let c = &data()?.config;
+    Ok(engine::Options {
+        input: c.get("audio", "input"),
+        output: output.or_else(|| c.get("audio", "output")),
+        loopback: false,
+        output_buffer: None,
+    })
+}
+
+/// Abre os dispositivos escolhidos; o que não estiver ligado é trocado pelo padrão do sistema.
+pub fn open_audio(mut o: engine::Options) -> Result<(Engine, MicWorker, bool), AppError> {
+    let mut fallback = false;
+    loop {
+        match engine::open(&o) {
+            Ok((e, w)) => return Ok((e, w, fallback)),
+            Err(AudioError::NoInput(Some(_))) => o.input = None,
+            Err(AudioError::NoOutput(Some(_))) => o.output = None,
+            Err(AudioError::NoInput(None)) => return Err(Problem::NoMicrophone.into()),
+            Err(AudioError::NoOutput(None)) => return Err(Problem::NoOutput.into()),
+            Err(e) => return Err(Problem::AudioDevice.with(format!("{e:?}"))),
+        }
+        fallback = true;
+    }
+}
+
+fn start(
+    txt: PathBuf,
+    song: Song,
+    files: Files,
+    singer: Option<i64>,
+    options: &Options,
+) -> Result<(Thread, Arc<Opened>), AppError> {
+    let chosen = engine::Options {
+        loopback: options.loopback,
+        ..audio_options(options.output.clone())?
+    };
+    let (settings, mut volumes, delay_ms, show_original) = {
+        let d = data()?;
+        let c = &d.config;
+        let default = Settings::default();
+        let gate = c.get("mic", "gate_db").map(|db: f64| 10f64.powf(db / 20.0));
+        let volume = |key, default: f64| {
+            let v: f64 = c.get("start", key).unwrap_or(default);
+            v.clamp(0.0, 1.0)
+        };
+        let settings = Settings {
+            gate: gate.unwrap_or(default.gate),
+            threshold: c.get("mic", "yin").unwrap_or(default.threshold),
+            any_octave: c.get("score", "fold_octave").unwrap_or(default.any_octave),
+        };
+        let volumes = (volume("sing_instrumental", 1.0), volume("sing_vocal", 0.0));
+        let delay = c.get("mic", "delay_ms").unwrap_or(DELAY_MS);
+        (settings, volumes, delay, Toggle::ShowOriginal.read(c))
+    };
+    let (mut engine, worker, fallback) = open_audio(chosen)?;
+    let rate = engine.out_rate;
+    let (music, vocal) = files.playable().ok_or(Problem::MusicMissing)?;
+    let loaded = match &options.music {
+        // Um teste toca o arquivo como ele é.
+        Some(m) => Loaded {
+            music: Arc::new(Track {
+                samples: koq_media::decode::load_stereo(m, rate).map_err(tracks::unreadable)?,
+            }),
+            vocal: None,
+        },
+        None => tracks::load_song(music, vocal, 0, rate)?,
+    };
+    let (instrumental, vocal) = (loaded.music, loaded.vocal);
+    let frames = vocal.as_ref().map_or(0, |v| v.frames());
+    let frames = instrumental.frames().max(frames);
+    if vocal.is_none() {
+        volumes.1 = 0.0;
+    }
+    let sound = engine.control.output.clone();
+    let health = (engine.timing.clone(), engine.control.faults.clone());
+    let delay_ms = if options.loopback { 0.0 } else { delay_ms };
+    let start_volumes = [volumes.0 as f32, volumes.1 as f32];
+    sound.set_volumes(start_volumes[0], start_volumes[1]);
+    let view = View {
+        live: Live::new(&song, settings, engine.in_rate, rate),
+        heard: (Instant::now(), 0.0, false),
+        ended: false,
+        lost: false,
+        recording: false,
+        record_failed: false,
+    };
+    let opened = Arc::new(Opened {
+        seconds: frames as f64 / f64::from(rate),
+        waves: waves([
+            &instrumental.samples,
+            vocal.as_ref().map_or(&[], |v| &v.samples),
+        ]),
+        original: Original::default(),
+        show_original,
+        delay_ms,
+        health: Mutex::new(health),
+        mic_rate: engine.in_rate,
+        has_vocal: vocal.is_some(),
+        volumes,
+        microphone: engine.in_name.clone(),
+        output: engine.out_name.clone(),
+        fallback,
+        rate,
+        tone: AtomicI32::new(0),
+        sound: Mutex::new((sound, start_volumes)),
+        view: Mutex::new(view),
+        txt,
+        song,
+        files,
+        singer,
+    });
+    let playing = Playing {
+        instrumental,
+        vocal,
+        looped: false,
+    };
+    engine.control.send(Command::Load(playing.clone()));
+    let thread = Thread {
+        opened: opened.clone(),
+        engine,
+        worker,
+        playing,
+        loopback: options.loopback,
+        frames,
+        delay_ms,
+        latency_ms: 0.0,
+        settings,
+        take: None,
+    };
+    Ok((thread, opened))
+}
+
+/// Picos da música e da voz (estéreo) em [`WAVE_BARS`] pedaços iguais, de 0 a 1, na mesma escala e com
+/// a mesma conta do 1.x. Voz vazia = não há.
+pub fn waves(stereo: [&[f32]; 2]) -> [Vec<f32>; 2] {
+    let longest = stereo[0].len().max(stereo[1].len());
+    let size = longest.div_ceil(WAVE_BARS).max(1);
+    let peaks = stereo.map(|x| {
+        let peak = |c: &[f32]| c.iter().fold(0.0f32, |m, s| m.max(s.abs()));
+        let mut p: Vec<f32> = x.chunks(size).map(peak).collect();
+        if !p.is_empty() {
+            p.resize(longest.div_ceil(size), 0.0);
+        }
+        p
+    });
+    let top = |p: &Vec<f32>| {
+        let mut p: Vec<f32> = p.iter().copied().filter(|v| *v > 0.0).collect();
+        p.sort_unstable_by(f32::total_cmp);
+        // Um estalo isolado não pode achatar o resto.
+        let at = (p.len() as f64 * 0.995) as usize;
+        p.get(at).or(p.last()).copied().unwrap_or(0.0)
+    };
+    let top = peaks.iter().map(top).fold(1e-6, f32::max);
+    peaks.map(|p| p.iter().map(|v| (v / top).min(1.0).powf(0.7)).collect())
+}
+
+/// Uma tentativa em andamento.
+struct Take {
+    started_at: String,
+    recorder: Option<Recorder>,
+    wav: PathBuf,
+}
+
+struct Thread {
+    opened: Arc<Opened>,
+    engine: Engine,
+    worker: MicWorker,
+    playing: Playing,
+    loopback: bool,
+    frames: u64,
+    /// Atraso total do microfone, como no 1.x.
+    delay_ms: f64,
+    /// O que foi descontado nesta tentativa.
+    latency_ms: f64,
+    settings: Settings,
+    take: Option<Take>,
+}
+
+impl Thread {
+    fn run(mut self, inbox: &Receiver<Order>) {
+        loop {
+            match inbox.recv_timeout(POLL) {
+                Ok(order) => self.obey(order),
+                Err(RecvTimeoutError::Timeout) => {}
+                Err(RecvTimeoutError::Disconnected) => break,
+            }
+            self.poll();
+        }
+        self.drop_take();
+    }
+
+    fn tell(&mut self, command: Command) {
+        // Fila cheia = saída parada; `lost` avisa a interface.
+        let _ = self.engine.control.send(command);
+    }
+
+    fn obey(&mut self, order: Order) {
+        match order {
+            Order::Sing { record } => self.sing(record),
+            Order::Play => self.tell(Command::Play),
+            Order::Pause => self.tell(Command::Pause),
+            Order::Seek(t) => {
+                let frame = (t.max(0.0) * f64::from(self.engine.out_rate)) as u64;
+                self.tell(Command::Seek(frame.min(self.frames)));
+            }
+            Order::Tone {
+                tone,
+                loaded,
+                reply,
+            } => {
+                self.drop_take();
+                self.change_tone(tone, loaded);
+                let _ = reply.send(());
+            }
+            Order::Save { ranked, reply } => {
+                self.finish_tail();
+                let result = self.save(ranked);
+                let _ = reply.send(result);
+            }
+            Order::Reconnect { reply } => {
+                let _ = reply.send(self.reconnect());
+            }
+            Order::Discard { reply } => {
+                self.tell(Command::Pause);
+                self.drop_take();
+                let _ = reply.send(());
+            }
+        }
+    }
+
+    fn change_tone(&mut self, tone: i32, loaded: Loaded) {
+        let o = &self.opened;
+        let mut song = o.song.clone();
+        song.transpose(tone);
+        let (mic, out) = (self.engine.in_rate, self.engine.out_rate);
+        lock(&o.view).live = Live::new(&song, self.settings, mic, out);
+        o.tone.store(tone, Relaxed);
+        self.playing.instrumental = loaded.music;
+        self.playing.vocal = loaded.vocal;
+        self.tell(Command::Load(self.playing.clone()));
+    }
+
+    fn reconnect(&mut self) -> Result<(), AppError> {
+        let o = self.opened.clone();
+        let same = engine::Options {
+            input: Some(o.microphone.clone()),
+            output: Some(o.output.clone()),
+            loopback: self.loopback,
+            output_buffer: None,
+        };
+        let (mut engine, mut worker) = engine::open(&same).map_err(|e| match e {
+            AudioError::NoInput(_) => Problem::NoMicrophone.into(),
+            AudioError::NoOutput(_) => Problem::NoOutput.into(),
+            e => Problem::AudioDevice.with(format!("{e:?}")),
+        })?;
+        if (engine.in_rate, engine.out_rate) != (self.engine.in_rate, self.engine.out_rate) {
+            return Err(Problem::AudioDevice.with("a taxa de amostragem mudou"));
+        }
+        worker.hardware_s = self.worker.hardware_s;
+        {
+            let mut s = lock(&o.sound);
+            s.0 = engine.control.output.clone();
+            s.0.set_volumes(s.1[0], s.1[1]);
+        }
+        *lock(&o.health) = (engine.timing.clone(), engine.control.faults.clone());
+        let mut v = lock(&o.view);
+        // Volta um pouco antes da frase em que parou, para dar tempo de entrar.
+        let started = |l: &&Range<usize>| o.song.notes[l.start].start <= v.heard.1;
+        let line = o.song.lines.iter().rev().find(started);
+        let t = line.map_or(0.0, |l| (o.song.notes[l.start].start - LEAD).max(0.0));
+        if self.take.is_some() {
+            v.live.resume(t);
+        }
+        if let Some(r) = self.take.as_mut().and_then(|t| t.recorder.as_mut()) {
+            r.reopened();
+        }
+        v.heard = (Instant::now(), t, false);
+        v.lost = false;
+        drop(v);
+        engine.control.send(Command::Load(self.playing.clone()));
+        engine
+            .control
+            .send(Command::Seek((t * f64::from(engine.out_rate)) as u64));
+        (self.engine, self.worker) = (engine, worker);
+        Ok(())
+    }
+
+    fn sing(&mut self, record: bool) {
+        self.drop_take();
+        let o = &self.opened;
+        if let Ok(d) = data() {
+            // Se não der para lembrar, canta assim mesmo.
+            let tone = i64::from(o.tone.load(Relaxed));
+            let _ = d.db.set_song_tone(o.singer, &o.txt, tone);
+        }
+        // O Windows informa a sua parte do atraso; o resto é dos conversores, do ar e do rádio.
+        let (out_ms, in_ms) = self.engine.timing.reported_ms();
+        let hardware_ms = (self.delay_ms - out_ms - in_ms).max(0.0);
+        self.worker.hardware_s = hardware_ms / 1000.0;
+        self.latency_ms = hardware_ms + out_ms + in_ms;
+        let (recorder, wav) = if record {
+            self.recorder()
+        } else {
+            (None, PathBuf::new())
+        };
+        let mut v = lock(&self.opened.view);
+        v.live.restart();
+        v.ended = false;
+        v.recording = recorder.is_some();
+        v.record_failed = record && recorder.is_none();
+        drop(v);
+        self.take = Some(Take {
+            started_at: koq_store::now(),
+            recorder,
+            wav,
+        });
+        self.tell(Command::Seek(0));
+        self.tell(Command::Play);
+    }
+
+    fn recorder(&self) -> (Option<Recorder>, PathBuf) {
+        let Ok(folder) = data().map(|d| recordings::folder(&d.config, &d.dir)) else {
+            return (None, PathBuf::new());
+        };
+        let _ = std::fs::create_dir_all(&folder);
+        let wav = folder.join("gravando.wav");
+        (Recorder::create(&wav, self.engine.in_rate).ok(), wav)
+    }
+
+    fn poll(&mut self) {
+        let opened = &*self.opened;
+        let mut recorder = self.take.as_mut().and_then(|t| t.recorder.as_mut());
+        let mut failed = false;
+        self.worker.poll(&mut |b| {
+            // O disco fica fora da trava: a interface não espera por ele.
+            let keep = lock(&opened.view).live.feed(&b);
+            if keep && let Some(r) = &mut recorder {
+                failed |= r.write(&b).is_err();
+            }
+        });
+        if failed && let Some(t) = &mut self.take {
+            t.recorder = None;
+        }
+        let heard = self.worker.heard(self.engine.now_s());
+        let next = self.engine.control.output.position();
+        let lost = self.engine.timing.broken();
+        let mut v = lock(&opened.view);
+        if lost && v.lost {
+            return;
+        }
+        if failed {
+            v.recording = false;
+            v.record_failed = true;
+        }
+        let waiting = v.live.waiting();
+        // Parada: o ponto em que a música vai continuar.
+        let end = if lost { next } else { self.frames };
+        let at = heard.unwrap_or(next as f64).min(end as f64);
+        let at = if waiting { 0.0 } else { at };
+        let rate = f64::from(self.engine.out_rate);
+        v.heard = (
+            Instant::now(),
+            at / rate,
+            heard.is_some() && !waiting && !lost,
+        );
+        v.ended = self.take.is_some() && !waiting && next >= self.frames && heard.is_none();
+        let just_lost = lost && !v.lost;
+        v.lost = lost;
+        drop(v);
+        if just_lost {
+            self.tell(Command::Pause);
+        }
+    }
+
+    /// Para a música e espera a voz que ainda está a caminho.
+    fn finish_tail(&mut self) {
+        self.tell(Command::Pause);
+        let until = Instant::now() + TAIL;
+        while Instant::now() < until {
+            self.poll();
+            std::thread::sleep(POLL);
+        }
+    }
+
+    fn drop_take(&mut self) {
+        if let Some(t) = self.take.take()
+            && let Some(r) = t.recorder
+        {
+            drop(r);
+            let _ = std::fs::remove_file(&t.wav);
+        }
+        lock(&self.opened.view).recording = false;
+    }
+
+    /// Guarda a sessão e a gravação. Se a gravação falhar, o WAV bruto fica na pasta dela.
+    fn save(&mut self, ranked: bool) -> Result<u32, AppError> {
+        let Some(take) = self.take.take() else {
+            return Ok(0);
+        };
+        let o = &*self.opened;
+        let (score, completed, jumps) = {
+            let v = lock(&o.view);
+            (v.live.scorer.score(), o.completed(&v), v.live.jumps())
+        };
+        if score.coverage <= 0.0 && take.recorder.is_none() {
+            return Ok(0);
+        }
+        let round = |v: f64| (v * 10_000.0).round() / 10_000.0;
+        let mut session = Session {
+            user_id: o.singer,
+            song_txt: o.txt.to_string_lossy().into_owned(),
+            artist: o.tag("ARTIST"),
+            title: o.tag("TITLE"),
+            started_at: take.started_at,
+            score: Some(i64::from(score.points)),
+            precision: Some(round(score.precision)),
+            coverage: Some(round(score.coverage)),
+            completed,
+            ranked,
+            seeks: i64::from(jumps),
+            transpose: i64::from(o.tone.load(Relaxed)),
+            program_version: Some(koq_core::VERSION.into()),
+            ..Session::default()
+        };
+        let mut result = Ok(0);
+        if let Some(recorder) = take.recorder {
+            result = self.save_recording(recorder, &mut session);
+            if result.is_ok() {
+                let _ = std::fs::remove_file(&take.wav);
+            }
+        }
+        // A nota é guardada mesmo que a gravação falhe.
+        let d = data()?;
+        d.db.add_session(&session)?;
+        d.db.set_last_user(o.singer)?;
+        result
+    }
+
+    /// Anota a gravação na sessão e devolve quantas antigas saíram.
+    fn save_recording(&self, recorder: Recorder, s: &mut Session) -> Result<u32, AppError> {
+        let o = &*self.opened;
+        let rate = self.engine.out_rate.min(MAX_RATE);
+        let scale = f64::from(rate) / f64::from(self.engine.out_rate);
+        let length = (self.frames as f64 * scale).round() as usize;
+        let take = recorder
+            .finish(length, scale)
+            .map_err(|e| Problem::Storage.with(format!("{e:?}")))?;
+        if take.segments.is_empty() {
+            return Ok(0);
+        }
+        let sung = Sung {
+            rate,
+            length,
+            segments: &take.segments,
+            retakes: take.retakes(),
+            latency_ms: self.latency_ms,
+        };
+        let any_octave = lock(&o.view).live.scorer.any_octave;
+        let mut meta = Meta::new(&o.txt, &o.song, &o.files, s.started_at.clone(), &sung)?;
+        meta.score = s.score;
+        meta.score_pct = s.score.map(|p| p as f64 / 100.0);
+        meta.score_calc = Some(CALC);
+        (meta.precision, meta.coverage) = (s.precision, s.coverage);
+        (meta.completed, meta.ranked) = (Some(s.completed), Some(s.ranked));
+        meta.seeks = Some(s.seeks);
+        meta.transpose = Some(s.transpose as i32);
+        meta.fold_octave = Some(any_octave);
+        meta.mic_delay_ms = Some(self.latency_ms.round());
+        meta.karaoke_version = Some(koq_core::VERSION.into());
+        for (key, value) in [
+            ("program", "kara-o-que"),
+            ("input_device", &o.microphone),
+            ("output_device", &o.output),
+        ] {
+            meta.other.insert(key.into(), value.into());
+        }
+        let folder = {
+            let d = data()?;
+            meta.user = d.singer_name(o.singer)?;
+            recordings::folder(&d.config, &d.dir)
+        };
+        let saved = recordings::save(&folder, meta, |p| {
+            koq_media::flac::write_mono(p, &take.voice, rate)
+                .map_err(|e| std::io::Error::other(format!("{e:?}")))
+        })?;
+        s.recording_flac = Some(saved.flac.to_string_lossy().into_owned());
+        s.recording_json = Some(saved.json.to_string_lossy().into_owned());
+        // Só depois de salvar a nova, que já conta no espaço usado.
+        let d = data()?;
+        let mut removed = 0;
+        for old in d.cleanup(0).1.iter().filter(|r| r.flac != saved.flac) {
+            if old.delete().is_ok() {
+                d.db.mark_recordings_deleted([&*old.flac])?;
+                removed += 1;
+            }
+        }
+        Ok(removed)
+    }
+}

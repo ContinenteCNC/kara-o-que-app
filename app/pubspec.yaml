@@ -1,7 +1,7 @@
 name: kara_o_que
 description: "Karaokê com curva de afinação contínua."
 publish_to: 'none'
-version: 0.4.0
+version: 0.6.2
 
 environment:
   sdk: ^3.14.3
@@ -9,6 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   material_ui: ^1.1.0
   flutter_rust_bridge: 2.13.0
 
@@ -18,4 +21,12 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  generate: true
   uses-material-design: true
+  fonts:
+    - family: Sora
+      fonts:
+        - asset: assets/fonts/Sora.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf

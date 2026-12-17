@@ -3,8 +3,13 @@
 //! Toca piados curtos e procura cada um no sinal do microfone por correlação cruzada: o
 //! deslocamento do pico é o atraso. 5 s de silêncio antes, porque o começo do stream assenta.
 
+use crate::engine::Engine;
+use crate::output::{Command, Song, Track};
+use crate::worker::MicWorker;
 use realfft::RealFftPlanner;
 use realfft::num_complex::Complex;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 const BURSTS: usize = 10;
 const SPACING: f64 = 0.6;
@@ -76,6 +81,74 @@ pub struct Latency {
     pub noise_db: f64,
     pub peak_db: f64,
     pub ok: bool,
+}
+
+#[derive(Debug)]
+pub enum MeasureError {
+    /// O dispositivo parou no meio.
+    Lost,
+    /// O microfone não ouviu nada do que foi tocado.
+    Silent,
+}
+
+pub struct Measured {
+    pub latency: Latency,
+    /// Parte que o Windows não informa: conversores, ar, rádio.
+    pub hardware_ms: f64,
+    pub roundtrip_ms: f64,
+}
+
+/// Toca os piados e ouve o microfone, encostado no fone. Troca a música que estiver carregada.
+pub fn measure(engine: &mut Engine, worker: &mut MicWorker) -> Result<Measured, MeasureError> {
+    // Folga para enxergar também atrasos um pouco negativos (laço interno do Windows).
+    const SHIFT_S: f64 = 0.1;
+    let sig = test_signal(engine.out_rate, 0.0, WARMUP);
+    let before = std::mem::replace(&mut worker.hardware_s, -SHIFT_S);
+    let mut heard = vec![0.0f32; sig.signal.len()];
+    engine.control.output.set_volumes(1.0, 0.0);
+    engine.control.send(Command::Load(Song {
+        instrumental: Arc::new(Track {
+            samples: sig.signal.iter().flat_map(|s| [*s, *s]).collect(),
+        }),
+        vocal: None,
+        looped: false,
+    }));
+    engine.control.send(Command::Play);
+    let seconds = sig.signal.len() as f64 / sig.rate + 1.0;
+    let until = Instant::now() + Duration::from_secs_f64(seconds);
+    while Instant::now() < until {
+        if engine.timing.broken() {
+            worker.hardware_s = before;
+            return Err(MeasureError::Lost);
+        }
+        worker.poll(&mut |b| {
+            let Some((from, step)) = b.music else { return };
+            // Cada amostra da música recebe a do microfone que a ouviu, interpolada.
+            let last = from + step * (b.samples.len() - 1) as f64;
+            for i in from.ceil().max(0.0) as usize..=(last + step).max(0.0) as usize {
+                let at = (i as f64 - from) / step;
+                let k = at as usize;
+                let Some(a) = b.samples.get(k) else { break };
+                let next = b.samples.get(k + 1).unwrap_or(a);
+                if let Some(h) = heard.get_mut(i) {
+                    *h = a + (next - a) * (at - k as f64) as f32;
+                }
+            }
+        });
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    worker.hardware_s = before;
+    let latency = analyze(&heard, &sig);
+    if latency.ms.is_nan() {
+        return Err(MeasureError::Silent);
+    }
+    let hardware_ms = latency.ms - SHIFT_S * 1000.0;
+    let (out_ms, in_ms) = engine.timing.reported_ms();
+    Ok(Measured {
+        latency,
+        hardware_ms,
+        roundtrip_ms: hardware_ms + out_ms + in_ms,
+    })
 }
 
 /// Reta por mínimos quadrados: (valor em t = 0, inclinação).

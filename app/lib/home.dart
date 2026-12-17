@@ -1,0 +1,555 @@
+import 'dart:async';
+import 'dart:ui' show AppExitResponse;
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'screens/before.dart';
+import 'screens/library.dart';
+import 'screens/playback.dart';
+import 'screens/recordings.dart';
+import 'screens/result.dart';
+import 'screens/scores.dart';
+import 'screens/settings.dart';
+import 'screens/sing.dart';
+import 'screens/singers.dart';
+import 'src/rust/api/library.dart';
+import 'src/rust/api/settings.dart';
+import 'src/rust/api/stage.dart';
+import 'texts.dart';
+import 'theme.dart';
+import 'widgets.dart';
+
+enum Section {
+  sing(Icons.mic_none_rounded),
+  library(Icons.library_music_outlined),
+  recordings(Icons.album_outlined),
+  scores(Icons.emoji_events_outlined),
+  settings(Icons.settings_outlined);
+
+  const Section(this.icon);
+
+  final IconData icon;
+
+  String get label => switch (this) {
+    sing => tr.sectionSing,
+    library => tr.sectionLibrary,
+    recordings => tr.sectionRecordings,
+    scores => tr.sectionScores,
+    settings => tr.sectionSettings,
+  };
+}
+
+/// Uma música aberta para cantar.
+class OpenSong {
+  OpenSong(this.card, this.singer);
+
+  final SongCard card;
+  final Singer singer;
+  Stage? stage;
+  SongView? view;
+  Object? error;
+
+  /// Escolhas da tela "Antes de cantar", mantidas em "Cantar de novo".
+  bool record = false;
+  double music = 1;
+  double vocal = 0;
+
+  /// Tom escolhido e tom em que a música está carregada (semitons).
+  int tone = 0;
+  int loadedTone = 0;
+  bool preparing = false;
+
+  bool singing = false;
+  Outcome? outcome;
+  bool saved = false;
+}
+
+class Home extends StatefulWidget {
+  const Home({super.key});
+
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  Section _section = Section.sing;
+  Singer? _singer;
+
+  /// Escolhida na biblioteca antes do cantor.
+  SongCard? _waiting;
+  OpenSong? _open;
+
+  /// Gravação aberta (o `.json` dela).
+  String? _playing;
+  final _focus = FocusScopeNode();
+  late final AppLifecycleListener _lifecycle;
+  late final Timer _watch;
+  BigInt _devicesSeen = BigInt.zero;
+  Devices? _devices;
+  bool _fullScreen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onExitRequested: () async {
+        await _leaveResult();
+        return AppExitResponse.exit;
+      },
+    );
+    texts.addListener(_rebuild);
+    HardwareKeyboard.instance.addHandler(_anywhere);
+    _devicesSeen = devicesRevision();
+    _watch = Timer.periodic(const Duration(seconds: 1), (_) => _checkDevices());
+    _start();
+  }
+
+  @override
+  void dispose() {
+    texts.removeListener(_rebuild);
+    HardwareKeyboard.instance.removeHandler(_anywhere);
+    _watch.cancel();
+    _lifecycle.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  void _tell(String text) => tell(context, text);
+
+  void _rebuild() => setState(() {});
+
+  Future<void> _start() async {
+    try {
+      _devices = await devices();
+      _fullScreen = (await startup()).fullScreen;
+    } catch (_) {
+      // Sem áudio ou sem dados: a tela que precisar deles explica.
+    }
+  }
+
+  /// F11 vale em qualquer tela, inclusive cantando.
+  bool _anywhere(KeyEvent e) {
+    if (e is! KeyDownEvent || e.logicalKey != LogicalKeyboardKey.f11) {
+      return false;
+    }
+    _fullScreen = !_fullScreen;
+    unawaited(setFullScreen(on_: _fullScreen));
+    unawaited(
+      setSwitch(which: Toggle.fullScreen, on_: _fullScreen).catchError((_) {}),
+    );
+    return true;
+  }
+
+  /// Avisa o que foi ligado ou desligado. Cantando, a tela de canto cuida disso.
+  Future<void> _checkDevices() async {
+    final now = devicesRevision();
+    if (now == _devicesSeen) return;
+    setState(() => _devicesSeen = now);
+    final Devices after;
+    try {
+      after = await devices();
+    } catch (_) {
+      return;
+    }
+    final before = _devices;
+    _devices = after;
+    final open = _open;
+    if (!mounted || (open?.singing ?? false)) return;
+    if (before != null) {
+      // O mesmo aparelho costuma ter microfone e saída.
+      final had = {...before.microphones, ...before.outputs};
+      final has = {...after.microphones, ...after.outputs};
+      final news = [
+        for (final d in has.difference(had)) tr.deviceOn(d),
+        for (final d in had.difference(has)) tr.deviceGone(d),
+      ];
+      if (news.isNotEmpty) _tell(news.join('\n'));
+    }
+    if (open == null || open.outcome != null || open.preparing) return;
+    final lost = open.stage?.frame(before: 0, after: 0).lost ?? false;
+    if (lost || open.error != null || (open.view?.fallback ?? false)) {
+      await _load(open);
+    }
+  }
+
+  Future<void> _go(Section section) async {
+    if (_open case final open? when open.singing || open.preparing) return;
+    await _leaveResult();
+    _closeSong();
+    setState(() {
+      _section = section;
+      _playing = null;
+      _waiting = null;
+    });
+  }
+
+  void _closeSong() {
+    final stage = _open?.stage;
+    _open = null;
+    if (stage != null) unawaited(stage.close().whenComplete(stage.dispose));
+  }
+
+  /// Sair do resultado sem responder guarda a nota; com pulos, fora do placar, como no 1.x.
+  Future<void> _leaveResult() async {
+    final open = _open;
+    if (open?.outcome case final outcome? when !open!.saved) {
+      await _save(open, ranked: outcome.jumps == 0);
+    }
+  }
+
+  Future<void> _save(OpenSong open, {required bool ranked}) async {
+    open.saved = true;
+    try {
+      final removed = await open.stage!.save(ranked: ranked);
+      if (removed > 0 && mounted) {
+        _tell(tr.removedOld('$removed'));
+      }
+    } catch (e) {
+      final (title, detail) = problemText(e);
+      if (mounted) _tell('$title. $detail');
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _pick(SongCard card) async {
+    final singer = _singer;
+    if (singer == null) {
+      setState(() {
+        _waiting = card;
+        _section = Section.sing;
+      });
+      return;
+    }
+    _closeSong();
+    final open = OpenSong(card, singer);
+    setState(() {
+      _open = open;
+      _waiting = null;
+      _section = Section.sing;
+    });
+    await _load(open);
+  }
+
+  Future<void> _load(OpenSong open) async {
+    final old = open.stage;
+    final first = open.view == null;
+    setState(() {
+      open
+        ..error = null
+        ..stage = null
+        ..view = null;
+    });
+    if (old != null) {
+      await old.close();
+      old.dispose();
+    }
+    try {
+      final stage = await Stage.open(
+        txt: open.card.txt,
+        singer: open.singer.id,
+      );
+      final view = await stage.view();
+      if (!mounted || _open != open) {
+        await stage.close();
+        stage.dispose();
+        return;
+      }
+      setState(() {
+        open
+          ..stage = stage
+          ..view = view
+          ..loadedTone = 0;
+        // Reabrir por causa de um dispositivo mantém as escolhas.
+        if (first) {
+          open
+            ..record = view.record
+            ..music = view.musicVolume
+            ..vocal = view.vocalVolume
+            ..tone = view.canChangeTone ? view.tone : 0;
+        }
+      });
+    } catch (e) {
+      if (mounted && _open == open) setState(() => open.error = e);
+    }
+  }
+
+  Future<void> _singNow() async {
+    final open = _open!;
+    if (open.preparing || open.view == null) return;
+    if (open.tone != open.loadedTone) {
+      setState(() => open.preparing = true);
+      try {
+        await open.stage!.setTone(tone: open.tone);
+        final view = await open.stage!.view();
+        open
+          ..view = view
+          ..loadedTone = open.tone;
+      } catch (e) {
+        final (title, detail) = problemText(e);
+        if (mounted) _tell('$title. $detail');
+      }
+      if (!mounted) return;
+      setState(() => open.preparing = false);
+      if (open.tone != open.loadedTone) return;
+    }
+    open.stage!.setVolumes(music: open.music, vocal: open.vocal);
+    open.stage!.sing(record: open.record);
+    setState(() {
+      open
+        ..singing = true
+        ..outcome = null
+        ..saved = false;
+    });
+  }
+
+  Future<void> _finished(SingEnd end) async {
+    final open = _open!;
+    switch (end) {
+      case SingEnd.result:
+        try {
+          open.stage!.pause();
+          final outcome = await open.stage!.outcome();
+          if (mounted) setState(() => open.outcome = outcome);
+        } catch (e) {
+          if (mounted) _tell(problemText(e).$1);
+        }
+      case SingEnd.save:
+        // Incompleta: fica no histórico, mas nunca vale recorde.
+        final jumps = open.stage!.frame(before: 0, after: 0).jumps;
+        await _save(open, ranked: jumps == 0);
+        if (mounted) _tell(tr.sessionSaved);
+      case SingEnd.discard:
+        await open.stage!.discard();
+    }
+    if (!mounted) return;
+    setState(() => open.singing = false);
+    if (end != SingEnd.result) await _go(Section.library);
+  }
+
+  Widget _page() {
+    final open = _open;
+    if (open != null) {
+      if (open.outcome case final outcome?) {
+        return ResultScreen(
+          open: open,
+          outcome: outcome,
+          onSave: (ranked) => _save(open, ranked: ranked),
+          onDiscard: () async {
+            open.saved = true;
+            await open.stage!.discard();
+            await _go(Section.library);
+          },
+          onAgain: () async {
+            await _leaveResult();
+            await _singNow();
+          },
+          onLibrary: () => _go(Section.library),
+        );
+      }
+      return BeforeScreen(
+        open: open,
+        onSing: _singNow,
+        onRetry: () => _load(open),
+        onBack: () => _go(Section.library),
+      );
+    }
+    if (_playing case final json?) {
+      return PlaybackScreen(
+        json: json,
+        onBack: () => setState(() => _playing = null),
+      );
+    }
+    void play(String json) => setState(() => _playing = json);
+    void home() => _go(Section.sing);
+    return switch (_section) {
+      Section.sing => SingersScreen(
+        current: _singer,
+        song: _waiting,
+        onPick: (singer) {
+          setState(() => _singer = singer);
+          final waiting = _waiting;
+          if (waiting != null) {
+            _pick(waiting);
+          } else {
+            _go(Section.library);
+          }
+        },
+      ),
+      Section.library => LibraryScreen(
+        onPick: _pick,
+        onBack: () => _go(Section.sing),
+      ),
+      Section.recordings => RecordingsScreen(
+        singer: _singer?.name,
+        onOpen: play,
+        onBack: home,
+      ),
+      Section.scores => ScoresScreen(onOpen: play, onBack: home),
+      Section.settings => SettingsScreen(
+        onBack: home,
+        devicesChanged: _devicesSeen,
+        onSingerRemoved: (id) {
+          if (_singer?.id == id) setState(() => _singer = null);
+        },
+      ),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final open = _open;
+    if (open != null && open.singing) {
+      return SingScreen(open: open, onEnd: _finished);
+    }
+    if (_playing != null) return _page();
+    return CallbackShortcuts(
+      bindings: {
+        for (final (i, section) in Section.values.indexed)
+          SingleActivator(
+            LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i),
+            control: true,
+          ): () =>
+              _go(section),
+      },
+      child: FocusScope(
+        node: _focus,
+        autofocus: true,
+        child: Scaffold(
+          body: Row(
+            children: [
+              _Sidebar(
+                current: open != null ? Section.sing : _section,
+                singer: _singer,
+                onGo: _go,
+              ),
+              Expanded(child: _page()),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Sidebar extends StatelessWidget {
+  const _Sidebar({
+    required this.current,
+    required this.singer,
+    required this.onGo,
+  });
+
+  final Section current;
+  final Singer? singer;
+  final void Function(Section) onGo;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 240,
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 28),
+    decoration: BoxDecoration(
+      color: Palco.surface,
+      border: Border(right: BorderSide(color: Palco.veil(.06))),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 6,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 0, 10, 20),
+          child: Row(
+            spacing: 10,
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: Palco.coral,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.mic_none_rounded,
+                  size: 22,
+                  color: Palco.background,
+                ),
+              ),
+              Text('Kara-o-que?', style: sora(20, FontWeight.w800)),
+            ],
+          ),
+        ),
+        for (final (i, section) in Section.values.indexed)
+          _item(section, 'Ctrl+${i + 1}'),
+        const Spacer(),
+        if (singer != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              color: Palco.veil(.03),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 2,
+              children: [
+                Text(
+                  tr.currentSinger,
+                  style: inter(12, color: Palco.secondary),
+                ),
+                Text(
+                  singer!.name,
+                  style: inter(14, weight: FontWeight.w600),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+      ],
+    ),
+  );
+
+  Widget _item(Section section, String keys) {
+    final on = section == current;
+    return Material(
+      color: on ? Palco.raised : Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: on
+            ? BorderSide(color: Palco.coral.withValues(alpha: .45))
+            : BorderSide.none,
+      ),
+      child: InkWell(
+        // As seções têm Ctrl+número; o Tab fica para o conteúdo da tela.
+        canRequestFocus: false,
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => onGo(section),
+        child: Container(
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            spacing: 10,
+            children: [
+              Icon(
+                section.icon,
+                size: 20,
+                color: on ? Palco.coral : Palco.secondary,
+              ),
+              Expanded(
+                child: Text(
+                  section.label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: inter(
+                    14,
+                    weight: on ? FontWeight.w600 : FontWeight.w500,
+                    color: on ? Palco.text : Palco.secondary,
+                  ),
+                ),
+              ),
+              Text(keys, style: inter(12, color: Palco.dim)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

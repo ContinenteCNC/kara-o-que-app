@@ -15,6 +15,7 @@ koq-core.workspace = true
 flacenc = { version = "0.5.1", default-features = false }
 rubato = "5.1.1"
 symphonia = { version = "0.6.1", features = ["mp3", "isomp4", "aac"] }
-
-[dev-dependencies]
+ebur128 = "0.1.11"
 hound = "3.5.1"
+mp3lame-encoder = "0.3"
+

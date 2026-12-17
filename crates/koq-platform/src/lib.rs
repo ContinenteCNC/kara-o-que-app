@@ -1,5 +1,12 @@
 //! O que muda por sistema fica aqui, atrás de traits ou de funções com versão para cada um.
 
+mod devices;
+mod window;
+
+pub use devices::devices_revision;
+use std::path::{Path, PathBuf};
+pub use window::set_full_screen;
+
 /// Pede ao Windows a prioridade "Pro Audio" (MMCSS) para a thread atual, até ela terminar. O cpal não
 /// pede nada por padrão, e com a feature `realtime` pede só a classe "Audio".
 #[cfg(windows)]
@@ -14,6 +21,56 @@ pub fn promote_audio_thread() -> bool {
 #[cfg(not(windows))]
 pub fn promote_audio_thread() -> bool {
     false
+}
+
+/// Pasta do Ultimate Vocal Remover 6: `chosen` (do config.json), a do instalador dele ou a padrão.
+#[cfg(windows)]
+pub fn uvr_folder(chosen: Option<PathBuf>) -> Option<PathBuf> {
+    use winreg::RegKey;
+    use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_64KEY};
+    let mut found: Vec<PathBuf> = chosen.into_iter().collect();
+    for root in [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE] {
+        let path = r"Software\Microsoft\Windows\CurrentVersion\Uninstall";
+        let Ok(list) =
+            RegKey::predef(root).open_subkey_with_flags(path, KEY_READ | KEY_WOW64_64KEY)
+        else {
+            continue;
+        };
+        for app in list.enum_keys().flatten() {
+            let Ok(app) = list.open_subkey(app) else {
+                continue;
+            };
+            let name: String = app.get_value("DisplayName").unwrap_or_default();
+            if name.starts_with("Ultimate Vocal Remover")
+                && let Ok(dir) = app.get_value::<String, _>("InstallLocation")
+            {
+                found.push(dir.into());
+            }
+        }
+    }
+    if let Some(base) = std::env::var_os("LOCALAPPDATA") {
+        found.push(PathBuf::from(base).join(r"Programs\Ultimate Vocal Remover 6"));
+    }
+    found.into_iter().find(|d| d.join("UVR_CLI.exe").is_file())
+}
+
+#[cfg(not(windows))]
+pub fn uvr_folder(_chosen: Option<PathBuf>) -> Option<PathBuf> {
+    None
+}
+
+/// Mostra um arquivo, já selecionado, no gerenciador de arquivos.
+pub fn reveal(path: &Path) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        let select = format!("/select,\"{}\"", path.display());
+        let _ = std::process::Command::new("explorer")
+            .raw_arg(select)
+            .spawn();
+    }
+    #[cfg(not(windows))]
+    let _ = path;
 }
 
 #[cfg(all(test, windows))]

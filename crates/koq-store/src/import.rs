@@ -142,6 +142,7 @@ fn import_config(old_dir: &Path, config: &mut Config) -> Result<usize> {
         .get_mut("recordings")
         .and_then(Value::as_object_mut)
         .and_then(|r| r.remove("dir"));
+    let chosen = section.as_ref().and_then(Value::as_str).is_some();
     let dir = section
         .as_ref()
         .and_then(Value::as_str)
@@ -183,6 +184,11 @@ fn import_config(old_dir: &Path, config: &mut Config) -> Result<usize> {
             && !known.iter().any(same)
         {
             known.push(json!(dir));
+        }
+        // Quem escolheu a pasta no 1.x (outro disco, por exemplo) continua nela, numa subpasta.
+        if chosen {
+            let new_dir = json!(dir.join("Kara-o-que"));
+            recordings.entry("dir").or_insert(new_dir);
         }
     })?;
     Ok(added)
@@ -262,6 +268,24 @@ mod tests {
                 .len(),
             1
         );
+    }
+
+    #[test]
+    fn a_chosen_recordings_folder_is_kept() {
+        let dir = Folder::new("import-dir");
+        let (old_dir, voices) = (dir.path.join("velho"), dir.path.join("vozes"));
+        std::fs::create_dir_all(&old_dir).unwrap();
+        std::fs::create_dir_all(&voices).unwrap();
+        let old = Connection::open(old_dir.join("karaoke.db")).unwrap();
+        old.execute_batch(FIRST).unwrap();
+        let text = json!({"recordings": {"dir": voices}}).to_string();
+        std::fs::write(old_dir.join("config.json"), text).unwrap();
+        let mut db = Db::open(&dir.path.join("novo.db")).unwrap();
+        let mut config = Config::open(&dir.path.join("config.json"));
+        import(&old_dir, &mut db, &mut config).unwrap();
+        let new = crate::recordings::folder(&config, &dir.path);
+        assert_eq!(new, voices.join("Kara-o-que"));
+        assert_eq!(crate::recordings::old_folders(&config), [voices]);
     }
 
     #[test]
