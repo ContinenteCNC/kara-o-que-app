@@ -2097,6 +2097,120 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Desligado: {name}'**
   String deviceGone(String name);
+
+  /// No description provided for @keyOriginalCurve.
+  ///
+  /// In pt, this message translates to:
+  /// **'curva original'**
+  String get keyOriginalCurve;
+
+  /// No description provided for @keyDiagnostics.
+  ///
+  /// In pt, this message translates to:
+  /// **'diagnóstico'**
+  String get keyDiagnostics;
+
+  /// No description provided for @originalShown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Curva da voz original à mostra'**
+  String get originalShown;
+
+  /// No description provided for @originalHidden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Curva da voz original escondida'**
+  String get originalHidden;
+
+  /// No description provided for @showOriginal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar a curva da voz original'**
+  String get showOriginal;
+
+  /// No description provided for @showOriginalHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'C muda durante a música; vale também nas gravações'**
+  String get showOriginalHint;
+
+  /// No description provided for @diagQuiet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume baixo'**
+  String get diagQuiet;
+
+  /// No description provided for @diagNoise.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pouco periódico'**
+  String get diagNoise;
+
+  /// No description provided for @diagVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com tom'**
+  String get diagVoice;
+
+  /// No description provided for @diagTooShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trecho curto demais'**
+  String get diagTooShort;
+
+  /// No description provided for @diagLevel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume'**
+  String get diagLevel;
+
+  /// No description provided for @diagPeriod.
+  ///
+  /// In pt, this message translates to:
+  /// **'Periodicidade'**
+  String get diagPeriod;
+
+  /// No description provided for @diagLimit.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value} (limiar {limit})'**
+  String diagLimit(String value, String limit);
+
+  /// No description provided for @diagAnalyzing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz original: analisando…'**
+  String get diagAnalyzing;
+
+  /// No description provided for @diagNoOriginal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz original: esta música não tem vocal separado'**
+  String get diagNoOriginal;
+
+  /// No description provided for @diagCoverage.
+  ///
+  /// In pt, this message translates to:
+  /// **'{part} do vocal tem tom com esses limiares'**
+  String diagCoverage(String part);
+
+  /// No description provided for @diagLatency.
+  ///
+  /// In pt, this message translates to:
+  /// **'Windows: entrada {input} ms, saída {output} ms · atraso {delay} ms'**
+  String diagLatency(String input, String output, String delay);
+
+  /// No description provided for @diagFaults.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falhas: {output} na saída, {mic} no microfone'**
+  String diagFaults(String output, String mic);
+
+  /// No description provided for @diagNoFaults.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma falha de áudio'**
+  String get diagNoFaults;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

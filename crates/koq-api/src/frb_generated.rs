@@ -42,7 +42,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1356079193;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -271907037;
 
 // Section: executor
 
@@ -473,6 +473,56 @@ fn wire__crate__api__recordings__Playback_open_impl(
         },
     )
 }
+fn wire__crate__api__recordings__Playback_original_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "Playback_original",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Playback>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::recordings::Playback::original(&*api_that_guard))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__recordings__Playback_pause_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -831,6 +881,53 @@ fn wire__crate__api__recordings__Playback_view_impl(
         },
     )
 }
+fn wire__crate__api__stage__Stage_audio_status_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "Stage_audio_status",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Stage>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok =
+                    Ok::<_, ()>(crate::api::stage::Stage::audio_status(&*api_that_guard))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__stage__Stage_close_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1013,6 +1110,56 @@ fn wire__crate__api__stage__Stage_open_impl(
             move |context| {
                 transform_result_sse::<_, crate::api::AppError>((move || {
                     let output_ok = crate::api::stage::Stage::open(api_txt, api_singer)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__stage__Stage_original_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "Stage_original",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Stage>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::stage::Stage::original(&*api_that_guard))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -2593,6 +2740,28 @@ impl SseDecode for crate::api::AppError {
     }
 }
 
+impl SseDecode for crate::api::stage::AudioStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_inRate = <u32>::sse_decode(deserializer);
+        let mut var_outRate = <u32>::sse_decode(deserializer);
+        let mut var_inMs = <f64>::sse_decode(deserializer);
+        let mut var_outMs = <f64>::sse_decode(deserializer);
+        let mut var_delayMs = <f64>::sse_decode(deserializer);
+        let mut var_outFaults = <u32>::sse_decode(deserializer);
+        let mut var_micFaults = <u32>::sse_decode(deserializer);
+        return crate::api::stage::AudioStatus {
+            in_rate: var_inRate,
+            out_rate: var_outRate,
+            in_ms: var_inMs,
+            out_ms: var_outMs,
+            delay_ms: var_delayMs,
+            out_faults: var_outFaults,
+            mic_faults: var_micFaults,
+        };
+    }
+}
+
 impl SseDecode for bool {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2671,12 +2840,15 @@ impl SseDecode for crate::api::stage::Frame {
         let mut var_golden = <u32>::sse_decode(deserializer);
         let mut var_jumps = <u32>::sse_decode(deserializer);
         let mut var_levelDb = <f64>::sse_decode(deserializer);
+        let mut var_cmin = <f64>::sse_decode(deserializer);
+        let mut var_hz = <Option<f64>>::sse_decode(deserializer);
         let mut var_curveT = <Vec<f32>>::sse_decode(deserializer);
         let mut var_curvePitch = <Vec<f32>>::sse_decode(deserializer);
         let mut var_hits = <Vec<f32>>::sse_decode(deserializer);
         let mut var_line = <Option<u32>>::sse_decode(deserializer);
         let mut var_linePoints = <u32>::sse_decode(deserializer);
         let mut var_linePrecision = <f64>::sse_decode(deserializer);
+        let mut var_lines = <Vec<f32>>::sse_decode(deserializer);
         return crate::api::stage::Frame {
             t: var_t,
             playing: var_playing,
@@ -2689,12 +2861,15 @@ impl SseDecode for crate::api::stage::Frame {
             golden: var_golden,
             jumps: var_jumps,
             level_db: var_levelDb,
+            cmin: var_cmin,
+            hz: var_hz,
             curve_t: var_curveT,
             curve_pitch: var_curvePitch,
             hits: var_hits,
             line: var_line,
             line_points: var_linePoints,
             line_precision: var_linePrecision,
+            lines: var_lines,
         };
     }
 }
@@ -2966,6 +3141,17 @@ impl SseDecode for Option<i64> {
     }
 }
 
+impl SseDecode for Option<crate::api::stage::OriginalVoice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::stage::OriginalVoice>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::Problem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2985,6 +3171,28 @@ impl SseDecode for Option<u32> {
         } else {
             return None;
         }
+    }
+}
+
+impl SseDecode for crate::api::stage::OriginalVoice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_hopS = <f64>::sse_decode(deserializer);
+        let mut var_pitch = <Vec<f32>>::sse_decode(deserializer);
+        let mut var_levelDb = <Vec<f32>>::sse_decode(deserializer);
+        let mut var_cmin = <Vec<f32>>::sse_decode(deserializer);
+        let mut var_gateDb = <f64>::sse_decode(deserializer);
+        let mut var_threshold = <f64>::sse_decode(deserializer);
+        let mut var_coverage = <f64>::sse_decode(deserializer);
+        return crate::api::stage::OriginalVoice {
+            hop_s: var_hopS,
+            pitch: var_pitch,
+            level_db: var_levelDb,
+            cmin: var_cmin,
+            gate_db: var_gateDb,
+            threshold: var_threshold,
+            coverage: var_coverage,
+        };
     }
 }
 
@@ -3184,6 +3392,7 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_record = <bool>::sse_decode(deserializer);
         let mut var_sameVolume = <bool>::sse_decode(deserializer);
         let mut var_fullScreen = <bool>::sse_decode(deserializer);
+        let mut var_showOriginal = <bool>::sse_decode(deserializer);
         let mut var_microphone = <Option<String>>::sse_decode(deserializer);
         let mut var_output = <Option<String>>::sse_decode(deserializer);
         let mut var_language = <Option<String>>::sse_decode(deserializer);
@@ -3208,6 +3417,7 @@ impl SseDecode for crate::api::settings::SettingsView {
             record: var_record,
             same_volume: var_sameVolume,
             full_screen: var_fullScreen,
+            show_original: var_showOriginal,
             microphone: var_microphone,
             output: var_output,
             language: var_language,
@@ -3308,6 +3518,10 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_tone = <i32>::sse_decode(deserializer);
         let mut var_canChangeTone = <bool>::sse_decode(deserializer);
         let mut var_wave = <Vec<f32>>::sse_decode(deserializer);
+        let mut var_voiceWave = <Vec<f32>>::sse_decode(deserializer);
+        let mut var_showOriginal = <bool>::sse_decode(deserializer);
+        let mut var_gateDb = <f64>::sse_decode(deserializer);
+        let mut var_threshold = <f64>::sse_decode(deserializer);
         let mut var_hasVocal = <bool>::sse_decode(deserializer);
         let mut var_musicVolume = <f64>::sse_decode(deserializer);
         let mut var_vocalVolume = <f64>::sse_decode(deserializer);
@@ -3331,6 +3545,10 @@ impl SseDecode for crate::api::stage::SongView {
             tone: var_tone,
             can_change_tone: var_canChangeTone,
             wave: var_wave,
+            voice_wave: var_voiceWave,
+            show_original: var_showOriginal,
+            gate_db: var_gateDb,
+            threshold: var_threshold,
             has_vocal: var_hasVocal,
             music_volume: var_musicVolume,
             vocal_volume: var_vocalVolume,
@@ -3366,6 +3584,7 @@ impl SseDecode for crate::api::settings::Toggle {
             1 => crate::api::settings::Toggle::Record,
             2 => crate::api::settings::Toggle::SameVolume,
             3 => crate::api::settings::Toggle::FullScreen,
+            4 => crate::api::settings::Toggle::ShowOriginal,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -3462,54 +3681,58 @@ fn pde_ffi_dispatcher_primary_impl(
         6 => wire__crate__api__recordings__Playback_close_impl(port, ptr, rust_vec_len, data_len),
         7 => wire__crate__api__recordings__Playback_export_impl(port, ptr, rust_vec_len, data_len),
         9 => wire__crate__api__recordings__Playback_open_impl(port, ptr, rust_vec_len, data_len),
-        12 => wire__crate__api__recordings__Playback_save_song_gain_impl(
+        10 => {
+            wire__crate__api__recordings__Playback_original_impl(port, ptr, rust_vec_len, data_len)
+        }
+        13 => wire__crate__api__recordings__Playback_save_song_gain_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        16 => wire__crate__api__recordings__Playback_view_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__stage__Stage_close_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__crate__api__stage__Stage_discard_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__crate__api__stage__Stage_open_impl(port, ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__stage__Stage_outcome_impl(port, ptr, rust_vec_len, data_len),
-        24 => wire__crate__api__stage__Stage_reconnect_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__stage__Stage_save_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__crate__api__stage__Stage_set_tone_impl(port, ptr, rust_vec_len, data_len),
-        30 => wire__crate__api__stage__Stage_tone_ready_impl(port, ptr, rust_vec_len, data_len),
-        31 => wire__crate__api__stage__Stage_view_impl(port, ptr, rust_vec_len, data_len),
-        32 => wire__crate__api__library__add_singer_impl(port, ptr, rust_vec_len, data_len),
-        33 => wire__crate__api__settings__add_song_folder_impl(port, ptr, rust_vec_len, data_len),
-        37 => {
+        17 => wire__crate__api__recordings__Playback_view_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__stage__Stage_close_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__stage__Stage_discard_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__crate__api__stage__Stage_open_impl(port, ptr, rust_vec_len, data_len),
+        23 => wire__crate__api__stage__Stage_original_impl(port, ptr, rust_vec_len, data_len),
+        24 => wire__crate__api__stage__Stage_outcome_impl(port, ptr, rust_vec_len, data_len),
+        27 => wire__crate__api__stage__Stage_reconnect_impl(port, ptr, rust_vec_len, data_len),
+        28 => wire__crate__api__stage__Stage_save_impl(port, ptr, rust_vec_len, data_len),
+        30 => wire__crate__api__stage__Stage_set_tone_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__stage__Stage_tone_ready_impl(port, ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__stage__Stage_view_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__library__add_singer_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__settings__add_song_folder_impl(port, ptr, rust_vec_len, data_len),
+        40 => {
             wire__crate__api__recordings__delete_recording_impl(port, ptr, rust_vec_len, data_len)
         }
-        38 => wire__crate__api__settings__devices_impl(port, ptr, rust_vec_len, data_len),
-        41 => wire__crate__api__library__import_old_impl(port, ptr, rust_vec_len, data_len),
-        42 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
-        43 => wire__crate__api__recordings__list_recordings_impl(port, ptr, rust_vec_len, data_len),
-        44 => wire__crate__api__scores__list_sessions_impl(port, ptr, rust_vec_len, data_len),
-        45 => wire__crate__api__library__list_songs_impl(port, ptr, rust_vec_len, data_len),
-        46 => wire__crate__api__settings__pick_folder_impl(port, ptr, rust_vec_len, data_len),
-        47 => wire__crate__api__settings__remove_singer_impl(port, ptr, rust_vec_len, data_len),
-        48 => {
+        41 => wire__crate__api__settings__devices_impl(port, ptr, rust_vec_len, data_len),
+        44 => wire__crate__api__library__import_old_impl(port, ptr, rust_vec_len, data_len),
+        45 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
+        46 => wire__crate__api__recordings__list_recordings_impl(port, ptr, rust_vec_len, data_len),
+        47 => wire__crate__api__scores__list_sessions_impl(port, ptr, rust_vec_len, data_len),
+        48 => wire__crate__api__library__list_songs_impl(port, ptr, rust_vec_len, data_len),
+        49 => wire__crate__api__settings__pick_folder_impl(port, ptr, rust_vec_len, data_len),
+        50 => wire__crate__api__settings__remove_singer_impl(port, ptr, rust_vec_len, data_len),
+        51 => {
             wire__crate__api__settings__remove_song_folder_impl(port, ptr, rust_vec_len, data_len)
         }
-        50 => wire__crate__api__recordings__save_voice_settings_impl(
+        53 => wire__crate__api__recordings__save_voice_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        51 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
-        52 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
-        53 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
-        54 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
-        55 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
-        60 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
+        54 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
+        55 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -3524,23 +3747,24 @@ fn pde_ffi_dispatcher_sync_impl(
     match func_id {
         3 => wire__crate__api__settings__MicTest_level_db_impl(ptr, rust_vec_len, data_len),
         8 => wire__crate__api__recordings__Playback_frame_impl(ptr, rust_vec_len, data_len),
-        10 => wire__crate__api__recordings__Playback_pause_impl(ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__recordings__Playback_play_impl(ptr, rust_vec_len, data_len),
-        13 => wire__crate__api__recordings__Playback_seek_impl(ptr, rust_vec_len, data_len),
-        14 => wire__crate__api__recordings__Playback_set_voice_impl(ptr, rust_vec_len, data_len),
-        15 => wire__crate__api__recordings__Playback_set_volumes_impl(ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__stage__Stage_frame_impl(ptr, rust_vec_len, data_len),
-        22 => wire__crate__api__stage__Stage_pause_impl(ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__stage__Stage_play_impl(ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__stage__Stage_seek_impl(ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__stage__Stage_set_volumes_impl(ptr, rust_vec_len, data_len),
-        29 => wire__crate__api__stage__Stage_sing_impl(ptr, rust_vec_len, data_len),
-        34 => wire__crate__api__recordings__busy_progress_impl(ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__recordings__cancel_busy_impl(ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__app__core_version_impl(ptr, rust_vec_len, data_len),
-        39 => wire__crate__api__settings__devices_revision_impl(ptr, rust_vec_len, data_len),
-        40 => wire__crate__api__library__fold_impl(ptr, rust_vec_len, data_len),
-        49 => wire__crate__api__recordings__reveal_file_impl(ptr, rust_vec_len, data_len),
+        11 => wire__crate__api__recordings__Playback_pause_impl(ptr, rust_vec_len, data_len),
+        12 => wire__crate__api__recordings__Playback_play_impl(ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__recordings__Playback_seek_impl(ptr, rust_vec_len, data_len),
+        15 => wire__crate__api__recordings__Playback_set_voice_impl(ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__recordings__Playback_set_volumes_impl(ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__stage__Stage_audio_status_impl(ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__stage__Stage_frame_impl(ptr, rust_vec_len, data_len),
+        25 => wire__crate__api__stage__Stage_pause_impl(ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__stage__Stage_play_impl(ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__stage__Stage_seek_impl(ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__stage__Stage_set_volumes_impl(ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__stage__Stage_sing_impl(ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__recordings__busy_progress_impl(ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__recordings__cancel_busy_impl(ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__app__core_version_impl(ptr, rust_vec_len, data_len),
+        42 => wire__crate__api__settings__devices_revision_impl(ptr, rust_vec_len, data_len),
+        43 => wire__crate__api__library__fold_impl(ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__recordings__reveal_file_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -3605,6 +3829,32 @@ impl flutter_rust_bridge::IntoDart for crate::api::AppError {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::AppError {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::AppError> for crate::api::AppError {
     fn into_into_dart(self) -> crate::api::AppError {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::stage::AudioStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.in_rate.into_into_dart().into_dart(),
+            self.out_rate.into_into_dart().into_dart(),
+            self.in_ms.into_into_dart().into_dart(),
+            self.out_ms.into_into_dart().into_dart(),
+            self.delay_ms.into_into_dart().into_dart(),
+            self.out_faults.into_into_dart().into_dart(),
+            self.mic_faults.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::stage::AudioStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::stage::AudioStatus>
+    for crate::api::stage::AudioStatus
+{
+    fn into_into_dart(self) -> crate::api::stage::AudioStatus {
         self
     }
 }
@@ -3685,12 +3935,15 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Frame {
             self.golden.into_into_dart().into_dart(),
             self.jumps.into_into_dart().into_dart(),
             self.level_db.into_into_dart().into_dart(),
+            self.cmin.into_into_dart().into_dart(),
+            self.hz.into_into_dart().into_dart(),
             self.curve_t.into_into_dart().into_dart(),
             self.curve_pitch.into_into_dart().into_dart(),
             self.hits.into_into_dart().into_dart(),
             self.line.into_into_dart().into_dart(),
             self.line_points.into_into_dart().into_dart(),
             self.line_precision.into_into_dart().into_dart(),
+            self.lines.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -3817,6 +4070,32 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::Number>
     for crate::api::settings::Number
 {
     fn into_into_dart(self) -> crate::api::settings::Number {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::stage::OriginalVoice {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.hop_s.into_into_dart().into_dart(),
+            self.pitch.into_into_dart().into_dart(),
+            self.level_db.into_into_dart().into_dart(),
+            self.cmin.into_into_dart().into_dart(),
+            self.gate_db.into_into_dart().into_dart(),
+            self.threshold.into_into_dart().into_dart(),
+            self.coverage.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::stage::OriginalVoice
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::stage::OriginalVoice>
+    for crate::api::stage::OriginalVoice
+{
+    fn into_into_dart(self) -> crate::api::stage::OriginalVoice {
         self
     }
 }
@@ -4022,6 +4301,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.record.into_into_dart().into_dart(),
             self.same_volume.into_into_dart().into_dart(),
             self.full_screen.into_into_dart().into_dart(),
+            self.show_original.into_into_dart().into_dart(),
             self.microphone.into_into_dart().into_dart(),
             self.output.into_into_dart().into_dart(),
             self.language.into_into_dart().into_dart(),
@@ -4150,6 +4430,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.tone.into_into_dart().into_dart(),
             self.can_change_tone.into_into_dart().into_dart(),
             self.wave.into_into_dart().into_dart(),
+            self.voice_wave.into_into_dart().into_dart(),
+            self.show_original.into_into_dart().into_dart(),
+            self.gate_db.into_into_dart().into_dart(),
+            self.threshold.into_into_dart().into_dart(),
             self.has_vocal.into_into_dart().into_dart(),
             self.music_volume.into_into_dart().into_dart(),
             self.vocal_volume.into_into_dart().into_dart(),
@@ -4198,6 +4482,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
             Self::Record => 1.into_dart(),
             Self::SameVolume => 2.into_dart(),
             Self::FullScreen => 3.into_dart(),
+            Self::ShowOriginal => 4.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -4327,6 +4612,19 @@ impl SseEncode for crate::api::AppError {
     }
 }
 
+impl SseEncode for crate::api::stage::AudioStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.in_rate, serializer);
+        <u32>::sse_encode(self.out_rate, serializer);
+        <f64>::sse_encode(self.in_ms, serializer);
+        <f64>::sse_encode(self.out_ms, serializer);
+        <f64>::sse_encode(self.delay_ms, serializer);
+        <u32>::sse_encode(self.out_faults, serializer);
+        <u32>::sse_encode(self.mic_faults, serializer);
+    }
+}
+
 impl SseEncode for bool {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4399,12 +4697,15 @@ impl SseEncode for crate::api::stage::Frame {
         <u32>::sse_encode(self.golden, serializer);
         <u32>::sse_encode(self.jumps, serializer);
         <f64>::sse_encode(self.level_db, serializer);
+        <f64>::sse_encode(self.cmin, serializer);
+        <Option<f64>>::sse_encode(self.hz, serializer);
         <Vec<f32>>::sse_encode(self.curve_t, serializer);
         <Vec<f32>>::sse_encode(self.curve_pitch, serializer);
         <Vec<f32>>::sse_encode(self.hits, serializer);
         <Option<u32>>::sse_encode(self.line, serializer);
         <u32>::sse_encode(self.line_points, serializer);
         <f64>::sse_encode(self.line_precision, serializer);
+        <Vec<f32>>::sse_encode(self.lines, serializer);
     }
 }
 
@@ -4637,6 +4938,16 @@ impl SseEncode for Option<i64> {
     }
 }
 
+impl SseEncode for Option<crate::api::stage::OriginalVoice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::stage::OriginalVoice>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::Problem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4654,6 +4965,19 @@ impl SseEncode for Option<u32> {
         if let Some(value) = self {
             <u32>::sse_encode(value, serializer);
         }
+    }
+}
+
+impl SseEncode for crate::api::stage::OriginalVoice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <f64>::sse_encode(self.hop_s, serializer);
+        <Vec<f32>>::sse_encode(self.pitch, serializer);
+        <Vec<f32>>::sse_encode(self.level_db, serializer);
+        <Vec<f32>>::sse_encode(self.cmin, serializer);
+        <f64>::sse_encode(self.gate_db, serializer);
+        <f64>::sse_encode(self.threshold, serializer);
+        <f64>::sse_encode(self.coverage, serializer);
     }
 }
 
@@ -4801,6 +5125,7 @@ impl SseEncode for crate::api::settings::SettingsView {
         <bool>::sse_encode(self.record, serializer);
         <bool>::sse_encode(self.same_volume, serializer);
         <bool>::sse_encode(self.full_screen, serializer);
+        <bool>::sse_encode(self.show_original, serializer);
         <Option<String>>::sse_encode(self.microphone, serializer);
         <Option<String>>::sse_encode(self.output, serializer);
         <Option<String>>::sse_encode(self.language, serializer);
@@ -4881,6 +5206,10 @@ impl SseEncode for crate::api::stage::SongView {
         <i32>::sse_encode(self.tone, serializer);
         <bool>::sse_encode(self.can_change_tone, serializer);
         <Vec<f32>>::sse_encode(self.wave, serializer);
+        <Vec<f32>>::sse_encode(self.voice_wave, serializer);
+        <bool>::sse_encode(self.show_original, serializer);
+        <f64>::sse_encode(self.gate_db, serializer);
+        <f64>::sse_encode(self.threshold, serializer);
         <bool>::sse_encode(self.has_vocal, serializer);
         <f64>::sse_encode(self.music_volume, serializer);
         <f64>::sse_encode(self.vocal_volume, serializer);
@@ -4911,6 +5240,7 @@ impl SseEncode for crate::api::settings::Toggle {
                 crate::api::settings::Toggle::Record => 1,
                 crate::api::settings::Toggle::SameVolume => 2,
                 crate::api::settings::Toggle::FullScreen => 3,
+                crate::api::settings::Toggle::ShowOriginal => 4,
                 _ => {
                     unimplemented!("");
                 }

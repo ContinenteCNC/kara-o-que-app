@@ -14,6 +14,10 @@ abstract final class Palco {
   static const coral = Color(0xFFFF6B4A);
   static const amber = Color(0xFFFFB547);
   static const turquoise = Color(0xFF2EC4B6);
+
+  /// Voz original: curva e forma de onda.
+  static const original = Color(0xFFFFA046);
+  static const originalWave = Color(0xFF5AC8FF);
   static const good = Color(0xFF4ADE80);
   static const bad = Color(0xFFF43F5E);
   static const note = Color(0xFF5B6A8C);

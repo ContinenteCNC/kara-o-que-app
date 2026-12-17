@@ -490,6 +490,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       title(tr.whenSinging),
       volume(tr.music, Number.singMusic, s.singMusic),
       volume(tr.originalVoice, Number.singVocal, s.singVocal),
+      SwitchRow(
+        tr.showOriginal,
+        hint: tr.showOriginalHint,
+        value: s.showOriginal,
+        onChanged: (on) => _switch(Toggle.showOriginal, on),
+      ),
       title(tr.whenListening),
       volume(tr.yourVoice, Number.playbackVoice, s.playbackVoice),
       volume(tr.music, Number.playbackMusic, s.playbackMusic),

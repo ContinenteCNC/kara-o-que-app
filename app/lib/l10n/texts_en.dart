@@ -1125,4 +1125,71 @@ class TextsEn extends Texts {
   String deviceGone(String name) {
     return 'Disconnected: $name';
   }
+
+  @override
+  String get keyOriginalCurve => 'original curve';
+
+  @override
+  String get keyDiagnostics => 'diagnostics';
+
+  @override
+  String get originalShown => 'Original voice curve shown';
+
+  @override
+  String get originalHidden => 'Original voice curve hidden';
+
+  @override
+  String get showOriginal => 'Show the original voice curve';
+
+  @override
+  String get showOriginalHint =>
+      'C switches during the song; also applies to recordings';
+
+  @override
+  String get diagQuiet => 'Too quiet';
+
+  @override
+  String get diagNoise => 'Not periodic';
+
+  @override
+  String get diagVoice => 'Has a pitch';
+
+  @override
+  String get diagTooShort => 'Too short';
+
+  @override
+  String get diagLevel => 'Volume';
+
+  @override
+  String get diagPeriod => 'Periodicity';
+
+  @override
+  String diagLimit(String value, String limit) {
+    return '$value (limit $limit)';
+  }
+
+  @override
+  String get diagAnalyzing => 'Original voice: analyzing…';
+
+  @override
+  String get diagNoOriginal =>
+      'Original voice: this song has no separate vocals';
+
+  @override
+  String diagCoverage(String part) {
+    return '$part of the vocals has a pitch with these limits';
+  }
+
+  @override
+  String diagLatency(String input, String output, String delay) {
+    return 'Windows: input $input ms, output $output ms · delay $delay ms';
+  }
+
+  @override
+  String diagFaults(String output, String mic) {
+    return 'Dropouts: $output in the output, $mic in the microphone';
+  }
+
+  @override
+  String get diagNoFaults => 'No audio dropouts';
 }

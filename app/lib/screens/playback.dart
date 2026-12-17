@@ -44,6 +44,8 @@ class _PlaybackScreenState extends State<PlaybackScreen>
   BigInt? _lostAt;
   bool _opening = false;
   bool _panel = false;
+  OriginalVoice? _original;
+  late bool _showOriginal;
   final _focus = FocusNode();
   final _panelFocus = FocusScopeNode();
   String? _hint;
@@ -85,6 +87,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
       _playback = playback;
       if (at == null) {
         _view = view;
+        _showOriginal = view.song.showOriginal;
         _voice = view.voice;
         _songGain = view.songGain;
         _voiceVolume = view.voiceVolume;
@@ -100,6 +103,9 @@ class _PlaybackScreenState extends State<PlaybackScreen>
       }
       _lostAt = null;
       unawaited(playback.analyze());
+      if (_original == null && view.song.hasVocal) {
+        unawaited(_loadOriginal(playback));
+      }
       if (!_ticker.isActive) unawaited(_ticker.start());
       if (at != null) unawaited(_show(tr.audioIsBack));
     } catch (e) {
@@ -107,6 +113,16 @@ class _PlaybackScreenState extends State<PlaybackScreen>
     }
     _opening = false;
     if (mounted) setState(() {});
+  }
+
+  Future<void> _loadOriginal(Playback p) async {
+    final original = await p.original();
+    if (mounted) setState(() => _original = original);
+  }
+
+  void _toggleOriginal() {
+    setState(() => _showOriginal = !_showOriginal);
+    unawaited(_show(_showOriginal ? tr.originalShown : tr.originalHidden));
   }
 
   Frame _read(Playback p) =>
@@ -226,6 +242,10 @@ class _PlaybackScreenState extends State<PlaybackScreen>
         () => _volume(tr.originalVoice, vocal: volumeStep(_vocal)),
         false,
       ),
+      LogicalKeyboardKey.keyC when _view.song.hasVocal => (
+        _toggleOriginal,
+        false,
+      ),
       LogicalKeyboardKey.equal ||
       LogicalKeyboardKey.add ||
       LogicalKeyboardKey.numpadAdd => (() => _gain(1), true),
@@ -298,6 +318,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
                 child: SongBar(
                   _view.song,
                   frame,
+                  voice: Palco.text,
                   onSeek: (t) => _playback!.seek(t: t),
                 ),
               ),
@@ -308,7 +329,10 @@ class _PlaybackScreenState extends State<PlaybackScreen>
                   ('← →', tr.keyLine),
                   ('G', tr.keyYourVoice),
                   ('M', tr.keyMusic),
-                  if (_view.song.hasVocal) ('V', tr.keyOriginal),
+                  if (_view.song.hasVocal) ...[
+                    ('V', tr.keyOriginal),
+                    ('C', tr.keyOriginalCurve),
+                  ],
                   ('T', tr.keyEffects),
                   ('F', tr.keyAdjust),
                   ('E', tr.keyExport),
@@ -411,7 +435,13 @@ class _PlaybackScreenState extends State<PlaybackScreen>
     fit: StackFit.expand,
     children: [
       RepaintBoundary(
-        child: CustomPaint(painter: NotesPainter(_view.song, frame)),
+        child: CustomPaint(
+          painter: NotesPainter(
+            _view.song,
+            frame,
+            original: _showOriginal ? _original : null,
+          ),
+        ),
       ),
       Positioned(
         left: 32,

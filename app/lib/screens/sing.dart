@@ -11,6 +11,7 @@ import '../src/rust/api/stage.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'diagnostics.dart';
 import 'song_view.dart';
 import 'stage_painters.dart';
 
@@ -45,6 +46,10 @@ class _SingScreenState extends State<SingScreen>
   late double _music = widget.open.music;
   late double _vocal = widget.open.vocal;
 
+  OriginalVoice? _original;
+  late bool _showOriginal = _song.showOriginal;
+  bool _diagnostics = false;
+
   /// Aviso passageiro (volume), com a hora de sumir.
   String? _hint;
   int _hintId = 0;
@@ -57,6 +62,7 @@ class _SingScreenState extends State<SingScreen>
     super.initState();
     _frame = ValueNotifier(_read());
     _ticker = createTicker((_) => _tick())..start();
+    if (_song.hasVocal) unawaited(_loadOriginal());
     _lifecycle = AppLifecycleListener(
       onExitRequested: () async {
         if (!_hasSomething) return AppExitResponse.exit;
@@ -73,6 +79,16 @@ class _SingScreenState extends State<SingScreen>
     _frame.dispose();
     _focus.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadOriginal() async {
+    final original = await _stage.original();
+    if (mounted) setState(() => _original = original);
+  }
+
+  void _toggleOriginal() {
+    setState(() => _showOriginal = !_showOriginal);
+    unawaited(_show(_showOriginal ? tr.originalShown : tr.originalHidden));
   }
 
   void _tick() {
@@ -163,6 +179,10 @@ class _SingScreenState extends State<SingScreen>
         tr.originalVoice,
         vocal: volumeStep(_vocal),
       ),
+      LogicalKeyboardKey.keyC when _song.hasVocal => _toggleOriginal,
+      LogicalKeyboardKey.keyD => () => setState(
+        () => _diagnostics = !_diagnostics,
+      ),
       LogicalKeyboardKey.enter when _frame.value.sungAll => () => _end(
         SingEnd.result,
       ),
@@ -205,8 +225,12 @@ class _SingScreenState extends State<SingScreen>
                 (tr.space, tr.keyPause),
                 ('← →', tr.keyLine),
                 ('M', tr.keyMusic),
-                ('V', tr.keyOriginal),
+                if (_song.hasVocal) ...[
+                  ('V', tr.keyOriginal),
+                  ('C', tr.keyOriginalCurve),
+                ],
                 ('Shift', tr.keyLouder),
+                ('D', tr.keyDiagnostics),
                 ('Esc', tr.keyStop),
               ]),
             ),
@@ -320,7 +344,13 @@ class _SingScreenState extends State<SingScreen>
     children: [
       Positioned.fill(
         child: RepaintBoundary(
-          child: CustomPaint(painter: NotesPainter(_song, _frame)),
+          child: CustomPaint(
+            painter: NotesPainter(
+              _song,
+              _frame,
+              original: _showOriginal ? _original : null,
+            ),
+          ),
         ),
       ),
       if (_song.golden > 0)
@@ -374,7 +404,23 @@ class _SingScreenState extends State<SingScreen>
           ),
         ),
       ),
-      if (_hint != null) Positioned(right: 32, top: 10, child: Hint(_hint!)),
+      if (_diagnostics)
+        Positioned(
+          right: 32,
+          top: 10,
+          child: Diagnostics(
+            song: _song,
+            frame: _frame,
+            original: _original,
+            status: _stage.audioStatus,
+          ),
+        ),
+      if (_hint != null)
+        Positioned(
+          right: _diagnostics ? 448 : 32,
+          top: 10,
+          child: Hint(_hint!),
+        ),
     ],
   );
 

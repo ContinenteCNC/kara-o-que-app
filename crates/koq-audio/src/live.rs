@@ -60,6 +60,8 @@ pub struct Live {
     last: Option<f64>,
     restarting: bool,
     level: f64,
+    /// Última análise: aperiodicidade (`NaN` = o volume barrou) e frequência.
+    heard: (f64, Option<f64>),
     jumps: u32,
     /// Soma do |desvio| nos quadros acertados e quantos foram.
     deviation: (f64, u32),
@@ -84,6 +86,7 @@ impl Live {
             last: None,
             restarting: false,
             level: 0.0,
+            heard: (f64::NAN, None),
             jumps: 0,
             deviation: (0.0, 0),
         }
@@ -120,6 +123,12 @@ impl Live {
             *f = *w;
         }
         self.level = rms(&self.frame);
+        self.heard = if self.level > self.settings.gate {
+            let d = self.yin.detect(&self.frame, self.settings.threshold);
+            (d.cmin, d.hz)
+        } else {
+            (f64::NAN, None)
+        };
         let Some(t) = t.filter(|_| !self.restarting) else {
             return;
         };
@@ -131,10 +140,7 @@ impl Live {
             self.points.retain(|p| p.t < t);
         }
         self.last = Some(t);
-        let hz = (self.level > self.settings.gate)
-            .then(|| self.yin.detect(&self.frame, self.settings.threshold).hz)
-            .flatten();
-        let f = self.scorer.frame(t, hz);
+        let f = self.scorer.frame(t, self.heard.1);
         if f.hit
             && let (Some(p), Some(n)) = (f.pitch, f.note)
         {
@@ -184,6 +190,16 @@ impl Live {
     /// Volume do microfone agora, em dB (0 = máximo).
     pub fn level_db(&self) -> f64 {
         20.0 * self.level.max(1e-6).log10()
+    }
+
+    /// Aperiodicidade (`NaN` = o volume barrou) e frequência de agora.
+    pub fn heard(&self) -> (f64, Option<f64>) {
+        self.heard
+    }
+
+    /// Volume mínimo (dB) e limiar de periodicidade.
+    pub fn limits(&self) -> (f64, f64) {
+        (20.0 * self.settings.gate.log10(), self.settings.threshold)
     }
 
     /// Quantas vezes o cantor pulou para outro ponto.

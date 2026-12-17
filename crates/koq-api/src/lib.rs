@@ -3,6 +3,7 @@ pub mod api;
 mod data;
 mod frb_generated;
 mod mic;
+mod original;
 mod playback;
 #[doc(hidden)]
 pub mod stage;

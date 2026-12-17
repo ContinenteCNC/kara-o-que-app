@@ -625,5 +625,64 @@
         "type": "String"
       }
     }
-  }
+  },
+  "keyOriginalCurve": "curva original",
+  "keyDiagnostics": "diagnóstico",
+  "originalShown": "Curva da voz original à mostra",
+  "originalHidden": "Curva da voz original escondida",
+  "showOriginal": "Mostrar a curva da voz original",
+  "showOriginalHint": "C muda durante a música; vale também nas gravações",
+  "diagQuiet": "Volume baixo",
+  "diagNoise": "Pouco periódico",
+  "diagVoice": "Com tom",
+  "diagTooShort": "Trecho curto demais",
+  "diagLevel": "Volume",
+  "diagPeriod": "Periodicidade",
+  "diagLimit": "{value} (limiar {limit})",
+  "@diagLimit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "diagAnalyzing": "Voz original: analisando…",
+  "diagNoOriginal": "Voz original: esta música não tem vocal separado",
+  "diagCoverage": "{part} do vocal tem tom com esses limiares",
+  "@diagCoverage": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "diagLatency": "Windows: entrada {input} ms, saída {output} ms · atraso {delay} ms",
+  "@diagLatency": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "diagFaults": "Falhas: {output} na saída, {mic} no microfone",
+  "@diagFaults": {
+    "placeholders": {
+      "output": {
+        "type": "String"
+      },
+      "mic": {
+        "type": "String"
+      }
+    }
+  },
+  "diagNoFaults": "Nenhuma falha de áudio"
 }

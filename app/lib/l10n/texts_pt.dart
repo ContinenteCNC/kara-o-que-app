@@ -1124,4 +1124,71 @@ class TextsPt extends Texts {
   String deviceGone(String name) {
     return 'Desligado: $name';
   }
+
+  @override
+  String get keyOriginalCurve => 'curva original';
+
+  @override
+  String get keyDiagnostics => 'diagnóstico';
+
+  @override
+  String get originalShown => 'Curva da voz original à mostra';
+
+  @override
+  String get originalHidden => 'Curva da voz original escondida';
+
+  @override
+  String get showOriginal => 'Mostrar a curva da voz original';
+
+  @override
+  String get showOriginalHint =>
+      'C muda durante a música; vale também nas gravações';
+
+  @override
+  String get diagQuiet => 'Volume baixo';
+
+  @override
+  String get diagNoise => 'Pouco periódico';
+
+  @override
+  String get diagVoice => 'Com tom';
+
+  @override
+  String get diagTooShort => 'Trecho curto demais';
+
+  @override
+  String get diagLevel => 'Volume';
+
+  @override
+  String get diagPeriod => 'Periodicidade';
+
+  @override
+  String diagLimit(String value, String limit) {
+    return '$value (limiar $limit)';
+  }
+
+  @override
+  String get diagAnalyzing => 'Voz original: analisando…';
+
+  @override
+  String get diagNoOriginal =>
+      'Voz original: esta música não tem vocal separado';
+
+  @override
+  String diagCoverage(String part) {
+    return '$part do vocal tem tom com esses limiares';
+  }
+
+  @override
+  String diagLatency(String input, String output, String delay) {
+    return 'Windows: entrada $input ms, saída $output ms · atraso $delay ms';
+  }
+
+  @override
+  String diagFaults(String output, String mic) {
+    return 'Falhas: $output na saída, $mic no microfone';
+  }
+
+  @override
+  String get diagNoFaults => 'Nenhuma falha de áudio';
 }

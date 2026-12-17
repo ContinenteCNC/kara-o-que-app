@@ -1,5 +1,15 @@
 # Histórico
 
+## 0.6.1 (2026-12-17)
+
+Do primeiro teste do Bruno, o que o 1.x tinha e faltava aqui:
+
+- Curva da voz original no canto e nas gravações (C mostra e esconde; configuração para começar ligada ou não).
+- Forma de onda com duas camadas na mesma escala: música e voz original (na gravação, música e a sua voz), com a
+  precisão de cada frase embaixo.
+- Painel de diagnóstico (D): volume e periodicidade contra os limiares, no microfone e na voz original, e o estado do
+  áudio.
+
 ## 0.6.0 (2026-12-17)
 
 - Gravações: lista por cantor, ouvir com a curva da voz, volumes, efeitos e ganho (geral e por música), exportar em

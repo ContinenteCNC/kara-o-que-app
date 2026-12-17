@@ -39,8 +39,15 @@ pub struct SongView {
     /// Tom que o cantor usou da última vez nesta música, em semitons.
     pub tone: i32,
     pub can_change_tone: bool,
-    /// Volume ao longo da música, de 0 a 1.
+    /// Picos ao longo da música, de 0 a 1.
     pub wave: Vec<f32>,
+    /// Picos da voz na mesma escala: a original no canto, a do cantor numa gravação. Vazio = não há.
+    pub voice_wave: Vec<f32>,
+    /// A curva da voz original começa à mostra.
+    pub show_original: bool,
+    /// Volume mínimo (dB) e limiar de periodicidade do microfone.
+    pub gate_db: f64,
+    pub threshold: f64,
     /// A voz original está num arquivo separado e tem volume próprio.
     pub has_vocal: bool,
     pub music_volume: f64,
@@ -56,6 +63,34 @@ pub struct SongView {
     /// Gravar esta música vai apagar tantas das mais antigas, para caber no limite.
     pub recordings_to_delete: u32,
     pub recordings_max_mb: f64,
+}
+
+/// Voz original, um ponto a cada `hop_s` desde o começo da música.
+pub struct OriginalVoice {
+    pub hop_s: f64,
+    /// Semitons, 0 = C4; `NaN` = sem voz.
+    pub pitch: Vec<f32>,
+    pub level_db: Vec<f32>,
+    /// Aperiodicidade; `NaN` onde o volume barrou antes.
+    pub cmin: Vec<f32>,
+    pub gate_db: f64,
+    pub threshold: f64,
+    /// Parte do arquivo com voz, de 0 a 1.
+    pub coverage: f64,
+}
+
+/// Estado do áudio, para o diagnóstico.
+pub struct AudioStatus {
+    pub in_rate: u32,
+    pub out_rate: u32,
+    /// Latência informada pelo Windows (ms).
+    pub in_ms: f64,
+    pub out_ms: f64,
+    /// Compensação de atraso em uso (ms).
+    pub delay_ms: f64,
+    /// Vezes em que faltou áudio na saída, e em que se perdeu voz do microfone.
+    pub out_faults: u32,
+    pub mic_faults: u32,
 }
 
 /// Um retrato do canto, para desenhar um quadro.
@@ -76,6 +111,10 @@ pub struct Frame {
     pub golden: u32,
     pub jumps: u32,
     pub level_db: f64,
+    /// Aperiodicidade da voz (0 = onda que se repete); `NaN` = o volume barrou antes.
+    pub cmin: f64,
+    /// Frequência detectada agora.
+    pub hz: Option<f64>,
     /// Curva da voz no trecho pedido; `NaN` = sem voz.
     pub curve_t: Vec<f32>,
     pub curve_pitch: Vec<f32>,
@@ -85,6 +124,8 @@ pub struct Frame {
     pub line: Option<u32>,
     pub line_points: u32,
     pub line_precision: f64,
+    /// Precisão de cada frase, de 0 a 1; `NaN` = ainda não passou por ela.
+    pub lines: Vec<f32>,
 }
 
 pub struct Place {
@@ -132,6 +173,16 @@ impl Stage {
 
     pub fn view(&self) -> Result<SongView, AppError> {
         self.0.view()
+    }
+
+    /// Curva da voz original no tom carregado; `None` = sem vocal separado. Demora cerca de 1 s.
+    pub fn original(&self) -> Option<OriginalVoice> {
+        self.0.original()
+    }
+
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn audio_status(&self) -> AudioStatus {
+        self.0.audio_status()
     }
 
     /// Muda o tom (-6 a 6 semitons) e descarta o que foi cantado. As notas mudam: pedir [`Self::view`]

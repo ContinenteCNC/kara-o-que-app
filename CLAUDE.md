@@ -120,3 +120,12 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Tela cheia por Win32 (`koq-platform/window.rs`), sem plugin: plugin do Flutter no Windows exige o Modo Desenvolvedor.
 - Enums e structs privados do Rust com nome igual ao de um da API confundem o gerador da ponte; `Switch` e `on` também
   colidem com o Dart.
+- 0.6.1: curva original, forma de onda em camadas e diagnóstico faltaram na 0.6.0 e o Bruno sentiu falta: antes de dizer
+  que há paridade, conferir tecla por tecla do 1.x.
+- A caixa da nota tem 1,5 semitom, exatamente a tolerância (0,75 para cada lado). No 1.x ela tem pouco menos de 1
+  semitom e o acerto passa da borda. A tolerância é a mesma nos dois.
+- Compressão, ganho e volume mínimo mais baixo NÃO ajudam a detecção. Medido em 3 gravações inteiras de Miss You Love:
+  de -50 para -60 dB, ou +12 dB, a nota muda no máximo 2 pontos; os quadros fracos também não são periódicos.
+  Compressão rápida 4:1 tira de 7 a 42 pontos, ou dá +4 num caso. Corte de graves em 80 Hz: de 1 a 20 pontos a mais.
+  O YIN não depende do volume.
+- O programa usa o canal 0 do microfone; o 1.x recebia a média dos dois canais, 6 dB mais baixa.

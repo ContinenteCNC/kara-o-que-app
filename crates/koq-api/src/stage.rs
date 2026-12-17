@@ -1,14 +1,20 @@
 //! O canto: uma thread é dona do áudio, da gravação e da análise; a interface pede retratos.
 
-use crate::api::stage::{Frame, LineView, NoteKind, NoteView, Outcome, Place, SongView};
+use crate::api::settings::Toggle;
+use crate::api::stage::{
+    AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, SongView,
+};
 use crate::api::{AppError, Problem};
 use crate::data::{DELAY_MS, data, lock};
+use crate::original::Original;
 use crate::tracks::{self, Loaded};
-use koq_audio::engine::{self, AudioError, Engine};
+use koq_audio::engine::{self, AudioError, Engine, Timing};
+use koq_audio::faults::{Fault, Faults};
 use koq_audio::live::{Live, Settings};
 use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
 use koq_audio::record::Recorder;
 use koq_audio::worker::MicWorker;
+use koq_core::score::Scorer;
 use koq_core::ultrastar::{Kind, Song, SongError};
 use koq_media::tone;
 use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session};
@@ -32,7 +38,8 @@ const MAX_GUESS: f64 = 0.1;
 const MAX_RATE: u32 = 48_000;
 /// Volta automática: quanto antes da frase (s), como nos pulos do cantor.
 const LEAD: f64 = 1.5;
-const WAVE_BARS: usize = 400;
+/// Mais que os pontos de uma tela comum.
+const WAVE_BARS: usize = 2000;
 /// Bytes por amostra de um FLAC de voz, para prever o espaço.
 const FLAC_BYTES: f64 = 1.1;
 
@@ -90,16 +97,23 @@ struct Opened {
     files: Files,
     singer: Option<i64>,
     seconds: f64,
-    wave: Vec<f32>,
+    /// Picos da música e da voz original.
+    waves: [Vec<f32>; 2],
+    original: Original,
+    show_original: bool,
     has_vocal: bool,
     volumes: (f64, f64),
     microphone: String,
     output: String,
     fallback: bool,
     rate: u32,
+    mic_rate: u32,
     /// Tom em que a música está carregada, em semitons.
     tone: AtomicI32,
+    delay_ms: f64,
     sound: Mutex<(Arc<OutputShared>, [f32; 2])>,
+    /// Troca quando os dispositivos são reabertos.
+    health: Mutex<(Arc<Timing>, Arc<Faults>)>,
     view: Mutex<View>,
 }
 
@@ -197,6 +211,32 @@ impl Running {
         tracks::tone_ready(&files, tone, o.rate)
     }
 
+    pub fn original(&self) -> Option<OriginalVoice> {
+        let o = &self.opened;
+        let tone = o.tone.load(Relaxed);
+        let mut song = o.song.clone();
+        song.transpose(tone);
+        let any_octave = lock(&o.view).live.scorer.any_octave;
+        let vocal = o.files.playable()?.1?;
+        o.original.voice(vocal, &song, tone, any_octave)
+    }
+
+    pub fn audio_status(&self) -> AudioStatus {
+        let o = &self.opened;
+        let (timing, faults) = &*lock(&o.health);
+        let (out_ms, in_ms) = timing.reported_ms();
+        let count = |f| faults.count(f) as u32;
+        AudioStatus {
+            in_rate: o.mic_rate,
+            out_rate: o.rate,
+            in_ms,
+            out_ms,
+            delay_ms: o.delay_ms,
+            out_faults: count(Fault::OutputUnderrun),
+            mic_faults: count(Fault::MicDeviceGap) + count(Fault::MicOverrun),
+        }
+    }
+
     pub fn set_volumes(&self, music: f32, vocal: f32) {
         let mut s = lock(&self.opened.sound);
         s.1 = [music, vocal];
@@ -233,7 +273,10 @@ impl Running {
 
     pub fn view(&self) -> Result<SongView, AppError> {
         let o = &self.opened;
-        let golden = lock(&o.view).live.scorer.golden().total;
+        let (golden, (gate_db, threshold)) = {
+            let live = &lock(&o.view).live;
+            (live.scorer.golden().total, live.limits())
+        };
         // Antes de `data`: ela também consulta as configurações.
         let can_change_tone = tracks::can_change_tone();
         let d = data()?;
@@ -256,7 +299,11 @@ impl Running {
             tone: tone.clamp(-tone::MAX, tone::MAX),
             can_change_tone,
             golden,
-            wave: o.wave.clone(),
+            wave: o.waves[0].clone(),
+            voice_wave: o.waves[1].clone(),
+            show_original: o.show_original,
+            gate_db,
+            threshold,
             has_vocal: o.has_vocal,
             music_volume: o.volumes.0,
             vocal_volume: o.volumes.1,
@@ -304,12 +351,15 @@ impl Running {
             golden: scorer.golden().hit,
             jumps: v.live.jumps(),
             level_db: v.live.level_db(),
+            cmin: v.live.heard().0,
+            hz: v.live.heard().1,
             curve_t,
             curve_pitch,
             hits,
             line: line.map(|l| l as u32),
             line_points: notes.map_or(0, |l| scorer.line_points(l)),
             line_precision: notes.and_then(|l| scorer.line(l)).unwrap_or(0.0),
+            lines: line_scores(&o.song, scorer),
         }
     }
 
@@ -383,6 +433,14 @@ impl Running {
     }
 }
 
+/// Precisão de cada frase; `NaN` = ainda não passou por ela.
+pub fn line_scores(song: &Song, scorer: &Scorer) -> Vec<f32> {
+    let lines = song.lines.iter();
+    lines
+        .map(|l| scorer.line(l).map_or(f32::NAN, |p| p as f32))
+        .collect()
+}
+
 /// Notas e frases para a tela, `tone` semitons acima.
 pub fn sheet(song: &Song, tone: i32) -> (Vec<NoteView>, Vec<LineView>) {
     let notes = song.notes.iter().map(|n| NoteView {
@@ -447,7 +505,7 @@ fn start(
         loopback: options.loopback,
         ..audio_options(options.output.clone())?
     };
-    let (settings, mut volumes, delay_ms) = {
+    let (settings, mut volumes, delay_ms, show_original) = {
         let d = data()?;
         let c = &d.config;
         let default = Settings::default();
@@ -463,7 +521,7 @@ fn start(
         };
         let volumes = (volume("sing_instrumental", 1.0), volume("sing_vocal", 0.0));
         let delay = c.get("mic", "delay_ms").unwrap_or(DELAY_MS);
-        (settings, volumes, delay)
+        (settings, volumes, delay, Toggle::ShowOriginal.read(c))
     };
     let (mut engine, worker, fallback) = open_audio(chosen)?;
     let rate = engine.out_rate;
@@ -485,6 +543,8 @@ fn start(
         volumes.1 = 0.0;
     }
     let sound = engine.control.output.clone();
+    let health = (engine.timing.clone(), engine.control.faults.clone());
+    let delay_ms = if options.loopback { 0.0 } else { delay_ms };
     let start_volumes = [volumes.0 as f32, volumes.1 as f32];
     sound.set_volumes(start_volumes[0], start_volumes[1]);
     let view = View {
@@ -497,7 +557,15 @@ fn start(
     };
     let opened = Arc::new(Opened {
         seconds: frames as f64 / f64::from(rate),
-        wave: wave(&instrumental.samples),
+        waves: waves([
+            &instrumental.samples,
+            vocal.as_ref().map_or(&[], |v| &v.samples),
+        ]),
+        original: Original::default(),
+        show_original,
+        delay_ms,
+        health: Mutex::new(health),
+        mic_rate: engine.in_rate,
         has_vocal: vocal.is_some(),
         volumes,
         microphone: engine.in_name.clone(),
@@ -525,7 +593,7 @@ fn start(
         playing,
         loopback: options.loopback,
         frames,
-        delay_ms: if options.loopback { 0.0 } else { delay_ms },
+        delay_ms,
         latency_ms: 0.0,
         settings,
         take: None,
@@ -533,13 +601,28 @@ fn start(
     Ok((thread, opened))
 }
 
-/// Volume da música em [`WAVE_BARS`] pedaços iguais, de 0 a 1.
-pub fn wave(stereo: &[f32]) -> Vec<f32> {
-    let size = stereo.len().div_ceil(WAVE_BARS).max(1);
-    let rms = |c: &[f32]| (c.iter().map(|s| s * s).sum::<f32>() / c.len() as f32).sqrt();
-    let bars: Vec<f32> = stereo.chunks(size).map(rms).collect();
-    let top = bars.iter().copied().fold(1e-6, f32::max);
-    bars.into_iter().map(|b| b / top).collect()
+/// Picos da música e da voz (estéreo) em [`WAVE_BARS`] pedaços iguais, de 0 a 1, na mesma escala e com
+/// a mesma conta do 1.x. Voz vazia = não há.
+pub fn waves(stereo: [&[f32]; 2]) -> [Vec<f32>; 2] {
+    let longest = stereo[0].len().max(stereo[1].len());
+    let size = longest.div_ceil(WAVE_BARS).max(1);
+    let peaks = stereo.map(|x| {
+        let peak = |c: &[f32]| c.iter().fold(0.0f32, |m, s| m.max(s.abs()));
+        let mut p: Vec<f32> = x.chunks(size).map(peak).collect();
+        if !p.is_empty() {
+            p.resize(longest.div_ceil(size), 0.0);
+        }
+        p
+    });
+    let top = |p: &Vec<f32>| {
+        let mut p: Vec<f32> = p.iter().copied().filter(|v| *v > 0.0).collect();
+        p.sort_unstable_by(f32::total_cmp);
+        // Um estalo isolado não pode achatar o resto.
+        let at = (p.len() as f64 * 0.995) as usize;
+        p.get(at).or(p.last()).copied().unwrap_or(0.0)
+    };
+    let top = peaks.iter().map(top).fold(1e-6, f32::max);
+    peaks.map(|p| p.iter().map(|v| (v / top).min(1.0).powf(0.7)).collect())
 }
 
 /// Uma tentativa em andamento.
@@ -650,6 +733,7 @@ impl Thread {
             s.0 = engine.control.output.clone();
             s.0.set_volumes(s.1[0], s.1[1]);
         }
+        *lock(&o.health) = (engine.timing.clone(), engine.control.faults.clone());
         let mut v = lock(&o.view);
         // Volta um pouco antes da frase em que parou, para dar tempo de entrar.
         let started = |l: &&Range<usize>| o.song.notes[l.start].start <= v.heard.1;

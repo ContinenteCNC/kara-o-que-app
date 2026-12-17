@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
+import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
 import 'package:kara_o_que/src/rust/api/recordings.dart';
@@ -78,6 +79,7 @@ class _Rust extends Fake implements RustLibApi {
     record: false,
     sameVolume: true,
     fullScreen: false,
+    showOriginal: true,
     microphone: 'desligado',
     exportFolder: r'C:\Exportadas',
     recordingsFolder: r'C:\Gravações',
@@ -238,6 +240,19 @@ SessionCard _session(
   recordingDeleted: false,
 );
 
+/// Voz original meio semitom acima das notas, de 2 a 14 s.
+final _original = OriginalVoice(
+  hopS: .01,
+  pitch: Float32List.fromList([
+    for (var i = 0; i < 1400; i++) i < 200 || i % 100 > 80 ? double.nan : 3.5,
+  ]),
+  levelDb: Float32List.fromList([for (var i = 0; i < 1400; i++) -20]),
+  cmin: Float32List.fromList([for (var i = 0; i < 1400; i++) .05]),
+  gateDb: -52,
+  threshold: .15,
+  coverage: .63,
+);
+
 class _Mic extends Fake implements MicTest {
   @override
   double levelDb() => -30;
@@ -278,6 +293,8 @@ class _Playback extends Fake implements Playback {
 
   @override
   Future<void> analyze() async {}
+  @override
+  Future<OriginalVoice?> original() async => _original;
   @override
   Frame frame({required double before, required double after}) =>
       _stage.frame(before: before, after: after);
@@ -370,6 +387,10 @@ class _Stage extends Fake implements Stage {
     tone: rememberedTone,
     canChangeTone: true,
     wave: Float32List.fromList([.2, .8, 1, .4]),
+    voiceWave: Float32List.fromList([0, .5, .3, 0]),
+    showOriginal: true,
+    gateDb: -50,
+    threshold: .15,
     hasVocal: true,
     musicVolume: 1,
     vocalVolume: 0,
@@ -395,12 +416,28 @@ class _Stage extends Fake implements Stage {
     golden: 1,
     jumps: jumps,
     levelDb: -25,
+    cmin: .08,
+    hz: 220,
     curveT: Float32List.fromList([2, 2.1, 2.2]),
     curvePitch: Float32List.fromList([0, .2, double.nan]),
     hits: Float32List.fromList([0, 2, 2.2]),
     line: t > 5.8 ? 0 : null,
     linePoints: 240,
     linePrecision: .8,
+    lines: Float32List.fromList([.9, double.nan]),
+  );
+
+  @override
+  Future<OriginalVoice?> original() async => _original;
+  @override
+  AudioStatus audioStatus() => const AudioStatus(
+    inRate: 48000,
+    outRate: 44100,
+    inMs: 22,
+    outMs: 25,
+    delayMs: 70,
+    outFaults: 0,
+    micFaults: 2,
   );
 
   @override
@@ -661,6 +698,32 @@ void main() {
     await tester.tap(find.text('Apagar'));
     await tester.pumpAndSettle();
     expect(rust.recordings.length, 2);
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('diagnóstico e curva da voz original', (tester) async {
+    await sing(tester);
+    rust.stage.t = 2.5;
+    NotesPainter notes() => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<NotesPainter>()
+        .single;
+    expect(notes().original, isNotNull);
+    await key(tester, LogicalKeyboardKey.keyC);
+    expect(notes().original, isNull);
+    expect(find.text('Curva da voz original escondida'), findsOneWidget);
+    expect(find.text('Periodicidade'), findsNothing);
+    await key(tester, LogicalKeyboardKey.keyD);
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(find.text('Periodicidade'), findsNWidgets(2));
+    expect(find.text('220 Hz · A3'), findsOneWidget);
+    expect(find.text('Com tom'), findsOneWidget);
+    expect(find.text('Falhas: 0 na saída, 2 no microfone'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyD);
+    expect(find.text('Periodicidade'), findsNothing);
     await tester.pump(const Duration(seconds: 2));
   });
 

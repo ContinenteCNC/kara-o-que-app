@@ -10,6 +10,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Stage>>
 abstract class Stage implements RustOpaqueInterface {
+  AudioStatus audioStatus();
+
   /// Desliga o áudio. O que não foi salvo se perde.
   Future<void> close();
 
@@ -21,6 +23,9 @@ abstract class Stage implements RustOpaqueInterface {
   /// Abre o áudio e carrega a música inteira na memória.
   static Future<Stage> open({required String txt, PlatformInt64? singer}) =>
       RustLib.instance.api.crateApiStageStageOpen(txt: txt, singer: singer);
+
+  /// Curva da voz original no tom carregado; `None` = sem vocal separado. Demora cerca de 1 s.
+  Future<OriginalVoice?> original();
 
   Future<Outcome> outcome();
 
@@ -51,6 +56,56 @@ abstract class Stage implements RustOpaqueInterface {
   Future<SongView> view();
 }
 
+/// Estado do áudio, para o diagnóstico.
+class AudioStatus {
+  final int inRate;
+  final int outRate;
+
+  /// Latência informada pelo Windows (ms).
+  final double inMs;
+  final double outMs;
+
+  /// Compensação de atraso em uso (ms).
+  final double delayMs;
+
+  /// Vezes em que faltou áudio na saída, e em que se perdeu voz do microfone.
+  final int outFaults;
+  final int micFaults;
+
+  const AudioStatus({
+    required this.inRate,
+    required this.outRate,
+    required this.inMs,
+    required this.outMs,
+    required this.delayMs,
+    required this.outFaults,
+    required this.micFaults,
+  });
+
+  @override
+  int get hashCode =>
+      inRate.hashCode ^
+      outRate.hashCode ^
+      inMs.hashCode ^
+      outMs.hashCode ^
+      delayMs.hashCode ^
+      outFaults.hashCode ^
+      micFaults.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AudioStatus &&
+          runtimeType == other.runtimeType &&
+          inRate == other.inRate &&
+          outRate == other.outRate &&
+          inMs == other.inMs &&
+          outMs == other.outMs &&
+          delayMs == other.delayMs &&
+          outFaults == other.outFaults &&
+          micFaults == other.micFaults;
+}
+
 /// Um retrato do canto, para desenhar um quadro.
 class Frame {
   /// Ponto da música que está sendo ouvido (s).
@@ -74,6 +129,12 @@ class Frame {
   final int jumps;
   final double levelDb;
 
+  /// Aperiodicidade da voz (0 = onda que se repete); `NaN` = o volume barrou antes.
+  final double cmin;
+
+  /// Frequência detectada agora.
+  final double? hz;
+
   /// Curva da voz no trecho pedido; `NaN` = sem voz.
   final Float32List curveT;
   final Float32List curvePitch;
@@ -85,6 +146,9 @@ class Frame {
   final int? line;
   final int linePoints;
   final double linePrecision;
+
+  /// Precisão de cada frase, de 0 a 1; `NaN` = ainda não passou por ela.
+  final Float32List lines;
 
   const Frame({
     required this.t,
@@ -98,12 +162,15 @@ class Frame {
     required this.golden,
     required this.jumps,
     required this.levelDb,
+    required this.cmin,
+    this.hz,
     required this.curveT,
     required this.curvePitch,
     required this.hits,
     this.line,
     required this.linePoints,
     required this.linePrecision,
+    required this.lines,
   });
 
   @override
@@ -119,12 +186,15 @@ class Frame {
       golden.hashCode ^
       jumps.hashCode ^
       levelDb.hashCode ^
+      cmin.hashCode ^
+      hz.hashCode ^
       curveT.hashCode ^
       curvePitch.hashCode ^
       hits.hashCode ^
       line.hashCode ^
       linePoints.hashCode ^
-      linePrecision.hashCode;
+      linePrecision.hashCode ^
+      lines.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -142,12 +212,15 @@ class Frame {
           golden == other.golden &&
           jumps == other.jumps &&
           levelDb == other.levelDb &&
+          cmin == other.cmin &&
+          hz == other.hz &&
           curveT == other.curveT &&
           curvePitch == other.curvePitch &&
           hits == other.hits &&
           line == other.line &&
           linePoints == other.linePoints &&
-          linePrecision == other.linePrecision;
+          linePrecision == other.linePrecision &&
+          lines == other.lines;
 }
 
 /// Uma frase: notas de `first` até antes de `end`.
@@ -212,6 +285,56 @@ class NoteView {
           pitch == other.pitch &&
           kind == other.kind &&
           text == other.text;
+}
+
+/// Voz original, um ponto a cada `hop_s` desde o começo da música.
+class OriginalVoice {
+  final double hopS;
+
+  /// Semitons, 0 = C4; `NaN` = sem voz.
+  final Float32List pitch;
+  final Float32List levelDb;
+
+  /// Aperiodicidade; `NaN` onde o volume barrou antes.
+  final Float32List cmin;
+  final double gateDb;
+  final double threshold;
+
+  /// Parte do arquivo com voz, de 0 a 1.
+  final double coverage;
+
+  const OriginalVoice({
+    required this.hopS,
+    required this.pitch,
+    required this.levelDb,
+    required this.cmin,
+    required this.gateDb,
+    required this.threshold,
+    required this.coverage,
+  });
+
+  @override
+  int get hashCode =>
+      hopS.hashCode ^
+      pitch.hashCode ^
+      levelDb.hashCode ^
+      cmin.hashCode ^
+      gateDb.hashCode ^
+      threshold.hashCode ^
+      coverage.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is OriginalVoice &&
+          runtimeType == other.runtimeType &&
+          hopS == other.hopS &&
+          pitch == other.pitch &&
+          levelDb == other.levelDb &&
+          cmin == other.cmin &&
+          gateDb == other.gateDb &&
+          threshold == other.threshold &&
+          coverage == other.coverage;
 }
 
 class Outcome {
@@ -352,8 +475,18 @@ class SongView {
   final int tone;
   final bool canChangeTone;
 
-  /// Volume ao longo da música, de 0 a 1.
+  /// Picos ao longo da música, de 0 a 1.
   final Float32List wave;
+
+  /// Picos da voz na mesma escala: a original no canto, a do cantor numa gravação. Vazio = não há.
+  final Float32List voiceWave;
+
+  /// A curva da voz original começa à mostra.
+  final bool showOriginal;
+
+  /// Volume mínimo (dB) e limiar de periodicidade do microfone.
+  final double gateDb;
+  final double threshold;
 
   /// A voz original está num arquivo separado e tem volume próprio.
   final bool hasVocal;
@@ -388,6 +521,10 @@ class SongView {
     required this.tone,
     required this.canChangeTone,
     required this.wave,
+    required this.voiceWave,
+    required this.showOriginal,
+    required this.gateDb,
+    required this.threshold,
     required this.hasVocal,
     required this.musicVolume,
     required this.vocalVolume,
@@ -414,6 +551,10 @@ class SongView {
       tone.hashCode ^
       canChangeTone.hashCode ^
       wave.hashCode ^
+      voiceWave.hashCode ^
+      showOriginal.hashCode ^
+      gateDb.hashCode ^
+      threshold.hashCode ^
       hasVocal.hashCode ^
       musicVolume.hashCode ^
       vocalVolume.hashCode ^
@@ -442,6 +583,10 @@ class SongView {
           tone == other.tone &&
           canChangeTone == other.canChangeTone &&
           wave == other.wave &&
+          voiceWave == other.voiceWave &&
+          showOriginal == other.showOriginal &&
+          gateDb == other.gateDb &&
+          threshold == other.threshold &&
           hasVocal == other.hasVocal &&
           musicVolume == other.musicVolume &&
           vocalVolume == other.vocalVolume &&

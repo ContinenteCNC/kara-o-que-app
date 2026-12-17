@@ -1,6 +1,6 @@
 //! Gravações: lista, ouvir com efeitos, exportar e apagar.
 
-use super::stage::{Frame, SongView};
+use super::stage::{Frame, OriginalVoice, SongView};
 use super::{AppError, Problem};
 use crate::data::data;
 use crate::playback::Session;
@@ -187,6 +187,11 @@ impl Playback {
     /// Calcula a curva e os acertos; até lá os retratos vêm sem eles.
     pub fn analyze(&self) {
         self.0.analyze();
+    }
+
+    /// Curva da voz original, como em `Stage::original`.
+    pub fn original(&self) -> Option<OriginalVoice> {
+        self.0.original()
     }
 
     #[flutter_rust_bridge::frb(sync)]

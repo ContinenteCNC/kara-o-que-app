@@ -58,6 +58,9 @@ abstract class Playback implements RustOpaqueInterface {
   static Future<Playback> open({required String json}) =>
       RustLib.instance.api.crateApiRecordingsPlaybackOpen(json: json);
 
+  /// Curva da voz original, como em `Stage::original`.
+  Future<OriginalVoice?> original();
+
   void pause();
 
   void play();

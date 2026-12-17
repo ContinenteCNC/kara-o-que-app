@@ -161,6 +161,7 @@ class SettingsView {
   final bool record;
   final bool sameVolume;
   final bool fullScreen;
+  final bool showOriginal;
   final String? microphone;
   final String? output;
   final String? language;
@@ -190,6 +191,7 @@ class SettingsView {
     required this.record,
     required this.sameVolume,
     required this.fullScreen,
+    required this.showOriginal,
     this.microphone,
     this.output,
     this.language,
@@ -217,6 +219,7 @@ class SettingsView {
       record.hashCode ^
       sameVolume.hashCode ^
       fullScreen.hashCode ^
+      showOriginal.hashCode ^
       microphone.hashCode ^
       output.hashCode ^
       language.hashCode ^
@@ -246,6 +249,7 @@ class SettingsView {
           record == other.record &&
           sameVolume == other.sameVolume &&
           fullScreen == other.fullScreen &&
+          showOriginal == other.showOriginal &&
           microphone == other.microphone &&
           output == other.output &&
           language == other.language &&
@@ -283,4 +287,7 @@ enum Toggle {
   record,
   sameVolume,
   fullScreen,
+
+  /// A curva da voz original começa à mostra.
+  showOriginal,
 }

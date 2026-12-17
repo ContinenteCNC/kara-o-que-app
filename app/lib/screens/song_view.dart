@@ -219,11 +219,20 @@ class Lyrics extends StatelessWidget {
 
 /// Forma de onda com o ponto atual; o clique leva até ali.
 class SongBar extends StatelessWidget {
-  const SongBar(this.song, this.frame, {super.key, required this.onSeek});
+  const SongBar(
+    this.song,
+    this.frame, {
+    super.key,
+    required this.onSeek,
+    this.voice = Palco.originalWave,
+  });
 
   final SongView song;
   final ValueListenable<Frame> frame;
   final void Function(double t) onSeek;
+
+  /// Cor da onda da voz.
+  final Color voice;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -250,7 +259,7 @@ class SongBar extends StatelessWidget {
                 child: RepaintBoundary(
                   child: CustomPaint(
                     size: Size(box.maxWidth, 48),
-                    painter: WavePainter(song, frame),
+                    painter: WavePainter(song, frame, voice: voice),
                   ),
                 ),
               ),

@@ -1,10 +1,12 @@
 //! Uma gravação aberta para ouvir: uma thread mistura e toca; a interface pede retratos.
 
 use crate::api::recordings::{PlaybackView, VoiceSettings, export_folder, voice_settings};
-use crate::api::stage::{Frame, SongView};
+use crate::api::settings::Toggle;
+use crate::api::stage::{Frame, OriginalVoice, SongView};
 use crate::api::{AppError, Problem};
 use crate::data::{data, lock};
-use crate::stage::{sheet, wave};
+use crate::original::Original;
+use crate::stage::{line_scores, sheet, waves};
 use crate::tracks::{self, Job};
 use koq_audio::engine::AudioError;
 use koq_audio::playback::{BLOCK, Levels, Mixer, Output, Player, Playing, Tracks};
@@ -48,6 +50,7 @@ struct Heard {
 struct Analysis {
     curve: Vec<(f32, f32)>,
     hits: Vec<[f32; 3]>,
+    lines: Vec<f32>,
 }
 
 struct Chosen {
@@ -69,6 +72,7 @@ pub struct Session {
     heard: Arc<Mutex<Heard>>,
     choice: Mutex<Chosen>,
     analysis: OnceLock<Analysis>,
+    original: Original,
     orders: Mutex<Option<Sender<Order>>>,
     thread: Mutex<Option<JoinHandle<()>>>,
 }
@@ -178,6 +182,7 @@ impl Session {
             heard,
             choice: Mutex::new(Chosen { levels, voice }),
             analysis: OnceLock::new(),
+            original: Original::default(),
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
             recording,
@@ -188,6 +193,10 @@ impl Session {
         let m = &self.recording.meta;
         let (notes, lines) = sheet(&self.song, 0);
         let (low, high) = self.song.range().unwrap_or((0, 12));
+        let show_original = Toggle::ShowOriginal.read(&data()?.config);
+        let voice = &self.tracks.voice;
+        let voice: Vec<f32> = voice.iter().flat_map(|v| [*v, *v]).collect();
+        let [wave, voice_wave] = waves([&self.tracks.music.samples, &voice]);
         let choice = lock(&self.choice);
         let song = SongView {
             artist: m.artist.clone(),
@@ -201,7 +210,11 @@ impl Session {
             golden: 0,
             tone: self.tone,
             can_change_tone: false,
-            wave: wave(&self.tracks.music.samples),
+            wave,
+            voice_wave,
+            show_original,
+            gate_db: 0.0,
+            threshold: 0.0,
             has_vocal: self.tracks.vocal.is_some(),
             music_volume: choice.levels.music.into(),
             vocal_volume: choice.levels.vocal.into(),
@@ -263,6 +276,14 @@ impl Session {
         Ok(data()?.db.set_song_gain(self.singer, txt, i64::from(db))?)
     }
 
+    pub fn original(&self) -> Option<OriginalVoice> {
+        let m = &self.recording.meta;
+        let vocal = &m.vocals_original.as_ref()?.path;
+        let any_octave = m.fold_octave.unwrap_or(true);
+        self.original
+            .voice(vocal, &self.song, self.tone, any_octave)
+    }
+
     pub fn analyze(&self) {
         self.analysis.get_or_init(|| self.curve());
     }
@@ -303,6 +324,7 @@ impl Session {
             parts.iter().map(part)
         });
         Analysis {
+            lines: line_scores(&self.song, &scorer),
             hits: hits.collect(),
             curve,
         }
@@ -333,12 +355,15 @@ impl Session {
             golden: 0,
             jumps: 0,
             level_db: 0.0,
+            cmin: f64::NAN,
+            hz: None,
             curve_t,
             curve_pitch,
             hits,
             line: None,
             line_points: 0,
             line_precision: 0.0,
+            lines: self.analysis.get().map_or(Vec::new(), |a| a.lines.clone()),
         }
     }
 

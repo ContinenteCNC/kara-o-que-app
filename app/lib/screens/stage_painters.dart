@@ -8,7 +8,7 @@ import '../theme.dart';
 
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
-  NotesPainter(this.song, this.frame) : super(repaint: frame) {
+  NotesPainter(this.song, this.frame, {this.original}) : super(repaint: frame) {
     // Poucas notas ficariam enormes: mostra pelo menos 16 semitons.
     final extra = math.max(4.0, 16.0 - (song.high - song.low)) / 2;
     _low = song.low - extra;
@@ -17,6 +17,9 @@ class NotesPainter extends CustomPainter {
 
   final SongView song;
   final ValueListenable<Frame> frame;
+
+  /// Curva da voz original; `null` = escondida.
+  final OriginalVoice? original;
   late final double _low;
   late final double _high;
 
@@ -90,6 +93,32 @@ class NotesPainter extends CustomPainter {
       canvas.drawRRect(box(f.hits[i + 1], f.hits[i + 2], n.pitch, 2), hit);
     }
 
+    if (original case final o?) {
+      final first = math.max(0, (from / o.hopS).floor());
+      final last = math.min(o.pitch.length, (to / o.hopS).ceil());
+      final path = Path();
+      var previous = double.nan;
+      for (var i = first; i < last; i++) {
+        final pitch = o.pitch[i];
+        if (!pitch.isNaN) {
+          final at = Offset(x(i * o.hopS), y(pitch));
+          // Comparar com NaN dá falso: depois de um silêncio começa outro pedaço.
+          (pitch - previous).abs() < _jump
+              ? path.lineTo(at.dx, at.dy)
+              : path.moveTo(at.dx, at.dy);
+        }
+        previous = pitch;
+      }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = Palco.original
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+
     final curve = Path();
     double? lastT, lastPitch;
     for (var i = 0; i < f.curveT.length; i++) {
@@ -151,39 +180,94 @@ class NotesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(NotesPainter old) =>
-      old.song != song || old.frame != frame;
+      old.song != song || old.frame != frame || old.original != original;
 }
 
-/// Volume da música do começo ao fim, com o ponto atual.
+/// Forma de onda da música com a da voz por cima, a precisão de cada frase e o ponto atual.
 class WavePainter extends CustomPainter {
-  WavePainter(this.song, this.frame) : super(repaint: frame);
+  WavePainter(this.song, this.frame, {required this.voice})
+    : super(repaint: frame);
 
   final SongView song;
   final ValueListenable<Frame> frame;
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    final at = song.seconds <= 0
-        ? 0.0
-        : (frame.value.t / song.seconds).clamp(0.0, 1.0) * size.width;
-    final wave = song.wave;
-    final bars = size.width ~/ 4;
-    final played = Paint()..color = Palco.turquoise;
-    final rest = Paint()..color = Palco.secondary.withValues(alpha: .35);
-    for (var i = 0; i < bars && wave.isNotEmpty; i++) {
-      final level = wave[i * wave.length ~/ bars];
-      final height = math.max(3.0, level * (size.height - 8));
-      canvas.drawRRect(
-        RRect.fromLTRBR(
-          i * 4,
-          (size.height - height) / 2,
-          i * 4 + 2.4,
-          (size.height + height) / 2,
-          const Radius.circular(1.2),
-        ),
-        i * 4 < at ? played : rest,
+  /// Cor da onda da voz.
+  final Color voice;
+
+  /// Faixa das frases, embaixo.
+  static const _strip = 5.0;
+
+  Size? _size;
+  late Path _music, _voice;
+
+  Path _shape(List<double> wave, Size size) {
+    final path = Path();
+    if (wave.isEmpty) return path;
+    final middle = (size.height - _strip - 3) / 2;
+    final width = size.width.floor();
+    for (var i = 0; i < width; i++) {
+      final from = i * wave.length ~/ width;
+      final to = math.max(from + 1, (i + 1) * wave.length ~/ width);
+      var peak = 0.0;
+      for (var k = from; k < to; k++) {
+        peak = math.max(peak, wave[k]);
+      }
+      final half = math.max(.5, peak * middle);
+      path.addRect(
+        Rect.fromLTRB(i.toDouble(), middle - half, i + 1, middle + half),
       );
     }
+    return path;
+  }
+
+  static Color _quality(double precision) => switch (precision) {
+    < .5 => Palco.bad,
+    < .8 => Color.lerp(Palco.bad, Palco.amber, (precision - .5) / .3)!,
+    _ => Color.lerp(Palco.amber, Palco.good, (precision - .8) / .2)!,
+  };
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (_size != size) {
+      _size = size;
+      _music = _shape(song.wave, size);
+      _voice = _shape(song.voiceWave, size);
+    }
+    double x(double t) =>
+        song.seconds <= 0 ? 0 : (t / song.seconds).clamp(0, 1) * size.width;
+    final at = x(frame.value.t);
+
+    // O que já tocou fica mais claro.
+    void waves(Rect part, double alpha) {
+      canvas
+        ..save()
+        ..clipRect(part)
+        ..drawPath(_music, Paint()..color = Palco.note.withValues(alpha: alpha))
+        ..drawPath(_voice, Paint()..color = voice.withValues(alpha: alpha))
+        ..restore();
+    }
+
+    waves(Rect.fromLTRB(0, 0, at, size.height), 1);
+    waves(Rect.fromLTRB(at, 0, size.width, size.height), .6);
+
+    final scores = frame.value.lines;
+    for (final (i, line) in song.lines.indexed) {
+      final precision = i < scores.length ? scores[i] : double.nan;
+      final from = x(song.notes[line.first].start);
+      final to = x(song.notes[line.end - 1].end);
+      canvas.drawRRect(
+        RRect.fromLTRBR(
+          from,
+          size.height - _strip,
+          math.max(to, from + 2),
+          size.height,
+          const Radius.circular(2),
+        ),
+        Paint()
+          ..color = precision.isNaN ? Palco.veil(.14) : _quality(precision),
+      );
+    }
+
     canvas.drawRRect(
       RRect.fromLTRBR(
         at - 1.5,
@@ -197,5 +281,6 @@ class WavePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(WavePainter old) => old.song != song || old.frame != frame;
+  bool shouldRepaint(WavePainter old) =>
+      old.song != song || old.frame != frame || old.voice != voice;
 }

@@ -101,6 +101,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError dco_decode_app_error(dynamic raw);
 
   @protected
+  AudioStatus dco_decode_audio_status(dynamic raw);
+
+  @protected
   bool dco_decode_bool(dynamic raw);
 
   @protected
@@ -108,6 +111,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  OriginalVoice dco_decode_box_autoadd_original_voice(dynamic raw);
 
   @protected
   Problem dco_decode_box_autoadd_problem(dynamic raw);
@@ -203,10 +209,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
 
   @protected
+  OriginalVoice? dco_decode_opt_box_autoadd_original_voice(dynamic raw);
+
+  @protected
   Problem? dco_decode_opt_box_autoadd_problem(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  OriginalVoice dco_decode_original_voice(dynamic raw);
 
   @protected
   Outcome dco_decode_outcome(dynamic raw);
@@ -335,6 +347,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError sse_decode_app_error(SseDeserializer deserializer);
 
   @protected
+  AudioStatus sse_decode_audio_status(SseDeserializer deserializer);
+
+  @protected
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
@@ -342,6 +357,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  OriginalVoice sse_decode_box_autoadd_original_voice(
+    SseDeserializer deserializer,
+  );
 
   @protected
   Problem sse_decode_box_autoadd_problem(SseDeserializer deserializer);
@@ -441,10 +461,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  OriginalVoice? sse_decode_opt_box_autoadd_original_voice(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   Problem? sse_decode_opt_box_autoadd_problem(SseDeserializer deserializer);
 
   @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  OriginalVoice sse_decode_original_voice(SseDeserializer deserializer);
 
   @protected
   Outcome sse_decode_outcome(SseDeserializer deserializer);
@@ -582,6 +610,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_app_error(AppError self, SseSerializer serializer);
 
   @protected
+  void sse_encode_audio_status(AudioStatus self, SseSerializer serializer);
+
+  @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
@@ -590,6 +621,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_i_64(
     PlatformInt64 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_original_voice(
+    OriginalVoice self,
     SseSerializer serializer,
   );
 
@@ -705,6 +742,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_original_voice(
+    OriginalVoice? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_problem(
     Problem? self,
     SseSerializer serializer,
@@ -712,6 +755,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_original_voice(OriginalVoice self, SseSerializer serializer);
 
   @protected
   void sse_encode_outcome(Outcome self, SseSerializer serializer);
