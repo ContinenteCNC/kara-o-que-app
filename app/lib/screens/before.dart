@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../home.dart';
+import '../rows.dart';
+import '../src/rust/api/recordings.dart' show busyProgress, cancelBusy;
+import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -28,6 +31,35 @@ class BeforeScreen extends StatefulWidget {
 class _BeforeScreenState extends State<BeforeScreen> {
   late final Timer _timer;
   double _levelDb = -120;
+
+  /// O tom escolhido já está pronto no disco.
+  bool _toneReady = true;
+
+  void _tone(int by) {
+    final open = widget.open;
+    if (open.preparing || !(open.view?.canChangeTone ?? false)) return;
+    _setTone((open.tone + by).clamp(-6, 6).toInt());
+  }
+
+  Future<void> _setTone(int tone) async {
+    final open = widget.open;
+    setState(() => open.tone = tone);
+    final ready = await open.stage!.toneReady(tone: tone);
+    if (mounted && open.tone == tone) setState(() => _toneReady = ready);
+  }
+
+  @override
+  void didUpdateWidget(BeforeScreen old) {
+    super.didUpdateWidget(old);
+    final open = widget.open;
+    // A música acabou de abrir no tom lembrado.
+    if (open.view != null && !_asked) {
+      _asked = true;
+      _setTone(open.tone);
+    }
+  }
+
+  bool _asked = false;
 
   @override
   void initState() {
@@ -58,20 +90,33 @@ class _BeforeScreenState extends State<BeforeScreen> {
         const SingleActivator(LogicalKeyboardKey.keyG, includeRepeats: false):
             _toggleRecord,
         const SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false):
-            widget.onBack,
+            widget.open.preparing ? cancelBusy : widget.onBack,
+        for (final key in const [
+          SingleActivator(LogicalKeyboardKey.add),
+          SingleActivator(LogicalKeyboardKey.numpadAdd),
+          SingleActivator(LogicalKeyboardKey.equal),
+          SingleActivator(LogicalKeyboardKey.equal, shift: true),
+        ])
+          key: () => _tone(1),
+        for (final key in const [
+          SingleActivator(LogicalKeyboardKey.minus),
+          SingleActivator(LogicalKeyboardKey.numpadSubtract),
+        ])
+          key: () => _tone(-1),
       },
       child: StagePage(
-        keys: const [
-          ('Tab', 'próximo campo'),
-          ('← →', 'ajustar'),
-          ('G', 'gravar'),
-          ('Enter', 'cantar'),
-          ('Esc', 'trocar música'),
+        keys: [
+          ('Tab', tr.keyNextField),
+          ('← →', tr.keyAdjust),
+          ('+ −', tr.keyTone),
+          ('G', tr.keyRecord),
+          ('Enter', tr.keySing),
+          ('Esc', tr.keyChangeSong),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Steps(3),
+            Steps(3),
             const SizedBox(height: 22),
             Expanded(
               child: Row(
@@ -154,15 +199,15 @@ class _BeforeScreenState extends State<BeforeScreen> {
             style: inter(14, color: Palco.secondary),
           ),
           const SizedBox(height: 16),
-          fact('Cantor', singer.name),
+          fact(tr.singer, singer.name),
           const SizedBox(height: 8),
           fact(
-            'Seu recorde',
+            tr.yourRecord,
             best == null ? '–' : points(best),
             best == null ? Palco.text : Palco.amber,
           ),
           const SizedBox(height: 8),
-          fact('Notas douradas', view == null ? '' : '${view.golden}'),
+          fact(tr.goldenNotes, view == null ? '' : '${view.golden}'),
         ],
       ),
     );
@@ -177,9 +222,9 @@ class _BeforeScreenState extends State<BeforeScreen> {
         mainAxisSize: MainAxisSize.min,
         spacing: 12,
         children: [
-          StageButton('Trocar música', onPressed: widget.onBack),
+          StageButton(tr.changeSong, onPressed: widget.onBack),
           StageButton(
-            'Tentar de novo',
+            tr.tryAgain,
             primary: true,
             autofocus: true,
             onPressed: widget.onRetry,
@@ -193,13 +238,14 @@ class _BeforeScreenState extends State<BeforeScreen> {
     final open = widget.open;
     final view = open.view;
     if (view == null) {
-      return const Notice('Abrindo a música…', busy: true);
+      return Notice(tr.openingSong, busy: true);
     }
+    if (open.preparing) return _preparing();
     final delete = view.recordingsToDelete;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Antes de cantar', style: sora(22, FontWeight.w700)),
+        Text(tr.step3, style: sora(22, FontWeight.w700)),
         const SizedBox(height: 24),
         // Enter canta de qualquer campo; nos botões, aciona o botão.
         CallbackShortcuts(
@@ -229,15 +275,17 @@ class _BeforeScreenState extends State<BeforeScreen> {
                         spacing: 2,
                         children: [
                           Mnemonic(
-                            'Gravar minha voz',
+                            tr.recordMyVoice,
                             letter: 'G',
                             style: inter(14, weight: FontWeight.w600),
                           ),
                           Text(
                             open.record && delete > 0
-                                ? 'O limite é de ${points(view.recordingsMaxMb.round())} MB: ao salvar, '
-                                      'apago as gravações mais antigas ($delete).'
-                                : 'Guarda a sua voz, sem a música, para ouvir depois.',
+                                ? tr.recordLimit(
+                                    points(view.recordingsMaxMb.round()),
+                                    '$delete',
+                                  )
+                                : tr.recordHint,
                             style: inter(
                               12,
                               color: open.record && delete > 0
@@ -256,7 +304,28 @@ class _BeforeScreenState extends State<BeforeScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 8),
+              ChoiceRow<int>(
+                tr.tone,
+                hint: !view.canChangeTone
+                    ? tr.toneNoTool
+                    : (_toneReady ? tr.toneHint : tr.toneSlow),
+                hintColor: view.canChangeTone && !_toneReady
+                    ? Palco.amber
+                    : null,
+                options: [
+                  for (
+                    var n = view.canChangeTone ? -6 : 0;
+                    n <= (view.canChangeTone ? 6 : 0);
+                    n++
+                  )
+                    (n, n == 0 ? tr.toneOriginal : tr.toneValue(signed(n))),
+                ],
+                value: open.tone,
+                onEnter: widget.onSing,
+                onChanged: _setTone,
+              ),
+              const SizedBox(height: 20),
               Text(
                 'VOLUMES',
                 style: inter(
@@ -266,12 +335,10 @@ class _BeforeScreenState extends State<BeforeScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              _volume('Música', null, open.music, (v) => open.music = v),
+              _volume(tr.music, null, open.music, (v) => open.music = v),
               _volume(
-                'Voz original',
-                view.hasVocal
-                    ? 'Guia baixinho por trás'
-                    : 'Esta música não tem a voz separada',
+                tr.originalVoice,
+                view.hasVocal ? tr.guideHint : tr.noVocal,
                 open.vocal,
                 view.hasVocal ? (v) => open.vocal = v : null,
               ),
@@ -284,10 +351,7 @@ class _BeforeScreenState extends State<BeforeScreen> {
         _device(Icons.headphones_rounded, view.output, null),
         if (view.fallback) ...[
           const SizedBox(height: 8),
-          Text(
-            'O dispositivo escolhido nas configurações não está ligado; usei o padrão do Windows.',
-            style: inter(13, color: Palco.amber),
-          ),
+          Text(tr.deviceFallback, style: inter(13, color: Palco.amber)),
         ],
         const Spacer(),
         Row(
@@ -295,12 +359,12 @@ class _BeforeScreenState extends State<BeforeScreen> {
           spacing: 12,
           children: [
             StageButton(
-              'Trocar música',
+              tr.changeSong,
               icon: Icons.chevron_left_rounded,
               onPressed: widget.onBack,
             ),
             StageButton(
-              'Cantar',
+              tr.sectionSing,
               icon: Icons.play_arrow_rounded,
               primary: true,
               autofocus: true,
@@ -311,6 +375,29 @@ class _BeforeScreenState extends State<BeforeScreen> {
       ],
     );
   }
+
+  Widget _preparing() => Focus(
+    autofocus: true,
+    child: Notice(
+      tr.preparingTone(signed(widget.open.tone)),
+      action: SizedBox(
+        width: 420,
+        child: Column(
+          spacing: 20,
+          children: [
+            LinearProgressIndicator(
+              value: busyProgress(),
+              minHeight: 10,
+              borderRadius: BorderRadius.circular(5),
+              color: Palco.turquoise,
+              backgroundColor: Palco.veil(.06),
+            ),
+            StageButton(tr.cancel, onPressed: cancelBusy),
+          ],
+        ),
+      ),
+    ),
+  );
 
   Widget _volume(
     String name,

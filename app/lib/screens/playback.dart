@@ -1,0 +1,595 @@
+import 'dart:async';
+
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../rows.dart';
+import '../src/rust/api/recordings.dart';
+import '../src/rust/api/settings.dart';
+import '../src/rust/api/stage.dart';
+import '../texts.dart';
+import '../theme.dart';
+import '../widgets.dart';
+import 'song_view.dart';
+import 'stage_painters.dart';
+
+/// Ouve uma gravação com a música, os efeitos e a curva.
+class PlaybackScreen extends StatefulWidget {
+  const PlaybackScreen({super.key, required this.json, required this.onBack});
+
+  final String json;
+  final VoidCallback onBack;
+
+  @override
+  State<PlaybackScreen> createState() => _PlaybackScreenState();
+}
+
+class _PlaybackScreenState extends State<PlaybackScreen>
+    with SingleTickerProviderStateMixin {
+  /// Limites do ganho (dB), como no 1.x.
+  static const _maxGain = 24;
+  static const _maxSongGain = 24;
+
+  Playback? _playback;
+  late PlaybackView _view;
+  late VoiceSettings _voice;
+  late int _songGain;
+  late double _voiceVolume, _music, _vocal;
+  ValueNotifier<Frame>? _frame;
+  late final Ticker _ticker;
+  Object? _error;
+
+  /// Lista de dispositivos de quando a saída caiu.
+  BigInt? _lostAt;
+  bool _opening = false;
+  bool _panel = false;
+  final _focus = FocusNode();
+  final _panelFocus = FocusScopeNode();
+  String? _hint;
+  int _hintId = 0;
+  Timer? _saving;
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = createTicker((_) => _tick());
+    _open();
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _frame?.dispose();
+    _focus.dispose();
+    _panelFocus.dispose();
+    _saveVoice();
+    _close(_playback);
+    super.dispose();
+  }
+
+  void _close(Playback? p) {
+    if (p != null) unawaited(p.close().whenComplete(p.dispose));
+  }
+
+  /// `at`: volta a este ponto, em pausa (a saída caiu e voltou).
+  Future<void> _open({double? at}) async {
+    if (_opening) return;
+    _opening = true;
+    setState(() => _error = null);
+    try {
+      final playback = await Playback.open(json: widget.json);
+      final view = await playback.view();
+      if (!mounted) return _close(playback);
+      _close(_playback);
+      _playback = playback;
+      if (at == null) {
+        _view = view;
+        _voice = view.voice;
+        _songGain = view.songGain;
+        _voiceVolume = view.voiceVolume;
+        _music = view.song.musicVolume;
+        _vocal = view.song.vocalVolume;
+        _frame = ValueNotifier(_read(playback));
+        playback.play();
+      } else {
+        playback
+          ..setVolumes(voice: _voiceVolume, music: _music, vocal: _vocal)
+          ..setVoice(settings: _voice, songGain: _songGain)
+          ..seek(t: at);
+      }
+      _lostAt = null;
+      unawaited(playback.analyze());
+      if (!_ticker.isActive) unawaited(_ticker.start());
+      if (at != null) unawaited(_show(tr.audioIsBack));
+    } catch (e) {
+      if (mounted && at == null) _error = e;
+    }
+    _opening = false;
+    if (mounted) setState(() {});
+  }
+
+  Frame _read(Playback p) =>
+      p.frame(before: NotesPainter.before, after: NotesPainter.after);
+
+  void _tick() {
+    final playback = _playback!;
+    final f = _read(playback);
+    _frame!.value = f;
+    if (!f.lost) return;
+    final now = devicesRevision();
+    if (_lostAt == null) {
+      _lostAt = now;
+      setState(() {});
+    } else if (_lostAt != now && !_opening) {
+      _lostAt = now;
+      _open(at: f.t);
+    }
+  }
+
+  void _toggle() =>
+      _frame!.value.playing ? _playback!.pause() : _playback!.play();
+
+  void _line(int direction) {
+    final to = _view.song.lineFrom(_frame!.value.t, direction);
+    if (to != null) _playback!.seek(t: to);
+  }
+
+  Future<void> _show(String hint) async {
+    final id = ++_hintId;
+    setState(() => _hint = hint);
+    await Future<void>.delayed(const Duration(milliseconds: 1800));
+    if (mounted && id == _hintId) setState(() => _hint = null);
+  }
+
+  void _volume(String name, {double? voice, double? music, double? vocal}) {
+    _voiceVolume = voice ?? _voiceVolume;
+    _music = music ?? _music;
+    _vocal = vocal ?? _vocal;
+    _playback!.setVolumes(voice: _voiceVolume, music: _music, vocal: _vocal);
+    _show(volumeHint(name, voice ?? music ?? vocal!));
+  }
+
+  void _setVoice(VoiceSettings v) {
+    setState(() => _voice = v);
+    _playback!.setVoice(settings: v, songGain: _songGain);
+    // O arquivo só é gravado quando o dedo para.
+    _saving?.cancel();
+    _saving = Timer(const Duration(milliseconds: 600), _saveVoice);
+  }
+
+  void _saveVoice() {
+    if (_saving == null) return;
+    _saving!.cancel();
+    _saving = null;
+    unawaited(saveVoiceSettings(settings: _voice));
+  }
+
+  void _gain(int by) {
+    _setVoice(
+      _voice.copyWith(
+        enabled: true,
+        gain: (_voice.gain + by).clamp(0, _maxGain).toInt(),
+      ),
+    );
+    _show(tr.gainNow(signed(_voice.gain)));
+  }
+
+  void _setSongGain(int db) {
+    setState(() => _songGain = db.clamp(-_maxSongGain, _maxSongGain).toInt());
+    _setVoice(_voice.copyWith(enabled: true));
+    unawaited(_playback!.saveSongGain(songGain: _songGain));
+    _show(tr.songGainNow(signed(_songGain)));
+  }
+
+  void _effects() {
+    _setVoice(_voice.copyWith(enabled: !_voice.enabled));
+    _show(_voice.enabled ? tr.effectsOn : tr.effectsOff);
+  }
+
+  void _togglePanel() {
+    setState(() => _panel = !_panel);
+    // Com o painel aberto, as setas ajustam a voz; as letras continuam valendo.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) (_panel ? _panelFocus : _focus).requestFocus();
+    });
+  }
+
+  Future<void> _export() async {
+    _playback!.pause();
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => ExportDialog(_playback!),
+    );
+  }
+
+  KeyEventResult _key(FocusNode _, KeyEvent e) {
+    if (e is KeyUpEvent) return KeyEventResult.ignored;
+    final (action, repeats) = switch (e.logicalKey) {
+      LogicalKeyboardKey.escape => (
+        _panel ? _togglePanel : widget.onBack,
+        false,
+      ),
+      LogicalKeyboardKey.keyF => (_togglePanel, false),
+      LogicalKeyboardKey.keyT => (_effects, false),
+      LogicalKeyboardKey.keyE => (() => unawaited(_export()), false),
+      LogicalKeyboardKey.keyG => (
+        () => _volume(tr.yourVoice, voice: volumeStep(_voiceVolume)),
+        false,
+      ),
+      LogicalKeyboardKey.keyM => (
+        () => _volume(tr.music, music: volumeStep(_music)),
+        false,
+      ),
+      LogicalKeyboardKey.keyV when _view.song.hasVocal => (
+        () => _volume(tr.originalVoice, vocal: volumeStep(_vocal)),
+        false,
+      ),
+      LogicalKeyboardKey.equal ||
+      LogicalKeyboardKey.add ||
+      LogicalKeyboardKey.numpadAdd => (() => _gain(1), true),
+      LogicalKeyboardKey.minus ||
+      LogicalKeyboardKey.numpadSubtract => (() => _gain(-1), true),
+      LogicalKeyboardKey.pageUp => (() => _setSongGain(_songGain + 1), true),
+      LogicalKeyboardKey.pageDown => (() => _setSongGain(_songGain - 1), true),
+      LogicalKeyboardKey.space => (_toggle, false),
+      LogicalKeyboardKey.arrowLeft ||
+      LogicalKeyboardKey.comma => (() => _line(-1), false),
+      LogicalKeyboardKey.arrowRight ||
+      LogicalKeyboardKey.period => (() => _line(1), false),
+      _ => (null, false),
+    };
+    if (action == null) return KeyEventResult.ignored;
+    if (repeats || e is KeyDownEvent) action();
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final frame = _frame;
+    if (_error != null || frame == null) {
+      return CallbackShortcuts(
+        bindings: {
+          const SingleActivator(
+            LogicalKeyboardKey.escape,
+            includeRepeats: false,
+          ): widget.onBack,
+        },
+        child: Scaffold(
+          body: Glow(child: _error == null ? _busy() : _failed(_error!)),
+        ),
+      );
+    }
+    return Focus(
+      focusNode: _focus,
+      autofocus: true,
+      onKeyEvent: _key,
+      child: Scaffold(
+        body: Glow(
+          child: Column(
+            children: [
+              SizedBox(height: 84, child: _header(frame)),
+              Expanded(
+                flex: 62,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Expanded(flex: 43, child: _notes(frame)),
+                          Expanded(
+                            flex: 19,
+                            child: Lyrics(
+                              _view.song,
+                              frame,
+                              atEnd: tr.escGoesBack,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (_panel) _voicePanel(),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 70,
+                child: SongBar(
+                  _view.song,
+                  frame,
+                  onSeek: (t) => _playback!.seek(t: t),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(32, 0, 32, 12),
+                child: KeyHints([
+                  (tr.space, tr.keyPause),
+                  ('← →', tr.keyLine),
+                  ('G', tr.keyYourVoice),
+                  ('M', tr.keyMusic),
+                  if (_view.song.hasVocal) ('V', tr.keyOriginal),
+                  ('T', tr.keyEffects),
+                  ('F', tr.keyAdjust),
+                  ('E', tr.keyExport),
+                  ('Esc', tr.keyBack),
+                ]),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _busy() =>
+      Focus(autofocus: true, child: Notice(tr.openingRecording, busy: true));
+
+  Widget _failed(Object error) {
+    final (title, detail) = problemText(error);
+    return Notice(
+      title,
+      detail: detail,
+      action: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 12,
+        children: [
+          StageButton(tr.back, onPressed: widget.onBack),
+          StageButton(
+            tr.tryAgain,
+            primary: true,
+            autofocus: true,
+            onPressed: _open,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _header(ValueNotifier<Frame> frame) {
+    final song = _view.song;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32),
+      child: Row(
+        spacing: 18,
+        children: [
+          PlayButton(frame, onPressed: _toggle),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 2,
+              children: [
+                Text(
+                  song.title,
+                  style: sora(20, FontWeight.w700),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  [
+                    song.artist,
+                    _view.singer ?? tr.noSinger,
+                    when(_view.startedAt),
+                    if (song.tone != 0) tr.toneShort(signed(song.tone)),
+                  ].join(' · '),
+                  style: inter(13, color: Palco.secondary),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          StageButton(
+            _voice.enabled ? tr.effectsOn : tr.effectsOff,
+            icon: Icons.graphic_eq_rounded,
+            onPressed: _togglePanel,
+          ),
+          if (_view.points case final p?)
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  tr.pointsCaps,
+                  style: inter(
+                    11,
+                    weight: FontWeight.w600,
+                    color: Palco.secondary,
+                  ),
+                ),
+                Text(
+                  points(p),
+                  style: sora(34, FontWeight.w800).copyWith(height: 1.1),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _notes(ValueNotifier<Frame> frame) => Stack(
+    fit: StackFit.expand,
+    children: [
+      RepaintBoundary(
+        child: CustomPaint(painter: NotesPainter(_view.song, frame)),
+      ),
+      Positioned(
+        left: 32,
+        top: 10,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 6,
+          children: [
+            if (_lostAt != null) _warning(tr.outputLost),
+            if (_view.musicChanged) _warning(tr.musicChanged),
+            if (_view.song.fallback) _warning(tr.deviceFallback),
+          ],
+        ),
+      ),
+      if (_hint != null) Positioned(right: 32, top: 10, child: Hint(_hint!)),
+    ],
+  );
+
+  Widget _warning(String text) =>
+      Text(text, style: inter(13, color: Palco.amber));
+
+  Widget _voicePanel() => Container(
+    width: 460,
+    margin: const EdgeInsets.only(right: 20),
+    child: Panel(
+      padding: const EdgeInsets.all(14),
+      child: FocusScope(
+        node: _panelFocus,
+        child: ListView(
+          children: [
+            for (final row in [
+              ...voiceRows(_voice, _setVoice, width: 210),
+              NumberRow(
+                tr.songGain,
+                hint: tr.songGainHint,
+                value: _songGain.toDouble(),
+                min: -_maxSongGain.toDouble(),
+                max: _maxSongGain.toDouble(),
+                step: 1,
+                width: 210,
+                show: (v) => '${signed(v.round())} dB',
+                onChanged: (v) => _setSongGain(v.round()),
+              ),
+            ])
+              Padding(padding: const EdgeInsets.only(bottom: 6), child: row),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// Escolhe o que exportar, mostra o andamento e onde ficou.
+class ExportDialog extends StatefulWidget {
+  const ExportDialog(this.playback, {super.key});
+
+  final Playback playback;
+
+  @override
+  State<ExportDialog> createState() => _ExportDialogState();
+}
+
+class _ExportDialogState extends State<ExportDialog> {
+  bool _withMusic = true;
+  bool _mp3 = true;
+  Timer? _timer;
+  double _done = 0;
+  String? _path;
+  String? _failed;
+
+  bool get _working => _timer != null;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _start() async {
+    setState(() {
+      _failed = null;
+      _done = 0;
+      _timer = Timer.periodic(
+        const Duration(milliseconds: 100),
+        (_) => setState(() => _done = busyProgress() ?? _done),
+      );
+    });
+    try {
+      _path = await widget.playback.export_(
+        withMusic: _withMusic,
+        mp3: _mp3,
+        suffix: _withMusic ? tr.fileVoiceAndMusic : tr.fileVoiceOnly,
+      );
+    } catch (e) {
+      final (title, detail) = problemText(e);
+      _failed = '$title. $detail';
+    }
+    if (!mounted) return;
+    setState(() {
+      _timer!.cancel();
+      _timer = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => CallbackShortcuts(
+    bindings: {
+      const SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false):
+          _working ? cancelBusy : () => Navigator.pop(context),
+    },
+    child: AlertDialog(
+      backgroundColor: Palco.surface,
+      title: Text(
+        _path == null ? tr.export : tr.exported,
+        style: sora(24, FontWeight.w800),
+      ),
+      content: SizedBox(width: 560, child: _content()),
+      actions: [
+        if (_path case final path?) ...[
+          StageButton(tr.showInFolder, onPressed: () => revealFile(path: path)),
+          StageButton(
+            tr.close,
+            primary: true,
+            autofocus: true,
+            onPressed: () => Navigator.pop(context),
+          ),
+        ] else if (_working)
+          StageButton(tr.cancel, autofocus: true, onPressed: cancelBusy)
+        else ...[
+          StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
+          StageButton(
+            tr.export,
+            primary: true,
+            autofocus: true,
+            onPressed: _start,
+          ),
+        ],
+      ],
+    ),
+  );
+
+  Widget _content() {
+    if (_path case final path?) {
+      return Text(path, style: inter(14, color: Palco.secondary));
+    }
+    if (_working) {
+      return LinearProgressIndicator(
+        value: _done,
+        minHeight: 10,
+        borderRadius: BorderRadius.circular(5),
+        color: Palco.turquoise,
+        backgroundColor: Palco.veil(.06),
+      );
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 8,
+      children: [
+        ChoiceRow(
+          tr.exportWhat,
+          options: [(true, tr.voiceAndMusic), (false, tr.voiceOnly)],
+          value: _withMusic,
+          onChanged: (v) => setState(() => _withMusic = v),
+        ),
+        ChoiceRow(
+          tr.exportFormat,
+          options: const [(true, 'MP3 320 kbps'), (false, 'WAV 16 bits')],
+          value: _mp3,
+          onChanged: (v) => setState(() => _mp3 = v),
+        ),
+        Text(
+          _failed ?? tr.exportHint,
+          style: inter(
+            13,
+            color: _failed == null ? Palco.secondary : Palco.amber,
+          ),
+        ),
+      ],
+    );
+  }
+}

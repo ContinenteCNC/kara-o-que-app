@@ -1,0 +1,621 @@
+{
+  "@@locale": "pt",
+  "sectionSing": "Cantar",
+  "sectionLibrary": "Biblioteca",
+  "sectionRecordings": "Gravações",
+  "sectionScores": "Placar",
+  "sectionSettings": "Configurações",
+  "currentSinger": "Cantor da vez",
+  "removedOld": "Para caber no limite, apaguei as gravações mais antigas: {count}.",
+  "@removedOld": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSaved": "Sessão salva.",
+  "space": "Espaço",
+  "keyChoose": "escolher",
+  "keySinger": "cantor",
+  "keyListen": "ouvir",
+  "keyListenRecording": "ouvir a gravação",
+  "keyDelete": "apagar",
+  "keyRemove": "tirar",
+  "keyBack": "voltar",
+  "keyRecords": "recordes",
+  "keyHistory": "histórico",
+  "keyPause": "pausar",
+  "keyLine": "frase",
+  "keyYourVoice": "sua voz",
+  "keyMusic": "música",
+  "keyOriginal": "voz original",
+  "keyEffects": "efeitos",
+  "keyAdjust": "ajustar",
+  "keyExport": "exportar",
+  "keyCategory": "categoria",
+  "keyCategories": "categorias",
+  "keySetting": "ajuste",
+  "keySettings": "ajustes",
+  "keyCalibrate": "calibrar",
+  "keyNextField": "próximo campo",
+  "keyRecord": "gravar",
+  "keySing": "cantar",
+  "keyTone": "tom",
+  "keyChangeSong": "trocar música",
+  "keyOpen": "abrir",
+  "keySearch": "buscar",
+  "keySave": "salvar",
+  "keySaveOff": "salvar fora do placar",
+  "keyDiscard": "descartar",
+  "keySingAgain": "cantar de novo",
+  "keyToLibrary": "voltar à Biblioteca",
+  "keySaveAndBack": "salvar e voltar",
+  "keyLouder": "aumenta o volume",
+  "keyStop": "parar",
+  "keyChooseSinger": "escolher cantor",
+  "keyContinue": "continuar",
+  "keyNewSinger": "novo cantor",
+  "keySections": "seções",
+  "music": "Música",
+  "originalVoice": "Voz original",
+  "yourVoice": "Sua voz",
+  "muted": "mudo",
+  "pause": "Pausar",
+  "goOn": "Continuar",
+  "cancel": "Cancelar",
+  "back": "Voltar",
+  "close": "Fechar",
+  "tryAgain": "Tentar de novo",
+  "delete": "Apagar",
+  "remove": "Tirar",
+  "change": "Mudar",
+  "choose": "Escolher",
+  "start": "Começar",
+  "repeat": "Repetir",
+  "everyone": "Todos",
+  "noSinger": "Sem cantor",
+  "toneShort": "tom {tone}",
+  "@toneShort": {
+    "placeholders": {
+      "tone": {
+        "type": "String"
+      }
+    }
+  },
+  "audioIsBack": "O áudio voltou. Espaço continua.",
+  "micLevel": "Nível do microfone",
+  "step1": "Quem vai cantar",
+  "step2": "Música",
+  "step3": "Antes de cantar",
+  "errUnknown": "Algo deu errado",
+  "errNoMic": "Nenhum microfone encontrado",
+  "errNoMicDo": "Ligue o microfone e tente de novo.",
+  "errNoOutput": "Nenhuma saída de som encontrada",
+  "errNoOutputDo": "Ligue o fone ou a caixa de som e tente de novo.",
+  "errAudio": "O microfone ou a saída de som não abriu",
+  "errAudioDo": "Feche outros programas que possam estar usando o áudio e tente de novo. ({detail})",
+  "@errAudioDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSong": "Não consegui ler o arquivo desta música",
+  "errSongDo": "O .txt dela não abriu ou não está no formato do UltraStar.",
+  "errSongLine": "Há um erro na linha {line} do .txt dela.",
+  "@errSongLine": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "errMusicMissing": "O áudio desta música não está na pasta",
+  "errMusicMissingDo": "O .txt indica um arquivo que não existe ao lado dele.",
+  "errMusic": "Não consegui abrir o áudio desta música",
+  "errMusicDo": "O arquivo pode estar corrompido ou num formato que não conheço. ({detail})",
+  "@errMusicDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errName": "Falta o nome",
+  "errNameDo": "Digite um nome para o cantor.",
+  "errNewer": "Seus dados são de uma versão mais nova",
+  "errNewerDo": "Atualize o Kara-o-que? para abrir.",
+  "errNoOld": "Não achei os dados do Karaokê 1.x",
+  "errNoOldDo": "O programa antigo não deixou dados neste computador.",
+  "errStorage": "Não consegui guardar ou ler os dados",
+  "errStorageDo": "Confira o espaço livre no disco. ({detail})",
+  "@errStorageDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errTool": "Para mudar o tom é preciso o UVR",
+  "errToolDo": "Instale o Ultimate Vocal Remover neste computador, ou cante no tom original.",
+  "errTone": "Não consegui mudar o tom",
+  "errToneDo": "Cante no tom original ou tente de novo. ({detail})",
+  "@errToneDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errCancelled": "Cancelado",
+  "errCancelledDo": "Nada foi mudado.",
+  "errVoice": "O arquivo da gravação sumiu",
+  "errVoiceDo": "A voz gravada não está mais na pasta. A nota continua no histórico.",
+  "errExport": "Não consegui exportar",
+  "errExportDo": "Confira o espaço livre e a pasta de exportação. ({detail})",
+  "@errExportDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNotHeard": "O microfone não ouviu os sons",
+  "errNotHeardDo": "Encoste o fone no microfone, aumente o volume e tente de novo.",
+  "singer": "Cantor",
+  "yourRecord": "Seu recorde",
+  "goldenNotes": "Notas douradas",
+  "openingSong": "Abrindo a música…",
+  "recordMyVoice": "Gravar minha voz",
+  "recordLimit": "O limite é de {mb} MB: ao salvar, apago as gravações mais antigas ({count}).",
+  "@recordLimit": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "recordHint": "Guarda a sua voz, sem a música, para ouvir depois.",
+  "volumes": "VOLUMES",
+  "guideHint": "Guia baixinho por trás",
+  "noVocal": "Esta música não tem a voz separada",
+  "deviceFallback": "O dispositivo escolhido nas configurações não está ligado; usei o padrão do Windows.",
+  "changeSong": "Trocar música",
+  "sing": "Cantar",
+  "tone": "Tom",
+  "toneOriginal": "Original",
+  "toneValue": "{tone} semitons",
+  "@toneValue": {
+    "placeholders": {
+      "tone": {
+        "type": "String"
+      }
+    }
+  },
+  "toneHint": "Mais grave ou mais agudo; a nota vale igual",
+  "toneSlow": "Na primeira vez neste tom, leva cerca de um minuto para preparar",
+  "toneNoTool": "Precisa do Ultimate Vocal Remover instalado",
+  "preparingTone": "Preparando a música no tom {tone}…",
+  "@preparingTone": {
+    "placeholders": {
+      "tone": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAll": "Todas",
+  "filterReady": "Prontas",
+  "filterDuets": "Duetos",
+  "filterNever": "Nunca cantadas",
+  "filterRecord": "Com recorde",
+  "songBroken": "O .txt desta música tem um erro e não abre.",
+  "songNoAudio": "O áudio desta música não está na pasta dela.",
+  "searchingSongs": "Procurando as músicas…",
+  "searchHint": "Buscar por título, artista ou trecho da letra (Ctrl+F)",
+  "noSongs": "Nenhuma música ainda",
+  "noSongsDetail": "Ponha músicas do UltraStar (.txt e áudio) em:\n{folders}",
+  "@noSongsDetail": {
+    "placeholders": {
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "searchAgain": "Procurar de novo",
+  "nothingFound": "Nenhuma música encontrada",
+  "colSong": "MÚSICA",
+  "colLength": "DURAÇÃO",
+  "colRecord": "RECORDE",
+  "colState": "SITUAÇÃO",
+  "stateReady": "Pronta",
+  "stateNoSplit": "Sem voz separada",
+  "stateNoAudio": "Sem áudio",
+  "stateBroken": "Erro no .txt",
+  "duetBy": "{artist} · dueto",
+  "@duetBy": {
+    "placeholders": {
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "incompleteSong": "Música incompleta",
+  "jumped": "{n, plural, =1{Você pulou um trecho} other{Você pulou {n} vezes}}",
+  "@jumped": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "practice": "Treino",
+  "newRecord": "Novo recorde: {name}",
+  "@newRecord": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "completeSong": "Música completa",
+  "aboveRecord": "+{difference} sobre o recorde anterior ({best})",
+  "@aboveRecord": {
+    "placeholders": {
+      "difference": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "belowRecord": "Faltaram {difference} para o seu recorde ({best})",
+  "@belowRecord": {
+    "placeholders": {
+      "difference": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "notesInTune": "Notas no tom",
+  "golden": "Douradas",
+  "partSung": "Parte cantada",
+  "toLibrary": "Voltar à Biblioteca",
+  "saveOn": "Salvar no placar",
+  "save": "Salvar",
+  "saveOff": "Salvar fora do placar",
+  "discard": "Descartar",
+  "singAgain": "Cantar de novo",
+  "savedBoth": "Nota e gravação salvas.",
+  "savedScore": "Nota salva.",
+  "saveBothHint": "Salvar guarda a nota e a gravação da sua voz.",
+  "saveScoreHint": "Esta vez não foi gravada; salvar guarda a nota.",
+  "none": "Nenhuma",
+  "ofTotal": "{part} de {total}",
+  "@ofTotal": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "noGolden": "Esta música não tem",
+  "ofYourPoints": "{points} dos seus pontos",
+  "@ofYourPoints": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "averageTuning": "Afinação média",
+  "noNoteInTune": "Nenhuma nota no tom",
+  "wellCentered": "Bem centrada",
+  "nearCenter": "Perto do centro",
+  "onTheEdge": "Na beirada das notas",
+  "bestLine": "Melhor frase",
+  "noneYet": "Nenhuma ainda",
+  "length": "Duração",
+  "wholeSong": "Música inteira",
+  "stoppedEarly": "Parou antes do fim",
+  "songScores": "PLACAR DESTA MÚSICA",
+  "nobodyYet": "Ninguém cantou esta música inteira ainda.",
+  "pointsCaps": "PONTOS",
+  "recordingNow": "gravando",
+  "recordingFailed": "a gravação falhou",
+  "goldenCount": "Douradas {hit} / {total}",
+  "@goldenCount": {
+    "placeholders": {
+      "hit": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "perfect": "Perfeito!",
+  "great": "Ótimo!",
+  "good": "Bom!",
+  "almost": "Quase!",
+  "enterShowsResult": "Enter mostra o resultado",
+  "audioOff": "O áudio foi desligado",
+  "paused": "Pausado",
+  "audioOffDetail": "O microfone ou a saída de som foi desligado. Ligue de novo: a música continua do começo da frase.",
+  "stopDetail": "Uma música parada no meio fica no histórico, mas não vale recorde.",
+  "nothingSung": "Você ainda não cantou nada.",
+  "discardAndLeave": "Descartar e sair",
+  "leave": "Sair",
+  "saveAndLeave": "Salvar e sair",
+  "restart": "Recomeçar",
+  "imported": "Pronto: {singers} cantores e {sessions} sessões.",
+  "@imported": {
+    "placeholders": {
+      "singers": {
+        "type": "String"
+      },
+      "sessions": {
+        "type": "String"
+      }
+    }
+  },
+  "whoSings": "Quem vai cantar?",
+  "whoSingsHint": "Escolha um cantor. Notas e gravações ficam guardadas por cantor.",
+  "toSing": "Para cantar {title}, de {artist}.",
+  "@toSing": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseSong": "Escolher música",
+  "haveOld": "Você já usa o Karaokê neste computador",
+  "haveOldDetail": "Trago uma cópia dos cantores, notas e configurações. O programa atual continua como está.",
+  "importing": "Trazendo…",
+  "importMine": "Trazer meus dados",
+  "sessions": "{n, plural, =0{Nunca cantou} =1{1 sessão} other{{n} sessões}}",
+  "@sessions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsAndRecord": "{sessions} · recorde {record}",
+  "@sessionsAndRecord": {
+    "placeholders": {
+      "sessions": {
+        "type": "String"
+      },
+      "record": {
+        "type": "String"
+      }
+    }
+  },
+  "newSinger": "Novo cantor",
+  "name": "Nome",
+  "register": "Cadastrar",
+  "noRecordings": "Nenhuma gravação ainda",
+  "noRecordingsDetail": "Ligue “Gravar minha voz” antes de cantar.",
+  "deleteRecording": "Apagar a gravação?",
+  "deleteRecordingDetail": "{title}, {when}. O arquivo é apagado de vez; a nota continua no histórico.",
+  "@deleteRecordingDetail": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sungFor": "{time} cantados",
+  "@sungFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cantOpen": "Não abre",
+  "openingRecording": "Abrindo a gravação…",
+  "escGoesBack": "Esc volta à lista",
+  "effectsOn": "Efeitos ligados",
+  "effectsOff": "Efeitos desligados",
+  "gainNow": "Volume da voz gravada: {db} dB",
+  "@gainNow": {
+    "placeholders": {
+      "db": {
+        "type": "String"
+      }
+    }
+  },
+  "songGainNow": "Só nesta música: {db} dB",
+  "@songGainNow": {
+    "placeholders": {
+      "db": {
+        "type": "String"
+      }
+    }
+  },
+  "outputLost": "A saída de som foi desligada. Ligue de novo para continuar.",
+  "musicChanged": "O áudio da música mudou depois da gravação: a voz pode estar fora do lugar.",
+  "voiceEffects": "Efeitos na voz",
+  "voiceEffectsHint": "Vale ao ouvir e ao exportar. O arquivo gravado não muda.",
+  "voiceGain": "Volume da voz gravada",
+  "voiceGainHint": "Para todas as gravações",
+  "songGain": "Volume só nesta música",
+  "songGainHint": "Soma com o volume geral, para este cantor",
+  "reverb": "Reverberação",
+  "reverbHint": "Eco de um ambiente",
+  "room": "Ambiente",
+  "roomSmall": "Sala",
+  "roomStage": "Palco",
+  "roomChurch": "Igreja",
+  "compression": "Compressão",
+  "compressionHint": "Aproxima os trechos fracos dos fortes",
+  "low": "Graves",
+  "mid": "Médios",
+  "high": "Agudos",
+  "lowCut": "Cortar ruído grave",
+  "lowCutHint": "Tira batidas no microfone e vibração",
+  "export": "Exportar",
+  "exported": "Exportado",
+  "exportWhat": "O que exportar",
+  "exportFormat": "Formato",
+  "voiceAndMusic": "Voz e música",
+  "voiceOnly": "Só a voz",
+  "fileVoiceAndMusic": "voz e música",
+  "fileVoiceOnly": "só a voz",
+  "exportHint": "Sai como está tocando, com os volumes e efeitos de agora.",
+  "showInFolder": "Mostrar na pasta",
+  "records": "Recordes",
+  "history": "Histórico",
+  "noRecords": "Nenhum recorde ainda",
+  "noRecordsDetail": "Cante uma música inteira para entrar no placar.",
+  "noSessions": "Nenhuma sessão ainda",
+  "noSessionsDetail": "Cada vez que você canta e salva aparece aqui.",
+  "recordingWasDeleted": "A gravação desta sessão foi apagada.",
+  "sessionNotRecorded": "Esta sessão não foi gravada.",
+  "incomplete": "Incompleta",
+  "offScores": "Fora do placar",
+  "oldCount": "Cálculo antigo",
+  "hasRecording": "Tem gravação",
+  "catAudio": "Áudio",
+  "catMicrophone": "Microfone e detecção",
+  "catVoice": "Voz e efeitos",
+  "catVolumes": "Volumes ao abrir",
+  "catRecordings": "Gravações",
+  "catSongs": "Músicas e separação",
+  "catLook": "Aparência e idioma",
+  "catSingers": "Cantores",
+  "noSingers": "Nenhum cantor ainda",
+  "microphone": "Microfone",
+  "output": "Saída de som",
+  "systemDefault": "Padrão do Windows",
+  "deviceOff": "Não está ligado agora; uso o padrão do Windows",
+  "delay": "Compensação de atraso",
+  "delayHint": "Tempo entre o som sair e a sua voz voltar ao programa. Meça com “Calibrar áudio”.",
+  "delayMeasured": "Medido em {when}",
+  "@delayMeasured": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "calibrate": "Calibrar áudio",
+  "calibrateHint": "Mede o atraso com o fone encostado no microfone",
+  "calibrateSteps": "Encoste um lado do fone no microfone e deixe o volume do Windows num nível normal. Vou tocar sons curtos por 14 segundos. Fique em silêncio.",
+  "calibrating": "Medindo. Fique em silêncio e não mexa no fone.",
+  "calibrated": "O microfone ouviu {heard} de {played} sons, e o atraso ficou firme.",
+  "@calibrated": {
+    "placeholders": {
+      "heard": {
+        "type": "String"
+      },
+      "played": {
+        "type": "String"
+      }
+    }
+  },
+  "calibrationShaky": "O microfone ouviu {heard} de {played} sons, mas o atraso variou. Encoste melhor o fone e repita.",
+  "@calibrationShaky": {
+    "placeholders": {
+      "heard": {
+        "type": "String"
+      },
+      "played": {
+        "type": "String"
+      }
+    }
+  },
+  "useThis": "Usar este valor",
+  "sameVolume": "Mesmo volume em todas as músicas",
+  "sameVolumeHint": "Compensa músicas gravadas mais altas ou mais baixas",
+  "micHeard": "Ouvindo a sua voz",
+  "micQuiet": "Abaixo do volume mínimo: conta como silêncio",
+  "sensitivity": "Sensibilidade do microfone",
+  "sensitivityHint": "Volume mínimo para contar como voz. Mais baixo ouve sons mais fracos.",
+  "anyOctave": "Aceitar qualquer oitava",
+  "anyOctaveHint": "Cantar a mesma nota mais grave ou mais aguda também vale",
+  "strictness": "Rigor da detecção",
+  "strictnessHint": "Avançado. Mais alto acompanha mais a voz, com mais erros. O padrão é 0,15.",
+  "whenSinging": "AO CANTAR",
+  "whenListening": "AO OUVIR GRAVAÇÕES",
+  "recordByDefault": "Começar com a gravação ligada",
+  "recordByDefaultHint": "Dá para mudar antes de cada música",
+  "spaceLimit": "Espaço para gravações",
+  "spaceLimitHint": "Usando {mb} MB. Ao passar do limite, as mais antigas são apagadas.",
+  "@spaceLimitHint": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "recordingsFolder": "Pasta das gravações",
+  "exportFolder": "Pasta das exportações",
+  "songFolders": "Pasta de músicas",
+  "songFolder": "Pasta de músicas",
+  "addFolder": "Adicionar pasta",
+  "addFolderHint": "Uma pasta com músicas do UltraStar; as subpastas também entram",
+  "lastFolder": "É preciso ter pelo menos uma pasta de músicas.",
+  "removeFolder": "Tirar esta pasta da lista?",
+  "removeFolderDetail": "{path}\nNada é apagado do disco.",
+  "@removeFolderDetail": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "uvrMissing": "Separa a voz da música e muda o tom",
+  "installed": "Instalado",
+  "notInstalled": "Não instalado",
+  "language": "Idioma",
+  "systemLanguage": "O do Windows",
+  "fullScreen": "Tela cheia",
+  "fullScreenHint": "F11 muda em qualquer tela",
+  "version": "Versão",
+  "removeSinger": "Tirar {name} da lista?",
+  "@removeSinger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeSingerDetail": "As notas e gravações ficam guardadas. Cadastrar o mesmo nome traz tudo de volta.",
+  "deviceOn": "Ligado: {name}",
+  "@deviceOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceGone": "Desligado: {name}",
+  "@deviceGone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

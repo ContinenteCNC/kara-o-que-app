@@ -30,7 +30,6 @@
 use crate::api::recordings::*;
 use crate::api::settings::*;
 use crate::api::stage::*;
-use crate::playback::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
 use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
 use flutter_rust_bridge::{Handler, IntoIntoDart};
@@ -2194,7 +2193,7 @@ fn wire__crate__api__settings__set_choice_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_which = <Choice>::sse_decode(&mut deserializer);
+            let api_which = <crate::api::settings::Choice>::sse_decode(&mut deserializer);
             let api_value = <Option<String>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
@@ -2297,7 +2296,7 @@ fn wire__crate__api__settings__set_switch_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_which = <crate::api::settings::Switch>::sse_decode(&mut deserializer);
+            let api_which = <crate::api::settings::Toggle>::sse_decode(&mut deserializer);
             let api_on = <bool>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
@@ -2507,9 +2506,6 @@ fn wire__crate__api__recordings__voice_settings_impl(
 // Section: related_funcs
 
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
-    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>
-);
-flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MicTest>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
@@ -2520,16 +2516,6 @@ flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
 );
 
 // Section: dart2rust
-
-impl SseDecode for Choice {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <RustOpaqueMoi<
-            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>,
-        >>::sse_decode(deserializer);
-        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
-    }
-}
 
 impl SseDecode for MicTest {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -2558,14 +2544,6 @@ impl SseDecode for Stage {
             flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Stage>,
         >>::sse_decode(deserializer);
         return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
-    }
-}
-
-impl SseDecode for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <usize>::sse_decode(deserializer);
-        return decode_rust_opaque_moi(inner);
     }
 }
 
@@ -2634,6 +2612,21 @@ impl SseDecode for crate::api::settings::Calibration {
             heard: var_heard,
             played: var_played,
             steady: var_steady,
+        };
+    }
+}
+
+impl SseDecode for crate::api::settings::Choice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::settings::Choice::Microphone,
+            1 => crate::api::settings::Choice::Output,
+            2 => crate::api::settings::Choice::Language,
+            3 => crate::api::settings::Choice::ExportFolder,
+            4 => crate::api::settings::Choice::RecordingsFolder,
+            _ => unreachable!("Invalid variant for Choice: {}", inner),
         };
     }
 }
@@ -3364,16 +3357,16 @@ impl SseDecode for crate::api::settings::Startup {
     }
 }
 
-impl SseDecode for crate::api::settings::Switch {
+impl SseDecode for crate::api::settings::Toggle {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
-            0 => crate::api::settings::Switch::AnyOctave,
-            1 => crate::api::settings::Switch::Record,
-            2 => crate::api::settings::Switch::SameVolume,
-            3 => crate::api::settings::Switch::FullScreen,
-            _ => unreachable!("Invalid variant for Switch: {}", inner),
+            0 => crate::api::settings::Toggle::AnyOctave,
+            1 => crate::api::settings::Toggle::Record,
+            2 => crate::api::settings::Toggle::SameVolume,
+            3 => crate::api::settings::Toggle::FullScreen,
+            _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
 }
@@ -3430,7 +3423,7 @@ impl SseDecode for usize {
 impl SseDecode for crate::api::recordings::VoiceSettings {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_on_ = <bool>::sse_decode(deserializer);
+        let mut var_enabled = <bool>::sse_decode(deserializer);
         let mut var_gain = <i32>::sse_decode(deserializer);
         let mut var_reverb = <i32>::sse_decode(deserializer);
         let mut var_room = <crate::api::recordings::Room>::sse_decode(deserializer);
@@ -3440,7 +3433,7 @@ impl SseDecode for crate::api::recordings::VoiceSettings {
         let mut var_high = <i32>::sse_decode(deserializer);
         let mut var_lowCut = <bool>::sse_decode(deserializer);
         return crate::api::recordings::VoiceSettings {
-            on: var_on_,
+            enabled: var_enabled,
             gain: var_gain,
             reverb: var_reverb,
             room: var_room,
@@ -3555,21 +3548,6 @@ fn pde_ffi_dispatcher_sync_impl(
 // Section: rust2dart
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<Choice> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
-            .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<Choice> {}
-
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<Choice>> for Choice {
-    fn into_into_dart(self) -> FrbWrapper<Choice> {
-        self.into()
-    }
-}
-
-// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<MicTest> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
@@ -3650,6 +3628,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::Calibration>
     for crate::api::settings::Calibration
 {
     fn into_into_dart(self) -> crate::api::settings::Calibration {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::settings::Choice {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Microphone => 0.into_dart(),
+            Self::Output => 1.into_dart(),
+            Self::Language => 2.into_dart(),
+            Self::ExportFolder => 3.into_dart(),
+            Self::RecordingsFolder => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::settings::Choice {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::Choice>
+    for crate::api::settings::Choice
+{
+    fn into_into_dart(self) -> crate::api::settings::Choice {
         self
     }
 }
@@ -4192,7 +4191,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::Startup>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::settings::Switch {
+impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::AnyOctave => 0.into_dart(),
@@ -4203,11 +4202,11 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Switch {
         }
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::settings::Switch {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::Switch>
-    for crate::api::settings::Switch
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::settings::Toggle {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::Toggle>
+    for crate::api::settings::Toggle
 {
-    fn into_into_dart(self) -> crate::api::settings::Switch {
+    fn into_into_dart(self) -> crate::api::settings::Toggle {
         self
     }
 }
@@ -4235,7 +4234,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::scores::TopPlace>
 impl flutter_rust_bridge::IntoDart for crate::api::recordings::VoiceSettings {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
-            self.on.into_into_dart().into_dart(),
+            self.enabled.into_into_dart().into_dart(),
             self.gain.into_into_dart().into_dart(),
             self.reverb.into_into_dart().into_dart(),
             self.room.into_into_dart().into_dart(),
@@ -4260,13 +4259,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::recordings::VoiceSettings>
     }
 }
 
-impl SseEncode for Choice {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
-    }
-}
-
 impl SseEncode for MicTest {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4288,15 +4280,6 @@ impl SseEncode for Stage {
             flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self),
             serializer,
         );
-    }
-}
-
-impl SseEncode for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        let (ptr, size) = self.sse_encode_raw();
-        <usize>::sse_encode(ptr, serializer);
-        <i32>::sse_encode(size, serializer);
     }
 }
 
@@ -4358,6 +4341,25 @@ impl SseEncode for crate::api::settings::Calibration {
         <u32>::sse_encode(self.heard, serializer);
         <u32>::sse_encode(self.played, serializer);
         <bool>::sse_encode(self.steady, serializer);
+    }
+}
+
+impl SseEncode for crate::api::settings::Choice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::settings::Choice::Microphone => 0,
+                crate::api::settings::Choice::Output => 1,
+                crate::api::settings::Choice::Language => 2,
+                crate::api::settings::Choice::ExportFolder => 3,
+                crate::api::settings::Choice::RecordingsFolder => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -4900,15 +4902,15 @@ impl SseEncode for crate::api::settings::Startup {
     }
 }
 
-impl SseEncode for crate::api::settings::Switch {
+impl SseEncode for crate::api::settings::Toggle {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(
             match self {
-                crate::api::settings::Switch::AnyOctave => 0,
-                crate::api::settings::Switch::Record => 1,
-                crate::api::settings::Switch::SameVolume => 2,
-                crate::api::settings::Switch::FullScreen => 3,
+                crate::api::settings::Toggle::AnyOctave => 0,
+                crate::api::settings::Toggle::Record => 1,
+                crate::api::settings::Toggle::SameVolume => 2,
+                crate::api::settings::Toggle::FullScreen => 3,
                 _ => {
                     unimplemented!("");
                 }
@@ -4967,7 +4969,7 @@ impl SseEncode for usize {
 impl SseEncode for crate::api::recordings::VoiceSettings {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.on, serializer);
+        <bool>::sse_encode(self.enabled, serializer);
         <i32>::sse_encode(self.gain, serializer);
         <i32>::sse_encode(self.reverb, serializer);
         <crate::api::recordings::Room>::sse_encode(self.room, serializer);
@@ -4990,7 +4992,6 @@ mod io {
     use crate::api::recordings::*;
     use crate::api::settings::*;
     use crate::api::stage::*;
-    use crate::playback::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
     };
@@ -5000,20 +5001,6 @@ mod io {
     // Section: boilerplate
 
     flutter_rust_bridge::frb_generated_boilerplate_io!();
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kara_o_que_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>>::increment_strong_count(ptr as _);
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_kara_o_que_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>>::decrement_strong_count(ptr as _);
-    }
 
     #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kara_o_que_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(
@@ -5072,7 +5059,6 @@ mod web {
     use crate::api::recordings::*;
     use crate::api::settings::*;
     use crate::api::stage::*;
-    use crate::playback::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
     };
@@ -5084,20 +5070,6 @@ mod web {
     // Section: boilerplate
 
     flutter_rust_bridge::frb_generated_boilerplate_web!();
-
-    #[wasm_bindgen]
-    pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>>::increment_strong_count(ptr as _);
-    }
-
-    #[wasm_bindgen]
-    pub fn rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Choice>>::decrement_strong_count(ptr as _);
-    }
 
     #[wasm_bindgen]
     pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(

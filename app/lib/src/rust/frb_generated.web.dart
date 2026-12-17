@@ -21,8 +21,6 @@ import 'frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
 
-import 'playback.dart';
-
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RustLibApiImplPlatform({
     required super.handler,
@@ -30,10 +28,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     required super.generalizedFrbRustBinding,
     required super.portManager,
   });
-
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_ChoicePtr => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice;
 
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_MicTestPtr => wire
@@ -45,12 +39,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_StagePtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerStage;
-
-  @protected
-  Choice
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    dynamic raw,
-  );
 
   @protected
   MicTest
@@ -85,12 +73,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   Stage
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerStage(
-    dynamic raw,
-  );
-
-  @protected
-  Choice
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
     dynamic raw,
   );
 
@@ -138,6 +120,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Calibration dco_decode_calibration(dynamic raw);
+
+  @protected
+  Choice dco_decode_choice(dynamic raw);
 
   @protected
   Devices dco_decode_devices(dynamic raw);
@@ -266,7 +251,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Startup dco_decode_startup(dynamic raw);
 
   @protected
-  Switch dco_decode_switch(dynamic raw);
+  Toggle dco_decode_toggle(dynamic raw);
 
   @protected
   TopPlace dco_decode_top_place(dynamic raw);
@@ -288,12 +273,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   VoiceSettings dco_decode_voice_settings(dynamic raw);
-
-  @protected
-  Choice
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    SseDeserializer deserializer,
-  );
 
   @protected
   MicTest
@@ -328,12 +307,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   Stage
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerStage(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  Choice
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
     SseDeserializer deserializer,
   );
 
@@ -383,6 +356,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Calibration sse_decode_calibration(SseDeserializer deserializer);
+
+  @protected
+  Choice sse_decode_choice(SseDeserializer deserializer);
 
   @protected
   Devices sse_decode_devices(SseDeserializer deserializer);
@@ -513,7 +489,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Startup sse_decode_startup(SseDeserializer deserializer);
 
   @protected
-  Switch sse_decode_switch(SseDeserializer deserializer);
+  Toggle sse_decode_toggle(SseDeserializer deserializer);
 
   @protected
   TopPlace sse_decode_top_place(SseDeserializer deserializer);
@@ -535,13 +511,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   VoiceSettings sse_decode_voice_settings(SseDeserializer deserializer);
-
-  @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    Choice self,
-    SseSerializer serializer,
-  );
 
   @protected
   void
@@ -582,13 +551,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerStage(
     Stage self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    Choice self,
     SseSerializer serializer,
   );
 
@@ -645,6 +607,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_calibration(Calibration self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_choice(Choice self, SseSerializer serializer);
 
   @protected
   void sse_encode_devices(Devices self, SseSerializer serializer);
@@ -791,7 +756,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_startup(Startup self, SseSerializer serializer);
 
   @protected
-  void sse_encode_switch(Switch self, SseSerializer serializer);
+  void sse_encode_toggle(Toggle self, SseSerializer serializer);
 
   @protected
   void sse_encode_top_place(TopPlace self, SseSerializer serializer);
@@ -819,22 +784,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
 class RustLibWire implements BaseWire {
   RustLibWire.fromExternalLibrary(ExternalLibrary lib);
-
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    int ptr,
-  ) => wasmModule
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-        ptr,
-      );
-
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    int ptr,
-  ) => wasmModule
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-        ptr,
-      );
 
   void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(
@@ -891,16 +840,6 @@ external RustLibWasmModule get wasmModule;
 @JS()
 @anonymous
 extension type RustLibWasmModule._(JSObject _) implements JSObject {
-  external void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    int ptr,
-  );
-
-  external void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    int ptr,
-  );
-
   external void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(
     int ptr,

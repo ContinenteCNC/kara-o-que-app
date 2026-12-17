@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'src/rust/api.dart';
+import 'texts.dart';
 import 'theme.dart';
 
 /// Desenha a tela no tamanho do protótipo e amplia ou reduz para a janela: na TV a letra cresce junto.
@@ -135,15 +136,17 @@ class Mnemonic extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final at = letter == null ? -1 : label.indexOf(letter!);
-    if (at < 0) return Text(label, style: style);
+    if (letter == null) return Text(label, style: style);
+    final at = label.toLowerCase().indexOf(letter!.toLowerCase());
+    // Em outro idioma a letra pode não estar no nome.
+    if (at < 0) return Text('$label ($letter)', style: style);
     return Text.rich(
       TextSpan(
         style: style,
         children: [
           TextSpan(text: label.substring(0, at)),
           TextSpan(
-            text: letter,
+            text: label[at],
             style: const TextStyle(decoration: TextDecoration.underline),
           ),
           TextSpan(text: label.substring(at + 1)),
@@ -261,7 +264,7 @@ class LevelBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Nível do microfone',
+    label: tr.micLevel,
     child: Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -292,11 +295,7 @@ class Steps extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     spacing: 12,
     children: [
-      for (final (i, label) in const [
-        'Quem vai cantar',
-        'Música',
-        'Antes de cantar',
-      ].indexed) ...[
+      for (final (i, label) in [tr.step1, tr.step2, tr.step3].indexed) ...[
         if (i > 0) Container(width: 28, height: 1, color: Palco.veil(.18)),
         CircleAvatar(
           radius: 11,
@@ -437,49 +436,37 @@ class Notice extends StatelessWidget {
   );
 }
 
+/// Aviso passageiro embaixo da tela.
+void tell(BuildContext context, String text) => ScaffoldMessenger.of(context)
+  ..clearSnackBars()
+  ..showSnackBar(SnackBar(content: Text(text)));
+
 /// O que aconteceu e o que fazer.
-(String, String) problemText(Object error) {
-  if (error is! AppError) return ('Algo deu errado', '$error');
-  final detail = error.detail;
-  return switch (error.problem) {
-    Problem.noMicrophone => (
-      'Nenhum microfone encontrado',
-      'Ligue o microfone e tente de novo.',
-    ),
-    Problem.noOutput => (
-      'Nenhuma saída de som encontrada',
-      'Ligue o fone ou a caixa de som e tente de novo.',
-    ),
-    Problem.audioDevice => (
-      'O microfone ou a saída de som não abriu',
-      'Feche outros programas que possam estar usando o áudio e tente de novo. ($detail)',
-    ),
+(String, String) problemText(Object error) => error is AppError
+    ? textOf(error.problem, error.detail)
+    : (tr.errUnknown, '$error');
+
+(String, String) textOf(Problem problem, [String? detail]) {
+  final why = detail ?? '?';
+  return switch (problem) {
+    Problem.noMicrophone => (tr.errNoMic, tr.errNoMicDo),
+    Problem.noOutput => (tr.errNoOutput, tr.errNoOutputDo),
+    Problem.audioDevice => (tr.errAudio, tr.errAudioDo(why)),
     Problem.brokenSong => (
-      'Não consegui ler o arquivo desta música',
-      detail == null
-          ? 'O .txt dela não abriu ou não está no formato do UltraStar.'
-          : 'Há um erro na linha $detail do .txt dela.',
+      tr.errSong,
+      detail == null ? tr.errSongDo : tr.errSongLine(detail),
     ),
-    Problem.musicMissing => (
-      'O áudio desta música não está na pasta',
-      'O .txt indica um arquivo que não existe ao lado dele.',
-    ),
-    Problem.musicUnreadable => (
-      'Não consegui abrir o áudio desta música',
-      'O arquivo pode estar corrompido ou num formato que não conheço. ($detail)',
-    ),
-    Problem.emptyName => ('Falta o nome', 'Digite um nome para o cantor.'),
-    Problem.newerDatabase => (
-      'Seus dados são de uma versão mais nova',
-      'Atualize o Kara-o-que? para abrir.',
-    ),
-    Problem.nothingToImport => (
-      'Não achei os dados do Karaokê 1.x',
-      'O programa antigo não deixou dados neste computador.',
-    ),
-    Problem.storage => (
-      'Não consegui guardar ou ler os dados',
-      'Confira o espaço livre no disco. ($detail)',
-    ),
+    Problem.musicMissing => (tr.errMusicMissing, tr.errMusicMissingDo),
+    Problem.musicUnreadable => (tr.errMusic, tr.errMusicDo(why)),
+    Problem.emptyName => (tr.errName, tr.errNameDo),
+    Problem.newerDatabase => (tr.errNewer, tr.errNewerDo),
+    Problem.nothingToImport => (tr.errNoOld, tr.errNoOldDo),
+    Problem.storage => (tr.errStorage, tr.errStorageDo(why)),
+    Problem.toneToolMissing => (tr.errTool, tr.errToolDo),
+    Problem.toneFailed => (tr.errTone, tr.errToneDo(why)),
+    Problem.cancelled => (tr.errCancelled, tr.errCancelledDo),
+    Problem.voiceMissing => (tr.errVoice, tr.errVoiceDo),
+    Problem.exportFailed => (tr.errExport, tr.errExportDo(why)),
+    Problem.notHeard => (tr.errNotHeard, tr.errNotHeardDo),
   };
 }

@@ -1,0 +1,2127 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'texts_en.dart';
+import 'texts_pt.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of Texts
+/// returned by `Texts.of(context)`.
+///
+/// Applications need to include `Texts.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/texts.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: Texts.localizationsDelegates,
+///   supportedLocales: Texts.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the Texts.supportedLocales
+/// property.
+abstract class Texts {
+  Texts(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static Texts of(BuildContext context) {
+    return Localizations.of<Texts>(context, Texts)!;
+  }
+
+  static const LocalizationsDelegate<Texts> delegate = _TextsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('pt'),
+  ];
+
+  /// No description provided for @sectionSing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantar'**
+  String get sectionSing;
+
+  /// No description provided for @sectionLibrary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Biblioteca'**
+  String get sectionLibrary;
+
+  /// No description provided for @sectionRecordings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gravações'**
+  String get sectionRecordings;
+
+  /// No description provided for @sectionScores.
+  ///
+  /// In pt, this message translates to:
+  /// **'Placar'**
+  String get sectionScores;
+
+  /// No description provided for @sectionSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações'**
+  String get sectionSettings;
+
+  /// No description provided for @currentSinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantor da vez'**
+  String get currentSinger;
+
+  /// No description provided for @removedOld.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para caber no limite, apaguei as gravações mais antigas: {count}.'**
+  String removedOld(String count);
+
+  /// No description provided for @sessionSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão salva.'**
+  String get sessionSaved;
+
+  /// No description provided for @space.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço'**
+  String get space;
+
+  /// No description provided for @keyChoose.
+  ///
+  /// In pt, this message translates to:
+  /// **'escolher'**
+  String get keyChoose;
+
+  /// No description provided for @keySinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'cantor'**
+  String get keySinger;
+
+  /// No description provided for @keyListen.
+  ///
+  /// In pt, this message translates to:
+  /// **'ouvir'**
+  String get keyListen;
+
+  /// No description provided for @keyListenRecording.
+  ///
+  /// In pt, this message translates to:
+  /// **'ouvir a gravação'**
+  String get keyListenRecording;
+
+  /// No description provided for @keyDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'apagar'**
+  String get keyDelete;
+
+  /// No description provided for @keyRemove.
+  ///
+  /// In pt, this message translates to:
+  /// **'tirar'**
+  String get keyRemove;
+
+  /// No description provided for @keyBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'voltar'**
+  String get keyBack;
+
+  /// No description provided for @keyRecords.
+  ///
+  /// In pt, this message translates to:
+  /// **'recordes'**
+  String get keyRecords;
+
+  /// No description provided for @keyHistory.
+  ///
+  /// In pt, this message translates to:
+  /// **'histórico'**
+  String get keyHistory;
+
+  /// No description provided for @keyPause.
+  ///
+  /// In pt, this message translates to:
+  /// **'pausar'**
+  String get keyPause;
+
+  /// No description provided for @keyLine.
+  ///
+  /// In pt, this message translates to:
+  /// **'frase'**
+  String get keyLine;
+
+  /// No description provided for @keyYourVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'sua voz'**
+  String get keyYourVoice;
+
+  /// No description provided for @keyMusic.
+  ///
+  /// In pt, this message translates to:
+  /// **'música'**
+  String get keyMusic;
+
+  /// No description provided for @keyOriginal.
+  ///
+  /// In pt, this message translates to:
+  /// **'voz original'**
+  String get keyOriginal;
+
+  /// No description provided for @keyEffects.
+  ///
+  /// In pt, this message translates to:
+  /// **'efeitos'**
+  String get keyEffects;
+
+  /// No description provided for @keyAdjust.
+  ///
+  /// In pt, this message translates to:
+  /// **'ajustar'**
+  String get keyAdjust;
+
+  /// No description provided for @keyExport.
+  ///
+  /// In pt, this message translates to:
+  /// **'exportar'**
+  String get keyExport;
+
+  /// No description provided for @keyCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'categoria'**
+  String get keyCategory;
+
+  /// No description provided for @keyCategories.
+  ///
+  /// In pt, this message translates to:
+  /// **'categorias'**
+  String get keyCategories;
+
+  /// No description provided for @keySetting.
+  ///
+  /// In pt, this message translates to:
+  /// **'ajuste'**
+  String get keySetting;
+
+  /// No description provided for @keySettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'ajustes'**
+  String get keySettings;
+
+  /// No description provided for @keyCalibrate.
+  ///
+  /// In pt, this message translates to:
+  /// **'calibrar'**
+  String get keyCalibrate;
+
+  /// No description provided for @keyNextField.
+  ///
+  /// In pt, this message translates to:
+  /// **'próximo campo'**
+  String get keyNextField;
+
+  /// No description provided for @keyRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'gravar'**
+  String get keyRecord;
+
+  /// No description provided for @keySing.
+  ///
+  /// In pt, this message translates to:
+  /// **'cantar'**
+  String get keySing;
+
+  /// No description provided for @keyTone.
+  ///
+  /// In pt, this message translates to:
+  /// **'tom'**
+  String get keyTone;
+
+  /// No description provided for @keyChangeSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'trocar música'**
+  String get keyChangeSong;
+
+  /// No description provided for @keyOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'abrir'**
+  String get keyOpen;
+
+  /// No description provided for @keySearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'buscar'**
+  String get keySearch;
+
+  /// No description provided for @keySave.
+  ///
+  /// In pt, this message translates to:
+  /// **'salvar'**
+  String get keySave;
+
+  /// No description provided for @keySaveOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'salvar fora do placar'**
+  String get keySaveOff;
+
+  /// No description provided for @keyDiscard.
+  ///
+  /// In pt, this message translates to:
+  /// **'descartar'**
+  String get keyDiscard;
+
+  /// No description provided for @keySingAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'cantar de novo'**
+  String get keySingAgain;
+
+  /// No description provided for @keyToLibrary.
+  ///
+  /// In pt, this message translates to:
+  /// **'voltar à Biblioteca'**
+  String get keyToLibrary;
+
+  /// No description provided for @keySaveAndBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'salvar e voltar'**
+  String get keySaveAndBack;
+
+  /// No description provided for @keyLouder.
+  ///
+  /// In pt, this message translates to:
+  /// **'aumenta o volume'**
+  String get keyLouder;
+
+  /// No description provided for @keyStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'parar'**
+  String get keyStop;
+
+  /// No description provided for @keyChooseSinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'escolher cantor'**
+  String get keyChooseSinger;
+
+  /// No description provided for @keyContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'continuar'**
+  String get keyContinue;
+
+  /// No description provided for @keyNewSinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'novo cantor'**
+  String get keyNewSinger;
+
+  /// No description provided for @keySections.
+  ///
+  /// In pt, this message translates to:
+  /// **'seções'**
+  String get keySections;
+
+  /// No description provided for @music.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música'**
+  String get music;
+
+  /// No description provided for @originalVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz original'**
+  String get originalVoice;
+
+  /// No description provided for @yourVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua voz'**
+  String get yourVoice;
+
+  /// No description provided for @muted.
+  ///
+  /// In pt, this message translates to:
+  /// **'mudo'**
+  String get muted;
+
+  /// No description provided for @pause.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausar'**
+  String get pause;
+
+  /// No description provided for @goOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get goOn;
+
+  /// No description provided for @cancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @back.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get back;
+
+  /// No description provided for @close.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get close;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar de novo'**
+  String get tryAgain;
+
+  /// No description provided for @delete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar'**
+  String get delete;
+
+  /// No description provided for @remove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar'**
+  String get remove;
+
+  /// No description provided for @change.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar'**
+  String get change;
+
+  /// No description provided for @choose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher'**
+  String get choose;
+
+  /// No description provided for @start.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar'**
+  String get start;
+
+  /// No description provided for @repeat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir'**
+  String get repeat;
+
+  /// No description provided for @everyone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get everyone;
+
+  /// No description provided for @noSinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem cantor'**
+  String get noSinger;
+
+  /// No description provided for @toneShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'tom {tone}'**
+  String toneShort(String tone);
+
+  /// No description provided for @audioIsBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'O áudio voltou. Espaço continua.'**
+  String get audioIsBack;
+
+  /// No description provided for @micLevel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nível do microfone'**
+  String get micLevel;
+
+  /// No description provided for @step1.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quem vai cantar'**
+  String get step1;
+
+  /// No description provided for @step2.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música'**
+  String get step2;
+
+  /// No description provided for @step3.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antes de cantar'**
+  String get step3;
+
+  /// No description provided for @errUnknown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Algo deu errado'**
+  String get errUnknown;
+
+  /// No description provided for @errNoMic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum microfone encontrado'**
+  String get errNoMic;
+
+  /// No description provided for @errNoMicDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligue o microfone e tente de novo.'**
+  String get errNoMicDo;
+
+  /// No description provided for @errNoOutput.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma saída de som encontrada'**
+  String get errNoOutput;
+
+  /// No description provided for @errNoOutputDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligue o fone ou a caixa de som e tente de novo.'**
+  String get errNoOutputDo;
+
+  /// No description provided for @errAudio.
+  ///
+  /// In pt, this message translates to:
+  /// **'O microfone ou a saída de som não abriu'**
+  String get errAudio;
+
+  /// No description provided for @errAudioDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Feche outros programas que possam estar usando o áudio e tente de novo. ({detail})'**
+  String errAudioDo(String detail);
+
+  /// No description provided for @errSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui ler o arquivo desta música'**
+  String get errSong;
+
+  /// No description provided for @errSongDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O .txt dela não abriu ou não está no formato do UltraStar.'**
+  String get errSongDo;
+
+  /// No description provided for @errSongLine.
+  ///
+  /// In pt, this message translates to:
+  /// **'Há um erro na linha {line} do .txt dela.'**
+  String errSongLine(String line);
+
+  /// No description provided for @errMusicMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'O áudio desta música não está na pasta'**
+  String get errMusicMissing;
+
+  /// No description provided for @errMusicMissingDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O .txt indica um arquivo que não existe ao lado dele.'**
+  String get errMusicMissingDo;
+
+  /// No description provided for @errMusic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui abrir o áudio desta música'**
+  String get errMusic;
+
+  /// No description provided for @errMusicDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo pode estar corrompido ou num formato que não conheço. ({detail})'**
+  String errMusicDo(String detail);
+
+  /// No description provided for @errName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta o nome'**
+  String get errName;
+
+  /// No description provided for @errNameDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite um nome para o cantor.'**
+  String get errNameDo;
+
+  /// No description provided for @errNewer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus dados são de uma versão mais nova'**
+  String get errNewer;
+
+  /// No description provided for @errNewerDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualize o Kara-o-que? para abrir.'**
+  String get errNewerDo;
+
+  /// No description provided for @errNoOld.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não achei os dados do Karaokê 1.x'**
+  String get errNoOld;
+
+  /// No description provided for @errNoOldDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa antigo não deixou dados neste computador.'**
+  String get errNoOldDo;
+
+  /// No description provided for @errStorage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui guardar ou ler os dados'**
+  String get errStorage;
+
+  /// No description provided for @errStorageDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira o espaço livre no disco. ({detail})'**
+  String errStorageDo(String detail);
+
+  /// No description provided for @errTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para mudar o tom é preciso o UVR'**
+  String get errTool;
+
+  /// No description provided for @errToolDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Instale o Ultimate Vocal Remover neste computador, ou cante no tom original.'**
+  String get errToolDo;
+
+  /// No description provided for @errTone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui mudar o tom'**
+  String get errTone;
+
+  /// No description provided for @errToneDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cante no tom original ou tente de novo. ({detail})'**
+  String errToneDo(String detail);
+
+  /// No description provided for @errCancelled.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelado'**
+  String get errCancelled;
+
+  /// No description provided for @errCancelledDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada foi mudado.'**
+  String get errCancelledDo;
+
+  /// No description provided for @errVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo da gravação sumiu'**
+  String get errVoice;
+
+  /// No description provided for @errVoiceDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'A voz gravada não está mais na pasta. A nota continua no histórico.'**
+  String get errVoiceDo;
+
+  /// No description provided for @errExport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui exportar'**
+  String get errExport;
+
+  /// No description provided for @errExportDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira o espaço livre e a pasta de exportação. ({detail})'**
+  String errExportDo(String detail);
+
+  /// No description provided for @errNotHeard.
+  ///
+  /// In pt, this message translates to:
+  /// **'O microfone não ouviu os sons'**
+  String get errNotHeard;
+
+  /// No description provided for @errNotHeardDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encoste o fone no microfone, aumente o volume e tente de novo.'**
+  String get errNotHeardDo;
+
+  /// No description provided for @singer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantor'**
+  String get singer;
+
+  /// No description provided for @yourRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu recorde'**
+  String get yourRecord;
+
+  /// No description provided for @goldenNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas douradas'**
+  String get goldenNotes;
+
+  /// No description provided for @openingSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo a música…'**
+  String get openingSong;
+
+  /// No description provided for @recordMyVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gravar minha voz'**
+  String get recordMyVoice;
+
+  /// No description provided for @recordLimit.
+  ///
+  /// In pt, this message translates to:
+  /// **'O limite é de {mb} MB: ao salvar, apago as gravações mais antigas ({count}).'**
+  String recordLimit(String mb, String count);
+
+  /// No description provided for @recordHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guarda a sua voz, sem a música, para ouvir depois.'**
+  String get recordHint;
+
+  /// No description provided for @volumes.
+  ///
+  /// In pt, this message translates to:
+  /// **'VOLUMES'**
+  String get volumes;
+
+  /// No description provided for @guideHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guia baixinho por trás'**
+  String get guideHint;
+
+  /// No description provided for @noVocal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta música não tem a voz separada'**
+  String get noVocal;
+
+  /// No description provided for @deviceFallback.
+  ///
+  /// In pt, this message translates to:
+  /// **'O dispositivo escolhido nas configurações não está ligado; usei o padrão do Windows.'**
+  String get deviceFallback;
+
+  /// No description provided for @changeSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar música'**
+  String get changeSong;
+
+  /// No description provided for @sing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantar'**
+  String get sing;
+
+  /// No description provided for @tone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tom'**
+  String get tone;
+
+  /// No description provided for @toneOriginal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Original'**
+  String get toneOriginal;
+
+  /// No description provided for @toneValue.
+  ///
+  /// In pt, this message translates to:
+  /// **'{tone} semitons'**
+  String toneValue(String tone);
+
+  /// No description provided for @toneHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais grave ou mais agudo; a nota vale igual'**
+  String get toneHint;
+
+  /// No description provided for @toneSlow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na primeira vez neste tom, leva cerca de um minuto para preparar'**
+  String get toneSlow;
+
+  /// No description provided for @toneNoTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Precisa do Ultimate Vocal Remover instalado'**
+  String get toneNoTool;
+
+  /// No description provided for @preparingTone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparando a música no tom {tone}…'**
+  String preparingTone(String tone);
+
+  /// No description provided for @filterAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todas'**
+  String get filterAll;
+
+  /// No description provided for @filterReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Prontas'**
+  String get filterReady;
+
+  /// No description provided for @filterDuets.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duetos'**
+  String get filterDuets;
+
+  /// No description provided for @filterNever.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nunca cantadas'**
+  String get filterNever;
+
+  /// No description provided for @filterRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com recorde'**
+  String get filterRecord;
+
+  /// No description provided for @songBroken.
+  ///
+  /// In pt, this message translates to:
+  /// **'O .txt desta música tem um erro e não abre.'**
+  String get songBroken;
+
+  /// No description provided for @songNoAudio.
+  ///
+  /// In pt, this message translates to:
+  /// **'O áudio desta música não está na pasta dela.'**
+  String get songNoAudio;
+
+  /// No description provided for @searchingSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurando as músicas…'**
+  String get searchingSongs;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar por título, artista ou trecho da letra (Ctrl+F)'**
+  String get searchHint;
+
+  /// No description provided for @noSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma música ainda'**
+  String get noSongs;
+
+  /// No description provided for @noSongsDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ponha músicas do UltraStar (.txt e áudio) em:\n{folders}'**
+  String noSongsDetail(String folders);
+
+  /// No description provided for @searchAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurar de novo'**
+  String get searchAgain;
+
+  /// No description provided for @nothingFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma música encontrada'**
+  String get nothingFound;
+
+  /// No description provided for @colSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'MÚSICA'**
+  String get colSong;
+
+  /// No description provided for @colLength.
+  ///
+  /// In pt, this message translates to:
+  /// **'DURAÇÃO'**
+  String get colLength;
+
+  /// No description provided for @colRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'RECORDE'**
+  String get colRecord;
+
+  /// No description provided for @colState.
+  ///
+  /// In pt, this message translates to:
+  /// **'SITUAÇÃO'**
+  String get colState;
+
+  /// No description provided for @stateReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronta'**
+  String get stateReady;
+
+  /// No description provided for @stateNoSplit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem voz separada'**
+  String get stateNoSplit;
+
+  /// No description provided for @stateNoAudio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem áudio'**
+  String get stateNoAudio;
+
+  /// No description provided for @stateBroken.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro no .txt'**
+  String get stateBroken;
+
+  /// No description provided for @duetBy.
+  ///
+  /// In pt, this message translates to:
+  /// **'{artist} · dueto'**
+  String duetBy(String artist);
+
+  /// No description provided for @incompleteSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música incompleta'**
+  String get incompleteSong;
+
+  /// No description provided for @jumped.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Você pulou um trecho} other{Você pulou {n} vezes}}'**
+  String jumped(int n);
+
+  /// No description provided for @practice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Treino'**
+  String get practice;
+
+  /// No description provided for @newRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo recorde: {name}'**
+  String newRecord(String name);
+
+  /// No description provided for @completeSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música completa'**
+  String get completeSong;
+
+  /// No description provided for @aboveRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'+{difference} sobre o recorde anterior ({best})'**
+  String aboveRecord(String difference, String best);
+
+  /// No description provided for @belowRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faltaram {difference} para o seu recorde ({best})'**
+  String belowRecord(String difference, String best);
+
+  /// No description provided for @notesInTune.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas no tom'**
+  String get notesInTune;
+
+  /// No description provided for @golden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Douradas'**
+  String get golden;
+
+  /// No description provided for @partSung.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parte cantada'**
+  String get partSung;
+
+  /// No description provided for @toLibrary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar à Biblioteca'**
+  String get toLibrary;
+
+  /// No description provided for @saveOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar no placar'**
+  String get saveOn;
+
+  /// No description provided for @save.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get save;
+
+  /// No description provided for @saveOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar fora do placar'**
+  String get saveOff;
+
+  /// No description provided for @discard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descartar'**
+  String get discard;
+
+  /// No description provided for @singAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantar de novo'**
+  String get singAgain;
+
+  /// No description provided for @savedBoth.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota e gravação salvas.'**
+  String get savedBoth;
+
+  /// No description provided for @savedScore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota salva.'**
+  String get savedScore;
+
+  /// No description provided for @saveBothHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar guarda a nota e a gravação da sua voz.'**
+  String get saveBothHint;
+
+  /// No description provided for @saveScoreHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta vez não foi gravada; salvar guarda a nota.'**
+  String get saveScoreHint;
+
+  /// No description provided for @none.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma'**
+  String get none;
+
+  /// No description provided for @ofTotal.
+  ///
+  /// In pt, this message translates to:
+  /// **'{part} de {total}'**
+  String ofTotal(String part, String total);
+
+  /// No description provided for @noGolden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta música não tem'**
+  String get noGolden;
+
+  /// No description provided for @ofYourPoints.
+  ///
+  /// In pt, this message translates to:
+  /// **'{points} dos seus pontos'**
+  String ofYourPoints(String points);
+
+  /// No description provided for @averageTuning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinação média'**
+  String get averageTuning;
+
+  /// No description provided for @noNoteInTune.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma nota no tom'**
+  String get noNoteInTune;
+
+  /// No description provided for @wellCentered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bem centrada'**
+  String get wellCentered;
+
+  /// No description provided for @nearCenter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perto do centro'**
+  String get nearCenter;
+
+  /// No description provided for @onTheEdge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na beirada das notas'**
+  String get onTheEdge;
+
+  /// No description provided for @bestLine.
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhor frase'**
+  String get bestLine;
+
+  /// No description provided for @noneYet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma ainda'**
+  String get noneYet;
+
+  /// No description provided for @length.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duração'**
+  String get length;
+
+  /// No description provided for @wholeSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música inteira'**
+  String get wholeSong;
+
+  /// No description provided for @stoppedEarly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parou antes do fim'**
+  String get stoppedEarly;
+
+  /// No description provided for @songScores.
+  ///
+  /// In pt, this message translates to:
+  /// **'PLACAR DESTA MÚSICA'**
+  String get songScores;
+
+  /// No description provided for @nobodyYet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ninguém cantou esta música inteira ainda.'**
+  String get nobodyYet;
+
+  /// No description provided for @pointsCaps.
+  ///
+  /// In pt, this message translates to:
+  /// **'PONTOS'**
+  String get pointsCaps;
+
+  /// No description provided for @recordingNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'gravando'**
+  String get recordingNow;
+
+  /// No description provided for @recordingFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'a gravação falhou'**
+  String get recordingFailed;
+
+  /// No description provided for @goldenCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Douradas {hit} / {total}'**
+  String goldenCount(String hit, String total);
+
+  /// No description provided for @perfect.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfeito!'**
+  String get perfect;
+
+  /// No description provided for @great.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ótimo!'**
+  String get great;
+
+  /// No description provided for @good.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bom!'**
+  String get good;
+
+  /// No description provided for @almost.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quase!'**
+  String get almost;
+
+  /// No description provided for @enterShowsResult.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enter mostra o resultado'**
+  String get enterShowsResult;
+
+  /// No description provided for @audioOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'O áudio foi desligado'**
+  String get audioOff;
+
+  /// No description provided for @paused.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausado'**
+  String get paused;
+
+  /// No description provided for @audioOffDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'O microfone ou a saída de som foi desligado. Ligue de novo: a música continua do começo da frase.'**
+  String get audioOffDetail;
+
+  /// No description provided for @stopDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Uma música parada no meio fica no histórico, mas não vale recorde.'**
+  String get stopDetail;
+
+  /// No description provided for @nothingSung.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não cantou nada.'**
+  String get nothingSung;
+
+  /// No description provided for @discardAndLeave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descartar e sair'**
+  String get discardAndLeave;
+
+  /// No description provided for @leave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get leave;
+
+  /// No description provided for @saveAndLeave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar e sair'**
+  String get saveAndLeave;
+
+  /// No description provided for @restart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recomeçar'**
+  String get restart;
+
+  /// No description provided for @imported.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronto: {singers} cantores e {sessions} sessões.'**
+  String imported(String singers, String sessions);
+
+  /// No description provided for @whoSings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quem vai cantar?'**
+  String get whoSings;
+
+  /// No description provided for @whoSingsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha um cantor. Notas e gravações ficam guardadas por cantor.'**
+  String get whoSingsHint;
+
+  /// No description provided for @toSing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para cantar {title}, de {artist}.'**
+  String toSing(String title, String artist);
+
+  /// No description provided for @chooseSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher música'**
+  String get chooseSong;
+
+  /// No description provided for @haveOld.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você já usa o Karaokê neste computador'**
+  String get haveOld;
+
+  /// No description provided for @haveOldDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trago uma cópia dos cantores, notas e configurações. O programa atual continua como está.'**
+  String get haveOldDetail;
+
+  /// No description provided for @importing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trazendo…'**
+  String get importing;
+
+  /// No description provided for @importMine.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trazer meus dados'**
+  String get importMine;
+
+  /// No description provided for @sessions.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =0{Nunca cantou} =1{1 sessão} other{{n} sessões}}'**
+  String sessions(int n);
+
+  /// No description provided for @sessionsAndRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'{sessions} · recorde {record}'**
+  String sessionsAndRecord(String sessions, String record);
+
+  /// No description provided for @newSinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo cantor'**
+  String get newSinger;
+
+  /// No description provided for @name.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome'**
+  String get name;
+
+  /// No description provided for @register.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar'**
+  String get register;
+
+  /// No description provided for @noRecordings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma gravação ainda'**
+  String get noRecordings;
+
+  /// No description provided for @noRecordingsDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligue “Gravar minha voz” antes de cantar.'**
+  String get noRecordingsDetail;
+
+  /// No description provided for @deleteRecording.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar a gravação?'**
+  String get deleteRecording;
+
+  /// No description provided for @deleteRecordingDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'{title}, {when}. O arquivo é apagado de vez; a nota continua no histórico.'**
+  String deleteRecordingDetail(String title, String when);
+
+  /// No description provided for @sungFor.
+  ///
+  /// In pt, this message translates to:
+  /// **'{time} cantados'**
+  String sungFor(String time);
+
+  /// No description provided for @cantOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não abre'**
+  String get cantOpen;
+
+  /// No description provided for @openingRecording.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo a gravação…'**
+  String get openingRecording;
+
+  /// No description provided for @escGoesBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esc volta à lista'**
+  String get escGoesBack;
+
+  /// No description provided for @effectsOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Efeitos ligados'**
+  String get effectsOn;
+
+  /// No description provided for @effectsOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Efeitos desligados'**
+  String get effectsOff;
+
+  /// No description provided for @gainNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume da voz gravada: {db} dB'**
+  String gainNow(String db);
+
+  /// No description provided for @songGainNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só nesta música: {db} dB'**
+  String songGainNow(String db);
+
+  /// No description provided for @outputLost.
+  ///
+  /// In pt, this message translates to:
+  /// **'A saída de som foi desligada. Ligue de novo para continuar.'**
+  String get outputLost;
+
+  /// No description provided for @musicChanged.
+  ///
+  /// In pt, this message translates to:
+  /// **'O áudio da música mudou depois da gravação: a voz pode estar fora do lugar.'**
+  String get musicChanged;
+
+  /// No description provided for @voiceEffects.
+  ///
+  /// In pt, this message translates to:
+  /// **'Efeitos na voz'**
+  String get voiceEffects;
+
+  /// No description provided for @voiceEffectsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vale ao ouvir e ao exportar. O arquivo gravado não muda.'**
+  String get voiceEffectsHint;
+
+  /// No description provided for @voiceGain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume da voz gravada'**
+  String get voiceGain;
+
+  /// No description provided for @voiceGainHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para todas as gravações'**
+  String get voiceGainHint;
+
+  /// No description provided for @songGain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume só nesta música'**
+  String get songGain;
+
+  /// No description provided for @songGainHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Soma com o volume geral, para este cantor'**
+  String get songGainHint;
+
+  /// No description provided for @reverb.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reverberação'**
+  String get reverb;
+
+  /// No description provided for @reverbHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Eco de um ambiente'**
+  String get reverbHint;
+
+  /// No description provided for @room.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ambiente'**
+  String get room;
+
+  /// No description provided for @roomSmall.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sala'**
+  String get roomSmall;
+
+  /// No description provided for @roomStage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palco'**
+  String get roomStage;
+
+  /// No description provided for @roomChurch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Igreja'**
+  String get roomChurch;
+
+  /// No description provided for @compression.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compressão'**
+  String get compression;
+
+  /// No description provided for @compressionHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aproxima os trechos fracos dos fortes'**
+  String get compressionHint;
+
+  /// No description provided for @low.
+  ///
+  /// In pt, this message translates to:
+  /// **'Graves'**
+  String get low;
+
+  /// No description provided for @mid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Médios'**
+  String get mid;
+
+  /// No description provided for @high.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agudos'**
+  String get high;
+
+  /// No description provided for @lowCut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cortar ruído grave'**
+  String get lowCut;
+
+  /// No description provided for @lowCutHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tira batidas no microfone e vibração'**
+  String get lowCutHint;
+
+  /// No description provided for @export.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar'**
+  String get export;
+
+  /// No description provided for @exported.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportado'**
+  String get exported;
+
+  /// No description provided for @exportWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que exportar'**
+  String get exportWhat;
+
+  /// No description provided for @exportFormat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Formato'**
+  String get exportFormat;
+
+  /// No description provided for @voiceAndMusic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz e música'**
+  String get voiceAndMusic;
+
+  /// No description provided for @voiceOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só a voz'**
+  String get voiceOnly;
+
+  /// No description provided for @fileVoiceAndMusic.
+  ///
+  /// In pt, this message translates to:
+  /// **'voz e música'**
+  String get fileVoiceAndMusic;
+
+  /// No description provided for @fileVoiceOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'só a voz'**
+  String get fileVoiceOnly;
+
+  /// No description provided for @exportHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sai como está tocando, com os volumes e efeitos de agora.'**
+  String get exportHint;
+
+  /// No description provided for @showInFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar na pasta'**
+  String get showInFolder;
+
+  /// No description provided for @records.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recordes'**
+  String get records;
+
+  /// No description provided for @history.
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico'**
+  String get history;
+
+  /// No description provided for @noRecords.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum recorde ainda'**
+  String get noRecords;
+
+  /// No description provided for @noRecordsDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cante uma música inteira para entrar no placar.'**
+  String get noRecordsDetail;
+
+  /// No description provided for @noSessions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma sessão ainda'**
+  String get noSessions;
+
+  /// No description provided for @noSessionsDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada vez que você canta e salva aparece aqui.'**
+  String get noSessionsDetail;
+
+  /// No description provided for @recordingWasDeleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'A gravação desta sessão foi apagada.'**
+  String get recordingWasDeleted;
+
+  /// No description provided for @sessionNotRecorded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta sessão não foi gravada.'**
+  String get sessionNotRecorded;
+
+  /// No description provided for @incomplete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Incompleta'**
+  String get incomplete;
+
+  /// No description provided for @offScores.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora do placar'**
+  String get offScores;
+
+  /// No description provided for @oldCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cálculo antigo'**
+  String get oldCount;
+
+  /// No description provided for @hasRecording.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem gravação'**
+  String get hasRecording;
+
+  /// No description provided for @catAudio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio'**
+  String get catAudio;
+
+  /// No description provided for @catMicrophone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Microfone e detecção'**
+  String get catMicrophone;
+
+  /// No description provided for @catVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz e efeitos'**
+  String get catVoice;
+
+  /// No description provided for @catVolumes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volumes ao abrir'**
+  String get catVolumes;
+
+  /// No description provided for @catRecordings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gravações'**
+  String get catRecordings;
+
+  /// No description provided for @catSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Músicas e separação'**
+  String get catSongs;
+
+  /// No description provided for @catLook.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aparência e idioma'**
+  String get catLook;
+
+  /// No description provided for @catSingers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantores'**
+  String get catSingers;
+
+  /// No description provided for @noSingers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum cantor ainda'**
+  String get noSingers;
+
+  /// No description provided for @microphone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Microfone'**
+  String get microphone;
+
+  /// No description provided for @output.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saída de som'**
+  String get output;
+
+  /// No description provided for @systemDefault.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão do Windows'**
+  String get systemDefault;
+
+  /// No description provided for @deviceOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não está ligado agora; uso o padrão do Windows'**
+  String get deviceOff;
+
+  /// No description provided for @delay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compensação de atraso'**
+  String get delay;
+
+  /// No description provided for @delayHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo entre o som sair e a sua voz voltar ao programa. Meça com “Calibrar áudio”.'**
+  String get delayHint;
+
+  /// No description provided for @delayMeasured.
+  ///
+  /// In pt, this message translates to:
+  /// **'Medido em {when}'**
+  String delayMeasured(String when);
+
+  /// No description provided for @calibrate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Calibrar áudio'**
+  String get calibrate;
+
+  /// No description provided for @calibrateHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mede o atraso com o fone encostado no microfone'**
+  String get calibrateHint;
+
+  /// No description provided for @calibrateSteps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encoste um lado do fone no microfone e deixe o volume do Windows num nível normal. Vou tocar sons curtos por 14 segundos. Fique em silêncio.'**
+  String get calibrateSteps;
+
+  /// No description provided for @calibrating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Medindo. Fique em silêncio e não mexa no fone.'**
+  String get calibrating;
+
+  /// No description provided for @calibrated.
+  ///
+  /// In pt, this message translates to:
+  /// **'O microfone ouviu {heard} de {played} sons, e o atraso ficou firme.'**
+  String calibrated(String heard, String played);
+
+  /// No description provided for @calibrationShaky.
+  ///
+  /// In pt, this message translates to:
+  /// **'O microfone ouviu {heard} de {played} sons, mas o atraso variou. Encoste melhor o fone e repita.'**
+  String calibrationShaky(String heard, String played);
+
+  /// No description provided for @useThis.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar este valor'**
+  String get useThis;
+
+  /// No description provided for @sameVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mesmo volume em todas as músicas'**
+  String get sameVolume;
+
+  /// No description provided for @sameVolumeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compensa músicas gravadas mais altas ou mais baixas'**
+  String get sameVolumeHint;
+
+  /// No description provided for @micHeard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvindo a sua voz'**
+  String get micHeard;
+
+  /// No description provided for @micQuiet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abaixo do volume mínimo: conta como silêncio'**
+  String get micQuiet;
+
+  /// No description provided for @sensitivity.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sensibilidade do microfone'**
+  String get sensitivity;
+
+  /// No description provided for @sensitivityHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume mínimo para contar como voz. Mais baixo ouve sons mais fracos.'**
+  String get sensitivityHint;
+
+  /// No description provided for @anyOctave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aceitar qualquer oitava'**
+  String get anyOctave;
+
+  /// No description provided for @anyOctaveHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantar a mesma nota mais grave ou mais aguda também vale'**
+  String get anyOctaveHint;
+
+  /// No description provided for @strictness.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rigor da detecção'**
+  String get strictness;
+
+  /// No description provided for @strictnessHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avançado. Mais alto acompanha mais a voz, com mais erros. O padrão é 0,15.'**
+  String get strictnessHint;
+
+  /// No description provided for @whenSinging.
+  ///
+  /// In pt, this message translates to:
+  /// **'AO CANTAR'**
+  String get whenSinging;
+
+  /// No description provided for @whenListening.
+  ///
+  /// In pt, this message translates to:
+  /// **'AO OUVIR GRAVAÇÕES'**
+  String get whenListening;
+
+  /// No description provided for @recordByDefault.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar com a gravação ligada'**
+  String get recordByDefault;
+
+  /// No description provided for @recordByDefaultHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dá para mudar antes de cada música'**
+  String get recordByDefaultHint;
+
+  /// No description provided for @spaceLimit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço para gravações'**
+  String get spaceLimit;
+
+  /// No description provided for @spaceLimitHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usando {mb} MB. Ao passar do limite, as mais antigas são apagadas.'**
+  String spaceLimitHint(String mb);
+
+  /// No description provided for @recordingsFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pasta das gravações'**
+  String get recordingsFolder;
+
+  /// No description provided for @exportFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pasta das exportações'**
+  String get exportFolder;
+
+  /// No description provided for @songFolders.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pasta de músicas'**
+  String get songFolders;
+
+  /// No description provided for @songFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pasta de músicas'**
+  String get songFolder;
+
+  /// No description provided for @addFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar pasta'**
+  String get addFolder;
+
+  /// No description provided for @addFolderHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Uma pasta com músicas do UltraStar; as subpastas também entram'**
+  String get addFolderHint;
+
+  /// No description provided for @lastFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'É preciso ter pelo menos uma pasta de músicas.'**
+  String get lastFolder;
+
+  /// No description provided for @removeFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar esta pasta da lista?'**
+  String get removeFolder;
+
+  /// No description provided for @removeFolderDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'{path}\nNada é apagado do disco.'**
+  String removeFolderDetail(String path);
+
+  /// No description provided for @uvrMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Separa a voz da música e muda o tom'**
+  String get uvrMissing;
+
+  /// No description provided for @installed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Instalado'**
+  String get installed;
+
+  /// No description provided for @notInstalled.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não instalado'**
+  String get notInstalled;
+
+  /// No description provided for @language.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma'**
+  String get language;
+
+  /// No description provided for @systemLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'O do Windows'**
+  String get systemLanguage;
+
+  /// No description provided for @fullScreen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tela cheia'**
+  String get fullScreen;
+
+  /// No description provided for @fullScreenHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'F11 muda em qualquer tela'**
+  String get fullScreenHint;
+
+  /// No description provided for @version.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão'**
+  String get version;
+
+  /// No description provided for @removeSinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar {name} da lista?'**
+  String removeSinger(String name);
+
+  /// No description provided for @removeSingerDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas e gravações ficam guardadas. Cadastrar o mesmo nome traz tudo de volta.'**
+  String get removeSingerDetail;
+
+  /// No description provided for @deviceOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligado: {name}'**
+  String deviceOn(String name);
+
+  /// No description provided for @deviceGone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligado: {name}'**
+  String deviceGone(String name);
+}
+
+class _TextsDelegate extends LocalizationsDelegate<Texts> {
+  const _TextsDelegate();
+
+  @override
+  Future<Texts> load(Locale locale) {
+    return SynchronousFuture<Texts>(lookupTexts(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'pt'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_TextsDelegate old) => false;
+}
+
+Texts lookupTexts(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return TextsEn();
+    case 'pt':
+      return TextsPt();
+  }
+
+  throw FlutterError(
+    'Texts.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

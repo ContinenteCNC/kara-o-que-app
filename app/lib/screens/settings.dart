@@ -1,0 +1,837 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../rows.dart';
+import '../src/rust/api/library.dart';
+import '../src/rust/api/recordings.dart';
+import '../src/rust/api/settings.dart';
+import '../texts.dart';
+import '../theme.dart';
+import '../widgets.dart';
+
+enum _Category {
+  audio(Icons.headphones_outlined),
+  microphone(Icons.mic_none_rounded),
+  voice(Icons.graphic_eq_rounded),
+  volumes(Icons.volume_up_outlined),
+  recordings(Icons.album_outlined),
+  songs(Icons.library_music_outlined),
+  look(Icons.palette_outlined),
+  singers(Icons.people_outline_rounded);
+
+  const _Category(this.icon);
+
+  final IconData icon;
+
+  String get label => switch (this) {
+    audio => tr.catAudio,
+    microphone => tr.catMicrophone,
+    voice => tr.catVoice,
+    volumes => tr.catVolumes,
+    recordings => tr.catRecordings,
+    songs => tr.catSongs,
+    look => tr.catLook,
+    singers => tr.catSingers,
+  };
+}
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({
+    super.key,
+    required this.onBack,
+    required this.onSingerRemoved,
+    required this.devicesChanged,
+  });
+
+  final VoidCallback onBack;
+  final void Function(int id) onSingerRemoved;
+
+  /// Muda quando um dispositivo é ligado ou desligado.
+  final BigInt devicesChanged;
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  static _Category _last = _Category.audio;
+
+  _Category _category = _last;
+  SettingsView? _s;
+  Devices? _devices;
+  List<Singer> _singers = const [];
+  VoiceSettings? _voice;
+  Object? _error;
+  final _nav = [for (final _ in _Category.values) FocusNode()];
+  bool _onNav = true;
+
+  /// Microfone aberto para o medidor e a calibração.
+  MicTest? _mic;
+  Object? _micError;
+  int _micId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+    _openMic();
+  }
+
+  @override
+  void didUpdateWidget(SettingsScreen old) {
+    super.didUpdateWidget(old);
+    if (old.devicesChanged != widget.devicesChanged) {
+      _load();
+      _openMic();
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final n in _nav) {
+      n.dispose();
+    }
+    _micId++;
+    _closeMic();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    try {
+      final (s, devs, people, voice) = await (
+        settings(),
+        devices(),
+        singers(),
+        voiceSettings(),
+      ).wait;
+      if (!mounted) return;
+      setState(() {
+        _s = s;
+        _devices = devs;
+        _singers = people.all;
+        _voice = voice;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  void _closeMic() {
+    final mic = _mic;
+    _mic = null;
+    if (mic != null) unawaited(mic.close().whenComplete(mic.dispose));
+  }
+
+  /// O microfone só fica aberto nas categorias que o usam.
+  Future<void> _openMic() async {
+    final id = ++_micId;
+    _closeMic();
+    _micError = null;
+    if (_category != _Category.audio && _category != _Category.microphone) {
+      return;
+    }
+    try {
+      final mic = await MicTest.open();
+      if (!mounted || id != _micId) {
+        await mic.close();
+        return mic.dispose();
+      }
+      setState(() => _mic = mic);
+    } catch (e) {
+      if (mounted && id == _micId) setState(() => _micError = e);
+    }
+  }
+
+  Future<void> _do(Future<void> change, {bool reopenMic = false}) async {
+    try {
+      await change;
+    } catch (e) {
+      if (mounted) tell(context, problemText(e).$1);
+    }
+    if (!mounted) return;
+    await _load();
+    if (reopenMic && mounted) await _openMic();
+  }
+
+  void _number(Number which, double value) =>
+      _do(setNumber(which: which, value: value));
+  void _switch(Toggle which, bool on) => _do(setSwitch(which: which, on_: on));
+  Future<void> _choice(Choice which, String? value, {bool reopenMic = false}) =>
+      _do(
+        setChoice(which: which, value: value),
+        reopenMic: reopenMic,
+      );
+
+  void _select(_Category c) {
+    if (c == _category) return;
+    setState(() => _last = _category = c);
+    _openMic();
+  }
+
+  void _escape() {
+    if (_onNav) return widget.onBack();
+    _nav[_category.index].requestFocus();
+  }
+
+  Future<void> _calibrate() async {
+    final mic = _mic;
+    if (mic == null) return;
+    final done = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => CalibrationDialog(mic),
+    );
+    if (done ?? false) await _load();
+  }
+
+  Future<void> _pick(Choice which, String title, String from) async {
+    final path = await pickFolder(title: title, from: from);
+    if (path != null) await _choice(which, path);
+  }
+
+  Future<void> _addFolder() async {
+    final from = _s!.songFolders.firstOrNull;
+    final path = await pickFolder(title: tr.songFolders, from: from);
+    if (path != null) await _do(addSongFolder(path: path));
+  }
+
+  Future<void> _removeFolder(String path) async {
+    if (_s!.songFolders.length == 1) return tell(context, tr.lastFolder);
+    final yes = await confirm(
+      context,
+      title: tr.removeFolder,
+      detail: tr.removeFolderDetail(path),
+      yes: tr.remove,
+    );
+    if (yes) await _do(removeSongFolder(path: path));
+  }
+
+  Future<void> _removeSinger(Singer s) async {
+    final yes = await confirm(
+      context,
+      title: tr.removeSinger(s.name),
+      detail: tr.removeSingerDetail,
+      yes: tr.remove,
+    );
+    if (!yes) return;
+    await _do(removeSinger(id: s.id));
+    widget.onSingerRemoved(s.id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_error case final error?) {
+      final (title, detail) = problemText(error);
+      return Glow(child: Notice(title, detail: detail));
+    }
+    final s = _s;
+    if (s == null) return const Glow(child: SizedBox.expand());
+    SingleActivator on(LogicalKeyboardKey key) =>
+        SingleActivator(key, includeRepeats: false);
+    return CallbackShortcuts(
+      bindings: {
+        on(LogicalKeyboardKey.escape): _escape,
+        if (_mic != null) on(LogicalKeyboardKey.keyC): _calibrate,
+      },
+      child: StagePage(
+        keys: [
+          ('↑ ↓', _onNav ? tr.keyCategory : tr.keySetting),
+          if (_onNav)
+            ('→', tr.keySettings)
+          else ...[
+            ('← →', tr.keyAdjust),
+            if (_category == _Category.songs || _category == _Category.singers)
+              ('Delete', tr.keyRemove),
+          ],
+          if (_mic != null) ('C', tr.keyCalibrate),
+          ('Esc', _onNav ? tr.keyBack : tr.keyCategories),
+        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr.sectionSettings, style: sora(36, FontWeight.w800)),
+            const SizedBox(height: 18),
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 24,
+                children: [
+                  SizedBox(width: 250, child: _categories()),
+                  Expanded(
+                    child: FocusTraversalGroup(
+                      child: ListView(
+                        key: ValueKey(_category),
+                        children: [
+                          for (final row in _rows(s))
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: row,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _categories() => Focus(
+    canRequestFocus: false,
+    onFocusChange: (on) => setState(() => _onNav = on),
+    child: ListView(
+      children: [for (final c in _Category.values) _categoryItem(c)],
+    ),
+  );
+
+  Widget _categoryItem(_Category c) {
+    final on = c == _category;
+    return Focus(
+      focusNode: _nav[c.index],
+      autofocus: on,
+      onFocusChange: (focused) {
+        if (focused) _select(c);
+      },
+      onKeyEvent: (_, e) {
+        if (e is KeyUpEvent) return KeyEventResult.ignored;
+        final count = _Category.values.length;
+        switch (e.logicalKey) {
+          case LogicalKeyboardKey.arrowDown:
+            _nav[(c.index + 1) % count].requestFocus();
+          case LogicalKeyboardKey.arrowUp:
+            _nav[(c.index - 1) % count].requestFocus();
+          case LogicalKeyboardKey.arrowRight || LogicalKeyboardKey.enter:
+            // As outras categorias não são paradas do Tab: o próximo é o primeiro ajuste.
+            _nav[c.index].nextFocus();
+          default:
+            return KeyEventResult.ignored;
+        }
+        return KeyEventResult.handled;
+      },
+      skipTraversal: !on,
+      child: GestureDetector(
+        onTap: () => _nav[c.index].requestFocus(),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: on ? Palco.raised : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: on && _onNav ? Palco.coral : Colors.transparent,
+              width: 2,
+            ),
+          ),
+          child: Row(
+            spacing: 12,
+            children: [
+              Icon(c.icon, size: 20, color: on ? Palco.coral : Palco.secondary),
+              Expanded(
+                child: Text(
+                  c.label,
+                  style: inter(
+                    14,
+                    weight: FontWeight.w600,
+                    color: on ? Palco.text : Palco.secondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _rows(SettingsView s) => switch (_category) {
+    _Category.audio => _audio(s),
+    _Category.microphone => _microphone(s),
+    _Category.voice => voiceRows(_voice!, (v) {
+      setState(() => _voice = v);
+      _do(saveVoiceSettings(settings: v));
+    }),
+    _Category.volumes => _volumes(s),
+    _Category.recordings => _recordings(s),
+    _Category.songs => _songs(s),
+    _Category.look => _look(s),
+    _Category.singers => [
+      if (_singers.isEmpty) Notice(tr.noSingers),
+      for (final p in _singers)
+        ActionRow(
+          p.name,
+          hint: tr.sessions(p.sessions),
+          action: tr.remove,
+          deletes: true,
+          onPressed: () => _removeSinger(p),
+        ),
+    ],
+  };
+
+  /// Padrão do sistema, os ligados agora e o escolhido, mesmo desligado.
+  Widget _device(Choice which, String label, List<String> all, String? chosen) {
+    // O nome guardado pode ser só uma parte do nome do dispositivo.
+    final part = chosen?.toLowerCase();
+    final found = part == null
+        ? null
+        : all.where((d) => d.toLowerCase().contains(part)).firstOrNull;
+    final missing = chosen != null && found == null;
+    return ChoiceRow<String?>(
+      label,
+      hint: missing ? tr.deviceOff : null,
+      hintColor: Palco.amber,
+      width: 420,
+      options: [
+        (null, tr.systemDefault),
+        for (final d in all) (d, d),
+        if (missing) (chosen, chosen),
+      ],
+      value: found ?? chosen,
+      onChanged: (v) => _choice(which, v, reopenMic: true),
+    );
+  }
+
+  Widget _delay(SettingsView s) => NumberRow(
+    tr.delay,
+    hint: s.calibratedAt == null
+        ? tr.delayHint
+        : tr.delayMeasured(when(s.calibratedAt!)),
+    value: s.delayMs,
+    min: 0,
+    max: 300,
+    step: 5,
+    show: (v) => '${v.round()} ms',
+    onChanged: (v) => _number(Number.delayMs, v),
+  );
+
+  Widget _calibration() => ActionRow(
+    tr.calibrate,
+    hint: tr.calibrateHint,
+    action: tr.start,
+    onPressed: _mic == null ? null : _calibrate,
+  );
+
+  List<Widget> _audio(SettingsView s) => [
+    _device(
+      Choice.microphone,
+      tr.microphone,
+      _devices!.microphones,
+      s.microphone,
+    ),
+    _device(Choice.output, tr.output, _devices!.outputs, s.output),
+    _MicLevel(_mic, gate: s.gateDb, error: _micError),
+    _delay(s),
+    _calibration(),
+    SwitchRow(
+      tr.sameVolume,
+      hint: tr.sameVolumeHint,
+      value: s.sameVolume,
+      onChanged: (on) => _switch(Toggle.sameVolume, on),
+    ),
+  ];
+
+  List<Widget> _microphone(SettingsView s) => [
+    _MicLevel(_mic, gate: s.gateDb, error: _micError),
+    NumberRow(
+      tr.sensitivity,
+      hint: tr.sensitivityHint,
+      value: s.gateDb,
+      min: -70,
+      max: -20,
+      step: 5,
+      show: (v) => '${signed(v.round())} dB',
+      onChanged: (v) => _number(Number.gateDb, v),
+    ),
+    _delay(s),
+    _calibration(),
+    SwitchRow(
+      tr.anyOctave,
+      hint: tr.anyOctaveHint,
+      value: s.anyOctave,
+      onChanged: (on) => _switch(Toggle.anyOctave, on),
+    ),
+    NumberRow(
+      tr.strictness,
+      hint: tr.strictnessHint,
+      value: s.threshold,
+      min: .05,
+      max: .5,
+      step: .05,
+      show: (v) => decimal(v, 2),
+      onChanged: (v) => _number(Number.threshold, v),
+    ),
+  ];
+
+  List<Widget> _volumes(SettingsView s) {
+    Widget volume(String label, Number which, double value) => NumberRow(
+      label,
+      value: value,
+      min: 0,
+      max: 1,
+      step: .2,
+      show: (v) => v == 0 ? tr.muted : percent(v),
+      onChanged: (v) => _number(which, v),
+    );
+    Widget title(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 0, 0),
+      child: Text(
+        text,
+        style: inter(12, weight: FontWeight.w600, color: Palco.secondary),
+      ),
+    );
+    return [
+      title(tr.whenSinging),
+      volume(tr.music, Number.singMusic, s.singMusic),
+      volume(tr.originalVoice, Number.singVocal, s.singVocal),
+      title(tr.whenListening),
+      volume(tr.yourVoice, Number.playbackVoice, s.playbackVoice),
+      volume(tr.music, Number.playbackMusic, s.playbackMusic),
+      volume(tr.originalVoice, Number.playbackVocal, s.playbackVocal),
+    ];
+  }
+
+  List<Widget> _recordings(SettingsView s) => [
+    SwitchRow(
+      tr.recordByDefault,
+      hint: tr.recordByDefaultHint,
+      value: s.record,
+      onChanged: (on) => _switch(Toggle.record, on),
+    ),
+    NumberRow(
+      tr.spaceLimit,
+      hint: tr.spaceLimitHint(points(s.usedMb.round())),
+      value: s.maxMb,
+      min: 500,
+      max: 20000,
+      step: 500,
+      show: (v) => '${points(v.round())} MB',
+      onChanged: (v) => _number(Number.maxMb, v),
+    ),
+    ActionRow(
+      tr.recordingsFolder,
+      hint: s.recordingsFolder,
+      action: tr.change,
+      onPressed: () => _pick(
+        Choice.recordingsFolder,
+        tr.recordingsFolder,
+        s.recordingsFolder,
+      ),
+    ),
+    ActionRow(
+      tr.exportFolder,
+      hint: s.exportFolder,
+      action: tr.change,
+      onPressed: () =>
+          _pick(Choice.exportFolder, tr.exportFolder, s.exportFolder),
+    ),
+  ];
+
+  List<Widget> _songs(SettingsView s) => [
+    for (final f in s.songFolders)
+      ActionRow(
+        tr.songFolder,
+        hint: f,
+        action: tr.remove,
+        deletes: true,
+        onPressed: () => _removeFolder(f),
+      ),
+    ActionRow(
+      tr.addFolder,
+      hint: tr.addFolderHint,
+      action: tr.choose,
+      onPressed: _addFolder,
+    ),
+    SettingRow(
+      'Ultimate Vocal Remover',
+      hint: s.uvr == null ? tr.uvrMissing : s.uvr!,
+      hintColor: s.uvr == null ? Palco.amber : null,
+      child: Text(
+        s.uvr == null ? tr.notInstalled : tr.installed,
+        style: inter(
+          13,
+          weight: FontWeight.w600,
+          color: s.uvr == null ? Palco.amber : Palco.good,
+        ),
+      ),
+    ),
+  ];
+
+  List<Widget> _look(SettingsView s) {
+    // Só há dois idiomas: um guardado pelo 1.x que não temos aparece como inglês.
+    final language = switch (s.language) {
+      null => null,
+      final l when l.startsWith('pt') => 'pt',
+      _ => 'en',
+    };
+    return [
+      ChoiceRow<String?>(
+        tr.language,
+        options: [
+          (null, tr.systemLanguage),
+          const ('pt', 'Português'),
+          const ('en', 'English'),
+        ],
+        value: language,
+        onChanged: (v) async {
+          await _choice(Choice.language, v);
+          setLanguage(v);
+        },
+      ),
+      SwitchRow(
+        tr.fullScreen,
+        hint: tr.fullScreenHint,
+        value: s.fullScreen,
+        onChanged: (on) async {
+          await _do(setSwitch(which: Toggle.fullScreen, on_: on));
+          await setFullScreen(on_: on);
+        },
+      ),
+      SettingRow(
+        tr.version,
+        child: Text(s.version, style: inter(14, color: Palco.secondary)),
+      ),
+    ];
+  }
+}
+
+/// Volume do microfone agora, com a marca do mínimo para haver voz.
+class _MicLevel extends StatefulWidget {
+  const _MicLevel(this.mic, {required this.gate, required this.error});
+
+  final MicTest? mic;
+  final double gate;
+  final Object? error;
+
+  @override
+  State<_MicLevel> createState() => _MicLevelState();
+}
+
+class _MicLevelState extends State<_MicLevel> {
+  static const _floor = -80.0;
+  late final Timer _timer;
+  double _db = -120;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(milliseconds: 50), (_) {
+      final db = widget.mic?.levelDb() ?? -120;
+      if (db != _db) setState(() => _db = db);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double at(double db) => ((db - _floor) / -_floor).clamp(0, 1);
+    final error = widget.error;
+    final heard = _db > widget.gate;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Text(
+            error != null
+                ? problemText(error).$1
+                : (heard ? tr.micHeard : tr.micQuiet),
+            style: inter(
+              13,
+              weight: FontWeight.w600,
+              color: error != null
+                  ? Palco.amber
+                  : (heard ? Palco.good : Palco.secondary),
+            ),
+          ),
+          SizedBox(
+            height: 16,
+            child: LayoutBuilder(
+              builder: (_, box) => Stack(
+                alignment: Alignment.centerLeft,
+                children: [
+                  Container(
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: Palco.veil(.06),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  ),
+                  Container(
+                    height: 10,
+                    width: box.maxWidth * at(_db),
+                    decoration: BoxDecoration(
+                      color: heard ? Palco.good : Palco.note,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  ),
+                  Positioned(
+                    left: box.maxWidth * at(widget.gate) - 1,
+                    top: 0,
+                    bottom: 0,
+                    child: Container(width: 2, color: Palco.amber),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Mede o atraso de ida e volta, com o fone encostado no microfone.
+class CalibrationDialog extends StatefulWidget {
+  const CalibrationDialog(this.mic, {super.key});
+
+  final MicTest mic;
+
+  /// Duração do teste (s).
+  static const seconds = 13.6;
+
+  @override
+  State<CalibrationDialog> createState() => _CalibrationDialogState();
+}
+
+class _CalibrationDialogState extends State<CalibrationDialog> {
+  Timer? _timer;
+  double _done = 0;
+  Calibration? _result;
+  String? _failed;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _start() async {
+    final clock = Stopwatch()..start();
+    setState(() {
+      _result = null;
+      _failed = null;
+      _done = 0;
+      _timer = Timer.periodic(const Duration(milliseconds: 100), (_) {
+        final at = clock.elapsedMilliseconds / 1000 / CalibrationDialog.seconds;
+        setState(() => _done = at.clamp(0, 1).toDouble());
+      });
+    });
+    try {
+      _result = await widget.mic.calibrate();
+    } catch (e) {
+      final (title, detail) = problemText(e);
+      _failed = '$title. $detail';
+    }
+    if (!mounted) return;
+    setState(() {
+      _timer!.cancel();
+      _timer = null;
+    });
+  }
+
+  Future<void> _use() async {
+    try {
+      await useCalibration(ms: _result!.ms);
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (mounted) setState(() => _failed = problemText(e).$1);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final working = _timer != null;
+    final r = _result;
+    final good = r != null && r.steady;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(
+          LogicalKeyboardKey.escape,
+          includeRepeats: false,
+        ): () {
+          if (!working) Navigator.pop(context);
+        },
+      },
+      child: PopScope(
+        canPop: !working,
+        child: AlertDialog(
+          backgroundColor: Palco.surface,
+          title: Text(tr.calibrate, style: sora(24, FontWeight.w800)),
+          content: SizedBox(
+            width: 480,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 14,
+              children: [
+                if (working) ...[
+                  Text(tr.calibrating, style: inter(15)),
+                  LinearProgressIndicator(
+                    value: _done,
+                    minHeight: 10,
+                    borderRadius: BorderRadius.circular(5),
+                    color: Palco.turquoise,
+                    backgroundColor: Palco.veil(.06),
+                  ),
+                ] else if (r != null) ...[
+                  Text(
+                    '${r.ms.round()} ms',
+                    style: sora(
+                      44,
+                      FontWeight.w800,
+                      color: good ? Palco.good : Palco.amber,
+                    ),
+                  ),
+                  Text(
+                    good
+                        ? tr.calibrated('${r.heard}', '${r.played}')
+                        : tr.calibrationShaky('${r.heard}', '${r.played}'),
+                    style: inter(15, color: Palco.secondary),
+                  ),
+                ] else
+                  Text(
+                    tr.calibrateSteps,
+                    style: inter(15, color: Palco.secondary),
+                  ),
+                if (_failed != null)
+                  Text(_failed!, style: inter(14, color: Palco.amber)),
+              ],
+            ),
+          ),
+          actions: working
+              ? null
+              : [
+                  StageButton(
+                    tr.cancel,
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                  StageButton(
+                    r == null && _failed == null ? tr.start : tr.repeat,
+                    primary: !good,
+                    autofocus: !good,
+                    onPressed: _start,
+                  ),
+                  if (good)
+                    StageButton(
+                      tr.useThis,
+                      primary: true,
+                      autofocus: true,
+                      onPressed: _use,
+                    ),
+                ],
+        ),
+      ),
+    );
+  }
+}

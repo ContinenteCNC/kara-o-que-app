@@ -4,9 +4,14 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
+import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
+import 'package:kara_o_que/src/rust/api/recordings.dart';
+import 'package:kara_o_que/src/rust/api/scores.dart';
+import 'package:kara_o_que/src/rust/api/settings.dart';
 import 'package:kara_o_que/src/rust/api/stage.dart';
 import 'package:kara_o_que/src/rust/frb_generated.dart';
+import 'package:kara_o_que/texts.dart';
 import 'package:kara_o_que/theme.dart';
 import 'package:kara_o_que/widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +24,148 @@ class _Rust extends Fake implements RustLibApi {
     const Singer(id: 2, name: 'Tio Zé', sessions: 0),
   ];
   int opened = 0;
+
+  /// O que foi pedido, na ordem.
+  final asked = <String>[];
+  final playback = _Playback();
+  BigInt revision = BigInt.zero;
+  List<String> microphones = ['Microfone USB'];
+  VoiceSettings voice = const VoiceSettings(
+    enabled: false,
+    gain: 3,
+    reverb: 20,
+    room: Room.stage,
+    compression: 40,
+    low: 0,
+    mid: 0,
+    high: 0,
+    lowCut: true,
+  );
+  List<RecordingCard> recordings = [
+    _recording('1.json', 'Ana', 'Luz de Neon'),
+    _recording('2.json', 'Tio Zé', 'Mar de Setembro'),
+    _recording('3.json', 'Ana', 'Canção do Céu', problem: Problem.musicMissing),
+  ];
+
+  @override
+  BigInt crateApiSettingsDevicesRevision() => revision;
+
+  @override
+  Future<Devices> crateApiSettingsDevices() async =>
+      Devices(microphones: microphones, outputs: ['Alto-falantes']);
+
+  @override
+  Future<Startup> crateApiSettingsStartup() async =>
+      const Startup(fullScreen: false);
+
+  @override
+  Future<void> crateApiSettingsSetFullScreen({required bool on_}) async =>
+      asked.add('tela cheia $on_');
+
+  @override
+  Future<SettingsView> crateApiSettingsSettings() async => const SettingsView(
+    gateDb: -50,
+    threshold: .15,
+    delayMs: 67,
+    calibratedAt: '2026-12-17T21:30:00',
+    maxMb: 2000,
+    singMusic: 1,
+    singVocal: 0,
+    playbackVoice: 1,
+    playbackMusic: 1,
+    playbackVocal: 0,
+    anyOctave: true,
+    record: false,
+    sameVolume: true,
+    fullScreen: false,
+    microphone: 'desligado',
+    exportFolder: r'C:\Exportadas',
+    recordingsFolder: r'C:\Gravações',
+    usedMb: 1234,
+    songFolders: [r'C:\Músicas'],
+    version: '0.0.0',
+  );
+
+  @override
+  Future<void> crateApiSettingsSetNumber({
+    required Number which,
+    required double value,
+  }) async => asked.add('${which.name} $value');
+
+  @override
+  Future<void> crateApiSettingsSetSwitch({
+    required Toggle which,
+    required bool on_,
+  }) async => asked.add('${which.name} $on_');
+
+  @override
+  Future<void> crateApiSettingsSetChoice({
+    required Choice which,
+    String? value,
+  }) async => asked.add('${which.name} $value');
+
+  @override
+  Future<void> crateApiSettingsRemoveSinger({required int id}) async {
+    asked.add('tira $id');
+    all = [
+      for (final s in all)
+        if (s.id != id) s,
+    ];
+  }
+
+  @override
+  Future<MicTest> crateApiSettingsMicTestOpen() async => _Mic();
+
+  @override
+  Future<VoiceSettings> crateApiRecordingsVoiceSettings() async => voice;
+
+  @override
+  Future<void> crateApiRecordingsSaveVoiceSettings({
+    required VoiceSettings settings,
+  }) async => voice = settings;
+
+  @override
+  Future<List<RecordingCard>> crateApiRecordingsListRecordings() async =>
+      recordings;
+
+  @override
+  Future<void> crateApiRecordingsDeleteRecording({required String json}) async {
+    recordings = [
+      for (final r in recordings)
+        if (r.json != json) r,
+    ];
+  }
+
+  @override
+  Future<Playback> crateApiRecordingsPlaybackOpen({
+    required String json,
+  }) async {
+    asked.add('ouve $json');
+    return playback;
+  }
+
+  @override
+  double? crateApiRecordingsBusyProgress() => .4;
+
+  @override
+  void crateApiRecordingsCancelBusy() => asked.add('cancela');
+
+  @override
+  Future<List<SessionCard>> crateApiScoresListSessions() async => [
+    _session('Ana', 8940, recording: '1.json'),
+    _session(null, 2100, completed: false),
+  ];
+
+  @override
+  Future<List<TopPlace>> crateApiScoresSongTop({required String txt}) async =>
+      const [
+        TopPlace(
+          singer: 'Ana',
+          points: 8940,
+          tone: 2,
+          lastAt: '2026-12-17T21:30:00',
+        ),
+      ];
 
   @override
   Future<Singers> crateApiLibrarySingers() async =>
@@ -53,6 +200,120 @@ class _Rust extends Fake implements RustLibApi {
   }
 }
 
+RecordingCard _recording(
+  String json,
+  String singer,
+  String title, {
+  Problem? problem,
+}) => RecordingCard(
+  json: json,
+  artist: 'Banda Aurora',
+  title: title,
+  singer: singer,
+  startedAt: '2026-12-17T21:30:00',
+  points: 8940,
+  tone: -2,
+  sungSeconds: 200,
+  megabytes: 12,
+  problem: problem,
+);
+
+SessionCard _session(
+  String? singer,
+  int points, {
+  String? recording,
+  bool completed = true,
+}) => SessionCard(
+  singer: singer,
+  artist: 'Banda Aurora',
+  title: 'Luz de Neon',
+  startedAt: '2026-12-17T21:30:00',
+  points: points,
+  tone: 0,
+  completed: completed,
+  ranked: true,
+  practice: false,
+  oldCount: false,
+  recording: recording,
+  recordingDeleted: false,
+);
+
+class _Mic extends Fake implements MicTest {
+  @override
+  double levelDb() => -30;
+  @override
+  Future<Calibration> calibrate() async =>
+      const Calibration(ms: 69.4, heard: 10, played: 10, steady: true);
+  @override
+  Future<void> close() async {}
+  @override
+  void dispose() {}
+}
+
+class _Playback extends Fake implements Playback {
+  final done = <String>[];
+  final _stage = _Stage();
+
+  @override
+  Future<PlaybackView> view() async => PlaybackView(
+    song: await _stage.view(),
+    singer: 'Ana',
+    startedAt: '2026-12-17T21:30:00',
+    points: 8940,
+    voice: const VoiceSettings(
+      enabled: false,
+      gain: 3,
+      reverb: 20,
+      room: Room.stage,
+      compression: 40,
+      low: 0,
+      mid: 0,
+      high: 0,
+      lowCut: true,
+    ),
+    songGain: 0,
+    voiceVolume: 1,
+    musicChanged: false,
+  );
+
+  @override
+  Future<void> analyze() async {}
+  @override
+  Frame frame({required double before, required double after}) =>
+      _stage.frame(before: before, after: after);
+  @override
+  void play() => _stage.playing = true;
+  @override
+  void pause() => _stage.playing = false;
+  @override
+  void seek({required double t}) => _stage.t = t;
+  @override
+  void setVoice({required VoiceSettings settings, required int songGain}) =>
+      done.add('${settings.enabled} ${settings.gain} $songGain');
+  @override
+  Future<void> saveSongGain({required int songGain}) async {}
+  @override
+  void setVolumes({
+    required double voice,
+    required double music,
+    required double vocal,
+  }) => done.add('$voice $music $vocal');
+  @override
+  Future<String> export_({
+    required bool withMusic,
+    required bool mp3,
+    required String suffix,
+  }) async {
+    done.add('$withMusic $mp3 $suffix');
+    return 'pasta/arquivo.wav';
+  }
+
+  @override
+  Future<void> close() async => done.add('close');
+  @override
+  void dispose() {}
+}
+
 SongCard _song(String txt, String title, Situation s, {int? record}) =>
     SongCard(
       txt: txt,
@@ -73,6 +334,18 @@ class _Stage extends Fake implements Stage {
   bool playing = false;
   bool ended = false;
   int jumps = 0;
+  bool lost = false;
+  int rememberedTone = 0;
+
+  @override
+  Future<bool> toneReady({required int tone}) async => tone == 0;
+  @override
+  Future<void> setTone({required int tone}) async => done.add('tone $tone');
+  @override
+  Future<void> reconnect() async {
+    done.add('reconnect');
+    lost = false;
+  }
 
   @override
   Future<SongView> view() async => SongView(
@@ -94,6 +367,8 @@ class _Stage extends Fake implements Stage {
     low: 0,
     high: 7,
     golden: 1,
+    tone: rememberedTone,
+    canChangeTone: true,
     wave: Float32List.fromList([.2, .8, 1, .4]),
     hasVocal: true,
     musicVolume: 1,
@@ -113,7 +388,7 @@ class _Stage extends Fake implements Stage {
     playing: playing,
     ended: ended,
     sungAll: t > 14,
-    lost: false,
+    lost: lost,
     recording: false,
     recordFailed: false,
     points: 4380,
@@ -145,7 +420,7 @@ class _Stage extends Fake implements Stage {
     seconds: 20,
     recorded: false,
     previousBest: 8940,
-    places: const [Place(name: 'Ana', points: 9215, now: true)],
+    places: const [Place(name: 'Ana', tone: 0, points: 9215, now: true)],
   );
 
   @override
@@ -197,6 +472,7 @@ void main() {
   });
 
   setUp(() {
+    setLanguage('pt');
     rust = _Rust();
     RustLib.initMock(api: rust);
   });
@@ -304,6 +580,163 @@ void main() {
     await key(tester, LogicalKeyboardKey.enter);
     expect(find.textContaining('não está na pasta'), findsOneWidget);
     expect(rust.opened, 0);
+  });
+
+  Future<void> go(WidgetTester tester, LogicalKeyboardKey digit) async {
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await key(tester, digit);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+  }
+
+  testWidgets('o tom lembrado é preparado antes de cantar', (tester) async {
+    rust.stage.rememberedTone = 1;
+    await start(tester);
+    for (var i = 0; i < 2; i++) {
+      await key(tester, LogicalKeyboardKey.enter);
+    }
+    expect(find.text('+1 semitons'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.numpadAdd);
+    expect(find.text('+2 semitons'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.stage.done, ['tone 2', 'volumes 1.0 0.0', 'sing false']);
+  });
+
+  testWidgets('o microfone que cai e volta continua a música em pausa', (
+    tester,
+  ) async {
+    await sing(tester);
+    rust.stage
+      ..t = 5
+      ..lost = true;
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.text('O áudio foi desligado'), findsOneWidget);
+    rust.revision = BigInt.one;
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.stage.done.last, 'reconnect');
+    expect(find.text('O áudio foi desligado'), findsNothing);
+    expect(rust.stage.playing, isFalse);
+    expect(find.textContaining('Espaço continua'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.space);
+    expect(rust.stage.playing, isTrue);
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('gravações: filtro, ouvir, efeitos, exportar e apagar', (
+    tester,
+  ) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    expect(find.text('Mar de Setembro'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    expect(find.text('Mar de Setembro'), findsNothing);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked, ['ouve 1.json']);
+    expect(rust.playback._stage.playing, isTrue);
+    await key(tester, LogicalKeyboardKey.keyT);
+    await key(tester, LogicalKeyboardKey.numpadAdd);
+    await key(tester, LogicalKeyboardKey.keyG);
+    expect(rust.playback.done, ['true 3 0', 'true 4 0', '0.8 1.0 0.0']);
+    // O painel aberto usa as setas; Esc fecha o painel antes de sair.
+    await key(tester, LogicalKeyboardKey.keyF);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    expect(rust.playback.done.last, 'true 5 0');
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Ambiente'), findsNothing);
+    await key(tester, LogicalKeyboardKey.keyE);
+    expect(rust.playback._stage.playing, isFalse);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.playback.done.last, 'true true voz e música');
+    expect(find.text('pasta/arquivo.wav'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.escape);
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(rust.voice.gain, 5);
+    expect(rust.playback.done.last, 'close');
+    // O Enter cai no "Cancelar": apagar exige escolher.
+    await key(tester, LogicalKeyboardKey.delete);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.recordings.length, 3);
+    await key(tester, LogicalKeyboardKey.delete);
+    await tester.tap(find.text('Apagar'));
+    await tester.pumpAndSettle();
+    expect(rust.recordings.length, 2);
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('placar e histórico', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    expect(find.textContaining('tom +2'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.tab);
+    expect(find.text('Incompleta'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked, ['ouve 1.json']);
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Incompleta'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.tab);
+  });
+
+  testWidgets('configurações só com o teclado', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    expect(find.text('desligado'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    expect(find.text('Sensibilidade do microfone'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.arrowLeft);
+    expect(rust.asked, ['gateDb -45.0', 'delayMs 65.0']);
+    await key(tester, LogicalKeyboardKey.keyC);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('69 ms'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.escape);
+    await key(tester, LogicalKeyboardKey.escape);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text('12 sessões'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.delete);
+    await tester.tap(find.text('Tirar').last);
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'tira 1');
+    expect(find.text('Ana'), findsNothing);
+  });
+
+  testWidgets('tudo cabe na tela nos dois idiomas', (tester) async {
+    for (final language in ['pt', 'en']) {
+      setLanguage(language);
+      await start(tester);
+      for (final digit in [
+        LogicalKeyboardKey.digit2,
+        LogicalKeyboardKey.digit3,
+        LogicalKeyboardKey.digit4,
+        LogicalKeyboardKey.digit5,
+      ]) {
+        await go(tester, digit);
+        expect(tester.takeException(), isNull);
+      }
+      for (var i = 0; i < 7; i++) {
+        await key(tester, LogicalKeyboardKey.arrowDown);
+        expect(tester.takeException(), isNull);
+      }
+      await key(tester, LogicalKeyboardKey.arrowDown);
+      await tester.pumpWidget(const SizedBox());
+    }
+    expect(points(8940), '8,940');
+  });
+
+  testWidgets('avisa o microfone ligado agora', (tester) async {
+    await start(tester);
+    rust
+      ..revision = BigInt.one
+      ..microphones = ['Microfone USB', 'Fone'];
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+    expect(find.text('Ligado: Fone'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.f11);
+    expect(rust.asked, ['tela cheia true', 'fullScreen true']);
   });
 
   testWidgets('cadastrar um cantor já o escolhe', (tester) async {

@@ -6,25 +6,38 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/before.dart';
 import 'screens/library.dart';
+import 'screens/playback.dart';
+import 'screens/recordings.dart';
 import 'screens/result.dart';
+import 'screens/scores.dart';
+import 'screens/settings.dart';
 import 'screens/sing.dart';
 import 'screens/singers.dart';
 import 'src/rust/api/library.dart';
+import 'src/rust/api/settings.dart';
 import 'src/rust/api/stage.dart';
+import 'texts.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
 enum Section {
-  sing('Cantar', Icons.mic_none_rounded),
-  library('Biblioteca', Icons.library_music_outlined),
-  recordings('Gravações', Icons.album_outlined),
-  scores('Placar', Icons.emoji_events_outlined),
-  settings('Configurações', Icons.settings_outlined);
+  sing(Icons.mic_none_rounded),
+  library(Icons.library_music_outlined),
+  recordings(Icons.album_outlined),
+  scores(Icons.emoji_events_outlined),
+  settings(Icons.settings_outlined);
 
-  const Section(this.label, this.icon);
+  const Section(this.icon);
 
-  final String label;
   final IconData icon;
+
+  String get label => switch (this) {
+    sing => tr.sectionSing,
+    library => tr.sectionLibrary,
+    recordings => tr.sectionRecordings,
+    scores => tr.sectionScores,
+    settings => tr.sectionSettings,
+  };
 }
 
 /// Uma música aberta para cantar.
@@ -41,6 +54,11 @@ class OpenSong {
   bool record = false;
   double music = 1;
   double vocal = 0;
+
+  /// Tom escolhido e tom em que a música está carregada (semitons).
+  int tone = 0;
+  int loadedTone = 0;
+  bool preparing = false;
 
   bool singing = false;
   Outcome? outcome;
@@ -61,8 +79,15 @@ class _HomeState extends State<Home> {
   /// Escolhida na biblioteca antes do cantor.
   SongCard? _waiting;
   OpenSong? _open;
+
+  /// Gravação aberta (o `.json` dela).
+  String? _playing;
   final _focus = FocusScopeNode();
   late final AppLifecycleListener _lifecycle;
+  late final Timer _watch;
+  BigInt _devicesSeen = BigInt.zero;
+  Devices? _devices;
+  bool _fullScreen = false;
 
   @override
   void initState() {
@@ -73,24 +98,88 @@ class _HomeState extends State<Home> {
         return AppExitResponse.exit;
       },
     );
+    texts.addListener(_rebuild);
+    HardwareKeyboard.instance.addHandler(_anywhere);
+    _devicesSeen = devicesRevision();
+    _watch = Timer.periodic(const Duration(seconds: 1), (_) => _checkDevices());
+    _start();
   }
 
   @override
   void dispose() {
+    texts.removeListener(_rebuild);
+    HardwareKeyboard.instance.removeHandler(_anywhere);
+    _watch.cancel();
     _lifecycle.dispose();
     _focus.dispose();
     super.dispose();
   }
 
-  void _tell(String text) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  void _tell(String text) => tell(context, text);
+
+  void _rebuild() => setState(() {});
+
+  Future<void> _start() async {
+    try {
+      _devices = await devices();
+      _fullScreen = (await startup()).fullScreen;
+    } catch (_) {
+      // Sem áudio ou sem dados: a tela que precisar deles explica.
+    }
+  }
+
+  /// F11 vale em qualquer tela, inclusive cantando.
+  bool _anywhere(KeyEvent e) {
+    if (e is! KeyDownEvent || e.logicalKey != LogicalKeyboardKey.f11) {
+      return false;
+    }
+    _fullScreen = !_fullScreen;
+    unawaited(setFullScreen(on_: _fullScreen));
+    unawaited(
+      setSwitch(which: Toggle.fullScreen, on_: _fullScreen).catchError((_) {}),
+    );
+    return true;
+  }
+
+  /// Avisa o que foi ligado ou desligado. Cantando, a tela de canto cuida disso.
+  Future<void> _checkDevices() async {
+    final now = devicesRevision();
+    if (now == _devicesSeen) return;
+    setState(() => _devicesSeen = now);
+    final Devices after;
+    try {
+      after = await devices();
+    } catch (_) {
+      return;
+    }
+    final before = _devices;
+    _devices = after;
+    final open = _open;
+    if (!mounted || (open?.singing ?? false)) return;
+    if (before != null) {
+      // O mesmo aparelho costuma ter microfone e saída.
+      final had = {...before.microphones, ...before.outputs};
+      final has = {...after.microphones, ...after.outputs};
+      final news = [
+        for (final d in has.difference(had)) tr.deviceOn(d),
+        for (final d in had.difference(has)) tr.deviceGone(d),
+      ];
+      if (news.isNotEmpty) _tell(news.join('\n'));
+    }
+    if (open == null || open.outcome != null || open.preparing) return;
+    final lost = open.stage?.frame(before: 0, after: 0).lost ?? false;
+    if (lost || open.error != null || (open.view?.fallback ?? false)) {
+      await _load(open);
+    }
+  }
 
   Future<void> _go(Section section) async {
-    if (_open?.singing ?? false) return;
+    if (_open case final open? when open.singing || open.preparing) return;
     await _leaveResult();
     _closeSong();
     setState(() {
       _section = section;
+      _playing = null;
       _waiting = null;
     });
   }
@@ -114,9 +203,7 @@ class _HomeState extends State<Home> {
     try {
       final removed = await open.stage!.save(ranked: ranked);
       if (removed > 0 && mounted) {
-        _tell(
-          'Para caber no limite, apaguei as gravações mais antigas: $removed.',
-        );
+        _tell(tr.removedOld('$removed'));
       }
     } catch (e) {
       final (title, detail) = problemText(e);
@@ -145,7 +232,18 @@ class _HomeState extends State<Home> {
   }
 
   Future<void> _load(OpenSong open) async {
-    setState(() => open.error = null);
+    final old = open.stage;
+    final first = open.view == null;
+    setState(() {
+      open
+        ..error = null
+        ..stage = null
+        ..view = null;
+    });
+    if (old != null) {
+      await old.close();
+      old.dispose();
+    }
     try {
       final stage = await Stage.open(
         txt: open.card.txt,
@@ -161,17 +259,40 @@ class _HomeState extends State<Home> {
         open
           ..stage = stage
           ..view = view
-          ..record = view.record
-          ..music = view.musicVolume
-          ..vocal = view.vocalVolume;
+          ..loadedTone = 0;
+        // Reabrir por causa de um dispositivo mantém as escolhas.
+        if (first) {
+          open
+            ..record = view.record
+            ..music = view.musicVolume
+            ..vocal = view.vocalVolume
+            ..tone = view.canChangeTone ? view.tone : 0;
+        }
       });
     } catch (e) {
       if (mounted && _open == open) setState(() => open.error = e);
     }
   }
 
-  void _singNow() {
+  Future<void> _singNow() async {
     final open = _open!;
+    if (open.preparing || open.view == null) return;
+    if (open.tone != open.loadedTone) {
+      setState(() => open.preparing = true);
+      try {
+        await open.stage!.setTone(tone: open.tone);
+        final view = await open.stage!.view();
+        open
+          ..view = view
+          ..loadedTone = open.tone;
+      } catch (e) {
+        final (title, detail) = problemText(e);
+        if (mounted) _tell('$title. $detail');
+      }
+      if (!mounted) return;
+      setState(() => open.preparing = false);
+      if (open.tone != open.loadedTone) return;
+    }
     open.stage!.setVolumes(music: open.music, vocal: open.vocal);
     open.stage!.sing(record: open.record);
     setState(() {
@@ -197,7 +318,7 @@ class _HomeState extends State<Home> {
         // Incompleta: fica no histórico, mas nunca vale recorde.
         final jumps = open.stage!.frame(before: 0, after: 0).jumps;
         await _save(open, ranked: jumps == 0);
-        if (mounted) _tell('Sessão salva.');
+        if (mounted) _tell(tr.sessionSaved);
       case SingEnd.discard:
         await open.stage!.discard();
     }
@@ -221,7 +342,7 @@ class _HomeState extends State<Home> {
           },
           onAgain: () async {
             await _leaveResult();
-            _singNow();
+            await _singNow();
           },
           onLibrary: () => _go(Section.library),
         );
@@ -233,6 +354,14 @@ class _HomeState extends State<Home> {
         onBack: () => _go(Section.library),
       );
     }
+    if (_playing case final json?) {
+      return PlaybackScreen(
+        json: json,
+        onBack: () => setState(() => _playing = null),
+      );
+    }
+    void play(String json) => setState(() => _playing = json);
+    void home() => _go(Section.sing);
     return switch (_section) {
       Section.sing => SingersScreen(
         current: _singer,
@@ -251,11 +380,18 @@ class _HomeState extends State<Home> {
         onPick: _pick,
         onBack: () => _go(Section.sing),
       ),
-      _ => Glow(
-        child: Notice(
-          _section.label,
-          detail: 'Esta tela chega na próxima etapa. Até lá, use o Karaokê atual para isto.',
-        ),
+      Section.recordings => RecordingsScreen(
+        singer: _singer?.name,
+        onOpen: play,
+        onBack: home,
+      ),
+      Section.scores => ScoresScreen(onOpen: play, onBack: home),
+      Section.settings => SettingsScreen(
+        onBack: home,
+        devicesChanged: _devicesSeen,
+        onSingerRemoved: (id) {
+          if (_singer?.id == id) setState(() => _singer = null);
+        },
       ),
     };
   }
@@ -266,6 +402,7 @@ class _HomeState extends State<Home> {
     if (open != null && open.singing) {
       return SingScreen(open: open, onEnd: _finished);
     }
+    if (_playing != null) return _page();
     return CallbackShortcuts(
       bindings: {
         for (final (i, section) in Section.values.indexed)
@@ -354,7 +491,10 @@ class _Sidebar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 2,
               children: [
-                Text('Cantor da vez', style: inter(12, color: Palco.secondary)),
+                Text(
+                  tr.currentSinger,
+                  style: inter(12, color: Palco.secondary),
+                ),
                 Text(
                   singer!.name,
                   style: inter(14, weight: FontWeight.w600),

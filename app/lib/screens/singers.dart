@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../src/rust/api/library.dart';
+import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -68,13 +69,12 @@ class _SingersScreenState extends State<SingersScreen> {
     String message;
     try {
       final n = await importOld();
-      message = 'Pronto: ${n.singers} cantores e ${n.sessions} sessões.';
+      message = tr.imported('${n.singers}', '${n.sessions}');
     } catch (e) {
       message = problemText(e).$1;
     }
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    tell(context, message);
     setState(() => _importing = false);
     await _load();
   }
@@ -94,23 +94,23 @@ class _SingersScreenState extends State<SingersScreen> {
             _add,
       },
       child: StagePage(
-        keys: const [
-          ('← → ↑ ↓', 'escolher cantor'),
-          ('Enter', 'continuar'),
-          ('N', 'novo cantor'),
-          ('Ctrl+1–5', 'seções'),
+        keys: [
+          ('← → ↑ ↓', tr.keyChooseSinger),
+          ('Enter', tr.keyContinue),
+          ('N', tr.keyNewSinger),
+          ('Ctrl+1–5', tr.keySections),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Steps(1),
             const SizedBox(height: 22),
-            Text('Quem vai cantar?', style: sora(40, FontWeight.w800)),
+            Text(tr.whoSings, style: sora(40, FontWeight.w800)),
             const SizedBox(height: 10),
             Text(
               song == null
-                  ? 'Escolha um cantor. Notas e gravações ficam guardadas por cantor.'
-                  : 'Para cantar ${song.title}, de ${song.artist}.',
+                  ? tr.whoSingsHint
+                  : tr.toSing(song.title, song.artist),
               style: inter(15, color: Palco.secondary),
             ),
             const SizedBox(height: 22),
@@ -137,7 +137,7 @@ class _SingersScreenState extends State<SingersScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: StageButton(
-                song == null ? 'Escolher música' : 'Continuar',
+                song == null ? tr.chooseSong : tr.goOn,
                 primary: true,
                 onPressed: _selected == null ? null : _continue,
               ),
@@ -157,19 +157,13 @@ class _SingersScreenState extends State<SingersScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 4,
             children: [
-              Text(
-                'Você já usa o Karaokê neste computador',
-                style: sora(17, FontWeight.w700),
-              ),
-              Text(
-                'Trago uma cópia dos cantores, notas e configurações. O programa atual continua como está.',
-                style: inter(14, color: Palco.secondary),
-              ),
+              Text(tr.haveOld, style: sora(17, FontWeight.w700)),
+              Text(tr.haveOldDetail, style: inter(14, color: Palco.secondary)),
             ],
           ),
         ),
         StageButton(
-          _importing ? 'Trazendo…' : 'Trazer meus dados',
+          _importing ? tr.importing : tr.importMine,
           primary: true,
           onPressed: _importing ? null : _import,
         ),
@@ -178,11 +172,7 @@ class _SingersScreenState extends State<SingersScreen> {
   );
 
   Widget _card(Singer s) {
-    final sessions = switch (s.sessions) {
-      0 => 'Nunca cantou',
-      1 => '1 sessão',
-      final n => '$n sessões',
-    };
+    final sessions = tr.sessions(s.sessions);
     final best = s.best;
     return _Tile(
       key: ValueKey(s.id),
@@ -200,7 +190,9 @@ class _SingersScreenState extends State<SingersScreen> {
             overflow: TextOverflow.ellipsis,
           ),
           Text(
-            best == null ? sessions : '$sessions · recorde ${points(best)}',
+            best == null
+                ? sessions
+                : tr.sessionsAndRecord(sessions, points(best)),
             style: inter(12, color: Palco.secondary),
           ),
         ],
@@ -228,7 +220,7 @@ class _SingersScreenState extends State<SingersScreen> {
           ),
         ),
         Mnemonic(
-          'Novo cantor',
+          tr.newSinger,
           letter: 'N',
           style: inter(15, weight: FontWeight.w600, color: Palco.secondary),
         ),
@@ -321,20 +313,20 @@ class _NewSingerState extends State<_NewSinger> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     backgroundColor: Palco.surface,
-    title: Text('Novo cantor', style: sora(22, FontWeight.w700)),
+    title: Text(tr.newSinger, style: sora(22, FontWeight.w700)),
     content: SizedBox(
       width: 380,
       child: TextField(
         controller: _name,
         autofocus: true,
         maxLength: 40,
-        decoration: InputDecoration(labelText: 'Nome', errorText: _error),
+        decoration: InputDecoration(labelText: tr.name, errorText: _error),
         onSubmitted: (_) => _save(),
       ),
     ),
     actions: [
-      StageButton('Cancelar', onPressed: () => Navigator.pop(context)),
-      StageButton('Cadastrar', primary: true, onPressed: _save),
+      StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
+      StageButton(tr.register, primary: true, onPressed: _save),
     ],
   );
 }

@@ -5,7 +5,6 @@
 
 import '../api.dart';
 import '../frb_generated.dart';
-import '../playback.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
@@ -20,7 +19,7 @@ Future<Startup> startup() => RustLib.instance.api.crateApiSettingsStartup();
 Future<void> setNumber({required Number which, required double value}) =>
     RustLib.instance.api.crateApiSettingsSetNumber(which: which, value: value);
 
-Future<void> setSwitch({required Switch which, required bool on_}) =>
+Future<void> setSwitch({required Toggle which, required bool on_}) =>
     RustLib.instance.api.crateApiSettingsSetSwitch(which: which, on_: on_);
 
 /// `None` = voltar ao padrão.
@@ -102,6 +101,9 @@ class Calibration {
           played == other.played &&
           steady == other.steady;
 }
+
+/// Textos que podem faltar: aí vale o padrão do sistema.
+enum Choice { microphone, output, language, exportFolder, recordingsFolder }
 
 class Devices {
   final List<String> microphones;
@@ -274,7 +276,7 @@ class Startup {
           fullScreen == other.fullScreen;
 }
 
-enum Switch {
+enum Toggle {
   anyOctave,
 
   /// A gravação começa ligada.

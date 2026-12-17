@@ -201,7 +201,7 @@ enum Room { small, stage, church }
 /// Ajustes da voz gravada, os mesmos para todas as gravações.
 class VoiceSettings {
   /// Liga os efeitos e o ganho.
-  final bool on_;
+  final bool enabled;
 
   /// dB, de 0 a 24.
   final int gain;
@@ -218,7 +218,7 @@ class VoiceSettings {
   final bool lowCut;
 
   const VoiceSettings({
-    required this.on_,
+    required this.enabled,
     required this.gain,
     required this.reverb,
     required this.room,
@@ -231,7 +231,7 @@ class VoiceSettings {
 
   @override
   int get hashCode =>
-      on_.hashCode ^
+      enabled.hashCode ^
       gain.hashCode ^
       reverb.hashCode ^
       room.hashCode ^
@@ -246,7 +246,7 @@ class VoiceSettings {
       identical(this, other) ||
       other is VoiceSettings &&
           runtimeType == other.runtimeType &&
-          on_ == other.on_ &&
+          enabled == other.enabled &&
           gain == other.gain &&
           reverb == other.reverb &&
           room == other.room &&

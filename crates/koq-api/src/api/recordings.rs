@@ -77,7 +77,7 @@ pub enum Room {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct VoiceSettings {
     /// Liga os efeitos e o ganho.
-    pub on: bool,
+    pub enabled: bool,
     /// dB, de 0 a 24.
     pub gain: i32,
     /// 0 a 100.
@@ -126,7 +126,7 @@ pub fn voice_settings() -> Result<VoiceSettings, AppError> {
     let room: Option<String> = c.get("fx", "room");
     let room = ROOMS.iter().find(|r| Some(r.1) == room.as_deref());
     Ok(VoiceSettings {
-        on: c.get("fx", "on").unwrap_or(false),
+        enabled: c.get("fx", "on").unwrap_or(false),
         gain: int("recordings", "gain_db", 0).clamp(0, MAX_GAIN),
         reverb: int("fx", "reverb", d.reverb.into()).clamp(0, 100),
         room: room.map_or(Room::Stage, |r| r.0),
@@ -142,7 +142,7 @@ pub fn save_voice_settings(settings: VoiceSettings) -> Result<(), AppError> {
     let s = settings;
     let c = &mut data()?.config;
     let room = ROOMS.iter().find(|r| r.0 == s.room);
-    c.set("fx", "on", s.on)?;
+    c.set("fx", "on", s.enabled)?;
     c.set("fx", "room", room.map_or("palco", |r| r.1))?;
     c.set("fx", "lowcut", s.low_cut)?;
     for (key, value) in [

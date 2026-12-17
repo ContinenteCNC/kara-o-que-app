@@ -20,8 +20,6 @@ import 'frb_generated.io.dart'
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-import 'playback.dart';
-
 /// Main entrypoint of the Rust API
 class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   @internal
@@ -251,7 +249,7 @@ abstract class RustLibApi extends BaseApi {
   });
 
   Future<void> crateApiSettingsSetSwitch({
-    required Switch which,
+    required Toggle which,
     required bool on_,
   });
 
@@ -266,12 +264,6 @@ abstract class RustLibApi extends BaseApi {
   Future<void> crateApiSettingsUseCalibration({required double ms});
 
   Future<VoiceSettings> crateApiRecordingsVoiceSettings();
-
-  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_Choice;
-
-  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_Choice;
-
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_ChoicePtr;
 
   RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_MicTest;
 
@@ -1802,10 +1794,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-            which,
-            serializer,
-          );
+          sse_encode_choice(which, serializer);
           sse_encode_opt_String(value, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
@@ -1894,14 +1883,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<void> crateApiSettingsSetSwitch({
-    required Switch which,
+    required Toggle which,
     required bool on_,
   }) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_switch(which, serializer);
+          sse_encode_toggle(which, serializer);
           sse_encode_bool(on_, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
@@ -2089,14 +2078,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "voice_settings", argNames: []);
 
   RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_Choice => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice;
-
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_Choice => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice;
-
-  RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_MicTest => wire
       .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest;
 
@@ -2119,15 +2100,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   RustArcDecrementStrongCountFnType
   get rust_arc_decrement_strong_count_Stage => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerStage;
-
-  @protected
-  Choice
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return ChoiceImpl.frbInternalDcoDecode(raw as List<dynamic>);
-  }
 
   @protected
   MicTest
@@ -2181,15 +2153,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return StageImpl.frbInternalDcoDecode(raw as List<dynamic>);
-  }
-
-  @protected
-  Choice
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return ChoiceImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -2285,6 +2248,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       played: dco_decode_u_32(arr[2]),
       steady: dco_decode_bool(arr[3]),
     );
+  }
+
+  @protected
+  Choice dco_decode_choice(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return Choice.values[raw as int];
   }
 
   @protected
@@ -2752,9 +2721,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  Switch dco_decode_switch(dynamic raw) {
+  Toggle dco_decode_toggle(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return Switch.values[raw as int];
+    return Toggle.values[raw as int];
   }
 
   @protected
@@ -2808,7 +2777,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 9)
       throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return VoiceSettings(
-      on_: dco_decode_bool(arr[0]),
+      enabled: dco_decode_bool(arr[0]),
       gain: dco_decode_i_32(arr[1]),
       reverb: dco_decode_i_32(arr[2]),
       room: dco_decode_room(arr[3]),
@@ -2817,18 +2786,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       mid: dco_decode_i_32(arr[6]),
       high: dco_decode_i_32(arr[7]),
       lowCut: dco_decode_bool(arr[8]),
-    );
-  }
-
-  @protected
-  Choice
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return ChoiceImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
     );
   }
 
@@ -2899,18 +2856,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return StageImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
-  }
-
-  @protected
-  Choice
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return ChoiceImpl.frbInternalSseDecode(
       sse_decode_usize(deserializer),
       sse_decode_i_32(deserializer),
     );
@@ -3018,6 +2963,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       played: var_played,
       steady: var_steady,
     );
+  }
+
+  @protected
+  Choice sse_decode_choice(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return Choice.values[inner];
   }
 
   @protected
@@ -3647,10 +3599,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  Switch sse_decode_switch(SseDeserializer deserializer) {
+  Toggle sse_decode_toggle(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
-    return Switch.values[inner];
+    return Toggle.values[inner];
   }
 
   @protected
@@ -3700,7 +3652,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   VoiceSettings sse_decode_voice_settings(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    var var_on_ = sse_decode_bool(deserializer);
+    var var_enabled = sse_decode_bool(deserializer);
     var var_gain = sse_decode_i_32(deserializer);
     var var_reverb = sse_decode_i_32(deserializer);
     var var_room = sse_decode_room(deserializer);
@@ -3710,7 +3662,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_high = sse_decode_i_32(deserializer);
     var var_lowCut = sse_decode_bool(deserializer);
     return VoiceSettings(
-      on_: var_on_,
+      enabled: var_enabled,
       gain: var_gain,
       reverb: var_reverb,
       room: var_room,
@@ -3719,19 +3671,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       mid: var_mid,
       high: var_high,
       lowCut: var_lowCut,
-    );
-  }
-
-  @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    Choice self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as ChoiceImpl).frbInternalSseEncode(move: true),
-      serializer,
     );
   }
 
@@ -3809,19 +3748,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
       (self as StageImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
-  }
-
-  @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChoice(
-    Choice self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as ChoiceImpl).frbInternalSseEncode(move: null),
       serializer,
     );
   }
@@ -3927,6 +3853,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_u_32(self.heard, serializer);
     sse_encode_u_32(self.played, serializer);
     sse_encode_bool(self.steady, serializer);
+  }
+
+  @protected
+  void sse_encode_choice(Choice self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
   }
 
   @protected
@@ -4388,7 +4320,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_switch(Switch self, SseSerializer serializer) {
+  void sse_encode_toggle(Toggle self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
@@ -4434,7 +4366,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   void sse_encode_voice_settings(VoiceSettings self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_bool(self.on_, serializer);
+    sse_encode_bool(self.enabled, serializer);
     sse_encode_i_32(self.gain, serializer);
     sse_encode_i_32(self.reverb, serializer);
     sse_encode_room(self.room, serializer);
@@ -4444,26 +4376,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.high, serializer);
     sse_encode_bool(self.lowCut, serializer);
   }
-}
-
-@sealed
-class ChoiceImpl extends RustOpaque implements Choice {
-  // Not to be used by end users
-  ChoiceImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
-
-  // Not to be used by end users
-  ChoiceImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
-    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
-
-  static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_Choice,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_Choice,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_ChoicePtr,
-  );
 }
 
 @sealed

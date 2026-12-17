@@ -1,20 +1,26 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../rows.dart';
 import '../src/rust/api/library.dart';
+import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
 enum _Filter {
-  all('Todas'),
-  ready('Prontas'),
-  duets('Duetos'),
-  neverSung('Nunca cantadas'),
-  withRecord('Com recorde');
+  all,
+  ready,
+  duets,
+  neverSung,
+  withRecord;
 
-  const _Filter(this.label);
-
-  final String label;
+  String get label => switch (this) {
+    all => tr.filterAll,
+    ready => tr.filterReady,
+    duets => tr.filterDuets,
+    neverSung => tr.filterNever,
+    withRecord => tr.filterRecord,
+  };
 
   bool accepts(SongCard s) => switch (this) {
     all => true,
@@ -123,14 +129,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final song = _shown.elementAtOrNull(_selected);
     if (song == null) return;
     if (!song.canSing) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            song.situation == Situation.broken
-                ? 'O .txt desta música tem um erro e não abre.'
-                : 'O áudio desta música não está na pasta dela.',
-          ),
-        ),
+      tell(
+        context,
+        song.situation == Situation.broken ? tr.songBroken : tr.songNoAudio,
       );
       return;
     }
@@ -155,7 +156,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
     final data = _data;
     if (data == null) {
-      return const Glow(child: Notice('Procurando as músicas…', busy: true));
+      return Glow(child: Notice(tr.searchingSongs, busy: true));
     }
     SingleActivator on(LogicalKeyboardKey key) => SingleActivator(key);
     return CallbackShortcuts(
@@ -172,16 +173,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
             _searchFocus.requestFocus,
       },
       child: StagePage(
-        keys: const [
-          ('↑ ↓', 'escolher'),
-          ('Enter', 'abrir'),
-          ('Ctrl+F', 'buscar'),
-          ('Esc', 'voltar'),
+        keys: [
+          ('↑ ↓', tr.keyChoose),
+          ('Enter', tr.keyOpen),
+          ('Ctrl+F', tr.keySearch),
+          ('Esc', tr.keyBack),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Biblioteca', style: sora(36, FontWeight.w800)),
+            Text(tr.sectionLibrary, style: sora(36, FontWeight.w800)),
             const SizedBox(height: 20),
             TextField(
               controller: _search,
@@ -190,8 +191,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               style: inter(15, color: Palco.text),
               onChanged: (_) => setState(_refresh),
               decoration: InputDecoration(
-                hintText:
-                    'Buscar por título, artista ou trecho da letra (Ctrl+F)',
+                hintText: tr.searchHint,
                 hintStyle: inter(15, color: Palco.secondary),
                 prefixIcon: const Icon(
                   Icons.search_rounded,
@@ -206,9 +206,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            Wrap(
-              spacing: 10,
-              children: [for (final f in _Filter.values) _chip(f)],
+            Chips(
+              [
+                for (final f in _Filter.values)
+                  (f, '${f.label}  ${data.songs.where(f.accepts).length}'),
+              ],
+              value: _filter,
+              onChanged: (f) => setState(() {
+                _filter = f;
+                _refresh();
+              }),
             ),
             const SizedBox(height: 16),
             Expanded(child: _table(data)),
@@ -218,45 +225,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
-  Widget _chip(_Filter f) {
-    final on = f == _filter;
-    final count = _data!.songs.where(f.accepts).length;
-    return Material(
-      color: on ? Palco.coral : Palco.veil(.05),
-      shape: StadiumBorder(
-        side: on ? BorderSide.none : BorderSide(color: Palco.veil(.12)),
-      ),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: () => setState(() {
-          _filter = f;
-          _refresh();
-        }),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-          child: Text(
-            '${f.label}  $count',
-            style: inter(
-              13,
-              weight: FontWeight.w600,
-              color: on ? Palco.background : Palco.text,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _table(Library data) {
     if (data.songs.isEmpty) {
       return Notice(
-        'Nenhuma música ainda',
-        detail:
-            'Ponha músicas do UltraStar (.txt e áudio) em:\n${data.folders.join('\n')}',
-        action: StageButton('Procurar de novo', onPressed: _load),
+        tr.noSongs,
+        detail: tr.noSongsDetail(data.folders.join('\n')),
+        action: StageButton(tr.searchAgain, onPressed: _load),
       );
     }
-    if (_shown.isEmpty) return const Notice('Nenhuma música encontrada');
+    if (_shown.isEmpty) return Notice(tr.nothingFound);
     final head = inter(12, weight: FontWeight.w600, color: Palco.secondary);
     return Panel(
       padding: const EdgeInsets.all(10),
@@ -265,10 +242,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
             child: _columns(
-              Text('MÚSICA', style: head),
-              Text('DURAÇÃO', style: head),
-              Text('RECORDE', style: head),
-              Text('SITUAÇÃO', style: head),
+              Text(tr.colSong, style: head),
+              Text(tr.colLength, style: head),
+              Text(tr.colRecord, style: head),
+              Text(tr.colState, style: head),
             ),
           ),
           Expanded(
@@ -297,10 +274,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final s = _shown[i];
     final on = i == _selected;
     final (label, color) = switch (s.situation) {
-      Situation.ready => ('Pronta', Palco.good),
-      Situation.noSplit => ('Sem voz separada', Palco.amber),
-      Situation.noAudio => ('Sem áudio', Palco.bad),
-      Situation.broken => ('Erro no .txt', Palco.bad),
+      Situation.ready => (tr.stateReady, Palco.good),
+      Situation.noSplit => (tr.stateNoSplit, Palco.amber),
+      Situation.noAudio => (tr.stateNoAudio, Palco.bad),
+      Situation.broken => (tr.stateBroken, Palco.bad),
     };
     final record = s.record;
     return Material(
@@ -322,22 +299,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ),
           ),
           child: _columns(
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  s.title,
-                  style: inter(15, weight: FontWeight.w600, color: Palco.text),
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  s.duet ? '${s.artist} · dueto' : s.artist,
-                  style: inter(13, color: Palco.secondary),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+            SongName(s.title, s.duet ? tr.duetBy(s.artist) : s.artist),
             Text(
               s.seconds > 0 ? clock(s.seconds) : '',
               style: inter(14, color: Palco.secondary),

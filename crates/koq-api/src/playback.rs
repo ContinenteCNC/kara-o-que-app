@@ -50,7 +50,7 @@ struct Analysis {
     hits: Vec<[f32; 3]>,
 }
 
-struct Choice {
+struct Chosen {
     levels: Levels,
     voice: VoiceSettings,
 }
@@ -67,7 +67,7 @@ pub struct Session {
     output: String,
     fallback: bool,
     heard: Arc<Mutex<Heard>>,
-    choice: Mutex<Choice>,
+    choice: Mutex<Chosen>,
     analysis: OnceLock<Analysis>,
     orders: Mutex<Option<Sender<Order>>>,
     thread: Mutex<Option<JoinHandle<()>>>,
@@ -140,7 +140,7 @@ impl Session {
             voice: volumes[0],
             music: volumes[1],
             vocal: tracks.vocal.as_ref().map_or(0.0, |_| volumes[2]),
-            effects: voice.on,
+            effects: voice.enabled,
             gain_db: total_gain(&voice, song_gain),
         };
         let mixer = Mixer::new(tracks.clone(), rate, levels, voice.chain());
@@ -176,7 +176,7 @@ impl Session {
             output: name,
             fallback,
             heard,
-            choice: Mutex::new(Choice { levels, voice }),
+            choice: Mutex::new(Chosen { levels, voice }),
             analysis: OnceLock::new(),
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
@@ -253,7 +253,7 @@ impl Session {
     pub fn set_voice(&self, voice: VoiceSettings, song_gain: i32) {
         let mut c = lock(&self.choice);
         c.voice = voice;
-        c.levels.effects = voice.on;
+        c.levels.effects = voice.enabled;
         c.levels.gain_db = total_gain(&voice, song_gain);
         self.send(Order::Voice(c.levels, voice.chain()));
     }

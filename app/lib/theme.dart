@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'texts.dart';
+
 /// Cores do tema Palco.
 abstract final class Palco {
   static const background = Color(0xFF0E1424);
@@ -65,12 +67,16 @@ ThemeData palcoTheme() => ThemeData(
   ),
 );
 
-/// 8940 -> 8.940
+bool get _portuguese => tr.localeName == 'pt';
+
+/// 8940 -> 8.940 (8,940 em inglês)
 String points(int value) {
   final digits = '$value';
   final out = StringBuffer();
   for (var i = 0; i < digits.length; i++) {
-    if (i > 0 && (digits.length - i) % 3 == 0) out.write('.');
+    if (i > 0 && (digits.length - i) % 3 == 0) {
+      out.write(_portuguese ? '.' : ',');
+    }
     out.write(digits[i]);
   }
   return out.toString();
@@ -83,3 +89,23 @@ String clock(double seconds) {
 }
 
 String percent(double fraction) => '${(fraction * 100).round()}%';
+
+/// 2 -> +2, -3 -> −3
+String signed(int value) =>
+    value > 0 ? '+$value' : (value < 0 ? '−${-value}' : '0');
+
+/// 0.15 -> 0,15 (0.15 em inglês)
+String decimal(double value, int digits) {
+  final s = value.toStringAsFixed(digits);
+  return _portuguese ? s.replaceAll('.', ',') : s;
+}
+
+/// 2026-12-17T21:30:00 -> 17/12/2026 21:30 (2026-12-17 21:30 em inglês)
+String when(String iso) {
+  final d = DateTime.tryParse(iso);
+  if (d == null) return iso;
+  String two(int v) => v.toString().padLeft(2, '0');
+  final (day, month) = (two(d.day), two(d.month));
+  final date = _portuguese ? '$day/$month/${d.year}' : '${d.year}-$month-$day';
+  return '$date ${two(d.hour)}:${two(d.minute)}';
+}

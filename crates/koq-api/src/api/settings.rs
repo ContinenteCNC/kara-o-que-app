@@ -49,7 +49,7 @@ impl Number {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Switch {
+pub enum Toggle {
     AnyOctave,
     /// A gravação começa ligada.
     Record,
@@ -57,7 +57,7 @@ pub enum Switch {
     FullScreen,
 }
 
-impl Switch {
+impl Toggle {
     fn key(self) -> (&'static str, &'static str, bool) {
         match self {
             Self::AnyOctave => ("score", "fold_octave", true),
@@ -150,10 +150,10 @@ pub fn settings() -> Result<SettingsView, AppError> {
         playback_voice: Number::PlaybackVoice.read(c),
         playback_music: Number::PlaybackMusic.read(c),
         playback_vocal: Number::PlaybackVocal.read(c),
-        any_octave: Switch::AnyOctave.read(c),
-        record: Switch::Record.read(c),
-        same_volume: Switch::SameVolume.read(c),
-        full_screen: Switch::FullScreen.read(c),
+        any_octave: Toggle::AnyOctave.read(c),
+        record: Toggle::Record.read(c),
+        same_volume: Toggle::SameVolume.read(c),
+        full_screen: Toggle::FullScreen.read(c),
         microphone: Choice::Microphone.read(c),
         output: Choice::Output.read(c),
         language: Choice::Language.read(c),
@@ -176,7 +176,7 @@ pub fn startup() -> Result<Startup, AppError> {
     let c = &data()?.config;
     Ok(Startup {
         language: Choice::Language.read(c),
-        full_screen: Switch::FullScreen.read(c),
+        full_screen: Toggle::FullScreen.read(c),
     })
 }
 
@@ -190,7 +190,7 @@ pub fn set_number(which: Number, value: f64) -> Result<(), AppError> {
     Ok(())
 }
 
-pub fn set_switch(which: Switch, on: bool) -> Result<(), AppError> {
+pub fn set_switch(which: Toggle, on: bool) -> Result<(), AppError> {
     let (section, key, _) = which.key();
     Ok(data()?.config.set(section, key, on)?)
 }

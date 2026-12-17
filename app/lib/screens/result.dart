@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../home.dart';
 import '../src/rust/api/stage.dart';
+import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'scores.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({
@@ -44,12 +46,12 @@ class ResultScreen extends StatelessWidget {
       child: StagePage(
         keys: [
           if (!saved) ...[
-            ('S', 'salvar'),
-            if (_jumped) ('F', 'salvar fora do placar'),
-            ('D', 'descartar'),
+            ('S', tr.keySave),
+            if (_jumped) ('F', tr.keySaveOff),
+            ('D', tr.keyDiscard),
           ],
-          ('C', 'cantar de novo'),
-          ('Esc', saved ? 'voltar à Biblioteca' : 'salvar e voltar'),
+          ('C', tr.keySingAgain),
+          ('Esc', saved ? tr.keyToLibrary : tr.keySaveAndBack),
         ],
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -75,28 +77,27 @@ class ResultScreen extends StatelessWidget {
   /// O que esta nota vale, e a comparação com o recorde.
   (String, Color, IconData) get _badge {
     if (!outcome.completed) {
-      return ('Música incompleta', Palco.secondary, Icons.flag_outlined);
+      return (tr.incompleteSong, Palco.secondary, Icons.flag_outlined);
     }
     if (_jumped) {
-      final n = outcome.jumps;
       return (
-        n == 1 ? 'Você pulou um trecho' : 'Você pulou $n vezes',
+        tr.jumped(outcome.jumps),
         Palco.secondary,
         Icons.fast_forward_outlined,
       );
     }
     if (outcome.practice) {
-      return ('Treino', Palco.secondary, Icons.fitness_center_outlined);
+      return (tr.practice, Palco.secondary, Icons.fitness_center_outlined);
     }
     final best = outcome.previousBest;
     if (best == null || outcome.points > best) {
       return (
-        'Novo recorde: ${open.singer.name}',
+        tr.newRecord(open.singer.name),
         Palco.amber,
         Icons.emoji_events_outlined,
       );
     }
-    return ('Música completa', Palco.good, Icons.check_rounded);
+    return (tr.completeSong, Palco.good, Icons.check_rounded);
   }
 
   Widget _score(bool saved) {
@@ -140,8 +141,8 @@ class ResultScreen extends StatelessWidget {
           if (best != null && difference != 0)
             Text(
               difference > 0
-                  ? '+${points(difference)} sobre o recorde anterior (${points(best)})'
-                  : 'Faltaram ${points(-difference)} para o seu recorde (${points(best)})',
+                  ? tr.aboveRecord(points(difference), points(best))
+                  : tr.belowRecord(points(-difference), points(best)),
               style: inter(
                 15,
                 weight: FontWeight.w600,
@@ -149,10 +150,9 @@ class ResultScreen extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 24),
-          _bar('Notas no tom', outcome.precision, Palco.turquoise),
-          if (golden > 0)
-            _bar('Douradas', outcome.golden / golden, Palco.amber),
-          _bar('Parte cantada', outcome.coverage, Palco.turquoise),
+          _bar(tr.notesInTune, outcome.precision, Palco.turquoise),
+          if (golden > 0) _bar(tr.golden, outcome.golden / golden, Palco.amber),
+          _bar(tr.partSung, outcome.coverage, Palco.turquoise),
           const Spacer(),
           Wrap(
             spacing: 12,
@@ -160,14 +160,14 @@ class ResultScreen extends StatelessWidget {
             children: [
               if (saved)
                 StageButton(
-                  'Voltar à Biblioteca',
+                  tr.toLibrary,
                   primary: true,
                   autofocus: true,
                   onPressed: onLibrary,
                 )
               else ...[
                 StageButton(
-                  _jumped ? 'Salvar no placar' : 'Salvar',
+                  _jumped ? tr.saveOn : tr.save,
                   letter: 'S',
                   icon: Icons.check_rounded,
                   primary: true,
@@ -176,22 +176,20 @@ class ResultScreen extends StatelessWidget {
                 ),
                 if (_jumped)
                   StageButton(
-                    'Salvar fora do placar',
-                    letter: 'f',
+                    tr.saveOff,
+                    letter: 'F',
                     onPressed: () => onSave(false),
                   ),
-                StageButton('Descartar', letter: 'D', onPressed: onDiscard),
+                StageButton(tr.discard, letter: 'D', onPressed: onDiscard),
               ],
-              StageButton('Cantar de novo', letter: 'C', onPressed: onAgain),
+              StageButton(tr.singAgain, letter: 'C', onPressed: onAgain),
             ],
           ),
           const SizedBox(height: 12),
           Text(
             saved
-                ? (outcome.recorded ? 'Nota e gravação salvas.' : 'Nota salva.')
-                : (outcome.recorded
-                      ? 'Salvar guarda a nota e a gravação da sua voz.'
-                      : 'Esta vez não foi gravada; salvar guarda a nota.'),
+                ? (outcome.recorded ? tr.savedBoth : tr.savedScore)
+                : (outcome.recorded ? tr.saveBothHint : tr.saveScoreHint),
             style: inter(13, color: Palco.secondary),
           ),
         ],
@@ -236,24 +234,24 @@ class ResultScreen extends StatelessWidget {
           spacing: 14,
           children: [
             _fact(
-              'Douradas',
+              tr.golden,
               outcome.goldenTotal == 0
-                  ? 'Nenhuma'
-                  : '${outcome.golden} de ${outcome.goldenTotal}',
+                  ? tr.none
+                  : tr.ofTotal('${outcome.golden}', '${outcome.goldenTotal}'),
               outcome.goldenTotal == 0
-                  ? 'Esta música não tem'
-                  : '${points(outcome.goldenPoints)} dos seus pontos',
+                  ? tr.noGolden
+                  : tr.ofYourPoints(points(outcome.goldenPoints)),
               Palco.amber,
             ),
             _fact(
-              'Afinação média',
+              tr.averageTuning,
               cents == null ? '–' : '±$cents cents',
               // 100 cents = 1 semitom; a nota aceita até 75.
               switch (cents) {
-                null => 'Nenhuma nota no tom',
-                < 20 => 'Bem centrada',
-                < 35 => 'Perto do centro',
-                _ => 'Na beirada das notas',
+                null => tr.noNoteInTune,
+                < 20 => tr.wellCentered,
+                < 35 => tr.nearCenter,
+                _ => tr.onTheEdge,
               },
               Palco.text,
             ),
@@ -263,15 +261,15 @@ class ResultScreen extends StatelessWidget {
           spacing: 14,
           children: [
             _fact(
-              'Melhor frase',
+              tr.bestLine,
               line == null ? '–' : percent(outcome.bestLinePrecision),
-              line ?? 'Nenhuma ainda',
+              line ?? tr.noneYet,
               Palco.turquoise,
             ),
             _fact(
-              'Duração',
+              tr.length,
               clock(outcome.seconds),
-              outcome.completed ? 'Música inteira' : 'Parou antes do fim',
+              outcome.completed ? 'Música inteira' : tr.stoppedEarly,
               Palco.text,
             ),
           ],
@@ -320,58 +318,21 @@ class ResultScreen extends StatelessWidget {
       spacing: 10,
       children: [
         Text(
-          'PLACAR DESTA MÚSICA',
+          tr.songScores,
           style: inter(12, weight: FontWeight.w600, color: Palco.secondary),
         ),
         Expanded(
           child: outcome.places.isEmpty
-              ? Text(
-                  'Ninguém cantou esta música inteira ainda.',
-                  style: inter(14, color: Palco.secondary),
-                )
+              ? Text(tr.nobodyYet, style: inter(14, color: Palco.secondary))
               : ListView(
                   children: [
                     for (final (i, p) in outcome.places.indexed)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: p.now ? Palco.raised : null,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Row(
-                          spacing: 12,
-                          children: [
-                            SizedBox(
-                              width: 22,
-                              child: Text(
-                                '${i + 1}',
-                                style: sora(
-                                  14,
-                                  FontWeight.w700,
-                                  color: i == 0 ? Palco.amber : Palco.secondary,
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: Text(
-                                p.name,
-                                overflow: TextOverflow.ellipsis,
-                                style: inter(14, weight: FontWeight.w600),
-                              ),
-                            ),
-                            Text(
-                              points(p.points),
-                              style: inter(
-                                14,
-                                weight: FontWeight.w600,
-                                color: i == 0 ? Palco.amber : Palco.text,
-                              ),
-                            ),
-                          ],
-                        ),
+                      PlaceRow(
+                        place: i + 1,
+                        name: p.name,
+                        detail: p.tone == 0 ? '' : tr.toneShort(signed(p.tone)),
+                        value: p.points,
+                        highlight: p.now,
                       ),
                   ],
                 ),
