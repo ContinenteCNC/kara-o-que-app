@@ -12,6 +12,7 @@ pub mod latency;
 pub mod live;
 pub mod monitor;
 pub mod output;
+pub mod playback;
 pub mod record;
 pub mod sim;
 pub mod wiring;

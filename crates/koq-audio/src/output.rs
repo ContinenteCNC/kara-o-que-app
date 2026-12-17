@@ -19,7 +19,7 @@ impl Track {
     }
 
     #[inline]
-    fn at(&self, frame: u64) -> (f32, f32) {
+    pub(crate) fn at(&self, frame: u64) -> (f32, f32) {
         let i = frame as usize * 2;
         self.samples
             .get(i..i + 2)
