@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../rows.dart';
 import '../src/rust/api/library.dart';
+import '../src/rust/api/prepare.dart';
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/settings.dart';
 import '../texts.dart';
@@ -67,6 +68,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final _nav = [for (final _ in _Category.values) FocusNode()];
   bool _onNav = true;
 
+  /// Modelos de separação do UVR: lidos só ao abrir a categoria Músicas, porque demora.
+  List<SeparationModel>? _models;
+  bool _readingModels = false;
+
   /// Microfone aberto para o medidor e a calibração.
   MicTest? _mic;
   Object? _micError;
@@ -113,6 +118,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _singers = people.all;
         _voice = voice;
       });
+      _readModels();
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -170,6 +176,56 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (c == _category) return;
     setState(() => _last = _category = c);
     _openMic();
+    _readModels();
+  }
+
+  Future<void> _readModels() async {
+    if (_category != _Category.songs || _models != null || _readingModels) {
+      return;
+    }
+    if (_s?.uvr == null) return;
+    _readingModels = true;
+    try {
+      final models = await separationModels();
+      if (mounted) setState(() => _models = models);
+    } catch (_) {
+      // Sem a lista, a linha mostra só o aviso.
+    }
+    _readingModels = false;
+  }
+
+  Widget _modelRow() {
+    final models = _models;
+    if (models == null) {
+      return SettingRow(
+        tr.separationModel,
+        hint: tr.loadingModels,
+        child: const SizedBox(),
+      );
+    }
+    String id(SeparationModel m) => '${m.vr ? 'vr' : 'mdx'}|${m.name}';
+    final chosen = models.where((m) => m.chosen).firstOrNull ?? models.first;
+    return ChoiceRow<String>(
+      tr.separationModel,
+      hint: tr.separationModelHint,
+      width: 420,
+      options: [
+        for (final (i, m) in models.indexed)
+          (id(m), i == 0 ? tr.defaultModel(m.name) : m.name),
+      ],
+      value: id(chosen),
+      onChanged: (v) async {
+        final m = models.firstWhere((m) => id(m) == v);
+        await _do(chooseModel(vr: m.vr, name: m.name));
+        if (!mounted) return;
+        setState(() {
+          _models = [
+            for (final x in models)
+              SeparationModel(vr: x.vr, name: x.name, chosen: id(x) == v),
+          ];
+        });
+      },
+    );
   }
 
   void _escape() {
@@ -567,6 +623,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       ),
     ),
+    if (s.uvr != null) _modelRow(),
   ];
 
   List<Widget> _look(SettingsView s) {

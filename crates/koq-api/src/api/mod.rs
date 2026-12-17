@@ -1,5 +1,6 @@
 pub mod app;
 pub mod library;
+pub mod prepare;
 pub mod recordings;
 pub mod scores;
 pub mod settings;
@@ -29,6 +30,22 @@ pub enum Problem {
     ExportFailed,
     /// A calibração tocou, mas o microfone não ouviu.
     NotHeard,
+    /// Sem o Ultimate Vocal Remover, que separa a voz.
+    UvrMissing,
+    /// Já existe uma pasta de música com esse nome.
+    FolderExists,
+    /// O yt-dlp não baixou a música.
+    DownloadFailed,
+    /// O UVR não separou.
+    SeparationFailed,
+    /// O modelo escolhido não separa a voz do resto.
+    NoStems,
+    /// Uma ferramenta ou o modelo não baixou.
+    NetworkFailed,
+    /// O arquivo baixado não é o do site oficial.
+    Corrupted,
+    /// Falta espaço no disco; o detalhe é a pasta.
+    DiskFull,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

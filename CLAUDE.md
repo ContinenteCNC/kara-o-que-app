@@ -130,3 +130,16 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   +12 dB dão 240 pontos a mais. Com o SYNCO em 15 dB a gravação estourou. Compressão não soma nada além do ganho
   (de -42 a +4 pontos sozinha). Efeitos ficam só na escuta; a detecção usa a voz limpa.
 - O programa usa o canal 0 do microfone; o 1.x recebia a média dos dois canais, 6 dB mais baixa.
+
+## Preparo de músicas (etapa 6): decisões e medidas (2026-12-17)
+- `koq-prep`: `inbox` (lê a entrada), `tools` (yt-dlp e Deno em `tools/`, mesmos argumentos do 1.x), `uvr` (modelo,
+  `list-models`, linha de comando), `live` (canal do processo filho do UVR: `--uvr6-child-job`, pipe nomeado com o
+  aperto de mão do `multiprocessing` do Python 3.12 e mensagens em pickle), `batch` (thread; trabalho em
+  `Para baixar/.kara-o-que-*`, apagado no fim e ao começar). A interface lê `prep_status` 4 vezes por segundo.
+- Dados próprios do UVR em `<dados>/uvr` (`--user-data-dir`): não mexe nas configurações dele. Velocidade em
+  `cache/uvr_speed.json`, separado do 1.x.
+- Medido 2026-12-17 (RTX 2060, Miss You Love, 4 min): 137 s com o Kim (40 s carregando o modelo); voz e instrumental
+  idênticos byte a byte aos que o 1.x fez. Cancelar no meio: para em menos de 1 s, sem UVR_CLI sobrando.
+- `examples/separate.rs` separa um mp3 de verdade (usar `KOQ_DATA` temporário). Testes do download nunca baixam música:
+  o yt-dlp foi conferido só com `--simulate`. Baixar de verdade fica para o Bruno.
+- ONNX (separar sem o UVR) ficou para depois, como opção (decisão 4 do plano).
