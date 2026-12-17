@@ -89,9 +89,14 @@ pub fn folders(config: &Config) -> Vec<PathBuf> {
 
 /// `Documentos/Karaoke/Músicas`, a mesma do 1.x instalado.
 fn default_folder() -> PathBuf {
+    documents().join("Músicas")
+}
+
+/// `Documentos/Karaoke`.
+pub fn documents() -> PathBuf {
     let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME"));
     let home = PathBuf::from(home.unwrap_or_default());
-    home.join("Documents").join("Karaoke").join("Músicas")
+    home.join("Documents").join("Karaoke")
 }
 
 /// Todas as músicas das pastas, com as subpastas, por artista e título.

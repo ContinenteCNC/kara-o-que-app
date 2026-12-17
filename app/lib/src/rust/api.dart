@@ -46,4 +46,16 @@ enum Problem {
   newerDatabase,
   nothingToImport,
   storage,
+
+  /// Sem o UVR, que traz o programa que muda o tom.
+  toneToolMissing,
+  toneFailed,
+  cancelled,
+
+  /// O arquivo da gravação sumiu.
+  voiceMissing,
+  exportFailed,
+
+  /// A calibração tocou, mas o microfone não ouviu.
+  notHeard,
 }

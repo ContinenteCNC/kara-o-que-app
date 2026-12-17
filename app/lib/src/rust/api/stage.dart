@@ -33,10 +33,17 @@ abstract class Stage implements RustOpaqueInterface {
 
   void seek({required double t});
 
+  /// Muda o tom (-6 a 6 semitons) e descarta o que foi cantado. As notas mudam: pedir [`Self::view`]
+  /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
+  Future<void> setTone({required int tone});
+
   void setVolumes({required double music, required double vocal});
 
   /// Começa do zero, ou recomeça descartando o que foi cantado.
   void sing({required bool record});
+
+  /// Este tom já está preparado e abre na hora.
+  Future<bool> toneReady({required int tone});
 
   Future<SongView> view();
 }
@@ -328,6 +335,10 @@ class SongView {
   final int high;
   final int golden;
 
+  /// Tom que o cantor usou da última vez nesta música, em semitons.
+  final int tone;
+  final bool canChangeTone;
+
   /// Volume ao longo da música, de 0 a 1.
   final Float32List wave;
 
@@ -361,6 +372,8 @@ class SongView {
     required this.low,
     required this.high,
     required this.golden,
+    required this.tone,
+    required this.canChangeTone,
     required this.wave,
     required this.hasVocal,
     required this.musicVolume,
@@ -385,6 +398,8 @@ class SongView {
       low.hashCode ^
       high.hashCode ^
       golden.hashCode ^
+      tone.hashCode ^
+      canChangeTone.hashCode ^
       wave.hashCode ^
       hasVocal.hashCode ^
       musicVolume.hashCode ^
@@ -411,6 +426,8 @@ class SongView {
           low == other.low &&
           high == other.high &&
           golden == other.golden &&
+          tone == other.tone &&
+          canChangeTone == other.canChangeTone &&
           wave == other.wave &&
           hasVocal == other.hasVocal &&
           musicVolume == other.musicVolume &&

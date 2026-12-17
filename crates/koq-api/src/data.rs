@@ -9,7 +9,12 @@ use std::path::PathBuf;
 use std::sync::{Mutex, MutexGuard, OnceLock, PoisonError};
 
 /// Limite de espaço das gravações novas, quando o config.json não diz (MB), como no 1.x.
-const MAX_MB: f64 = 2000.0;
+pub const MAX_MB: f64 = 2000.0;
+
+/// Atraso total do microfone quando ninguém o ajustou (ms), como no 1.x.
+pub const DELAY_MS: f64 = 60.0;
+/// Volume mínimo para haver voz (dB), como no 1.x.
+pub const GATE_DB: f64 = -50.0;
 
 pub struct Data {
     pub dir: PathBuf,

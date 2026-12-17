@@ -2,5 +2,8 @@
 pub mod api;
 mod data;
 mod frb_generated;
+mod mic;
+mod playback;
 #[doc(hidden)]
 pub mod stage;
+mod tracks;

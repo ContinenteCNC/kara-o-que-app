@@ -185,6 +185,14 @@ fn find(mut all: impl Iterator<Item = Device>, part: &str) -> Option<Device> {
     all.find(|d| name(d).to_lowercase().contains(&part))
 }
 
+/// Nomes dos microfones e das saídas ligados agora.
+pub fn device_names() -> Result<(Vec<String>, Vec<String>), AudioError> {
+    let host = cpal::default_host();
+    let inputs = host.input_devices()?.map(|d| name(&d)).collect();
+    let outputs = host.output_devices()?.map(|d| name(&d)).collect();
+    Ok((inputs, outputs))
+}
+
 /// Saída com esse nome (ou a padrão), o nome dela e a taxa a usar. O próprio WASAPI converte desta
 /// para a da placa.
 pub(crate) fn output_device(part: Option<&str>) -> Result<(Device, String, u32), AudioError> {

@@ -1,4 +1,4 @@
-//! Voz em FLAC mono de 16 bits, o formato das gravações.
+//! FLAC de 16 bits: mono nas gravações, estéreo no cache de tom.
 
 use flacenc::component::BitRepr;
 use flacenc::error::Verify;
@@ -12,6 +12,15 @@ pub enum FlacError {
 
 /// A mesma escala da leitura: regravar um arquivo não muda nenhuma amostra. Até 96 kHz.
 pub fn write_mono(path: &Path, samples: &[f32], rate: u32) -> Result<(), FlacError> {
+    write(path, samples, 1, rate)
+}
+
+/// Estéreo intercalado.
+pub fn write_stereo(path: &Path, samples: &[f32], rate: u32) -> Result<(), FlacError> {
+    write(path, samples, 2, rate)
+}
+
+fn write(path: &Path, samples: &[f32], channels: usize, rate: u32) -> Result<(), FlacError> {
     let wrong = |e: &dyn std::fmt::Debug| FlacError::Encode(format!("{e:?}"));
     let pcm: Vec<i32> = samples
         .iter()
@@ -20,7 +29,7 @@ pub fn write_mono(path: &Path, samples: &[f32], rate: u32) -> Result<(), FlacErr
     let config = flacenc::config::Encoder::default()
         .into_verified()
         .map_err(|e| wrong(&e.1))?;
-    let source = flacenc::source::MemSource::from_samples(&pcm, 1, 16, rate as usize);
+    let source = flacenc::source::MemSource::from_samples(&pcm, channels, 16, rate as usize);
     let stream = flacenc::encode_with_fixed_block_size(&config, source, config.block_size)
         .map_err(|e| wrong(&e))?;
     let mut bytes = flacenc::bitsink::ByteSink::new();

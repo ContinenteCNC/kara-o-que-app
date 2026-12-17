@@ -2,18 +2,21 @@
 
 use crate::api::stage::{Frame, LineView, NoteKind, NoteView, Outcome, Place, SongView};
 use crate::api::{AppError, Problem};
-use crate::data::{data, lock};
+use crate::data::{DELAY_MS, data, lock};
+use crate::tracks::{self, Loaded};
 use koq_audio::engine::{self, AudioError, Engine};
 use koq_audio::live::{Live, Settings};
 use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
 use koq_audio::record::Recorder;
 use koq_audio::worker::MicWorker;
 use koq_core::ultrastar::{Kind, Song, SongError};
+use koq_media::tone;
 use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session};
 use koq_store::recordings::{self, Meta, Sung};
 use koq_store::songs::Files;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicI32, Ordering::Relaxed};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
@@ -27,8 +30,6 @@ const TAIL: Duration = Duration::from_millis(250);
 const MAX_GUESS: f64 = 0.1;
 /// Taxa máxima das gravações, como no 1.x.
 const MAX_RATE: u32 = 48_000;
-/// Atraso total do microfone quando ninguém o ajustou (ms), como no 1.x.
-const DELAY_MS: f64 = 60.0;
 const WAVE_BARS: usize = 400;
 /// Bytes por amostra de um FLAC de voz, para prever o espaço.
 const FLAC_BYTES: f64 = 1.1;
@@ -50,6 +51,12 @@ enum Order {
     Play,
     Pause,
     Seek(f64),
+    /// Troca a música pela mesma em outro tom.
+    Tone {
+        tone: i32,
+        loaded: Loaded,
+        reply: Sender<()>,
+    },
     Save {
         ranked: bool,
         reply: Sender<Result<u32, AppError>>,
@@ -83,6 +90,9 @@ struct Opened {
     microphone: String,
     output: String,
     fallback: bool,
+    rate: u32,
+    /// Tom em que a música está carregada, em semitons.
+    tone: AtomicI32,
     sound: Arc<OutputShared>,
     view: Mutex<View>,
 }
@@ -156,6 +166,31 @@ impl Running {
         self.send(Order::Seek(t));
     }
 
+    /// Carrega a música em outro tom. Demora na primeira vez; ver [`tracks::progress`].
+    pub fn set_tone(&self, tone: i32) -> Result<(), AppError> {
+        let o = &self.opened;
+        if tone == o.tone.load(Relaxed) {
+            return Ok(());
+        }
+        let (music, vocal) = o.files.playable().ok_or(Problem::MusicMissing)?;
+        let loaded = tracks::load_song(music, vocal, tone, o.rate)?;
+        let (reply, answer) = channel();
+        self.send(Order::Tone {
+            tone,
+            loaded,
+            reply,
+        });
+        let _ = answer.recv();
+        Ok(())
+    }
+
+    pub fn tone_ready(&self, tone: i32) -> bool {
+        let o = &self.opened;
+        let files = o.files.playable().map(|(m, v)| [Some(m), v]);
+        let files: Vec<&Path> = files.into_iter().flatten().flatten().collect();
+        tracks::tone_ready(&files, tone, o.rate)
+    }
+
     pub fn set_volumes(&self, music: f32, vocal: f32) {
         self.opened.sound.set_volumes(music, vocal);
     }
@@ -187,31 +222,21 @@ impl Running {
         let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
         let incoming = o.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
         let (max_mb, victims) = d.cleanup(incoming as u64);
+        let loaded_tone = o.tone.load(Relaxed);
         let (low, high) = o.song.range().unwrap_or((0, 12));
-        let notes = o.song.notes.iter().map(|n| NoteView {
-            start: n.start,
-            end: n.end,
-            pitch: n.pitch,
-            kind: match n.kind {
-                Kind::Normal => NoteKind::Normal,
-                Kind::Golden => NoteKind::Golden,
-                _ => NoteKind::Free,
-            },
-            text: n.text.clone(),
-        });
-        let lines = o.song.lines.iter().map(|l| LineView {
-            first: l.start as u32,
-            end: l.end as u32,
-        });
+        let (notes, lines) = sheet(&o.song, loaded_tone);
+        let tone = d.db.song_tone(o.singer, &o.txt)? as i32;
         Ok(SongView {
             artist: o.tag("ARTIST"),
             title: o.tag("TITLE"),
             seconds: o.seconds,
             bpm: o.tag("BPM").replace(',', ".").parse().unwrap_or(0.0),
-            notes: notes.collect(),
-            lines: lines.collect(),
-            low,
-            high,
+            notes,
+            lines,
+            low: low + loaded_tone,
+            high: high + loaded_tone,
+            tone: tone.clamp(-tone::MAX, tone::MAX),
+            can_change_tone: tracks::can_change_tone(),
             golden,
             wave: o.wave.clone(),
             has_vocal: o.has_vocal,
@@ -293,7 +318,7 @@ impl Running {
             let record = Record {
                 user_name,
                 score: points,
-                transpose: 0,
+                transpose: i64::from(o.tone.load(Relaxed)),
                 last_at: koq_store::now(),
             };
             places.insert(at, record);
@@ -339,14 +364,45 @@ impl Running {
     }
 }
 
+/// Notas e frases para a tela, `tone` semitons acima.
+pub fn sheet(song: &Song, tone: i32) -> (Vec<NoteView>, Vec<LineView>) {
+    let notes = song.notes.iter().map(|n| NoteView {
+        start: n.start,
+        end: n.end,
+        pitch: n.pitch + tone,
+        kind: match n.kind {
+            Kind::Normal => NoteKind::Normal,
+            Kind::Golden => NoteKind::Golden,
+            _ => NoteKind::Free,
+        },
+        text: n.text.clone(),
+    });
+    let lines = song.lines.iter().map(|l| LineView {
+        first: l.start as u32,
+        end: l.end as u32,
+    });
+    (notes.collect(), lines.collect())
+}
+
 impl Drop for Running {
     fn drop(&mut self) {
         self.close();
     }
 }
 
+/// Dispositivos do config.json. `output` manda sobre a saída escolhida.
+pub fn audio_options(output: Option<String>) -> Result<engine::Options, AppError> {
+    let c = &data()?.config;
+    Ok(engine::Options {
+        input: c.get("audio", "input"),
+        output: output.or_else(|| c.get("audio", "output")),
+        loopback: false,
+        output_buffer: None,
+    })
+}
+
 /// Abre os dispositivos escolhidos; o que não estiver ligado é trocado pelo padrão do sistema.
-fn open_audio(mut o: engine::Options) -> Result<(Engine, MicWorker, bool), AppError> {
+pub fn open_audio(mut o: engine::Options) -> Result<(Engine, MicWorker, bool), AppError> {
     let mut fallback = false;
     loop {
         match engine::open(&o) {
@@ -361,13 +417,6 @@ fn open_audio(mut o: engine::Options) -> Result<(Engine, MicWorker, bool), AppEr
     }
 }
 
-fn load(path: &Path, rate: u32) -> Result<Arc<Track>, AppError> {
-    match koq_media::decode::load_stereo(path, rate) {
-        Ok(samples) => Ok(Arc::new(Track { samples })),
-        Err(e) => Err(Problem::MusicUnreadable.with(format!("{e:?}"))),
-    }
-}
-
 fn start(
     txt: PathBuf,
     song: Song,
@@ -375,7 +424,11 @@ fn start(
     singer: Option<i64>,
     options: &Options,
 ) -> Result<(Thread, Arc<Opened>), AppError> {
-    let (chosen, settings, mut volumes, delay_ms) = {
+    let chosen = engine::Options {
+        loopback: options.loopback,
+        ..audio_options(options.output.clone())?
+    };
+    let (settings, mut volumes, delay_ms) = {
         let d = data()?;
         let c = &d.config;
         let default = Settings::default();
@@ -384,12 +437,6 @@ fn start(
             let v: f64 = c.get("start", key).unwrap_or(default);
             v.clamp(0.0, 1.0)
         };
-        let chosen = engine::Options {
-            input: c.get("audio", "input"),
-            output: options.output.clone().or_else(|| c.get("audio", "output")),
-            loopback: options.loopback,
-            output_buffer: None,
-        };
         let settings = Settings {
             gate: gate.unwrap_or(default.gate),
             threshold: c.get("mic", "yin").unwrap_or(default.threshold),
@@ -397,22 +444,22 @@ fn start(
         };
         let volumes = (volume("sing_instrumental", 1.0), volume("sing_vocal", 0.0));
         let delay = c.get("mic", "delay_ms").unwrap_or(DELAY_MS);
-        (chosen, settings, volumes, delay)
+        (settings, volumes, delay)
     };
     let (mut engine, worker, fallback) = open_audio(chosen)?;
     let rate = engine.out_rate;
     let (music, vocal) = files.playable().ok_or(Problem::MusicMissing)?;
-    let (music, vocal) = match &options.music {
-        Some(m) => (&**m, None),
-        None => (music, vocal),
+    let loaded = match &options.music {
+        // Um teste toca o arquivo como ele é.
+        Some(m) => Loaded {
+            music: Arc::new(Track {
+                samples: koq_media::decode::load_stereo(m, rate).map_err(tracks::unreadable)?,
+            }),
+            vocal: None,
+        },
+        None => tracks::load_song(music, vocal, 0, rate)?,
     };
-    let (instrumental, vocal) = std::thread::scope(|s| {
-        let vocal = vocal.map(|v| s.spawn(move || load(v, rate)));
-        let music = load(music, rate);
-        let stopped = |_| Err(Problem::MusicUnreadable.with("a leitura parou"));
-        let vocal = vocal.map(|v| v.join().unwrap_or_else(stopped));
-        Ok::<_, AppError>((music?, vocal.transpose()?))
-    })?;
+    let (instrumental, vocal) = (loaded.music, loaded.vocal);
     let frames = vocal.as_ref().map_or(0, |v| v.frames());
     let frames = instrumental.frames().max(frames);
     if vocal.is_none() {
@@ -436,6 +483,8 @@ fn start(
         microphone: engine.in_name.clone(),
         output: engine.out_name.clone(),
         fallback,
+        rate,
+        tone: AtomicI32::new(0),
         sound,
         view: Mutex::new(view),
         txt,
@@ -455,13 +504,14 @@ fn start(
         frames,
         delay_ms: if options.loopback { 0.0 } else { delay_ms },
         latency_ms: 0.0,
+        settings,
         take: None,
     };
     Ok((thread, opened))
 }
 
 /// Volume da música em [`WAVE_BARS`] pedaços iguais, de 0 a 1.
-fn wave(stereo: &[f32]) -> Vec<f32> {
+pub fn wave(stereo: &[f32]) -> Vec<f32> {
     let size = stereo.len().div_ceil(WAVE_BARS).max(1);
     let rms = |c: &[f32]| (c.iter().map(|s| s * s).sum::<f32>() / c.len() as f32).sqrt();
     let bars: Vec<f32> = stereo.chunks(size).map(rms).collect();
@@ -485,6 +535,7 @@ struct Thread {
     delay_ms: f64,
     /// O que foi descontado nesta tentativa.
     latency_ms: f64,
+    settings: Settings,
     take: Option<Take>,
 }
 
@@ -515,6 +566,15 @@ impl Thread {
                 let frame = (t.max(0.0) * f64::from(self.engine.out_rate)) as u64;
                 self.tell(Command::Seek(frame.min(self.frames)));
             }
+            Order::Tone {
+                tone,
+                loaded,
+                reply,
+            } => {
+                self.drop_take();
+                self.change_tone(tone, loaded);
+                let _ = reply.send(());
+            }
             Order::Save { ranked, reply } => {
                 self.finish_tail();
                 let result = self.save(ranked);
@@ -528,8 +588,28 @@ impl Thread {
         }
     }
 
+    fn change_tone(&mut self, tone: i32, loaded: Loaded) {
+        let o = &self.opened;
+        let mut song = o.song.clone();
+        song.transpose(tone);
+        let (mic, out) = (self.engine.in_rate, self.engine.out_rate);
+        lock(&o.view).live = Live::new(&song, self.settings, mic, out);
+        o.tone.store(tone, Relaxed);
+        self.tell(Command::Load(Playing {
+            instrumental: loaded.music,
+            vocal: loaded.vocal,
+            looped: false,
+        }));
+    }
+
     fn sing(&mut self, record: bool) {
         self.drop_take();
+        let o = &self.opened;
+        if let Ok(d) = data() {
+            // Se não der para lembrar, canta assim mesmo.
+            let tone = i64::from(o.tone.load(Relaxed));
+            let _ = d.db.set_song_tone(o.singer, &o.txt, tone);
+        }
         // O Windows informa a sua parte do atraso; o resto é dos conversores, do ar e do rádio.
         let (out_ms, in_ms) = self.engine.timing.reported_ms();
         let hardware_ms = (self.delay_ms - out_ms - in_ms).max(0.0);
@@ -647,6 +727,7 @@ impl Thread {
             completed,
             ranked,
             seeks: i64::from(jumps),
+            transpose: i64::from(o.tone.load(Relaxed)),
             program_version: Some(koq_core::VERSION.into()),
             ..Session::default()
         };
@@ -691,7 +772,7 @@ impl Thread {
         (meta.precision, meta.coverage) = (s.precision, s.coverage);
         (meta.completed, meta.ranked) = (Some(s.completed), Some(s.ranked));
         meta.seeks = Some(s.seeks);
-        meta.transpose = Some(0);
+        meta.transpose = Some(s.transpose as i32);
         meta.fold_octave = Some(any_octave);
         meta.mic_delay_ms = Some(self.latency_ms.round());
         meta.karaoke_version = Some(koq_core::VERSION.into());

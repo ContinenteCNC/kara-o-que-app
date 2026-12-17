@@ -1,5 +1,8 @@
 pub mod app;
 pub mod library;
+pub mod recordings;
+pub mod scores;
+pub mod settings;
 pub mod stage;
 
 /// O que pode dar errado. A frase é escolhida na interface.
@@ -17,6 +20,15 @@ pub enum Problem {
     NewerDatabase,
     NothingToImport,
     Storage,
+    /// Sem o UVR, que traz o programa que muda o tom.
+    ToneToolMissing,
+    ToneFailed,
+    Cancelled,
+    /// O arquivo da gravação sumiu.
+    VoiceMissing,
+    ExportFailed,
+    /// A calibração tocou, mas o microfone não ouviu.
+    NotHeard,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -36,6 +36,9 @@ pub struct SongView {
     pub low: i32,
     pub high: i32,
     pub golden: u32,
+    /// Tom que o cantor usou da última vez nesta música, em semitons.
+    pub tone: i32,
+    pub can_change_tone: bool,
     /// Volume ao longo da música, de 0 a 1.
     pub wave: Vec<f32>,
     /// A voz original está num arquivo separado e tem volume próprio.
@@ -127,6 +130,17 @@ impl Stage {
 
     pub fn view(&self) -> Result<SongView, AppError> {
         self.0.view()
+    }
+
+    /// Muda o tom (-6 a 6 semitons) e descarta o que foi cantado. As notas mudam: pedir [`Self::view`]
+    /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
+    pub fn set_tone(&self, tone: i32) -> Result<(), AppError> {
+        self.0.set_tone(tone)
+    }
+
+    /// Este tom já está preparado e abre na hora.
+    pub fn tone_ready(&self, tone: i32) -> bool {
+        self.0.tone_ready(tone)
     }
 
     #[flutter_rust_bridge::frb(sync)]

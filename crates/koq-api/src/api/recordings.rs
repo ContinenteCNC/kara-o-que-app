@@ -1,0 +1,261 @@
+//! Gravações: lista, ouvir com efeitos, exportar e apagar.
+
+use super::stage::{Frame, SongView};
+use super::{AppError, Problem};
+use crate::data::data;
+use crate::playback::Session;
+use crate::tracks;
+use koq_core::fx;
+use koq_store::recordings as store;
+use std::path::{Path, PathBuf};
+
+pub struct RecordingCard {
+    /// Identifica a gravação.
+    pub json: String,
+    pub artist: String,
+    pub title: String,
+    /// `None` = sem cantor.
+    pub singer: Option<String>,
+    /// Hora local, `2026-12-17T21:30:00`.
+    pub started_at: String,
+    pub points: Option<i64>,
+    /// Semitons.
+    pub tone: i32,
+    pub sung_seconds: f64,
+    pub megabytes: f64,
+    /// Por que não dá para ouvir.
+    pub problem: Option<Problem>,
+}
+
+fn problem(p: store::Problem) -> Problem {
+    match p {
+        store::Problem::VoiceMissing => Problem::VoiceMissing,
+        store::Problem::SongMissing => Problem::BrokenSong,
+        store::Problem::MusicMissing => Problem::MusicMissing,
+    }
+}
+
+/// Todas, da mais nova para a mais antiga, com as do Karaokê 1.x.
+pub fn list_recordings() -> Result<Vec<RecordingCard>, AppError> {
+    let folders = {
+        let d = data()?;
+        let mut all = store::old_folders(&d.config);
+        all.insert(0, store::folder(&d.config, &d.dir));
+        all
+    };
+    let cards = store::list(&folders).into_iter().map(|r| RecordingCard {
+        json: r.json.to_string_lossy().into_owned(),
+        points: r.meta.points(),
+        tone: r.meta.transpose.unwrap_or(0),
+        problem: r.problem().map(problem),
+        megabytes: r.bytes as f64 / 1_048_576.0,
+        artist: r.meta.artist,
+        title: r.meta.title,
+        singer: r.meta.user,
+        started_at: r.meta.started_at,
+        sung_seconds: r.meta.sung_seconds,
+    });
+    Ok(cards.collect())
+}
+
+/// Apaga os arquivos; a nota continua no histórico.
+pub fn delete_recording(json: String) -> Result<(), AppError> {
+    let r = store::Recording::open(Path::new(&json))?;
+    r.delete()?;
+    data()?.db.mark_recordings_deleted([&*r.flac])?;
+    Ok(())
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Room {
+    Small,
+    Stage,
+    Church,
+}
+
+/// Ajustes da voz gravada, os mesmos para todas as gravações.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct VoiceSettings {
+    /// Liga os efeitos e o ganho.
+    pub on: bool,
+    /// dB, de 0 a 24.
+    pub gain: i32,
+    /// 0 a 100.
+    pub reverb: i32,
+    pub room: Room,
+    pub compression: i32,
+    /// dB, de -12 a 12.
+    pub low: i32,
+    pub mid: i32,
+    pub high: i32,
+    pub low_cut: bool,
+}
+
+const MAX_GAIN: i32 = 24;
+
+/// Nomes das salas no `config.json`, como no 1.x.
+const ROOMS: [(Room, &str); 3] = [
+    (Room::Small, "sala"),
+    (Room::Stage, "palco"),
+    (Room::Church, "igreja"),
+];
+
+impl VoiceSettings {
+    pub(crate) fn chain(&self) -> fx::Settings {
+        let band = |db: i32| db.clamp(-12, 12) as i8;
+        fx::Settings {
+            reverb: self.reverb.clamp(0, 100) as u8,
+            room: match self.room {
+                Room::Small => fx::Room::Small,
+                Room::Stage => fx::Room::Stage,
+                Room::Church => fx::Room::Church,
+            },
+            compression: self.compression.clamp(0, 100) as u8,
+            low: band(self.low),
+            mid: band(self.mid),
+            high: band(self.high),
+            low_cut: self.low_cut,
+        }
+    }
+}
+
+pub fn voice_settings() -> Result<VoiceSettings, AppError> {
+    let c = &data()?.config;
+    let d = fx::Settings::default();
+    let int = |section, key, default: i32| c.get(section, key).map_or(default, |v: f64| v as i32);
+    let room: Option<String> = c.get("fx", "room");
+    let room = ROOMS.iter().find(|r| Some(r.1) == room.as_deref());
+    Ok(VoiceSettings {
+        on: c.get("fx", "on").unwrap_or(false),
+        gain: int("recordings", "gain_db", 0).clamp(0, MAX_GAIN),
+        reverb: int("fx", "reverb", d.reverb.into()).clamp(0, 100),
+        room: room.map_or(Room::Stage, |r| r.0),
+        compression: int("fx", "comp", d.compression.into()).clamp(0, 100),
+        low: int("fx", "low", 0).clamp(-12, 12),
+        mid: int("fx", "mid", 0).clamp(-12, 12),
+        high: int("fx", "high", 0).clamp(-12, 12),
+        low_cut: c.get("fx", "lowcut").unwrap_or(d.low_cut),
+    })
+}
+
+pub fn save_voice_settings(settings: VoiceSettings) -> Result<(), AppError> {
+    let s = settings;
+    let c = &mut data()?.config;
+    let room = ROOMS.iter().find(|r| r.0 == s.room);
+    c.set("fx", "on", s.on)?;
+    c.set("fx", "room", room.map_or("palco", |r| r.1))?;
+    c.set("fx", "lowcut", s.low_cut)?;
+    for (key, value) in [
+        ("reverb", s.reverb),
+        ("comp", s.compression),
+        ("low", s.low),
+        ("mid", s.mid),
+        ("high", s.high),
+    ] {
+        c.set("fx", key, value)?;
+    }
+    Ok(c.set("recordings", "gain_db", s.gain.clamp(0, MAX_GAIN))?)
+}
+
+/// O que a tela precisa saber ao abrir uma gravação.
+pub struct PlaybackView {
+    pub song: SongView,
+    pub singer: Option<String>,
+    pub started_at: String,
+    pub points: Option<i64>,
+    pub voice: VoiceSettings,
+    /// Ganho a mais (ou a menos) só deste cantor nesta música, em dB.
+    pub song_gain: i32,
+    pub voice_volume: f64,
+    /// O arquivo da música mudou depois da gravação: a voz pode estar fora do lugar.
+    pub music_changed: bool,
+}
+
+/// Uma gravação aberta, com a saída de som ligada.
+#[flutter_rust_bridge::frb(opaque)]
+pub struct Playback(Session);
+
+impl Playback {
+    pub fn open(json: String) -> Result<Playback, AppError> {
+        Session::open(Path::new(&json)).map(Playback)
+    }
+
+    pub fn view(&self) -> Result<PlaybackView, AppError> {
+        self.0.view()
+    }
+
+    /// Calcula a curva e os acertos; até lá os retratos vêm sem eles.
+    pub fn analyze(&self) {
+        self.0.analyze();
+    }
+
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn play(&self) {
+        self.0.play();
+    }
+
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn pause(&self) {
+        self.0.pause();
+    }
+
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn seek(&self, t: f64) {
+        self.0.seek(t);
+    }
+
+    /// Volumes de 0 a 1.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn set_volumes(&self, voice: f64, music: f64, vocal: f64) {
+        self.0.set_volumes(voice as f32, music as f32, vocal as f32);
+    }
+
+    /// Muda o som na hora; não guarda.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn set_voice(&self, settings: VoiceSettings, song_gain: i32) {
+        self.0.set_voice(settings, song_gain);
+    }
+
+    /// Guarda o ganho deste cantor nesta música.
+    pub fn save_song_gain(&self, song_gain: i32) -> Result<(), AppError> {
+        self.0.save_song_gain(song_gain)
+    }
+
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn frame(&self, before: f64, after: f64) -> Frame {
+        self.0.frame(before, after)
+    }
+
+    /// Grava num arquivo o que se ouve agora, e devolve o caminho. `suffix` diz no nome do arquivo o
+    /// que há nele. Ver [`busy_progress`] e [`cancel_busy`].
+    pub fn export(&self, with_music: bool, mp3: bool, suffix: String) -> Result<String, AppError> {
+        let path = self.0.export(with_music, mp3, &suffix)?;
+        Ok(path.to_string_lossy().into_owned())
+    }
+
+    pub fn close(&self) {
+        self.0.close();
+    }
+}
+
+pub(crate) fn export_folder() -> Result<PathBuf, AppError> {
+    let dir: Option<PathBuf> = data()?.config.get("export", "dir");
+    Ok(dir.unwrap_or_else(|| koq_store::songs::documents().join("Exportadas")))
+}
+
+/// Quanto já andou a mudança de tom ou a exportação (0 a 1); `None` = nada em andamento.
+#[flutter_rust_bridge::frb(sync)]
+pub fn busy_progress() -> Option<f64> {
+    tracks::progress()
+}
+
+#[flutter_rust_bridge::frb(sync)]
+pub fn cancel_busy() {
+    tracks::cancel();
+}
+
+/// Mostra o arquivo no Explorador do Windows.
+#[flutter_rust_bridge::frb(sync)]
+pub fn reveal_file(path: String) {
+    koq_platform::reveal(Path::new(&path));
+}

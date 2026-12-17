@@ -329,7 +329,7 @@ pub fn save<E: Into<StoreError>>(
 }
 
 /// Troca o que o Windows não aceita em nomes de arquivo.
-fn safe_name(text: &str) -> String {
+pub fn safe_name(text: &str) -> String {
     let clean: String = text
         .chars()
         .map(|c| match c {
