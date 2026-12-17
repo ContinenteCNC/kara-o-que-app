@@ -409,6 +409,11 @@ class TextsEn extends Texts {
   }
 
   @override
+  String toneValueOne(String tone) {
+    return '$tone semitone';
+  }
+
+  @override
   String get toneHint => 'Lower or higher; the score counts the same';
 
   @override

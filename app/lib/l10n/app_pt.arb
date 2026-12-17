@@ -197,6 +197,14 @@
       }
     }
   },
+  "toneValueOne": "{tone} semitom",
+  "@toneValueOne": {
+    "placeholders": {
+      "tone": {
+        "type": "String"
+      }
+    }
+  },
   "toneHint": "Mais grave ou mais agudo; a nota vale igual",
   "toneSlow": "Na primeira vez neste tom, leva cerca de um minuto para preparar",
   "toneNoTool": "Precisa do Ultimate Vocal Remover instalado",

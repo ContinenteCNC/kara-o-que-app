@@ -1,7 +1,7 @@
 //! Canta uma música sem interface, para comparar a nota ao vivo com a calculada depois.
 //!
 //! `KOQ_DATA=PASTA cargo run --release -p koq-api --example sing -- MUSICA.txt [--voice VOZ.flac]
-//! [--output NOME] [--seconds S] [--gain 0..1] [--record]`
+//! [--output NOME] [--seconds S] [--gain 0..1] [--tone N] [--record]`
 //!
 //! Com `--voice`, toca a voz gravada no lugar da música e ouve a própria saída: não precisa de microfone.
 
@@ -28,6 +28,9 @@ fn main() {
         "{} - {} | {:.1} s | {} -> {}",
         view.artist, view.title, view.seconds, view.microphone, view.output
     );
+    if let Some(tone) = number("--tone") {
+        stage.set_tone(tone as i32).expect("mudar o tom");
+    }
     stage.set_volumes(number("--gain").unwrap_or(1.0) as f32, 0.0);
     let record = args.iter().any(|a| a == "--record");
     stage.sing(record);

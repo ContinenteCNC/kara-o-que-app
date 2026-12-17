@@ -838,6 +838,12 @@ abstract class Texts {
   /// **'{tone} semitons'**
   String toneValue(String tone);
 
+  /// No description provided for @toneValueOne.
+  ///
+  /// In pt, this message translates to:
+  /// **'{tone} semitom'**
+  String toneValueOne(String tone);
+
   /// No description provided for @toneHint.
   ///
   /// In pt, this message translates to:

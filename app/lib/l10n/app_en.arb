@@ -124,6 +124,7 @@
   "tone": "Key",
   "toneOriginal": "Original",
   "toneValue": "{tone} semitones",
+  "toneValueOne": "{tone} semitone",
   "toneHint": "Lower or higher; the score counts the same",
   "toneSlow": "The first time in this key takes about a minute to prepare",
   "toneNoTool": "Needs Ultimate Vocal Remover installed",

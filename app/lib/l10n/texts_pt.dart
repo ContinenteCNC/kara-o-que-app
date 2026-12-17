@@ -409,6 +409,11 @@ class TextsPt extends Texts {
   }
 
   @override
+  String toneValueOne(String tone) {
+    return '$tone semitom';
+  }
+
+  @override
   String get toneHint => 'Mais grave ou mais agudo; a nota vale igual';
 
   @override

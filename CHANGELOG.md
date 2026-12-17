@@ -1,5 +1,19 @@
 # Histórico
 
+## 0.6.0 (2026-12-17)
+
+- Gravações: lista por cantor, ouvir com a curva da voz, volumes, efeitos e ganho (geral e por música), exportar em
+  MP3 ou WAV (só a voz ou com a música) e apagar.
+- Placar: recordes por música com os melhores de cada cantor, e histórico de todas as sessões.
+- Configurações: dispositivos, medidor e sensibilidade do microfone, calibração do atraso, voz e efeitos, volumes
+  ao abrir, gravações, pastas, idioma, tela cheia (F11) e cantores.
+- Tom de -6 a +6 semitons antes de cantar, lembrado por cantor e música (usa o `rubberband` do UVR).
+- Mesmo volume em todas as músicas (-18 LUFS), sem mudar os arquivos.
+- Dispositivos: avisa o que foi ligado e desligado. Se o microfone ou a saída cair no meio da música, ela para, volta
+  sozinha ao começo da frase quando o dispositivo voltar e não conta como pulo.
+- Português e inglês, escolhidos pelo idioma do Windows ou nas configurações.
+- Exemplo `listen` (`koq-api`): ouve e exporta uma gravação sem interface.
+
 ## 0.5.0 (2026-12-17)
 
 - Primeira interface, com o tema Palco: quem vai cantar, biblioteca com busca pela letra, antes de cantar, tela de

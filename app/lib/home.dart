@@ -526,7 +526,7 @@ class _Sidebar extends StatelessWidget {
           height: 48,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(
-            spacing: 12,
+            spacing: 10,
             children: [
               Icon(
                 section.icon,
@@ -539,7 +539,7 @@ class _Sidebar extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   style: inter(
-                    15,
+                    14,
                     weight: on ? FontWeight.w600 : FontWeight.w500,
                     color: on ? Palco.text : Palco.secondary,
                   ),

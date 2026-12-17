@@ -594,7 +594,7 @@ void main() {
     for (var i = 0; i < 2; i++) {
       await key(tester, LogicalKeyboardKey.enter);
     }
-    expect(find.text('+1 semitons'), findsOneWidget);
+    expect(find.text('+1 semitom'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.numpadAdd);
     expect(find.text('+2 semitons'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.enter);

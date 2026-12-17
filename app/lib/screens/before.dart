@@ -319,7 +319,14 @@ class _BeforeScreenState extends State<BeforeScreen> {
                     n <= (view.canChangeTone ? 6 : 0);
                     n++
                   )
-                    (n, n == 0 ? tr.toneOriginal : tr.toneValue(signed(n))),
+                    (
+                      n,
+                      n == 0
+                          ? tr.toneOriginal
+                          : n.abs() == 1
+                          ? tr.toneValueOne(signed(n))
+                          : tr.toneValue(signed(n)),
+                    ),
                 ],
                 value: open.tone,
                 onEnter: widget.onSing,

@@ -163,6 +163,7 @@ class _NumberRowState extends State<NumberRow> {
           children: [
             Expanded(
               child: Slider(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 value: value.toDouble(),
                 min: widget.min,
                 max: widget.max,

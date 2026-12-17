@@ -234,6 +234,8 @@ impl Running {
     pub fn view(&self) -> Result<SongView, AppError> {
         let o = &self.opened;
         let golden = lock(&o.view).live.scorer.golden().total;
+        // Antes de `data`: ela também consulta as configurações.
+        let can_change_tone = tracks::can_change_tone();
         let d = data()?;
         let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
         let incoming = o.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
@@ -252,7 +254,7 @@ impl Running {
             low: low + loaded_tone,
             high: high + loaded_tone,
             tone: tone.clamp(-tone::MAX, tone::MAX),
-            can_change_tone: tracks::can_change_tone(),
+            can_change_tone,
             golden,
             wave: o.wave.clone(),
             has_vocal: o.has_vocal,

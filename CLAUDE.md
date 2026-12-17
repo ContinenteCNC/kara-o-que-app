@@ -99,9 +99,24 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   6234, `koq score` 6220) e 5280 (5312 e 5293). Usar `KOQ_DATA` numa pasta temporária.
 - `mic.delay_ms` é o atraso TOTAL, como no 1.x: descontamos o que o Windows informa e o resto vira `hardware_s`.
 - A caixa da nota tem 1,5 semitom de altura = tolerância de ±0,75: curva dentro da caixa é acerto.
-- `StageScale` desenha tudo num palco de 1280x760 e amplia para a janela. Textos em português ficam nas telas; o
-  inglês é da etapa 5.
+- `StageScale` desenha tudo num palco de 1280x760 e amplia para a janela.
+- Textos em `app/lib/l10n/app_pt.arb` e `app_en.arb` (sempre nos dois), usados como `tr.chave` (`texts.dart`);
+  `flutter gen-l10n` refaz os `texts*.dart`. Nada de texto visível direto nas telas.
 - Erros do Rust: `AppError { problem, detail }`. Enum com dados exigiria o pacote freezed.
 - Testes da interface usam `RustLib.initMock` e carregam as fontes de verdade (sem elas nada cabe). Depois de mexer
   em `crates/koq-api/src/api`, rodar `flutter_rust_bridge_codegen generate` em `app/`.
 - Fontes Sora e Inter em `app/assets/fonts`, com a licença OFL ao lado (`.md`, porque `.txt` é proibido aqui).
+
+## Paridade (etapa 5): decisões e medidas (2026-12-17)
+- Gravações: `koq-audio/playback.rs` (só saída; o mesmo `Mixer` toca e exporta) e `koq-api/playback.rs`. Efeitos e ganho
+  só ao ouvir, nunca no FLAC, como no 1.x. O original nunca é exportado.
+- Tom: `rubberband.exe` do UVR chamado por fora (a biblioteca é GPL). Cache em `cache/tone` (2 GB), separado do 1.x.
+  Medido em 198 s de música: 42 s para preparar, 0 ms de atraso na voz original.
+- Volume igual: LUFS do instrumental no tom original, -18 LUFS, +10/-24 dB. Mesma medida do Python (-9,50).
+- `data()` é uma trava simples: chamar outra função que a usa com ela na mão congela o programa (aconteceu com
+  `can_change_tone` dentro de `view`). `examples/listen.rs` passa por esse caminho com dados de verdade.
+- Dispositivos: `koq-platform/devices.rs` lê a lista do Windows 2 vezes por segundo e soma 1 em `devices_revision`.
+  `Stage.reconnect` reabre os MESMOS aparelhos e exige a mesma taxa. Só testado sem desligar nada de verdade.
+- Tela cheia por Win32 (`koq-platform/window.rs`), sem plugin: plugin do Flutter no Windows exige o Modo Desenvolvedor.
+- Enums e structs privados do Rust com nome igual ao de um da API confundem o gerador da ponte; `Switch` e `on` também
+  colidem com o Dart.
