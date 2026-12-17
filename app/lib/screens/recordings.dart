@@ -55,7 +55,7 @@ class RecordingsScreen extends StatefulWidget {
     required this.onBack,
   });
 
-  /// Cantor da vez: a lista abre nele.
+  /// Cantor da vez: a lista abre nele (ninguém ainda = todos).
   final String? singer;
   final void Function(String json) onOpen;
   final VoidCallback onBack;
@@ -71,7 +71,9 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
 
   List<RecordingCard>? _all;
   Object? _error;
-  late SingerFilter _filter = _lastFilter ?? OneSinger(widget.singer);
+  late SingerFilter _filter =
+      _lastFilter ??
+      (widget.singer == null ? const Everyone() : OneSinger(widget.singer));
   int _selected = 0;
 
   List<RecordingCard> get _shown => [

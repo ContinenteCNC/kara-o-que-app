@@ -124,6 +124,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (mic != null) unawaited(mic.close().whenComplete(mic.dispose));
   }
 
+  double _micLevel() => _mic?.levelDb() ?? -120;
+
   /// O microfone só fica aberto nas categorias que o usam.
   Future<void> _openMic() async {
     final id = ++_micId;
@@ -424,7 +426,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       s.microphone,
     ),
     _device(Choice.output, tr.output, _devices!.outputs, s.output),
-    _MicLevel(_mic, gate: s.gateDb, error: _micError),
+    _MicLevel(_micLevel, gate: s.gateDb, error: _micError),
     _delay(s),
     _calibration(),
     SwitchRow(
@@ -436,7 +438,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   ];
 
   List<Widget> _microphone(SettingsView s) => [
-    _MicLevel(_mic, gate: s.gateDb, error: _micError),
+    _MicLevel(_micLevel, gate: s.gateDb, error: _micError),
     NumberRow(
       tr.sensitivity,
       hint: tr.sensitivityHint,
@@ -601,9 +603,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
 /// Volume do microfone agora, com a marca do mínimo para haver voz.
 class _MicLevel extends StatefulWidget {
-  const _MicLevel(this.mic, {required this.gate, required this.error});
+  const _MicLevel(this.level, {required this.gate, required this.error});
 
-  final MicTest? mic;
+  /// Volume agora (dB). Uma função, porque o microfone pode ser reaberto entre dois quadros.
+  final double Function() level;
   final double gate;
   final Object? error;
 
@@ -620,7 +623,7 @@ class _MicLevelState extends State<_MicLevel> {
   void initState() {
     super.initState();
     _timer = Timer.periodic(const Duration(milliseconds: 50), (_) {
-      final db = widget.mic?.levelDb() ?? -120;
+      final db = widget.level();
       if (db != _db) setState(() => _db = db);
     });
   }
