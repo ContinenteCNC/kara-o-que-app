@@ -30,6 +30,8 @@ const TAIL: Duration = Duration::from_millis(250);
 const MAX_GUESS: f64 = 0.1;
 /// Taxa máxima das gravações, como no 1.x.
 const MAX_RATE: u32 = 48_000;
+/// Volta automática: quanto antes da frase (s), como nos pulos do cantor.
+const LEAD: f64 = 1.5;
 const WAVE_BARS: usize = 400;
 /// Bytes por amostra de um FLAC de voz, para prever o espaço.
 const FLAC_BYTES: f64 = 1.1;
@@ -60,6 +62,10 @@ enum Order {
     Save {
         ranked: bool,
         reply: Sender<Result<u32, AppError>>,
+    },
+    /// Reabre os mesmos dispositivos depois que um deles foi desligado.
+    Reconnect {
+        reply: Sender<Result<(), AppError>>,
     },
     Discard {
         reply: Sender<()>,
@@ -93,7 +99,7 @@ struct Opened {
     rate: u32,
     /// Tom em que a música está carregada, em semitons.
     tone: AtomicI32,
-    sound: Arc<OutputShared>,
+    sound: Mutex<(Arc<OutputShared>, [f32; 2])>,
     view: Mutex<View>,
 }
 
@@ -192,13 +198,23 @@ impl Running {
     }
 
     pub fn set_volumes(&self, music: f32, vocal: f32) {
-        self.opened.sound.set_volumes(music, vocal);
+        let mut s = lock(&self.opened.sound);
+        s.1 = [music, vocal];
+        s.0.set_volumes(music, vocal);
     }
 
     pub fn save(&self, ranked: bool) -> Result<u32, AppError> {
         let (reply, answer) = channel();
         self.send(Order::Save { ranked, reply });
         let stopped = |_| Problem::Storage.with("o canto já foi fechado");
+        answer.recv().map_err(stopped)?
+    }
+
+    /// Depois de `lost`: volta ao começo da frase, em pausa, sem contar como pulo.
+    pub fn reconnect(&self) -> Result<(), AppError> {
+        let (reply, answer) = channel();
+        self.send(Order::Reconnect { reply });
+        let stopped = |_| Problem::AudioDevice.with("o canto já foi fechado");
         answer.recv().map_err(stopped)?
     }
 
@@ -340,6 +356,7 @@ impl Running {
         };
         let places = places.into_iter().enumerate().map(|(i, p)| Place {
             name: p.user_name,
+            tone: p.transpose as i32,
             points: p.score,
             now: now == Some(i),
         });
@@ -466,7 +483,8 @@ fn start(
         volumes.1 = 0.0;
     }
     let sound = engine.control.output.clone();
-    sound.set_volumes(volumes.0 as f32, volumes.1 as f32);
+    let start_volumes = [volumes.0 as f32, volumes.1 as f32];
+    sound.set_volumes(start_volumes[0], start_volumes[1]);
     let view = View {
         live: Live::new(&song, settings, engine.in_rate, rate),
         heard: (Instant::now(), 0.0, false),
@@ -485,22 +503,25 @@ fn start(
         fallback,
         rate,
         tone: AtomicI32::new(0),
-        sound,
+        sound: Mutex::new((sound, start_volumes)),
         view: Mutex::new(view),
         txt,
         song,
         files,
         singer,
     });
-    engine.control.send(Command::Load(Playing {
+    let playing = Playing {
         instrumental,
         vocal,
         looped: false,
-    }));
+    };
+    engine.control.send(Command::Load(playing.clone()));
     let thread = Thread {
         opened: opened.clone(),
         engine,
         worker,
+        playing,
+        loopback: options.loopback,
         frames,
         delay_ms: if options.loopback { 0.0 } else { delay_ms },
         latency_ms: 0.0,
@@ -530,6 +551,8 @@ struct Thread {
     opened: Arc<Opened>,
     engine: Engine,
     worker: MicWorker,
+    playing: Playing,
+    loopback: bool,
     frames: u64,
     /// Atraso total do microfone, como no 1.x.
     delay_ms: f64,
@@ -580,6 +603,9 @@ impl Thread {
                 let result = self.save(ranked);
                 let _ = reply.send(result);
             }
+            Order::Reconnect { reply } => {
+                let _ = reply.send(self.reconnect());
+            }
             Order::Discard { reply } => {
                 self.tell(Command::Pause);
                 self.drop_take();
@@ -595,11 +621,53 @@ impl Thread {
         let (mic, out) = (self.engine.in_rate, self.engine.out_rate);
         lock(&o.view).live = Live::new(&song, self.settings, mic, out);
         o.tone.store(tone, Relaxed);
-        self.tell(Command::Load(Playing {
-            instrumental: loaded.music,
-            vocal: loaded.vocal,
-            looped: false,
-        }));
+        self.playing.instrumental = loaded.music;
+        self.playing.vocal = loaded.vocal;
+        self.tell(Command::Load(self.playing.clone()));
+    }
+
+    fn reconnect(&mut self) -> Result<(), AppError> {
+        let o = self.opened.clone();
+        let same = engine::Options {
+            input: Some(o.microphone.clone()),
+            output: Some(o.output.clone()),
+            loopback: self.loopback,
+            output_buffer: None,
+        };
+        let (mut engine, mut worker) = engine::open(&same).map_err(|e| match e {
+            AudioError::NoInput(_) => Problem::NoMicrophone.into(),
+            AudioError::NoOutput(_) => Problem::NoOutput.into(),
+            e => Problem::AudioDevice.with(format!("{e:?}")),
+        })?;
+        if (engine.in_rate, engine.out_rate) != (self.engine.in_rate, self.engine.out_rate) {
+            return Err(Problem::AudioDevice.with("a taxa de amostragem mudou"));
+        }
+        worker.hardware_s = self.worker.hardware_s;
+        {
+            let mut s = lock(&o.sound);
+            s.0 = engine.control.output.clone();
+            s.0.set_volumes(s.1[0], s.1[1]);
+        }
+        let mut v = lock(&o.view);
+        // Volta um pouco antes da frase em que parou, para dar tempo de entrar.
+        let started = |l: &&Range<usize>| o.song.notes[l.start].start <= v.heard.1;
+        let line = o.song.lines.iter().rev().find(started);
+        let t = line.map_or(0.0, |l| (o.song.notes[l.start].start - LEAD).max(0.0));
+        if self.take.is_some() {
+            v.live.resume(t);
+        }
+        if let Some(r) = self.take.as_mut().and_then(|t| t.recorder.as_mut()) {
+            r.reopened();
+        }
+        v.heard = (Instant::now(), t, false);
+        v.lost = false;
+        drop(v);
+        engine.control.send(Command::Load(self.playing.clone()));
+        engine
+            .control
+            .send(Command::Seek((t * f64::from(engine.out_rate)) as u64));
+        (self.engine, self.worker) = (engine, worker);
+        Ok(())
     }
 
     fn sing(&mut self, record: bool) {
@@ -662,16 +730,24 @@ impl Thread {
         let next = self.engine.control.output.position();
         let lost = self.engine.timing.broken();
         let mut v = lock(&opened.view);
+        if lost && v.lost {
+            return;
+        }
         if failed {
             v.recording = false;
             v.record_failed = true;
         }
         let waiting = v.live.waiting();
         // Parada: o ponto em que a música vai continuar.
-        let at = heard.unwrap_or(next as f64).min(self.frames as f64);
+        let end = if lost { next } else { self.frames };
+        let at = heard.unwrap_or(next as f64).min(end as f64);
         let at = if waiting { 0.0 } else { at };
         let rate = f64::from(self.engine.out_rate);
-        v.heard = (Instant::now(), at / rate, heard.is_some() && !waiting);
+        v.heard = (
+            Instant::now(),
+            at / rate,
+            heard.is_some() && !waiting && !lost,
+        );
         v.ended = self.take.is_some() && !waiting && next >= self.frames && heard.is_none();
         let just_lost = lost && !v.lost;
         v.lost = lost;

@@ -1,9 +1,11 @@
 //! O que muda por sistema fica aqui, atrás de traits ou de funções com versão para cada um.
 
 mod devices;
+mod window;
 
 pub use devices::devices_revision;
 use std::path::{Path, PathBuf};
+pub use window::set_full_screen;
 
 /// Pede ao Windows a prioridade "Pro Audio" (MMCSS) para a thread atual, até ela terminar. O cpal não
 /// pede nada por padrão, e com a feature `realtime` pede só a classe "Audio".

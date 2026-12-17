@@ -88,6 +88,11 @@ impl Recorder {
         Ok(())
     }
 
+    /// O microfone foi reaberto: a contagem dele recomeça.
+    pub fn reopened(&mut self) {
+        self.next = None;
+    }
+
     /// Fecha o WAV e devolve a voz no tempo da música: `frames` amostras, `scale` por amostra da
     /// saída (para gravar a 48 kHz com a placa a 192 kHz). Trecho recantado: vale a
     /// última vez; trecho não cantado: silêncio.

@@ -89,6 +89,8 @@ pub struct Frame {
 
 pub struct Place {
     pub name: String,
+    /// Semitons.
+    pub tone: i32,
     pub points: i64,
     /// É a nota que acabou de sair.
     pub now: bool,
@@ -136,6 +138,11 @@ impl Stage {
     /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
     pub fn set_tone(&self, tone: i32) -> Result<(), AppError> {
         self.0.set_tone(tone)
+    }
+
+    /// Reabre os mesmos dispositivos depois de `lost`. Volta ao começo da frase, em pausa.
+    pub fn reconnect(&self) -> Result<(), AppError> {
+        self.0.reconnect()
     }
 
     /// Este tom já está preparado e abre na hora.

@@ -49,6 +49,10 @@ Future<Devices> devices() => RustLib.instance.api.crateApiSettingsDevices();
 BigInt devicesRevision() =>
     RustLib.instance.api.crateApiSettingsDevicesRevision();
 
+/// Tela cheia ou janela.
+Future<void> setFullScreen({required bool on_}) =>
+    RustLib.instance.api.crateApiSettingsSetFullScreen(on_: on_);
+
 /// Usa o valor medido como compensação de atraso.
 Future<void> useCalibration({required double ms}) =>
     RustLib.instance.api.crateApiSettingsUseCalibration(ms: ms);

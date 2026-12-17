@@ -274,6 +274,11 @@ pub fn devices_revision() -> u64 {
     koq_platform::devices_revision()
 }
 
+/// Tela cheia ou janela.
+pub fn set_full_screen(on: bool) {
+    koq_platform::set_full_screen(on);
+}
+
 pub struct Calibration {
     /// Ida e volta (ms): o valor para a compensação de atraso.
     pub ms: f64,

@@ -28,6 +28,9 @@ abstract class Stage implements RustOpaqueInterface {
 
   void play();
 
+  /// Reabre os mesmos dispositivos depois de `lost`. Volta ao começo da frase, em pausa.
+  Future<void> reconnect();
+
   /// Guarda a sessão e a gravação, se houver. Devolve quantas gravações antigas saíram.
   Future<int> save({required bool ranked});
 
@@ -302,15 +305,24 @@ class Outcome {
 
 class Place {
   final String name;
+
+  /// Semitons.
+  final int tone;
   final PlatformInt64 points;
 
   /// É a nota que acabou de sair.
   final bool now;
 
-  const Place({required this.name, required this.points, required this.now});
+  const Place({
+    required this.name,
+    required this.tone,
+    required this.points,
+    required this.now,
+  });
 
   @override
-  int get hashCode => name.hashCode ^ points.hashCode ^ now.hashCode;
+  int get hashCode =>
+      name.hashCode ^ tone.hashCode ^ points.hashCode ^ now.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -318,6 +330,7 @@ class Place {
       other is Place &&
           runtimeType == other.runtimeType &&
           name == other.name &&
+          tone == other.tone &&
           points == other.points &&
           now == other.now;
 }

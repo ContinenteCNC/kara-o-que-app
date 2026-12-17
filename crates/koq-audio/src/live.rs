@@ -158,6 +158,16 @@ impl Live {
         self.deviation = (0.0, 0);
     }
 
+    /// Um dispositivo caiu e voltou, e a música continua de `t`: não conta como pulo, e o que já foi
+    /// cantado não é refeito.
+    pub fn resume(&mut self, t: f64) {
+        self.scorer.resume(t);
+        self.points.retain(|p| p.t < t);
+        self.last = None;
+        self.next_index = None;
+        self.window.iter_mut().for_each(|s| *s = 0.0);
+    }
+
     /// Recomeçou e ainda não chegou voz do começo da música.
     pub fn waiting(&self) -> bool {
         self.restarting
