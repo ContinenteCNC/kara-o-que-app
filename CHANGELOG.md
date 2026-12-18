@@ -1,5 +1,20 @@
 # Histórico
 
+## 0.7.3 (2026-12-18)
+
+- A gravação vem ligada por padrão numa instalação nova (Configurações > Começo da música muda; quem já escolheu
+  continua com a sua escolha).
+
+## 0.7.2 (2026-12-18)
+
+- Só conta como pulo o que o cantor pediu (setas, barra). Antes, um buraco de mais de 0,25 s no microfone também
+  contava, e a música saía do placar sem o cantor ter pulado nada (aconteceu com a Q-22).
+
+## 0.7.1 (2026-12-17)
+
+- `travadas.log` anota também o que atrasa o ponto da música na tela sem parar os quadros: leitura atrasada, análise
+  lenta, música tocando sem ponto ouvido e o instante de cada falha do microfone.
+
 ## 0.7.0 (2026-12-17)
 
 - Adicionar músicas (Biblioteca, Ctrl+N): abre o USDB e a pasta de entrada (`Para baixar`, dentro da primeira pasta de

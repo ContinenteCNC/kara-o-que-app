@@ -90,6 +90,32 @@ struct View {
     lost: bool,
     recording: bool,
     record_failed: bool,
+    /// O que atrasou o ponto da música na tela: para `travadas.log`.
+    trace: Trace,
+    /// Pulos pedidos pelo cantor nesta tentativa. Áudio perdido no microfone não conta.
+    seeks: u32,
+}
+
+/// Registro dos atrasos do ponto da música, que a contagem de quadros da tela não vê.
+#[derive(Default)]
+struct Trace {
+    events: Vec<String>,
+    /// Última leitura (fim do `poll`) e falhas do microfone já vistas.
+    last_poll: Option<Instant>,
+    mic_faults: u64,
+    /// Desde quando a música toca sem ponto ouvido.
+    lost_since: Option<Instant>,
+    last_next: u64,
+}
+
+impl Trace {
+    const KEEP: usize = 60;
+
+    fn add(&mut self, t: f64, what: &str, ms: f64) {
+        if self.events.len() < Self::KEEP {
+            self.events.push(format!("{t:.1}s {what} {ms:.0}ms"));
+        }
+    }
 }
 
 /// O que não muda enquanto a música está aberta.
@@ -292,8 +318,9 @@ impl Running {
         let stalls = lock(&self.stalls);
         let shown = stalls.iter().take(50);
         let shown: Vec<String> = shown.map(|(t, ms)| format!("{t:.1}s={ms:.0}ms")).collect();
+        let trace = lock(&self.opened.view).trace.events.join(" ");
         let line = format!(
-            "{} {} | tela: {} [{}] | falhas: saída {}, microfone {} | pico {:.0} dB, {} estouradas\n",
+            "{} {} | tela: {} [{}] | falhas: saída {}, microfone {} | pico {:.0} dB, {} estouradas | ponto: [{trace}]\n",
             self.started,
             self.opened.tag("TITLE"),
             stalls.len(),
@@ -348,7 +375,7 @@ impl Running {
             has_vocal: o.has_vocal,
             music_volume: o.volumes.0,
             vocal_volume: o.volumes.1,
-            record: d.config.get("start", "record").unwrap_or(false),
+            record: d.config.get("start", "record").unwrap_or(true),
             best: best.flatten(),
             microphone: o.microphone.clone(),
             output: o.output.clone(),
@@ -390,7 +417,7 @@ impl Running {
             record_failed: v.record_failed,
             points: scorer.score().points,
             golden: scorer.golden().hit,
-            jumps: v.live.jumps(),
+            jumps: v.seeks,
             level_db: v.live.level_db(),
             cmin: v.live.heard().0,
             hz: v.live.heard().1,
@@ -419,7 +446,7 @@ impl Running {
         let (score, golden) = (v.live.scorer.score(), v.live.scorer.golden());
         let completed = o.completed(&v);
         let points = i64::from(score.points);
-        let counts = completed && v.live.jumps() == 0 && previous_best.is_none_or(|b| points > b);
+        let counts = completed && v.seeks == 0 && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
             places.retain(|p| p.user_name != user_name);
@@ -458,7 +485,7 @@ impl Running {
             precision: score.precision,
             coverage: score.coverage,
             completed,
-            jumps: v.live.jumps(),
+            jumps: v.seeks,
             practice: score.coverage < PRACTICE_COVERAGE,
             golden: golden.hit,
             golden_total: golden.total,
@@ -595,6 +622,8 @@ fn start(
         lost: false,
         recording: false,
         record_failed: false,
+        trace: Trace::default(),
+        seeks: 0,
     };
     let opened = Arc::new(Opened {
         seconds: frames as f64 / f64::from(rate),
@@ -712,6 +741,7 @@ impl Thread {
             Order::Play => self.tell(Command::Play),
             Order::Pause => self.tell(Command::Pause),
             Order::Seek(t) => {
+                lock(&self.opened.view).seeks += 1;
                 let frame = (t.max(0.0) * f64::from(self.engine.out_rate)) as u64;
                 self.tell(Command::Seek(frame.min(self.frames)));
             }
@@ -817,6 +847,7 @@ impl Thread {
         };
         let mut v = lock(&self.opened.view);
         v.live.restart();
+        v.seeks = 0;
         v.ended = false;
         v.recording = recorder.is_some();
         v.record_failed = record && recorder.is_none();
@@ -843,6 +874,7 @@ impl Thread {
         let opened = &*self.opened;
         let mut recorder = self.take.as_mut().and_then(|t| t.recorder.as_mut());
         let mut failed = false;
+        let began = Instant::now();
         self.worker.poll(&mut |b| {
             // O disco fica fora da trava: a interface não espera por ele.
             let keep = lock(&opened.view).live.feed(&b);
@@ -853,10 +885,46 @@ impl Thread {
         if failed && let Some(t) = &mut self.take {
             t.recorder = None;
         }
+        let analysis = began.elapsed();
         let heard = self.worker.heard(self.engine.now_s());
         let next = self.engine.control.output.position();
         let lost = self.engine.timing.broken();
+        let faults = &self.engine.control.faults;
+        let mic_faults = faults.count(Fault::MicDeviceGap) + faults.count(Fault::MicOverrun);
         let mut v = lock(&opened.view);
+        {
+            let rate = f64::from(self.engine.out_rate);
+            let t = heard.unwrap_or(next as f64) / rate;
+            let tr = &mut v.trace;
+            let ms = |d: Duration| d.as_secs_f64() * 1000.0;
+            if let Some(last) = tr.last_poll
+                && heard.is_some()
+                && last.elapsed() > Duration::from_millis(100)
+            {
+                let gap = ms(last.elapsed());
+                tr.add(t, "leitura", gap);
+            }
+            if heard.is_some() && analysis > Duration::from_millis(50) {
+                tr.add(t, "analise", ms(analysis));
+            }
+            if mic_faults > tr.mic_faults {
+                let what = format!("mic+{}", mic_faults - tr.mic_faults);
+                tr.add(t, &what, 0.0);
+                tr.mic_faults = mic_faults;
+            }
+            // A saída anda: a música toca.
+            let playing = next != tr.last_next;
+            tr.last_next = next;
+            match (heard.is_none() && playing, tr.lost_since) {
+                (true, None) => tr.lost_since = Some(Instant::now()),
+                (false, Some(since)) => {
+                    tr.add(t, "sem-ponto", ms(since.elapsed()));
+                    tr.lost_since = None;
+                }
+                _ => {}
+            }
+            tr.last_poll = Some(Instant::now());
+        }
         if lost && v.lost {
             return;
         }
@@ -912,7 +980,7 @@ impl Thread {
         let o = &*self.opened;
         let (score, completed, jumps) = {
             let v = lock(&o.view);
-            (v.live.scorer.score(), o.completed(&v), v.live.jumps())
+            (v.live.scorer.score(), o.completed(&v), v.seeks)
         };
         if score.coverage <= 0.0 && take.recorder.is_none() {
             return Ok(0);

@@ -63,7 +63,7 @@ impl Toggle {
     fn key(self) -> (&'static str, &'static str, bool) {
         match self {
             Self::AnyOctave => ("score", "fold_octave", true),
-            Self::Record => ("start", "record", false),
+            Self::Record => ("start", "record", true),
             Self::SameVolume => ("audio", "same_volume", true),
             Self::FullScreen => ("ui", "fullscreen", false),
             Self::ShowOriginal => ("start", "show_orig", true),
