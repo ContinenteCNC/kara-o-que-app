@@ -10,8 +10,27 @@ final texts = ValueNotifier<Texts>(lookupTexts(const Locale('pt')));
 /// Atalho: `tr.save`.
 Texts get tr => texts.value;
 
-/// `null` = o idioma do sistema; o que não for português mostra inglês.
+/// Os idiomas da tela, com o nome em cada um. A ordem é a da lista em Configurações.
+const languages = [
+  ('pt', 'Português'),
+  ('en', 'English'),
+  ('es', 'Español'),
+  ('fr', 'Français'),
+  ('de', 'Deutsch'),
+  ('it', 'Italiano'),
+  ('nl', 'Nederlands'),
+  ('pl', 'Polski'),
+  ('ru', 'Русский'),
+  ('uk', 'Українська'),
+];
+
+/// O idioma que temos para um código ("pt_BR", "de-AT"...); o que não temos mostra inglês.
+String languageOf(String code) {
+  final short = code.toLowerCase().split(RegExp('[-_.]')).first;
+  return languages.any((l) => l.$1 == short) ? short : 'en';
+}
+
+/// `null` = o idioma do sistema.
 void setLanguage(String? code) {
-  final wanted = (code ?? Platform.localeName).toLowerCase();
-  texts.value = lookupTexts(Locale(wanted.startsWith('pt') ? 'pt' : 'en'));
+  texts.value = lookupTexts(Locale(languageOf(code ?? Platform.localeName)));
 }

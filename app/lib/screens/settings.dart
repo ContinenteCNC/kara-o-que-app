@@ -651,20 +651,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   ];
 
   List<Widget> _look(SettingsView s) {
-    // Só há dois idiomas: um guardado pelo 1.x que não temos aparece como inglês.
     final language = switch (s.language) {
       null => null,
-      final l when l.startsWith('pt') => 'pt',
-      _ => 'en',
+      final l => languageOf(l),
     };
     return [
       ChoiceRow<String?>(
         tr.language,
-        options: [
-          (null, tr.systemLanguage),
-          const ('pt', 'Português'),
-          const ('en', 'English'),
-        ],
+        options: [(null, tr.systemLanguage), ...languages],
         value: language,
         onChanged: (v) async {
           await _choice(Choice.language, v);

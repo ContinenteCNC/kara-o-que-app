@@ -891,8 +891,8 @@ void main() {
     expect(find.text('Ana'), findsNothing);
   });
 
-  testWidgets('tudo cabe na tela nos dois idiomas', (tester) async {
-    for (final language in ['pt', 'en']) {
+  testWidgets('tudo cabe na tela em todos os idiomas', (tester) async {
+    for (final (language, _) in languages) {
       setLanguage(language);
       await start(tester);
       for (final digit in [
@@ -911,7 +911,14 @@ void main() {
       await key(tester, LogicalKeyboardKey.arrowDown);
       await tester.pumpWidget(const SizedBox());
     }
+    setLanguage('en');
     expect(points(8940), '8,940');
+    setLanguage('de');
+    expect(points(8940), '8.940');
+    expect(languageOf('pt_BR'), 'pt');
+    expect(languageOf('uk-UA'), 'uk');
+    expect(languageOf('ja_JP'), 'en');
+    setLanguage('pt');
   });
 
   testWidgets('avisa o microfone ligado agora', (tester) async {

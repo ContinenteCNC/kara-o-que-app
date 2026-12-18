@@ -1,0 +1,1468 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'texts.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Dutch Flemish (`nl`).
+class TextsNl extends Texts {
+  TextsNl([String locale = 'nl']) : super(locale);
+
+  @override
+  String get sectionSing => 'Zingen';
+
+  @override
+  String get sectionLibrary => 'Bibliotheek';
+
+  @override
+  String get sectionRecordings => 'Opnames';
+
+  @override
+  String get sectionScores => 'Scores';
+
+  @override
+  String get sectionSettings => 'Instellingen';
+
+  @override
+  String get currentSinger => 'Huidige zanger';
+
+  @override
+  String removedOld(String count) {
+    return 'Om binnen de limiet te blijven, heb ik de oudste opnames verwijderd: $count.';
+  }
+
+  @override
+  String get sessionSaved => 'Sessie opgeslagen.';
+
+  @override
+  String get space => 'Spatie';
+
+  @override
+  String get keyChoose => 'kiezen';
+
+  @override
+  String get keySinger => 'zanger';
+
+  @override
+  String get keyListen => 'luisteren';
+
+  @override
+  String get keyListenRecording => 'opname beluisteren';
+
+  @override
+  String get keyDelete => 'verwijderen';
+
+  @override
+  String get keyRemove => 'weghalen';
+
+  @override
+  String get keyBack => 'terug';
+
+  @override
+  String get keyRecords => 'records';
+
+  @override
+  String get keyHistory => 'geschiedenis';
+
+  @override
+  String get keyPause => 'pauze';
+
+  @override
+  String get keyLine => 'regel';
+
+  @override
+  String get keyYourVoice => 'jouw stem';
+
+  @override
+  String get keyMusic => 'muziek';
+
+  @override
+  String get keyOriginal => 'originele stem';
+
+  @override
+  String get keyEffects => 'effecten';
+
+  @override
+  String get keyAdjust => 'instellen';
+
+  @override
+  String get keyExport => 'exporteren';
+
+  @override
+  String get keyCategory => 'categorie';
+
+  @override
+  String get keyCategories => 'categorieën';
+
+  @override
+  String get keySetting => 'instelling';
+
+  @override
+  String get keySettings => 'instellingen';
+
+  @override
+  String get keyCalibrate => 'kalibreren';
+
+  @override
+  String get keyNextField => 'volgend veld';
+
+  @override
+  String get keyRecord => 'opnemen';
+
+  @override
+  String get keySing => 'zingen';
+
+  @override
+  String get keyTone => 'toonsoort';
+
+  @override
+  String get keyChangeSong => 'ander nummer';
+
+  @override
+  String get keyOpen => 'openen';
+
+  @override
+  String get keySearch => 'zoeken';
+
+  @override
+  String get keySave => 'opslaan';
+
+  @override
+  String get keySaveOff => 'buiten het scorebord opslaan';
+
+  @override
+  String get keyDiscard => 'weggooien';
+
+  @override
+  String get keySingAgain => 'opnieuw zingen';
+
+  @override
+  String get keyToLibrary => 'terug naar de Bibliotheek';
+
+  @override
+  String get keySaveAndBack => 'opslaan en terug';
+
+  @override
+  String get keyLouder => 'harder';
+
+  @override
+  String get keyStop => 'stoppen';
+
+  @override
+  String get keyChooseSinger => 'zanger kiezen';
+
+  @override
+  String get keyContinue => 'doorgaan';
+
+  @override
+  String get keyNewSinger => 'nieuwe zanger';
+
+  @override
+  String get keySections => 'onderdelen';
+
+  @override
+  String get music => 'Muziek';
+
+  @override
+  String get originalVoice => 'Originele stem';
+
+  @override
+  String get yourVoice => 'Jouw stem';
+
+  @override
+  String get muted => 'gedempt';
+
+  @override
+  String get pause => 'Pauze';
+
+  @override
+  String get goOn => 'Doorgaan';
+
+  @override
+  String get cancel => 'Annuleren';
+
+  @override
+  String get back => 'Terug';
+
+  @override
+  String get close => 'Sluiten';
+
+  @override
+  String get tryAgain => 'Opnieuw proberen';
+
+  @override
+  String get delete => 'Verwijderen';
+
+  @override
+  String get remove => 'Weghalen';
+
+  @override
+  String get change => 'Wijzigen';
+
+  @override
+  String get choose => 'Kiezen';
+
+  @override
+  String get start => 'Beginnen';
+
+  @override
+  String get repeat => 'Herhalen';
+
+  @override
+  String get everyone => 'Iedereen';
+
+  @override
+  String get noSinger => 'Zonder zanger';
+
+  @override
+  String toneShort(String tone) {
+    return 'toonsoort $tone';
+  }
+
+  @override
+  String get audioIsBack =>
+      'Het geluid is terug. Druk op Spatie om door te gaan.';
+
+  @override
+  String get micLevel => 'Microfoonniveau';
+
+  @override
+  String get step1 => 'Wie zingt';
+
+  @override
+  String get step2 => 'Nummer';
+
+  @override
+  String get step3 => 'Voor het zingen';
+
+  @override
+  String get errUnknown => 'Er ging iets mis';
+
+  @override
+  String get errNoMic => 'Geen microfoon gevonden';
+
+  @override
+  String get errNoMicDo => 'Sluit een microfoon aan en probeer het opnieuw.';
+
+  @override
+  String get errNoOutput => 'Geen geluidsuitgang gevonden';
+
+  @override
+  String get errNoOutputDo =>
+      'Sluit een koptelefoon of luidsprekers aan en probeer het opnieuw.';
+
+  @override
+  String get errAudio => 'De microfoon of de geluidsuitgang ging niet open';
+
+  @override
+  String errAudioDo(String detail) {
+    return 'Sluit andere programma\'s die het geluid misschien gebruiken en probeer het opnieuw. ($detail)';
+  }
+
+  @override
+  String get errSong => 'Het bestand van dit nummer kon niet gelezen worden';
+
+  @override
+  String get errSongDo =>
+      'De .txt gaat niet open of is niet in UltraStar-formaat.';
+
+  @override
+  String errSongLine(String line) {
+    return 'Er zit een fout op regel $line van de .txt.';
+  }
+
+  @override
+  String get errMusicMissing =>
+      'Het geluid van dit nummer staat niet in de map';
+
+  @override
+  String get errMusicMissingDo =>
+      'De .txt wijst naar een bestand dat er niet naast staat.';
+
+  @override
+  String get errMusic => 'Het geluid van dit nummer kon niet geopend worden';
+
+  @override
+  String errMusicDo(String detail) {
+    return 'Het bestand is misschien beschadigd of in een onbekend formaat. ($detail)';
+  }
+
+  @override
+  String get errName => 'De naam ontbreekt';
+
+  @override
+  String get errNameDo => 'Typ een naam voor de zanger.';
+
+  @override
+  String get errNewer => 'Je gegevens komen uit een nieuwere versie';
+
+  @override
+  String get errNewerDo => 'Werk Kara-o-que? bij om ze te openen.';
+
+  @override
+  String get errStorage =>
+      'De gegevens konden niet opgeslagen of gelezen worden';
+
+  @override
+  String errStorageDo(String detail) {
+    return 'Controleer de vrije schijfruimte. ($detail)';
+  }
+
+  @override
+  String get errTool => 'Voor een andere toonsoort is UVR nodig';
+
+  @override
+  String get errToolDo =>
+      'Installeer Ultimate Vocal Remover op deze computer, of zing in de originele toonsoort.';
+
+  @override
+  String get errTone => 'De toonsoort kon niet veranderd worden';
+
+  @override
+  String errToneDo(String detail) {
+    return 'Zing in de originele toonsoort of probeer het opnieuw. ($detail)';
+  }
+
+  @override
+  String get errCancelled => 'Geannuleerd';
+
+  @override
+  String get errCancelledDo => 'Er is niets veranderd.';
+
+  @override
+  String get errVoice => 'Het bestand van de opname ontbreekt';
+
+  @override
+  String get errVoiceDo =>
+      'De opgenomen stem staat niet meer in de map. De score blijft in de geschiedenis.';
+
+  @override
+  String get errExport => 'Exporteren mislukt';
+
+  @override
+  String errExportDo(String detail) {
+    return 'Controleer de vrije ruimte en de exportmap. ($detail)';
+  }
+
+  @override
+  String get errNotHeard => 'De microfoon hoorde de geluiden niet';
+
+  @override
+  String get errNotHeardDo =>
+      'Houd de koptelefoon tegen de microfoon, zet het volume hoger en probeer het opnieuw.';
+
+  @override
+  String get singer => 'Zanger';
+
+  @override
+  String get yourRecord => 'Jouw record';
+
+  @override
+  String get goldenNotes => 'Gouden noten';
+
+  @override
+  String get openingSong => 'Nummer wordt geopend…';
+
+  @override
+  String get recordMyVoice => 'Mijn stem opnemen';
+
+  @override
+  String recordLimit(String mb, String count) {
+    return 'De limiet is $mb MB: bij het opslaan verwijder ik de oudste opnames ($count).';
+  }
+
+  @override
+  String get recordHint =>
+      'Bewaart je stem, zonder de muziek, om later te beluisteren.';
+
+  @override
+  String get volumes => 'VOLUMES';
+
+  @override
+  String get guideHint => 'Een zachte gids op de achtergrond';
+
+  @override
+  String get noVocal => 'Dit nummer heeft geen losse stem';
+
+  @override
+  String get deviceFallback =>
+      'Het apparaat uit de instellingen is niet aangesloten; ik gebruik de Windows-standaard.';
+
+  @override
+  String get changeSong => 'Ander nummer';
+
+  @override
+  String get sing => 'Zingen';
+
+  @override
+  String get tone => 'Toonsoort';
+
+  @override
+  String get toneOriginal => 'Origineel';
+
+  @override
+  String toneValue(String tone) {
+    return '$tone halve tonen';
+  }
+
+  @override
+  String toneValueOne(String tone) {
+    return '$tone halve toon';
+  }
+
+  @override
+  String get toneHint => 'Lager of hoger; de score telt hetzelfde';
+
+  @override
+  String get toneSlow =>
+      'De eerste keer in deze toonsoort duurt het voorbereiden ongeveer een minuut';
+
+  @override
+  String get toneNoTool => 'Vereist geïnstalleerde Ultimate Vocal Remover';
+
+  @override
+  String preparingTone(String tone) {
+    return 'Nummer wordt voorbereid in toonsoort $tone…';
+  }
+
+  @override
+  String get filterAll => 'Alle';
+
+  @override
+  String get filterReady => 'Klaar';
+
+  @override
+  String get filterDuets => 'Duetten';
+
+  @override
+  String get filterNever => 'Nooit gezongen';
+
+  @override
+  String get filterRecord => 'Met record';
+
+  @override
+  String get songBroken =>
+      'De .txt van dit nummer heeft een fout en gaat niet open.';
+
+  @override
+  String get songNoAudio => 'Het geluid van dit nummer staat niet in zijn map.';
+
+  @override
+  String get searchingSongs => 'Nummers zoeken…';
+
+  @override
+  String get searchHint => 'Zoek op titel, artiest of tekst (Ctrl+F)';
+
+  @override
+  String get noSongs => 'Nog geen nummers';
+
+  @override
+  String noSongsDetail(String folders) {
+    return 'Zet UltraStar-nummers (.txt en geluid) in:\n$folders';
+  }
+
+  @override
+  String get searchAgain => 'Opnieuw zoeken';
+
+  @override
+  String get nothingFound => 'Geen nummers gevonden';
+
+  @override
+  String get colSong => 'NUMMER';
+
+  @override
+  String get colLength => 'DUUR';
+
+  @override
+  String get colRecord => 'RECORD';
+
+  @override
+  String get colState => 'STATUS';
+
+  @override
+  String get stateReady => 'Klaar';
+
+  @override
+  String get stateNoSplit => 'Zonder losse stem';
+
+  @override
+  String get stateNoAudio => 'Zonder geluid';
+
+  @override
+  String get stateBroken => 'Fout in de .txt';
+
+  @override
+  String duetBy(String artist) {
+    return '$artist · duet';
+  }
+
+  @override
+  String get incompleteSong => 'Onvolledig nummer';
+
+  @override
+  String jumped(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Je hebt $n keer overgeslagen',
+      one: 'Je hebt een stuk overgeslagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practice => 'Oefening';
+
+  @override
+  String newRecord(String name) {
+    return 'Nieuw record: $name';
+  }
+
+  @override
+  String get completeSong => 'Hele nummer';
+
+  @override
+  String aboveRecord(String difference, String best) {
+    return '+$difference boven het vorige record ($best)';
+  }
+
+  @override
+  String belowRecord(String difference, String best) {
+    return '$difference onder je record ($best)';
+  }
+
+  @override
+  String get notesInTune => 'Zuivere noten';
+
+  @override
+  String get golden => 'Gouden';
+
+  @override
+  String get partSung => 'Gezongen deel';
+
+  @override
+  String get toLibrary => 'Terug naar de Bibliotheek';
+
+  @override
+  String get saveOn => 'Op het scorebord opslaan';
+
+  @override
+  String get save => 'Opslaan';
+
+  @override
+  String get saveOff => 'Buiten het scorebord opslaan';
+
+  @override
+  String get discard => 'Weggooien';
+
+  @override
+  String get singAgain => 'Opnieuw zingen';
+
+  @override
+  String get savedBoth => 'Score en opname opgeslagen.';
+
+  @override
+  String get savedScore => 'Score opgeslagen.';
+
+  @override
+  String get saveBothHint =>
+      'Opslaan bewaart de score en de opname van je stem.';
+
+  @override
+  String get saveScoreHint =>
+      'Deze keer is niet opgenomen; opslaan bewaart de score.';
+
+  @override
+  String get none => 'Geen';
+
+  @override
+  String ofTotal(String part, String total) {
+    return '$part van $total';
+  }
+
+  @override
+  String get noGolden => 'Dit nummer heeft er geen';
+
+  @override
+  String ofYourPoints(String points) {
+    return '$points van je punten';
+  }
+
+  @override
+  String get averageTuning => 'Gemiddelde zuiverheid';
+
+  @override
+  String get noNoteInTune => 'Geen zuivere noot';
+
+  @override
+  String get wellCentered => 'Mooi in het midden';
+
+  @override
+  String get nearCenter => 'Dicht bij het midden';
+
+  @override
+  String get onTheEdge => 'Aan de rand van de noten';
+
+  @override
+  String get bestLine => 'Beste regel';
+
+  @override
+  String get noneYet => 'Nog geen';
+
+  @override
+  String get length => 'Duur';
+
+  @override
+  String get wholeSong => 'Hele nummer';
+
+  @override
+  String get stoppedEarly => 'Gestopt voor het einde';
+
+  @override
+  String get songScores => 'SCORES VAN DIT NUMMER';
+
+  @override
+  String get nobodyYet => 'Niemand heeft dit nummer nog helemaal gezongen.';
+
+  @override
+  String get pointsCaps => 'PUNTEN';
+
+  @override
+  String get recordingNow => 'opname loopt';
+
+  @override
+  String get recordingFailed => 'opname mislukt';
+
+  @override
+  String goldenCount(String hit, String total) {
+    return 'Gouden $hit / $total';
+  }
+
+  @override
+  String get perfect => 'Perfect!';
+
+  @override
+  String get great => 'Heel goed!';
+
+  @override
+  String get good => 'Goed!';
+
+  @override
+  String get almost => 'Bijna!';
+
+  @override
+  String get enterShowsResult => 'Enter toont het resultaat';
+
+  @override
+  String get audioOff => 'Het geluid is losgekoppeld';
+
+  @override
+  String get paused => 'Gepauzeerd';
+
+  @override
+  String get audioOffDetail =>
+      'De microfoon of de geluidsuitgang is losgekoppeld. Sluit hem opnieuw aan: het nummer gaat verder vanaf het begin van de regel.';
+
+  @override
+  String get stopDetail =>
+      'Een halverwege gestopt nummer blijft in de geschiedenis, maar telt niet als record.';
+
+  @override
+  String get nothingSung => 'Je hebt nog niets gezongen.';
+
+  @override
+  String get discardAndLeave => 'Weggooien en verlaten';
+
+  @override
+  String get leave => 'Verlaten';
+
+  @override
+  String get saveAndLeave => 'Opslaan en verlaten';
+
+  @override
+  String get restart => 'Opnieuw beginnen';
+
+  @override
+  String get whoSings => 'Wie zingt er?';
+
+  @override
+  String get whoSingsHint =>
+      'Kies een zanger. Scores en opnames worden per zanger bewaard.';
+
+  @override
+  String toSing(String title, String artist) {
+    return 'Om $title van $artist te zingen.';
+  }
+
+  @override
+  String get chooseSong => 'Kies een nummer';
+
+  @override
+  String sessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sessies',
+      one: '1 sessie',
+      zero: 'Nooit gezongen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionsAndRecord(String sessions, String record) {
+    return '$sessions · record $record';
+  }
+
+  @override
+  String get newSinger => 'Nieuwe zanger';
+
+  @override
+  String get name => 'Naam';
+
+  @override
+  String get register => 'Toevoegen';
+
+  @override
+  String get noRecordings => 'Nog geen opnames';
+
+  @override
+  String get noRecordingsDetail =>
+      'Zet “Mijn stem opnemen” aan voordat je zingt.';
+
+  @override
+  String get deleteRecording => 'De opname verwijderen?';
+
+  @override
+  String deleteRecordingDetail(String title, String when) {
+    return '$title, $when. Het bestand is voorgoed weg; de score blijft in de geschiedenis.';
+  }
+
+  @override
+  String sungFor(String time) {
+    return '$time gezongen';
+  }
+
+  @override
+  String get cantOpen => 'Kan niet openen';
+
+  @override
+  String get openingRecording => 'Opname wordt geopend…';
+
+  @override
+  String get escGoesBack => 'Esc gaat terug naar de lijst';
+
+  @override
+  String get effectsOn => 'Effecten aan';
+
+  @override
+  String get effectsOff => 'Effecten uit';
+
+  @override
+  String gainNow(String db) {
+    return 'Volume van de opgenomen stem: $db dB';
+  }
+
+  @override
+  String songGainNow(String db) {
+    return 'Alleen dit nummer: $db dB';
+  }
+
+  @override
+  String get outputLost =>
+      'De geluidsuitgang is losgekoppeld. Sluit hem opnieuw aan om door te gaan.';
+
+  @override
+  String get musicChanged =>
+      'Het geluid van het nummer is na de opname veranderd: de stem kan verschoven zijn.';
+
+  @override
+  String get voiceEffects => 'Stemeffecten';
+
+  @override
+  String get voiceEffectsHint =>
+      'Gelden bij luisteren en exporteren. Het opgenomen bestand verandert niet.';
+
+  @override
+  String get voiceGain => 'Volume van de opgenomen stem';
+
+  @override
+  String get voiceGainHint => 'Voor alle opnames';
+
+  @override
+  String get songGain => 'Volume alleen voor dit nummer';
+
+  @override
+  String get songGainHint => 'Komt bij het algemene volume, voor deze zanger';
+
+  @override
+  String get reverb => 'Galm';
+
+  @override
+  String get reverbHint => 'De echo van een ruimte';
+
+  @override
+  String get room => 'Ruimte';
+
+  @override
+  String get roomSmall => 'Kleine kamer';
+
+  @override
+  String get roomStage => 'Podium';
+
+  @override
+  String get roomChurch => 'Kerk';
+
+  @override
+  String get compression => 'Compressie';
+
+  @override
+  String get compressionHint =>
+      'Brengt zachte en harde stukken dichter bij elkaar';
+
+  @override
+  String get low => 'Lage tonen';
+
+  @override
+  String get mid => 'Middentonen';
+
+  @override
+  String get high => 'Hoge tonen';
+
+  @override
+  String get lowCut => 'Laag gerommel wegsnijden';
+
+  @override
+  String get lowCutHint => 'Haalt stoten en trillingen van de microfoon weg';
+
+  @override
+  String get export => 'Exporteren';
+
+  @override
+  String get exported => 'Geëxporteerd';
+
+  @override
+  String get exportWhat => 'Wat exporteren';
+
+  @override
+  String get exportFormat => 'Formaat';
+
+  @override
+  String get voiceAndMusic => 'Stem en muziek';
+
+  @override
+  String get voiceOnly => 'Alleen stem';
+
+  @override
+  String get fileVoiceAndMusic => 'stem en muziek';
+
+  @override
+  String get fileVoiceOnly => 'alleen stem';
+
+  @override
+  String get exportHint =>
+      'Komt eruit zoals het nu klinkt, met de huidige volumes en effecten.';
+
+  @override
+  String get showInFolder => 'In de map tonen';
+
+  @override
+  String get records => 'Records';
+
+  @override
+  String get history => 'Geschiedenis';
+
+  @override
+  String get noRecords => 'Nog geen records';
+
+  @override
+  String get noRecordsDetail =>
+      'Zing een heel nummer om op het scorebord te komen.';
+
+  @override
+  String get noSessions => 'Nog geen sessies';
+
+  @override
+  String get noSessionsDetail =>
+      'Elke keer dat je zingt en opslaat, verschijnt hier.';
+
+  @override
+  String get recordingWasDeleted => 'De opname van deze sessie is verwijderd.';
+
+  @override
+  String get sessionNotRecorded => 'Deze sessie is niet opgenomen.';
+
+  @override
+  String get incomplete => 'Onvolledig';
+
+  @override
+  String get offScores => 'Buiten het scorebord';
+
+  @override
+  String get oldCount => 'Oude berekening';
+
+  @override
+  String get hasRecording => 'Met opname';
+
+  @override
+  String get catAudio => 'Geluid';
+
+  @override
+  String get catMicrophone => 'Microfoon en detectie';
+
+  @override
+  String get catVoice => 'Stem en effecten';
+
+  @override
+  String get catVolumes => 'Startvolumes';
+
+  @override
+  String get catRecordings => 'Opnames';
+
+  @override
+  String get catSongs => 'Nummers en scheiding';
+
+  @override
+  String get catLook => 'Uiterlijk en taal';
+
+  @override
+  String get catSingers => 'Zangers';
+
+  @override
+  String get noSingers => 'Nog geen zangers';
+
+  @override
+  String get microphone => 'Microfoon';
+
+  @override
+  String get output => 'Geluidsuitgang';
+
+  @override
+  String get systemDefault => 'Windows-standaard';
+
+  @override
+  String get deviceOff =>
+      'Nu niet aangesloten; ik gebruik de Windows-standaard';
+
+  @override
+  String get delay => 'Vertragingscompensatie';
+
+  @override
+  String get delayHint =>
+      'Tijd van het uitgaande geluid tot je stem terugkomt. Meet het met “Geluid kalibreren”.';
+
+  @override
+  String delayMeasured(String when) {
+    return 'Gemeten op $when';
+  }
+
+  @override
+  String get calibrate => 'Geluid kalibreren';
+
+  @override
+  String get calibrateHint =>
+      'Meet de vertraging met de koptelefoon tegen de microfoon';
+
+  @override
+  String get calibrateSteps =>
+      'Houd één kant van de koptelefoon tegen de microfoon en laat het Windows-volume op een normaal niveau. Ik speel 14 seconden korte geluiden. Blijf stil.';
+
+  @override
+  String get calibrating => 'Meten. Blijf stil en beweeg de koptelefoon niet.';
+
+  @override
+  String calibrated(String heard, String played) {
+    return 'De microfoon hoorde $heard van de $played geluiden, en de vertraging was stabiel.';
+  }
+
+  @override
+  String calibrationShaky(String heard, String played) {
+    return 'De microfoon hoorde $heard van de $played geluiden, maar de vertraging varieerde. Houd de koptelefoon dichterbij en herhaal.';
+  }
+
+  @override
+  String get useThis => 'Deze waarde gebruiken';
+
+  @override
+  String get sameVolume => 'Hetzelfde volume voor alle nummers';
+
+  @override
+  String get sameVolumeHint =>
+      'Maakt harder of zachter opgenomen nummers gelijk';
+
+  @override
+  String get micHeard => 'Ik hoor je stem';
+
+  @override
+  String get micQuiet => 'Onder het minimale volume: telt als stilte';
+
+  @override
+  String get sensitivity => 'Gevoeligheid van de microfoon';
+
+  @override
+  String get sensitivityHint =>
+      'Minimaal volume om als stem te tellen. Lager hoort zachtere geluiden.';
+
+  @override
+  String get anyOctave => 'Elk octaaf accepteren';
+
+  @override
+  String get anyOctaveHint => 'Dezelfde noot lager of hoger zingen telt ook';
+
+  @override
+  String get strictness => 'Strengheid van de detectie';
+
+  @override
+  String get strictnessHint =>
+      'Geavanceerd. Hoger volgt de stem meer, met meer fouten. Standaard is 0,15.';
+
+  @override
+  String get whenSinging => 'BIJ HET ZINGEN';
+
+  @override
+  String get whenListening => 'BIJ HET BELUISTEREN VAN OPNAMES';
+
+  @override
+  String get recordByDefault => 'Beginnen met opnemen aan';
+
+  @override
+  String get recordByDefaultHint => 'Je kunt het voor elk nummer veranderen';
+
+  @override
+  String get spaceLimit => 'Ruimte voor opnames';
+
+  @override
+  String spaceLimitHint(String mb) {
+    return '$mb MB in gebruik. Boven de limiet worden de oudste verwijderd.';
+  }
+
+  @override
+  String get recordingsFolder => 'Map voor opnames';
+
+  @override
+  String get exportFolder => 'Exportmap';
+
+  @override
+  String get songFolders => 'Map met nummers';
+
+  @override
+  String get songFolder => 'Map met nummers';
+
+  @override
+  String get addFolder => 'Een map toevoegen';
+
+  @override
+  String get addFolderHint =>
+      'Een map met UltraStar-nummers; submappen tellen mee';
+
+  @override
+  String get lastFolder => 'Er is minstens één map met nummers nodig.';
+
+  @override
+  String get removeFolder => 'Deze map uit de lijst halen?';
+
+  @override
+  String removeFolderDetail(String path) {
+    return '$path\nEr wordt niets van de schijf verwijderd.';
+  }
+
+  @override
+  String get uvrMissing =>
+      'Scheidt de stem van de muziek en verandert de toonsoort';
+
+  @override
+  String get installed => 'Geïnstalleerd';
+
+  @override
+  String get notInstalled => 'Niet geïnstalleerd';
+
+  @override
+  String get language => 'Taal';
+
+  @override
+  String get systemLanguage => 'Zoals Windows';
+
+  @override
+  String get fullScreen => 'Volledig scherm';
+
+  @override
+  String get fullScreenHint => 'F11 wisselt op elk scherm';
+
+  @override
+  String get version => 'Versie';
+
+  @override
+  String removeSinger(String name) {
+    return '$name uit de lijst halen?';
+  }
+
+  @override
+  String get removeSingerDetail =>
+      'Scores en opnames blijven bewaard. Dezelfde naam toevoegen brengt alles terug.';
+
+  @override
+  String deviceOn(String name) {
+    return 'Aangesloten: $name';
+  }
+
+  @override
+  String deviceGone(String name) {
+    return 'Losgekoppeld: $name';
+  }
+
+  @override
+  String get keyOriginalCurve => 'originele curve';
+
+  @override
+  String get keyDiagnostics => 'diagnose';
+
+  @override
+  String get originalShown => 'Curve van de originele stem zichtbaar';
+
+  @override
+  String get originalHidden => 'Curve van de originele stem verborgen';
+
+  @override
+  String get showOriginal => 'De curve van de originele stem tonen';
+
+  @override
+  String get showOriginalHint =>
+      'C wisselt tijdens het nummer; geldt ook voor opnames';
+
+  @override
+  String get keyNeedle => 'stemnaald';
+
+  @override
+  String get needleShown => 'Stemnaald zichtbaar';
+
+  @override
+  String get needleHidden => 'Stemnaald verborgen';
+
+  @override
+  String get showNeedle => 'De stemnaald tonen';
+
+  @override
+  String get showNeedleHint =>
+      'Van -1 tot +1 halve toon rond het midden van de noot; P wisselt tijdens het nummer. Verandert de score niet';
+
+  @override
+  String get diagQuiet => 'Te zacht';
+
+  @override
+  String get diagNoise => 'Niet periodiek';
+
+  @override
+  String get diagVoice => 'Heeft een toonhoogte';
+
+  @override
+  String get diagTooShort => 'Te kort';
+
+  @override
+  String get diagLevel => 'Volume';
+
+  @override
+  String get diagPeriod => 'Periodiciteit';
+
+  @override
+  String diagLimit(String value, String limit) {
+    return '$value (grens $limit)';
+  }
+
+  @override
+  String get diagAnalyzing => 'Originele stem: wordt geanalyseerd…';
+
+  @override
+  String get diagNoOriginal =>
+      'Originele stem: dit nummer heeft geen losse stem';
+
+  @override
+  String diagCoverage(String part) {
+    return '$part van de stem heeft een toonhoogte met deze grenzen';
+  }
+
+  @override
+  String diagLatency(String input, String output, String delay) {
+    return 'Windows: ingang $input ms, uitgang $output ms · vertraging $delay ms';
+  }
+
+  @override
+  String diagFaults(String output, String mic) {
+    return 'Haperingen: $output in de uitgang, $mic in de microfoon';
+  }
+
+  @override
+  String get diagNoFaults => 'Geen geluidshaperingen';
+
+  @override
+  String diagStalls(String count) {
+    return 'Scherm bleef hangen (meer dan 0,1 s): $count';
+  }
+
+  @override
+  String get diagNoStalls => 'Het scherm bleef niet hangen';
+
+  @override
+  String diagPeak(String db) {
+    return 'Piek in dit nummer: $db dB (0 = vervormt)';
+  }
+
+  @override
+  String get diagClipped => 'Vervormd: zet de microfoonversterking lager';
+
+  @override
+  String get addSongs => 'Nummers toevoegen';
+
+  @override
+  String get keyAddSongs => 'nummers toevoegen';
+
+  @override
+  String get addStep1 => 'Zoek het nummer op USDB';
+
+  @override
+  String get addStep1Do =>
+      'De UltraStar-site heeft de noten en de tekst. Download de .txt (een gratis account is nodig).';
+
+  @override
+  String get addStep2 => 'Zet de .txt in de invoermap';
+
+  @override
+  String get addStep3 => 'Voorbereiden';
+
+  @override
+  String get addStep3Do =>
+      'Het programma downloadt het geluid van de YouTube-video uit de .txt en scheidt de stem van de begeleiding.';
+
+  @override
+  String get openUsdb => 'USDB openen';
+
+  @override
+  String get openInbox => 'De map openen';
+
+  @override
+  String prepareN(String count) {
+    return '$count voorbereiden';
+  }
+
+  @override
+  String get prepareNone => 'Niets voor te bereiden';
+
+  @override
+  String get stopPreparing => 'Stoppen';
+
+  @override
+  String get haveFolder => 'Heb je al UltraStar-nummers op deze computer?';
+
+  @override
+  String get addSongFolder => 'De map toevoegen';
+
+  @override
+  String get inboxEmpty => 'De invoermap is leeg';
+
+  @override
+  String get inboxEmptyDo =>
+      'De .txt-bestanden die je daar zet, verschijnen hier.';
+
+  @override
+  String get issueNotASong => 'Geen UltraStar-nummer';
+
+  @override
+  String get issueNoVideo => 'Geen YouTube-link in de tag #VIDEO';
+
+  @override
+  String get issueFolderExists => 'Er bestaat al een map met deze naam';
+
+  @override
+  String get prepWaiting => 'In de wachtrij';
+
+  @override
+  String get prepReady => 'Klaar om voor te bereiden';
+
+  @override
+  String get prepDone => 'Klaar om te zingen';
+
+  @override
+  String get stepStarting => 'Starten';
+
+  @override
+  String get stepDownloader => 'yt-dlp downloaden (24 MB)';
+
+  @override
+  String get stepJsEngine => 'Deno downloaden (44 MB)';
+
+  @override
+  String get stepModel => 'Scheidingsmodel downloaden (913 MB)';
+
+  @override
+  String get stepDownloading => 'Downloaden van YouTube';
+
+  @override
+  String get stepConverting => 'Geluid omzetten';
+
+  @override
+  String get stepUpdating => 'yt-dlp bijwerken';
+
+  @override
+  String get stepLoadingModel => 'Scheidingsmodel laden';
+
+  @override
+  String get stepSeparating => 'Stem scheiden';
+
+  @override
+  String get stepSaving => 'Stem en begeleiding opslaan';
+
+  @override
+  String leftMinutes(String n) {
+    return 'nog ongeveer $n min';
+  }
+
+  @override
+  String leftSeconds(String n) {
+    return 'nog ongeveer $n s';
+  }
+
+  @override
+  String get uvrNeeded => 'Ultimate Vocal Remover ontbreekt';
+
+  @override
+  String get uvrNeededDo =>
+      'Dat scheidt de stem van de muziek. Installeer versie 6 en kom terug.';
+
+  @override
+  String get uvrDownload => 'UVR-pagina';
+
+  @override
+  String get searchAgainShort => 'Opnieuw kijken';
+
+  @override
+  String get noticeTitle => 'Voor het downloaden';
+
+  @override
+  String get noticeText =>
+      'Download alleen nummers die je mag gebruiken. Het geluid komt van YouTube en blijft op deze computer.';
+
+  @override
+  String get firstTimeTitle => 'De eerste keer';
+
+  @override
+  String firstTimeText(String list) {
+    return 'Het programma downloadt van de officiële sites en controleert elk bestand:\n$list';
+  }
+
+  @override
+  String get firstTimeTools => '• yt-dlp en Deno, om YouTube te lezen (68 MB)';
+
+  @override
+  String get firstTimeModel =>
+      '• het model dat de stem scheidt (913 MB, bewaard in de UVR-map)';
+
+  @override
+  String get continueAction => 'Doorgaan';
+
+  @override
+  String prepFinished(String done, String failed) {
+    return 'Voorbereiding klaar: $done klaar, $failed met problemen.';
+  }
+
+  @override
+  String get prepRunningExit => 'Er worden nummers voorbereid';
+
+  @override
+  String get prepRunningExitDo =>
+      'Nu sluiten stopt het. Het nummer dat bezig is, gaat terug in de wachtrij.';
+
+  @override
+  String get closeAnyway => 'Sluiten';
+
+  @override
+  String get separationModel => 'Scheidingsmodel';
+
+  @override
+  String get separationModelHint =>
+      'Standaard is MB-Roformer-Kim. Andere modellen installeer je via UVR zelf.';
+
+  @override
+  String get loadingModels => 'UVR-modellen lezen…';
+
+  @override
+  String defaultModel(String name) {
+    return '$name (standaard)';
+  }
+
+  @override
+  String get errNoUvr => 'Ultimate Vocal Remover ontbreekt';
+
+  @override
+  String get errNoUvrDo =>
+      'Installeer UVR 6 om de stem van nummers te scheiden.';
+
+  @override
+  String get errFolderExists => 'Er bestaat al een map met deze naam';
+
+  @override
+  String get errFolderExistsDo =>
+      'Geef de .txt of de bestaande map een andere naam.';
+
+  @override
+  String get errDownload => 'Downloaden van YouTube mislukt';
+
+  @override
+  String errDownloadDo(String detail) {
+    return 'Controleer de link in de tag #VIDEO. ($detail)';
+  }
+
+  @override
+  String get errSeparation => 'UVR heeft de stem niet gescheiden';
+
+  @override
+  String errSeparationDo(String detail) {
+    return 'Probeer het opnieuw of kies een ander model. ($detail)';
+  }
+
+  @override
+  String get errNoStems => 'Dit model scheidt de stem niet';
+
+  @override
+  String errNoStemsDo(String detail) {
+    return 'Kies een ander model in Instellingen > Nummers. ($detail)';
+  }
+
+  @override
+  String get errNetwork => 'Downloaden mislukt';
+
+  @override
+  String errNetworkDo(String detail) {
+    return 'Controleer het internet en probeer het opnieuw; wat al binnen is, blijft bewaard. ($detail)';
+  }
+
+  @override
+  String get errCorrupted =>
+      'Het gedownloade bestand komt niet overeen met het officiële';
+
+  @override
+  String errCorruptedDo(String detail) {
+    return 'Probeer het opnieuw. ($detail)';
+  }
+
+  @override
+  String get errDiskFull => 'Niet genoeg schijfruimte';
+
+  @override
+  String errDiskFullDo(String detail) {
+    return 'Maak 1,1 GB vrij op $detail.';
+  }
+
+  @override
+  String get voiceHeard =>
+      'Groen: de detector hoort je stem (volume en strengheid). Rood: een van beide blokkeerde hem.';
+
+  @override
+  String get liveMonitor => 'Mijn stem in de luidspreker horen';
+
+  @override
+  String get liveMonitorHint =>
+      'Live meeluisteren via de uitgang van het programma, met de instellingen van Stem en effecten. Zet het uit als je microfoon al eigen meeluisteren heeft';
+
+  @override
+  String get liveMonitorVolume => 'Volume van het meeluisteren';
+}

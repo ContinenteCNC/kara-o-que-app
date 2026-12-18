@@ -42,7 +42,8 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
   bool _wasRunning = false;
   int _tick = 0;
 
-  bool get _english => tr.localeName == 'en';
+  /// Pasta de entrada "To download" em todo idioma que não é o português, como no 1.x.
+  bool get _english => tr.localeName != 'pt';
 
   @override
   void initState() {
