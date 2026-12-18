@@ -376,6 +376,7 @@ impl Running {
         };
         // Antes de `data`: ela também consulta as configurações.
         let can_change_tone = tracks::can_change_tone();
+        let (monitor, monitor_db) = (monitor_on(), monitor_db());
         let d = data()?;
         let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
         let incoming = o.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
@@ -400,8 +401,8 @@ impl Running {
             voice_wave: o.waves[1].clone(),
             show_original: o.show_original,
             show_needle: o.show_needle,
-            monitor: monitor_on(),
-            monitor_db: monitor_db(),
+            monitor,
+            monitor_db,
             gate_db,
             threshold,
             tolerance: koq_core::score::TOLERANCE,

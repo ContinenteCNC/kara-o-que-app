@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.9.1 (2026-12-18)
+
+- Corrige: a tela Antes de cantar ficava parada em "Abrindo a música". A 0.9.0 lia a opção do retorno ao vivo
+  enquanto já segurava as configurações, e o programa esperava por ele mesmo.
+
 ## 0.9.0 (2026-12-18)
 
 - Etapa 8, retorno ao vivo: "Ouvir minha voz na caixa" na tela Antes de cantar (com volume, -20 a +20 dB) e em
