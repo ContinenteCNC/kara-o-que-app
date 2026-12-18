@@ -2161,7 +2161,7 @@ abstract class Texts {
   /// No description provided for @showNeedleHint.
   ///
   /// In pt, this message translates to:
-  /// **'De -0,5 a +0,5 semitom do centro da nota; P muda durante a música. Não muda a nota'**
+  /// **'De -1 a +1 semitom do centro da nota; P muda durante a música. Não muda a nota'**
   String get showNeedleHint;
 
   /// No description provided for @diagQuiet.

@@ -344,7 +344,7 @@
   "needleShown": "Tuning needle shown",
   "needleHidden": "Tuning needle hidden",
   "showNeedle": "Show the tuning needle",
-  "showNeedleHint": "From -0.5 to +0.5 semitone off the note's center; P switches during the song. Does not change the score",
+  "showNeedleHint": "From -1 to +1 semitone off the note's center; P switches during the song. Does not change the score",
   "diagQuiet": "Too quiet",
   "diagNoise": "Not periodic",
   "diagVoice": "Has a pitch",

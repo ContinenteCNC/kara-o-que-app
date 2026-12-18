@@ -325,7 +325,7 @@ class WavePainter extends CustomPainter {
       old.song != song || old.frame != frame || old.voice != voice;
 }
 
-/// Ponteiro de afinação: quanto a voz está acima ou abaixo do centro da nota, de -0,5 a +0,5
+/// Ponteiro de afinação: quanto a voz está acima ou abaixo do centro da nota, de -1 a +1
 /// semitom. Zero aponta para cima, abaixo do tom vai para a esquerda, acima para a direita. Só
 /// mostra: a nota continua contando pela caixa.
 class NeedlePainter extends CustomPainter {
@@ -337,31 +337,33 @@ class NeedlePainter extends CustomPainter {
   /// A voz está numa nota agora; senão o ponteiro fica onde estava, apagado.
   final bool on;
 
-  /// Abertura do arco para cada lado (radianos): ±0,5 semitom.
+  /// Abertura do arco para cada lado (radianos), e quantos semitons ela mostra.
   static const _sweep = math.pi / 3;
+  static const _range = 1.0;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height - 6);
     final r = math.min(size.width / 2, size.height) - 10;
+    // k: semitons, de -_range a +_range.
     Offset at(double k, double radius) => center.translate(
-      radius * math.sin(k * 2 * _sweep),
-      -radius * math.cos(k * 2 * _sweep),
+      radius * math.sin(k / _range * _sweep),
+      -radius * math.cos(k / _range * _sweep),
     );
     final arc = Rect.fromCircle(center: center, radius: r);
     final start = -math.pi / 2 - _sweep;
-    // Faixas: verde perto do centro, amarelo, vermelho nas pontas.
+    // Faixas: verde dentro da caixa (±0,5, onde a nota conta), amarelo até 0,75, vermelho depois.
     for (final (from, to, color) in [
-      (-.5, -.3, Palco.bad),
-      (-.3, -.1, Palco.amber),
-      (-.1, .1, Palco.good),
-      (.1, .3, Palco.amber),
-      (.3, .5, Palco.bad),
+      (-1.0, -.75, Palco.bad),
+      (-.75, -.5, Palco.amber),
+      (-.5, .5, Palco.good),
+      (.5, .75, Palco.amber),
+      (.75, 1.0, Palco.bad),
     ]) {
       canvas.drawArc(
         arc,
-        start + (from + .5) * 2 * _sweep,
-        (to - from) * 2 * _sweep,
+        start + (from + _range) / _range * _sweep,
+        (to - from) / _range * _sweep,
         false,
         Paint()
           ..color = color.withValues(alpha: .55)
@@ -372,8 +374,10 @@ class NeedlePainter extends CustomPainter {
     final tick = Paint()
       ..color = Palco.text.withValues(alpha: .6)
       ..strokeWidth = 2;
-    canvas.drawLine(at(0, r - 10), at(0, r + 6), tick);
-    final k = offset.clamp(-.5, .5);
+    for (final k in [-.5, 0.0, .5]) {
+      canvas.drawLine(at(k, r - (k == 0 ? 10 : 6)), at(k, r + 6), tick);
+    }
+    final k = offset.clamp(-_range, _range);
     final color = on ? Palco.text : Palco.dim;
     canvas
       ..drawLine(

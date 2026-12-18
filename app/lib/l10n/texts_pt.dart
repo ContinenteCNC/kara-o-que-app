@@ -1158,7 +1158,7 @@ class TextsPt extends Texts {
 
   @override
   String get showNeedleHint =>
-      'De -0,5 a +0,5 semitom do centro da nota; P muda durante a música. Não muda a nota';
+      'De -1 a +1 semitom do centro da nota; P muda durante a música. Não muda a nota';
 
   @override
   String get diagQuiet => 'Volume baixo';

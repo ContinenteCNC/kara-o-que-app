@@ -636,7 +636,7 @@
   "needleShown": "Ponteiro de afinação à mostra",
   "needleHidden": "Ponteiro de afinação escondido",
   "showNeedle": "Mostrar o ponteiro de afinação",
-  "showNeedleHint": "De -0,5 a +0,5 semitom do centro da nota; P muda durante a música. Não muda a nota",
+  "showNeedleHint": "De -1 a +1 semitom do centro da nota; P muda durante a música. Não muda a nota",
   "diagQuiet": "Volume baixo",
   "diagNoise": "Pouco periódico",
   "diagVoice": "Com tom",

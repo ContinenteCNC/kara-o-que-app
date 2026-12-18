@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.8.10 (2026-12-18)
+
+- Ponteiro de afinação de -1 a +1 semitom (era ±0,5), a pedido do Bruno: verde dentro da caixa (±0,5, onde a nota conta),
+  amarelo até 0,75, vermelho depois; marcas em 0 e ±0,5.
+
 ## 0.8.9 (2026-12-18)
 
 - Ponta da curva sem trancos: medido, a posição da música anda lisa (desvio de 0,02 ms), mas os pontos da curva chegam

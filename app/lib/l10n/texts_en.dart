@@ -1159,7 +1159,7 @@ class TextsEn extends Texts {
 
   @override
   String get showNeedleHint =>
-      'From -0.5 to +0.5 semitone off the note\'s center; P switches during the song. Does not change the score';
+      'From -1 to +1 semitone off the note\'s center; P switches during the song. Does not change the score';
 
   @override
   String get diagQuiet => 'Too quiet';
