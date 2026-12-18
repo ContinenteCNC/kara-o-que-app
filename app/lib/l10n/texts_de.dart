@@ -1,0 +1,1488 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'texts.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class TextsDe extends Texts {
+  TextsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get sectionSing => 'Singen';
+
+  @override
+  String get sectionLibrary => 'Bibliothek';
+
+  @override
+  String get sectionRecordings => 'Aufnahmen';
+
+  @override
+  String get sectionScores => 'Punkte';
+
+  @override
+  String get sectionSettings => 'Einstellungen';
+
+  @override
+  String get currentSinger => 'Aktueller Sänger';
+
+  @override
+  String removedOld(String count) {
+    return 'Um im Limit zu bleiben, habe ich die ältesten Aufnahmen gelöscht: $count.';
+  }
+
+  @override
+  String get sessionSaved => 'Sitzung gespeichert.';
+
+  @override
+  String get space => 'Leertaste';
+
+  @override
+  String get keyChoose => 'wählen';
+
+  @override
+  String get keySinger => 'Sänger';
+
+  @override
+  String get keyListen => 'anhören';
+
+  @override
+  String get keyListenRecording => 'Aufnahme anhören';
+
+  @override
+  String get keyDelete => 'löschen';
+
+  @override
+  String get keyRemove => 'entfernen';
+
+  @override
+  String get keyBack => 'zurück';
+
+  @override
+  String get keyRecords => 'Rekorde';
+
+  @override
+  String get keyHistory => 'Verlauf';
+
+  @override
+  String get keyPause => 'Pause';
+
+  @override
+  String get keyLine => 'Zeile';
+
+  @override
+  String get keyYourVoice => 'deine Stimme';
+
+  @override
+  String get keyMusic => 'Musik';
+
+  @override
+  String get keyOriginal => 'Originalstimme';
+
+  @override
+  String get keyEffects => 'Effekte';
+
+  @override
+  String get keyAdjust => 'einstellen';
+
+  @override
+  String get keyExport => 'exportieren';
+
+  @override
+  String get keyCategory => 'Kategorie';
+
+  @override
+  String get keyCategories => 'Kategorien';
+
+  @override
+  String get keySetting => 'Einstellung';
+
+  @override
+  String get keySettings => 'Einstellungen';
+
+  @override
+  String get keyCalibrate => 'kalibrieren';
+
+  @override
+  String get keyNextField => 'nächstes Feld';
+
+  @override
+  String get keyRecord => 'aufnehmen';
+
+  @override
+  String get keySing => 'singen';
+
+  @override
+  String get keyTone => 'Tonart';
+
+  @override
+  String get keyChangeSong => 'Lied wechseln';
+
+  @override
+  String get keyOpen => 'öffnen';
+
+  @override
+  String get keySearch => 'suchen';
+
+  @override
+  String get keySave => 'speichern';
+
+  @override
+  String get keySaveOff => 'außerhalb der Wertung speichern';
+
+  @override
+  String get keyDiscard => 'verwerfen';
+
+  @override
+  String get keySingAgain => 'nochmal singen';
+
+  @override
+  String get keyToLibrary => 'zurück zur Bibliothek';
+
+  @override
+  String get keySaveAndBack => 'speichern und zurück';
+
+  @override
+  String get keyLouder => 'lauter';
+
+  @override
+  String get keyStop => 'stoppen';
+
+  @override
+  String get keyChooseSinger => 'Sänger wählen';
+
+  @override
+  String get keyContinue => 'weiter';
+
+  @override
+  String get keyNewSinger => 'neuer Sänger';
+
+  @override
+  String get keySections => 'Bereiche';
+
+  @override
+  String get music => 'Musik';
+
+  @override
+  String get originalVoice => 'Originalstimme';
+
+  @override
+  String get yourVoice => 'Deine Stimme';
+
+  @override
+  String get muted => 'stumm';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get goOn => 'Weiter';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get back => 'Zurück';
+
+  @override
+  String get close => 'Schließen';
+
+  @override
+  String get tryAgain => 'Nochmal versuchen';
+
+  @override
+  String get delete => 'Löschen';
+
+  @override
+  String get remove => 'Entfernen';
+
+  @override
+  String get change => 'Ändern';
+
+  @override
+  String get choose => 'Wählen';
+
+  @override
+  String get start => 'Starten';
+
+  @override
+  String get repeat => 'Wiederholen';
+
+  @override
+  String get everyone => 'Alle';
+
+  @override
+  String get noSinger => 'Ohne Sänger';
+
+  @override
+  String toneShort(String tone) {
+    return 'Tonart $tone';
+  }
+
+  @override
+  String get audioIsBack =>
+      'Der Ton ist zurück. Drücke die Leertaste, um weiterzumachen.';
+
+  @override
+  String get micLevel => 'Mikrofonpegel';
+
+  @override
+  String get step1 => 'Wer singt';
+
+  @override
+  String get step2 => 'Lied';
+
+  @override
+  String get step3 => 'Vor dem Singen';
+
+  @override
+  String get errUnknown => 'Etwas ist schiefgelaufen';
+
+  @override
+  String get errNoMic => 'Kein Mikrofon gefunden';
+
+  @override
+  String get errNoMicDo => 'Schließe ein Mikrofon an und versuche es erneut.';
+
+  @override
+  String get errNoOutput => 'Keine Audioausgabe gefunden';
+
+  @override
+  String get errNoOutputDo =>
+      'Schließe Kopfhörer oder Lautsprecher an und versuche es erneut.';
+
+  @override
+  String get errAudio => 'Mikrofon oder Audioausgabe ließ sich nicht öffnen';
+
+  @override
+  String errAudioDo(String detail) {
+    return 'Schließe andere Programme, die den Ton benutzen könnten, und versuche es erneut. ($detail)';
+  }
+
+  @override
+  String get errSong => 'Die Datei dieses Lieds ließ sich nicht lesen';
+
+  @override
+  String get errSongDo =>
+      'Seine .txt öffnet sich nicht oder ist nicht im UltraStar-Format.';
+
+  @override
+  String errSongLine(String line) {
+    return 'In Zeile $line seiner .txt ist ein Fehler.';
+  }
+
+  @override
+  String get errMusicMissing => 'Der Ton dieses Lieds ist nicht im Ordner';
+
+  @override
+  String get errMusicMissingDo =>
+      'Die .txt nennt eine Datei, die nicht daneben liegt.';
+
+  @override
+  String get errMusic => 'Der Ton dieses Lieds ließ sich nicht öffnen';
+
+  @override
+  String errMusicDo(String detail) {
+    return 'Die Datei ist vielleicht beschädigt oder in einem unbekannten Format. ($detail)';
+  }
+
+  @override
+  String get errName => 'Der Name fehlt';
+
+  @override
+  String get errNameDo => 'Gib einen Namen für den Sänger ein.';
+
+  @override
+  String get errNewer => 'Deine Daten stammen aus einer neueren Version';
+
+  @override
+  String get errNewerDo => 'Aktualisiere Kara-o-que?, um sie zu öffnen.';
+
+  @override
+  String get errStorage => 'Die Daten ließen sich nicht speichern oder lesen';
+
+  @override
+  String errStorageDo(String detail) {
+    return 'Prüfe den freien Speicherplatz. ($detail)';
+  }
+
+  @override
+  String get errTool => 'Zum Ändern der Tonart wird UVR gebraucht';
+
+  @override
+  String get errToolDo =>
+      'Installiere Ultimate Vocal Remover auf diesem Computer oder singe in der Originaltonart.';
+
+  @override
+  String get errTone => 'Die Tonart ließ sich nicht ändern';
+
+  @override
+  String errToneDo(String detail) {
+    return 'Singe in der Originaltonart oder versuche es erneut. ($detail)';
+  }
+
+  @override
+  String get errCancelled => 'Abgebrochen';
+
+  @override
+  String get errCancelledDo => 'Nichts wurde geändert.';
+
+  @override
+  String get errVoice => 'Die Datei der Aufnahme fehlt';
+
+  @override
+  String get errVoiceDo =>
+      'Die aufgenommene Stimme ist nicht mehr im Ordner. Die Punkte bleiben im Verlauf.';
+
+  @override
+  String get errExport => 'Export fehlgeschlagen';
+
+  @override
+  String errExportDo(String detail) {
+    return 'Prüfe den freien Speicherplatz und den Exportordner. ($detail)';
+  }
+
+  @override
+  String get errNotHeard => 'Das Mikrofon hat die Töne nicht gehört';
+
+  @override
+  String get errNotHeardDo =>
+      'Halte den Kopfhörer ans Mikrofon, dreh lauter und versuche es erneut.';
+
+  @override
+  String get singer => 'Sänger';
+
+  @override
+  String get yourRecord => 'Dein Rekord';
+
+  @override
+  String get goldenNotes => 'Goldene Noten';
+
+  @override
+  String get openingSong => 'Lied wird geöffnet…';
+
+  @override
+  String get recordMyVoice => 'Meine Stimme aufnehmen';
+
+  @override
+  String recordLimit(String mb, String count) {
+    return 'Das Limit ist $mb MB: beim Speichern lösche ich die ältesten Aufnahmen ($count).';
+  }
+
+  @override
+  String get recordHint =>
+      'Speichert deine Stimme ohne die Musik, um sie später anzuhören.';
+
+  @override
+  String get volumes => 'LAUTSTÄRKEN';
+
+  @override
+  String get guideHint => 'Eine leise Orientierung im Hintergrund';
+
+  @override
+  String get noVocal => 'Dieses Lied hat keine getrennte Stimme';
+
+  @override
+  String get deviceFallback =>
+      'Das in den Einstellungen gewählte Gerät ist nicht angeschlossen; ich benutze den Windows-Standard.';
+
+  @override
+  String get changeSong => 'Lied wechseln';
+
+  @override
+  String get sing => 'Singen';
+
+  @override
+  String get tone => 'Tonart';
+
+  @override
+  String get toneOriginal => 'Original';
+
+  @override
+  String toneValue(String tone) {
+    return '$tone Halbtöne';
+  }
+
+  @override
+  String toneValueOne(String tone) {
+    return '$tone Halbton';
+  }
+
+  @override
+  String get toneHint => 'Tiefer oder höher; die Punkte zählen gleich';
+
+  @override
+  String get toneSlow =>
+      'Beim ersten Mal in dieser Tonart dauert die Vorbereitung etwa eine Minute';
+
+  @override
+  String get toneNoTool => 'Braucht installierten Ultimate Vocal Remover';
+
+  @override
+  String preparingTone(String tone) {
+    return 'Lied wird in Tonart $tone vorbereitet…';
+  }
+
+  @override
+  String get filterAll => 'Alle';
+
+  @override
+  String get filterReady => 'Bereit';
+
+  @override
+  String get filterDuets => 'Duette';
+
+  @override
+  String get filterNever => 'Nie gesungen';
+
+  @override
+  String get filterRecord => 'Mit Rekord';
+
+  @override
+  String get songBroken =>
+      'Die .txt dieses Lieds hat einen Fehler und öffnet sich nicht.';
+
+  @override
+  String get songNoAudio => 'Der Ton dieses Lieds ist nicht in seinem Ordner.';
+
+  @override
+  String get searchingSongs => 'Lieder werden gesucht…';
+
+  @override
+  String get searchHint => 'Nach Titel, Künstler oder Text suchen (Strg+F)';
+
+  @override
+  String get noSongs => 'Noch keine Lieder';
+
+  @override
+  String noSongsDetail(String folders) {
+    return 'Lege UltraStar-Lieder (.txt und Ton) in:\n$folders';
+  }
+
+  @override
+  String get searchAgain => 'Nochmal suchen';
+
+  @override
+  String get nothingFound => 'Keine Lieder gefunden';
+
+  @override
+  String get colSong => 'LIED';
+
+  @override
+  String get colLength => 'DAUER';
+
+  @override
+  String get colRecord => 'REKORD';
+
+  @override
+  String get colState => 'STATUS';
+
+  @override
+  String get stateReady => 'Bereit';
+
+  @override
+  String get stateNoSplit => 'Ohne getrennte Stimme';
+
+  @override
+  String get stateNoAudio => 'Ohne Ton';
+
+  @override
+  String get stateBroken => 'Fehler in der .txt';
+
+  @override
+  String duetBy(String artist) {
+    return '$artist · Duett';
+  }
+
+  @override
+  String get incompleteSong => 'Lied unvollständig';
+
+  @override
+  String jumped(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Du hast $n-mal übersprungen',
+      one: 'Du hast eine Stelle übersprungen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practice => 'Übung';
+
+  @override
+  String newRecord(String name) {
+    return 'Neuer Rekord: $name';
+  }
+
+  @override
+  String get completeSong => 'Ganzes Lied';
+
+  @override
+  String aboveRecord(String difference, String best) {
+    return '+$difference über dem bisherigen Rekord ($best)';
+  }
+
+  @override
+  String belowRecord(String difference, String best) {
+    return '$difference unter deinem Rekord ($best)';
+  }
+
+  @override
+  String get notesInTune => 'Getroffene Noten';
+
+  @override
+  String get golden => 'Goldene';
+
+  @override
+  String get partSung => 'Gesungener Teil';
+
+  @override
+  String get toLibrary => 'Zurück zur Bibliothek';
+
+  @override
+  String get saveOn => 'In der Wertung speichern';
+
+  @override
+  String get save => 'Speichern';
+
+  @override
+  String get saveOff => 'Außerhalb der Wertung speichern';
+
+  @override
+  String get discard => 'Verwerfen';
+
+  @override
+  String get singAgain => 'Nochmal singen';
+
+  @override
+  String get savedBoth => 'Punkte und Aufnahme gespeichert.';
+
+  @override
+  String get savedScore => 'Punkte gespeichert.';
+
+  @override
+  String get saveBothHint =>
+      'Speichern behält die Punkte und die Aufnahme deiner Stimme.';
+
+  @override
+  String get saveScoreHint =>
+      'Diesmal wurde nicht aufgenommen; Speichern behält die Punkte.';
+
+  @override
+  String get none => 'Keine';
+
+  @override
+  String ofTotal(String part, String total) {
+    return '$part von $total';
+  }
+
+  @override
+  String get noGolden => 'Dieses Lied hat keine';
+
+  @override
+  String ofYourPoints(String points) {
+    return '$points deiner Punkte';
+  }
+
+  @override
+  String get averageTuning => 'Durchschnittliche Intonation';
+
+  @override
+  String get noNoteInTune => 'Keine Note getroffen';
+
+  @override
+  String get wellCentered => 'Gut in der Mitte';
+
+  @override
+  String get nearCenter => 'Nahe der Mitte';
+
+  @override
+  String get onTheEdge => 'Am Rand der Noten';
+
+  @override
+  String get bestLine => 'Beste Zeile';
+
+  @override
+  String get noneYet => 'Noch keine';
+
+  @override
+  String get length => 'Dauer';
+
+  @override
+  String get wholeSong => 'Ganzes Lied';
+
+  @override
+  String get stoppedEarly => 'Vor dem Ende gestoppt';
+
+  @override
+  String get songScores => 'PUNKTE FÜR DIESES LIED';
+
+  @override
+  String get nobodyYet => 'Noch niemand hat dieses Lied ganz gesungen.';
+
+  @override
+  String get pointsCaps => 'PUNKTE';
+
+  @override
+  String get recordingNow => 'Aufnahme läuft';
+
+  @override
+  String get recordingFailed => 'Aufnahme fehlgeschlagen';
+
+  @override
+  String goldenCount(String hit, String total) {
+    return 'Goldene $hit / $total';
+  }
+
+  @override
+  String get perfect => 'Perfekt!';
+
+  @override
+  String get great => 'Sehr gut!';
+
+  @override
+  String get good => 'Gut!';
+
+  @override
+  String get almost => 'Fast!';
+
+  @override
+  String get enterShowsResult => 'Enter zeigt das Ergebnis';
+
+  @override
+  String get audioOff => 'Der Ton wurde getrennt';
+
+  @override
+  String get paused => 'Pausiert';
+
+  @override
+  String get audioOffDetail =>
+      'Mikrofon oder Audioausgabe wurde getrennt. Schließe es wieder an: das Lied geht am Anfang der Zeile weiter.';
+
+  @override
+  String get stopDetail =>
+      'Ein mittendrin gestopptes Lied bleibt im Verlauf, zählt aber nicht als Rekord.';
+
+  @override
+  String get nothingSung => 'Du hast noch nichts gesungen.';
+
+  @override
+  String get discardAndLeave => 'Verwerfen und verlassen';
+
+  @override
+  String get leave => 'Verlassen';
+
+  @override
+  String get saveAndLeave => 'Speichern und verlassen';
+
+  @override
+  String get restart => 'Neu anfangen';
+
+  @override
+  String get whoSings => 'Wer singt?';
+
+  @override
+  String get whoSingsHint =>
+      'Wähle einen Sänger. Punkte und Aufnahmen werden pro Sänger gespeichert.';
+
+  @override
+  String toSing(String title, String artist) {
+    return 'Um $title von $artist zu singen.';
+  }
+
+  @override
+  String get chooseSong => 'Wähle ein Lied';
+
+  @override
+  String sessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sitzungen',
+      one: '1 Sitzung',
+      zero: 'Noch nie gesungen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionsAndRecord(String sessions, String record) {
+    return '$sessions · Rekord $record';
+  }
+
+  @override
+  String get newSinger => 'Neuer Sänger';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get register => 'Hinzufügen';
+
+  @override
+  String get noRecordings => 'Noch keine Aufnahmen';
+
+  @override
+  String get noRecordingsDetail =>
+      'Schalte „Meine Stimme aufnehmen“ vor dem Singen ein.';
+
+  @override
+  String get deleteRecording => 'Aufnahme löschen?';
+
+  @override
+  String deleteRecordingDetail(String title, String when) {
+    return '$title, $when. Die Datei ist endgültig weg; die Punkte bleiben im Verlauf.';
+  }
+
+  @override
+  String sungFor(String time) {
+    return '$time gesungen';
+  }
+
+  @override
+  String get cantOpen => 'Lässt sich nicht öffnen';
+
+  @override
+  String get openingRecording => 'Aufnahme wird geöffnet…';
+
+  @override
+  String get escGoesBack => 'Esc führt zurück zur Liste';
+
+  @override
+  String get effectsOn => 'Effekte an';
+
+  @override
+  String get effectsOff => 'Effekte aus';
+
+  @override
+  String gainNow(String db) {
+    return 'Lautstärke der aufgenommenen Stimme: $db dB';
+  }
+
+  @override
+  String songGainNow(String db) {
+    return 'Nur dieses Lied: $db dB';
+  }
+
+  @override
+  String get outputLost =>
+      'Die Audioausgabe wurde getrennt. Schließe sie wieder an, um weiterzumachen.';
+
+  @override
+  String get musicChanged =>
+      'Der Ton des Lieds hat sich nach der Aufnahme geändert: die Stimme kann verschoben sein.';
+
+  @override
+  String get voiceEffects => 'Stimmeffekte';
+
+  @override
+  String get voiceEffectsHint =>
+      'Gelten beim Anhören und Exportieren. Die aufgenommene Datei ändert sich nicht.';
+
+  @override
+  String get voiceGain => 'Lautstärke der aufgenommenen Stimme';
+
+  @override
+  String get voiceGainHint => 'Für alle Aufnahmen';
+
+  @override
+  String get songGain => 'Lautstärke nur für dieses Lied';
+
+  @override
+  String get songGainHint =>
+      'Kommt zur allgemeinen Lautstärke hinzu, für diesen Sänger';
+
+  @override
+  String get reverb => 'Hall';
+
+  @override
+  String get reverbHint => 'Das Echo eines Raums';
+
+  @override
+  String get room => 'Raum';
+
+  @override
+  String get roomSmall => 'Kleiner Raum';
+
+  @override
+  String get roomStage => 'Bühne';
+
+  @override
+  String get roomChurch => 'Kirche';
+
+  @override
+  String get compression => 'Kompression';
+
+  @override
+  String get compressionHint => 'Bringt leise und laute Stellen näher zusammen';
+
+  @override
+  String get low => 'Bässe';
+
+  @override
+  String get mid => 'Mitten';
+
+  @override
+  String get high => 'Höhen';
+
+  @override
+  String get lowCut => 'Tiefes Brummen abschneiden';
+
+  @override
+  String get lowCutHint => 'Entfernt Stöße und Vibrationen am Mikrofon';
+
+  @override
+  String get export => 'Exportieren';
+
+  @override
+  String get exported => 'Exportiert';
+
+  @override
+  String get exportWhat => 'Was exportieren';
+
+  @override
+  String get exportFormat => 'Format';
+
+  @override
+  String get voiceAndMusic => 'Stimme und Musik';
+
+  @override
+  String get voiceOnly => 'Nur Stimme';
+
+  @override
+  String get fileVoiceAndMusic => 'Stimme und Musik';
+
+  @override
+  String get fileVoiceOnly => 'nur Stimme';
+
+  @override
+  String get exportHint =>
+      'Kommt heraus, wie es gerade klingt, mit den aktuellen Lautstärken und Effekten.';
+
+  @override
+  String get showInFolder => 'Im Ordner zeigen';
+
+  @override
+  String get records => 'Rekorde';
+
+  @override
+  String get history => 'Verlauf';
+
+  @override
+  String get noRecords => 'Noch keine Rekorde';
+
+  @override
+  String get noRecordsDetail =>
+      'Singe ein ganzes Lied, um in die Wertung zu kommen.';
+
+  @override
+  String get noSessions => 'Noch keine Sitzungen';
+
+  @override
+  String get noSessionsDetail =>
+      'Jedes Mal, wenn du singst und speicherst, erscheint es hier.';
+
+  @override
+  String get recordingWasDeleted =>
+      'Die Aufnahme dieser Sitzung wurde gelöscht.';
+
+  @override
+  String get sessionNotRecorded => 'Diese Sitzung wurde nicht aufgenommen.';
+
+  @override
+  String get incomplete => 'Unvollständig';
+
+  @override
+  String get offScores => 'Außerhalb der Wertung';
+
+  @override
+  String get oldCount => 'Alte Berechnung';
+
+  @override
+  String get hasRecording => 'Mit Aufnahme';
+
+  @override
+  String get catAudio => 'Audio';
+
+  @override
+  String get catMicrophone => 'Mikrofon und Erkennung';
+
+  @override
+  String get catVoice => 'Stimme und Effekte';
+
+  @override
+  String get catVolumes => 'Start-Lautstärken';
+
+  @override
+  String get catRecordings => 'Aufnahmen';
+
+  @override
+  String get catSongs => 'Lieder und Trennung';
+
+  @override
+  String get catLook => 'Aussehen und Sprache';
+
+  @override
+  String get catSingers => 'Sänger';
+
+  @override
+  String get noSingers => 'Noch keine Sänger';
+
+  @override
+  String get microphone => 'Mikrofon';
+
+  @override
+  String get output => 'Audioausgabe';
+
+  @override
+  String get systemDefault => 'Windows-Standard';
+
+  @override
+  String get deviceOff =>
+      'Gerade nicht angeschlossen; ich benutze den Windows-Standard';
+
+  @override
+  String get delay => 'Verzögerungsausgleich';
+
+  @override
+  String get delayHint =>
+      'Zeit vom Ausgang des Tons bis zur Rückkehr deiner Stimme. Miss sie mit „Audio kalibrieren“.';
+
+  @override
+  String delayMeasured(String when) {
+    return 'Gemessen am $when';
+  }
+
+  @override
+  String get calibrate => 'Audio kalibrieren';
+
+  @override
+  String get calibrateHint =>
+      'Misst die Verzögerung mit dem Kopfhörer am Mikrofon';
+
+  @override
+  String get calibrateSteps =>
+      'Halte eine Seite des Kopfhörers ans Mikrofon und lass die Windows-Lautstärke auf normalem Niveau. Ich spiele 14 Sekunden lang kurze Töne. Bleib still.';
+
+  @override
+  String get calibrating =>
+      'Messung läuft. Bleib still und bewege den Kopfhörer nicht.';
+
+  @override
+  String calibrated(String heard, String played) {
+    return 'Das Mikrofon hat $heard von $played Tönen gehört, und die Verzögerung war stabil.';
+  }
+
+  @override
+  String calibrationShaky(String heard, String played) {
+    return 'Das Mikrofon hat $heard von $played Tönen gehört, aber die Verzögerung schwankte. Halte den Kopfhörer näher und wiederhole.';
+  }
+
+  @override
+  String get useThis => 'Diesen Wert nehmen';
+
+  @override
+  String get sameVolume => 'Gleiche Lautstärke für alle Lieder';
+
+  @override
+  String get sameVolumeHint =>
+      'Gleicht lauter oder leiser aufgenommene Lieder an';
+
+  @override
+  String get micHeard => 'Ich höre deine Stimme';
+
+  @override
+  String get micQuiet => 'Unter der Mindestlautstärke: zählt als Stille';
+
+  @override
+  String get sensitivity => 'Mikrofonempfindlichkeit';
+
+  @override
+  String get sensitivityHint =>
+      'Mindestlautstärke, um als Stimme zu zählen. Niedriger hört leisere Töne.';
+
+  @override
+  String get anyOctave => 'Jede Oktave akzeptieren';
+
+  @override
+  String get anyOctaveHint =>
+      'Dieselbe Note tiefer oder höher zu singen zählt auch';
+
+  @override
+  String get strictness => 'Strenge der Erkennung';
+
+  @override
+  String get strictnessHint =>
+      'Fortgeschritten. Höher folgt der Stimme mehr, mit mehr Fehlern. Standard ist 0,15.';
+
+  @override
+  String get whenSinging => 'BEIM SINGEN';
+
+  @override
+  String get whenListening => 'BEIM ANHÖREN VON AUFNAHMEN';
+
+  @override
+  String get recordByDefault => 'Mit eingeschalteter Aufnahme beginnen';
+
+  @override
+  String get recordByDefaultHint => 'Du kannst es vor jedem Lied ändern';
+
+  @override
+  String get spaceLimit => 'Platz für Aufnahmen';
+
+  @override
+  String spaceLimitHint(String mb) {
+    return '$mb MB belegt. Über dem Limit werden die ältesten gelöscht.';
+  }
+
+  @override
+  String get recordingsFolder => 'Aufnahmeordner';
+
+  @override
+  String get exportFolder => 'Exportordner';
+
+  @override
+  String get songFolders => 'Liederordner';
+
+  @override
+  String get songFolder => 'Liederordner';
+
+  @override
+  String get addFolder => 'Ordner hinzufügen';
+
+  @override
+  String get addFolderHint =>
+      'Ein Ordner mit UltraStar-Liedern; Unterordner zählen mit';
+
+  @override
+  String get lastFolder => 'Mindestens ein Liederordner wird gebraucht.';
+
+  @override
+  String get removeFolder => 'Diesen Ordner aus der Liste entfernen?';
+
+  @override
+  String removeFolderDetail(String path) {
+    return '$path\nVon der Festplatte wird nichts gelöscht.';
+  }
+
+  @override
+  String get uvrMissing =>
+      'Trennt die Stimme von der Musik und ändert die Tonart';
+
+  @override
+  String get installed => 'Installiert';
+
+  @override
+  String get notInstalled => 'Nicht installiert';
+
+  @override
+  String get language => 'Sprache';
+
+  @override
+  String get systemLanguage => 'Wie Windows';
+
+  @override
+  String get fullScreen => 'Vollbild';
+
+  @override
+  String get fullScreenHint => 'F11 schaltet auf jedem Bildschirm um';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String removeSinger(String name) {
+    return '$name aus der Liste entfernen?';
+  }
+
+  @override
+  String get removeSingerDetail =>
+      'Punkte und Aufnahmen bleiben erhalten. Wer denselben Namen hinzufügt, holt alles zurück.';
+
+  @override
+  String deviceOn(String name) {
+    return 'Angeschlossen: $name';
+  }
+
+  @override
+  String deviceGone(String name) {
+    return 'Getrennt: $name';
+  }
+
+  @override
+  String get keyOriginalCurve => 'Originalkurve';
+
+  @override
+  String get keyDiagnostics => 'Diagnose';
+
+  @override
+  String get originalShown => 'Kurve der Originalstimme sichtbar';
+
+  @override
+  String get originalHidden => 'Kurve der Originalstimme ausgeblendet';
+
+  @override
+  String get showOriginal => 'Kurve der Originalstimme zeigen';
+
+  @override
+  String get showOriginalHint =>
+      'C schaltet während des Lieds um; gilt auch für Aufnahmen';
+
+  @override
+  String get keyNeedle => 'Stimmnadel';
+
+  @override
+  String get needleShown => 'Stimmnadel sichtbar';
+
+  @override
+  String get needleHidden => 'Stimmnadel ausgeblendet';
+
+  @override
+  String get showNeedle => 'Stimmnadel zeigen';
+
+  @override
+  String get showNeedleHint =>
+      'Von -1 bis +1 Halbton um die Mitte der Note; P schaltet während des Lieds um. Ändert die Punkte nicht';
+
+  @override
+  String get diagQuiet => 'Zu leise';
+
+  @override
+  String get diagNoise => 'Nicht periodisch';
+
+  @override
+  String get diagVoice => 'Hat eine Tonhöhe';
+
+  @override
+  String get diagTooShort => 'Zu kurz';
+
+  @override
+  String get diagLevel => 'Lautstärke';
+
+  @override
+  String get diagPeriod => 'Periodizität';
+
+  @override
+  String diagLimit(String value, String limit) {
+    return '$value (Grenze $limit)';
+  }
+
+  @override
+  String get diagAnalyzing => 'Originalstimme: wird analysiert…';
+
+  @override
+  String get diagNoOriginal =>
+      'Originalstimme: dieses Lied hat keine getrennte Stimme';
+
+  @override
+  String diagCoverage(String part) {
+    return '$part der Stimme hat mit diesen Grenzen eine Tonhöhe';
+  }
+
+  @override
+  String diagLatency(String input, String output, String delay) {
+    return 'Windows: Eingang $input ms, Ausgang $output ms · Verzögerung $delay ms';
+  }
+
+  @override
+  String diagFaults(String output, String mic) {
+    return 'Aussetzer: $output am Ausgang, $mic am Mikrofon';
+  }
+
+  @override
+  String get diagNoFaults => 'Keine Tonaussetzer';
+
+  @override
+  String diagStalls(String count) {
+    return 'Bildschirm hängt (über 0,1 s): $count';
+  }
+
+  @override
+  String get diagNoStalls => 'Der Bildschirm hing nicht';
+
+  @override
+  String diagPeak(String db) {
+    return 'Spitze in diesem Lied: $db dB (0 = übersteuert)';
+  }
+
+  @override
+  String get diagClipped => 'Übersteuert: senke die Mikrofonverstärkung';
+
+  @override
+  String get addSongs => 'Lieder hinzufügen';
+
+  @override
+  String get keyAddSongs => 'Lieder hinzufügen';
+
+  @override
+  String get addStep1 => 'Finde das Lied auf USDB';
+
+  @override
+  String get addStep1Do =>
+      'Die UltraStar-Seite hat Noten und Text. Lade die .txt herunter (ein kostenloses Konto ist nötig).';
+
+  @override
+  String get addStep2 => 'Lege die .txt in den Eingangsordner';
+
+  @override
+  String get addStep3 => 'Vorbereiten';
+
+  @override
+  String get addStep3Do =>
+      'Das Programm lädt den Ton des in der .txt genannten YouTube-Videos herunter und trennt die Stimme vom Instrumental.';
+
+  @override
+  String get openUsdb => 'USDB öffnen';
+
+  @override
+  String get openInbox => 'Ordner öffnen';
+
+  @override
+  String prepareN(String count) {
+    return '$count vorbereiten';
+  }
+
+  @override
+  String get prepareNone => 'Nichts vorzubereiten';
+
+  @override
+  String get stopPreparing => 'Stoppen';
+
+  @override
+  String get haveFolder =>
+      'Hast du schon UltraStar-Lieder auf diesem Computer?';
+
+  @override
+  String get addSongFolder => 'Ordner hinzufügen';
+
+  @override
+  String get inboxEmpty => 'Der Eingangsordner ist leer';
+
+  @override
+  String get inboxEmptyDo =>
+      'Die .txt, die du dort hineinlegst, erscheinen hier.';
+
+  @override
+  String get issueNotASong => 'Kein UltraStar-Lied';
+
+  @override
+  String get issueNoVideo => 'Kein YouTube-Link im #VIDEO-Tag';
+
+  @override
+  String get issueFolderExists => 'Ein Ordner mit diesem Namen existiert schon';
+
+  @override
+  String get prepWaiting => 'In der Warteschlange';
+
+  @override
+  String get prepReady => 'Bereit zum Vorbereiten';
+
+  @override
+  String get prepDone => 'Bereit zum Singen';
+
+  @override
+  String get stepStarting => 'Startet';
+
+  @override
+  String get stepDownloader => 'yt-dlp wird heruntergeladen (24 MB)';
+
+  @override
+  String get stepJsEngine => 'Deno wird heruntergeladen (44 MB)';
+
+  @override
+  String get stepModel => 'Trennungsmodell wird heruntergeladen (913 MB)';
+
+  @override
+  String get stepDownloading => 'Download von YouTube';
+
+  @override
+  String get stepConverting => 'Ton wird umgewandelt';
+
+  @override
+  String get stepUpdating => 'yt-dlp wird aktualisiert';
+
+  @override
+  String get stepLoadingModel => 'Trennungsmodell wird geladen';
+
+  @override
+  String get stepSeparating => 'Stimme wird getrennt';
+
+  @override
+  String get stepSaving => 'Stimme und Instrumental werden gespeichert';
+
+  @override
+  String leftMinutes(String n) {
+    return 'noch etwa $n Min.';
+  }
+
+  @override
+  String leftSeconds(String n) {
+    return 'noch etwa $n s';
+  }
+
+  @override
+  String get uvrNeeded => 'Ultimate Vocal Remover fehlt';
+
+  @override
+  String get uvrNeededDo =>
+      'Er trennt die Stimme von der Musik. Installiere Version 6 und komm zurück.';
+
+  @override
+  String get uvrDownload => 'UVR-Seite';
+
+  @override
+  String get searchAgainShort => 'Nochmal schauen';
+
+  @override
+  String get noticeTitle => 'Vor dem Herunterladen';
+
+  @override
+  String get noticeText =>
+      'Lade nur Lieder herunter, die du benutzen darfst. Der Ton kommt von YouTube und bleibt auf diesem Computer.';
+
+  @override
+  String get firstTimeTitle => 'Beim ersten Mal';
+
+  @override
+  String firstTimeText(String list) {
+    return 'Das Programm lädt von den offiziellen Seiten herunter und prüft jede Datei:\n$list';
+  }
+
+  @override
+  String get firstTimeTools => '• yt-dlp und Deno, um YouTube zu lesen (68 MB)';
+
+  @override
+  String get firstTimeModel =>
+      '• das Modell, das die Stimme trennt (913 MB, im UVR-Ordner gespeichert)';
+
+  @override
+  String get continueAction => 'Weiter';
+
+  @override
+  String prepFinished(String done, String failed) {
+    return 'Vorbereitung fertig: $done bereit, $failed mit Problemen.';
+  }
+
+  @override
+  String get prepRunningExit => 'Lieder werden vorbereitet';
+
+  @override
+  String get prepRunningExitDo =>
+      'Jetzt schließen stoppt sie. Das laufende Lied kommt zurück in die Warteschlange.';
+
+  @override
+  String get closeAnyway => 'Schließen';
+
+  @override
+  String get separationModel => 'Trennungsmodell';
+
+  @override
+  String get separationModelHint =>
+      'Standard ist MB-Roformer-Kim. Andere Modelle werden über UVR selbst installiert.';
+
+  @override
+  String get loadingModels => 'UVR-Modelle werden gelesen…';
+
+  @override
+  String defaultModel(String name) {
+    return '$name (Standard)';
+  }
+
+  @override
+  String get errNoUvr => 'Ultimate Vocal Remover fehlt';
+
+  @override
+  String get errNoUvrDo =>
+      'Installiere UVR 6, um die Stimme von Liedern zu trennen.';
+
+  @override
+  String get errFolderExists => 'Ein Ordner mit diesem Namen existiert schon';
+
+  @override
+  String get errFolderExistsDo =>
+      'Benenne die .txt oder den vorhandenen Ordner um.';
+
+  @override
+  String get errDownload => 'Download von YouTube fehlgeschlagen';
+
+  @override
+  String errDownloadDo(String detail) {
+    return 'Prüfe den Link im #VIDEO-Tag. ($detail)';
+  }
+
+  @override
+  String get errSeparation => 'UVR hat die Stimme nicht getrennt';
+
+  @override
+  String errSeparationDo(String detail) {
+    return 'Versuche es erneut oder wähle ein anderes Modell. ($detail)';
+  }
+
+  @override
+  String get errNoStems => 'Dieses Modell trennt die Stimme nicht';
+
+  @override
+  String errNoStemsDo(String detail) {
+    return 'Wähle ein anderes Modell unter Einstellungen > Lieder. ($detail)';
+  }
+
+  @override
+  String get errNetwork => 'Download fehlgeschlagen';
+
+  @override
+  String errNetworkDo(String detail) {
+    return 'Prüfe das Internet und versuche es erneut; was schon da ist, bleibt erhalten. ($detail)';
+  }
+
+  @override
+  String get errCorrupted =>
+      'Die heruntergeladene Datei stimmt nicht mit der offiziellen überein';
+
+  @override
+  String errCorruptedDo(String detail) {
+    return 'Versuche es erneut. ($detail)';
+  }
+
+  @override
+  String get errDiskFull => 'Nicht genug Speicherplatz';
+
+  @override
+  String errDiskFullDo(String detail) {
+    return 'Mach 1,1 GB auf $detail frei.';
+  }
+
+  @override
+  String get voiceHeard =>
+      'Grün: der Detektor hört deine Stimme (Lautstärke und Strenge). Rot: eines von beiden hat sie blockiert.';
+
+  @override
+  String get liveMonitor => 'Meine Stimme im Lautsprecher hören';
+
+  @override
+  String get liveMonitorHint =>
+      'Live-Mithören über den Ausgang des Programms, mit den Einstellungen von Stimme und Effekte. Schalte es aus, wenn dein Mikrofon schon eigenes Mithören hat';
+
+  @override
+  String get liveMonitorVolume => 'Lautstärke des Mithörens';
+
+  @override
+  String get uvrReminderTitle =>
+      'Ultimate Vocal Remover 6 wurde nicht installiert';
+
+  @override
+  String get uvrReminderText =>
+      'Er wird nur zum Hinzufügen von Liedern und zum Ändern der Tonart gebraucht. Lade die Version für deine Grafikkarte herunter.';
+
+  @override
+  String get uvrReminderOpened =>
+      'Ich habe die Seite im Browser geöffnet. Wähle die Version für deine Grafikkarte.';
+
+  @override
+  String get openDownloads => 'Downloadseite öffnen';
+
+  @override
+  String get dontRemind => 'Nicht mehr erinnern';
+}

@@ -41,8 +41,16 @@ ShowLanguageDialog=yes
 [Languages]
 Name: "ptbr"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
+Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl"
+Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 
-; O programa tem portugues e ingles (app/lib/l10n). Idioma novo: mais uma linha acima e as mensagens
+; Os idiomas do programa (app/lib/l10n). Idioma novo: mais uma linha acima e as mensagens
 ; abaixo, com o LangCode igual ao do .arb.
 [CustomMessages]
 ptbr.LangCode=pt
@@ -89,8 +97,192 @@ ptbr.UvrWaiting=Aguardando o instalador do UVR terminar...
 en.UvrWaiting=Waiting for the UVR installer to finish...
 ptbr.UvrUnfinished=a instalação do UVR não foi concluída
 en.UvrUnfinished=the UVR installation was not completed
-ptbr.UvrMissing=O Ultimate Vocal Remover 6 não foi instalado:%n%1%n%nO Kara-o-que será instalado normalmente. Para instalar o UVR depois: Biblioteca > Adicionar músicas.
-en.UvrMissing=Ultimate Vocal Remover 6 was not installed:%n%1%n%nKara-o-que will be installed normally. To install UVR later: Library > Add songs.
+ptbr.UvrMissing=O Ultimate Vocal Remover 6 não foi instalado:%n%1%n%nO Kara-o-que será instalado normalmente e vai mostrar onde baixar o UVR.
+en.UvrMissing=Ultimate Vocal Remover 6 was not installed:%n%1%n%nKara-o-que will be installed normally and will show where to download UVR.
+es.LangCode=es
+es.UvrTitle=Ultimate Vocal Remover 6 (opcional)
+es.UvrSub=Programa gratuito que separa la voz del instrumental
+es.UvrDown=Descargando Ultimate Vocal Remover 6
+es.UvrDownSub=Puede tardar. Si se detiene o falla, Kara-o-que se instala igualmente.
+es.UvrInst=Instalando Ultimate Vocal Remover 6
+es.UvrInstSub=Sigue la ventana del instalador de UVR. Después Kara-o-que continúa aquí.
+es.UvrWhy=Kara-o-que usa UVR para preparar canciones nuevas (Añadir canciones) y para cambiar el tono. Para cantar no hace falta.
+es.GpuNone=no identificada
+es.UvrGpu=Descarga la versión compatible con tu tarjeta gráfica. Tarjeta de este equipo: %1. La versión indicada ya está marcada.
+es.UvrOpt0=NVIDIA GTX 900 a RTX 40, o sin tarjeta compatible (1,7 GB)
+es.UvrOpt1=NVIDIA RTX 50 (1,9 GB)
+es.UvrOpt2=AMD Radeon RX 7000 o RX 9000 (3 GB)
+es.UvrOpt3=AMD Radeon RX 400 a RX 6000, o Intel Arc (0,3 GB)
+es.UvrDoubt=En caso de duda, usa la primera: sin tarjeta compatible usa el procesador, mucho más despacio. Una vez instalado, UVR ocupa varios GB.
+es.UvrHave=Ultimate Vocal Remover 6 ya está instalado
+es.UvrAlso=Instalar también Ultimate Vocal Remover 6
+es.UvrNoSpace=falta espacio en el disco para la descarga
+es.UvrAbort=la descarga se canceló
+es.UvrFail=la descarga falló (comprueba la conexión a internet)
+es.UvrWaiting=Esperando a que termine el instalador de UVR...
+es.UvrUnfinished=la instalación de UVR no se completó
+es.UvrMissing=Ultimate Vocal Remover 6 no se instaló:%n%1%n%nKara-o-que se instalará normalmente y mostrará dónde descargar UVR.
+fr.LangCode=fr
+fr.UvrTitle=Ultimate Vocal Remover 6 (facultatif)
+fr.UvrSub=Programme gratuit qui sépare la voix de l'instrumental
+fr.UvrDown=Téléchargement d'Ultimate Vocal Remover 6
+fr.UvrDownSub=Cela peut être long. En cas d'arrêt ou d'échec, Kara-o-que est installé quand même.
+fr.UvrInst=Installation d'Ultimate Vocal Remover 6
+fr.UvrInstSub=Suis la fenêtre d'installation d'UVR. Kara-o-que continue ensuite ici.
+fr.UvrWhy=Kara-o-que utilise UVR pour préparer de nouvelles chansons (Ajouter des chansons) et pour changer la tonalité. Il n'est pas nécessaire pour chanter.
+fr.GpuNone=non identifiée
+fr.UvrGpu=Télécharge la version adaptée à ta carte graphique. Carte de cet ordinateur : %1. La version conseillée est déjà cochée.
+fr.UvrOpt0=NVIDIA GTX 900 à RTX 40, ou sans carte compatible (1,7 Go)
+fr.UvrOpt1=NVIDIA RTX 50 (1,9 Go)
+fr.UvrOpt2=AMD Radeon RX 7000 ou RX 9000 (3 Go)
+fr.UvrOpt3=AMD Radeon RX 400 à RX 6000, ou Intel Arc (0,3 Go)
+fr.UvrDoubt=En cas de doute, prends la première : sans carte compatible, elle utilise le processeur, bien plus lentement. Une fois installé, UVR occupe plusieurs Go.
+fr.UvrHave=Ultimate Vocal Remover 6 est déjà installé
+fr.UvrAlso=Installer aussi Ultimate Vocal Remover 6
+fr.UvrNoSpace=pas assez de place sur le disque pour le téléchargement
+fr.UvrAbort=le téléchargement a été annulé
+fr.UvrFail=le téléchargement a échoué (vérifie la connexion internet)
+fr.UvrWaiting=En attente de la fin de l'installation d'UVR...
+fr.UvrUnfinished=l'installation d'UVR n'a pas été terminée
+fr.UvrMissing=Ultimate Vocal Remover 6 n'a pas été installé :%n%1%n%nKara-o-que sera installé normalement et indiquera où télécharger UVR.
+de.LangCode=de
+de.UvrTitle=Ultimate Vocal Remover 6 (optional)
+de.UvrSub=Kostenloses Programm, das die Stimme vom Instrumental trennt
+de.UvrDown=Ultimate Vocal Remover 6 wird heruntergeladen
+de.UvrDownSub=Das kann dauern. Bei Abbruch oder Fehler wird Kara-o-que trotzdem installiert.
+de.UvrInst=Ultimate Vocal Remover 6 wird installiert
+de.UvrInstSub=Folge dem Fenster des UVR-Installers. Danach geht es hier mit Kara-o-que weiter.
+de.UvrWhy=Kara-o-que nutzt UVR, um neue Lieder vorzubereiten (Lieder hinzufügen) und die Tonart zu ändern. Zum Singen ist es nicht nötig.
+de.GpuNone=nicht erkannt
+de.UvrGpu=Lade die Version herunter, die zu deiner Grafikkarte passt. Karte dieses Computers: %1. Die empfohlene Version ist schon markiert.
+de.UvrOpt0=NVIDIA GTX 900 bis RTX 40, oder keine passende Karte (1,7 GB)
+de.UvrOpt1=NVIDIA RTX 50 (1,9 GB)
+de.UvrOpt2=AMD Radeon RX 7000 oder RX 9000 (3 GB)
+de.UvrOpt3=AMD Radeon RX 400 bis RX 6000, oder Intel Arc (0,3 GB)
+de.UvrDoubt=Im Zweifel die erste nehmen: ohne passende Karte nutzt sie den Prozessor, deutlich langsamer. Installiert belegt UVR mehrere GB.
+de.UvrHave=Ultimate Vocal Remover 6 ist bereits installiert
+de.UvrAlso=Auch Ultimate Vocal Remover 6 installieren
+de.UvrNoSpace=zu wenig Speicherplatz für den Download
+de.UvrAbort=der Download wurde abgebrochen
+de.UvrFail=der Download ist fehlgeschlagen (Internetverbindung prüfen)
+de.UvrWaiting=Warten auf das Ende des UVR-Installers...
+de.UvrUnfinished=die UVR-Installation wurde nicht abgeschlossen
+de.UvrMissing=Ultimate Vocal Remover 6 wurde nicht installiert:%n%1%n%nKara-o-que wird normal installiert und zeigt, wo man UVR herunterladen kann.
+it.LangCode=it
+it.UvrTitle=Ultimate Vocal Remover 6 (facoltativo)
+it.UvrSub=Programma gratuito che separa la voce dalla base
+it.UvrDown=Download di Ultimate Vocal Remover 6
+it.UvrDownSub=Può richiedere tempo. Se si ferma o non riesce, Kara-o-que viene installato comunque.
+it.UvrInst=Installazione di Ultimate Vocal Remover 6
+it.UvrInstSub=Segui la finestra del programma di installazione di UVR. Poi Kara-o-que continua qui.
+it.UvrWhy=Kara-o-que usa UVR per preparare nuove canzoni (Aggiungi canzoni) e per cambiare la tonalità. Per cantare non serve.
+it.GpuNone=non identificata
+it.UvrGpu=Scarica la versione adatta alla tua scheda video. Scheda di questo computer: %1. La versione consigliata è già selezionata.
+it.UvrOpt0=NVIDIA da GTX 900 a RTX 40, o nessuna scheda compatibile (1,7 GB)
+it.UvrOpt1=NVIDIA RTX 50 (1,9 GB)
+it.UvrOpt2=AMD Radeon RX 7000 o RX 9000 (3 GB)
+it.UvrOpt3=AMD Radeon da RX 400 a RX 6000, o Intel Arc (0,3 GB)
+it.UvrDoubt=Nel dubbio usa la prima: senza scheda compatibile usa il processore, molto più lentamente. Una volta installato, UVR occupa vari GB.
+it.UvrHave=Ultimate Vocal Remover 6 è già installato
+it.UvrAlso=Installa anche Ultimate Vocal Remover 6
+it.UvrNoSpace=spazio su disco insufficiente per il download
+it.UvrAbort=il download è stato annullato
+it.UvrFail=il download non è riuscito (controlla la connessione internet)
+it.UvrWaiting=In attesa che finisca l'installazione di UVR...
+it.UvrUnfinished=l'installazione di UVR non è stata completata
+it.UvrMissing=Ultimate Vocal Remover 6 non è stato installato:%n%1%n%nKara-o-que sarà installato normalmente e mostrerà dove scaricare UVR.
+nl.LangCode=nl
+nl.UvrTitle=Ultimate Vocal Remover 6 (optioneel)
+nl.UvrSub=Gratis programma dat de zang van de instrumentale muziek scheidt
+nl.UvrDown=Ultimate Vocal Remover 6 downloaden
+nl.UvrDownSub=Dit kan even duren. Als het stopt of mislukt, wordt Kara-o-que toch geïnstalleerd.
+nl.UvrInst=Ultimate Vocal Remover 6 installeren
+nl.UvrInstSub=Volg het venster van het UVR-installatieprogramma. Daarna gaat Kara-o-que hier verder.
+nl.UvrWhy=Kara-o-que gebruikt UVR om nieuwe nummers voor te bereiden (Nummers toevoegen) en om de toonsoort te wijzigen. Om te zingen is het niet nodig.
+nl.GpuNone=niet herkend
+nl.UvrGpu=Download de versie die bij je videokaart past. Kaart van deze computer: %1. De aanbevolen versie is al geselecteerd.
+nl.UvrOpt0=NVIDIA GTX 900 tot RTX 40, of geen geschikte kaart (1,7 GB)
+nl.UvrOpt1=NVIDIA RTX 50 (1,9 GB)
+nl.UvrOpt2=AMD Radeon RX 7000 of RX 9000 (3 GB)
+nl.UvrOpt3=AMD Radeon RX 400 tot RX 6000, of Intel Arc (0,3 GB)
+nl.UvrDoubt=Kies bij twijfel de eerste: zonder geschikte kaart gebruikt die de processor, veel langzamer. Eenmaal geïnstalleerd neemt UVR meerdere GB in.
+nl.UvrHave=Ultimate Vocal Remover 6 is al geïnstalleerd
+nl.UvrAlso=Ook Ultimate Vocal Remover 6 installeren
+nl.UvrNoSpace=te weinig schijfruimte voor de download
+nl.UvrAbort=de download is geannuleerd
+nl.UvrFail=de download is mislukt (controleer de internetverbinding)
+nl.UvrWaiting=Wachten tot het UVR-installatieprogramma klaar is...
+nl.UvrUnfinished=de installatie van UVR is niet voltooid
+nl.UvrMissing=Ultimate Vocal Remover 6 is niet geïnstalleerd:%n%1%n%nKara-o-que wordt gewoon geïnstalleerd en laat zien waar je UVR kunt downloaden.
+pl.LangCode=pl
+pl.UvrTitle=Ultimate Vocal Remover 6 (opcjonalnie)
+pl.UvrSub=Darmowy program, który oddziela głos od podkładu
+pl.UvrDown=Pobieranie Ultimate Vocal Remover 6
+pl.UvrDownSub=Może to potrwać. W razie przerwania lub błędu Kara-o-que i tak zostanie zainstalowane.
+pl.UvrInst=Instalowanie Ultimate Vocal Remover 6
+pl.UvrInstSub=Postępuj zgodnie z oknem instalatora UVR. Potem Kara-o-que będzie kontynuowane tutaj.
+pl.UvrWhy=Kara-o-que używa UVR do przygotowania nowych piosenek (Dodaj piosenki) i do zmiany tonacji. Do śpiewania nie jest potrzebny.
+pl.GpuNone=nie rozpoznano
+pl.UvrGpu=Pobierz wersję pasującą do twojej karty graficznej. Karta tego komputera: %1. Zalecana wersja jest już zaznaczona.
+pl.UvrOpt0=NVIDIA od GTX 900 do RTX 40 lub brak zgodnej karty (1,7 GB)
+pl.UvrOpt1=NVIDIA RTX 50 (1,9 GB)
+pl.UvrOpt2=AMD Radeon RX 7000 lub RX 9000 (3 GB)
+pl.UvrOpt3=AMD Radeon od RX 400 do RX 6000 lub Intel Arc (0,3 GB)
+pl.UvrDoubt=W razie wątpliwości wybierz pierwszą: bez zgodnej karty używa procesora, dużo wolniej. Po instalacji UVR zajmuje kilka GB.
+pl.UvrHave=Ultimate Vocal Remover 6 jest już zainstalowany
+pl.UvrAlso=Zainstaluj też Ultimate Vocal Remover 6
+pl.UvrNoSpace=za mało miejsca na dysku na pobranie
+pl.UvrAbort=pobieranie zostało anulowane
+pl.UvrFail=pobieranie nie powiodło się (sprawdź połączenie z internetem)
+pl.UvrWaiting=Oczekiwanie na zakończenie instalatora UVR...
+pl.UvrUnfinished=instalacja UVR nie została ukończona
+pl.UvrMissing=Ultimate Vocal Remover 6 nie został zainstalowany:%n%1%n%nKara-o-que zostanie zainstalowane normalnie i pokaże, skąd pobrać UVR.
+ru.LangCode=ru
+ru.UvrTitle=Ultimate Vocal Remover 6 (необязательно)
+ru.UvrSub=Бесплатная программа, которая отделяет голос от минусовки
+ru.UvrDown=Скачивание Ultimate Vocal Remover 6
+ru.UvrDownSub=Это может занять время. При остановке или ошибке Kara-o-que всё равно установится.
+ru.UvrInst=Установка Ultimate Vocal Remover 6
+ru.UvrInstSub=Следуйте указаниям в окне установщика UVR. Затем установка Kara-o-que продолжится здесь.
+ru.UvrWhy=Kara-o-que использует UVR для подготовки новых песен (Добавить песни) и для смены тональности. Для пения он не нужен.
+ru.GpuNone=не определена
+ru.UvrGpu=Скачайте версию, подходящую для вашей видеокарты. Видеокарта этого компьютера: %1. Рекомендуемая версия уже отмечена.
+ru.UvrOpt0=NVIDIA от GTX 900 до RTX 40 или нет подходящей карты (1,7 ГБ)
+ru.UvrOpt1=NVIDIA RTX 50 (1,9 ГБ)
+ru.UvrOpt2=AMD Radeon RX 7000 или RX 9000 (3 ГБ)
+ru.UvrOpt3=AMD Radeon от RX 400 до RX 6000 или Intel Arc (0,3 ГБ)
+ru.UvrDoubt=Если сомневаетесь, выберите первую: без подходящей карты она использует процессор, гораздо медленнее. После установки UVR занимает несколько ГБ.
+ru.UvrHave=Ultimate Vocal Remover 6 уже установлен
+ru.UvrAlso=Установить также Ultimate Vocal Remover 6
+ru.UvrNoSpace=не хватает места на диске для скачивания
+ru.UvrAbort=скачивание отменено
+ru.UvrFail=скачивание не удалось (проверьте подключение к интернету)
+ru.UvrWaiting=Ожидание завершения установщика UVR...
+ru.UvrUnfinished=установка UVR не была завершена
+ru.UvrMissing=Ultimate Vocal Remover 6 не был установлен:%n%1%n%nKara-o-que установится как обычно и покажет, где скачать UVR.
+uk.LangCode=uk
+uk.UvrTitle=Ultimate Vocal Remover 6 (необов'язково)
+uk.UvrSub=Безкоштовна програма, яка відділяє голос від мінусовки
+uk.UvrDown=Завантаження Ultimate Vocal Remover 6
+uk.UvrDownSub=Це може тривати довго. У разі зупинки або помилки Kara-o-que все одно встановиться.
+uk.UvrInst=Встановлення Ultimate Vocal Remover 6
+uk.UvrInstSub=Дотримуйтеся вказівок у вікні інсталятора UVR. Потім встановлення Kara-o-que продовжиться тут.
+uk.UvrWhy=Kara-o-que використовує UVR для підготовки нових пісень (Додати пісні) і для зміни тональності. Для співу він не потрібен.
+uk.GpuNone=не визначена
+uk.UvrGpu=Завантажте версію, що підходить для вашої відеокарти. Відеокарта цього комп'ютера: %1. Рекомендовану версію вже позначено.
+uk.UvrOpt0=NVIDIA від GTX 900 до RTX 40 або немає сумісної карти (1,7 ГБ)
+uk.UvrOpt1=NVIDIA RTX 50 (1,9 ГБ)
+uk.UvrOpt2=AMD Radeon RX 7000 або RX 9000 (3 ГБ)
+uk.UvrOpt3=AMD Radeon від RX 400 до RX 6000 або Intel Arc (0,3 ГБ)
+uk.UvrDoubt=Якщо сумніваєтеся, виберіть першу: без сумісної карти вона використовує процесор, значно повільніше. Після встановлення UVR займає кілька ГБ.
+uk.UvrHave=Ultimate Vocal Remover 6 уже встановлено
+uk.UvrAlso=Встановити також Ultimate Vocal Remover 6
+uk.UvrNoSpace=бракує місця на диску для завантаження
+uk.UvrAbort=завантаження скасовано
+uk.UvrFail=завантаження не вдалося (перевірте з'єднання з інтернетом)
+uk.UvrWaiting=Очікування завершення інсталятора UVR...
+uk.UvrUnfinished=встановлення UVR не було завершено
+uk.UvrMissing=Ultimate Vocal Remover 6 не встановлено:%n%1%n%nKara-o-que встановиться як зазвичай і покаже, де завантажити UVR.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -377,12 +569,20 @@ begin
   end;
 end;
 
-{ Idioma inicial do programa (koq-api, startup); o escolhido em Configuracoes manda sobre ele }
+{ Idioma inicial do programa (koq-api, startup); o escolhido em Configuracoes manda sobre ele.
+  uvr-pendente.txt: o programa lembra do UVR ao abrir ate ele aparecer (koq-api, startup). }
 procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Note: String;
 begin
   if (CurStep <> ssPostInstall) or WizardSilent then
     Exit;
   ForceDirectories(ExpandConstant('{userappdata}\Kara-o-que'));
   SaveStringToFile(ExpandConstant('{userappdata}\Kara-o-que\idioma-instalador.txt'),
     CustomMessage('LangCode'), False);
+  Note := ExpandConstant('{userappdata}\Kara-o-que\uvr-pendente.txt');
+  if WantUvr and not UvrInstalled then
+    SaveStringToFile(Note, 'UVR nao instalado pelo Kara-o-que-Setup', False)
+  else
+    DeleteFile(Note);
 end;

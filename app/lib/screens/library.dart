@@ -376,7 +376,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
               spacing: 8,
               children: [
                 CircleAvatar(radius: 4, backgroundColor: color),
-                Text(label, style: inter(13, color: color)),
+                // Em alguns idiomas o estado é comprido: corta com reticências.
+                Flexible(
+                  child: Text(
+                    label,
+                    style: inter(13, color: color),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ),
           ),

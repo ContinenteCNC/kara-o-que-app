@@ -6,9 +6,10 @@
 
 use crate::faults::{Fault, Faults};
 use crate::{FADE_S, hermite};
+use koq_core::fx::{self, Limiter, VoiceFx};
 use rtrb::{Consumer, Producer, RingBuffer};
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering::*};
+use std::sync::{Arc, Mutex};
 
 /// O plano previa ±0,1%. Com relógios 1000 ppm (0,1%) distantes isso só empataria com a deriva e
 /// nunca recuperaria a folga; por isso o dobro.
@@ -35,9 +36,55 @@ struct Link {
     ppm: AtomicU32,
 }
 
+/// Bloco dos efeitos ao vivo (amostras do microfone): 2,7 ms a 48 kHz. Os efeitos custam ~9% do
+/// tempo real nele (medido, reverb igreja); cada bloco espera no máximo este tanto para completar.
+pub const LIVE_BLOCK: usize = 128;
+
+/// Efeitos da voz ao vivo: equalizador, compressor, limitador sem olhar adiante (não soma atraso) e
+/// reverb, somado em mono. Criar fora da thread de áudio.
+pub struct LiveFx {
+    fx: VoiceFx,
+    limiter: Limiter,
+    stage: Vec<f32>,
+    fill: usize,
+    dry: Vec<f32>,
+    stereo: Vec<f32>,
+}
+
+impl LiveFx {
+    /// `typical`: nível da voz cantada em cheio (o compressor age em relação a ele).
+    pub fn new(settings: fx::Settings, rate: u32, typical: f32) -> Box<Self> {
+        Box::new(Self {
+            fx: VoiceFx::new(settings, rate, LIVE_BLOCK, typical),
+            limiter: Limiter::new(rate, 1.0),
+            stage: vec![0.0; LIVE_BLOCK],
+            fill: 0,
+            dry: vec![0.0; LIVE_BLOCK],
+            stereo: vec![0.0; 2 * LIVE_BLOCK],
+        })
+    }
+
+    /// Um bloco cheio em `stage` vira voz com efeitos em `dry`.
+    fn run(&mut self) {
+        self.fx.dry(&self.stage, &mut self.dry);
+        // Sem o bloco seguinte: o limitador só olha o atual.
+        self.limiter.process(&mut self.dry, 1.0, 0.0);
+        self.stereo.fill(0.0);
+        self.fx.add_echo(&self.dry, &mut self.stereo);
+        for (d, e) in self.dry.iter_mut().zip(self.stereo.as_chunks::<2>().0) {
+            *d += (e[0] + e[1]) / 2.0;
+        }
+        self.fill = 0;
+    }
+}
+
 pub struct MonitorIn {
     ring: Producer<f32>,
     link: Arc<Link>,
+    fx: Option<Box<LiveFx>>,
+    /// Efeitos novos (`None` = sem efeitos) e os que saíram, para liberar fora da thread de áudio.
+    inbox: Consumer<Option<Box<LiveFx>>>,
+    retired: Producer<Box<LiveFx>>,
 }
 
 pub struct MonitorOut {
@@ -58,7 +105,12 @@ pub struct MonitorOut {
 
 /// Liga, desliga e lê o retorno de fora da thread de áudio.
 #[derive(Clone)]
-pub struct MonitorControl(Arc<Link>);
+pub struct MonitorControl(Arc<Link>, Arc<Mutex<FxMail>>);
+
+struct FxMail {
+    send: Producer<Option<Box<LiveFx>>>,
+    back: Consumer<Box<LiveFx>>,
+}
 
 #[derive(Clone, Copy, Debug)]
 pub struct MonitorStatus {
@@ -72,6 +124,16 @@ impl MonitorControl {
     pub fn set(&self, on: bool, gain: f32) {
         self.0.gain.store(gain.to_bits(), Relaxed);
         self.0.on.store(on, Relaxed);
+    }
+
+    /// Troca os efeitos da voz ao vivo; `None` = voz limpa.
+    pub fn set_fx(&self, fx: Option<Box<LiveFx>>) {
+        let mut m = self
+            .1
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        while m.back.pop().is_ok() {}
+        let _ = m.send.push(fx);
     }
 
     pub fn status(&self) -> MonitorStatus {
@@ -105,12 +167,50 @@ pub fn monitor(
         running: false,
         fade: 0.0,
     };
-    let control = MonitorControl(link.clone());
-    (MonitorIn { ring: tx, link }, out, control)
+    let (send, inbox) = RingBuffer::new(4);
+    let (retired, back) = RingBuffer::new(8);
+    let control = MonitorControl(link.clone(), Arc::new(Mutex::new(FxMail { send, back })));
+    let input = MonitorIn {
+        ring: tx,
+        link,
+        fx: None,
+        inbox,
+        retired,
+    };
+    (input, out, control)
 }
 
 impl MonitorIn {
     pub(crate) fn push(&mut self, data: &[f32], channels: usize, now_ns: u64) {
+        while let Ok(new) = self.inbox.pop() {
+            if let Some(old) = std::mem::replace(&mut self.fx, new) {
+                // Fila cheia só se ninguém trocar os efeitos por muito tempo: aí libera aqui mesmo.
+                let _ = self.retired.push(old);
+            }
+        }
+        if let Some(fx) = self.fx.as_mut()
+            && self.link.on.load(Relaxed)
+        {
+            // Em blocos fixos: o que não completa um bloco espera o próximo pacote do microfone.
+            let mut sent = 0;
+            for v in data.iter().step_by(channels) {
+                fx.stage[fx.fill] = *v;
+                fx.fill += 1;
+                if fx.fill == LIVE_BLOCK {
+                    fx.run();
+                    let n = LIVE_BLOCK.min(self.ring.slots());
+                    if let Ok(chunk) = self.ring.write_chunk_uninit(n) {
+                        chunk.fill_from_iter(fx.dry.iter().copied());
+                    }
+                    sent += LIVE_BLOCK;
+                }
+            }
+            if sent > 0 {
+                self.link.block.fetch_max(sent as u32, Relaxed);
+                self.link.last_ns.store(now_ns, Release);
+            }
+            return;
+        }
         let len = data.len() / channels;
         // Saída parada: a fila enche e o resto é ignorado. Quem lê recomeça sozinho.
         let n = len.min(self.ring.slots());

@@ -57,6 +57,20 @@ fn thirty_minutes_without_a_fault() {
     }
 }
 
+/// Com os efeitos ao vivo (reverb da igreja, o mais pesado): nem falha nem estalo a mais.
+#[test]
+fn live_effects_keep_the_monitor_clean() {
+    // Os efeitos custam tempo de verdade na simulação: dois cenários de meio minuto (a 5 min por
+    // cenário, todos passaram, mas levou 6 min).
+    for s in scenarios(Arrangement::KoqFx).into_iter().take(2) {
+        let r = run(&Scenario { minutes: 0.5, ..s }, 1);
+        println!("{s:?}\n  {r:?}");
+        assert_eq!(r.output_underruns, 0, "{s:?} {r:?}");
+        assert_eq!(r.clicks, 0, "{s:?} {r:?}");
+        assert!(r.delay_max_ms < 25.0, "{s:?} {r:?}");
+    }
+}
+
 /// O arranjo do Open Karaoke nas mesmas condições: a hipótese do plano para o picote.
 #[test]
 fn open_karaoke_arrangement_crackles() {

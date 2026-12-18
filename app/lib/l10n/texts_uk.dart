@@ -1,0 +1,1478 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'texts.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Ukrainian (`uk`).
+class TextsUk extends Texts {
+  TextsUk([String locale = 'uk']) : super(locale);
+
+  @override
+  String get sectionSing => 'Співати';
+
+  @override
+  String get sectionLibrary => 'Бібліотека';
+
+  @override
+  String get sectionRecordings => 'Записи';
+
+  @override
+  String get sectionScores => 'Бали';
+
+  @override
+  String get sectionSettings => 'Налаштування';
+
+  @override
+  String get currentSinger => 'Поточний співак';
+
+  @override
+  String removedOld(String count) {
+    return 'Щоб вкластися в ліміт, я видалив найстаріші записи: $count.';
+  }
+
+  @override
+  String get sessionSaved => 'Сесію збережено.';
+
+  @override
+  String get space => 'Пробіл';
+
+  @override
+  String get keyChoose => 'вибрати';
+
+  @override
+  String get keySinger => 'співак';
+
+  @override
+  String get keyListen => 'слухати';
+
+  @override
+  String get keyListenRecording => 'послухати запис';
+
+  @override
+  String get keyDelete => 'видалити';
+
+  @override
+  String get keyRemove => 'прибрати';
+
+  @override
+  String get keyBack => 'назад';
+
+  @override
+  String get keyRecords => 'рекорди';
+
+  @override
+  String get keyHistory => 'історія';
+
+  @override
+  String get keyPause => 'пауза';
+
+  @override
+  String get keyLine => 'рядок';
+
+  @override
+  String get keyYourVoice => 'твій голос';
+
+  @override
+  String get keyMusic => 'музика';
+
+  @override
+  String get keyOriginal => 'оригінальний голос';
+
+  @override
+  String get keyEffects => 'ефекти';
+
+  @override
+  String get keyAdjust => 'налаштувати';
+
+  @override
+  String get keyExport => 'експорт';
+
+  @override
+  String get keyCategory => 'категорія';
+
+  @override
+  String get keyCategories => 'категорії';
+
+  @override
+  String get keySetting => 'параметр';
+
+  @override
+  String get keySettings => 'налаштування';
+
+  @override
+  String get keyCalibrate => 'калібрувати';
+
+  @override
+  String get keyNextField => 'наступне поле';
+
+  @override
+  String get keyRecord => 'записувати';
+
+  @override
+  String get keySing => 'співати';
+
+  @override
+  String get keyTone => 'тональність';
+
+  @override
+  String get keyChangeSong => 'змінити пісню';
+
+  @override
+  String get keyOpen => 'відкрити';
+
+  @override
+  String get keySearch => 'шукати';
+
+  @override
+  String get keySave => 'зберегти';
+
+  @override
+  String get keySaveOff => 'зберегти поза таблицею';
+
+  @override
+  String get keyDiscard => 'відкинути';
+
+  @override
+  String get keySingAgain => 'заспівати знову';
+
+  @override
+  String get keyToLibrary => 'назад до Бібліотеки';
+
+  @override
+  String get keySaveAndBack => 'зберегти й повернутися';
+
+  @override
+  String get keyLouder => 'гучніше';
+
+  @override
+  String get keyStop => 'зупинити';
+
+  @override
+  String get keyChooseSinger => 'вибрати співака';
+
+  @override
+  String get keyContinue => 'продовжити';
+
+  @override
+  String get keyNewSinger => 'новий співак';
+
+  @override
+  String get keySections => 'розділи';
+
+  @override
+  String get music => 'Музика';
+
+  @override
+  String get originalVoice => 'Оригінальний голос';
+
+  @override
+  String get yourVoice => 'Твій голос';
+
+  @override
+  String get muted => 'без звуку';
+
+  @override
+  String get pause => 'Пауза';
+
+  @override
+  String get goOn => 'Продовжити';
+
+  @override
+  String get cancel => 'Скасувати';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String get close => 'Закрити';
+
+  @override
+  String get tryAgain => 'Спробувати знову';
+
+  @override
+  String get delete => 'Видалити';
+
+  @override
+  String get remove => 'Прибрати';
+
+  @override
+  String get change => 'Змінити';
+
+  @override
+  String get choose => 'Вибрати';
+
+  @override
+  String get start => 'Почати';
+
+  @override
+  String get repeat => 'Повторити';
+
+  @override
+  String get everyone => 'Усі';
+
+  @override
+  String get noSinger => 'Без співака';
+
+  @override
+  String toneShort(String tone) {
+    return 'тональність $tone';
+  }
+
+  @override
+  String get audioIsBack => 'Звук повернувся. Натисни Пробіл, щоб продовжити.';
+
+  @override
+  String get micLevel => 'Рівень мікрофона';
+
+  @override
+  String get step1 => 'Хто співає';
+
+  @override
+  String get step2 => 'Пісня';
+
+  @override
+  String get step3 => 'Перед співом';
+
+  @override
+  String get errUnknown => 'Щось пішло не так';
+
+  @override
+  String get errNoMic => 'Мікрофон не знайдено';
+
+  @override
+  String get errNoMicDo => 'Підключи мікрофон і спробуй знову.';
+
+  @override
+  String get errNoOutput => 'Аудіовихід не знайдено';
+
+  @override
+  String get errNoOutputDo => 'Підключи навушники або колонки і спробуй знову.';
+
+  @override
+  String get errAudio => 'Мікрофон або аудіовихід не відкрився';
+
+  @override
+  String errAudioDo(String detail) {
+    return 'Закрий інші програми, які можуть використовувати звук, і спробуй знову. ($detail)';
+  }
+
+  @override
+  String get errSong => 'Не вдалося прочитати файл цієї пісні';
+
+  @override
+  String get errSongDo =>
+      'Її .txt не відкривається або не у форматі UltraStar.';
+
+  @override
+  String errSongLine(String line) {
+    return 'У рядку $line її .txt є помилка.';
+  }
+
+  @override
+  String get errMusicMissing => 'Звуку цієї пісні немає в папці';
+
+  @override
+  String get errMusicMissingDo =>
+      '.txt вказує на файл, якого немає поруч із ним.';
+
+  @override
+  String get errMusic => 'Не вдалося відкрити звук цієї пісні';
+
+  @override
+  String errMusicDo(String detail) {
+    return 'Файл може бути пошкоджений або в невідомому форматі. ($detail)';
+  }
+
+  @override
+  String get errName => 'Немає імені';
+
+  @override
+  String get errNameDo => 'Введи ім\'я співака.';
+
+  @override
+  String get errNewer => 'Твої дані з новішої версії';
+
+  @override
+  String get errNewerDo => 'Онови Kara-o-que?, щоб відкрити їх.';
+
+  @override
+  String get errStorage => 'Не вдалося зберегти або прочитати дані';
+
+  @override
+  String errStorageDo(String detail) {
+    return 'Перевір вільне місце на диску. ($detail)';
+  }
+
+  @override
+  String get errTool => 'Для зміни тональності потрібен UVR';
+
+  @override
+  String get errToolDo =>
+      'Встанови Ultimate Vocal Remover на цей комп\'ютер або співай в оригінальній тональності.';
+
+  @override
+  String get errTone => 'Не вдалося змінити тональність';
+
+  @override
+  String errToneDo(String detail) {
+    return 'Співай в оригінальній тональності або спробуй знову. ($detail)';
+  }
+
+  @override
+  String get errCancelled => 'Скасовано';
+
+  @override
+  String get errCancelledDo => 'Нічого не змінилося.';
+
+  @override
+  String get errVoice => 'Немає файлу запису';
+
+  @override
+  String get errVoiceDo =>
+      'Записаного голосу більше немає в папці. Бали залишаються в історії.';
+
+  @override
+  String get errExport => 'Не вдалося експортувати';
+
+  @override
+  String errExportDo(String detail) {
+    return 'Перевір вільне місце й папку експорту. ($detail)';
+  }
+
+  @override
+  String get errNotHeard => 'Мікрофон не почув звуків';
+
+  @override
+  String get errNotHeardDo =>
+      'Приклади навушник до мікрофона, зроби гучніше і спробуй знову.';
+
+  @override
+  String get singer => 'Співак';
+
+  @override
+  String get yourRecord => 'Твій рекорд';
+
+  @override
+  String get goldenNotes => 'Золоті ноти';
+
+  @override
+  String get openingSong => 'Відкриваю пісню…';
+
+  @override
+  String get recordMyVoice => 'Записувати мій голос';
+
+  @override
+  String recordLimit(String mb, String count) {
+    return 'Ліміт $mb МБ: під час збереження я видаляю найстаріші записи ($count).';
+  }
+
+  @override
+  String get recordHint =>
+      'Зберігає твій голос без музики, щоб послухати потім.';
+
+  @override
+  String get volumes => 'ГУЧНІСТЬ';
+
+  @override
+  String get guideHint => 'Тиха підказка на тлі';
+
+  @override
+  String get noVocal => 'У цієї пісні немає відокремленого голосу';
+
+  @override
+  String get deviceFallback =>
+      'Пристрій із налаштувань не підключено; використовую пристрій Windows за замовчуванням.';
+
+  @override
+  String get changeSong => 'Змінити пісню';
+
+  @override
+  String get sing => 'Співати';
+
+  @override
+  String get tone => 'Тональність';
+
+  @override
+  String get toneOriginal => 'Оригінал';
+
+  @override
+  String toneValue(String tone) {
+    return '$tone півтона';
+  }
+
+  @override
+  String toneValueOne(String tone) {
+    return '$tone півтон';
+  }
+
+  @override
+  String get toneHint => 'Нижче або вище; бали рахуються так само';
+
+  @override
+  String get toneSlow =>
+      'Уперше в цій тональності підготовка триває близько хвилини';
+
+  @override
+  String get toneNoTool => 'Потрібен встановлений Ultimate Vocal Remover';
+
+  @override
+  String preparingTone(String tone) {
+    return 'Готую пісню в тональності $tone…';
+  }
+
+  @override
+  String get filterAll => 'Усі';
+
+  @override
+  String get filterReady => 'Готові';
+
+  @override
+  String get filterDuets => 'Дуети';
+
+  @override
+  String get filterNever => 'Не співані';
+
+  @override
+  String get filterRecord => 'З рекордом';
+
+  @override
+  String get songBroken =>
+      'У .txt цієї пісні помилка, і вона не відкривається.';
+
+  @override
+  String get songNoAudio => 'Звуку цієї пісні немає в її папці.';
+
+  @override
+  String get searchingSongs => 'Шукаю пісні…';
+
+  @override
+  String get searchHint => 'Пошук за назвою, виконавцем або текстом (Ctrl+F)';
+
+  @override
+  String get noSongs => 'Пісень поки немає';
+
+  @override
+  String noSongsDetail(String folders) {
+    return 'Поклади пісні UltraStar (.txt і звук) у:\n$folders';
+  }
+
+  @override
+  String get searchAgain => 'Шукати знову';
+
+  @override
+  String get nothingFound => 'Пісень не знайдено';
+
+  @override
+  String get colSong => 'ПІСНЯ';
+
+  @override
+  String get colLength => 'ЧАС';
+
+  @override
+  String get colRecord => 'РЕКОРД';
+
+  @override
+  String get colState => 'СТАН';
+
+  @override
+  String get stateReady => 'Готова';
+
+  @override
+  String get stateNoSplit => 'Без окремого голосу';
+
+  @override
+  String get stateNoAudio => 'Без звуку';
+
+  @override
+  String get stateBroken => 'Помилка в .txt';
+
+  @override
+  String duetBy(String artist) {
+    return '$artist · дует';
+  }
+
+  @override
+  String get incompleteSong => 'Пісня не повністю';
+
+  @override
+  String jumped(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ти пропускав $n рази',
+      many: 'Ти пропускав $n разів',
+      few: 'Ти пропускав $n рази',
+      one: 'Ти пропустив уривок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practice => 'Тренування';
+
+  @override
+  String newRecord(String name) {
+    return 'Новий рекорд: $name';
+  }
+
+  @override
+  String get completeSong => 'Уся пісня';
+
+  @override
+  String aboveRecord(String difference, String best) {
+    return '+$difference до попереднього рекорду ($best)';
+  }
+
+  @override
+  String belowRecord(String difference, String best) {
+    return '$difference до твого рекорду ($best)';
+  }
+
+  @override
+  String get notesInTune => 'Чисті ноти';
+
+  @override
+  String get golden => 'Золоті';
+
+  @override
+  String get partSung => 'Заспівана частина';
+
+  @override
+  String get toLibrary => 'Назад до Бібліотеки';
+
+  @override
+  String get saveOn => 'Зберегти в таблицю';
+
+  @override
+  String get save => 'Зберегти';
+
+  @override
+  String get saveOff => 'Зберегти поза таблицею';
+
+  @override
+  String get discard => 'Відкинути';
+
+  @override
+  String get singAgain => 'Заспівати знову';
+
+  @override
+  String get savedBoth => 'Бали й запис збережено.';
+
+  @override
+  String get savedScore => 'Бали збережено.';
+
+  @override
+  String get saveBothHint => 'Збереження залишає бали й запис твого голосу.';
+
+  @override
+  String get saveScoreHint =>
+      'Цього разу запис не вівся; збереження залишить бали.';
+
+  @override
+  String get none => 'Немає';
+
+  @override
+  String ofTotal(String part, String total) {
+    return '$part з $total';
+  }
+
+  @override
+  String get noGolden => 'У цій пісні їх немає';
+
+  @override
+  String ofYourPoints(String points) {
+    return '$points твоїх балів';
+  }
+
+  @override
+  String get averageTuning => 'Середня точність';
+
+  @override
+  String get noNoteInTune => 'Жодної чистої ноти';
+
+  @override
+  String get wellCentered => 'Точно в центрі';
+
+  @override
+  String get nearCenter => 'Близько до центру';
+
+  @override
+  String get onTheEdge => 'На краю нот';
+
+  @override
+  String get bestLine => 'Найкращий рядок';
+
+  @override
+  String get noneYet => 'Поки немає';
+
+  @override
+  String get length => 'Тривалість';
+
+  @override
+  String get wholeSong => 'Уся пісня';
+
+  @override
+  String get stoppedEarly => 'Зупинено до кінця';
+
+  @override
+  String get songScores => 'БАЛИ ЦІЄЇ ПІСНІ';
+
+  @override
+  String get nobodyYet => 'Ніхто ще не заспівав цю пісню повністю.';
+
+  @override
+  String get pointsCaps => 'БАЛИ';
+
+  @override
+  String get recordingNow => 'запис';
+
+  @override
+  String get recordingFailed => 'запис не вдався';
+
+  @override
+  String goldenCount(String hit, String total) {
+    return 'Золоті $hit / $total';
+  }
+
+  @override
+  String get perfect => 'Ідеально!';
+
+  @override
+  String get great => 'Чудово!';
+
+  @override
+  String get good => 'Добре!';
+
+  @override
+  String get almost => 'Майже!';
+
+  @override
+  String get enterShowsResult => 'Enter показує результат';
+
+  @override
+  String get audioOff => 'Звук відключився';
+
+  @override
+  String get paused => 'Пауза';
+
+  @override
+  String get audioOffDetail =>
+      'Мікрофон або аудіовихід відключився. Підключи знову: пісня продовжиться з початку рядка.';
+
+  @override
+  String get stopDetail =>
+      'Пісня, зупинена посередині, залишається в історії, але не рахується як рекорд.';
+
+  @override
+  String get nothingSung => 'Ти ще нічого не заспівав.';
+
+  @override
+  String get discardAndLeave => 'Відкинути й вийти';
+
+  @override
+  String get leave => 'Вийти';
+
+  @override
+  String get saveAndLeave => 'Зберегти й вийти';
+
+  @override
+  String get restart => 'Почати знову';
+
+  @override
+  String get whoSings => 'Хто співає?';
+
+  @override
+  String get whoSingsHint =>
+      'Вибери співака. Бали й записи зберігаються для кожного співака.';
+
+  @override
+  String toSing(String title, String artist) {
+    return 'Щоб заспівати $title, $artist.';
+  }
+
+  @override
+  String get chooseSong => 'Вибери пісню';
+
+  @override
+  String sessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n сесії',
+      many: '$n сесій',
+      few: '$n сесії',
+      one: '1 сесія',
+      zero: 'Ще не співав',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionsAndRecord(String sessions, String record) {
+    return '$sessions · рекорд $record';
+  }
+
+  @override
+  String get newSinger => 'Новий співак';
+
+  @override
+  String get name => 'Ім\'я';
+
+  @override
+  String get register => 'Додати';
+
+  @override
+  String get noRecordings => 'Записів поки немає';
+
+  @override
+  String get noRecordingsDetail =>
+      'Увімкни «Записувати мій голос» перед співом.';
+
+  @override
+  String get deleteRecording => 'Видалити запис?';
+
+  @override
+  String deleteRecordingDetail(String title, String when) {
+    return '$title, $when. Файл зникне назавжди; бали залишаться в історії.';
+  }
+
+  @override
+  String sungFor(String time) {
+    return 'Заспівано $time';
+  }
+
+  @override
+  String get cantOpen => 'Не відкривається';
+
+  @override
+  String get openingRecording => 'Відкриваю запис…';
+
+  @override
+  String get escGoesBack => 'Esc повертає до списку';
+
+  @override
+  String get effectsOn => 'Ефекти увімкнено';
+
+  @override
+  String get effectsOff => 'Ефекти вимкнено';
+
+  @override
+  String gainNow(String db) {
+    return 'Гучність записаного голосу: $db дБ';
+  }
+
+  @override
+  String songGainNow(String db) {
+    return 'Лише ця пісня: $db дБ';
+  }
+
+  @override
+  String get outputLost =>
+      'Аудіовихід відключився. Підключи його знову, щоб продовжити.';
+
+  @override
+  String get musicChanged =>
+      'Звук пісні змінився після запису: голос може бути зміщений.';
+
+  @override
+  String get voiceEffects => 'Ефекти голосу';
+
+  @override
+  String get voiceEffectsHint =>
+      'Діють під час прослуховування й експорту. Записаний файл не змінюється.';
+
+  @override
+  String get voiceGain => 'Гучність записаного голосу';
+
+  @override
+  String get voiceGainHint => 'Для всіх записів';
+
+  @override
+  String get songGain => 'Гучність лише для цієї пісні';
+
+  @override
+  String get songGainHint =>
+      'Додається до загальної гучності, для цього співака';
+
+  @override
+  String get reverb => 'Реверберація';
+
+  @override
+  String get reverbHint => 'Луна приміщення';
+
+  @override
+  String get room => 'Приміщення';
+
+  @override
+  String get roomSmall => 'Маленька кімната';
+
+  @override
+  String get roomStage => 'Сцена';
+
+  @override
+  String get roomChurch => 'Церква';
+
+  @override
+  String get compression => 'Компресія';
+
+  @override
+  String get compressionHint => 'Зближує тихі й гучні місця';
+
+  @override
+  String get low => 'Низькі';
+
+  @override
+  String get mid => 'Середні';
+
+  @override
+  String get high => 'Високі';
+
+  @override
+  String get lowCut => 'Зрізати низький гул';
+
+  @override
+  String get lowCutHint => 'Прибирає удари й вібрації мікрофона';
+
+  @override
+  String get export => 'Експорт';
+
+  @override
+  String get exported => 'Експортовано';
+
+  @override
+  String get exportWhat => 'Що експортувати';
+
+  @override
+  String get exportFormat => 'Формат';
+
+  @override
+  String get voiceAndMusic => 'Голос і музика';
+
+  @override
+  String get voiceOnly => 'Лише голос';
+
+  @override
+  String get fileVoiceAndMusic => 'голос і музика';
+
+  @override
+  String get fileVoiceOnly => 'лише голос';
+
+  @override
+  String get exportHint =>
+      'Виходить так, як звучить зараз, з поточною гучністю й ефектами.';
+
+  @override
+  String get showInFolder => 'Показати в папці';
+
+  @override
+  String get records => 'Рекорди';
+
+  @override
+  String get history => 'Історія';
+
+  @override
+  String get noRecords => 'Рекордів поки немає';
+
+  @override
+  String get noRecordsDetail =>
+      'Заспівай пісню повністю, щоб потрапити до таблиці.';
+
+  @override
+  String get noSessions => 'Сесій поки немає';
+
+  @override
+  String get noSessionsDetail =>
+      'Щоразу, коли ти співаєш і зберігаєш, це з\'являється тут.';
+
+  @override
+  String get recordingWasDeleted => 'Запис цієї сесії видалено.';
+
+  @override
+  String get sessionNotRecorded => 'Цю сесію не записували.';
+
+  @override
+  String get incomplete => 'Не повністю';
+
+  @override
+  String get offScores => 'Поза таблицею';
+
+  @override
+  String get oldCount => 'Старий підрахунок';
+
+  @override
+  String get hasRecording => 'Є запис';
+
+  @override
+  String get catAudio => 'Звук';
+
+  @override
+  String get catMicrophone => 'Мікрофон і розпізнавання';
+
+  @override
+  String get catVoice => 'Голос і ефекти';
+
+  @override
+  String get catVolumes => 'Початкова гучність';
+
+  @override
+  String get catRecordings => 'Записи';
+
+  @override
+  String get catSongs => 'Пісні й розділення';
+
+  @override
+  String get catLook => 'Вигляд і мова';
+
+  @override
+  String get catSingers => 'Співаки';
+
+  @override
+  String get noSingers => 'Співаків поки немає';
+
+  @override
+  String get microphone => 'Мікрофон';
+
+  @override
+  String get output => 'Аудіовихід';
+
+  @override
+  String get systemDefault => 'За замовчуванням у Windows';
+
+  @override
+  String get deviceOff =>
+      'Зараз не підключено; використовую пристрій Windows за замовчуванням';
+
+  @override
+  String get delay => 'Компенсація затримки';
+
+  @override
+  String get delayHint =>
+      'Час від виходу звуку до повернення твого голосу. Виміряй його через «Калібрувати звук».';
+
+  @override
+  String delayMeasured(String when) {
+    return 'Виміряно $when';
+  }
+
+  @override
+  String get calibrate => 'Калібрувати звук';
+
+  @override
+  String get calibrateHint => 'Вимірює затримку з навушником біля мікрофона';
+
+  @override
+  String get calibrateSteps =>
+      'Приклади один бік навушників до мікрофона й залиш гучність Windows на звичайному рівні. Я гратиму короткі звуки 14 секунд. Зберігай тишу.';
+
+  @override
+  String get calibrating => 'Вимірюю. Зберігай тишу й не рухай навушники.';
+
+  @override
+  String calibrated(String heard, String played) {
+    return 'Мікрофон почув $heard з $played звуків, і затримка була стабільною.';
+  }
+
+  @override
+  String calibrationShaky(String heard, String played) {
+    return 'Мікрофон почув $heard з $played звуків, але затримка змінювалася. Приклади навушники ближче й повтори.';
+  }
+
+  @override
+  String get useThis => 'Використати це значення';
+
+  @override
+  String get sameVolume => 'Однакова гучність для всіх пісень';
+
+  @override
+  String get sameVolumeHint => 'Вирівнює пісні, записані гучніше чи тихіше';
+
+  @override
+  String get micHeard => 'Чую твій голос';
+
+  @override
+  String get micQuiet => 'Нижче мінімальної гучності: вважається тишею';
+
+  @override
+  String get sensitivity => 'Чутливість мікрофона';
+
+  @override
+  String get sensitivityHint =>
+      'Мінімальна гучність, щоб вважатися голосом. Нижче — чує тихіші звуки.';
+
+  @override
+  String get anyOctave => 'Приймати будь-яку октаву';
+
+  @override
+  String get anyOctaveHint => 'Та сама нота нижче чи вище теж зараховується';
+
+  @override
+  String get strictness => 'Суворість розпізнавання';
+
+  @override
+  String get strictnessHint =>
+      'Для досвідчених. Вище — точніше стежить за голосом, але з більшою кількістю помилок. За замовчуванням 0,15.';
+
+  @override
+  String get whenSinging => 'ПІД ЧАС СПІВУ';
+
+  @override
+  String get whenListening => 'ПІД ЧАС ПРОСЛУХОВУВАННЯ ЗАПИСІВ';
+
+  @override
+  String get recordByDefault => 'Починати з увімкненим записом';
+
+  @override
+  String get recordByDefaultHint => 'Можна змінити перед кожною піснею';
+
+  @override
+  String get spaceLimit => 'Місце для записів';
+
+  @override
+  String spaceLimitHint(String mb) {
+    return 'Зайнято $mb МБ. Після перевищення ліміту видаляються найстаріші.';
+  }
+
+  @override
+  String get recordingsFolder => 'Папка записів';
+
+  @override
+  String get exportFolder => 'Папка експорту';
+
+  @override
+  String get songFolders => 'Папка пісень';
+
+  @override
+  String get songFolder => 'Папка пісень';
+
+  @override
+  String get addFolder => 'Додати папку';
+
+  @override
+  String get addFolderHint =>
+      'Папка з піснями UltraStar; вкладені папки теж враховуються';
+
+  @override
+  String get lastFolder => 'Потрібна хоча б одна папка з піснями.';
+
+  @override
+  String get removeFolder => 'Прибрати цю папку зі списку?';
+
+  @override
+  String removeFolderDetail(String path) {
+    return '$path\nЗ диска нічого не видаляється.';
+  }
+
+  @override
+  String get uvrMissing => 'Відокремлює голос від музики й змінює тональність';
+
+  @override
+  String get installed => 'Встановлено';
+
+  @override
+  String get notInstalled => 'Не встановлено';
+
+  @override
+  String get language => 'Мова';
+
+  @override
+  String get systemLanguage => 'Як у Windows';
+
+  @override
+  String get fullScreen => 'Повний екран';
+
+  @override
+  String get fullScreenHint => 'F11 перемикає на будь-якому екрані';
+
+  @override
+  String get version => 'Версія';
+
+  @override
+  String removeSinger(String name) {
+    return 'Прибрати $name зі списку?';
+  }
+
+  @override
+  String get removeSingerDetail =>
+      'Бали й записи зберігаються. Додавши те саме ім\'я, все повернеш.';
+
+  @override
+  String deviceOn(String name) {
+    return 'Підключено: $name';
+  }
+
+  @override
+  String deviceGone(String name) {
+    return 'Відключено: $name';
+  }
+
+  @override
+  String get keyOriginalCurve => 'крива оригіналу';
+
+  @override
+  String get keyDiagnostics => 'діагностика';
+
+  @override
+  String get originalShown => 'Криву оригінального голосу показано';
+
+  @override
+  String get originalHidden => 'Криву оригінального голосу приховано';
+
+  @override
+  String get showOriginal => 'Показувати криву оригінального голосу';
+
+  @override
+  String get showOriginalHint => 'C перемикає під час пісні; діє й для записів';
+
+  @override
+  String get keyNeedle => 'стрілка строю';
+
+  @override
+  String get needleShown => 'Стрілку строю показано';
+
+  @override
+  String get needleHidden => 'Стрілку строю приховано';
+
+  @override
+  String get showNeedle => 'Показувати стрілку строю';
+
+  @override
+  String get showNeedleHint =>
+      'Від -1 до +1 півтону від центру ноти; P перемикає під час пісні. Не змінює бали';
+
+  @override
+  String get diagQuiet => 'Занадто тихо';
+
+  @override
+  String get diagNoise => 'Не періодичний';
+
+  @override
+  String get diagVoice => 'Є висота';
+
+  @override
+  String get diagTooShort => 'Занадто коротко';
+
+  @override
+  String get diagLevel => 'Гучність';
+
+  @override
+  String get diagPeriod => 'Періодичність';
+
+  @override
+  String diagLimit(String value, String limit) {
+    return '$value (межа $limit)';
+  }
+
+  @override
+  String get diagAnalyzing => 'Оригінальний голос: аналіз…';
+
+  @override
+  String get diagNoOriginal =>
+      'Оригінальний голос: у цієї пісні немає відокремленого голосу';
+
+  @override
+  String diagCoverage(String part) {
+    return '$part голосу має висоту за цих меж';
+  }
+
+  @override
+  String diagLatency(String input, String output, String delay) {
+    return 'Windows: вхід $input мс, вихід $output мс · затримка $delay мс';
+  }
+
+  @override
+  String diagFaults(String output, String mic) {
+    return 'Пропуски: $output на виході, $mic у мікрофоні';
+  }
+
+  @override
+  String get diagNoFaults => 'Пропусків звуку немає';
+
+  @override
+  String diagStalls(String count) {
+    return 'Зависання екрана (понад 0,1 с): $count';
+  }
+
+  @override
+  String get diagNoStalls => 'Екран не зависав';
+
+  @override
+  String diagPeak(String db) {
+    return 'Пік у цій пісні: $db дБ (0 = перевантаження)';
+  }
+
+  @override
+  String get diagClipped => 'Перевантаження: зменш підсилення мікрофона';
+
+  @override
+  String get addSongs => 'Додати пісні';
+
+  @override
+  String get keyAddSongs => 'додати пісні';
+
+  @override
+  String get addStep1 => 'Знайди пісню на USDB';
+
+  @override
+  String get addStep1Do =>
+      'На сайті UltraStar є ноти й текст. Завантаж .txt (потрібен безкоштовний обліковий запис).';
+
+  @override
+  String get addStep2 => 'Поклади .txt у вхідну папку';
+
+  @override
+  String get addStep3 => 'Підготувати';
+
+  @override
+  String get addStep3Do =>
+      'Програма завантажує звук відео YouTube, вказаного в .txt, і відокремлює голос від мінусу.';
+
+  @override
+  String get openUsdb => 'Відкрити USDB';
+
+  @override
+  String get openInbox => 'Відкрити папку';
+
+  @override
+  String prepareN(String count) {
+    return 'Підготувати $count';
+  }
+
+  @override
+  String get prepareNone => 'Нічого готувати';
+
+  @override
+  String get stopPreparing => 'Зупинити';
+
+  @override
+  String get haveFolder => 'Уже маєш пісні UltraStar на цьому комп\'ютері?';
+
+  @override
+  String get addSongFolder => 'Додати папку';
+
+  @override
+  String get inboxEmpty => 'Вхідна папка порожня';
+
+  @override
+  String get inboxEmptyDo =>
+      'Файли .txt, які ти туди покладеш, з\'являться тут.';
+
+  @override
+  String get issueNotASong => 'Це не пісня UltraStar';
+
+  @override
+  String get issueNoVideo => 'Немає посилання YouTube у тегу #VIDEO';
+
+  @override
+  String get issueFolderExists => 'Папка з такою назвою вже є';
+
+  @override
+  String get prepWaiting => 'У черзі';
+
+  @override
+  String get prepReady => 'Готова до підготовки';
+
+  @override
+  String get prepDone => 'Готова до співу';
+
+  @override
+  String get stepStarting => 'Починаю';
+
+  @override
+  String get stepDownloader => 'Завантажую yt-dlp (24 МБ)';
+
+  @override
+  String get stepJsEngine => 'Завантажую Deno (44 МБ)';
+
+  @override
+  String get stepModel => 'Завантажую модель розділення (913 МБ)';
+
+  @override
+  String get stepDownloading => 'Завантажую з YouTube';
+
+  @override
+  String get stepConverting => 'Перетворюю звук';
+
+  @override
+  String get stepUpdating => 'Оновлюю yt-dlp';
+
+  @override
+  String get stepLoadingModel => 'Завантажую модель розділення';
+
+  @override
+  String get stepSeparating => 'Відокремлюю голос';
+
+  @override
+  String get stepSaving => 'Зберігаю голос і мінус';
+
+  @override
+  String leftMinutes(String n) {
+    return 'залишилося близько $n хв';
+  }
+
+  @override
+  String leftSeconds(String n) {
+    return 'залишилося близько $n с';
+  }
+
+  @override
+  String get uvrNeeded => 'Немає Ultimate Vocal Remover';
+
+  @override
+  String get uvrNeededDo =>
+      'Він відокремлює голос від музики. Встанови версію 6 і повертайся.';
+
+  @override
+  String get uvrDownload => 'Сторінка UVR';
+
+  @override
+  String get searchAgainShort => 'Перевірити знову';
+
+  @override
+  String get noticeTitle => 'Перед завантаженням';
+
+  @override
+  String get noticeText =>
+      'Завантажуй лише пісні, які маєш право використовувати. Звук береться з YouTube і залишається на цьому комп\'ютері.';
+
+  @override
+  String get firstTimeTitle => 'Уперше';
+
+  @override
+  String firstTimeText(String list) {
+    return 'Програма завантажить з офіційних сайтів, перевіряючи кожен файл:\n$list';
+  }
+
+  @override
+  String get firstTimeTools => '• yt-dlp і Deno, щоб читати YouTube (68 МБ)';
+
+  @override
+  String get firstTimeModel =>
+      '• модель, що відокремлює голос (913 МБ, зберігається в папці UVR)';
+
+  @override
+  String get continueAction => 'Продовжити';
+
+  @override
+  String prepFinished(String done, String failed) {
+    return 'Підготовку завершено: готово $done, з проблемами $failed.';
+  }
+
+  @override
+  String get prepRunningExit => 'Триває підготовка пісень';
+
+  @override
+  String get prepRunningExitDo =>
+      'Якщо закрити зараз, вона зупиниться. Поточна пісня повернеться в чергу.';
+
+  @override
+  String get closeAnyway => 'Закрити';
+
+  @override
+  String get separationModel => 'Модель розділення';
+
+  @override
+  String get separationModelHint =>
+      'За замовчуванням MB-Roformer-Kim. Інші моделі встановлюються через сам UVR.';
+
+  @override
+  String get loadingModels => 'Читаю моделі UVR…';
+
+  @override
+  String defaultModel(String name) {
+    return '$name (за замовчуванням)';
+  }
+
+  @override
+  String get errNoUvr => 'Немає Ultimate Vocal Remover';
+
+  @override
+  String get errNoUvrDo =>
+      'Встанови UVR 6, щоб відокремлювати голос від пісень.';
+
+  @override
+  String get errFolderExists => 'Папка з такою назвою вже є';
+
+  @override
+  String get errFolderExistsDo => 'Перейменуй .txt або наявну папку.';
+
+  @override
+  String get errDownload => 'Не вдалося завантажити з YouTube';
+
+  @override
+  String errDownloadDo(String detail) {
+    return 'Перевір посилання в тегу #VIDEO. ($detail)';
+  }
+
+  @override
+  String get errSeparation => 'UVR не відокремив голос';
+
+  @override
+  String errSeparationDo(String detail) {
+    return 'Спробуй знову або вибери іншу модель. ($detail)';
+  }
+
+  @override
+  String get errNoStems => 'Ця модель не відокремлює голос';
+
+  @override
+  String errNoStemsDo(String detail) {
+    return 'Вибери іншу модель у Налаштування > Пісні. ($detail)';
+  }
+
+  @override
+  String get errNetwork => 'Не вдалося завантажити';
+
+  @override
+  String errNetworkDo(String detail) {
+    return 'Перевір інтернет і спробуй знову; уже завантажене зберігається. ($detail)';
+  }
+
+  @override
+  String get errCorrupted => 'Завантажений файл не збігається з офіційним';
+
+  @override
+  String errCorruptedDo(String detail) {
+    return 'Спробуй знову. ($detail)';
+  }
+
+  @override
+  String get errDiskFull => 'Недостатньо місця на диску';
+
+  @override
+  String errDiskFullDo(String detail) {
+    return 'Звільни 1,1 ГБ на $detail.';
+  }
+
+  @override
+  String get voiceHeard =>
+      'Зелений: детектор чує твій голос (гучність і суворість). Червоний: одне з них його заблокувало.';
+
+  @override
+  String get liveMonitor => 'Чути мій голос у колонці';
+
+  @override
+  String get liveMonitorHint =>
+      'Живий моніторинг через вихід програми, з налаштуваннями «Голос і ефекти». Вимкни, якщо твій мікрофон уже має власний моніторинг';
+
+  @override
+  String get liveMonitorVolume => 'Гучність моніторингу';
+
+  @override
+  String get uvrReminderTitle => 'Ultimate Vocal Remover 6 не було встановлено';
+
+  @override
+  String get uvrReminderText =>
+      'Він потрібен лише щоб додавати пісні й змінювати тональність. Завантаж версію для своєї відеокарти.';
+
+  @override
+  String get uvrReminderOpened =>
+      'Я відкрив сторінку в браузері. Вибери версію для своєї відеокарти.';
+
+  @override
+  String get openDownloads => 'Відкрити сторінку завантаження';
+
+  @override
+  String get dontRemind => 'Більше не нагадувати';
+}

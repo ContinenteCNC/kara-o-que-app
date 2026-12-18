@@ -114,9 +114,17 @@ class _Rust extends Fake implements RustLibApi {
   @override
   String crateApiAppCoreVersion() => '0.0.0';
 
+  bool uvrReminder = false;
+
   @override
   Future<Startup> crateApiSettingsStartup() async =>
-      const Startup(fullScreen: false);
+      Startup(fullScreen: false, uvrReminder: uvrReminder);
+
+  @override
+  Future<void> crateApiSettingsForgetUvrReminder() async {
+    asked.add('esquecer o UVR');
+    uvrReminder = false;
+  }
 
   @override
   Future<void> crateApiSettingsSetFullScreen({required bool on_}) async =>
@@ -140,6 +148,8 @@ class _Rust extends Fake implements RustLibApi {
     fullScreen: false,
     showOriginal: true,
     showNeedle: true,
+    monitor: false,
+    monitorDb: 0,
     microphone: 'desligado',
     exportFolder: r'C:\Exportadas',
     recordingsFolder: r'C:\Gravações',
@@ -413,6 +423,7 @@ class _Stage extends Fake implements Stage {
   int jumps = 0;
   bool lost = false;
   int rememberedTone = 0;
+  bool monitor = false;
 
   @override
   Future<bool> toneReady({required int tone}) async => tone == 0;
@@ -450,6 +461,8 @@ class _Stage extends Fake implements Stage {
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
     showNeedle: true,
+    monitor: monitor,
+    monitorDb: 0,
     gateDb: -50,
     threshold: .15,
     tolerance: .5,
@@ -886,8 +899,8 @@ void main() {
     expect(find.text('Ana'), findsNothing);
   });
 
-  testWidgets('tudo cabe na tela nos dois idiomas', (tester) async {
-    for (final language in ['pt', 'en']) {
+  testWidgets('tudo cabe na tela em todos os idiomas', (tester) async {
+    for (final (language, _) in languages) {
       setLanguage(language);
       await start(tester);
       for (final digit in [
@@ -906,7 +919,14 @@ void main() {
       await key(tester, LogicalKeyboardKey.arrowDown);
       await tester.pumpWidget(const SizedBox());
     }
+    setLanguage('en');
     expect(points(8940), '8,940');
+    setLanguage('de');
+    expect(points(8940), '8.940');
+    expect(languageOf('pt_BR'), 'pt');
+    expect(languageOf('uk-UA'), 'uk');
+    expect(languageOf('ja_JP'), 'en');
+    setLanguage('pt');
   });
 
   testWidgets('avisa o microfone ligado agora', (tester) async {
@@ -941,5 +961,49 @@ void main() {
     );
     expect((clock(222.9), clock(double.nan)), ('3:42', '0:00'));
     expect((Avatar.initials('bruno'), Avatar.initials('Tio Zé')), ('BR', 'TZ'));
+  });
+
+  testWidgets('com o retorno ligado, o Cantar inteiro recebe o clique', (
+    tester,
+  ) async {
+    rust.stage.monitor = true;
+    tester.view
+      ..physicalSize = const Size(1100, 620)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const KaraOQueApp());
+    await tester.pumpAndSettle();
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(tester.takeException(), isNull);
+    final button = find.ancestor(
+      of: find.text('Cantar').last,
+      matching: find.byType(InkWell),
+    );
+    final r = tester.getRect(button.first);
+    await tester.tapAt(Offset(r.center.dx, r.bottom - 2));
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(rust.stage.done, contains('sing false'));
+  });
+
+  testWidgets('o aviso do UVR que faltou: abrir a página e não lembrar mais', (
+    tester,
+  ) async {
+    rust.uvrReminder = true;
+    await start(tester);
+    expect(
+      find.text('O Ultimate Vocal Remover 6 não foi instalado'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Abrir a página de downloads'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Abri a página no navegador'), findsOneWidget);
+    await tester.tap(find.text('Não lembrar mais'));
+    await tester.pumpAndSettle();
+    expect(rust.asked, contains('esquecer o UVR'));
+    expect(
+      find.text('O Ultimate Vocal Remover 6 não foi instalado'),
+      findsNothing,
+    );
   });
 }

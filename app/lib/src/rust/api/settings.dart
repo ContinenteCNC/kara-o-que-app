@@ -8,13 +8,17 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `installer_language`, `key`, `key`, `key`, `read`, `read`, `read`, `shown`
+// These functions are ignored because they are not marked as `pub`: `installer_language`, `key`, `key`, `key`, `read`, `read`, `read`, `shown`, `uvr_pending`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
 
 Future<SettingsView> settings() =>
     RustLib.instance.api.crateApiSettingsSettings();
 
 Future<Startup> startup() => RustLib.instance.api.crateApiSettingsStartup();
+
+/// "Não lembrar mais" do aviso do UVR.
+Future<void> forgetUvrReminder() =>
+    RustLib.instance.api.crateApiSettingsForgetUvrReminder();
 
 Future<void> setNumber({required Number which, required double value}) =>
     RustLib.instance.api.crateApiSettingsSetNumber(which: which, value: value);
@@ -142,6 +146,9 @@ enum Number {
   playbackVoice,
   playbackMusic,
   playbackVocal,
+
+  /// Volume do retorno ao vivo (dB).
+  monitorDb,
 }
 
 class SettingsView {
@@ -163,6 +170,8 @@ class SettingsView {
   final bool fullScreen;
   final bool showOriginal;
   final bool showNeedle;
+  final bool monitor;
+  final double monitorDb;
   final String? microphone;
   final String? output;
   final String? language;
@@ -194,6 +203,8 @@ class SettingsView {
     required this.fullScreen,
     required this.showOriginal,
     required this.showNeedle,
+    required this.monitor,
+    required this.monitorDb,
     this.microphone,
     this.output,
     this.language,
@@ -223,6 +234,8 @@ class SettingsView {
       fullScreen.hashCode ^
       showOriginal.hashCode ^
       showNeedle.hashCode ^
+      monitor.hashCode ^
+      monitorDb.hashCode ^
       microphone.hashCode ^
       output.hashCode ^
       language.hashCode ^
@@ -254,6 +267,8 @@ class SettingsView {
           fullScreen == other.fullScreen &&
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
+          monitor == other.monitor &&
+          monitorDb == other.monitorDb &&
           microphone == other.microphone &&
           output == other.output &&
           language == other.language &&
@@ -270,10 +285,18 @@ class Startup {
   final String? language;
   final bool fullScreen;
 
-  const Startup({this.language, required this.fullScreen});
+  /// O Kara-o-que-Setup tentou instalar o UVR e não conseguiu: lembrar ao abrir.
+  final bool uvrReminder;
+
+  const Startup({
+    this.language,
+    required this.fullScreen,
+    required this.uvrReminder,
+  });
 
   @override
-  int get hashCode => language.hashCode ^ fullScreen.hashCode;
+  int get hashCode =>
+      language.hashCode ^ fullScreen.hashCode ^ uvrReminder.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -281,7 +304,8 @@ class Startup {
       other is Startup &&
           runtimeType == other.runtimeType &&
           language == other.language &&
-          fullScreen == other.fullScreen;
+          fullScreen == other.fullScreen &&
+          uvrReminder == other.uvrReminder;
 }
 
 enum Toggle {
@@ -297,4 +321,7 @@ enum Toggle {
 
   /// O ponteiro de afinação começa à mostra.
   showNeedle,
+
+  /// Retorno da voz ao vivo pela saída do programa.
+  monitor,
 }

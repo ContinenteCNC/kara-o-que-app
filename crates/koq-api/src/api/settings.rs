@@ -25,10 +25,12 @@ pub enum Number {
     PlaybackVoice,
     PlaybackMusic,
     PlaybackVocal,
+    /// Volume do retorno ao vivo (dB).
+    MonitorDb,
 }
 
 impl Number {
-    fn key(self) -> (&'static str, &'static str, f64) {
+    pub(crate) fn key(self) -> (&'static str, &'static str, f64) {
         match self {
             Self::GateDb => ("mic", "gate_db", GATE_DB),
             Self::Threshold => ("mic", "yin", THRESHOLD),
@@ -39,10 +41,11 @@ impl Number {
             Self::PlaybackVoice => ("start", "review_voice", 1.0),
             Self::PlaybackMusic => ("start", "review_instrumental", 1.0),
             Self::PlaybackVocal => ("start", "review_vocal", 0.0),
+            Self::MonitorDb => ("monitor", "gain_db", 0.0),
         }
     }
 
-    fn read(self, c: &Config) -> f64 {
+    pub(crate) fn read(self, c: &Config) -> f64 {
         let (section, key, default) = self.key();
         c.get(section, key).unwrap_or(default)
     }
@@ -59,6 +62,8 @@ pub enum Toggle {
     ShowOriginal,
     /// O ponteiro de afinação começa à mostra.
     ShowNeedle,
+    /// Retorno da voz ao vivo pela saída do programa.
+    Monitor,
 }
 
 impl Toggle {
@@ -70,6 +75,7 @@ impl Toggle {
             Self::FullScreen => ("ui", "fullscreen", false),
             Self::ShowOriginal => ("start", "show_orig", true),
             Self::ShowNeedle => ("start", "show_needle", true),
+            Self::Monitor => ("monitor", "on", false),
         }
     }
 
@@ -124,6 +130,8 @@ pub struct SettingsView {
     pub full_screen: bool,
     pub show_original: bool,
     pub show_needle: bool,
+    pub monitor: bool,
+    pub monitor_db: f64,
     pub microphone: Option<String>,
     pub output: Option<String>,
     pub language: Option<String>,
@@ -164,6 +172,8 @@ pub fn settings() -> Result<SettingsView, AppError> {
         full_screen: Toggle::FullScreen.read(c),
         show_original: Toggle::ShowOriginal.read(c),
         show_needle: Toggle::ShowNeedle.read(c),
+        monitor: Toggle::Monitor.read(c),
+        monitor_db: Number::MonitorDb.read(c),
         microphone: Choice::Microphone.read(c),
         output: Choice::Output.read(c),
         language: Choice::Language.read(c),
@@ -180,6 +190,8 @@ pub fn settings() -> Result<SettingsView, AppError> {
 pub struct Startup {
     pub language: Option<String>,
     pub full_screen: bool,
+    /// O Kara-o-que-Setup tentou instalar o UVR e não conseguiu: lembrar ao abrir.
+    pub uvr_reminder: bool,
 }
 
 pub fn startup() -> Result<Startup, AppError> {
@@ -189,7 +201,35 @@ pub fn startup() -> Result<Startup, AppError> {
             .read(&d.config)
             .or_else(|| installer_language(&d.dir)),
         full_screen: Toggle::FullScreen.read(&d.config),
+        uvr_reminder: uvr_pending(&d.dir, koq_platform::uvr_folder(d.config.get("uvr", "dir"))),
     })
+}
+
+/// Escrito pelo Kara-o-que-Setup quando o UVR não foi instalado.
+pub const UVR_PENDING: &str = "uvr-pendente.txt";
+
+/// O aviso vale enquanto o UVR não aparece; quando aparece, o aviso some sozinho.
+fn uvr_pending(dir: &Path, uvr: Option<PathBuf>) -> bool {
+    let note = dir.join(UVR_PENDING);
+    if !note.exists() {
+        return false;
+    }
+    if uvr.is_some() {
+        let _ = std::fs::remove_file(note);
+        return false;
+    }
+    true
+}
+
+/// "Não lembrar mais" do aviso do UVR.
+pub fn forget_uvr_reminder() -> Result<(), AppError> {
+    let note = data()?.dir.join(UVR_PENDING);
+    match std::fs::remove_file(note) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+            Err(Problem::Storage.with(e.to_string()))
+        }
+        _ => Ok(()),
+    }
 }
 
 /// Escrito pelo Kara-o-que-Setup com o idioma escolhido nele.
@@ -340,4 +380,22 @@ pub fn use_calibration(ms: f64) -> Result<(), AppError> {
     let c = &mut data()?.config;
     c.set("mic", "delay_ms", ms.round())?;
     Ok(c.set("mic", "calibrated_at", koq_store::now())?)
+}
+
+#[cfg(test)]
+mod uvr_reminder {
+    use super::{UVR_PENDING, uvr_pending};
+
+    #[test]
+    fn lasts_until_uvr_shows_up() {
+        let dir = std::env::temp_dir().join(format!("koq-uvr-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert!(!uvr_pending(&dir, None));
+        std::fs::write(dir.join(UVR_PENDING), "x").unwrap();
+        assert!(uvr_pending(&dir, None));
+        assert!(uvr_pending(&dir, None));
+        assert!(!uvr_pending(&dir, Some(dir.clone())));
+        assert!(!dir.join(UVR_PENDING).exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }

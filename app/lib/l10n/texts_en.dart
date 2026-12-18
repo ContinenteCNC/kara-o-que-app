@@ -1443,4 +1443,31 @@ class TextsEn extends Texts {
   @override
   String get voiceHeard =>
       'Green: the detector hears your voice (volume and strictness). Red: one of them blocked it.';
+
+  @override
+  String get liveMonitor => 'Hear my voice on the speaker';
+
+  @override
+  String get liveMonitorHint =>
+      'Live monitoring through the program\'s output, with the Voice and effects settings. Turn it off if your microphone already has its own monitoring';
+
+  @override
+  String get liveMonitorVolume => 'Monitoring volume';
+
+  @override
+  String get uvrReminderTitle => 'Ultimate Vocal Remover 6 was not installed';
+
+  @override
+  String get uvrReminderText =>
+      'It is only needed to add songs and change the key. Download the version that matches your graphics card.';
+
+  @override
+  String get uvrReminderOpened =>
+      'I opened the page in the browser. Choose the version that matches your graphics card.';
+
+  @override
+  String get openDownloads => 'Open the downloads page';
+
+  @override
+  String get dontRemind => 'Don\'t remind me again';
 }

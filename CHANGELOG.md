@@ -1,5 +1,33 @@
 # Histórico
 
+## 0.10.0 (2026-12-18)
+
+- Os 10 idiomas do Karaokê 1.x, nas telas e no instalador: português, inglês, espanhol, francês, alemão, italiano,
+  holandês, polonês, russo e ucraniano. Traduções nossas, sem revisão de falantes nativos. Windows em outro idioma
+  mostra inglês. Separador de milhar, vírgula decimal e data seguem o idioma.
+- Aviso do UVR ao abrir: se o Kara-o-que-Setup não conseguiu instalar o Ultimate Vocal Remover, o programa lembra a
+  cada abertura (abrir a página de downloads, continuar ou não lembrar mais). Some sozinho quando o UVR aparece.
+
+## 0.9.2 (2026-12-18)
+
+- Corrige: com "Ouvir minha voz na caixa" ligado, o clique no Cantar às vezes não pegava. A linha do volume do retorno
+  deixava a tela Antes de cantar mais alta que a janela, e a metade de baixo do botão ficava fora da área que recebe
+  cliques. Agora as opções rolam quando não cabem e os botões ficam sempre inteiros embaixo.
+- A tela Antes de cantar mostra o retorno como está salvo também quando a música já estava aberta.
+
+## 0.9.1 (2026-12-18)
+
+- Corrige: a tela Antes de cantar ficava parada em "Abrindo a música". A 0.9.0 lia a opção do retorno ao vivo
+  enquanto já segurava as configurações, e o programa esperava por ele mesmo.
+
+## 0.9.0 (2026-12-18)
+
+- Etapa 8, retorno ao vivo: "Ouvir minha voz na caixa" na tela Antes de cantar (com volume, -20 a +20 dB) e em
+  Configurações > Voz e efeitos. Desligado por padrão. A voz sai pela saída do programa com os efeitos de Voz e efeitos
+  quando eles estão ligados: equalizador, compressor, limitador sem olhar adiante (não soma atraso) e reverb (somado
+  em mono). Os efeitos rodam em blocos de 128 amostras (2,7 ms a 48 kHz), ~9% do tempo real no pior caso (igreja).
+- `koq stress --fx [--church]` e `koq sim` (arranjo KoqFx) testam o retorno com os efeitos.
+
 ## 0.8.11 (2026-12-18)
 
 - Sai a importação dos dados do Karaokê 1.x (botão em Cantores, `koq import` e o código), a pedido do Bruno: ele já

@@ -5,8 +5,16 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
+import 'texts_de.dart';
 import 'texts_en.dart';
+import 'texts_es.dart';
+import 'texts_fr.dart';
+import 'texts_it.dart';
+import 'texts_nl.dart';
+import 'texts_pl.dart';
 import 'texts_pt.dart';
+import 'texts_ru.dart';
+import 'texts_uk.dart';
 
 // ignore_for_file: type=lint
 
@@ -90,8 +98,16 @@ abstract class Texts {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('it'),
+    Locale('nl'),
+    Locale('pl'),
     Locale('pt'),
+    Locale('ru'),
+    Locale('uk'),
   ];
 
   /// No description provided for @sectionSing.
@@ -2643,6 +2659,54 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Verde: o detector ouve sua voz (volume e rigor). Vermelho: algum dos dois barrou.'**
   String get voiceHeard;
+
+  /// No description provided for @liveMonitor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir minha voz na caixa'**
+  String get liveMonitor;
+
+  /// No description provided for @liveMonitorHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Retorno ao vivo pela saída do programa, com os efeitos de Voz e efeitos. Desligue se o microfone já tem retorno próprio'**
+  String get liveMonitorHint;
+
+  /// No description provided for @liveMonitorVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume do retorno'**
+  String get liveMonitorVolume;
+
+  /// No description provided for @uvrReminderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Ultimate Vocal Remover 6 não foi instalado'**
+  String get uvrReminderTitle;
+
+  /// No description provided for @uvrReminderText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só é preciso para adicionar músicas e mudar o tom. Baixe a versão compatível com a sua placa de vídeo.'**
+  String get uvrReminderText;
+
+  /// No description provided for @uvrReminderOpened.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abri a página no navegador. Escolha a versão compatível com a sua placa de vídeo.'**
+  String get uvrReminderOpened;
+
+  /// No description provided for @openDownloads.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir a página de downloads'**
+  String get openDownloads;
+
+  /// No description provided for @dontRemind.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não lembrar mais'**
+  String get dontRemind;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {
@@ -2654,8 +2718,18 @@ class _TextsDelegate extends LocalizationsDelegate<Texts> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'pt'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'nl',
+    'pl',
+    'pt',
+    'ru',
+    'uk',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_TextsDelegate old) => false;
@@ -2664,10 +2738,26 @@ class _TextsDelegate extends LocalizationsDelegate<Texts> {
 Texts lookupTexts(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return TextsDe();
     case 'en':
       return TextsEn();
+    case 'es':
+      return TextsEs();
+    case 'fr':
+      return TextsFr();
+    case 'it':
+      return TextsIt();
+    case 'nl':
+      return TextsNl();
+    case 'pl':
+      return TextsPl();
     case 'pt':
       return TextsPt();
+    case 'ru':
+      return TextsRu();
+    case 'uk':
+      return TextsUk();
   }
 
   throw FlutterError(
