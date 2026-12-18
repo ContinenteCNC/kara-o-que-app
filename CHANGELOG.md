@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.8.2 (2026-12-18)
+
+- `koq score --tolerance SEMITONS`: recalcula a nota de uma gravação com outra tolerância de acerto, só para medir.
+  O programa continua com ±0,75 semitom.
+
 ## 0.8.1 (2026-12-18)
 
 - Tela de canto: a barra do microfone fica vermelha por meio segundo a cada estouro, e ao lado dela um sinal verde

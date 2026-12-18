@@ -22,7 +22,7 @@ const USAGE: &str = "uso: koq COMANDO [opções]
   curve ARQ [--gate F] [--yin F] [--csv ARQ]
                                  curva de afinação de uma voz
   score TXT --voice ARQ [--tone N] [--delay MS] [--latency MS] [--segments A-B,...]
-        [--gate-db N] [--yin F] [--exact-octave] [--csv ARQ]
+        [--gate-db N] [--yin F] [--exact-octave] [--tolerance SEMITONS] [--csv ARQ]
                                  nota de uma gravação
   fx ARQ --wav SAIDA [--gain DB] [--reverb N] [--room sala|palco|igreja] [--comp N]
         [--low N] [--mid N] [--high N] [--no-low-cut]
@@ -77,6 +77,7 @@ fn run() -> Result<(), String> {
             "gate-db",
             "yin",
             "exact-octave",
+            "tolerance",
             "csv",
         ])?),
         "fx" => analyze::effects(&args(&[

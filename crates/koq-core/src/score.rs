@@ -64,6 +64,9 @@ pub struct Scorer {
     weight: f64,
     /// Aceita a nota em qualquer oitava, como o UltraStar.
     pub any_octave: bool,
+    /// Distância máxima até a nota para acertar (semitons). O programa usa [`TOLERANCE`]; outro valor
+    /// só para medir (`koq score --tolerance`).
+    pub tolerance: f64,
     last: Option<f64>,
     pass: u32,
     /// Volta automática: (ponto de volta, até onde já tinha cantado).
@@ -91,6 +94,7 @@ impl Scorer {
             weight: targets.iter().map(|t| (t.end - t.start) * t.weight).sum(),
             targets,
             any_octave,
+            tolerance: TOLERANCE,
             last: None,
             pass: 1,
             keep: None,
@@ -127,7 +131,7 @@ impl Scorer {
         let pitch = hz.map(semitones);
         let pitch = pitch.map(|p| if self.any_octave { self.fold(t, p) } else { p });
         let hit = match (active, pitch) {
-            (Some(i), Some(p)) => (p - self.targets[i].pitch).abs() <= TOLERANCE,
+            (Some(i), Some(p)) => (p - self.targets[i].pitch).abs() <= self.tolerance,
             _ => false,
         };
         let dt = self.last.map_or(0.0, |l| (t - l).clamp(0.0, MAX_STEP));
