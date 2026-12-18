@@ -427,5 +427,10 @@
   "voiceHeard": "Grün: der Detektor hört deine Stimme (Lautstärke und Strenge). Rot: eines von beiden hat sie blockiert.",
   "liveMonitor": "Meine Stimme im Lautsprecher hören",
   "liveMonitorHint": "Live-Mithören über den Ausgang des Programms, mit den Einstellungen von Stimme und Effekte. Schalte es aus, wenn dein Mikrofon schon eigenes Mithören hat",
-  "liveMonitorVolume": "Lautstärke des Mithörens"
+  "liveMonitorVolume": "Lautstärke des Mithörens",
+  "uvrReminderTitle": "Ultimate Vocal Remover 6 wurde nicht installiert",
+  "uvrReminderText": "Er wird nur zum Hinzufügen von Liedern und zum Ändern der Tonart gebraucht. Lade die Version für deine Grafikkarte herunter.",
+  "uvrReminderOpened": "Ich habe die Seite im Browser geöffnet. Wähle die Version für deine Grafikkarte.",
+  "openDownloads": "Downloadseite öffnen",
+  "dontRemind": "Nicht mehr erinnern"
 }

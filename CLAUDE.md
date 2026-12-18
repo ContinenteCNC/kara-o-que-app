@@ -164,3 +164,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   0,23 ms por bloco de 128 (9%), pior 1,1 ms.
 - Teste em laço (`--loopback`) nunca liga o retorno.
 
+## Idiomas e aviso do UVR (0.10.0)
+- 10 idiomas (`app/lib/l10n/app_*.arb`, lista em `app/lib/texts.dart` `languages`); o pt é o modelo. Texto novo vai
+  nos 10. Idioma novo: .arb, `languages`, e [Languages]/[CustomMessages] do `installer/kara-o-que.iss`.
+- `uvr-pendente.txt` em DATA_DIR: escrito pelo Setup quando o UVR não instalou; `startup().uvr_reminder` o lê e o apaga
+  quando o UVR aparece; `forget_uvr_reminder()` = "Não lembrar mais".
+

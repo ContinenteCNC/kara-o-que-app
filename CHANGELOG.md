@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.10.0 (2026-12-18)
+
+- Os 10 idiomas do Karaokê 1.x, nas telas e no instalador: português, inglês, espanhol, francês, alemão, italiano,
+  holandês, polonês, russo e ucraniano. Traduções nossas, sem revisão de falantes nativos. Windows em outro idioma
+  mostra inglês. Separador de milhar, vírgula decimal e data seguem o idioma.
+- Aviso do UVR ao abrir: se o Kara-o-que-Setup não conseguiu instalar o Ultimate Vocal Remover, o programa lembra a
+  cada abertura (abrir a página de downloads, continuar ou não lembrar mais). Some sozinho quando o UVR aparece.
+
 ## 0.9.2 (2026-12-18)
 
 - Corrige: com "Ouvir minha voz na caixa" ligado, o clique no Cantar às vezes não pegava. A linha do volume do retorno

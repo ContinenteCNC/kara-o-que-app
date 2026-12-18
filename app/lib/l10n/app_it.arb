@@ -427,5 +427,10 @@
   "voiceHeard": "Verde: il rilevatore sente la tua voce (volume e rigore). Rosso: uno dei due l’ha bloccata.",
   "liveMonitor": "Sentire la mia voce nella cassa",
   "liveMonitorHint": "Ascolto dal vivo tramite l’uscita del programma, con le impostazioni di Voce ed effetti. Spegnilo se il tuo microfono ha già un ascolto proprio",
-  "liveMonitorVolume": "Volume dell’ascolto"
+  "liveMonitorVolume": "Volume dell’ascolto",
+  "uvrReminderTitle": "Ultimate Vocal Remover 6 non è stato installato",
+  "uvrReminderText": "Serve solo per aggiungere canzoni e cambiare tonalità. Scarica la versione adatta alla tua scheda video.",
+  "uvrReminderOpened": "Ho aperto la pagina nel browser. Scegli la versione adatta alla tua scheda video.",
+  "openDownloads": "Apri la pagina dei download",
+  "dontRemind": "Non ricordarmelo più"
 }

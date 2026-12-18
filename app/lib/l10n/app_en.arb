@@ -427,5 +427,10 @@
   "voiceHeard": "Green: the detector hears your voice (volume and strictness). Red: one of them blocked it.",
   "liveMonitor": "Hear my voice on the speaker",
   "liveMonitorHint": "Live monitoring through the program's output, with the Voice and effects settings. Turn it off if your microphone already has its own monitoring",
-  "liveMonitorVolume": "Monitoring volume"
+  "liveMonitorVolume": "Monitoring volume",
+  "uvrReminderTitle": "Ultimate Vocal Remover 6 was not installed",
+  "uvrReminderText": "It is only needed to add songs and change the key. Download the version that matches your graphics card.",
+  "uvrReminderOpened": "I opened the page in the browser. Choose the version that matches your graphics card.",
+  "openDownloads": "Open the downloads page",
+  "dontRemind": "Don't remind me again"
 }

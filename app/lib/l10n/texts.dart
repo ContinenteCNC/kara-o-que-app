@@ -2677,6 +2677,36 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Volume do retorno'**
   String get liveMonitorVolume;
+
+  /// No description provided for @uvrReminderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Ultimate Vocal Remover 6 não foi instalado'**
+  String get uvrReminderTitle;
+
+  /// No description provided for @uvrReminderText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só é preciso para adicionar músicas e mudar o tom. Baixe a versão compatível com a sua placa de vídeo.'**
+  String get uvrReminderText;
+
+  /// No description provided for @uvrReminderOpened.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abri a página no navegador. Escolha a versão compatível com a sua placa de vídeo.'**
+  String get uvrReminderOpened;
+
+  /// No description provided for @openDownloads.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir a página de downloads'**
+  String get openDownloads;
+
+  /// No description provided for @dontRemind.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não lembrar mais'**
+  String get dontRemind;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

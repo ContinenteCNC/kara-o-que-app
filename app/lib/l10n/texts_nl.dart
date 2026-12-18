@@ -1465,4 +1465,22 @@ class TextsNl extends Texts {
 
   @override
   String get liveMonitorVolume => 'Volume van het meeluisteren';
+
+  @override
+  String get uvrReminderTitle =>
+      'Ultimate Vocal Remover 6 is niet geïnstalleerd';
+
+  @override
+  String get uvrReminderText =>
+      'Het is alleen nodig om nummers toe te voegen en de toonsoort te veranderen. Download de versie voor je videokaart.';
+
+  @override
+  String get uvrReminderOpened =>
+      'Ik heb de pagina in de browser geopend. Kies de versie voor je videokaart.';
+
+  @override
+  String get openDownloads => 'Downloadpagina openen';
+
+  @override
+  String get dontRemind => 'Niet meer herinneren';
 }

@@ -114,9 +114,17 @@ class _Rust extends Fake implements RustLibApi {
   @override
   String crateApiAppCoreVersion() => '0.0.0';
 
+  bool uvrReminder = false;
+
   @override
   Future<Startup> crateApiSettingsStartup() async =>
-      const Startup(fullScreen: false);
+      Startup(fullScreen: false, uvrReminder: uvrReminder);
+
+  @override
+  Future<void> crateApiSettingsForgetUvrReminder() async {
+    asked.add('esquecer o UVR');
+    uvrReminder = false;
+  }
 
   @override
   Future<void> crateApiSettingsSetFullScreen({required bool on_}) async =>
@@ -976,5 +984,26 @@ void main() {
     await tester.tapAt(Offset(r.center.dx, r.bottom - 2));
     await key(tester, LogicalKeyboardKey.escape);
     expect(rust.stage.done, contains('sing false'));
+  });
+
+  testWidgets('o aviso do UVR que faltou: abrir a página e não lembrar mais', (
+    tester,
+  ) async {
+    rust.uvrReminder = true;
+    await start(tester);
+    expect(
+      find.text('O Ultimate Vocal Remover 6 não foi instalado'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Abrir a página de downloads'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Abri a página no navegador'), findsOneWidget);
+    await tester.tap(find.text('Não lembrar mais'));
+    await tester.pumpAndSettle();
+    expect(rust.asked, contains('esquecer o UVR'));
+    expect(
+      find.text('O Ultimate Vocal Remover 6 não foi instalado'),
+      findsNothing,
+    );
   });
 }

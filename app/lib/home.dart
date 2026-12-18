@@ -136,11 +136,62 @@ class _HomeState extends State<Home> {
   void _rebuild() => setState(() {});
 
   Future<void> _start() async {
+    var remind = false;
     try {
       _devices = await devices();
-      _fullScreen = (await startup()).fullScreen;
+      final start = await startup();
+      _fullScreen = start.fullScreen;
+      remind = start.uvrReminder;
     } catch (_) {
       // Sem áudio ou sem dados: a tela que precisar deles explica.
+    }
+    if (remind && mounted) await _uvrReminder();
+  }
+
+  /// O instalador não conseguiu instalar o UVR: lembra uma vez a cada abertura, até ele aparecer.
+  Future<void> _uvrReminder() async {
+    var opened = false;
+    final forget = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          backgroundColor: Palco.surface,
+          title: Text(tr.uvrReminderTitle, style: sora(22, FontWeight.w700)),
+          content: SizedBox(
+            width: 460,
+            child: Text(
+              opened ? tr.uvrReminderOpened : tr.uvrReminderText,
+              style: inter(15, color: Palco.secondary),
+            ),
+          ),
+          actions: [
+            StageButton(
+              tr.dontRemind,
+              onPressed: () => Navigator.pop(context, true),
+            ),
+            StageButton(
+              tr.openDownloads,
+              onPressed: () {
+                openSite(which: Site.uvr);
+                setState(() => opened = true);
+              },
+            ),
+            StageButton(
+              tr.continueAction,
+              primary: true,
+              autofocus: true,
+              onPressed: () => Navigator.pop(context, false),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (forget ?? false) {
+      try {
+        await forgetUvrReminder();
+      } catch (e) {
+        if (mounted) _tell(problemText(e).$1);
+      }
     }
   }
 

@@ -1464,4 +1464,22 @@ class TextsFr extends Texts {
 
   @override
   String get liveMonitorVolume => 'Volume du retour';
+
+  @override
+  String get uvrReminderTitle =>
+      'Ultimate Vocal Remover 6 n’a pas été installé';
+
+  @override
+  String get uvrReminderText =>
+      'Il ne sert qu’à ajouter des chansons et à changer la tonalité. Téléchargez la version adaptée à votre carte graphique.';
+
+  @override
+  String get uvrReminderOpened =>
+      'J’ai ouvert la page dans le navigateur. Choisissez la version adaptée à votre carte graphique.';
+
+  @override
+  String get openDownloads => 'Ouvrir la page de téléchargement';
+
+  @override
+  String get dontRemind => 'Ne plus me le rappeler';
 }

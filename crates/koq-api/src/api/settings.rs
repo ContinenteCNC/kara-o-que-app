@@ -190,6 +190,8 @@ pub fn settings() -> Result<SettingsView, AppError> {
 pub struct Startup {
     pub language: Option<String>,
     pub full_screen: bool,
+    /// O Kara-o-que-Setup tentou instalar o UVR e não conseguiu: lembrar ao abrir.
+    pub uvr_reminder: bool,
 }
 
 pub fn startup() -> Result<Startup, AppError> {
@@ -199,7 +201,35 @@ pub fn startup() -> Result<Startup, AppError> {
             .read(&d.config)
             .or_else(|| installer_language(&d.dir)),
         full_screen: Toggle::FullScreen.read(&d.config),
+        uvr_reminder: uvr_pending(&d.dir, koq_platform::uvr_folder(d.config.get("uvr", "dir"))),
     })
+}
+
+/// Escrito pelo Kara-o-que-Setup quando o UVR não foi instalado.
+pub const UVR_PENDING: &str = "uvr-pendente.txt";
+
+/// O aviso vale enquanto o UVR não aparece; quando aparece, o aviso some sozinho.
+fn uvr_pending(dir: &Path, uvr: Option<PathBuf>) -> bool {
+    let note = dir.join(UVR_PENDING);
+    if !note.exists() {
+        return false;
+    }
+    if uvr.is_some() {
+        let _ = std::fs::remove_file(note);
+        return false;
+    }
+    true
+}
+
+/// "Não lembrar mais" do aviso do UVR.
+pub fn forget_uvr_reminder() -> Result<(), AppError> {
+    let note = data()?.dir.join(UVR_PENDING);
+    match std::fs::remove_file(note) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+            Err(Problem::Storage.with(e.to_string()))
+        }
+        _ => Ok(()),
+    }
 }
 
 /// Escrito pelo Kara-o-que-Setup com o idioma escolhido nele.
@@ -350,4 +380,22 @@ pub fn use_calibration(ms: f64) -> Result<(), AppError> {
     let c = &mut data()?.config;
     c.set("mic", "delay_ms", ms.round())?;
     Ok(c.set("mic", "calibrated_at", koq_store::now())?)
+}
+
+#[cfg(test)]
+mod uvr_reminder {
+    use super::{UVR_PENDING, uvr_pending};
+
+    #[test]
+    fn lasts_until_uvr_shows_up() {
+        let dir = std::env::temp_dir().join(format!("koq-uvr-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert!(!uvr_pending(&dir, None));
+        std::fs::write(dir.join(UVR_PENDING), "x").unwrap();
+        assert!(uvr_pending(&dir, None));
+        assert!(uvr_pending(&dir, None));
+        assert!(!uvr_pending(&dir, Some(dir.clone())));
+        assert!(!dir.join(UVR_PENDING).exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }

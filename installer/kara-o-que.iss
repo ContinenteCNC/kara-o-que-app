@@ -97,8 +97,8 @@ ptbr.UvrWaiting=Aguardando o instalador do UVR terminar...
 en.UvrWaiting=Waiting for the UVR installer to finish...
 ptbr.UvrUnfinished=a instalação do UVR não foi concluída
 en.UvrUnfinished=the UVR installation was not completed
-ptbr.UvrMissing=O Ultimate Vocal Remover 6 não foi instalado:%n%1%n%nO Kara-o-que será instalado normalmente. Para instalar o UVR depois: Biblioteca > Adicionar músicas.
-en.UvrMissing=Ultimate Vocal Remover 6 was not installed:%n%1%n%nKara-o-que will be installed normally. To install UVR later: Library > Add songs.
+ptbr.UvrMissing=O Ultimate Vocal Remover 6 não foi instalado:%n%1%n%nO Kara-o-que será instalado normalmente e vai mostrar onde baixar o UVR.
+en.UvrMissing=Ultimate Vocal Remover 6 was not installed:%n%1%n%nKara-o-que will be installed normally and will show where to download UVR.
 es.LangCode=es
 es.UvrTitle=Ultimate Vocal Remover 6 (opcional)
 es.UvrSub=Programa gratuito que separa la voz del instrumental
@@ -569,12 +569,20 @@ begin
   end;
 end;
 
-{ Idioma inicial do programa (koq-api, startup); o escolhido em Configuracoes manda sobre ele }
+{ Idioma inicial do programa (koq-api, startup); o escolhido em Configuracoes manda sobre ele.
+  uvr-pendente.txt: o programa lembra do UVR ao abrir ate ele aparecer (koq-api, startup). }
 procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Note: String;
 begin
   if (CurStep <> ssPostInstall) or WizardSilent then
     Exit;
   ForceDirectories(ExpandConstant('{userappdata}\Kara-o-que'));
   SaveStringToFile(ExpandConstant('{userappdata}\Kara-o-que\idioma-instalador.txt'),
     CustomMessage('LangCode'), False);
+  Note := ExpandConstant('{userappdata}\Kara-o-que\uvr-pendente.txt');
+  if WantUvr and not UvrInstalled then
+    SaveStringToFile(Note, 'UVR nao instalado pelo Kara-o-que-Setup', False)
+  else
+    DeleteFile(Note);
 end;

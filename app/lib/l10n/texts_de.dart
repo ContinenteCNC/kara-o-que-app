@@ -1467,4 +1467,22 @@ class TextsDe extends Texts {
 
   @override
   String get liveMonitorVolume => 'Lautstärke des Mithörens';
+
+  @override
+  String get uvrReminderTitle =>
+      'Ultimate Vocal Remover 6 wurde nicht installiert';
+
+  @override
+  String get uvrReminderText =>
+      'Er wird nur zum Hinzufügen von Liedern und zum Ändern der Tonart gebraucht. Lade die Version für deine Grafikkarte herunter.';
+
+  @override
+  String get uvrReminderOpened =>
+      'Ich habe die Seite im Browser geöffnet. Wähle die Version für deine Grafikkarte.';
+
+  @override
+  String get openDownloads => 'Downloadseite öffnen';
+
+  @override
+  String get dontRemind => 'Nicht mehr erinnern';
 }

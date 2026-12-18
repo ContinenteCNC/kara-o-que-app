@@ -427,5 +427,10 @@
   "voiceHeard": "Vert : le détecteur entend votre voix (volume et rigueur). Rouge : l’un des deux l’a bloquée.",
   "liveMonitor": "Entendre ma voix dans l’enceinte",
   "liveMonitorHint": "Retour en direct par la sortie du programme, avec les réglages de Voix et effets. Désactivez-le si votre micro a déjà son propre retour",
-  "liveMonitorVolume": "Volume du retour"
+  "liveMonitorVolume": "Volume du retour",
+  "uvrReminderTitle": "Ultimate Vocal Remover 6 n’a pas été installé",
+  "uvrReminderText": "Il ne sert qu’à ajouter des chansons et à changer la tonalité. Téléchargez la version adaptée à votre carte graphique.",
+  "uvrReminderOpened": "J’ai ouvert la page dans le navigateur. Choisissez la version adaptée à votre carte graphique.",
+  "openDownloads": "Ouvrir la page de téléchargement",
+  "dontRemind": "Ne plus me le rappeler"
 }

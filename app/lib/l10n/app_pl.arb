@@ -427,5 +427,10 @@
   "voiceHeard": "Zielony: detektor słyszy twój głos (głośność i surowość). Czerwony: jedno z nich go zablokowało.",
   "liveMonitor": "Słysz mój głos w głośniku",
   "liveMonitorHint": "Odsłuch na żywo przez wyjście programu, z ustawieniami Głos i efekty. Wyłącz, jeśli twój mikrofon ma już własny odsłuch",
-  "liveMonitorVolume": "Głośność odsłuchu"
+  "liveMonitorVolume": "Głośność odsłuchu",
+  "uvrReminderTitle": "Ultimate Vocal Remover 6 nie został zainstalowany",
+  "uvrReminderText": "Jest potrzebny tylko do dodawania piosenek i zmiany tonacji. Pobierz wersję zgodną z twoją kartą graficzną.",
+  "uvrReminderOpened": "Otworzyłem stronę w przeglądarce. Wybierz wersję zgodną z twoją kartą graficzną.",
+  "openDownloads": "Otwórz stronę pobierania",
+  "dontRemind": "Nie przypominaj więcej"
 }

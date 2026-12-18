@@ -1457,4 +1457,22 @@ class TextsPl extends Texts {
 
   @override
   String get liveMonitorVolume => 'Głośność odsłuchu';
+
+  @override
+  String get uvrReminderTitle =>
+      'Ultimate Vocal Remover 6 nie został zainstalowany';
+
+  @override
+  String get uvrReminderText =>
+      'Jest potrzebny tylko do dodawania piosenek i zmiany tonacji. Pobierz wersję zgodną z twoją kartą graficzną.';
+
+  @override
+  String get uvrReminderOpened =>
+      'Otworzyłem stronę w przeglądarce. Wybierz wersję zgodną z twoją kartą graficzną.';
+
+  @override
+  String get openDownloads => 'Otwórz stronę pobierania';
+
+  @override
+  String get dontRemind => 'Nie przypominaj więcej';
 }

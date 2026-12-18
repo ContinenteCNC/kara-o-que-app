@@ -427,5 +427,10 @@
   "voiceHeard": "Groen: de detector hoort je stem (volume en strengheid). Rood: een van beide blokkeerde hem.",
   "liveMonitor": "Mijn stem in de luidspreker horen",
   "liveMonitorHint": "Live meeluisteren via de uitgang van het programma, met de instellingen van Stem en effecten. Zet het uit als je microfoon al eigen meeluisteren heeft",
-  "liveMonitorVolume": "Volume van het meeluisteren"
+  "liveMonitorVolume": "Volume van het meeluisteren",
+  "uvrReminderTitle": "Ultimate Vocal Remover 6 is niet geïnstalleerd",
+  "uvrReminderText": "Het is alleen nodig om nummers toe te voegen en de toonsoort te veranderen. Download de versie voor je videokaart.",
+  "uvrReminderOpened": "Ik heb de pagina in de browser geopend. Kies de versie voor je videokaart.",
+  "openDownloads": "Downloadpagina openen",
+  "dontRemind": "Niet meer herinneren"
 }

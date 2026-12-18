@@ -1455,4 +1455,21 @@ class TextsRu extends Texts {
 
   @override
   String get liveMonitorVolume => 'Громкость мониторинга';
+
+  @override
+  String get uvrReminderTitle => 'Ultimate Vocal Remover 6 не был установлен';
+
+  @override
+  String get uvrReminderText =>
+      'Он нужен только чтобы добавлять песни и менять тональность. Скачай версию для своей видеокарты.';
+
+  @override
+  String get uvrReminderOpened =>
+      'Я открыл страницу в браузере. Выбери версию для своей видеокарты.';
+
+  @override
+  String get openDownloads => 'Открыть страницу загрузки';
+
+  @override
+  String get dontRemind => 'Больше не напоминать';
 }
