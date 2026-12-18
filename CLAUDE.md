@@ -190,3 +190,11 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   hash vale pelo arquivo, e `fill_song_hashes` (chamada ao listar a Biblioteca) liga cada uma ao hash que o arquivo tem
   hoje. Sessões salvas pela 0.10 depois disso ficam sem hash até a próxima abertura da Biblioteca.
 - Dificuldade não existe no programa: o placar é só por música.
+- Supabase (etapa 3): projeto `kara-o-que`, região São Paulo, criado pelo Bruno em 2026-12-18 com "expor tabelas
+  novas automaticamente" DESLIGADO: toda tabela ou função nova precisa de `grant` explícito. SQL em
+  `supabase/migrations/` (aplicado colando no SQL Editor do painel; pode rodar de novo). Testes num Postgres comum:
+  `sh supabase/tests/run.sh` (o `supabase_stub.sql` imita auth.users, auth.uid() e os papéis).
+- Nenhuma tabela aceita escrita direta: só `submit_score` (com login), que repete `Summary::check` em SQL
+  (`check_summary`) e guarda a música (`songs.chart`) no primeiro envio, depois de conferir o SHA-256. Leitura pública
+  só por `top(hash)` (nome de usuária, nota, tom, data). Perfil nasce de um gatilho em auth.users com o `username`
+  dos metadados do cadastro. Apagar o usuário apaga perfil e notas (cascade).

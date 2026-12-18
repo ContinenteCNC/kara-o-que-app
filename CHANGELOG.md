@@ -9,6 +9,10 @@
 - Cada sessão guarda um resumo (nota, tempo e, por nota, quanto acertou e quão acima ou abaixo cantou), que o
   ranking online vai usar. Tudo continua funcionando sem internet; nada é enviado ainda.
 - A nota continua a mesma conta de antes (faixa de ±0,5 semitom).
+- Ranking online, lado do servidor (`supabase/`): perfis com nome de usuária, músicas, notas, e a função de envio que
+  confere cada resumo (música certa, nota recontada nota por nota, tempo mínimo, regra ±0,5, limite de 20 envios por
+  hora e 100 por dia). O placar mostra só o nome de usuária. O programa ainda não envia nada.
+- `koq song` mostra o hash da música (`--chart` grava o texto de onde ele sai) e `koq score --summary` grava o resumo.
 
 ## 0.10.0 (2026-12-18)
 
