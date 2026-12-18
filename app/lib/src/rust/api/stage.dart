@@ -55,6 +55,9 @@ abstract class Stage implements RustOpaqueInterface {
   /// microfone. Com o arquivo, não grava nem salva a sessão.
   Future<void> setVoiceInput({String? path});
 
+  /// Volume da voz do arquivo que toca no teste (0 = muda). A detecção não muda.
+  void setVoiceVolume({required double volume});
+
   void setVolumes({required double music, required double vocal});
 
   /// Começa do zero, ou recomeça descartando o que foi cantado.

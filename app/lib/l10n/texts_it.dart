@@ -1502,4 +1502,7 @@ class TextsIt extends Texts {
 
   @override
   String get voiceFileLoading => 'Apertura del file...';
+
+  @override
+  String get voiceFileVolume => 'Voce del file';
 }

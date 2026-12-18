@@ -1499,4 +1499,7 @@ class TextsPl extends Texts {
 
   @override
   String get voiceFileLoading => 'Otwieranie pliku...';
+
+  @override
+  String get voiceFileVolume => 'Głos z pliku';
 }

@@ -869,5 +869,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "voiceFileVolume": "Voz do arquivo"
 }

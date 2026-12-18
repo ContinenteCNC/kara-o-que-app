@@ -231,6 +231,12 @@ impl Stage {
         self.0.set_voice_input(path.map(Into::into))
     }
 
+    /// Volume da voz do arquivo que toca no teste (0 = muda). A detecção não muda.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn set_voice_volume(&self, volume: f64) {
+        self.0.set_voice_volume(volume as f32);
+    }
+
     /// O arquivo no lugar do microfone, se há um.
     #[flutter_rust_bridge::frb(sync)]
     pub fn voice_input(&self) -> Option<String> {

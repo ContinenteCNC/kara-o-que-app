@@ -1508,4 +1508,7 @@ class TextsNl extends Texts {
 
   @override
   String get voiceFileLoading => 'Bestand openen...';
+
+  @override
+  String get voiceFileVolume => 'Stem uit het bestand';
 }

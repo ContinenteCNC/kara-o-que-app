@@ -439,5 +439,6 @@
   "voiceFileHint": "Om versies te vergelijken: het nummer speelt en de stem uit het bestand wordt gemeten alsof die van de microfoon komt. Gebruik een zonder effecten geëxporteerde stem die met het nummer begint. Er wordt niets opgenomen of bewaard.",
   "voiceFilePick": "Bestand kiezen",
   "voiceFileBadge": "Test: stem uit {name} (niet bewaard)",
-  "voiceFileLoading": "Bestand openen..."
+  "voiceFileLoading": "Bestand openen...",
+  "voiceFileVolume": "Stem uit het bestand"
 }

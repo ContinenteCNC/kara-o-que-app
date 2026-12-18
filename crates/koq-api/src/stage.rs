@@ -85,6 +85,8 @@ enum Order {
     Discard {
         reply: Sender<()>,
     },
+    /// Teste: a voz do arquivo também toca, como faixa extra (`None` = tira).
+    Voice(Option<Arc<Track>>),
 }
 
 /// O que a thread do canto mostra à interface.
@@ -291,6 +293,11 @@ impl Running {
         }
     }
 
+    /// Volume da voz do arquivo que toca no teste (0 = muda). A detecção não muda.
+    pub fn set_voice_volume(&self, volume: f32) {
+        lock(&self.opened.sound).0.set_extra_volume(volume);
+    }
+
     pub fn set_volumes(&self, music: f32, vocal: f32) {
         let mut s = lock(&self.opened.sound);
         s.1 = [music, vocal];
@@ -302,9 +309,13 @@ impl Running {
     pub fn set_voice_input(&self, path: Option<PathBuf>) -> Result<(), AppError> {
         let Some(path) = path else {
             *lock(&self.opened.voice_in) = None;
+            self.send(Order::Voice(None));
             return Ok(());
         };
         let voice = tracks::load_voice(&path, self.opened.rate)?;
+        // Toca como saiu do microfone: sem ganho nem efeitos, nos dois canais.
+        let stereo = voice.iter().flat_map(|v| [*v, *v]).collect();
+        self.send(Order::Voice(Some(Arc::new(Track { samples: stereo }))));
         data()?
             .config
             .set("test", "voice_file", path.display().to_string())?;
@@ -745,6 +756,7 @@ fn start(
     let playing = Playing {
         instrumental,
         vocal,
+        extra: None,
         looped: false,
     };
     engine.control.send(Command::Load(playing.clone()));
@@ -858,6 +870,11 @@ impl Thread {
                 self.tell(Command::Pause);
                 self.drop_take();
                 let _ = reply.send(());
+            }
+            Order::Voice(track) => {
+                // Só na tela Antes de cantar: carregar volta a música ao começo, parada.
+                self.playing.extra = track;
+                self.tell(Command::Load(self.playing.clone()));
             }
         }
     }

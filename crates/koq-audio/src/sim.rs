@@ -182,6 +182,7 @@ pub fn run(s: &Scenario, seed: u64) -> Report {
     w.control.send(Command::Load(Song {
         instrumental: track,
         vocal: None,
+        extra: None,
         looped: true,
     }));
     w.control.send(Command::Play);
@@ -333,6 +334,7 @@ pub fn record_song(
             samples: song.iter().flat_map(|s| [*s, *s]).collect(),
         }),
         vocal: None,
+        extra: None,
         looped: false,
     }));
     events.sort_by(|a, b| b.0.total_cmp(&a.0));

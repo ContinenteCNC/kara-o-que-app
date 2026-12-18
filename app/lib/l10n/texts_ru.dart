@@ -1496,4 +1496,7 @@ class TextsRu extends Texts {
 
   @override
   String get voiceFileLoading => 'Открываю файл...';
+
+  @override
+  String get voiceFileVolume => 'Голос из файла';
 }

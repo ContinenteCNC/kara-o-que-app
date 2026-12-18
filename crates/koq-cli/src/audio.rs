@@ -124,6 +124,7 @@ pub fn latency(args: &Args) -> Res {
     engine.control.send(Command::Load(Song {
         instrumental: Arc::new(track),
         vocal: None,
+        extra: None,
         looped: false,
     }));
     engine.control.send(Command::Play);
@@ -284,6 +285,7 @@ pub fn stress(args: &Args) -> Res {
     engine.control.send(Command::Load(Song {
         instrumental,
         vocal: None,
+        extra: None,
         looped: true,
     }));
     engine.control.send(Command::Play);
@@ -514,6 +516,7 @@ pub fn play(args: &Args) -> Res {
     engine.control.send(Command::Load(Song {
         instrumental: Arc::new(track),
         vocal: None,
+        extra: None,
         looped: false,
     }));
     engine.control.send(Command::Play);

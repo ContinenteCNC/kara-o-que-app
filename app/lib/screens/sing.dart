@@ -38,6 +38,9 @@ class _SingScreenState extends State<SingScreen>
 
   /// Teste: a voz vem deste arquivo, não do microfone.
   late final String? _voiceFile = _stage.voiceInput();
+
+  /// Volume da voz do arquivo que toca junto (teste); a detecção não muda.
+  double _voiceVolume = 1;
   late final SongView _song = widget.open.view!;
   late final ValueNotifier<Frame> _frame;
   late final Ticker _ticker;
@@ -252,6 +255,11 @@ class _SingScreenState extends State<SingScreen>
       ),
       LogicalKeyboardKey.keyC when _song.hasVocal => _toggleOriginal,
       LogicalKeyboardKey.keyP => _toggleNeedle,
+      LogicalKeyboardKey.keyG when _voiceFile != null => () {
+        _voiceVolume = volumeStep(_voiceVolume);
+        _stage.setVoiceVolume(volume: _voiceVolume);
+        unawaited(_show(volumeHint(tr.voiceFileVolume, _voiceVolume)));
+      },
       LogicalKeyboardKey.keyG => _stepMonitor,
       LogicalKeyboardKey.keyD => () => setState(
         () => _diagnostics = !_diagnostics,

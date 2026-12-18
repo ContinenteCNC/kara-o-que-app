@@ -439,5 +439,6 @@
   "voiceFileHint": "To compare versions: the song plays and the file's voice is measured as if it came from the microphone. Use a voice exported without effects that starts with the song. Nothing is recorded or saved.",
   "voiceFilePick": "Choose file",
   "voiceFileBadge": "Test: voice from {name} (not saved)",
-  "voiceFileLoading": "Opening the file..."
+  "voiceFileLoading": "Opening the file...",
+  "voiceFileVolume": "Voice from the file"
 }

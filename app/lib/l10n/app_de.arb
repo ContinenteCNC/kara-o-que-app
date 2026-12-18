@@ -439,5 +439,6 @@
   "voiceFileHint": "Zum Vergleichen von Versionen: Das Lied läuft und die Stimme der Datei wird gemessen, als käme sie vom Mikrofon. Nimm eine ohne Effekte exportierte Stimme, die mit dem Lied beginnt. Nichts wird aufgenommen oder gespeichert.",
   "voiceFilePick": "Datei wählen",
   "voiceFileBadge": "Test: Stimme aus {name} (nicht gespeichert)",
-  "voiceFileLoading": "Datei wird geöffnet..."
+  "voiceFileLoading": "Datei wird geöffnet...",
+  "voiceFileVolume": "Stimme aus der Datei"
 }

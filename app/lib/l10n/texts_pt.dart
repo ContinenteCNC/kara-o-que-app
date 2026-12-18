@@ -1492,4 +1492,7 @@ class TextsPt extends Texts {
 
   @override
   String get voiceFileLoading => 'Abrindo o arquivo...';
+
+  @override
+  String get voiceFileVolume => 'Voz do arquivo';
 }

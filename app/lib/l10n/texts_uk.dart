@@ -1499,4 +1499,7 @@ class TextsUk extends Texts {
 
   @override
   String get voiceFileLoading => 'Відкриваю файл...';
+
+  @override
+  String get voiceFileVolume => 'Голос із файлу';
 }

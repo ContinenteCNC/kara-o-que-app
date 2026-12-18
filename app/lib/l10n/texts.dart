@@ -2749,6 +2749,12 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Abrindo o arquivo...'**
   String get voiceFileLoading;
+
+  /// No description provided for @voiceFileVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz do arquivo'**
+  String get voiceFileVolume;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

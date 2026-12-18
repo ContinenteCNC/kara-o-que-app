@@ -585,6 +585,9 @@ class _Stage extends Fake implements Stage {
   @override
   String? voiceInput() => voice;
   @override
+  void setVoiceVolume({required double volume}) =>
+      done.add('volume da voz $volume');
+  @override
   Future<void> setVoiceInput({String? path}) async {
     voice = path;
     done.add('voz $path');
@@ -1061,6 +1064,10 @@ void main() {
     await tester.pump();
     expect(find.text('Teste: voz de voz.wav (não salva)'), findsOneWidget);
     expect(rust.stage.done, contains('sing false'));
+    await key(tester, LogicalKeyboardKey.keyG);
+    expect(find.text('Voz do arquivo: 80%'), findsOneWidget);
+    expect(rust.stage.done, contains('volume da voz 0.8'));
+    await tester.pump(const Duration(seconds: 2));
     rust.stage.voice = null;
     await key(tester, LogicalKeyboardKey.escape);
   });

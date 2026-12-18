@@ -1499,4 +1499,7 @@ class TextsEs extends Texts {
 
   @override
   String get voiceFileLoading => 'Abriendo el archivo...';
+
+  @override
+  String get voiceFileVolume => 'Voz del archivo';
 }
