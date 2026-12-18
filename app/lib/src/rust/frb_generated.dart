@@ -3288,8 +3288,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SongView dco_decode_song_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 26)
-      throw Exception('unexpected arr length: expect 26 but see ${arr.length}');
+    if (arr.length != 27)
+      throw Exception('unexpected arr length: expect 27 but see ${arr.length}');
     return SongView(
       artist: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
@@ -3307,16 +3307,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       showOriginal: dco_decode_bool(arr[13]),
       gateDb: dco_decode_f_64(arr[14]),
       threshold: dco_decode_f_64(arr[15]),
-      hasVocal: dco_decode_bool(arr[16]),
-      musicVolume: dco_decode_f_64(arr[17]),
-      vocalVolume: dco_decode_f_64(arr[18]),
-      record: dco_decode_bool(arr[19]),
-      best: dco_decode_opt_box_autoadd_i_64(arr[20]),
-      microphone: dco_decode_String(arr[21]),
-      output: dco_decode_String(arr[22]),
-      fallback: dco_decode_bool(arr[23]),
-      recordingsToDelete: dco_decode_u_32(arr[24]),
-      recordingsMaxMb: dco_decode_f_64(arr[25]),
+      tolerance: dco_decode_f_64(arr[16]),
+      hasVocal: dco_decode_bool(arr[17]),
+      musicVolume: dco_decode_f_64(arr[18]),
+      vocalVolume: dco_decode_f_64(arr[19]),
+      record: dco_decode_bool(arr[20]),
+      best: dco_decode_opt_box_autoadd_i_64(arr[21]),
+      microphone: dco_decode_String(arr[22]),
+      output: dco_decode_String(arr[23]),
+      fallback: dco_decode_bool(arr[24]),
+      recordingsToDelete: dco_decode_u_32(arr[25]),
+      recordingsMaxMb: dco_decode_f_64(arr[26]),
     );
   }
 
@@ -4447,6 +4448,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_showOriginal = sse_decode_bool(deserializer);
     var var_gateDb = sse_decode_f_64(deserializer);
     var var_threshold = sse_decode_f_64(deserializer);
+    var var_tolerance = sse_decode_f_64(deserializer);
     var var_hasVocal = sse_decode_bool(deserializer);
     var var_musicVolume = sse_decode_f_64(deserializer);
     var var_vocalVolume = sse_decode_f_64(deserializer);
@@ -4474,6 +4476,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       showOriginal: var_showOriginal,
       gateDb: var_gateDb,
       threshold: var_threshold,
+      tolerance: var_tolerance,
       hasVocal: var_hasVocal,
       musicVolume: var_musicVolume,
       vocalVolume: var_vocalVolume,
@@ -5429,6 +5432,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.showOriginal, serializer);
     sse_encode_f_64(self.gateDb, serializer);
     sse_encode_f_64(self.threshold, serializer);
+    sse_encode_f_64(self.tolerance, serializer);
     sse_encode_bool(self.hasVocal, serializer);
     sse_encode_f_64(self.musicVolume, serializer);
     sse_encode_f_64(self.vocalVolume, serializer);

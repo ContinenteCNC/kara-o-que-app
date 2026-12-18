@@ -73,6 +73,8 @@ pub struct Session {
     choice: Mutex<Chosen>,
     analysis: OnceLock<Analysis>,
     original: Original,
+    /// Ganho de "volume igual" da música e da voz original (dB).
+    gain_db: f64,
     orders: Mutex<Option<Sender<Order>>>,
     thread: Mutex<Option<JoinHandle<()>>>,
 }
@@ -135,6 +137,7 @@ impl Session {
         let output = output.map_err(audio_problem)?;
         let rate = output.rate;
         let loaded = tracks::load_song(music, vocal, tone, rate)?;
+        let gain_db = loaded.gain_db;
         let tracks = Tracks {
             voice: Arc::new(tracks::load_voice(&recording.flac, rate)?),
             music: loaded.music,
@@ -183,6 +186,7 @@ impl Session {
             choice: Mutex::new(Chosen { levels, voice }),
             analysis: OnceLock::new(),
             original: Original::default(),
+            gain_db,
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
             recording,
@@ -215,6 +219,7 @@ impl Session {
             show_original,
             gate_db: 0.0,
             threshold: 0.0,
+            tolerance: koq_core::score::TOLERANCE,
             has_vocal: self.tracks.vocal.is_some(),
             music_volume: choice.levels.music.into(),
             vocal_volume: choice.levels.vocal.into(),
@@ -281,7 +286,7 @@ impl Session {
         let vocal = &m.vocals_original.as_ref()?.path;
         let any_octave = m.fold_octave.unwrap_or(true);
         self.original
-            .voice(vocal, &self.song, self.tone, any_octave)
+            .voice(vocal, &self.song, self.tone, any_octave, self.gain_db)
     }
 
     pub fn analyze(&self) {

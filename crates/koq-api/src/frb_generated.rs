@@ -4096,6 +4096,7 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
         let mut var_gateDb = <f64>::sse_decode(deserializer);
         let mut var_threshold = <f64>::sse_decode(deserializer);
+        let mut var_tolerance = <f64>::sse_decode(deserializer);
         let mut var_hasVocal = <bool>::sse_decode(deserializer);
         let mut var_musicVolume = <f64>::sse_decode(deserializer);
         let mut var_vocalVolume = <f64>::sse_decode(deserializer);
@@ -4123,6 +4124,7 @@ impl SseDecode for crate::api::stage::SongView {
             show_original: var_showOriginal,
             gate_db: var_gateDb,
             threshold: var_threshold,
+            tolerance: var_tolerance,
             has_vocal: var_hasVocal,
             music_volume: var_musicVolume,
             vocal_volume: var_vocalVolume,
@@ -5227,6 +5229,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.show_original.into_into_dart().into_dart(),
             self.gate_db.into_into_dart().into_dart(),
             self.threshold.into_into_dart().into_dart(),
+            self.tolerance.into_into_dart().into_dart(),
             self.has_vocal.into_into_dart().into_dart(),
             self.music_volume.into_into_dart().into_dart(),
             self.vocal_volume.into_into_dart().into_dart(),
@@ -6203,6 +6206,7 @@ impl SseEncode for crate::api::stage::SongView {
         <bool>::sse_encode(self.show_original, serializer);
         <f64>::sse_encode(self.gate_db, serializer);
         <f64>::sse_encode(self.threshold, serializer);
+        <f64>::sse_encode(self.tolerance, serializer);
         <bool>::sse_encode(self.has_vocal, serializer);
         <f64>::sse_encode(self.music_volume, serializer);
         <f64>::sse_encode(self.vocal_volume, serializer);

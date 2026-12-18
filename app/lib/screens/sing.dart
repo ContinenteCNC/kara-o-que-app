@@ -182,7 +182,7 @@ class _SingScreenState extends State<SingScreen>
       LogicalKeyboardKey.comma => () => _line(-1),
       LogicalKeyboardKey.arrowRight ||
       LogicalKeyboardKey.period => () => _line(1),
-      LogicalKeyboardKey.keyI => () => _volume(
+      LogicalKeyboardKey.keyM => () => _volume(
         tr.music,
         music: volumeStep(_music),
       ),
@@ -235,7 +235,7 @@ class _SingScreenState extends State<SingScreen>
               child: KeyHints([
                 (tr.space, tr.keyPause),
                 ('← →', tr.keyLine),
-                ('I', tr.keyMusic),
+                ('M', tr.keyMusic),
                 if (_song.hasVocal) ...[
                   ('V', tr.keyOriginal),
                   ('C', tr.keyOriginalCurve),

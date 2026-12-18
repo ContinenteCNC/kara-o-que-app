@@ -6,7 +6,7 @@ use crate::ultrastar::Song;
 use std::ops::Range;
 
 /// Tolerância de acerto, em semitons.
-pub const TOLERANCE: f64 = 0.75;
+pub const TOLERANCE: f64 = 0.5;
 pub const MAX_POINTS: f64 = 10_000.0;
 /// Um intervalo maior entre dois quadros conta só até aqui (s).
 const MAX_STEP: f64 = 0.05;
@@ -289,11 +289,11 @@ mod tests {
     fn octave_and_tolerance() {
         let song = song();
         for (shift, any, hit) in [
-            (0.74, false, true),
-            (0.76, false, false),
+            (TOLERANCE - 0.01, false, true),
+            (TOLERANCE + 0.01, false, false),
             (12.0, true, true),
             (12.0, false, false),
-            (-11.3, true, true),
+            (-11.6, true, true),
             (6.0, true, false),
         ] {
             let mut s = Scorer::new(&song, any);

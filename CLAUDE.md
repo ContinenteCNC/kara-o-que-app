@@ -98,7 +98,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   --output "S/PDIF"` toca a voz gravada e ouve a própria saída. Duas gravações inteiras: 6233 (salva pelo Python
   6234, `koq score` 6220) e 5280 (5312 e 5293). Usar `KOQ_DATA` numa pasta temporária.
 - `mic.delay_ms` é o atraso TOTAL, como no 1.x: descontamos o que o Windows informa e o resto vira `hardware_s`.
-- A caixa da nota tem 1,5 semitom de altura = tolerância de ±0,75: curva dentro da caixa é acerto.
+- A caixa da nota tem a altura da faixa de acerto (2 x TOLERANCE, `SongView.tolerance`): curva dentro da caixa é acerto.
 - `StageScale` desenha tudo num palco de 1280x760 e amplia para a janela.
 - Textos em `app/lib/l10n/app_pt.arb` e `app_en.arb` (sempre nos dois), usados como `tr.chave` (`texts.dart`);
   `flutter gen-l10n` refaz os `texts*.dart`. Nada de texto visível direto nas telas.
@@ -155,3 +155,5 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   (InstallRequiredSystemLibraries); o build.ps1 confere.
 - Importar do 1.x (DECIDIDO pelo Bruno 2026-12-18): só ele usou o Python (PC e notebook). NÃO vai no instalador; no
   notebook ele usa o botão de Cantores uma vez, e depois a função sai do programa (botão, textos e koq-store/import.rs).
+- Tolerância de acerto ±0,5 desde a 0.8.4 (pedido do Bruno, em teste; era ±0,75, valor sem origem registrada). Medido
+  nas 4 Miss You Love inteiras: ±0,5 dá ~17% menos nota que ±0,75, e ±1,0 ~10% mais. Placares antigos são de ±0,75.

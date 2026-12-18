@@ -48,6 +48,8 @@ pub struct SongView {
     /// Volume mínimo (dB) e limiar de periodicidade do microfone.
     pub gate_db: f64,
     pub threshold: f64,
+    /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
+    pub tolerance: f64,
     /// A voz original está num arquivo separado e tem volume próprio.
     pub has_vocal: bool,
     pub music_volume: f64,

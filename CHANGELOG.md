@@ -1,5 +1,15 @@
 # Histórico
 
+## 0.8.4 (2026-12-18)
+
+- Tolerância de acerto: ±0,5 semitom (era ±0,75), a pedido do Bruno, para testar. A caixa da nota é desenhada com a
+  altura da faixa de acerto (1 semitom). Notas antigas foram calculadas com ±0,75.
+- Volume da música de volta na tecla M (cantando e ouvindo gravações).
+- Quando a voz some, a curva segue na mesma altura e apaga em 0,6 s, com a bolinha junto; quando a voz volta, salta
+  para a altura nova. Só desenho: a nota não muda.
+- Diagnóstico: o volume e o limiar da voz original aparecem já com o ganho de "volume igual entre músicas", o volume em
+  que ela toca. Dá para comparar direto com o volume do microfone ao ajustar o ganho da placa.
+
 ## 0.8.3 (2026-12-18)
 
 - O sinal de voz ouvida troca de cor no mesmo quadro, sem desbotar: verde só quando volume e rigor passam juntos.

@@ -125,6 +125,8 @@ impl Trace {
 
 /// O que não muda enquanto a música está aberta.
 struct Opened {
+    /// Ganho de "volume igual" da música e da voz original (dB).
+    gain_db: f64,
     txt: PathBuf,
     song: Song,
     files: Files,
@@ -256,7 +258,7 @@ impl Running {
         song.transpose(tone);
         let any_octave = lock(&o.view).live.scorer.any_octave;
         let vocal = o.files.playable()?.1?;
-        o.original.voice(vocal, &song, tone, any_octave)
+        o.original.voice(vocal, &song, tone, any_octave, o.gain_db)
     }
 
     pub fn audio_status(&self) -> AudioStatus {
@@ -377,6 +379,7 @@ impl Running {
             show_original: o.show_original,
             gate_db,
             threshold,
+            tolerance: koq_core::score::TOLERANCE,
             has_vocal: o.has_vocal,
             music_volume: o.volumes.0,
             vocal_volume: o.volumes.1,
@@ -619,10 +622,11 @@ fn start(
                 samples: koq_media::decode::load_stereo(m, rate).map_err(tracks::unreadable)?,
             }),
             vocal: None,
+            gain_db: 0.0,
         },
         None => tracks::load_song(music, vocal, 0, rate)?,
     };
-    let (instrumental, vocal) = (loaded.music, loaded.vocal);
+    let (instrumental, vocal, gain_db) = (loaded.music, loaded.vocal, loaded.gain_db);
     let frames = vocal.as_ref().map_or(0, |v| v.frames());
     let frames = instrumental.frames().max(frames);
     if vocal.is_none() {
@@ -645,6 +649,7 @@ fn start(
         clips: (0, None),
     };
     let opened = Arc::new(Opened {
+        gain_db,
         seconds: frames as f64 / f64::from(rate),
         waves: waves([
             &instrumental.samples,

@@ -507,6 +507,9 @@ class SongView {
   final double gateDb;
   final double threshold;
 
+  /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
+  final double tolerance;
+
   /// A voz original está num arquivo separado e tem volume próprio.
   final bool hasVocal;
   final double musicVolume;
@@ -544,6 +547,7 @@ class SongView {
     required this.showOriginal,
     required this.gateDb,
     required this.threshold,
+    required this.tolerance,
     required this.hasVocal,
     required this.musicVolume,
     required this.vocalVolume,
@@ -574,6 +578,7 @@ class SongView {
       showOriginal.hashCode ^
       gateDb.hashCode ^
       threshold.hashCode ^
+      tolerance.hashCode ^
       hasVocal.hashCode ^
       musicVolume.hashCode ^
       vocalVolume.hashCode ^
@@ -606,6 +611,7 @@ class SongView {
           showOriginal == other.showOriginal &&
           gateDb == other.gateDb &&
           threshold == other.threshold &&
+          tolerance == other.tolerance &&
           hasVocal == other.hasVocal &&
           musicVolume == other.musicVolume &&
           vocalVolume == other.vocalVolume &&

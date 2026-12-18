@@ -30,12 +30,12 @@ class NotesPainter extends CustomPainter {
   static const before = 3.8;
   static const after = before / nowAt - before;
 
-  /// Altura da caixa, em semitons: a voz acerta quando a curva passa por dentro dela.
-  static const _box = 1.5;
-
   /// Falha maior que isto (s), ou salto maior que isto (semitons), separa a curva em pedaços.
   static const _gap = .1;
   static const _jump = 6.0;
+
+  /// Tempo (s) que o rastro leva para apagar depois que a voz some.
+  static const _fade = .6;
 
   static const _names = [
     'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', //
@@ -78,7 +78,8 @@ class NotesPainter extends CustomPainter {
     }
 
     final from = f.t - before - 1, to = f.t + after;
-    final height = _box * perSemitone;
+    // A voz acerta quando a curva passa por dentro da caixa.
+    final height = 2 * song.tolerance * perSemitone;
     RRect box(double a, double b, int pitch, double inset) {
       final rect = Rect.fromLTRB(
         x(a),
@@ -143,6 +144,9 @@ class NotesPainter extends CustomPainter {
 
     final curve = Path();
     double? lastT, lastPitch;
+    // Onde a voz sumiu: (instante, altura, até quando o rastro pode ir).
+    final fading = <(double, double, double)>[];
+    final analyzed = f.curveT.isEmpty ? f.t : f.curveT.last.toDouble();
     for (var i = 0; i < f.curveT.length; i++) {
       final t = f.curveT[i], pitch = f.curvePitch[i];
       if (pitch.isNaN) continue;
@@ -153,10 +157,16 @@ class NotesPainter extends CustomPainter {
       if (joined) {
         curve.lineTo(x(t), y(pitch));
       } else {
+        if (lastT != null && t - lastT > _gap) {
+          fading.add((lastT, lastPitch!, t));
+        }
         curve.moveTo(x(t), y(pitch));
       }
       lastT = t;
       lastPitch = pitch;
+    }
+    if (lastT != null && analyzed - lastT > _gap) {
+      fading.add((lastT, lastPitch!, analyzed));
     }
     final line = Paint()
       ..color = Palco.turquoise
@@ -179,6 +189,27 @@ class NotesPainter extends CustomPainter {
       )
       ..drawPath(curve, Paint.from(line)..strokeWidth = 3.5);
 
+    // Rastro: quando a voz some, a curva segue na mesma altura e vai apagando. Só desenho: a nota
+    // não muda.
+    for (final (from, pitch, until) in fading) {
+      final end = math.min(until, from + _fade);
+      final a = Offset(x(from), y(pitch)), b = Offset(x(end), y(pitch));
+      if (b.dx - a.dx < 1) continue;
+      final left = 1 - (end - from) / _fade;
+      canvas.drawLine(
+        a,
+        b,
+        Paint.from(line)
+          ..strokeWidth = 3.5
+          ..shader = LinearGradient(
+            colors: [
+              Palco.turquoise.withValues(alpha: .8),
+              Palco.turquoise.withValues(alpha: .8 * left),
+            ],
+          ).createShader(Rect.fromPoints(a, b.translate(0, 1))),
+      );
+    }
+
     final now = size.width * nowAt;
     final dash = Paint()
       ..color = Palco.text.withValues(alpha: .35)
@@ -187,16 +218,26 @@ class NotesPainter extends CustomPainter {
       canvas.drawLine(Offset(now, top), Offset(now, top + 4), dash);
     }
     // A voz chega um pouco depois do som: a bolinha fica na ponta da curva.
-    if (lastT != null && f.t - lastT < .3) {
-      final tip = Offset(x(lastT), y(lastPitch!));
-      canvas
-        ..drawCircle(
-          tip,
-          14,
-          Paint()..color = Palco.turquoise.withValues(alpha: .25),
-        )
-        ..drawCircle(tip, 7, Paint()..color = Palco.text)
-        ..drawCircle(tip, 5, Paint()..color = Palco.turquoise);
+    // Sem voz, ela acompanha o rastro e apaga junto; quando a voz volta, salta para a altura nova.
+    if (lastT != null && f.t - lastT < .3 + _fade) {
+      final silent = analyzed - lastT > _gap;
+      final gone = silent ? math.min(analyzed - lastT, _fade) : 0.0;
+      final k = 1 - gone / _fade;
+      if (k > 0) {
+        final tip = Offset(x(lastT + gone), y(lastPitch!));
+        canvas
+          ..drawCircle(
+            tip,
+            14,
+            Paint()..color = Palco.turquoise.withValues(alpha: .25 * k),
+          )
+          ..drawCircle(tip, 7, Paint()..color = Palco.text.withValues(alpha: k))
+          ..drawCircle(
+            tip,
+            5,
+            Paint()..color = Palco.turquoise.withValues(alpha: k),
+          );
+      }
     }
   }
 

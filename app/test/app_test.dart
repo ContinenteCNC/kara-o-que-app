@@ -447,6 +447,7 @@ class _Stage extends Fake implements Stage {
     showOriginal: true,
     gateDb: -50,
     threshold: .15,
+    tolerance: .5,
     hasVocal: true,
     musicVolume: 1,
     vocalVolume: 0,

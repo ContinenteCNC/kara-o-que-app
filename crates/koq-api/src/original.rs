@@ -37,12 +37,15 @@ fn extract(vocal: &Path) -> Option<(Curve, f64)> {
 
 impl Original {
     /// `song` já está `tone` semitons acima do arquivo. Demora cerca de 1 s na primeira vez.
+    /// `gain_db`: ganho com que a voz toca (volume igual entre músicas); volumes e limiar vêm com ele,
+    /// na mesma escala do microfone.
     pub fn voice(
         &self,
         vocal: &Path,
         song: &Song,
         tone: i32,
         any_octave: bool,
+        gain_db: f64,
     ) -> Option<OriginalVoice> {
         let (c, threshold) = self.0.get_or_init(|| extract(vocal)).as_ref()?;
         let scorer = Scorer::new(song, any_octave);
@@ -57,9 +60,13 @@ impl Original {
         Some(OriginalVoice {
             hop_s: c.hop_s,
             pitch: pitch.collect(),
-            level_db: c.rms.iter().map(|v| db(f64::from(*v)) as f32).collect(),
+            level_db: c
+                .rms
+                .iter()
+                .map(|v| (db(f64::from(*v)) + gain_db) as f32)
+                .collect(),
             cmin: c.cmin.clone(),
-            gate_db: db(c.gate),
+            gate_db: db(c.gate) + gain_db,
             threshold: *threshold,
             coverage: c.coverage(),
         })
