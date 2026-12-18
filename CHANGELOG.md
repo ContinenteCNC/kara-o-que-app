@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.10.2 (2026-12-18, TESTE)
+
+- Curva mais rápida, para comparar: a altura da voz é calculada 120 vezes por segundo (era 60) e a ponta não fica mais
+  25 ms antes do agora. Medido em silêncio no microfone do Bruno: o ponto mais novo chega 24 ms depois do agora
+  (mediana; era 29) e a ponta oscila em média 5,8 ms de um quadro para o outro (era 2,1, escondido pelo amortecedor).
+
 ## 0.10.1 (2026-12-18)
 
 - Tecla G cantando: liga e desliga a voz na caixa com a música tocando (salva, como a opção da tela Antes de cantar).

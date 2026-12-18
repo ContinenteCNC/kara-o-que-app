@@ -35,7 +35,7 @@ class NotesPainter extends CustomPainter {
   static const _jump = 6.0;
 
   /// Quanto a ponta da curva fica antes do agora (s): cobre a chegada irregular dos pontos.
-  static const _settle = .025;
+  static const _settle = 0.0; // TESTE 0.10.2 (era .025)
 
   /// Cor das caixas: o violeta da paleta, cheio, para o turquesa do acerto aparecer por cima.
   static const _box = Color(0xFFA78BFA);

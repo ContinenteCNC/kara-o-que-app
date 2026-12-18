@@ -7,7 +7,7 @@ use koq_core::ultrastar::Song;
 use std::collections::VecDeque;
 
 /// Análises por segundo de voz, como a tela do 1.x. Aqui elas não dependem da tela.
-const FPS: f64 = 60.0;
+const FPS: f64 = 120.0;
 /// Para a frente, um salto menor que isto é áudio perdido, não um pulo do cantor (s).
 const SEEK_AHEAD: f64 = 0.25;
 /// Para trás, os relógios corrigem no máximo isto (s).
