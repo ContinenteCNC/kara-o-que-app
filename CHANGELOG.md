@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.8.5 (2026-12-18)
+
+- A curva da voz muda de cor pela distância até a nota: verde na nota, amarela a meio semitom, vermelha a um semitom
+  ou mais (fora das notas, a cor da voz). Só desenho: a nota não muda.
+
 ## 0.8.4 (2026-12-18)
 
 - Tolerância de acerto: ±0,5 semitom (era ±0,75), a pedido do Bruno, para testar. A caixa da nota é desenhada com a

@@ -186,8 +186,34 @@ class NotesPainter extends CustomPainter {
         Paint.from(line)
           ..strokeWidth = 6
           ..color = Palco.background.withValues(alpha: .7),
-      )
-      ..drawPath(curve, Paint.from(line)..strokeWidth = 3.5);
+      );
+    // Linha de cima colorida pela distância até a nota: verde na nota, amarelo a meio semitom,
+    // vermelho a um semitom ou mais. Fora das notas (ou em nota livre), a cor da voz. Só desenho.
+    var note = 0;
+    final main = Paint.from(line)..strokeWidth = 3.5;
+    double? pt, pp;
+    for (var i = 0; i < f.curveT.length; i++) {
+      final t = f.curveT[i].toDouble(), pitch = f.curvePitch[i].toDouble();
+      if (pitch.isNaN) continue;
+      if (pt != null && t - pt <= _gap && (pitch - pp!).abs() < _jump) {
+        while (note < song.notes.length && song.notes[note].end < t) {
+          note++;
+        }
+        final n = note < song.notes.length ? song.notes[note] : null;
+        main.color = n == null || n.start > t || n.kind == NoteKind.free
+            ? Palco.turquoise
+            : closeness(((pitch + pp) / 2 - n.pitch).abs());
+        canvas.drawLine(Offset(x(pt), y(pp)), Offset(x(t), y(pitch)), main);
+      } else {
+        canvas.drawCircle(
+          Offset(x(t), y(pitch)),
+          1.75,
+          Paint.from(main)..color = Palco.turquoise,
+        );
+      }
+      pt = t;
+      pp = pitch;
+    }
 
     // Rastro: quando a voz some, a curva segue na mesma altura e vai apagando. Só desenho: a nota
     // não muda.
@@ -346,4 +372,12 @@ class WavePainter extends CustomPainter {
   @override
   bool shouldRepaint(WavePainter old) =>
       old.song != song || old.frame != frame || old.voice != voice;
+}
+
+/// Cor pela distância até a nota (semitons): verde, amarelo em 0,5, vermelho de 1 em diante.
+Color closeness(double distance) {
+  final d = distance.clamp(0.0, 1.0);
+  return d < .5
+      ? Color.lerp(Palco.good, Palco.amber, d / .5)!
+      : Color.lerp(Palco.amber, Palco.bad, (d - .5) / .5)!;
 }
