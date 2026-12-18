@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.10.3 (2026-12-18)
+
+- A curva da 0.10.2 vira o padrão (o Bruno preferiu): 120 análises por segundo e a ponta sem os 25 ms de espera.
+
 ## 0.10.2 (2026-12-18, TESTE)
 
 - Curva mais rápida, para comparar: a altura da voz é calculada 120 vezes por segundo (era 60) e a ponta não fica mais
