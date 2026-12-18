@@ -180,7 +180,9 @@ pub struct Startup {
 pub fn startup() -> Result<Startup, AppError> {
     let d = &*data()?;
     Ok(Startup {
-        language: Choice::Language.read(&d.config).or_else(|| installer_language(&d.dir)),
+        language: Choice::Language
+            .read(&d.config)
+            .or_else(|| installer_language(&d.dir)),
         full_screen: Toggle::FullScreen.read(&d.config),
     })
 }
