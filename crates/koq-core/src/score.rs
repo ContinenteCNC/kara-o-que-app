@@ -57,6 +57,18 @@ struct Target {
     /// Passagem em que esta nota foi pontuada.
     pass: u32,
     hits: Vec<(f64, f64)>,
+    /// Soma de (voz - nota) × tempo e o tempo com voz dentro da nota, para o tom médio.
+    offset: f64,
+    voiced: f64,
+}
+
+/// Como foi uma nota que pontua, para o resumo da sessão.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NoteResult {
+    /// Parte do tempo da nota no tom, 0 a 1.
+    pub hit: f64,
+    /// Voz menos nota, em semitons, na média do tempo com voz. `None` = não cantou nela.
+    pub offset: Option<f64>,
 }
 
 pub struct Scorer {
@@ -88,6 +100,8 @@ impl Scorer {
                 total: 0.0,
                 pass: 0,
                 hits: Vec::new(),
+                offset: 0.0,
+                voiced: 0.0,
             })
             .collect();
         Self {
@@ -145,9 +159,14 @@ impl Scorer {
                 if n.pass != self.pass {
                     // Nota cantada de novo: vale a última vez.
                     (n.pass, n.got, n.total) = (self.pass, 0.0, 0.0);
+                    (n.offset, n.voiced) = (0.0, 0.0);
                     n.hits.clear();
                 }
                 n.total += dt * n.weight;
+                if let Some(p) = pitch {
+                    n.offset += (p - n.pitch) * dt;
+                    n.voiced += dt;
+                }
                 if hit {
                     n.got += dt * n.weight;
                     match n.hits.last_mut() {
@@ -191,6 +210,7 @@ impl Scorer {
     pub fn restart(&mut self) {
         for n in &mut self.targets {
             (n.got, n.total, n.pass) = (0.0, 0.0, 0);
+            (n.offset, n.voiced) = (0.0, 0.0);
             n.hits.clear();
         }
         (self.last, self.keep, self.pass) = (None, None, 1);
@@ -199,6 +219,17 @@ impl Scorer {
     /// Trechos acertados de cada nota que pontua: (posição em `Song::notes`, começo e fim em s).
     pub fn hits(&self) -> impl Iterator<Item = (usize, &[(f64, f64)])> {
         self.targets.iter().map(|n| (n.note, &*n.hits))
+    }
+
+    /// Cada nota que pontua, na ordem da música.
+    pub fn notes(&self) -> impl Iterator<Item = NoteResult> + '_ {
+        self.targets.iter().map(|n| NoteResult {
+            hit: match (n.end - n.start) * n.weight {
+                full if full > 0.0 => (n.got / full).clamp(0.0, 1.0),
+                _ => 0.0,
+            },
+            offset: (n.voiced > 0.0).then(|| n.offset / n.voiced),
+        })
     }
 
     pub fn score(&self) -> Score {

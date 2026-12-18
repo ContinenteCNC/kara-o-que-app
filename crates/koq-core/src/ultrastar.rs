@@ -191,7 +191,7 @@ fn warn(all: &mut Vec<Warning>, w: Warning) {
     }
 }
 
-fn number(s: &str) -> Option<f64> {
+pub(crate) fn number(s: &str) -> Option<f64> {
     let v: f64 = s.trim().replace(',', ".").parse().ok()?;
     v.is_finite().then_some(v)
 }

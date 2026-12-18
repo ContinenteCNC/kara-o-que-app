@@ -1,5 +1,15 @@
 # Histórico
 
+## 0.11.0 (2026-12-18)
+
+- Placar por música, não por arquivo: a mesma música em duas pastas, ou baixada de novo de outro lugar, soma no
+  mesmo placar. A música é reconhecida pelas notas que valem pontos (altura, começo, duração, douradas) e pelo BPM;
+  título, letra, capa, nomes de arquivo e `#GAP` não contam. Se uma nota muda, é outra música, com placar próprio.
+- Os recordes antigos passam para o placar por música na primeira vez que a Biblioteca abre.
+- Cada sessão guarda um resumo (nota, tempo e, por nota, quanto acertou e quão acima ou abaixo cantou), que o
+  ranking online vai usar. Tudo continua funcionando sem internet; nada é enviado ainda.
+- A nota continua a mesma conta de antes (faixa de ±0,5 semitom).
+
 ## 0.10.0 (2026-12-18)
 
 - Os 10 idiomas do Karaokê 1.x, nas telas e no instalador: português, inglês, espanhol, francês, alemão, italiano,

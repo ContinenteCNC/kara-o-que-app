@@ -17,9 +17,10 @@ use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
 use koq_audio::record::Recorder;
 use koq_audio::worker::MicWorker;
 use koq_core::score::Scorer;
+use koq_core::summary::Summary;
 use koq_core::ultrastar::{Kind, Song, SongError};
 use koq_media::tone;
-use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session};
+use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session, SongRef};
 use koq_store::recordings::{self, Meta, Sung};
 use koq_store::songs::Files;
 use std::ops::Range;
@@ -134,7 +135,10 @@ struct Opened {
     /// Ganho de "volume igual" da música e da voz original (dB).
     gain_db: f64,
     txt: PathBuf,
+    /// No tom do arquivo.
     song: Song,
+    /// [`koq_core::summary::song_hash`] de `song`: a música no placar.
+    hash: String,
     files: Files,
     singer: Option<i64>,
     seconds: f64,
@@ -162,6 +166,14 @@ struct Opened {
 }
 
 impl Opened {
+    /// A música no placar: por hash das notas, valendo de qualquer pasta.
+    fn board(&self) -> SongRef<'_> {
+        SongRef {
+            txt: &self.txt,
+            hash: Some(&self.hash),
+        }
+    }
+
     fn tag(&self, key: &str) -> String {
         self.song.tag(key).unwrap_or("?").to_owned()
     }
@@ -378,7 +390,7 @@ impl Running {
         let can_change_tone = tracks::can_change_tone();
         let (monitor, monitor_db) = (monitor_on(), monitor_db());
         let d = data()?;
-        let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
+        let best = o.singer.map(|u| d.db.best(u, o.board())).transpose()?;
         let incoming = o.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
         let (max_mb, victims) = d.cleanup(incoming as u64);
         let loaded_tone = o.tone.load(Relaxed);
@@ -482,9 +494,9 @@ impl Running {
         let o = &self.opened;
         let (mut places, previous_best, name) = {
             let d = data()?;
-            let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
+            let best = o.singer.map(|u| d.db.best(u, o.board())).transpose()?;
             (
-                d.db.top(&o.txt, 6)?,
+                d.db.top(o.board(), 6)?,
                 best.flatten(),
                 d.singer_name(o.singer)?,
             )
@@ -709,6 +721,7 @@ fn start(
         monitor: Mutex::new(monitor),
         view: Mutex::new(view),
         txt,
+        hash: koq_core::summary::song_hash(&song),
         song,
         files,
         singer,
@@ -761,6 +774,7 @@ pub fn waves(stereo: [&[f32]; 2]) -> [Vec<f32>; 2] {
 /// Uma tentativa em andamento.
 struct Take {
     started_at: String,
+    began: Instant,
     recorder: Option<Recorder>,
     wav: PathBuf,
 }
@@ -921,6 +935,7 @@ impl Thread {
         drop(v);
         self.take = Some(Take {
             started_at: koq_store::now(),
+            began: Instant::now(),
             recorder,
             wav,
         });
@@ -1045,9 +1060,12 @@ impl Thread {
             return Ok(0);
         };
         let o = &*self.opened;
-        let (score, completed, jumps) = {
+        let tone = o.tone.load(Relaxed);
+        let (score, completed, jumps, summary) = {
             let v = lock(&o.view);
-            (v.live.scorer.score(), o.completed(&v), v.seeks)
+            let elapsed = take.began.elapsed().as_secs_f64();
+            let summary = Summary::new(&o.song, &v.live.scorer, tone, elapsed);
+            (v.live.scorer.score(), o.completed(&v), v.seeks, summary)
         };
         if score.coverage <= 0.0 && take.recorder.is_none() {
             return Ok(0);
@@ -1065,8 +1083,10 @@ impl Thread {
             completed,
             ranked,
             seeks: i64::from(jumps),
-            transpose: i64::from(o.tone.load(Relaxed)),
+            transpose: i64::from(tone),
             program_version: Some(koq_core::VERSION.into()),
+            song_hash: Some(summary.song_hash.clone()),
+            summary: Some(koq_store::summary::to_json(&summary)),
             ..Session::default()
         };
         let mut result = Ok(0);

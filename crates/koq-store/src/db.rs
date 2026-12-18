@@ -71,6 +71,14 @@ CREATE TABLE IF NOT EXISTS imported_sessions (
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id, started_at);
 CREATE INDEX IF NOT EXISTS sessions_song ON sessions(song_txt);
 ";
+/// Desde a 0.11: o placar é por música (hash das notas), não por arquivo, e cada sessão guarda o resumo
+/// que o ranking online vai receber. Só colunas novas, que um programa anterior ignora: o banco continua
+/// na versão 1 e abre nos dois.
+const BOARD: &str = "
+ALTER TABLE sessions ADD COLUMN song_hash TEXT;
+ALTER TABLE sessions ADD COLUMN summary TEXT;
+CREATE INDEX IF NOT EXISTS sessions_hash ON sessions(song_hash);
+";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct User {
@@ -107,6 +115,11 @@ pub struct Session {
     pub recording_json: Option<String>,
     pub recording_deleted_at: Option<String>,
     pub program_version: Option<String>,
+    /// [`koq_core::summary::song_hash`] da música. `None` = sessão de antes da 0.11 que ainda não foi
+    /// ligada à música (ver [`Db::fill_song_hashes`]).
+    pub song_hash: Option<String>,
+    /// JSON de [`crate::summary::to_json`].
+    pub summary: Option<String>,
 }
 
 impl Session {
@@ -137,6 +150,8 @@ impl Session {
             recording_json: r.get("recording_json")?,
             recording_deleted_at: r.get("recording_deleted_at")?,
             program_version: r.get("karaoke_version")?,
+            song_hash: r.get("song_hash")?,
+            summary: r.get("summary")?,
         })
     }
 }
@@ -153,6 +168,17 @@ pub struct Record {
 
 /// O que entra no recorde: completa, no ranking e na conta atual.
 const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL";
+/// A música `?1` (hash, pode ser NULL) que está no arquivo `?2`. Com hash, vale toda sessão com o mesmo
+/// hash, de qualquer pasta, e as antigas deste arquivo ainda sem hash.
+const SONG: &str = "((?1 IS NOT NULL AND s.song_hash = ?1) \
+    OR (s.song_txt = ?2 AND (?1 IS NULL OR s.song_hash IS NULL)))";
+
+/// Uma música no placar: o arquivo e o hash das notas, se deu para ler.
+#[derive(Clone, Copy, Debug)]
+pub struct SongRef<'a> {
+    pub txt: &'a Path,
+    pub hash: Option<&'a str>,
+}
 
 pub struct Db {
     pub(crate) sql: Connection,
@@ -182,6 +208,9 @@ impl Db {
             sql.execute_batch(&format!(
                 "BEGIN; {SCHEMA} {OURS} INSERT INTO schema_version VALUES ({SCHEMA_VERSION}); COMMIT;"
             ))?;
+        }
+        if !sql.column_exists(None, "sessions", "song_hash")? {
+            sql.execute_batch(&format!("BEGIN; {BOARD} COMMIT;"))?;
         }
         Ok(Self { sql })
     }
@@ -303,8 +332,9 @@ impl Db {
         self.sql.execute(
             "INSERT INTO sessions (user_id, song_txt, artist, title, started_at, finished_at, \
              score_pct, score, ranked, completed, seeks, recording_flac, recording_json, \
-             karaoke_version, precision, coverage, calc, transpose) \
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)",
+             karaoke_version, precision, coverage, calc, transpose, song_hash, summary) \
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, \
+             ?19, ?20)",
             params![
                 s.user_id,
                 song_key(Path::new(&s.song_txt))?,
@@ -324,6 +354,8 @@ impl Db {
                 s.coverage,
                 CALC,
                 s.transpose.clamp(-6, 6),
+                s.song_hash,
+                s.summary,
             ],
         )?;
         Ok(self.sql.last_insert_rowid())
@@ -357,24 +389,45 @@ impl Db {
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
+    /// Liga as sessões antigas (sem hash) de cada arquivo à música que ele tem hoje. Devolve quantas mudaram.
+    pub fn fill_song_hashes<'a>(
+        &self,
+        songs: impl IntoIterator<Item = (&'a Path, &'a str)>,
+    ) -> Result<usize> {
+        let tx = self.sql.unchecked_transaction()?;
+        let mut n = 0;
+        {
+            let mut q = tx.prepare(
+                "UPDATE sessions SET song_hash = ?1 WHERE song_txt = ?2 AND song_hash IS NULL",
+            )?;
+            for (txt, hash) in songs {
+                n += q.execute(params![hash, song_key(txt)?])?;
+            }
+        }
+        tx.commit()?;
+        Ok(n)
+    }
+
     /// Melhor nota do cantor na música.
-    pub fn best(&self, user: i64, song_txt: &Path) -> Result<Option<i64>> {
+    pub fn best(&self, user: i64, song: SongRef) -> Result<Option<i64>> {
         Ok(self.sql.query_row(
-            &format!("SELECT MAX(score) FROM sessions s WHERE user_id = ?1 AND song_txt = ?2 AND {COUNTS}"),
-            params![user, song_key(song_txt)?],
+            &format!(
+                "SELECT MAX(score) FROM sessions s WHERE user_id = ?3 AND {SONG} AND {COUNTS}"
+            ),
+            params![song.hash, song_key(song.txt)?, user],
             |r| r.get(0),
         )?)
     }
 
     /// A melhor sessão de cada cantor na música, da maior nota para a menor.
-    pub fn top(&self, song_txt: &Path, n: usize) -> Result<Vec<Record>> {
+    pub fn top(&self, song: SongRef, n: usize) -> Result<Vec<Record>> {
         let mut q = self.sql.prepare(&format!(
             "SELECT s.user_id, u.name, s.score, s.transpose, \
              MAX(s.started_at) OVER (PARTITION BY s.user_id) \
              FROM sessions s JOIN users u ON u.id = s.user_id \
-             WHERE s.song_txt = ?1 AND {COUNTS} ORDER BY s.score DESC, s.started_at"
+             WHERE {SONG} AND {COUNTS} ORDER BY s.score DESC, s.started_at"
         ))?;
-        let mut rows = q.query([song_key(song_txt)?])?;
+        let mut rows = q.query(params![song.hash, song_key(song.txt)?])?;
         let (mut seen, mut out) = (HashSet::new(), Vec::new());
         while let Some(r) = rows.next()? {
             if out.len() < n && seen.insert(r.get::<_, i64>(0)?) {
@@ -389,10 +442,10 @@ impl Db {
         Ok(out)
     }
 
-    /// O primeiro lugar de cada música: chave de [`song_key`] e recorde.
+    /// O primeiro lugar de cada música: hash das notas (ou, sem ele, chave de [`song_key`]) e recorde.
     pub fn leaders(&self) -> Result<HashMap<String, Record>> {
         let mut q = self.sql.prepare(&format!(
-            "SELECT s.song_txt, u.name, s.score, s.transpose, s.started_at \
+            "SELECT COALESCE(s.song_hash, s.song_txt), u.name, s.score, s.transpose, s.started_at \
              FROM sessions s JOIN users u ON u.id = s.user_id \
              WHERE {COUNTS} ORDER BY s.score DESC, s.started_at"
         ))?;
@@ -482,7 +535,10 @@ mod tests {
     fn only_complete_ranked_sessions_make_records() {
         let db = db();
         let (a, b) = (db.add_user("A").unwrap(), db.add_user("B").unwrap());
-        let song = Path::new("C:/Músicas/Teste.txt");
+        let song = SongRef {
+            txt: Path::new("C:/Músicas/Teste.txt"),
+            hash: None,
+        };
         let add = |u: &User, at: &str, score, f: &dyn Fn(&mut Session)| {
             let mut s = session(u, "C:/Músicas/Teste.txt", at, score);
             f(&mut s);
@@ -498,7 +554,11 @@ mod tests {
             .execute("UPDATE sessions SET calc = 1 WHERE id = ?1", [old])
             .unwrap();
         assert_eq!(db.best(a.id, song).unwrap(), Some(7000));
-        assert_eq!(db.best(a.id, Path::new("outra.txt")).unwrap(), None);
+        let other = SongRef {
+            txt: Path::new("outra.txt"),
+            hash: None,
+        };
+        assert_eq!(db.best(a.id, other).unwrap(), None);
         let top = db.top(song, 5).unwrap();
         assert_eq!((&*top[0].user_name, top[0].transpose), ("B", -2));
         assert_eq!(
@@ -507,10 +567,79 @@ mod tests {
         );
         assert_eq!(db.top(song, 1).unwrap().len(), 1);
         let leaders = db.leaders().unwrap();
-        assert_eq!(leaders[&song_key(song).unwrap()].score, 8000);
-        let all = db.history(None, Some(song)).unwrap();
+        assert_eq!(leaders[&song_key(song.txt).unwrap()].score, 8000);
+        let all = db.history(None, Some(song.txt)).unwrap();
         assert_eq!((all.len(), all[0].score), (6, Some(6000)));
         assert_eq!(db.history(Some(b.id), None).unwrap().len(), 3);
+    }
+
+    #[test]
+    fn the_same_song_in_two_folders_shares_the_board() {
+        let db = db();
+        let (a, b, c) = (
+            db.add_user("A").unwrap(),
+            db.add_user("B").unwrap(),
+            db.add_user("C").unwrap(),
+        );
+        let (here, there) = (Path::new("x/Teste.txt"), Path::new("y/Teste.txt"));
+        let hash = "ab".repeat(32);
+        // Antiga, sem hash, no arquivo de cá; nova, com hash, no de lá; outra versão das notas, lá também.
+        db.add_session(&session(&a, "x/Teste.txt", "2026-12-01T10:00:00", 5000))
+            .unwrap();
+        let mut s = session(&b, "y/Teste.txt", "2026-12-02T10:00:00", 6000);
+        s.song_hash = Some(hash.clone());
+        s.summary = Some("{}".into());
+        db.add_session(&s).unwrap();
+        let mut s = session(&c, "y/Teste.txt", "2026-12-03T10:00:00", 9000);
+        s.song_hash = Some("cd".repeat(32));
+        db.add_session(&s).unwrap();
+        let names = |song| -> Vec<String> {
+            let top = db.top(song, 5).unwrap();
+            top.into_iter().map(|r| r.user_name).collect()
+        };
+        let here_ref = SongRef {
+            txt: here,
+            hash: Some(&hash),
+        };
+        assert_eq!(names(here_ref), ["B", "A"]);
+        // Sem conseguir ler as notas, vale o arquivo.
+        let blind = SongRef {
+            txt: there,
+            hash: None,
+        };
+        assert_eq!(names(blind), ["C", "B"]);
+        assert_eq!(db.best(a.id, here_ref).unwrap(), Some(5000));
+        assert_eq!(db.fill_song_hashes([(here, &*hash)]).unwrap(), 1);
+        assert_eq!(db.fill_song_hashes([(here, &*hash)]).unwrap(), 0);
+        let leaders = db.leaders().unwrap();
+        assert_eq!((leaders.len(), leaders[&hash].score), (2, 6000));
+        let all = db.history(Some(b.id), None).unwrap();
+        assert_eq!(all[0].summary.as_deref(), Some("{}"));
+    }
+
+    #[test]
+    fn an_older_database_gains_the_new_columns_and_stays_version_1() {
+        let sql = Connection::open_in_memory().unwrap();
+        sql.execute_batch(&format!(
+            "{SCHEMA} {OURS} INSERT INTO schema_version VALUES (1); \
+             INSERT INTO users (name, created_at) VALUES ('A', 'x'); \
+             INSERT INTO sessions (user_id, song_txt, started_at, score, calc, completed) \
+             VALUES (1, 'x/Teste.txt', '2026-12-01T10:00:00', 7000, 2, 1);"
+        ))
+        .unwrap();
+        let db = Db::prepare(sql).unwrap();
+        let v: i64 = db
+            .sql
+            .query_row("SELECT MAX(version) FROM schema_version", [], |r| r.get(0))
+            .unwrap();
+        let old = &db.history(None, None).unwrap()[0];
+        assert_eq!(
+            (v, old.score, old.song_hash.as_deref()),
+            (1, Some(7000), None)
+        );
+        // Abrir de novo não mexe em nada.
+        let db = Db::prepare(db.sql).unwrap();
+        assert_eq!(db.history(None, None).unwrap().len(), 1);
     }
 
     #[test]

@@ -170,3 +170,23 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `uvr-pendente.txt` em DATA_DIR: escrito pelo Setup quando o UVR não instalou; `startup().uvr_reminder` o lê e o apaga
   quando o UVR aparece; `forget_uvr_reminder()` = "Não lembrar mais".
 
+
+## Placar e ranking online (0.11.0, branch `ranking`)
+- Plano aprovado pelo Bruno em 2026-12-18: (1) hash e resumo no núcleo; (2) placar local por música, offline;
+  (3) Supabase em São Paulo, email e senha com nome de usuária pública, RLS e validação; (4) login opcional no
+  Flutter, cantor local ligado à conta, fila de envio; (5) denunciar, excluir conta (LGPD), página de privacidade;
+  (6) GitHub Actions diário para o projeto não pausar. Conta opcional; offline é o padrão; o placar mostra só o
+  nome de usuária, nunca o email; a nota segue a conta de hoje (±0,5). Android fora por enquanto.
+- `koq_core::summary::song_hash`: SHA-256 de `chart(song)` (texto `koq-song 1`, BPM e uma linha `N|G começo duração
+  altura` por nota que pontua, começo contado da primeira). Letra, `#GAP`, quebras e F/R/G ficam fora. Mudar o texto
+  = subir `HASH_VERSION`. SHA-256 próprio em `koq-core/sha256.rs` (o núcleo não usa crates de fora); o Postgres
+  calcula o mesmo com `sha256(convert_to(texto, 'UTF8'))`.
+- `Summary` (núcleo) e `koq_store::summary::to_json` (JSON `v:1`, ~4 KB em 300 notas): nota, precisão, cobertura,
+  douradas, tom, regras (oitava, tolerância), tempo da sessão e, por nota, [acerto 0-1, voz menos nota]. O tempo vem do
+  `Instant` do koq-api. `Summary::check` faz as contas que o servidor vai fazer: hash, regra ±0,5, nota recontada a até
+  10 pontos, e o tempo não pode ser menor que o trecho cantado.
+- Colunas novas `sessions.song_hash` e `sessions.summary`, sem subir a versão do banco (continua 1): a 0.10 da main
+  abre o mesmo banco e ignora as colunas, então dá para alternar entre o branch e a main. Placar (`top`, `best`, `leaders`) por hash; sessão antiga sem
+  hash vale pelo arquivo, e `fill_song_hashes` (chamada ao listar a Biblioteca) liga cada uma ao hash que o arquivo tem
+  hoje. Sessões salvas pela 0.10 depois disso ficam sem hash até a próxima abertura da Biblioteca.
+- Dificuldade não existe no programa: o placar é só por música.

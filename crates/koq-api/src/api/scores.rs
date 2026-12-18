@@ -56,7 +56,14 @@ pub struct TopPlace {
 
 /// A melhor nota de cada cantor numa música.
 pub fn song_top(txt: String) -> Result<Vec<TopPlace>, AppError> {
-    let top = data()?.db.top(Path::new(&txt), 8)?;
+    // O arquivo é lido fora da trava.
+    let txt = Path::new(&txt);
+    let hash = koq_store::songs::hash_of(txt);
+    let song = koq_store::db::SongRef {
+        txt,
+        hash: hash.as_deref(),
+    };
+    let top = data()?.db.top(song, 8)?;
     let places = top.into_iter().map(|r| TopPlace {
         singer: r.user_name,
         points: r.score,
