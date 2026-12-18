@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.7.3 (2026-12-18)
+
+- A gravação vem ligada por padrão numa instalação nova (Configurações > Começo da música muda; quem já escolheu
+  continua com a sua escolha).
+
 ## 0.7.2 (2026-12-18)
 
 - Só conta como pulo o que o cantor pediu (setas, barra). Antes, um buraco de mais de 0,25 s no microfone também

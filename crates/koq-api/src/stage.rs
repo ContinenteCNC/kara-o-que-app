@@ -375,7 +375,7 @@ impl Running {
             has_vocal: o.has_vocal,
             music_volume: o.volumes.0,
             vocal_volume: o.volumes.1,
-            record: d.config.get("start", "record").unwrap_or(false),
+            record: d.config.get("start", "record").unwrap_or(true),
             best: best.flatten(),
             microphone: o.microphone.clone(),
             output: o.output.clone(),
