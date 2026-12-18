@@ -432,5 +432,8 @@
   "uvrReminderText": "Jest potrzebny tylko do dodawania piosenek i zmiany tonacji. Pobierz wersję zgodną z twoją kartą graficzną.",
   "uvrReminderOpened": "Otworzyłem stronę w przeglądarce. Wybierz wersję zgodną z twoją kartą graficzną.",
   "openDownloads": "Otwórz stronę pobierania",
-  "dontRemind": "Nie przypominaj więcej"
+  "dontRemind": "Nie przypominaj więcej",
+  "keyMonitor": "głos w głośniku",
+  "monitorOn": "Twój głos w głośniku: włączony",
+  "monitorOff": "Twój głos w głośniku: wyłączony"
 }

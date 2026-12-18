@@ -1472,4 +1472,13 @@ class TextsRu extends Texts {
 
   @override
   String get dontRemind => 'Больше не напоминать';
+
+  @override
+  String get keyMonitor => 'голос в колонке';
+
+  @override
+  String get monitorOn => 'Твой голос в колонке: вкл.';
+
+  @override
+  String get monitorOff => 'Твой голос в колонке: выкл.';
 }

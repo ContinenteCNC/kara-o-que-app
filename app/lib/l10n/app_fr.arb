@@ -432,5 +432,8 @@
   "uvrReminderText": "Il ne sert qu’à ajouter des chansons et à changer la tonalité. Téléchargez la version adaptée à votre carte graphique.",
   "uvrReminderOpened": "J’ai ouvert la page dans le navigateur. Choisissez la version adaptée à votre carte graphique.",
   "openDownloads": "Ouvrir la page de téléchargement",
-  "dontRemind": "Ne plus me le rappeler"
+  "dontRemind": "Ne plus me le rappeler",
+  "keyMonitor": "voix sur l’enceinte",
+  "monitorOn": "Votre voix sur l’enceinte : activée",
+  "monitorOff": "Votre voix sur l’enceinte : désactivée"
 }

@@ -572,6 +572,9 @@ class _Stage extends Fake implements Stage {
   @override
   Future<void> discard() async => done.add('discard');
   @override
+  Future<void> setMonitor({required bool on_, required double gainDb}) async =>
+      done.add('monitor $on_ $gainDb');
+  @override
   Future<void> close() async => done.add('close');
   @override
   void dispose() {}
@@ -982,8 +985,18 @@ void main() {
     );
     final r = tester.getRect(button.first);
     await tester.tapAt(Offset(r.center.dx, r.bottom - 2));
-    await key(tester, LogicalKeyboardKey.escape);
+    await tester.pump();
     expect(rust.stage.done, contains('sing false'));
+    // G cantando: desliga e liga de novo a voz na caixa.
+    await key(tester, LogicalKeyboardKey.keyG);
+    expect(find.text('Sua voz na caixa: desligada'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyG);
+    expect(
+      rust.stage.done,
+      containsAllInOrder(['monitor false 0.0', 'monitor true 0.0']),
+    );
+    await tester.pump(const Duration(seconds: 2));
+    await key(tester, LogicalKeyboardKey.escape);
   });
 
   testWidgets('o aviso do UVR que faltou: abrir a página e não lembrar mais', (

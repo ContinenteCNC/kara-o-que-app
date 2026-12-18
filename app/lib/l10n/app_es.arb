@@ -432,5 +432,8 @@
   "uvrReminderText": "Solo hace falta para añadir canciones y cambiar el tono. Descarga la versión compatible con tu tarjeta gráfica.",
   "uvrReminderOpened": "Abrí la página en el navegador. Elige la versión compatible con tu tarjeta gráfica.",
   "openDownloads": "Abrir la página de descargas",
-  "dontRemind": "No recordar más"
+  "dontRemind": "No recordar más",
+  "keyMonitor": "voz en el altavoz",
+  "monitorOn": "Tu voz en el altavoz: activada",
+  "monitorOff": "Tu voz en el altavoz: desactivada"
 }

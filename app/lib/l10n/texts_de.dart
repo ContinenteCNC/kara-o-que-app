@@ -1485,4 +1485,13 @@ class TextsDe extends Texts {
 
   @override
   String get dontRemind => 'Nicht mehr erinnern';
+
+  @override
+  String get keyMonitor => 'Stimme im Lautsprecher';
+
+  @override
+  String get monitorOn => 'Deine Stimme im Lautsprecher: an';
+
+  @override
+  String get monitorOff => 'Deine Stimme im Lautsprecher: aus';
 }

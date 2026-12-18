@@ -1475,4 +1475,13 @@ class TextsUk extends Texts {
 
   @override
   String get dontRemind => 'Більше не нагадувати';
+
+  @override
+  String get keyMonitor => 'голос у колонці';
+
+  @override
+  String get monitorOn => 'Твій голос у колонці: увімк.';
+
+  @override
+  String get monitorOff => 'Твій голос у колонці: вимк.';
 }

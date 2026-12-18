@@ -432,5 +432,8 @@
   "uvrReminderText": "Er wird nur zum Hinzufügen von Liedern und zum Ändern der Tonart gebraucht. Lade die Version für deine Grafikkarte herunter.",
   "uvrReminderOpened": "Ich habe die Seite im Browser geöffnet. Wähle die Version für deine Grafikkarte.",
   "openDownloads": "Downloadseite öffnen",
-  "dontRemind": "Nicht mehr erinnern"
+  "dontRemind": "Nicht mehr erinnern",
+  "keyMonitor": "Stimme im Lautsprecher",
+  "monitorOn": "Deine Stimme im Lautsprecher: an",
+  "monitorOff": "Deine Stimme im Lautsprecher: aus"
 }

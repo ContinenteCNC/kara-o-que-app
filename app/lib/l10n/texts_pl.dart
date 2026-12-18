@@ -1475,4 +1475,13 @@ class TextsPl extends Texts {
 
   @override
   String get dontRemind => 'Nie przypominaj więcej';
+
+  @override
+  String get keyMonitor => 'głos w głośniku';
+
+  @override
+  String get monitorOn => 'Twój głos w głośniku: włączony';
+
+  @override
+  String get monitorOff => 'Twój głos w głośniku: wyłączony';
 }

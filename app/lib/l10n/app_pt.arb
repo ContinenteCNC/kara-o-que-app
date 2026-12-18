@@ -855,5 +855,8 @@
   "uvrReminderText": "Só é preciso para adicionar músicas e mudar o tom. Baixe a versão compatível com a sua placa de vídeo.",
   "uvrReminderOpened": "Abri a página no navegador. Escolha a versão compatível com a sua placa de vídeo.",
   "openDownloads": "Abrir a página de downloads",
-  "dontRemind": "Não lembrar mais"
+  "dontRemind": "Não lembrar mais",
+  "keyMonitor": "voz na caixa",
+  "monitorOn": "Sua voz na caixa: ligada",
+  "monitorOff": "Sua voz na caixa: desligada"
 }

@@ -1470,4 +1470,13 @@ class TextsEn extends Texts {
 
   @override
   String get dontRemind => 'Don\'t remind me again';
+
+  @override
+  String get keyMonitor => 'voice on speaker';
+
+  @override
+  String get monitorOn => 'Your voice on the speaker: on';
+
+  @override
+  String get monitorOff => 'Your voice on the speaker: off';
 }

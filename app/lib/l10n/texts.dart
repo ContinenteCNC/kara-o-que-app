@@ -2707,6 +2707,24 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Não lembrar mais'**
   String get dontRemind;
+
+  /// No description provided for @keyMonitor.
+  ///
+  /// In pt, this message translates to:
+  /// **'voz na caixa'**
+  String get keyMonitor;
+
+  /// No description provided for @monitorOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua voz na caixa: ligada'**
+  String get monitorOn;
+
+  /// No description provided for @monitorOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua voz na caixa: desligada'**
+  String get monitorOff;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

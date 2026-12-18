@@ -59,8 +59,8 @@ class _BeforeScreenState extends State<BeforeScreen> {
     final open = widget.open;
     if (open.view != null && !_asked) {
       _asked = true;
-      _monitor = open.view!.monitor;
-      _monitorDb = open.view!.monitorDb;
+      _monitor = open.monitor ?? open.view!.monitor;
+      _monitorDb = open.monitor == null ? open.view!.monitorDb : open.monitorDb;
       _setTone(open.tone);
     }
   }
@@ -76,6 +76,9 @@ class _BeforeScreenState extends State<BeforeScreen> {
       _monitor = on;
       _monitorDb = db;
     });
+    widget.open
+      ..monitor = on
+      ..monitorDb = db;
     try {
       await widget.open.stage?.setMonitor(on_: on, gainDb: db);
     } catch (e) {

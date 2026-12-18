@@ -432,5 +432,8 @@
   "uvrReminderText": "Serve solo per aggiungere canzoni e cambiare tonalità. Scarica la versione adatta alla tua scheda video.",
   "uvrReminderOpened": "Ho aperto la pagina nel browser. Scegli la versione adatta alla tua scheda video.",
   "openDownloads": "Apri la pagina dei download",
-  "dontRemind": "Non ricordarmelo più"
+  "dontRemind": "Non ricordarmelo più",
+  "keyMonitor": "voce nella cassa",
+  "monitorOn": "La tua voce nella cassa: attiva",
+  "monitorOff": "La tua voce nella cassa: disattivata"
 }

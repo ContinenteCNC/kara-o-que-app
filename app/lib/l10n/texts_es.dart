@@ -1475,4 +1475,13 @@ class TextsEs extends Texts {
 
   @override
   String get dontRemind => 'No recordar más';
+
+  @override
+  String get keyMonitor => 'voz en el altavoz';
+
+  @override
+  String get monitorOn => 'Tu voz en el altavoz: activada';
+
+  @override
+  String get monitorOff => 'Tu voz en el altavoz: desactivada';
 }

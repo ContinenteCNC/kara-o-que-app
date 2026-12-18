@@ -432,5 +432,8 @@
   "uvrReminderText": "It is only needed to add songs and change the key. Download the version that matches your graphics card.",
   "uvrReminderOpened": "I opened the page in the browser. Choose the version that matches your graphics card.",
   "openDownloads": "Open the downloads page",
-  "dontRemind": "Don't remind me again"
+  "dontRemind": "Don't remind me again",
+  "keyMonitor": "voice on speaker",
+  "monitorOn": "Your voice on the speaker: on",
+  "monitorOff": "Your voice on the speaker: off"
 }

@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.10.1 (2026-12-18)
+
+- Tecla G cantando: liga e desliga a voz na caixa com a música tocando (salva, como a opção da tela Antes de cantar).
+- Caixas das notas: o roxo antes da agulha passar fica tão opaco quanto o verde do acerto (as douradas continuam
+  como estavam).
+
 ## 0.10.0 (2026-12-18)
 
 - Os 10 idiomas do Karaokê 1.x, nas telas e no instalador: português, inglês, espanhol, francês, alemão, italiano,

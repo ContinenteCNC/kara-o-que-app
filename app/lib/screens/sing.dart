@@ -197,6 +197,24 @@ class _SingScreenState extends State<SingScreen>
     await _show(volumeHint(name, music ?? vocal!));
   }
 
+  /// G: liga e desliga a voz na caixa com a música tocando (salva, como na tela Antes de cantar).
+  Future<void> _toggleMonitor() async {
+    final open = widget.open;
+    final on = !(open.monitor ?? open.view?.monitor ?? false);
+    final db = open.monitor == null
+        ? (open.view?.monitorDb ?? 0)
+        : open.monitorDb;
+    open
+      ..monitor = on
+      ..monitorDb = db;
+    unawaited(_show(on ? tr.monitorOn : tr.monitorOff));
+    try {
+      await _stage.setMonitor(on_: on, gainDb: db);
+    } catch (e) {
+      if (mounted) tell(context, problemText(e).$1);
+    }
+  }
+
   Future<void> _show(String hint) async {
     final id = ++_hintId;
     setState(() => _hint = hint);
@@ -223,6 +241,7 @@ class _SingScreenState extends State<SingScreen>
       ),
       LogicalKeyboardKey.keyC when _song.hasVocal => _toggleOriginal,
       LogicalKeyboardKey.keyP => _toggleNeedle,
+      LogicalKeyboardKey.keyG => _toggleMonitor,
       LogicalKeyboardKey.keyD => () => setState(
         () => _diagnostics = !_diagnostics,
       ),
@@ -274,6 +293,7 @@ class _SingScreenState extends State<SingScreen>
                   ('C', tr.keyOriginalCurve),
                 ],
                 ('P', tr.keyNeedle),
+                ('G', tr.keyMonitor),
                 ('Shift', tr.keyLouder),
                 ('D', tr.keyDiagnostics),
                 ('Esc', tr.keyStop),

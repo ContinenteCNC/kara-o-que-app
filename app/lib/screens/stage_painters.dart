@@ -106,8 +106,13 @@ class NotesPainter extends CustomPainter {
         ..drawRRect(
           shape,
           Paint()
+            // Roxo tão opaco quanto o verde do acerto (pedido do Bruno, 0.10.1).
             ..color = fill.withValues(
-              alpha: n.kind == NoteKind.free ? .10 : .30,
+              alpha: switch (n.kind) {
+                NoteKind.normal => .85,
+                NoteKind.golden => .30,
+                NoteKind.free => .10,
+              },
             ),
         )
         ..drawRRect(

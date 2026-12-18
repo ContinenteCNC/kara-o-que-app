@@ -1483,4 +1483,13 @@ class TextsNl extends Texts {
 
   @override
   String get dontRemind => 'Niet meer herinneren';
+
+  @override
+  String get keyMonitor => 'stem via speaker';
+
+  @override
+  String get monitorOn => 'Je stem via de speaker: aan';
+
+  @override
+  String get monitorOff => 'Je stem via de speaker: uit';
 }

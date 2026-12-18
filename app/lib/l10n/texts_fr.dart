@@ -1482,4 +1482,13 @@ class TextsFr extends Texts {
 
   @override
   String get dontRemind => 'Ne plus me le rappeler';
+
+  @override
+  String get keyMonitor => 'voix sur l’enceinte';
+
+  @override
+  String get monitorOn => 'Votre voix sur l’enceinte : activée';
+
+  @override
+  String get monitorOff => 'Votre voix sur l’enceinte : désactivée';
 }

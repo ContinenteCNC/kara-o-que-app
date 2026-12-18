@@ -1468,4 +1468,13 @@ class TextsPt extends Texts {
 
   @override
   String get dontRemind => 'Não lembrar mais';
+
+  @override
+  String get keyMonitor => 'voz na caixa';
+
+  @override
+  String get monitorOn => 'Sua voz na caixa: ligada';
+
+  @override
+  String get monitorOff => 'Sua voz na caixa: desligada';
 }

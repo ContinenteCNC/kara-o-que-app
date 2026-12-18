@@ -432,5 +432,8 @@
   "uvrReminderText": "Het is alleen nodig om nummers toe te voegen en de toonsoort te veranderen. Download de versie voor je videokaart.",
   "uvrReminderOpened": "Ik heb de pagina in de browser geopend. Kies de versie voor je videokaart.",
   "openDownloads": "Downloadpagina openen",
-  "dontRemind": "Niet meer herinneren"
+  "dontRemind": "Niet meer herinneren",
+  "keyMonitor": "stem via speaker",
+  "monitorOn": "Je stem via de speaker: aan",
+  "monitorOff": "Je stem via de speaker: uit"
 }
