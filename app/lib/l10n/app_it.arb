@@ -434,6 +434,5 @@
   "openDownloads": "Apri la pagina dei download",
   "dontRemind": "Non ricordarmelo più",
   "keyMonitor": "voce nella cassa",
-  "monitorOn": "La tua voce nella cassa: attiva",
-  "monitorOff": "La tua voce nella cassa: disattivata"
+  "monitorName": "La tua voce nella cassa"
 }

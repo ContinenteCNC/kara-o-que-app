@@ -987,13 +987,15 @@ void main() {
     await tester.tapAt(Offset(r.center.dx, r.bottom - 2));
     await tester.pump();
     expect(rust.stage.done, contains('sing false'));
-    // G cantando: desliga e liga de novo a voz na caixa.
+    // G desce o volume da voz na caixa (100% -> 80%), Shift+G volta.
     await key(tester, LogicalKeyboardKey.keyG);
-    expect(find.text('Sua voz na caixa: desligada'), findsOneWidget);
+    expect(find.text('Sua voz na caixa: 80%'), findsOneWidget);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
     await key(tester, LogicalKeyboardKey.keyG);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
     expect(
       rust.stage.done,
-      containsAllInOrder(['monitor false 0.0', 'monitor true 0.0']),
+      containsAllInOrder(['monitor true -1.9', 'monitor true 0.0']),
     );
     await tester.pump(const Duration(seconds: 2));
     await key(tester, LogicalKeyboardKey.escape);

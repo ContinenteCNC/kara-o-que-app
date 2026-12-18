@@ -1483,8 +1483,5 @@ class TextsIt extends Texts {
   String get keyMonitor => 'voce nella cassa';
 
   @override
-  String get monitorOn => 'La tua voce nella cassa: attiva';
-
-  @override
-  String get monitorOff => 'La tua voce nella cassa: disattivata';
+  String get monitorName => 'La tua voce nella cassa';
 }

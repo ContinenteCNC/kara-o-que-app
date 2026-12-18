@@ -434,6 +434,5 @@
   "openDownloads": "Otwórz stronę pobierania",
   "dontRemind": "Nie przypominaj więcej",
   "keyMonitor": "głos w głośniku",
-  "monitorOn": "Twój głos w głośniku: włączony",
-  "monitorOff": "Twój głos w głośniku: wyłączony"
+  "monitorName": "Twój głos w głośniku"
 }

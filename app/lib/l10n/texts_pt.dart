@@ -1473,8 +1473,5 @@ class TextsPt extends Texts {
   String get keyMonitor => 'voz na caixa';
 
   @override
-  String get monitorOn => 'Sua voz na caixa: ligada';
-
-  @override
-  String get monitorOff => 'Sua voz na caixa: desligada';
+  String get monitorName => 'Sua voz na caixa';
 }

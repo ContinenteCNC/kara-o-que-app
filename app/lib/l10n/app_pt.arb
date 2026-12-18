@@ -857,6 +857,5 @@
   "openDownloads": "Abrir a página de downloads",
   "dontRemind": "Não lembrar mais",
   "keyMonitor": "voz na caixa",
-  "monitorOn": "Sua voz na caixa: ligada",
-  "monitorOff": "Sua voz na caixa: desligada"
+  "monitorName": "Sua voz na caixa"
 }

@@ -434,6 +434,5 @@
   "openDownloads": "Downloadpagina openen",
   "dontRemind": "Niet meer herinneren",
   "keyMonitor": "stem via speaker",
-  "monitorOn": "Je stem via de speaker: aan",
-  "monitorOff": "Je stem via de speaker: uit"
+  "monitorName": "Je stem via de speaker"
 }

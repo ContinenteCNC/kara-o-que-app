@@ -1487,8 +1487,5 @@ class TextsFr extends Texts {
   String get keyMonitor => 'voix sur l’enceinte';
 
   @override
-  String get monitorOn => 'Votre voix sur l’enceinte : activée';
-
-  @override
-  String get monitorOff => 'Votre voix sur l’enceinte : désactivée';
+  String get monitorName => 'Votre voix sur l’enceinte';
 }

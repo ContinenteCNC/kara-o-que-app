@@ -1475,8 +1475,5 @@ class TextsEn extends Texts {
   String get keyMonitor => 'voice on speaker';
 
   @override
-  String get monitorOn => 'Your voice on the speaker: on';
-
-  @override
-  String get monitorOff => 'Your voice on the speaker: off';
+  String get monitorName => 'Your voice on the speaker';
 }

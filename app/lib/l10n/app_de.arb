@@ -434,6 +434,5 @@
   "openDownloads": "Downloadseite öffnen",
   "dontRemind": "Nicht mehr erinnern",
   "keyMonitor": "Stimme im Lautsprecher",
-  "monitorOn": "Deine Stimme im Lautsprecher: an",
-  "monitorOff": "Deine Stimme im Lautsprecher: aus"
+  "monitorName": "Deine Stimme im Lautsprecher"
 }

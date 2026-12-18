@@ -434,6 +434,5 @@
   "openDownloads": "Ouvrir la page de téléchargement",
   "dontRemind": "Ne plus me le rappeler",
   "keyMonitor": "voix sur l’enceinte",
-  "monitorOn": "Votre voix sur l’enceinte : activée",
-  "monitorOff": "Votre voix sur l’enceinte : désactivée"
+  "monitorName": "Votre voix sur l’enceinte"
 }

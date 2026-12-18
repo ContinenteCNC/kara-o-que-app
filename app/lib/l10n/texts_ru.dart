@@ -1477,8 +1477,5 @@ class TextsRu extends Texts {
   String get keyMonitor => 'голос в колонке';
 
   @override
-  String get monitorOn => 'Твой голос в колонке: вкл.';
-
-  @override
-  String get monitorOff => 'Твой голос в колонке: выкл.';
+  String get monitorName => 'Твой голос в колонке';
 }

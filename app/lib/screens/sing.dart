@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/scheduler.dart';
@@ -197,19 +198,26 @@ class _SingScreenState extends State<SingScreen>
     await _show(volumeHint(name, music ?? vocal!));
   }
 
-  /// G: liga e desliga a voz na caixa com a música tocando (salva, como na tela Antes de cantar).
-  Future<void> _toggleMonitor() async {
+  /// G desce e Shift+G sobe o volume da voz na caixa, nos degraus de M e V (100% = 0 dB; mudo = desligado).
+  /// Fica salvo, como na tela Antes de cantar. Acima de 0 dB, só pelo controle de lá.
+  Future<void> _stepMonitor() async {
     final open = widget.open;
-    final on = !(open.monitor ?? open.view?.monitor ?? false);
+    final on = open.monitor ?? open.view?.monitor ?? false;
     final db = open.monitor == null
         ? (open.view?.monitorDb ?? 0)
         : open.monitorDb;
+    final now = on ? math.min(1.0, math.pow(10, db / 20).toDouble()) : 0.0;
+    final next = volumeStep(now);
+    final nextOn = next > 0;
+    final nextDb = nextOn
+        ? (20 * math.log(next) / math.ln10 * 10).round() / 10
+        : db;
     open
-      ..monitor = on
-      ..monitorDb = db;
-    unawaited(_show(on ? tr.monitorOn : tr.monitorOff));
+      ..monitor = nextOn
+      ..monitorDb = nextDb;
+    unawaited(_show(volumeHint(tr.monitorName, next)));
     try {
-      await _stage.setMonitor(on_: on, gainDb: db);
+      await _stage.setMonitor(on_: nextOn, gainDb: nextDb);
     } catch (e) {
       if (mounted) tell(context, problemText(e).$1);
     }
@@ -241,7 +249,7 @@ class _SingScreenState extends State<SingScreen>
       ),
       LogicalKeyboardKey.keyC when _song.hasVocal => _toggleOriginal,
       LogicalKeyboardKey.keyP => _toggleNeedle,
-      LogicalKeyboardKey.keyG => _toggleMonitor,
+      LogicalKeyboardKey.keyG => _stepMonitor,
       LogicalKeyboardKey.keyD => () => setState(
         () => _diagnostics = !_diagnostics,
       ),

@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.10.4 (2026-12-18)
+
+- Tecla G cantando: desce o volume da sua voz na caixa nos mesmos degraus de M e V (100, 80, 60, 40, 20%, mudo, de novo
+  100%); Shift+G sobe até 100% (0 dB). Mudo desliga o retorno. Só o retorno: a gravação não muda. Fica salvo.
+
 ## 0.10.3 (2026-12-18)
 
 - A curva da 0.10.2 vira o padrão (o Bruno preferiu): 120 análises por segundo e a ponta sem os 25 ms de espera.

@@ -1488,8 +1488,5 @@ class TextsNl extends Texts {
   String get keyMonitor => 'stem via speaker';
 
   @override
-  String get monitorOn => 'Je stem via de speaker: aan';
-
-  @override
-  String get monitorOff => 'Je stem via de speaker: uit';
+  String get monitorName => 'Je stem via de speaker';
 }

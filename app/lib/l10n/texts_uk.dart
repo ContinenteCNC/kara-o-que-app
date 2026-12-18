@@ -1480,8 +1480,5 @@ class TextsUk extends Texts {
   String get keyMonitor => 'голос у колонці';
 
   @override
-  String get monitorOn => 'Твій голос у колонці: увімк.';
-
-  @override
-  String get monitorOff => 'Твій голос у колонці: вимк.';
+  String get monitorName => 'Твій голос у колонці';
 }

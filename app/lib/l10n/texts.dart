@@ -2714,17 +2714,11 @@ abstract class Texts {
   /// **'voz na caixa'**
   String get keyMonitor;
 
-  /// No description provided for @monitorOn.
+  /// No description provided for @monitorName.
   ///
   /// In pt, this message translates to:
-  /// **'Sua voz na caixa: ligada'**
-  String get monitorOn;
-
-  /// No description provided for @monitorOff.
-  ///
-  /// In pt, this message translates to:
-  /// **'Sua voz na caixa: desligada'**
-  String get monitorOff;
+  /// **'Sua voz na caixa'**
+  String get monitorName;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

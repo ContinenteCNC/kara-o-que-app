@@ -1490,8 +1490,5 @@ class TextsDe extends Texts {
   String get keyMonitor => 'Stimme im Lautsprecher';
 
   @override
-  String get monitorOn => 'Deine Stimme im Lautsprecher: an';
-
-  @override
-  String get monitorOff => 'Deine Stimme im Lautsprecher: aus';
+  String get monitorName => 'Deine Stimme im Lautsprecher';
 }

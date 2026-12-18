@@ -434,6 +434,5 @@
   "openDownloads": "Open the downloads page",
   "dontRemind": "Don't remind me again",
   "keyMonitor": "voice on speaker",
-  "monitorOn": "Your voice on the speaker: on",
-  "monitorOff": "Your voice on the speaker: off"
+  "monitorName": "Your voice on the speaker"
 }

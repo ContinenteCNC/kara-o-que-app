@@ -434,6 +434,5 @@
   "openDownloads": "Abrir la página de descargas",
   "dontRemind": "No recordar más",
   "keyMonitor": "voz en el altavoz",
-  "monitorOn": "Tu voz en el altavoz: activada",
-  "monitorOff": "Tu voz en el altavoz: desactivada"
+  "monitorName": "Tu voz en el altavoz"
 }
