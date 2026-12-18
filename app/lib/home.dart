@@ -414,6 +414,7 @@ class _HomeState extends State<Home> {
       ),
       Section.library => LibraryScreen(
         onPick: _pick,
+        steps: _singer != null,
         onBack: () => _go(Section.sing),
       ),
       Section.recordings => RecordingsScreen(

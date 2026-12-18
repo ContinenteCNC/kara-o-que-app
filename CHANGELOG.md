@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.8.3 (2026-12-18)
+
+- O sinal de voz ouvida troca de cor no mesmo quadro, sem desbotar: verde só quando volume e rigor passam juntos.
+- Cantar: a Biblioteca mostra o passo 2 quando o cantor já foi escolhido.
+
 ## 0.8.2 (2026-12-18)
 
 - `koq score --tolerance SEMITONS`: recalcula a nota de uma gravação com outra tolerância de acerto, só para medir.

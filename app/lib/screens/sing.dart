@@ -324,9 +324,14 @@ class _SingScreenState extends State<SingScreen>
                     // Verde: passou no volume mínimo e no rigor da detecção (há altura).
                     Tooltip(
                       message: tr.voiceHeard,
-                      child: CircleAvatar(
-                        radius: 5,
-                        backgroundColor: l.$3 ? Palco.good : Palco.bad,
+                      // Sem animação: troca de cor no mesmo quadro (o CircleAvatar desbota).
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: l.$3 ? Palco.good : Palco.bad,
+                        ),
                       ),
                     ),
                   ],

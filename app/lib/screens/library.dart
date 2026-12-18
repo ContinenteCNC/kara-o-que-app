@@ -38,9 +38,17 @@ extension on SongCard {
 }
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key, required this.onPick, required this.onBack});
+  const LibraryScreen({
+    super.key,
+    required this.onPick,
+    required this.onBack,
+    this.steps = false,
+  });
 
   final void Function(SongCard) onPick;
+
+  /// Cantor já escolhido: a lista é o passo 2 de Cantar.
+  final bool steps;
   final VoidCallback onBack;
 
   @override
@@ -201,6 +209,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (widget.steps) ...[const Steps(2), const SizedBox(height: 22)],
             Row(
               children: [
                 Expanded(
