@@ -1,5 +1,93 @@
 # Histórico
 
+## 0.8.11 (2026-12-18)
+
+- Sai a importação dos dados do Karaokê 1.x (botão em Cantores, `koq import` e o código), a pedido do Bruno: ele já
+  trouxe os dados no PC. As gravações antigas continuam abrindo de onde estão.
+
+## 0.8.10 (2026-12-18)
+
+- Ponteiro de afinação de -1 a +1 semitom (era ±0,5), a pedido do Bruno: verde dentro da caixa (±0,5, onde a nota conta),
+  amarelo até 0,75, vermelho depois; marcas em 0 e ±0,5.
+
+## 0.8.9 (2026-12-18)
+
+- Ponta da curva sem trancos: medido, a posição da música anda lisa (desvio de 0,02 ms), mas os pontos da curva chegam
+  em rajadas (0 a 3 por quadro de tela) e a ponta oscilava ±15 ms em volta do agora. A curva agora vai até 25 ms antes
+  do agora, com o último trecho interpolado, e a ponta desliza junto com a música.
+- Geometria do Karaokê 1.x: dois semitons de folga em cima e embaixo (antes, pelo menos 16 semitons na tela), bolinha
+  de 6 px e a letra com 135 px de altura, o que deixa mais tela para as notas.
+
+## 0.8.8 (2026-12-18)
+
+- Ponteiro de afinação no canto de baixo da tela de canto: mostra de -0,5 a +0,5 semitom o quanto a voz está fora do
+  centro da nota (zero para cima, abaixo do tom à esquerda, acima à direita). Sem voz ou fora das notas, fica parado
+  onde estava, apagado. Tecla P liga e desliga; em Configurações, "Mostrar o ponteiro de afinação" (padrão ligado). Só
+  mostra: a nota continua contando pela caixa.
+- Caixas das notas cheias em violeta (douradas em amarelo), curva da voz branca e bolinha branca pequena na ponta, como
+  no Karaokê 1.x. O acerto continua turquesa por dentro da caixa.
+
+## 0.8.7 (2026-12-18)
+
+- Tela de canto: volta o visual de antes da 0.8.6 (caixas com contorno, curva turquesa com brilho, bolinha, linha do
+  agora tracejada, escala com pelo menos 16 semitons), a pedido do Bruno. Fica só a janela de tempo do Karaokê 1.x
+  (agora a 20% da largura, 5 s à frente), que era o que deixava a tela pesada. A curva tem cor fixa de novo (sai a cor
+  pela distância da 0.8.5).
+
+## 0.8.6 (2026-12-18)
+
+- Tela de canto com o desenho do Karaokê 1.x, a pedido do Bruno: uma faixa por semitom (sustenidos mais escuros), caixas
+  cheias em azul (douradas em amarelo, livres em cinza, a que soa mais clara), trecho acertado em verde por dentro, curva
+  de 5 px (branca fora das notas; nas notas, verde a vermelha pela distância), bolinha branca na ponta, linha do agora
+  vermelha, nomes dos semitons em cinza, curva da voz original de 3 px. Mesma janela de tempo: agora a 20% da largura e
+  5 s à frente (antes 34% e 7,3 s): as notas passam 1,8 vez mais rápido e se veem menos caixas à frente. Dois semitons
+  de folga em cima e embaixo (antes, pelo menos 16 semitons na tela).
+- O rastro da curva quando a voz some (0.8.4) saiu.
+- Volume da voz por música, ao ouvir gravações: de -30 a +30 dB (era -24 a +24); o total pode ficar abaixo de zero.
+- A versão aparece embaixo da barra lateral.
+
+## 0.8.5 (2026-12-18)
+
+- A curva da voz muda de cor pela distância até a nota: verde na nota, amarela a meio semitom, vermelha a um semitom
+  ou mais (fora das notas, a cor da voz). Só desenho: a nota não muda.
+
+## 0.8.4 (2026-12-18)
+
+- Tolerância de acerto: ±0,5 semitom (era ±0,75), a pedido do Bruno, para testar. A caixa da nota é desenhada com a
+  altura da faixa de acerto (1 semitom). Notas antigas foram calculadas com ±0,75.
+- Volume da música de volta na tecla M (cantando e ouvindo gravações).
+- Quando a voz some, a curva segue na mesma altura e apaga em 0,6 s, com a bolinha junto; quando a voz volta, salta
+  para a altura nova. Só desenho: a nota não muda.
+- Diagnóstico: o volume e o limiar da voz original aparecem já com o ganho de "volume igual entre músicas", o volume em
+  que ela toca. Dá para comparar direto com o volume do microfone ao ajustar o ganho da placa.
+
+## 0.8.3 (2026-12-18)
+
+- O sinal de voz ouvida troca de cor no mesmo quadro, sem desbotar: verde só quando volume e rigor passam juntos.
+- Cantar: a Biblioteca mostra o passo 2 quando o cantor já foi escolhido.
+
+## 0.8.2 (2026-12-18)
+
+- `koq score --tolerance SEMITONS`: recalcula a nota de uma gravação com outra tolerância de acerto, só para medir.
+  O programa continua com ±0,75 semitom.
+
+## 0.8.1 (2026-12-18)
+
+- Tela de canto: a barra do microfone fica vermelha por meio segundo a cada estouro, e ao lado dela um sinal verde
+  quando o detector ouve a voz (passou no volume mínimo e no rigor da detecção) e vermelho quando algum dos dois barrou.
+- Nome de cada semitom (C4, D4...) à esquerda das notas, como no Karaokê 1.x.
+- O volume do instrumental passou da tecla M para a I (cantando e ouvindo gravações), como no Karaokê 1.x.
+- Instalador: o runtime do Visual C++ ia para uma pasta errada; agora fica ao lado do programa.
+
+## 0.8.0 (2026-12-18)
+
+- Instalador: `installer\build.ps1` gera `dist\Kara-o-que-Setup.exe` (Inno Setup, só para o usuário, sem
+  administrador). Pergunta o idioma (português ou inglês), que vira o idioma inicial do programa até ser trocado em
+  Configurações, e oferece baixar o Ultimate Vocal Remover 6 do site oficial (versão indicada pela placa de vídeo,
+  SHA-256 conferido), como o do Karaokê 1.x. Desinstalar deixa dados, gravações e músicas.
+- O runtime do Visual C++ vai ao lado do programa: abre num PC que nunca o instalou.
+- Ícone do programa (o mesmo do Karaokê 1.x) no lugar do ícone padrão do Flutter.
+
 ## 0.7.3 (2026-12-18)
 
 - A gravação vem ligada por padrão numa instalação nova (Configurações > Começo da música muda; quem já escolheu

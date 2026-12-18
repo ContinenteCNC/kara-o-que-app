@@ -100,6 +100,12 @@ install(FILES "${KOQ_TARGET_DIR}/$<IF:$<CONFIG:Debug>,debug,release>/koq_api.dll
   DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
   COMPONENT Runtime)
 
+# Runtime do Visual C++ ao lado do .exe (msvcp140, vcruntime140...): o programa abre num PC que nunca
+# instalou o "Visual C++ Redistributable". So os arquivos de versao (Release/Profile).
+set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION "${CMAKE_INSTALL_PREFIX}")
+set(CMAKE_INSTALL_SYSTEM_RUNTIME_COMPONENT Runtime)
+include(InstallRequiredSystemLibraries)
+
 if(PLUGIN_BUNDLED_LIBRARIES)
   install(FILES "${PLUGIN_BUNDLED_LIBRARIES}"
     DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"

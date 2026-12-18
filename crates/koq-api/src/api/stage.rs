@@ -45,9 +45,13 @@ pub struct SongView {
     pub voice_wave: Vec<f32>,
     /// A curva da voz original começa à mostra.
     pub show_original: bool,
+    /// O ponteiro de afinação começa à mostra.
+    pub show_needle: bool,
     /// Volume mínimo (dB) e limiar de periodicidade do microfone.
     pub gate_db: f64,
     pub threshold: f64,
+    /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
+    pub tolerance: f64,
     /// A voz original está num arquivo separado e tem volume próprio.
     pub has_vocal: bool,
     pub music_volume: f64,
@@ -114,6 +118,8 @@ pub struct Frame {
     pub golden: u32,
     pub jumps: u32,
     pub level_db: f64,
+    /// O microfone estourou há pouco (meio segundo).
+    pub clipping: bool,
     /// Aperiodicidade da voz (0 = onda que se repete); `NaN` = o volume barrou antes.
     pub cmin: f64,
     /// Frequência detectada agora.

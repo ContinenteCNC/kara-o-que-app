@@ -9,7 +9,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 ## Estrutura
 - `crates/koq-core`: UltraStar, YIN, pontuação, efeitos de voz. Só números entram e saem.
 - `crates/koq-audio`: motor de áudio, gravação, latência. `koq-media`: decodificação, LUFS, tom.
-- `crates/koq-store`: SQLite, config.json, importação do 1.x. `koq-prep`: baixar e separar músicas.
+- `crates/koq-store`: SQLite, config.json, gravações. `koq-prep`: baixar e separar músicas.
 - `crates/koq-platform`: o que muda por sistema, atrás de traits; só de PC = feature `desktop`.
 - `crates/koq-api`: única crate que o Flutter enxerga (flutter_rust_bridge 2.13.0).
 - `crates/koq-cli`: comando `koq`, para medir em hardware sem interface.
@@ -73,19 +73,15 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   para ser liberado fora.
 
 ## Dados: decisões e medidas (2026-12-17)
-- `python scripts/compare_data.py ../karaoke-project` (antes, `cargo build --release -p koq-cli`): rodar ao mexer no
-  koq-store. Trabalha numa cópia. Na 0.4.0: 32 sessões, recordes de 7 músicas e 24 gravações iguais nos dois sentidos.
 - Pasta de dados `%APPDATA%\Kara-o-que` (`KOQ_DATA` troca; testes DEVEM usar, ou `--data`). A do 1.x é só lida.
-- Repetir a importação: entra só o que é novo; valor já existente aqui (configuração, tom, volume) não é trocado.
 - Gravações do 1.x ficam onde estão (`recordings.old_dirs` no config.json), sem copiar (disco C quase cheio). As
   novas vão para `recordings.dir` (padrão: pasta de dados), e o limite de espaço só vale para elas.
-- `latency` do 1.x não é importada (outro motor). `mic.delay_ms` é: conferir na etapa 4 se ainda serve.
 - FLAC das gravações: no máximo 48 kHz. O flacenc 0.5.1 declara o último bloco como o menor do arquivo, e o symphonia
   0.6.1 não abre; `flac.rs` corrige o cabeçalho.
 - No JSON, o nosso `segments` soma a latência informada, como o 1.x: no FLAC a voz está `latency_applied_samples` antes.
 
 ## Comandos
-- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`, `song`, `curve`, `score`, `fx`, `import`, `history`, `top`,
+- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`, `song`, `curve`, `score`, `fx`, `history`, `top`,
   `recordings`, `record`, `resave`)
 - `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo fmt --all`
 - Depois de mudar `crates/koq-api/src/api`: `flutter_rust_bridge_codegen generate` em `app/`.
@@ -98,7 +94,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   --output "S/PDIF"` toca a voz gravada e ouve a própria saída. Duas gravações inteiras: 6233 (salva pelo Python
   6234, `koq score` 6220) e 5280 (5312 e 5293). Usar `KOQ_DATA` numa pasta temporária.
 - `mic.delay_ms` é o atraso TOTAL, como no 1.x: descontamos o que o Windows informa e o resto vira `hardware_s`.
-- A caixa da nota tem 1,5 semitom de altura = tolerância de ±0,75: curva dentro da caixa é acerto.
+- A caixa da nota tem a altura da faixa de acerto (2 x TOLERANCE, `SongView.tolerance`): curva dentro da caixa é acerto.
 - `StageScale` desenha tudo num palco de 1280x760 e amplia para a janela.
 - Textos em `app/lib/l10n/app_pt.arb` e `app_en.arb` (sempre nos dois), usados como `tr.chave` (`texts.dart`);
   `flutter gen-l10n` refaz os `texts*.dart`. Nada de texto visível direto nas telas.
@@ -122,8 +118,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   colidem com o Dart.
 - 0.6.1: curva original, forma de onda em camadas e diagnóstico faltaram na 0.6.0 e o Bruno sentiu falta: antes de dizer
   que há paridade, conferir tecla por tecla do 1.x.
-- A caixa da nota tem 1,5 semitom, exatamente a tolerância (0,75 para cada lado). No 1.x ela tem pouco menos de 1
-  semitom e o acerto passa da borda. A tolerância é a mesma nos dois.
+- A caixa da nota tem exatamente a faixa de acerto (2 x tolerância). No 1.x ela tem pouco menos de 1 semitom e o acerto
+  (±0,75) passa da borda. Até a 0.8.3 a tolerância era a mesma nos dois; desde a 0.8.4 o novo usa ±0,5.
 - Nível do microfone e detecção, medido em 4 gravações de Miss You Love. Com bom nível (mediana -18 a -31 dB), baixar o
   volume mínimo de -50 para -60 dB ou dar +12 dB muda a nota em até 2 pontos: os quadros fracos também não são
   periódicos. Com o SYNCO em 0 dB (mediana -46, pico -21) o volume mínimo barrou 20% do tempo das notas, e -60 dB ou
@@ -143,3 +139,18 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `examples/separate.rs` separa um mp3 de verdade (usar `KOQ_DATA` temporário). Testes do download nunca baixam música:
   o yt-dlp foi conferido só com `--simulate`. Baixar de verdade fica para o Bruno.
 - ONNX (separar sem o UVR) ficou para depois, como opção (decisão 4 do plano).
+
+## Instalador (etapa 7): decisões (2026-12-18)
+- `installer\build.ps1` -> `dist\Kara-o-que-Setup.exe` (fora do git). AppId próprio (nunca mudar), outro programa que o
+  Karaokê 1.x: os dois podem ficar instalados. Por usuário, sem administrador, em %LOCALAPPDATA%\Programs\Kara-o-que.
+- Idiomas do instalador = os do programa (pt, en). Ele grava `%APPDATA%\Kara-o-que\idioma-instalador.txt`; `startup()`
+  usa esse idioma enquanto `ui.lang` não existir.
+- Página do UVR copiada do 1.x (mesmas versões e SHA-256 da 6.0.2). Sem aviso de "UVR pendente" ao abrir: Adicionar
+  músicas já leva ao site do UVR.
+- Runtime do Visual C++ (msvcp140, vcruntime140, vcruntime140_1) instalado ao lado do .exe pelo CMake
+  (InstallRequiredSystemLibraries); o build.ps1 confere.
+- Importação do 1.x REMOVIDA na 0.8.11 (DECIDIDO pelo Bruno 2026-12-18): só ele usou o Python e já importou no PC; no
+  notebook ele só copia as músicas e aceita perder o histórico. As gravações antigas continuam abrindo
+  (`recordings.old_dirs`).
+- Tolerância de acerto ±0,5 desde a 0.8.4 (pedido do Bruno, em teste; era ±0,75, valor sem origem registrada). Medido
+  nas 4 Miss You Love inteiras: ±0,5 dá ~17% menos nota que ±0,75, e ±1,0 ~10% mais. Placares antigos são de ±0,75.

@@ -37,23 +37,6 @@ fn db(args: &Args) -> Result<Db, String> {
     Db::open(&data(args).join("karaoke.db")).map_err(text)
 }
 
-pub fn import(args: &Args) -> Res {
-    let old = args
-        .get("from")
-        .map_or_else(koq_store::old_data_dir, PathBuf::from);
-    let n = koq_store::import::import(&old, &mut db(args)?, &mut config(args)).map_err(text)?;
-    println!(
-        "de {} para {}: {} cantores, {} sessões, {} tons e volumes, {} configurações",
-        old.display(),
-        data(args).display(),
-        n.users,
-        n.sessions,
-        n.per_song,
-        n.settings
-    );
-    Ok(())
-}
-
 /// Uma sessão por linha, da mais nova para a mais antiga, com `;` entre os campos.
 pub fn history(args: &Args) -> Res {
     let db = db(args)?;

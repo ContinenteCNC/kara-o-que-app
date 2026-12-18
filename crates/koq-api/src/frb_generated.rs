@@ -42,7 +42,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1942384662;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -325557485;
 
 // Section: executor
 
@@ -2105,38 +2105,6 @@ fn wire__crate__api__library__fold_impl(
         },
     )
 }
-fn wire__crate__api__library__import_old_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "import_old",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, crate::api::AppError>((move || {
-                    let output_ok = crate::api::library::import_old()?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
 fn wire__crate__api__prepare__inbox_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -3186,6 +3154,7 @@ impl SseDecode for crate::api::stage::Frame {
         let mut var_golden = <u32>::sse_decode(deserializer);
         let mut var_jumps = <u32>::sse_decode(deserializer);
         let mut var_levelDb = <f64>::sse_decode(deserializer);
+        let mut var_clipping = <bool>::sse_decode(deserializer);
         let mut var_cmin = <f64>::sse_decode(deserializer);
         let mut var_hz = <Option<f64>>::sse_decode(deserializer);
         let mut var_curveT = <Vec<f32>>::sse_decode(deserializer);
@@ -3207,6 +3176,7 @@ impl SseDecode for crate::api::stage::Frame {
             golden: var_golden,
             jumps: var_jumps,
             level_db: var_levelDb,
+            clipping: var_clipping,
             cmin: var_cmin,
             hz: var_hz,
             curve_t: var_curveT,
@@ -3231,18 +3201,6 @@ impl SseDecode for i64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         deserializer.cursor.read_i64::<NativeEndian>().unwrap()
-    }
-}
-
-impl SseDecode for crate::api::library::Imported {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_singers = <u32>::sse_decode(deserializer);
-        let mut var_sessions = <u32>::sse_decode(deserializer);
-        return crate::api::library::Imported {
-            singers: var_singers,
-            sessions: var_sessions,
-        };
     }
 }
 
@@ -3827,22 +3785,21 @@ impl SseDecode for crate::api::Problem {
             5 => crate::api::Problem::MusicUnreadable,
             6 => crate::api::Problem::EmptyName,
             7 => crate::api::Problem::NewerDatabase,
-            8 => crate::api::Problem::NothingToImport,
-            9 => crate::api::Problem::Storage,
-            10 => crate::api::Problem::ToneToolMissing,
-            11 => crate::api::Problem::ToneFailed,
-            12 => crate::api::Problem::Cancelled,
-            13 => crate::api::Problem::VoiceMissing,
-            14 => crate::api::Problem::ExportFailed,
-            15 => crate::api::Problem::NotHeard,
-            16 => crate::api::Problem::UvrMissing,
-            17 => crate::api::Problem::FolderExists,
-            18 => crate::api::Problem::DownloadFailed,
-            19 => crate::api::Problem::SeparationFailed,
-            20 => crate::api::Problem::NoStems,
-            21 => crate::api::Problem::NetworkFailed,
-            22 => crate::api::Problem::Corrupted,
-            23 => crate::api::Problem::DiskFull,
+            8 => crate::api::Problem::Storage,
+            9 => crate::api::Problem::ToneToolMissing,
+            10 => crate::api::Problem::ToneFailed,
+            11 => crate::api::Problem::Cancelled,
+            12 => crate::api::Problem::VoiceMissing,
+            13 => crate::api::Problem::ExportFailed,
+            14 => crate::api::Problem::NotHeard,
+            15 => crate::api::Problem::UvrMissing,
+            16 => crate::api::Problem::FolderExists,
+            17 => crate::api::Problem::DownloadFailed,
+            18 => crate::api::Problem::SeparationFailed,
+            19 => crate::api::Problem::NoStems,
+            20 => crate::api::Problem::NetworkFailed,
+            21 => crate::api::Problem::Corrupted,
+            22 => crate::api::Problem::DiskFull,
             _ => unreachable!("Invalid variant for Problem: {}", inner),
         };
     }
@@ -3953,6 +3910,7 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_sameVolume = <bool>::sse_decode(deserializer);
         let mut var_fullScreen = <bool>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
+        let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_microphone = <Option<String>>::sse_decode(deserializer);
         let mut var_output = <Option<String>>::sse_decode(deserializer);
         let mut var_language = <Option<String>>::sse_decode(deserializer);
@@ -3978,6 +3936,7 @@ impl SseDecode for crate::api::settings::SettingsView {
             same_volume: var_sameVolume,
             full_screen: var_fullScreen,
             show_original: var_showOriginal,
+            show_needle: var_showNeedle,
             microphone: var_microphone,
             output: var_output,
             language: var_language,
@@ -4012,11 +3971,9 @@ impl SseDecode for crate::api::library::Singers {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_all = <Vec<crate::api::library::Singer>>::sse_decode(deserializer);
         let mut var_last = <Option<i64>>::sse_decode(deserializer);
-        let mut var_canImport = <bool>::sse_decode(deserializer);
         return crate::api::library::Singers {
             all: var_all,
             last: var_last,
-            can_import: var_canImport,
         };
     }
 }
@@ -4092,8 +4049,10 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_wave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_voiceWave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
+        let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_gateDb = <f64>::sse_decode(deserializer);
         let mut var_threshold = <f64>::sse_decode(deserializer);
+        let mut var_tolerance = <f64>::sse_decode(deserializer);
         let mut var_hasVocal = <bool>::sse_decode(deserializer);
         let mut var_musicVolume = <f64>::sse_decode(deserializer);
         let mut var_vocalVolume = <f64>::sse_decode(deserializer);
@@ -4119,8 +4078,10 @@ impl SseDecode for crate::api::stage::SongView {
             wave: var_wave,
             voice_wave: var_voiceWave,
             show_original: var_showOriginal,
+            show_needle: var_showNeedle,
             gate_db: var_gateDb,
             threshold: var_threshold,
+            tolerance: var_tolerance,
             has_vocal: var_hasVocal,
             music_volume: var_musicVolume,
             vocal_volume: var_vocalVolume,
@@ -4157,6 +4118,7 @@ impl SseDecode for crate::api::settings::Toggle {
             2 => crate::api::settings::Toggle::SameVolume,
             3 => crate::api::settings::Toggle::FullScreen,
             4 => crate::api::settings::Toggle::ShowOriginal,
+            5 => crate::api::settings::Toggle::ShowNeedle,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -4281,37 +4243,36 @@ fn pde_ffi_dispatcher_primary_impl(
             wire__crate__api__recordings__delete_recording_impl(port, ptr, rust_vec_len, data_len)
         }
         44 => wire__crate__api__settings__devices_impl(port, ptr, rust_vec_len, data_len),
-        47 => wire__crate__api__library__import_old_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__crate__api__prepare__inbox_impl(port, ptr, rust_vec_len, data_len),
-        49 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
-        50 => wire__crate__api__recordings__list_recordings_impl(port, ptr, rust_vec_len, data_len),
-        51 => wire__crate__api__scores__list_sessions_impl(port, ptr, rust_vec_len, data_len),
-        52 => wire__crate__api__library__list_songs_impl(port, ptr, rust_vec_len, data_len),
-        53 => wire__crate__api__prepare__open_inbox_impl(port, ptr, rust_vec_len, data_len),
-        54 => wire__crate__api__prepare__open_site_impl(port, ptr, rust_vec_len, data_len),
-        55 => wire__crate__api__settings__pick_folder_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__crate__api__prepare__prepare_songs_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__settings__remove_singer_impl(port, ptr, rust_vec_len, data_len),
-        59 => {
+        47 => wire__crate__api__prepare__inbox_impl(port, ptr, rust_vec_len, data_len),
+        48 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
+        49 => wire__crate__api__recordings__list_recordings_impl(port, ptr, rust_vec_len, data_len),
+        50 => wire__crate__api__scores__list_sessions_impl(port, ptr, rust_vec_len, data_len),
+        51 => wire__crate__api__library__list_songs_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__prepare__open_inbox_impl(port, ptr, rust_vec_len, data_len),
+        53 => wire__crate__api__prepare__open_site_impl(port, ptr, rust_vec_len, data_len),
+        54 => wire__crate__api__settings__pick_folder_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__crate__api__prepare__prepare_songs_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__settings__remove_singer_impl(port, ptr, rust_vec_len, data_len),
+        58 => {
             wire__crate__api__settings__remove_song_folder_impl(port, ptr, rust_vec_len, data_len)
         }
-        61 => wire__crate__api__recordings__save_voice_settings_impl(
+        60 => wire__crate__api__recordings__save_voice_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        62 => wire__crate__api__prepare__separation_models_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
-        66 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
-        68 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
-        69 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
-        70 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
-        72 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
-        73 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__prepare__separation_models_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
+        67 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
+        68 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
+        72 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -4344,9 +4305,9 @@ fn pde_ffi_dispatcher_sync_impl(
         42 => wire__crate__api__app__core_version_impl(ptr, rust_vec_len, data_len),
         45 => wire__crate__api__settings__devices_revision_impl(ptr, rust_vec_len, data_len),
         46 => wire__crate__api__library__fold_impl(ptr, rust_vec_len, data_len),
-        56 => wire__crate__api__prepare__prep_status_impl(ptr, rust_vec_len, data_len),
-        60 => wire__crate__api__recordings__reveal_file_impl(ptr, rust_vec_len, data_len),
-        71 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
+        55 => wire__crate__api__prepare__prep_status_impl(ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__recordings__reveal_file_impl(ptr, rust_vec_len, data_len),
+        70 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -4519,6 +4480,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Frame {
             self.golden.into_into_dart().into_dart(),
             self.jumps.into_into_dart().into_dart(),
             self.level_db.into_into_dart().into_dart(),
+            self.clipping.into_into_dart().into_dart(),
             self.cmin.into_into_dart().into_dart(),
             self.hz.into_into_dart().into_dart(),
             self.curve_t.into_into_dart().into_dart(),
@@ -4535,24 +4497,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Frame {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::stage::Frame {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::stage::Frame> for crate::api::stage::Frame {
     fn into_into_dart(self) -> crate::api::stage::Frame {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::library::Imported {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.singers.into_into_dart().into_dart(),
-            self.sessions.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::library::Imported {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::library::Imported>
-    for crate::api::library::Imported
-{
-    fn into_into_dart(self) -> crate::api::library::Imported {
         self
     }
 }
@@ -4930,22 +4874,21 @@ impl flutter_rust_bridge::IntoDart for crate::api::Problem {
             Self::MusicUnreadable => 5.into_dart(),
             Self::EmptyName => 6.into_dart(),
             Self::NewerDatabase => 7.into_dart(),
-            Self::NothingToImport => 8.into_dart(),
-            Self::Storage => 9.into_dart(),
-            Self::ToneToolMissing => 10.into_dart(),
-            Self::ToneFailed => 11.into_dart(),
-            Self::Cancelled => 12.into_dart(),
-            Self::VoiceMissing => 13.into_dart(),
-            Self::ExportFailed => 14.into_dart(),
-            Self::NotHeard => 15.into_dart(),
-            Self::UvrMissing => 16.into_dart(),
-            Self::FolderExists => 17.into_dart(),
-            Self::DownloadFailed => 18.into_dart(),
-            Self::SeparationFailed => 19.into_dart(),
-            Self::NoStems => 20.into_dart(),
-            Self::NetworkFailed => 21.into_dart(),
-            Self::Corrupted => 22.into_dart(),
-            Self::DiskFull => 23.into_dart(),
+            Self::Storage => 8.into_dart(),
+            Self::ToneToolMissing => 9.into_dart(),
+            Self::ToneFailed => 10.into_dart(),
+            Self::Cancelled => 11.into_dart(),
+            Self::VoiceMissing => 12.into_dart(),
+            Self::ExportFailed => 13.into_dart(),
+            Self::NotHeard => 14.into_dart(),
+            Self::UvrMissing => 15.into_dart(),
+            Self::FolderExists => 16.into_dart(),
+            Self::DownloadFailed => 17.into_dart(),
+            Self::SeparationFailed => 18.into_dart(),
+            Self::NoStems => 19.into_dart(),
+            Self::NetworkFailed => 20.into_dart(),
+            Self::Corrupted => 21.into_dart(),
+            Self::DiskFull => 22.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -5076,6 +5019,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.same_volume.into_into_dart().into_dart(),
             self.full_screen.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
+            self.show_needle.into_into_dart().into_dart(),
             self.microphone.into_into_dart().into_dart(),
             self.output.into_into_dart().into_dart(),
             self.language.into_into_dart().into_dart(),
@@ -5126,7 +5070,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::library::Singers {
         [
             self.all.into_into_dart().into_dart(),
             self.last.into_into_dart().into_dart(),
-            self.can_import.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -5222,8 +5165,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.wave.into_into_dart().into_dart(),
             self.voice_wave.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
+            self.show_needle.into_into_dart().into_dart(),
             self.gate_db.into_into_dart().into_dart(),
             self.threshold.into_into_dart().into_dart(),
+            self.tolerance.into_into_dart().into_dart(),
             self.has_vocal.into_into_dart().into_dart(),
             self.music_volume.into_into_dart().into_dart(),
             self.vocal_volume.into_into_dart().into_dart(),
@@ -5273,6 +5218,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
             Self::SameVolume => 2.into_dart(),
             Self::FullScreen => 3.into_dart(),
             Self::ShowOriginal => 4.into_dart(),
+            Self::ShowNeedle => 5.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -5489,6 +5435,7 @@ impl SseEncode for crate::api::stage::Frame {
         <u32>::sse_encode(self.golden, serializer);
         <u32>::sse_encode(self.jumps, serializer);
         <f64>::sse_encode(self.level_db, serializer);
+        <bool>::sse_encode(self.clipping, serializer);
         <f64>::sse_encode(self.cmin, serializer);
         <Option<f64>>::sse_encode(self.hz, serializer);
         <Vec<f32>>::sse_encode(self.curve_t, serializer);
@@ -5512,14 +5459,6 @@ impl SseEncode for i64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         serializer.cursor.write_i64::<NativeEndian>(self).unwrap();
-    }
-}
-
-impl SseEncode for crate::api::library::Imported {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <u32>::sse_encode(self.singers, serializer);
-        <u32>::sse_encode(self.sessions, serializer);
     }
 }
 
@@ -5996,22 +5935,21 @@ impl SseEncode for crate::api::Problem {
                 crate::api::Problem::MusicUnreadable => 5,
                 crate::api::Problem::EmptyName => 6,
                 crate::api::Problem::NewerDatabase => 7,
-                crate::api::Problem::NothingToImport => 8,
-                crate::api::Problem::Storage => 9,
-                crate::api::Problem::ToneToolMissing => 10,
-                crate::api::Problem::ToneFailed => 11,
-                crate::api::Problem::Cancelled => 12,
-                crate::api::Problem::VoiceMissing => 13,
-                crate::api::Problem::ExportFailed => 14,
-                crate::api::Problem::NotHeard => 15,
-                crate::api::Problem::UvrMissing => 16,
-                crate::api::Problem::FolderExists => 17,
-                crate::api::Problem::DownloadFailed => 18,
-                crate::api::Problem::SeparationFailed => 19,
-                crate::api::Problem::NoStems => 20,
-                crate::api::Problem::NetworkFailed => 21,
-                crate::api::Problem::Corrupted => 22,
-                crate::api::Problem::DiskFull => 23,
+                crate::api::Problem::Storage => 8,
+                crate::api::Problem::ToneToolMissing => 9,
+                crate::api::Problem::ToneFailed => 10,
+                crate::api::Problem::Cancelled => 11,
+                crate::api::Problem::VoiceMissing => 12,
+                crate::api::Problem::ExportFailed => 13,
+                crate::api::Problem::NotHeard => 14,
+                crate::api::Problem::UvrMissing => 15,
+                crate::api::Problem::FolderExists => 16,
+                crate::api::Problem::DownloadFailed => 17,
+                crate::api::Problem::SeparationFailed => 18,
+                crate::api::Problem::NoStems => 19,
+                crate::api::Problem::NetworkFailed => 20,
+                crate::api::Problem::Corrupted => 21,
+                crate::api::Problem::DiskFull => 22,
                 _ => {
                     unimplemented!("");
                 }
@@ -6099,6 +6037,7 @@ impl SseEncode for crate::api::settings::SettingsView {
         <bool>::sse_encode(self.same_volume, serializer);
         <bool>::sse_encode(self.full_screen, serializer);
         <bool>::sse_encode(self.show_original, serializer);
+        <bool>::sse_encode(self.show_needle, serializer);
         <Option<String>>::sse_encode(self.microphone, serializer);
         <Option<String>>::sse_encode(self.output, serializer);
         <Option<String>>::sse_encode(self.language, serializer);
@@ -6126,7 +6065,6 @@ impl SseEncode for crate::api::library::Singers {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Vec<crate::api::library::Singer>>::sse_encode(self.all, serializer);
         <Option<i64>>::sse_encode(self.last, serializer);
-        <bool>::sse_encode(self.can_import, serializer);
     }
 }
 
@@ -6197,8 +6135,10 @@ impl SseEncode for crate::api::stage::SongView {
         <Vec<f32>>::sse_encode(self.wave, serializer);
         <Vec<f32>>::sse_encode(self.voice_wave, serializer);
         <bool>::sse_encode(self.show_original, serializer);
+        <bool>::sse_encode(self.show_needle, serializer);
         <f64>::sse_encode(self.gate_db, serializer);
         <f64>::sse_encode(self.threshold, serializer);
+        <f64>::sse_encode(self.tolerance, serializer);
         <bool>::sse_encode(self.has_vocal, serializer);
         <f64>::sse_encode(self.music_volume, serializer);
         <f64>::sse_encode(self.vocal_volume, serializer);
@@ -6230,6 +6170,7 @@ impl SseEncode for crate::api::settings::Toggle {
                 crate::api::settings::Toggle::SameVolume => 2,
                 crate::api::settings::Toggle::FullScreen => 3,
                 crate::api::settings::Toggle::ShowOriginal => 4,
+                crate::api::settings::Toggle::ShowNeedle => 5,
                 _ => {
                     unimplemented!("");
                 }

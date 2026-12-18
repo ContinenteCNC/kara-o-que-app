@@ -112,6 +112,9 @@ class _Rust extends Fake implements RustLibApi {
       Devices(microphones: microphones, outputs: ['Alto-falantes']);
 
   @override
+  String crateApiAppCoreVersion() => '0.0.0';
+
+  @override
   Future<Startup> crateApiSettingsStartup() async =>
       const Startup(fullScreen: false);
 
@@ -136,6 +139,7 @@ class _Rust extends Fake implements RustLibApi {
     sameVolume: true,
     fullScreen: false,
     showOriginal: true,
+    showNeedle: true,
     microphone: 'desligado',
     exportFolder: r'C:\Exportadas',
     recordingsFolder: r'C:\Gravações',
@@ -227,7 +231,7 @@ class _Rust extends Fake implements RustLibApi {
 
   @override
   Future<Singers> crateApiLibrarySingers() async =>
-      Singers(all: all, last: all.firstOrNull?.id, canImport: true);
+      Singers(all: all, last: all.firstOrNull?.id);
 
   @override
   Future<int> crateApiLibraryAddSinger({required String name}) async {
@@ -445,8 +449,10 @@ class _Stage extends Fake implements Stage {
     wave: Float32List.fromList([.2, .8, 1, .4]),
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
+    showNeedle: true,
     gateDb: -50,
     threshold: .15,
+    tolerance: .5,
     hasVocal: true,
     musicVolume: 1,
     vocalVolume: 0,
@@ -472,6 +478,7 @@ class _Stage extends Fake implements Stage {
     golden: 1,
     jumps: jumps,
     levelDb: -25,
+    clipping: false,
     cmin: .08,
     hz: 220,
     curveT: Float32List.fromList([2, 2.1, 2.2]),
@@ -917,7 +924,7 @@ void main() {
   testWidgets('cadastrar um cantor já o escolhe', (tester) async {
     rust.all = [];
     await start(tester);
-    expect(find.text('Trazer meus dados'), findsOneWidget);
+    expect(find.text('Trazer meus dados'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.enterText(find.byType(TextField), 'Lu');
     await tester.testTextInput.receiveAction(TextInputAction.done);

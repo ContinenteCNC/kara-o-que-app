@@ -29,7 +29,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
     with SingleTickerProviderStateMixin {
   /// Limites do ganho (dB), como no 1.x.
   static const _maxGain = 24;
-  static const _maxSongGain = 24;
+  static const _maxSongGain = 30;
 
   Playback? _playback;
   late PlaybackView _view;

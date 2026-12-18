@@ -258,9 +258,12 @@ class Avatar extends StatelessWidget {
 
 /// Barrinhas com o volume do microfone.
 class LevelBars extends StatelessWidget {
-  const LevelBars(this.levelDb, {super.key});
+  const LevelBars(this.levelDb, {this.clipping = false, super.key});
 
   final double levelDb;
+
+  /// Estourou há pouco: as barras acesas ficam vermelhas.
+  final bool clipping;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -276,7 +279,9 @@ class LevelBars extends StatelessWidget {
             width: 4,
             height: 6.0 + 4 * i,
             decoration: BoxDecoration(
-              color: levelDb > db ? Palco.good : Palco.veil(.15),
+              color: levelDb > db
+                  ? (clipping ? Palco.bad : Palco.good)
+                  : Palco.veil(.15),
               borderRadius: BorderRadius.circular(1),
             ),
           ),
@@ -460,7 +465,6 @@ void tell(BuildContext context, String text) => ScaffoldMessenger.of(context)
     Problem.musicUnreadable => (tr.errMusic, tr.errMusicDo(why)),
     Problem.emptyName => (tr.errName, tr.errNameDo),
     Problem.newerDatabase => (tr.errNewer, tr.errNewerDo),
-    Problem.nothingToImport => (tr.errNoOld, tr.errNoOldDo),
     Problem.storage => (tr.errStorage, tr.errStorageDo(why)),
     Problem.toneToolMissing => (tr.errTool, tr.errToolDo),
     Problem.toneFailed => (tr.errTone, tr.errToneDo(why)),

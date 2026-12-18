@@ -16,8 +16,6 @@ pub struct Singer {
 pub struct Singers {
     pub all: Vec<Singer>,
     pub last: Option<i64>,
-    /// Há dados do Karaokê 1.x neste computador para trazer.
-    pub can_import: bool,
 }
 
 pub fn singers() -> Result<Singers, AppError> {
@@ -43,29 +41,12 @@ pub fn singers() -> Result<Singers, AppError> {
     Ok(Singers {
         all: all.collect(),
         last: d.db.last_user()?.map(|u| u.id),
-        can_import: koq_store::old_data_dir().join("karaoke.db").is_file(),
     })
 }
 
 /// Cadastra um cantor; com um nome que já existe, devolve o mesmo.
 pub fn add_singer(name: String) -> Result<i64, AppError> {
     Ok(data()?.db.add_user(&name)?.id)
-}
-
-pub struct Imported {
-    pub singers: u32,
-    pub sessions: u32,
-}
-
-/// Copia os dados do Karaokê 1.x. Pode repetir: só entra o que é novo.
-pub fn import_old() -> Result<Imported, AppError> {
-    let d = &mut *data()?;
-    let old = koq_store::old_data_dir();
-    let n = koq_store::import::import(&old, &mut d.db, &mut d.config)?;
-    Ok(Imported {
-        singers: n.users as u32,
-        sessions: n.sessions as u32,
-    })
 }
 
 pub enum Situation {

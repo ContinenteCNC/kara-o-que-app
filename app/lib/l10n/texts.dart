@@ -646,18 +646,6 @@ abstract class Texts {
   /// **'Atualize o Kara-o-que? para abrir.'**
   String get errNewerDo;
 
-  /// No description provided for @errNoOld.
-  ///
-  /// In pt, this message translates to:
-  /// **'Não achei os dados do Karaokê 1.x'**
-  String get errNoOld;
-
-  /// No description provided for @errNoOldDo.
-  ///
-  /// In pt, this message translates to:
-  /// **'O programa antigo não deixou dados neste computador.'**
-  String get errNoOldDo;
-
   /// No description provided for @errStorage.
   ///
   /// In pt, this message translates to:
@@ -1324,12 +1312,6 @@ abstract class Texts {
   /// **'Recomeçar'**
   String get restart;
 
-  /// No description provided for @imported.
-  ///
-  /// In pt, this message translates to:
-  /// **'Pronto: {singers} cantores e {sessions} sessões.'**
-  String imported(String singers, String sessions);
-
   /// No description provided for @whoSings.
   ///
   /// In pt, this message translates to:
@@ -1353,30 +1335,6 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Escolher música'**
   String get chooseSong;
-
-  /// No description provided for @haveOld.
-  ///
-  /// In pt, this message translates to:
-  /// **'Você já usa o Karaokê neste computador'**
-  String get haveOld;
-
-  /// No description provided for @haveOldDetail.
-  ///
-  /// In pt, this message translates to:
-  /// **'Trago uma cópia dos cantores, notas e configurações. O programa atual continua como está.'**
-  String get haveOldDetail;
-
-  /// No description provided for @importing.
-  ///
-  /// In pt, this message translates to:
-  /// **'Trazendo…'**
-  String get importing;
-
-  /// No description provided for @importMine.
-  ///
-  /// In pt, this message translates to:
-  /// **'Trazer meus dados'**
-  String get importMine;
 
   /// No description provided for @sessions.
   ///
@@ -2134,6 +2092,36 @@ abstract class Texts {
   /// **'C muda durante a música; vale também nas gravações'**
   String get showOriginalHint;
 
+  /// No description provided for @keyNeedle.
+  ///
+  /// In pt, this message translates to:
+  /// **'ponteiro'**
+  String get keyNeedle;
+
+  /// No description provided for @needleShown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ponteiro de afinação à mostra'**
+  String get needleShown;
+
+  /// No description provided for @needleHidden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ponteiro de afinação escondido'**
+  String get needleHidden;
+
+  /// No description provided for @showNeedle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar o ponteiro de afinação'**
+  String get showNeedle;
+
+  /// No description provided for @showNeedleHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'De -1 a +1 semitom do centro da nota; P muda durante a música. Não muda a nota'**
+  String get showNeedleHint;
+
   /// No description provided for @diagQuiet.
   ///
   /// In pt, this message translates to:
@@ -2649,6 +2637,12 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Libere 1,1 GB em {detail}.'**
   String errDiskFullDo(String detail);
+
+  /// No description provided for @voiceHeard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Verde: o detector ouve sua voz (volume e rigor). Vermelho: algum dos dois barrou.'**
+  String get voiceHeard;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

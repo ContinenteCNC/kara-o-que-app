@@ -62,7 +62,6 @@ impl From<StoreError> for AppError {
         match e {
             StoreError::EmptyName => Problem::EmptyName.into(),
             StoreError::NewerDatabase => Problem::NewerDatabase.into(),
-            StoreError::NotFound => Problem::NothingToImport.into(),
             e => Problem::Storage.with(format!("{e:?}")),
         }
     }

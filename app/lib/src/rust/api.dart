@@ -44,7 +44,6 @@ enum Problem {
   musicUnreadable,
   emptyName,
   newerDatabase,
-  nothingToImport,
   storage,
 
   /// Sem o UVR, que traz o programa que muda o tom.

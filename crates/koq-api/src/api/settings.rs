@@ -57,6 +57,8 @@ pub enum Toggle {
     FullScreen,
     /// A curva da voz original começa à mostra.
     ShowOriginal,
+    /// O ponteiro de afinação começa à mostra.
+    ShowNeedle,
 }
 
 impl Toggle {
@@ -67,6 +69,7 @@ impl Toggle {
             Self::SameVolume => ("audio", "same_volume", true),
             Self::FullScreen => ("ui", "fullscreen", false),
             Self::ShowOriginal => ("start", "show_orig", true),
+            Self::ShowNeedle => ("start", "show_needle", true),
         }
     }
 
@@ -120,6 +123,7 @@ pub struct SettingsView {
     pub same_volume: bool,
     pub full_screen: bool,
     pub show_original: bool,
+    pub show_needle: bool,
     pub microphone: Option<String>,
     pub output: Option<String>,
     pub language: Option<String>,
@@ -159,6 +163,7 @@ pub fn settings() -> Result<SettingsView, AppError> {
         same_volume: Toggle::SameVolume.read(c),
         full_screen: Toggle::FullScreen.read(c),
         show_original: Toggle::ShowOriginal.read(c),
+        show_needle: Toggle::ShowNeedle.read(c),
         microphone: Choice::Microphone.read(c),
         output: Choice::Output.read(c),
         language: Choice::Language.read(c),
@@ -178,11 +183,23 @@ pub struct Startup {
 }
 
 pub fn startup() -> Result<Startup, AppError> {
-    let c = &data()?.config;
+    let d = &*data()?;
     Ok(Startup {
-        language: Choice::Language.read(c),
-        full_screen: Toggle::FullScreen.read(c),
+        language: Choice::Language
+            .read(&d.config)
+            .or_else(|| installer_language(&d.dir)),
+        full_screen: Toggle::FullScreen.read(&d.config),
     })
+}
+
+/// Escrito pelo Kara-o-que-Setup com o idioma escolhido nele.
+pub const INSTALLER_LANGUAGE: &str = "idioma-instalador.txt";
+
+/// O idioma do instalador vale até alguém escolher outro em Configurações.
+fn installer_language(dir: &Path) -> Option<String> {
+    let text = std::fs::read_to_string(dir.join(INSTALLER_LANGUAGE)).ok()?;
+    let code = text.trim();
+    (!code.is_empty()).then(|| code.to_owned())
 }
 
 pub fn set_number(which: Number, value: f64) -> Result<(), AppError> {

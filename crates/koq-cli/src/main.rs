@@ -22,12 +22,11 @@ const USAGE: &str = "uso: koq COMANDO [opções]
   curve ARQ [--gate F] [--yin F] [--csv ARQ]
                                  curva de afinação de uma voz
   score TXT --voice ARQ [--tone N] [--delay MS] [--latency MS] [--segments A-B,...]
-        [--gate-db N] [--yin F] [--exact-octave] [--csv ARQ]
+        [--gate-db N] [--yin F] [--exact-octave] [--tolerance SEMITONS] [--csv ARQ]
                                  nota de uma gravação
   fx ARQ --wav SAIDA [--gain DB] [--reverb N] [--room sala|palco|igreja] [--comp N]
         [--low N] [--mid N] [--high N] [--no-low-cut]
                                  voz com efeitos
-  import [--from PASTA]          copia os dados do Karaokê 1.x (pode repetir)
   history [TXT] [--user NOME]    sessões cantadas
   top TXT                        recordes de uma música
   recordings [--user NOME]       gravações, inclusive as do 1.x
@@ -77,6 +76,7 @@ fn run() -> Result<(), String> {
             "gate-db",
             "yin",
             "exact-octave",
+            "tolerance",
             "csv",
         ])?),
         "fx" => analyze::effects(&args(&[
@@ -90,7 +90,6 @@ fn run() -> Result<(), String> {
             "high",
             "no-low-cut",
         ])?),
-        "import" => data::import(&args(&["from", "data"])?),
         "history" => data::history(&args(&["user", "data"])?),
         "top" => data::top(&args(&["data"])?),
         "recordings" => data::list(&args(&["user", "data"])?),

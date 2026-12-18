@@ -111,6 +111,9 @@ pub fn score(args: &Args) -> Res {
         None => vec![(0, voice.len() as u64)],
     };
     let mut scorer = Scorer::new(&song, !args.has("exact-octave"));
+    if let Some(t) = args.number("tolerance")? {
+        scorer.tolerance = t;
+    }
     let mut yin = Yin::new(48_000, pitch::WINDOW);
     let mut window = vec![0.0f64; pitch::WINDOW];
     let mut out = String::new();

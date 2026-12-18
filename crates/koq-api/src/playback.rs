@@ -26,7 +26,7 @@ const POLL: Duration = Duration::from_millis(15);
 const FPS: f64 = 60.0;
 /// Entre dois retratos da thread, o ponto só é estimado até aqui (s).
 const MAX_GUESS: f64 = 0.1;
-/// Ganho total da voz (dB), como no 1.x.
+/// Ganho total da voz (dB): de -30 (mais baixa) a +30.
 const MAX_GAIN: i32 = 30;
 
 enum Order {
@@ -73,6 +73,8 @@ pub struct Session {
     choice: Mutex<Chosen>,
     analysis: OnceLock<Analysis>,
     original: Original,
+    /// Ganho de "volume igual" da música e da voz original (dB).
+    gain_db: f64,
     orders: Mutex<Option<Sender<Order>>>,
     thread: Mutex<Option<JoinHandle<()>>>,
 }
@@ -85,7 +87,7 @@ fn audio_problem(e: AudioError) -> AppError {
 }
 
 fn total_gain(voice: &VoiceSettings, song_gain: i32) -> f32 {
-    (voice.gain + song_gain).clamp(0, MAX_GAIN) as f32
+    (voice.gain + song_gain).clamp(-MAX_GAIN, MAX_GAIN) as f32
 }
 
 impl Session {
@@ -135,6 +137,7 @@ impl Session {
         let output = output.map_err(audio_problem)?;
         let rate = output.rate;
         let loaded = tracks::load_song(music, vocal, tone, rate)?;
+        let gain_db = loaded.gain_db;
         let tracks = Tracks {
             voice: Arc::new(tracks::load_voice(&recording.flac, rate)?),
             music: loaded.music,
@@ -183,6 +186,7 @@ impl Session {
             choice: Mutex::new(Chosen { levels, voice }),
             analysis: OnceLock::new(),
             original: Original::default(),
+            gain_db,
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
             recording,
@@ -213,8 +217,10 @@ impl Session {
             wave,
             voice_wave,
             show_original,
+            show_needle: false,
             gate_db: 0.0,
             threshold: 0.0,
+            tolerance: koq_core::score::TOLERANCE,
             has_vocal: self.tracks.vocal.is_some(),
             music_volume: choice.levels.music.into(),
             vocal_volume: choice.levels.vocal.into(),
@@ -281,7 +287,7 @@ impl Session {
         let vocal = &m.vocals_original.as_ref()?.path;
         let any_octave = m.fold_octave.unwrap_or(true);
         self.original
-            .voice(vocal, &self.song, self.tone, any_octave)
+            .voice(vocal, &self.song, self.tone, any_octave, self.gain_db)
     }
 
     pub fn analyze(&self) {
@@ -355,6 +361,7 @@ impl Session {
             golden: 0,
             jumps: 0,
             level_db: 0.0,
+            clipping: false,
             cmin: f64::NAN,
             hz: None,
             curve_t,

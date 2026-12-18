@@ -94,7 +94,12 @@ struct View {
     trace: Trace,
     /// Pulos pedidos pelo cantor nesta tentativa. Áudio perdido no microfone não conta.
     seeks: u32,
+    /// Amostras estouradas já vistas e quando apareceu a última: a barra fica vermelha por um tempo.
+    clips: (u32, Option<Instant>),
 }
+
+/// Por quanto tempo a barra do microfone fica vermelha depois de um estouro (s).
+const CLIP_SHOWN: f64 = 0.5;
 
 /// Registro dos atrasos do ponto da música, que a contagem de quadros da tela não vê.
 #[derive(Default)]
@@ -120,6 +125,8 @@ impl Trace {
 
 /// O que não muda enquanto a música está aberta.
 struct Opened {
+    /// Ganho de "volume igual" da música e da voz original (dB).
+    gain_db: f64,
     txt: PathBuf,
     song: Song,
     files: Files,
@@ -129,6 +136,7 @@ struct Opened {
     waves: [Vec<f32>; 2],
     original: Original,
     show_original: bool,
+    show_needle: bool,
     has_vocal: bool,
     volumes: (f64, f64),
     microphone: String,
@@ -251,7 +259,7 @@ impl Running {
         song.transpose(tone);
         let any_octave = lock(&o.view).live.scorer.any_octave;
         let vocal = o.files.playable()?.1?;
-        o.original.voice(vocal, &song, tone, any_octave)
+        o.original.voice(vocal, &song, tone, any_octave, o.gain_db)
     }
 
     pub fn audio_status(&self) -> AudioStatus {
@@ -370,8 +378,10 @@ impl Running {
             wave: o.waves[0].clone(),
             voice_wave: o.waves[1].clone(),
             show_original: o.show_original,
+            show_needle: o.show_needle,
             gate_db,
             threshold,
+            tolerance: koq_core::score::TOLERANCE,
             has_vocal: o.has_vocal,
             music_volume: o.volumes.0,
             vocal_volume: o.volumes.1,
@@ -387,7 +397,19 @@ impl Running {
 
     pub fn frame(&self, before: f64, after: f64) -> Frame {
         let o = &self.opened;
-        let v = lock(&o.view);
+        let mut v = lock(&o.view);
+        let clipped = v.live.peak().1;
+        if clipped != v.clips.0 {
+            // Também volta a zero quando a música recomeça.
+            v.clips = (
+                clipped,
+                (clipped > v.clips.0).then(Instant::now).or(v.clips.1),
+            );
+        }
+        let clipping = v
+            .clips
+            .1
+            .is_some_and(|at| at.elapsed().as_secs_f64() < CLIP_SHOWN);
         let scorer = &v.live.scorer;
         let (at, t, playing) = v.heard;
         let since = at.elapsed().as_secs_f64().min(MAX_GUESS);
@@ -419,6 +441,7 @@ impl Running {
             golden: scorer.golden().hit,
             jumps: v.seeks,
             level_db: v.live.level_db(),
+            clipping,
             cmin: v.live.heard().0,
             hz: v.live.heard().1,
             curve_t,
@@ -573,7 +596,7 @@ fn start(
         loopback: options.loopback,
         ..audio_options(options.output.clone())?
     };
-    let (settings, mut volumes, delay_ms, show_original) = {
+    let (settings, mut volumes, delay_ms, show_original, show_needle) = {
         let d = data()?;
         let c = &d.config;
         let default = Settings::default();
@@ -589,7 +612,13 @@ fn start(
         };
         let volumes = (volume("sing_instrumental", 1.0), volume("sing_vocal", 0.0));
         let delay = c.get("mic", "delay_ms").unwrap_or(DELAY_MS);
-        (settings, volumes, delay, Toggle::ShowOriginal.read(c))
+        (
+            settings,
+            volumes,
+            delay,
+            Toggle::ShowOriginal.read(c),
+            Toggle::ShowNeedle.read(c),
+        )
     };
     let (mut engine, worker, fallback) = open_audio(chosen)?;
     let rate = engine.out_rate;
@@ -601,10 +630,11 @@ fn start(
                 samples: koq_media::decode::load_stereo(m, rate).map_err(tracks::unreadable)?,
             }),
             vocal: None,
+            gain_db: 0.0,
         },
         None => tracks::load_song(music, vocal, 0, rate)?,
     };
-    let (instrumental, vocal) = (loaded.music, loaded.vocal);
+    let (instrumental, vocal, gain_db) = (loaded.music, loaded.vocal, loaded.gain_db);
     let frames = vocal.as_ref().map_or(0, |v| v.frames());
     let frames = instrumental.frames().max(frames);
     if vocal.is_none() {
@@ -624,8 +654,10 @@ fn start(
         record_failed: false,
         trace: Trace::default(),
         seeks: 0,
+        clips: (0, None),
     };
     let opened = Arc::new(Opened {
+        gain_db,
         seconds: frames as f64 / f64::from(rate),
         waves: waves([
             &instrumental.samples,
@@ -633,6 +665,7 @@ fn start(
         ]),
         original: Original::default(),
         show_original,
+        show_needle,
         delay_ms,
         health: Mutex::new(health),
         mic_rate: engine.in_rate,

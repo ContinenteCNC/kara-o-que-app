@@ -49,6 +49,8 @@ pub fn cancel() {
 pub struct Loaded {
     pub music: Arc<Track>,
     pub vocal: Option<Arc<Track>>,
+    /// Ganho fixo de "volume igual entre músicas" já aplicado às duas faixas (dB; 0 = desligado).
+    pub gain_db: f64,
 }
 
 pub fn unreadable(e: decode::MediaError) -> AppError {
@@ -126,7 +128,12 @@ pub fn load_song(
         (music, vocal.map(|v| v.join().unwrap_or_else(stopped)))
     });
     let (music, lufs) = music?;
-    let gain = 10f64.powf(loudness::gain_db(lufs) / 20.0) as f32;
+    let gain_db = if lufs.is_some() {
+        loudness::gain_db(lufs)
+    } else {
+        0.0
+    };
+    let gain = 10f64.powf(gain_db / 20.0) as f32;
     let track = |mut samples: Vec<f32>| {
         if lufs.is_some() {
             samples.iter_mut().for_each(|s| *s *= gain);
@@ -136,5 +143,6 @@ pub fn load_song(
     Ok(Loaded {
         music: track(music),
         vocal: vocal.transpose()?.map(|v| track(v.0)),
+        gain_db,
     })
 }
