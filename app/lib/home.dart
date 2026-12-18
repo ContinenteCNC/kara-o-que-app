@@ -4,6 +4,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'rows.dart';
 import 'screens/before.dart';
 import 'screens/library.dart';
 import 'screens/playback.dart';
@@ -14,6 +15,7 @@ import 'screens/settings.dart';
 import 'screens/sing.dart';
 import 'screens/singers.dart';
 import 'src/rust/api/library.dart';
+import 'src/rust/api/prepare.dart';
 import 'src/rust/api/settings.dart';
 import 'src/rust/api/stage.dart';
 import 'texts.dart';
@@ -94,6 +96,16 @@ class _HomeState extends State<Home> {
     super.initState();
     _lifecycle = AppLifecycleListener(
       onExitRequested: () async {
+        if (prepStatus()?.running ?? false) {
+          final close = await confirm(
+            context,
+            title: tr.prepRunningExit,
+            detail: tr.prepRunningExitDo,
+            yes: tr.closeAnyway,
+          );
+          if (!close) return AppExitResponse.cancel;
+          stopPreparing();
+        }
         await _leaveResult();
         return AppExitResponse.exit;
       },
@@ -101,7 +113,10 @@ class _HomeState extends State<Home> {
     texts.addListener(_rebuild);
     HardwareKeyboard.instance.addHandler(_anywhere);
     _devicesSeen = devicesRevision();
-    _watch = Timer.periodic(const Duration(seconds: 1), (_) => _checkDevices());
+    _watch = Timer.periodic(const Duration(seconds: 1), (_) {
+      _checkDevices();
+      _checkPreparing();
+    });
     _start();
   }
 
@@ -139,6 +154,27 @@ class _HomeState extends State<Home> {
       setSwitch(which: Toggle.fullScreen, on_: _fullScreen).catchError((_) {}),
     );
     return true;
+  }
+
+  bool _preparing = false;
+
+  /// Avisa quando o preparo de músicas termina, em qualquer tela menos a de canto.
+  void _checkPreparing() {
+    final status = prepStatus();
+    final running = status?.running ?? false;
+    if (_preparing && !running && status != null && status.failure == null) {
+      final open = _open;
+      if (mounted && !(open?.singing ?? false)) {
+        int count(PrepState s) => status.rows.where((r) => r.state == s).length;
+        _tell(
+          tr.prepFinished(
+            '${count(PrepState.done)}',
+            '${count(PrepState.failed)}',
+          ),
+        );
+      }
+    }
+    _preparing = running;
   }
 
   /// Avisa o que foi ligado ou desligado. Cantando, a tela de canto cuida disso.

@@ -58,4 +58,28 @@ enum Problem {
 
   /// A calibração tocou, mas o microfone não ouviu.
   notHeard,
+
+  /// Sem o Ultimate Vocal Remover, que separa a voz.
+  uvrMissing,
+
+  /// Já existe uma pasta de música com esse nome.
+  folderExists,
+
+  /// O yt-dlp não baixou a música.
+  downloadFailed,
+
+  /// O UVR não separou.
+  separationFailed,
+
+  /// O modelo escolhido não separa a voz do resto.
+  noStems,
+
+  /// Uma ferramenta ou o modelo não baixou.
+  networkFailed,
+
+  /// O arquivo baixado não é o do site oficial.
+  corrupted,
+
+  /// Falta espaço no disco; o detalhe é a pasta.
+  diskFull,
 }

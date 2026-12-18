@@ -702,5 +702,161 @@
         "type": "String"
       }
     }
+  },
+  "addSongs": "Adicionar músicas",
+  "keyAddSongs": "adicionar músicas",
+  "addStep1": "Ache a música no USDB",
+  "addStep1Do": "O site do UltraStar tem as notas e a letra. Baixe o .txt (é preciso uma conta grátis).",
+  "addStep2": "Ponha o .txt na pasta de entrada",
+  "addStep3": "Prepare",
+  "addStep3Do": "O programa baixa o áudio do YouTube indicado no .txt e separa a voz do instrumental.",
+  "openUsdb": "Abrir o USDB",
+  "openInbox": "Abrir a pasta",
+  "prepareN": "Preparar {count}",
+  "@prepareN": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "prepareNone": "Nada para preparar",
+  "stopPreparing": "Parar",
+  "haveFolder": "Já tem músicas do UltraStar no computador?",
+  "addSongFolder": "Adicionar a pasta",
+  "inboxEmpty": "A pasta de entrada está vazia",
+  "inboxEmptyDo": "Os .txt que você puser nela aparecem aqui.",
+  "issueNotASong": "Não é uma música do UltraStar",
+  "issueNoVideo": "Sem link do YouTube na tag #VIDEO",
+  "issueFolderExists": "Já existe uma pasta com este nome",
+  "prepWaiting": "Na fila",
+  "prepReady": "Pronta para preparar",
+  "prepDone": "Pronta para cantar",
+  "stepStarting": "Começando",
+  "stepDownloader": "Baixando o yt-dlp (24 MB)",
+  "stepJsEngine": "Baixando o Deno (44 MB)",
+  "stepModel": "Baixando o modelo de separação (913 MB)",
+  "stepDownloading": "Baixando do YouTube",
+  "stepConverting": "Convertendo o áudio",
+  "stepUpdating": "Atualizando o yt-dlp",
+  "stepLoadingModel": "Carregando o modelo de separação",
+  "stepSeparating": "Separando a voz",
+  "stepSaving": "Salvando voz e instrumental",
+  "leftMinutes": "faltam uns {n} min",
+  "@leftMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "leftSeconds": "faltam uns {n} s",
+  "@leftSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "uvrNeeded": "Falta o Ultimate Vocal Remover",
+  "uvrNeededDo": "É ele que separa a voz da música. Instale a versão 6 e volte aqui.",
+  "uvrDownload": "Página do UVR",
+  "searchAgainShort": "Procurar de novo",
+  "noticeTitle": "Antes de baixar",
+  "noticeText": "Baixe só músicas que você tem o direito de usar. O áudio vem do YouTube e fica só neste computador.",
+  "firstTimeTitle": "Na primeira vez",
+  "firstTimeText": "O programa vai baixar dos sites oficiais, conferindo cada arquivo:\n{list}",
+  "@firstTimeText": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "firstTimeTools": "• yt-dlp e Deno, para ler o YouTube (68 MB)",
+  "firstTimeModel": "• o modelo que separa a voz (913 MB, fica na pasta do UVR)",
+  "continueAction": "Continuar",
+  "prepFinished": "Preparo terminado: {done} prontas, {failed} com problema.",
+  "@prepFinished": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "prepRunningExit": "Há músicas sendo preparadas",
+  "prepRunningExitDo": "Fechar agora para o preparo. A música em andamento volta para a fila.",
+  "closeAnyway": "Fechar",
+  "separationModel": "Modelo de separação",
+  "separationModelHint": "O padrão é o MB-Roformer-Kim. Outros modelos se instalam pelo próprio UVR.",
+  "loadingModels": "Lendo os modelos do UVR…",
+  "defaultModel": "{name} (padrão)",
+  "@defaultModel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errNoUvr": "Falta o Ultimate Vocal Remover",
+  "errNoUvrDo": "Instale o UVR 6 para separar a voz das músicas.",
+  "errFolderExists": "Já existe uma pasta com este nome",
+  "errFolderExistsDo": "Renomeie o .txt ou a pasta que já existe.",
+  "errDownload": "Não baixou do YouTube",
+  "errDownloadDo": "Confira o link na tag #VIDEO. ({detail})",
+  "@errDownloadDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSeparation": "O UVR não separou a voz",
+  "errSeparationDo": "Tente de novo ou escolha outro modelo. ({detail})",
+  "@errSeparationDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNoStems": "Este modelo não separa a voz",
+  "errNoStemsDo": "Escolha outro modelo em Configurações > Músicas. ({detail})",
+  "@errNoStemsDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetwork": "Não consegui baixar",
+  "errNetworkDo": "Confira a internet e tente de novo; o que já veio não se perde. ({detail})",
+  "@errNetworkDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errCorrupted": "O arquivo baixado não confere com o do site oficial",
+  "errCorruptedDo": "Tente de novo. ({detail})",
+  "@errCorruptedDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errDiskFull": "Falta espaço no disco",
+  "errDiskFullDo": "Libere 1,1 GB em {detail}.",
+  "@errDiskFullDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
   }
 }

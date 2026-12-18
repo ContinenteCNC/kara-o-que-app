@@ -468,5 +468,13 @@ void tell(BuildContext context, String text) => ScaffoldMessenger.of(context)
     Problem.voiceMissing => (tr.errVoice, tr.errVoiceDo),
     Problem.exportFailed => (tr.errExport, tr.errExportDo(why)),
     Problem.notHeard => (tr.errNotHeard, tr.errNotHeardDo),
+    Problem.uvrMissing => (tr.errNoUvr, tr.errNoUvrDo),
+    Problem.folderExists => (tr.errFolderExists, tr.errFolderExistsDo),
+    Problem.downloadFailed => (tr.errDownload, tr.errDownloadDo(why)),
+    Problem.separationFailed => (tr.errSeparation, tr.errSeparationDo(why)),
+    Problem.noStems => (tr.errNoStems, tr.errNoStemsDo(why)),
+    Problem.networkFailed => (tr.errNetwork, tr.errNetworkDo(why)),
+    Problem.corrupted => (tr.errCorrupted, tr.errCorruptedDo(why)),
+    Problem.diskFull => (tr.errDiskFull, tr.errDiskFullDo(why)),
   };
 }

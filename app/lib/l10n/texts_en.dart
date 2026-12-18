@@ -1208,4 +1208,243 @@ class TextsEn extends Texts {
 
   @override
   String get diagClipped => 'Clipped: lower the microphone gain';
+
+  @override
+  String get addSongs => 'Add songs';
+
+  @override
+  String get keyAddSongs => 'add songs';
+
+  @override
+  String get addStep1 => 'Find the song on USDB';
+
+  @override
+  String get addStep1Do =>
+      'The UltraStar site has the notes and lyrics. Download the .txt (a free account is needed).';
+
+  @override
+  String get addStep2 => 'Put the .txt in the inbox folder';
+
+  @override
+  String get addStep3 => 'Prepare';
+
+  @override
+  String get addStep3Do =>
+      'The program downloads the audio from the YouTube video named in the .txt and separates the voice from the instrumental.';
+
+  @override
+  String get openUsdb => 'Open USDB';
+
+  @override
+  String get openInbox => 'Open the folder';
+
+  @override
+  String prepareN(String count) {
+    return 'Prepare $count';
+  }
+
+  @override
+  String get prepareNone => 'Nothing to prepare';
+
+  @override
+  String get stopPreparing => 'Stop';
+
+  @override
+  String get haveFolder => 'Already have UltraStar songs on this computer?';
+
+  @override
+  String get addSongFolder => 'Add the folder';
+
+  @override
+  String get inboxEmpty => 'The inbox folder is empty';
+
+  @override
+  String get inboxEmptyDo => 'The .txt files you put there show up here.';
+
+  @override
+  String get issueNotASong => 'Not an UltraStar song';
+
+  @override
+  String get issueNoVideo => 'No YouTube link in the #VIDEO tag';
+
+  @override
+  String get issueFolderExists => 'A folder with this name already exists';
+
+  @override
+  String get prepWaiting => 'Queued';
+
+  @override
+  String get prepReady => 'Ready to prepare';
+
+  @override
+  String get prepDone => 'Ready to sing';
+
+  @override
+  String get stepStarting => 'Starting';
+
+  @override
+  String get stepDownloader => 'Downloading yt-dlp (24 MB)';
+
+  @override
+  String get stepJsEngine => 'Downloading Deno (44 MB)';
+
+  @override
+  String get stepModel => 'Downloading the separation model (913 MB)';
+
+  @override
+  String get stepDownloading => 'Downloading from YouTube';
+
+  @override
+  String get stepConverting => 'Converting the audio';
+
+  @override
+  String get stepUpdating => 'Updating yt-dlp';
+
+  @override
+  String get stepLoadingModel => 'Loading the separation model';
+
+  @override
+  String get stepSeparating => 'Separating the voice';
+
+  @override
+  String get stepSaving => 'Saving voice and instrumental';
+
+  @override
+  String leftMinutes(String n) {
+    return 'about $n min left';
+  }
+
+  @override
+  String leftSeconds(String n) {
+    return 'about $n s left';
+  }
+
+  @override
+  String get uvrNeeded => 'Ultimate Vocal Remover is missing';
+
+  @override
+  String get uvrNeededDo =>
+      'It is what separates the voice from the music. Install version 6 and come back.';
+
+  @override
+  String get uvrDownload => 'UVR page';
+
+  @override
+  String get searchAgainShort => 'Look again';
+
+  @override
+  String get noticeTitle => 'Before downloading';
+
+  @override
+  String get noticeText =>
+      'Only download songs you have the right to use. The audio comes from YouTube and stays on this computer.';
+
+  @override
+  String get firstTimeTitle => 'The first time';
+
+  @override
+  String firstTimeText(String list) {
+    return 'The program will download from the official sites, checking each file:\n$list';
+  }
+
+  @override
+  String get firstTimeTools => '• yt-dlp and Deno, to read YouTube (68 MB)';
+
+  @override
+  String get firstTimeModel =>
+      '• the model that separates the voice (913 MB, kept in the UVR folder)';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String prepFinished(String done, String failed) {
+    return 'Preparation finished: $done ready, $failed with problems.';
+  }
+
+  @override
+  String get prepRunningExit => 'Songs are being prepared';
+
+  @override
+  String get prepRunningExitDo =>
+      'Closing now stops it. The song in progress goes back to the queue.';
+
+  @override
+  String get closeAnyway => 'Close';
+
+  @override
+  String get separationModel => 'Separation model';
+
+  @override
+  String get separationModelHint =>
+      'The default is MB-Roformer-Kim. Other models are installed through UVR itself.';
+
+  @override
+  String get loadingModels => 'Reading the UVR models…';
+
+  @override
+  String defaultModel(String name) {
+    return '$name (default)';
+  }
+
+  @override
+  String get errNoUvr => 'Ultimate Vocal Remover is missing';
+
+  @override
+  String get errNoUvrDo => 'Install UVR 6 to separate the voice from songs.';
+
+  @override
+  String get errFolderExists => 'A folder with this name already exists';
+
+  @override
+  String get errFolderExistsDo => 'Rename the .txt or the existing folder.';
+
+  @override
+  String get errDownload => 'Could not download from YouTube';
+
+  @override
+  String errDownloadDo(String detail) {
+    return 'Check the link in the #VIDEO tag. ($detail)';
+  }
+
+  @override
+  String get errSeparation => 'UVR did not separate the voice';
+
+  @override
+  String errSeparationDo(String detail) {
+    return 'Try again or choose another model. ($detail)';
+  }
+
+  @override
+  String get errNoStems => 'This model does not separate the voice';
+
+  @override
+  String errNoStemsDo(String detail) {
+    return 'Choose another model in Settings > Songs. ($detail)';
+  }
+
+  @override
+  String get errNetwork => 'Could not download';
+
+  @override
+  String errNetworkDo(String detail) {
+    return 'Check the internet and try again; what already arrived is kept. ($detail)';
+  }
+
+  @override
+  String get errCorrupted =>
+      'The downloaded file does not match the official one';
+
+  @override
+  String errCorruptedDo(String detail) {
+    return 'Try again. ($detail)';
+  }
+
+  @override
+  String get errDiskFull => 'Not enough disk space';
+
+  @override
+  String errDiskFullDo(String detail) {
+    return 'Free 1.1 GB on $detail.';
+  }
 }

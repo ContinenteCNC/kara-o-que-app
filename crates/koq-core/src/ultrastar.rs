@@ -205,7 +205,7 @@ fn fields(line: &str) -> Option<(i64, i64, i32, String)> {
 }
 
 /// UTF-8 (com ou sem BOM), senão Windows-1252, senão Latin-1: a mesma ordem do Python.
-fn decode(bytes: &[u8]) -> String {
+pub fn decode(bytes: &[u8]) -> String {
     let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes);
     if let Ok(s) = std::str::from_utf8(bytes) {
         return s.to_owned();
@@ -218,7 +218,7 @@ fn decode(bytes: &[u8]) -> String {
 }
 
 /// O Windows-1252 só difere do Latin-1 entre 0x80 e 0x9F; cinco códigos não existem.
-fn cp1252(b: u8) -> Option<char> {
+pub fn cp1252(b: u8) -> Option<char> {
     const HIGH: [char; 32] = [
         '€', '\0', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', '\0', 'Ž', '\0', '\0',
         '‘', '’', '“', '”', '•', '–', '—', '˜', '™', 'š', '›', 'œ', '\0', 'ž', 'Ÿ',

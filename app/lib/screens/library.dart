@@ -6,6 +6,7 @@ import '../src/rust/api/library.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'add_songs.dart';
 
 enum _Filter {
   all,
@@ -57,6 +58,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
   List<SongCard> _shown = const [];
   int _selected = 0;
   _Filter _filter = _Filter.all;
+
+  /// Na tela de adicionar músicas.
+  bool _adding = false;
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
   final _scroll = ScrollController();
@@ -148,8 +152,21 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
   }
 
+  void _add() => setState(() => _adding = true);
+
   @override
   Widget build(BuildContext context) {
+    if (_adding) {
+      return AddSongsScreen(
+        onBack: () {
+          setState(() {
+            _adding = false;
+            _data = null;
+          });
+          _load();
+        },
+      );
+    }
     if (_error != null) {
       final (title, detail) = problemText(_error!);
       return Glow(child: Notice(title, detail: detail));
@@ -171,18 +188,34 @@ class _LibraryScreenState extends State<LibraryScreen> {
             _escape,
         const SingleActivator(LogicalKeyboardKey.keyF, control: true):
             _searchFocus.requestFocus,
+        const SingleActivator(LogicalKeyboardKey.keyN, control: true): _add,
       },
       child: StagePage(
         keys: [
           ('↑ ↓', tr.keyChoose),
           ('Enter', tr.keyOpen),
           ('Ctrl+F', tr.keySearch),
+          ('Ctrl+N', tr.keyAddSongs),
           ('Esc', tr.keyBack),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tr.sectionLibrary, style: sora(36, FontWeight.w800)),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    tr.sectionLibrary,
+                    style: sora(36, FontWeight.w800),
+                  ),
+                ),
+                StageButton(
+                  tr.addSongs,
+                  icon: Icons.add_rounded,
+                  onPressed: _add,
+                ),
+              ],
+            ),
             const SizedBox(height: 20),
             TextField(
               controller: _search,
@@ -230,7 +263,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
       return Notice(
         tr.noSongs,
         detail: tr.noSongsDetail(data.folders.join('\n')),
-        action: StageButton(tr.searchAgain, onPressed: _load),
+        action: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 12,
+          children: [
+            StageButton(tr.searchAgain, onPressed: _load),
+            StageButton(tr.addSongs, primary: true, onPressed: _add),
+          ],
+        ),
       );
     }
     if (_shown.isEmpty) return Notice(tr.nothingFound);

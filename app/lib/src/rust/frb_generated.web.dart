@@ -9,6 +9,7 @@
 import 'api.dart';
 import 'api/app.dart';
 import 'api/library.dart';
+import 'api/prepare.dart';
 import 'api/recordings.dart';
 import 'api/scores.dart';
 import 'api/settings.dart';
@@ -107,13 +108,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_bool(dynamic raw);
 
   @protected
+  AppError dco_decode_box_autoadd_app_error(dynamic raw);
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
 
   @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
 
   @protected
+  InboxIssue dco_decode_box_autoadd_inbox_issue(dynamic raw);
+
+  @protected
   OriginalVoice dco_decode_box_autoadd_original_voice(dynamic raw);
+
+  @protected
+  PrepStatus dco_decode_box_autoadd_prep_status(dynamic raw);
 
   @protected
   Problem dco_decode_box_autoadd_problem(dynamic raw);
@@ -152,6 +162,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Imported dco_decode_imported(dynamic raw);
 
   @protected
+  Inbox dco_decode_inbox(dynamic raw);
+
+  @protected
+  InboxIssue dco_decode_inbox_issue(dynamic raw);
+
+  @protected
+  InboxSong dco_decode_inbox_song(dynamic raw);
+
+  @protected
   Library dco_decode_library(dynamic raw);
 
   @protected
@@ -159,6 +178,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<String> dco_decode_list_String(dynamic raw);
+
+  @protected
+  List<InboxSong> dco_decode_list_inbox_song(dynamic raw);
 
   @protected
   List<LineView> dco_decode_list_line_view(dynamic raw);
@@ -170,6 +192,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Place> dco_decode_list_place(dynamic raw);
 
   @protected
+  List<PrepRow> dco_decode_list_prep_row(dynamic raw);
+
+  @protected
   Float32List dco_decode_list_prim_f_32_strict(dynamic raw);
 
   @protected
@@ -177,6 +202,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<RecordingCard> dco_decode_list_recording_card(dynamic raw);
+
+  @protected
+  List<SeparationModel> dco_decode_list_separation_model(dynamic raw);
 
   @protected
   List<SessionCard> dco_decode_list_session_card(dynamic raw);
@@ -203,13 +231,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
+  AppError? dco_decode_opt_box_autoadd_app_error(dynamic raw);
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
 
   @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
 
   @protected
+  InboxIssue? dco_decode_opt_box_autoadd_inbox_issue(dynamic raw);
+
+  @protected
   OriginalVoice? dco_decode_opt_box_autoadd_original_voice(dynamic raw);
+
+  @protected
+  PrepStatus? dco_decode_opt_box_autoadd_prep_status(dynamic raw);
 
   @protected
   Problem? dco_decode_opt_box_autoadd_problem(dynamic raw);
@@ -230,6 +267,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlaybackView dco_decode_playback_view(dynamic raw);
 
   @protected
+  PrepRow dco_decode_prep_row(dynamic raw);
+
+  @protected
+  PrepState dco_decode_prep_state(dynamic raw);
+
+  @protected
+  PrepStatus dco_decode_prep_status(dynamic raw);
+
+  @protected
+  PrepStep dco_decode_prep_step(dynamic raw);
+
+  @protected
   Problem dco_decode_problem(dynamic raw);
 
   @protected
@@ -237,6 +286,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Room dco_decode_room(dynamic raw);
+
+  @protected
+  SeparationModel dco_decode_separation_model(dynamic raw);
 
   @protected
   SessionCard dco_decode_session_card(dynamic raw);
@@ -249,6 +301,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Singers dco_decode_singers(dynamic raw);
+
+  @protected
+  Site dco_decode_site(dynamic raw);
 
   @protected
   Situation dco_decode_situation(dynamic raw);
@@ -353,15 +408,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
+  AppError sse_decode_box_autoadd_app_error(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  InboxIssue sse_decode_box_autoadd_inbox_issue(SseDeserializer deserializer);
+
+  @protected
   OriginalVoice sse_decode_box_autoadd_original_voice(
     SseDeserializer deserializer,
   );
+
+  @protected
+  PrepStatus sse_decode_box_autoadd_prep_status(SseDeserializer deserializer);
 
   @protected
   Problem sse_decode_box_autoadd_problem(SseDeserializer deserializer);
@@ -402,6 +466,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Imported sse_decode_imported(SseDeserializer deserializer);
 
   @protected
+  Inbox sse_decode_inbox(SseDeserializer deserializer);
+
+  @protected
+  InboxIssue sse_decode_inbox_issue(SseDeserializer deserializer);
+
+  @protected
+  InboxSong sse_decode_inbox_song(SseDeserializer deserializer);
+
+  @protected
   Library sse_decode_library(SseDeserializer deserializer);
 
   @protected
@@ -409,6 +482,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<InboxSong> sse_decode_list_inbox_song(SseDeserializer deserializer);
 
   @protected
   List<LineView> sse_decode_list_line_view(SseDeserializer deserializer);
@@ -420,6 +496,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Place> sse_decode_list_place(SseDeserializer deserializer);
 
   @protected
+  List<PrepRow> sse_decode_list_prep_row(SseDeserializer deserializer);
+
+  @protected
   Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer);
 
   @protected
@@ -427,6 +506,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<RecordingCard> sse_decode_list_recording_card(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<SeparationModel> sse_decode_list_separation_model(
     SseDeserializer deserializer,
   );
 
@@ -455,13 +539,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
+  AppError? sse_decode_opt_box_autoadd_app_error(SseDeserializer deserializer);
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  InboxIssue? sse_decode_opt_box_autoadd_inbox_issue(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   OriginalVoice? sse_decode_opt_box_autoadd_original_voice(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PrepStatus? sse_decode_opt_box_autoadd_prep_status(
     SseDeserializer deserializer,
   );
 
@@ -484,6 +581,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlaybackView sse_decode_playback_view(SseDeserializer deserializer);
 
   @protected
+  PrepRow sse_decode_prep_row(SseDeserializer deserializer);
+
+  @protected
+  PrepState sse_decode_prep_state(SseDeserializer deserializer);
+
+  @protected
+  PrepStatus sse_decode_prep_status(SseDeserializer deserializer);
+
+  @protected
+  PrepStep sse_decode_prep_step(SseDeserializer deserializer);
+
+  @protected
   Problem sse_decode_problem(SseDeserializer deserializer);
 
   @protected
@@ -491,6 +600,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Room sse_decode_room(SseDeserializer deserializer);
+
+  @protected
+  SeparationModel sse_decode_separation_model(SseDeserializer deserializer);
 
   @protected
   SessionCard sse_decode_session_card(SseDeserializer deserializer);
@@ -503,6 +615,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Singers sse_decode_singers(SseDeserializer deserializer);
+
+  @protected
+  Site sse_decode_site(SseDeserializer deserializer);
 
   @protected
   Situation sse_decode_situation(SseDeserializer deserializer);
@@ -616,6 +731,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_app_error(
+    AppError self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
 
   @protected
@@ -625,8 +746,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_inbox_issue(
+    InboxIssue self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_original_voice(
     OriginalVoice self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_prep_status(
+    PrepStatus self,
     SseSerializer serializer,
   );
 
@@ -670,6 +803,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_imported(Imported self, SseSerializer serializer);
 
   @protected
+  void sse_encode_inbox(Inbox self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_inbox_issue(InboxIssue self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_inbox_song(InboxSong self, SseSerializer serializer);
+
+  @protected
   void sse_encode_library(Library self, SseSerializer serializer);
 
   @protected
@@ -679,6 +821,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_inbox_song(
+    List<InboxSong> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_line_view(List<LineView> self, SseSerializer serializer);
 
   @protected
@@ -686,6 +834,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_place(List<Place> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_prep_row(List<PrepRow> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_f_32_strict(
@@ -702,6 +853,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_recording_card(
     List<RecordingCard> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_separation_model(
+    List<SeparationModel> self,
     SseSerializer serializer,
   );
 
@@ -733,6 +890,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_app_error(
+    AppError? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
 
   @protected
@@ -742,8 +905,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_inbox_issue(
+    InboxIssue? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_original_voice(
     OriginalVoice? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_prep_status(
+    PrepStatus? self,
     SseSerializer serializer,
   );
 
@@ -769,6 +944,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_playback_view(PlaybackView self, SseSerializer serializer);
 
   @protected
+  void sse_encode_prep_row(PrepRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_prep_state(PrepState self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_prep_status(PrepStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_prep_step(PrepStep self, SseSerializer serializer);
+
+  @protected
   void sse_encode_problem(Problem self, SseSerializer serializer);
 
   @protected
@@ -776,6 +963,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_room(Room self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_separation_model(
+    SeparationModel self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_session_card(SessionCard self, SseSerializer serializer);
@@ -788,6 +981,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_singers(Singers self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_site(Site self, SseSerializer serializer);
 
   @protected
   void sse_encode_situation(Situation self, SseSerializer serializer);

@@ -1,9 +1,14 @@
 //! O que muda por sistema fica aqui, atrás de traits ou de funções com versão para cada um.
 
 mod devices;
+mod pipe;
+mod process;
 mod window;
 
 pub use devices::devices_revision;
+#[cfg(windows)]
+pub use pipe::Pipe;
+pub use process::Tool;
 use std::path::{Path, PathBuf};
 pub use window::set_full_screen;
 
@@ -73,8 +78,47 @@ pub fn reveal(path: &Path) {
     let _ = path;
 }
 
+/// Abre uma página no navegador, ou uma pasta no gerenciador de arquivos.
+pub fn open(target: &str) {
+    #[cfg(windows)]
+    let _ = std::process::Command::new("explorer").arg(target).spawn();
+    #[cfg(not(windows))]
+    let _ = target;
+}
+
+/// Espaço livre (bytes) no disco de uma pasta que já existe; `None` se não der para saber.
+pub fn free_space(folder: &Path) -> Option<u64> {
+    #[cfg(windows)]
+    {
+        use windows::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+        let mut free = 0;
+        let folder = windows::core::HSTRING::from(folder);
+        // SAFETY: o caminho e o número vivem durante a chamada.
+        unsafe { GetDiskFreeSpaceExW(&folder, Some(&mut free), None, None).ok()? };
+        Some(free)
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = folder;
+        None
+    }
+}
+
 #[cfg(all(test, windows))]
 mod tests {
+    #[test]
+    fn programs_end_with_everything_they_opened() {
+        let start = std::time::Instant::now();
+        let mut tool = super::Tool::spawn(
+            std::process::Command::new("cmd").args(["/c", "ping -n 30 127.0.0.1 > nul"]),
+        )
+        .unwrap();
+        assert!(tool.finished().unwrap().is_none());
+        drop(tool);
+        assert!(start.elapsed().as_secs() < 5);
+        assert!(super::free_space(&std::env::temp_dir()).is_some());
+    }
+
     #[test]
     fn windows_grants_pro_audio() {
         assert!(

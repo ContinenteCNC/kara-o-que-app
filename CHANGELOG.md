@@ -1,5 +1,18 @@
 # Histórico
 
+## 0.7.0 (2026-12-17)
+
+- Adicionar músicas (Biblioteca, Ctrl+N): abre o USDB e a pasta de entrada (`Para baixar`, dentro da primeira pasta de
+  músicas). Cada `.txt` com link do YouTube vira uma pasta pronta para cantar: o yt-dlp baixa a música e o UVR separa voz
+  e instrumental, com os mesmos parâmetros do 1.x. O `.txt` só sai da entrada quando tudo deu certo; uma falha não para
+  as outras; parar deixa tudo como estava.
+- Andamento real da separação (o processo filho do UVR, como no 1.x) e tempo restante; se o canal não abrir, usa a linha
+  de comando e estima pelas músicas anteriores.
+- Na primeira vez baixa yt-dlp, Deno e o modelo MB-Roformer-Kim dos sites oficiais, conferindo o SHA-256 e continuando de
+  onde parou. Sem o UVR, mostra a página dele.
+- Configurações > Músicas: modelo de separação (os do UVR que separam a voz).
+- Avisa quando o preparo termina, e fechar o programa no meio pergunta antes.
+
 ## 0.6.2 (2026-12-17)
 
 - O diagnóstico mostra o pico do microfone na música e avisa se ele estourou.

@@ -7,6 +7,7 @@ import 'package:kara_o_que/main.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
+import 'package:kara_o_que/src/rust/api/prepare.dart';
 import 'package:kara_o_que/src/rust/api/recordings.dart';
 import 'package:kara_o_que/src/rust/api/scores.dart';
 import 'package:kara_o_que/src/rust/api/settings.dart';
@@ -47,6 +48,61 @@ class _Rust extends Fake implements RustLibApi {
     _recording('2.json', 'Tio Zé', 'Mar de Setembro'),
     _recording('3.json', 'Ana', 'Canção do Céu', problem: Problem.musicMissing),
   ];
+
+  /// O preparo de músicas: `null` = nada preparado ainda.
+  PrepStatus? prep;
+  bool hasUvr = true;
+
+  @override
+  PrepStatus? crateApiPreparePrepStatus() => prep;
+
+  @override
+  Future<Inbox> crateApiPrepareInbox({required bool english}) async => Inbox(
+    folder: r'C:\Músicas\Para baixar',
+    songs: const [
+      InboxSong(txt: 'a.txt', artist: 'Banda', title: 'Nova', issue: null),
+      InboxSong(
+        txt: 'b.txt',
+        artist: 'Outra',
+        title: 'Sem link',
+        issue: InboxIssue.noVideo,
+      ),
+    ],
+    uvr: hasUvr ? r'C:\UVR' : null,
+    toolsMissing: true,
+    modelMissing: false,
+    noticeSeen: false,
+  );
+
+  @override
+  Future<void> crateApiPrepareAcceptNotice() async => asked.add('aviso lido');
+
+  @override
+  Future<int> crateApiPreparePrepareSongs({required bool english}) async {
+    asked.add('preparar');
+    prep = const PrepStatus(
+      rows: [
+        PrepRow(
+          txt: 'a.txt',
+          artist: 'Banda',
+          title: 'Nova',
+          state: PrepState.working,
+        ),
+      ],
+      step: PrepStep.separating,
+      done: .5,
+      secondsLeft: 130,
+      running: true,
+    );
+    return 1;
+  }
+
+  @override
+  void crateApiPrepareStopPreparing() => asked.add('parar');
+
+  @override
+  Future<void> crateApiPrepareOpenSite({required Site which}) async =>
+      asked.add('site $which');
 
   @override
   BigInt crateApiSettingsDevicesRevision() => revision;
@@ -623,6 +679,51 @@ void main() {
     await key(tester, LogicalKeyboardKey.enter);
     expect(find.textContaining('não está na pasta'), findsOneWidget);
     expect(rust.opened, 0);
+  });
+
+  testWidgets('adicionar músicas: avisos antes, andamento depois', (
+    tester,
+  ) async {
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyN);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    expect(find.text('Preparar 1'), findsOneWidget);
+    expect(find.text('Sem link do YouTube na tag #VIDEO'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyU);
+    expect(rust.asked.last, 'site Site.usdb');
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Antes de baixar'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Na primeira vez'), findsOneWidget);
+    expect(find.textContaining('yt-dlp e Deno'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked.sublist(rust.asked.length - 2), [
+      'aviso lido',
+      'preparar',
+    ]);
+    expect(
+      find.text('Separando a voz · 50% · faltam uns 3 min'),
+      findsOneWidget,
+    );
+    await key(tester, LogicalKeyboardKey.delete);
+    expect(rust.asked.last, 'parar');
+    rust.prep = null;
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Biblioteca'), findsWidgets);
+  });
+
+  testWidgets('sem o UVR, mostra onde baixar', (tester) async {
+    rust.hasUvr = false;
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.tap(find.text('Adicionar músicas'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.text('Falta o Ultimate Vocal Remover'), findsOneWidget);
+    await tester.tap(find.text('Página do UVR'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.asked.last, 'site Site.uvr');
   });
 
   Future<void> go(WidgetTester tester, LogicalKeyboardKey digit) async {

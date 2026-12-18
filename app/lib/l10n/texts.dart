@@ -2235,6 +2235,420 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Estourou: diminua o ganho do microfone'**
   String get diagClipped;
+
+  /// No description provided for @addSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar músicas'**
+  String get addSongs;
+
+  /// No description provided for @keyAddSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'adicionar músicas'**
+  String get keyAddSongs;
+
+  /// No description provided for @addStep1.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ache a música no USDB'**
+  String get addStep1;
+
+  /// No description provided for @addStep1Do.
+  ///
+  /// In pt, this message translates to:
+  /// **'O site do UltraStar tem as notas e a letra. Baixe o .txt (é preciso uma conta grátis).'**
+  String get addStep1Do;
+
+  /// No description provided for @addStep2.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ponha o .txt na pasta de entrada'**
+  String get addStep2;
+
+  /// No description provided for @addStep3.
+  ///
+  /// In pt, this message translates to:
+  /// **'Prepare'**
+  String get addStep3;
+
+  /// No description provided for @addStep3Do.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa baixa o áudio do YouTube indicado no .txt e separa a voz do instrumental.'**
+  String get addStep3Do;
+
+  /// No description provided for @openUsdb.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir o USDB'**
+  String get openUsdb;
+
+  /// No description provided for @openInbox.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir a pasta'**
+  String get openInbox;
+
+  /// No description provided for @prepareN.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparar {count}'**
+  String prepareN(String count);
+
+  /// No description provided for @prepareNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada para preparar'**
+  String get prepareNone;
+
+  /// No description provided for @stopPreparing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get stopPreparing;
+
+  /// No description provided for @haveFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já tem músicas do UltraStar no computador?'**
+  String get haveFolder;
+
+  /// No description provided for @addSongFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar a pasta'**
+  String get addSongFolder;
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'A pasta de entrada está vazia'**
+  String get inboxEmpty;
+
+  /// No description provided for @inboxEmptyDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os .txt que você puser nela aparecem aqui.'**
+  String get inboxEmptyDo;
+
+  /// No description provided for @issueNotASong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não é uma música do UltraStar'**
+  String get issueNotASong;
+
+  /// No description provided for @issueNoVideo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem link do YouTube na tag #VIDEO'**
+  String get issueNoVideo;
+
+  /// No description provided for @issueFolderExists.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma pasta com este nome'**
+  String get issueFolderExists;
+
+  /// No description provided for @prepWaiting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na fila'**
+  String get prepWaiting;
+
+  /// No description provided for @prepReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronta para preparar'**
+  String get prepReady;
+
+  /// No description provided for @prepDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronta para cantar'**
+  String get prepDone;
+
+  /// No description provided for @stepStarting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começando'**
+  String get stepStarting;
+
+  /// No description provided for @stepDownloader.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando o yt-dlp (24 MB)'**
+  String get stepDownloader;
+
+  /// No description provided for @stepJsEngine.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando o Deno (44 MB)'**
+  String get stepJsEngine;
+
+  /// No description provided for @stepModel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando o modelo de separação (913 MB)'**
+  String get stepModel;
+
+  /// No description provided for @stepDownloading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando do YouTube'**
+  String get stepDownloading;
+
+  /// No description provided for @stepConverting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Convertendo o áudio'**
+  String get stepConverting;
+
+  /// No description provided for @stepUpdating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizando o yt-dlp'**
+  String get stepUpdating;
+
+  /// No description provided for @stepLoadingModel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando o modelo de separação'**
+  String get stepLoadingModel;
+
+  /// No description provided for @stepSeparating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Separando a voz'**
+  String get stepSeparating;
+
+  /// No description provided for @stepSaving.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvando voz e instrumental'**
+  String get stepSaving;
+
+  /// No description provided for @leftMinutes.
+  ///
+  /// In pt, this message translates to:
+  /// **'faltam uns {n} min'**
+  String leftMinutes(String n);
+
+  /// No description provided for @leftSeconds.
+  ///
+  /// In pt, this message translates to:
+  /// **'faltam uns {n} s'**
+  String leftSeconds(String n);
+
+  /// No description provided for @uvrNeeded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta o Ultimate Vocal Remover'**
+  String get uvrNeeded;
+
+  /// No description provided for @uvrNeededDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'É ele que separa a voz da música. Instale a versão 6 e volte aqui.'**
+  String get uvrNeededDo;
+
+  /// No description provided for @uvrDownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Página do UVR'**
+  String get uvrDownload;
+
+  /// No description provided for @searchAgainShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurar de novo'**
+  String get searchAgainShort;
+
+  /// No description provided for @noticeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antes de baixar'**
+  String get noticeTitle;
+
+  /// No description provided for @noticeText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixe só músicas que você tem o direito de usar. O áudio vem do YouTube e fica só neste computador.'**
+  String get noticeText;
+
+  /// No description provided for @firstTimeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na primeira vez'**
+  String get firstTimeTitle;
+
+  /// No description provided for @firstTimeText.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa vai baixar dos sites oficiais, conferindo cada arquivo:\n{list}'**
+  String firstTimeText(String list);
+
+  /// No description provided for @firstTimeTools.
+  ///
+  /// In pt, this message translates to:
+  /// **'• yt-dlp e Deno, para ler o YouTube (68 MB)'**
+  String get firstTimeTools;
+
+  /// No description provided for @firstTimeModel.
+  ///
+  /// In pt, this message translates to:
+  /// **'• o modelo que separa a voz (913 MB, fica na pasta do UVR)'**
+  String get firstTimeModel;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get continueAction;
+
+  /// No description provided for @prepFinished.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparo terminado: {done} prontas, {failed} com problema.'**
+  String prepFinished(String done, String failed);
+
+  /// No description provided for @prepRunningExit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Há músicas sendo preparadas'**
+  String get prepRunningExit;
+
+  /// No description provided for @prepRunningExitDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar agora para o preparo. A música em andamento volta para a fila.'**
+  String get prepRunningExitDo;
+
+  /// No description provided for @closeAnyway.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get closeAnyway;
+
+  /// No description provided for @separationModel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modelo de separação'**
+  String get separationModel;
+
+  /// No description provided for @separationModelHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O padrão é o MB-Roformer-Kim. Outros modelos se instalam pelo próprio UVR.'**
+  String get separationModelHint;
+
+  /// No description provided for @loadingModels.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lendo os modelos do UVR…'**
+  String get loadingModels;
+
+  /// No description provided for @defaultModel.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name} (padrão)'**
+  String defaultModel(String name);
+
+  /// No description provided for @errNoUvr.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta o Ultimate Vocal Remover'**
+  String get errNoUvr;
+
+  /// No description provided for @errNoUvrDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Instale o UVR 6 para separar a voz das músicas.'**
+  String get errNoUvrDo;
+
+  /// No description provided for @errFolderExists.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma pasta com este nome'**
+  String get errFolderExists;
+
+  /// No description provided for @errFolderExistsDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Renomeie o .txt ou a pasta que já existe.'**
+  String get errFolderExistsDo;
+
+  /// No description provided for @errDownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não baixou do YouTube'**
+  String get errDownload;
+
+  /// No description provided for @errDownloadDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira o link na tag #VIDEO. ({detail})'**
+  String errDownloadDo(String detail);
+
+  /// No description provided for @errSeparation.
+  ///
+  /// In pt, this message translates to:
+  /// **'O UVR não separou a voz'**
+  String get errSeparation;
+
+  /// No description provided for @errSeparationDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tente de novo ou escolha outro modelo. ({detail})'**
+  String errSeparationDo(String detail);
+
+  /// No description provided for @errNoStems.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este modelo não separa a voz'**
+  String get errNoStems;
+
+  /// No description provided for @errNoStemsDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha outro modelo em Configurações > Músicas. ({detail})'**
+  String errNoStemsDo(String detail);
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui baixar'**
+  String get errNetwork;
+
+  /// No description provided for @errNetworkDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira a internet e tente de novo; o que já veio não se perde. ({detail})'**
+  String errNetworkDo(String detail);
+
+  /// No description provided for @errCorrupted.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo baixado não confere com o do site oficial'**
+  String get errCorrupted;
+
+  /// No description provided for @errCorruptedDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tente de novo. ({detail})'**
+  String errCorruptedDo(String detail);
+
+  /// No description provided for @errDiskFull.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta espaço no disco'**
+  String get errDiskFull;
+
+  /// No description provided for @errDiskFullDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Libere 1,1 GB em {detail}.'**
+  String errDiskFullDo(String detail);
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {
