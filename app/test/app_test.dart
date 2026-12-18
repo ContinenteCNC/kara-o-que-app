@@ -112,6 +112,9 @@ class _Rust extends Fake implements RustLibApi {
       Devices(microphones: microphones, outputs: ['Alto-falantes']);
 
   @override
+  String crateApiAppCoreVersion() => '0.0.0';
+
+  @override
   Future<Startup> crateApiSettingsStartup() async =>
       const Startup(fullScreen: false);
 

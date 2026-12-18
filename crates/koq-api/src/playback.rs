@@ -26,7 +26,7 @@ const POLL: Duration = Duration::from_millis(15);
 const FPS: f64 = 60.0;
 /// Entre dois retratos da thread, o ponto só é estimado até aqui (s).
 const MAX_GUESS: f64 = 0.1;
-/// Ganho total da voz (dB), como no 1.x.
+/// Ganho total da voz (dB): de -30 (mais baixa) a +30.
 const MAX_GAIN: i32 = 30;
 
 enum Order {
@@ -87,7 +87,7 @@ fn audio_problem(e: AudioError) -> AppError {
 }
 
 fn total_gain(voice: &VoiceSettings, song_gain: i32) -> f32 {
-    (voice.gain + song_gain).clamp(0, MAX_GAIN) as f32
+    (voice.gain + song_gain).clamp(-MAX_GAIN, MAX_GAIN) as f32
 }
 
 impl Session {

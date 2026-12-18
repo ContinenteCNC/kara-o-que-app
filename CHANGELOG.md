@@ -1,5 +1,17 @@
 # Histórico
 
+## 0.8.6 (2026-12-18)
+
+- Tela de canto com o desenho do Karaokê 1.x, a pedido do Bruno: uma faixa por semitom (sustenidos mais escuros), caixas
+  cheias em azul (douradas em amarelo, livres em cinza, a que soa mais clara), trecho acertado em verde por dentro, curva
+  de 5 px (branca fora das notas; nas notas, verde a vermelha pela distância), bolinha branca na ponta, linha do agora
+  vermelha, nomes dos semitons em cinza, curva da voz original de 3 px. Mesma janela de tempo: agora a 20% da largura e
+  5 s à frente (antes 34% e 7,3 s): as notas passam 1,8 vez mais rápido e se veem menos caixas à frente. Dois semitons
+  de folga em cima e embaixo (antes, pelo menos 16 semitons na tela).
+- O rastro da curva quando a voz some (0.8.4) saiu.
+- Volume da voz por música, ao ouvir gravações: de -30 a +30 dB (era -24 a +24); o total pode ficar abaixo de zero.
+- A versão aparece embaixo da barra lateral.
+
 ## 0.8.5 (2026-12-18)
 
 - A curva da voz muda de cor pela distância até a nota: verde na nota, amarela a meio semitom, vermelha a um semitom

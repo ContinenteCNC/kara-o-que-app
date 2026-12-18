@@ -16,6 +16,7 @@ import 'screens/sing.dart';
 import 'screens/singers.dart';
 import 'src/rust/api/library.dart';
 import 'src/rust/api/prepare.dart';
+import 'src/rust/api/app.dart';
 import 'src/rust/api/settings.dart';
 import 'src/rust/api/stage.dart';
 import 'texts.dart';
@@ -540,6 +541,14 @@ class _Sidebar extends StatelessWidget {
               ],
             ),
           ),
+        // Versão sempre à vista, para saber o que está instalado.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
+          child: Text(
+            'v${coreVersion()}',
+            style: inter(12, color: Palco.secondary),
+          ),
+        ),
       ],
     ),
   );
