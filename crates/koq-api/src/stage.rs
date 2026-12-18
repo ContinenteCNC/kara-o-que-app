@@ -90,6 +90,30 @@ struct View {
     lost: bool,
     recording: bool,
     record_failed: bool,
+    /// O que atrasou o ponto da música na tela: para `travadas.log`.
+    trace: Trace,
+}
+
+/// Registro dos atrasos do ponto da música, que a contagem de quadros da tela não vê.
+#[derive(Default)]
+struct Trace {
+    events: Vec<String>,
+    /// Última leitura (fim do `poll`) e falhas do microfone já vistas.
+    last_poll: Option<Instant>,
+    mic_faults: u64,
+    /// Desde quando a música toca sem ponto ouvido.
+    lost_since: Option<Instant>,
+    last_next: u64,
+}
+
+impl Trace {
+    const KEEP: usize = 60;
+
+    fn add(&mut self, t: f64, what: &str, ms: f64) {
+        if self.events.len() < Self::KEEP {
+            self.events.push(format!("{t:.1}s {what} {ms:.0}ms"));
+        }
+    }
 }
 
 /// O que não muda enquanto a música está aberta.
@@ -292,8 +316,9 @@ impl Running {
         let stalls = lock(&self.stalls);
         let shown = stalls.iter().take(50);
         let shown: Vec<String> = shown.map(|(t, ms)| format!("{t:.1}s={ms:.0}ms")).collect();
+        let trace = lock(&self.opened.view).trace.events.join(" ");
         let line = format!(
-            "{} {} | tela: {} [{}] | falhas: saída {}, microfone {} | pico {:.0} dB, {} estouradas\n",
+            "{} {} | tela: {} [{}] | falhas: saída {}, microfone {} | pico {:.0} dB, {} estouradas | ponto: [{trace}]\n",
             self.started,
             self.opened.tag("TITLE"),
             stalls.len(),
@@ -595,6 +620,7 @@ fn start(
         lost: false,
         recording: false,
         record_failed: false,
+        trace: Trace::default(),
     };
     let opened = Arc::new(Opened {
         seconds: frames as f64 / f64::from(rate),
@@ -843,6 +869,7 @@ impl Thread {
         let opened = &*self.opened;
         let mut recorder = self.take.as_mut().and_then(|t| t.recorder.as_mut());
         let mut failed = false;
+        let began = Instant::now();
         self.worker.poll(&mut |b| {
             // O disco fica fora da trava: a interface não espera por ele.
             let keep = lock(&opened.view).live.feed(&b);
@@ -853,10 +880,46 @@ impl Thread {
         if failed && let Some(t) = &mut self.take {
             t.recorder = None;
         }
+        let analysis = began.elapsed();
         let heard = self.worker.heard(self.engine.now_s());
         let next = self.engine.control.output.position();
         let lost = self.engine.timing.broken();
+        let faults = &self.engine.control.faults;
+        let mic_faults = faults.count(Fault::MicDeviceGap) + faults.count(Fault::MicOverrun);
         let mut v = lock(&opened.view);
+        {
+            let rate = f64::from(self.engine.out_rate);
+            let t = heard.unwrap_or(next as f64) / rate;
+            let tr = &mut v.trace;
+            let ms = |d: Duration| d.as_secs_f64() * 1000.0;
+            if let Some(last) = tr.last_poll
+                && heard.is_some()
+                && last.elapsed() > Duration::from_millis(100)
+            {
+                let gap = ms(last.elapsed());
+                tr.add(t, "leitura", gap);
+            }
+            if heard.is_some() && analysis > Duration::from_millis(50) {
+                tr.add(t, "analise", ms(analysis));
+            }
+            if mic_faults > tr.mic_faults {
+                let what = format!("mic+{}", mic_faults - tr.mic_faults);
+                tr.add(t, &what, 0.0);
+                tr.mic_faults = mic_faults;
+            }
+            // A saída anda: a música toca.
+            let playing = next != tr.last_next;
+            tr.last_next = next;
+            match (heard.is_none() && playing, tr.lost_since) {
+                (true, None) => tr.lost_since = Some(Instant::now()),
+                (false, Some(since)) => {
+                    tr.add(t, "sem-ponto", ms(since.elapsed()));
+                    tr.lost_since = None;
+                }
+                _ => {}
+            }
+            tr.last_poll = Some(Instant::now());
+        }
         if lost && v.lost {
             return;
         }

@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.7.1 (2026-12-17)
+
+- `travadas.log` anota também o que atrasa o ponto da música na tela sem parar os quadros: leitura atrasada, análise
+  lenta, música tocando sem ponto ouvido e o instante de cada falha do microfone.
+
 ## 0.7.0 (2026-12-17)
 
 - Adicionar músicas (Biblioteca, Ctrl+N): abre o USDB e a pasta de entrada (`Para baixar`, dentro da primeira pasta de
