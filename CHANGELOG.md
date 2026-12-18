@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.7.2 (2026-12-18)
+
+- Só conta como pulo o que o cantor pediu (setas, barra). Antes, um buraco de mais de 0,25 s no microfone também
+  contava, e a música saía do placar sem o cantor ter pulado nada (aconteceu com a Q-22).
+
 ## 0.7.1 (2026-12-17)
 
 - `travadas.log` anota também o que atrasa o ponto da música na tela sem parar os quadros: leitura atrasada, análise

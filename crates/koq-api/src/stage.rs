@@ -92,6 +92,8 @@ struct View {
     record_failed: bool,
     /// O que atrasou o ponto da música na tela: para `travadas.log`.
     trace: Trace,
+    /// Pulos pedidos pelo cantor nesta tentativa. Áudio perdido no microfone não conta.
+    seeks: u32,
 }
 
 /// Registro dos atrasos do ponto da música, que a contagem de quadros da tela não vê.
@@ -415,7 +417,7 @@ impl Running {
             record_failed: v.record_failed,
             points: scorer.score().points,
             golden: scorer.golden().hit,
-            jumps: v.live.jumps(),
+            jumps: v.seeks,
             level_db: v.live.level_db(),
             cmin: v.live.heard().0,
             hz: v.live.heard().1,
@@ -444,7 +446,7 @@ impl Running {
         let (score, golden) = (v.live.scorer.score(), v.live.scorer.golden());
         let completed = o.completed(&v);
         let points = i64::from(score.points);
-        let counts = completed && v.live.jumps() == 0 && previous_best.is_none_or(|b| points > b);
+        let counts = completed && v.seeks == 0 && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
             places.retain(|p| p.user_name != user_name);
@@ -483,7 +485,7 @@ impl Running {
             precision: score.precision,
             coverage: score.coverage,
             completed,
-            jumps: v.live.jumps(),
+            jumps: v.seeks,
             practice: score.coverage < PRACTICE_COVERAGE,
             golden: golden.hit,
             golden_total: golden.total,
@@ -621,6 +623,7 @@ fn start(
         recording: false,
         record_failed: false,
         trace: Trace::default(),
+        seeks: 0,
     };
     let opened = Arc::new(Opened {
         seconds: frames as f64 / f64::from(rate),
@@ -738,6 +741,7 @@ impl Thread {
             Order::Play => self.tell(Command::Play),
             Order::Pause => self.tell(Command::Pause),
             Order::Seek(t) => {
+                lock(&self.opened.view).seeks += 1;
                 let frame = (t.max(0.0) * f64::from(self.engine.out_rate)) as u64;
                 self.tell(Command::Seek(frame.min(self.frames)));
             }
@@ -843,6 +847,7 @@ impl Thread {
         };
         let mut v = lock(&self.opened.view);
         v.live.restart();
+        v.seeks = 0;
         v.ended = false;
         v.recording = recorder.is_some();
         v.record_failed = record && recorder.is_none();
@@ -975,7 +980,7 @@ impl Thread {
         let o = &*self.opened;
         let (score, completed, jumps) = {
             let v = lock(&o.view);
-            (v.live.scorer.score(), o.completed(&v), v.live.jumps())
+            (v.live.scorer.score(), o.completed(&v), v.seeks)
         };
         if score.coverage <= 0.0 && take.recorder.is_none() {
             return Ok(0);
