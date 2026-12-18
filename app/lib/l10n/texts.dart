@@ -2707,6 +2707,192 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Não lembrar mais'**
   String get dontRemind;
+
+  /// No description provided for @catOnline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ranking online'**
+  String get catOnline;
+
+  /// No description provided for @onlineIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Opcional. Com uma conta, as notas de um cantor deste computador também vão para o ranking da internet. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.'**
+  String get onlineIntro;
+
+  /// No description provided for @onlineSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get onlineSignIn;
+
+  /// No description provided for @onlineSignInHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já tenho uma conta'**
+  String get onlineSignInHint;
+
+  /// No description provided for @onlineSignUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get onlineSignUp;
+
+  /// No description provided for @onlineSignUpHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email, senha e um nome de usuária público'**
+  String get onlineSignUpHint;
+
+  /// No description provided for @onlineAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta: {name}'**
+  String onlineAccount(String name);
+
+  /// No description provided for @onlineSignOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get onlineSignOut;
+
+  /// No description provided for @onlineSinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantor desta conta'**
+  String get onlineSinger;
+
+  /// No description provided for @onlineSingerHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas dele que valem recorde vão para o ranking online'**
+  String get onlineSingerHint;
+
+  /// No description provided for @onlineNobody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum'**
+  String get onlineNobody;
+
+  /// No description provided for @onlineQueue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fila de envio'**
+  String get onlineQueue;
+
+  /// No description provided for @onlineQueueHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =0{Nada esperando} =1{1 nota esperando envio} other{{n} notas esperando envio}}'**
+  String onlineQueueHint(int n);
+
+  /// No description provided for @onlineSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar agora'**
+  String get onlineSend;
+
+  /// No description provided for @onlineEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email'**
+  String get onlineEmail;
+
+  /// No description provided for @onlineEmailHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só para entrar e recuperar a senha; nunca aparece no ranking'**
+  String get onlineEmailHint;
+
+  /// No description provided for @onlinePassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha'**
+  String get onlinePassword;
+
+  /// No description provided for @onlinePasswordHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pelo menos 8 caracteres'**
+  String get onlinePasswordHint;
+
+  /// No description provided for @onlineUsername.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome de usuária'**
+  String get onlineUsername;
+
+  /// No description provided for @onlineUsernameRule.
+  ///
+  /// In pt, this message translates to:
+  /// **'De 3 a 20 letras sem acento, números, _ . ou -; aparece no ranking'**
+  String get onlineUsernameRule;
+
+  /// No description provided for @onlineCheckEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta criada. Abra o email de confirmação que chegou e depois entre aqui.'**
+  String get onlineCheckEmail;
+
+  /// No description provided for @onlineSignedIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você entrou como {name}.'**
+  String onlineSignedIn(String name);
+
+  /// No description provided for @onlineOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão com o ranking. Tente mais tarde.'**
+  String get onlineOffline;
+
+  /// No description provided for @onlineWrongLogin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email ou senha errados.'**
+  String get onlineWrongLogin;
+
+  /// No description provided for @onlineEmailNotConfirmed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta confirmar o email: abra a mensagem que chegou.'**
+  String get onlineEmailNotConfirmed;
+
+  /// No description provided for @onlineUsernameTaken.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse nome de usuária já existe.'**
+  String get onlineUsernameTaken;
+
+  /// No description provided for @onlineWeakPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha fraca: use pelo menos 8 caracteres.'**
+  String get onlineWeakPassword;
+
+  /// No description provided for @onlineEmailTaken.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma conta com esse email.'**
+  String get onlineEmailTaken;
+
+  /// No description provided for @onlineBadEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse email não parece válido.'**
+  String get onlineBadEmail;
+
+  /// No description provided for @onlineTooMany.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentativas demais. Espere alguns minutos.'**
+  String get onlineTooMany;
+
+  /// No description provided for @onlineOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'O ranking não aceitou agora. Tente mais tarde.'**
+  String get onlineOther;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

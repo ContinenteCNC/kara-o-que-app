@@ -1482,4 +1482,119 @@ class TextsFr extends Texts {
 
   @override
   String get dontRemind => 'Ne plus me le rappeler';
+
+  @override
+  String get catOnline => 'Classement en ligne';
+
+  @override
+  String get onlineIntro =>
+      'Facultatif. Avec un compte, les scores d\'un chanteur de cet ordinateur vont aussi au classement en ligne. Seul le nom d\'utilisateur y apparaît, jamais l\'e-mail. Sans compte, rien ne change.';
+
+  @override
+  String get onlineSignIn => 'Se connecter';
+
+  @override
+  String get onlineSignInHint => 'J\'ai déjà un compte';
+
+  @override
+  String get onlineSignUp => 'Créer un compte';
+
+  @override
+  String get onlineSignUpHint =>
+      'E-mail, mot de passe et un nom d\'utilisateur public';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Compte : $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Se déconnecter';
+
+  @override
+  String get onlineSinger => 'Chanteur de ce compte';
+
+  @override
+  String get onlineSingerHint =>
+      'Ses scores valables pour les records vont au classement en ligne';
+
+  @override
+  String get onlineNobody => 'Aucun';
+
+  @override
+  String get onlineQueue => 'File d\'envoi';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n scores en attente',
+      one: '1 score en attente',
+      zero: 'Rien en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Envoyer';
+
+  @override
+  String get onlineEmail => 'E-mail';
+
+  @override
+  String get onlineEmailHint =>
+      'Seulement pour se connecter et retrouver le mot de passe ; jamais affiché';
+
+  @override
+  String get onlinePassword => 'Mot de passe';
+
+  @override
+  String get onlinePasswordHint => 'Au moins 8 caractères';
+
+  @override
+  String get onlineUsername => 'Nom d\'utilisateur';
+
+  @override
+  String get onlineUsernameRule =>
+      '3 à 20 lettres sans accent, chiffres, _ . ou - ; affiché dans le classement';
+
+  @override
+  String get onlineCheckEmail =>
+      'Compte créé. Ouvrez l\'e-mail de confirmation, puis connectez-vous ici.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Connecté en tant que $name.';
+  }
+
+  @override
+  String get onlineOffline => 'Classement injoignable. Réessayez plus tard.';
+
+  @override
+  String get onlineWrongLogin => 'E-mail ou mot de passe incorrect.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'E-mail pas encore confirmé : ouvrez le message reçu.';
+
+  @override
+  String get onlineUsernameTaken => 'Ce nom d\'utilisateur existe déjà.';
+
+  @override
+  String get onlineWeakPassword =>
+      'Mot de passe faible : au moins 8 caractères.';
+
+  @override
+  String get onlineEmailTaken => 'Un compte existe déjà avec cet e-mail.';
+
+  @override
+  String get onlineBadEmail => 'Cet e-mail ne semble pas valide.';
+
+  @override
+  String get onlineTooMany => 'Trop de tentatives. Attendez quelques minutes.';
+
+  @override
+  String get onlineOther =>
+      'Le classement n\'a pas accepté pour l\'instant. Réessayez plus tard.';
 }

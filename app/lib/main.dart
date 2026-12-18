@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
+import 'online.dart';
 import 'src/rust/api/settings.dart';
 import 'src/rust/frb_generated.dart';
 import 'texts.dart';
@@ -21,6 +22,8 @@ Future<void> main() async {
     setLanguage(null);
   }
   runApp(const KaraOQueApp());
+  // Sem internet o programa segue igual; a conta só volta quando der.
+  unawaited(Online.instance.start());
   if (fullScreen) {
     // Só depois de a janela aparecer.
     await WidgetsBinding.instance.waitUntilFirstFrameRasterized;

@@ -1483,4 +1483,119 @@ class TextsNl extends Texts {
 
   @override
   String get dontRemind => 'Niet meer herinneren';
+
+  @override
+  String get catOnline => 'Online ranglijst';
+
+  @override
+  String get onlineIntro =>
+      'Optioneel. Met een account gaan de scores van één zanger op deze computer ook naar de online ranglijst. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Zonder account verandert er niets.';
+
+  @override
+  String get onlineSignIn => 'Inloggen';
+
+  @override
+  String get onlineSignInHint => 'Ik heb al een account';
+
+  @override
+  String get onlineSignUp => 'Account maken';
+
+  @override
+  String get onlineSignUpHint =>
+      'E-mail, wachtwoord en een openbare gebruikersnaam';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Account: $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Uitloggen';
+
+  @override
+  String get onlineSinger => 'Zanger van dit account';
+
+  @override
+  String get onlineSingerHint =>
+      'Zijn recordwaardige scores gaan naar de online ranglijst';
+
+  @override
+  String get onlineNobody => 'Geen';
+
+  @override
+  String get onlineQueue => 'Verzendrij';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n scores wachten',
+      one: '1 score wacht',
+      zero: 'Niets in de wacht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Nu versturen';
+
+  @override
+  String get onlineEmail => 'E-mail';
+
+  @override
+  String get onlineEmailHint =>
+      'Alleen om in te loggen en het wachtwoord te herstellen; nooit zichtbaar';
+
+  @override
+  String get onlinePassword => 'Wachtwoord';
+
+  @override
+  String get onlinePasswordHint => 'Minstens 8 tekens';
+
+  @override
+  String get onlineUsername => 'Gebruikersnaam';
+
+  @override
+  String get onlineUsernameRule =>
+      '3 tot 20 letters zonder accenten, cijfers, _ . of -; zichtbaar in de ranglijst';
+
+  @override
+  String get onlineCheckEmail =>
+      'Account gemaakt. Open de bevestigingsmail en log daarna hier in.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Ingelogd als $name.';
+  }
+
+  @override
+  String get onlineOffline => 'Ranglijst niet bereikbaar. Probeer het later.';
+
+  @override
+  String get onlineWrongLogin => 'Verkeerd e-mailadres of wachtwoord.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'E-mail nog niet bevestigd: open het ontvangen bericht.';
+
+  @override
+  String get onlineUsernameTaken => 'Die gebruikersnaam bestaat al.';
+
+  @override
+  String get onlineWeakPassword => 'Zwak wachtwoord: minstens 8 tekens.';
+
+  @override
+  String get onlineEmailTaken =>
+      'Er bestaat al een account met dit e-mailadres.';
+
+  @override
+  String get onlineBadEmail => 'Dit e-mailadres lijkt ongeldig.';
+
+  @override
+  String get onlineTooMany => 'Te veel pogingen. Wacht een paar minuten.';
+
+  @override
+  String get onlineOther =>
+      'De ranglijst nam het nu niet aan. Probeer het later.';
 }

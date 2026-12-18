@@ -1478,4 +1478,118 @@ class TextsIt extends Texts {
 
   @override
   String get dontRemind => 'Non ricordarmelo più';
+
+  @override
+  String get catOnline => 'Classifica online';
+
+  @override
+  String get onlineIntro =>
+      'Facoltativo. Con un account, i punteggi di un cantante di questo computer vanno anche nella classifica online. Lì compare solo il nome utente, mai l\'email. Senza account non cambia nulla.';
+
+  @override
+  String get onlineSignIn => 'Accedi';
+
+  @override
+  String get onlineSignInHint => 'Ho già un account';
+
+  @override
+  String get onlineSignUp => 'Crea account';
+
+  @override
+  String get onlineSignUpHint => 'Email, password e un nome utente pubblico';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Account: $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Esci';
+
+  @override
+  String get onlineSinger => 'Cantante di questo account';
+
+  @override
+  String get onlineSingerHint =>
+      'I suoi punteggi validi per i record vanno nella classifica online';
+
+  @override
+  String get onlineNobody => 'Nessuno';
+
+  @override
+  String get onlineQueue => 'Coda di invio';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n punteggi in attesa',
+      one: '1 punteggio in attesa',
+      zero: 'Niente in attesa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Invia ora';
+
+  @override
+  String get onlineEmail => 'Email';
+
+  @override
+  String get onlineEmailHint =>
+      'Solo per accedere e recuperare la password; mai mostrata';
+
+  @override
+  String get onlinePassword => 'Password';
+
+  @override
+  String get onlinePasswordHint => 'Almeno 8 caratteri';
+
+  @override
+  String get onlineUsername => 'Nome utente';
+
+  @override
+  String get onlineUsernameRule =>
+      'Da 3 a 20 lettere senza accenti, numeri, _ . o -; compare in classifica';
+
+  @override
+  String get onlineCheckEmail =>
+      'Account creato. Apri l\'email di conferma e poi accedi qui.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Accesso come $name.';
+  }
+
+  @override
+  String get onlineOffline =>
+      'Classifica non raggiungibile. Riprova più tardi.';
+
+  @override
+  String get onlineWrongLogin => 'Email o password errate.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'Email non ancora confermata: apri il messaggio ricevuto.';
+
+  @override
+  String get onlineUsernameTaken => 'Questo nome utente esiste già.';
+
+  @override
+  String get onlineWeakPassword => 'Password debole: almeno 8 caratteri.';
+
+  @override
+  String get onlineEmailTaken => 'Esiste già un account con questa email.';
+
+  @override
+  String get onlineBadEmail => 'Questa email non sembra valida.';
+
+  @override
+  String get onlineTooMany => 'Troppi tentativi. Aspetta qualche minuto.';
+
+  @override
+  String get onlineOther =>
+      'La classifica non l\'ha accettato ora. Riprova più tardi.';
 }

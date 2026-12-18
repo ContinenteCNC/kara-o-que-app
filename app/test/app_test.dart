@@ -872,6 +872,23 @@ void main() {
     await key(tester, LogicalKeyboardKey.tab);
   });
 
+  testWidgets('ranking online sem conta: tudo opcional', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    // Antes de Cantores, a última categoria.
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text('Ranking online'), findsWidgets);
+    expect(find.text('Já tenho uma conta'), findsOneWidget);
+    expect(find.text('Criar conta'), findsWidgets);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Senha'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Senha'), findsNothing);
+  });
+
   testWidgets('configurações só com o teclado', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit5);

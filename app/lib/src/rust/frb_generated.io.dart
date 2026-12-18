@@ -6,6 +6,7 @@
 import 'api.dart';
 import 'api/app.dart';
 import 'api/library.dart';
+import 'api/online.dart';
 import 'api/prepare.dart';
 import 'api/recordings.dart';
 import 'api/scores.dart';
@@ -214,6 +215,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<TopPlace> dco_decode_list_top_place(dynamic raw);
 
   @protected
+  List<Upload> dco_decode_list_upload(dynamic raw);
+
+  @protected
   NoteKind dco_decode_note_kind(dynamic raw);
 
   @protected
@@ -329,6 +333,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void dco_decode_unit(dynamic raw);
+
+  @protected
+  Upload dco_decode_upload(dynamic raw);
 
   @protected
   BigInt dco_decode_usize(dynamic raw);
@@ -519,6 +526,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<TopPlace> sse_decode_list_top_place(SseDeserializer deserializer);
 
   @protected
+  List<Upload> sse_decode_list_upload(SseDeserializer deserializer);
+
+  @protected
   NoteKind sse_decode_note_kind(SseDeserializer deserializer);
 
   @protected
@@ -640,6 +650,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_decode_unit(SseDeserializer deserializer);
+
+  @protected
+  Upload sse_decode_upload(SseDeserializer deserializer);
 
   @protected
   BigInt sse_decode_usize(SseDeserializer deserializer);
@@ -867,6 +880,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_top_place(List<TopPlace> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_upload(List<Upload> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_note_kind(NoteKind self, SseSerializer serializer);
 
   @protected
@@ -1003,6 +1019,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_unit(void self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_upload(Upload self, SseSerializer serializer);
 
   @protected
   void sse_encode_usize(BigInt self, SseSerializer serializer);

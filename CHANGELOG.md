@@ -12,6 +12,9 @@
 - Ranking online, lado do servidor (`supabase/`): perfis com nome de usuária, músicas, notas, e a função de envio que
   confere cada resumo (música certa, nota recontada nota por nota, tempo mínimo, regra ±0,5, limite de 20 envios por
   hora e 100 por dia). O placar mostra só o nome de usuária. O programa ainda não envia nada.
+- Configurações > Ranking online (opcional): criar conta (nome de usuária público, email e senha), entrar, sair e
+  escolher qual cantor deste computador é o da conta. As notas dele que valem recorde entram numa fila e vão para o
+  ranking quando há internet (na hora, ao abrir o programa e a cada 5 minutos). Sem conta, nada muda.
 - `koq song` mostra o hash da música (`--chart` grava o texto de onde ele sai) e `koq score --summary` grava o resumo.
 
 ## 0.10.0 (2026-12-18)

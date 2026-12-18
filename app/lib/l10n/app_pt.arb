@@ -855,5 +855,57 @@
   "uvrReminderText": "Só é preciso para adicionar músicas e mudar o tom. Baixe a versão compatível com a sua placa de vídeo.",
   "uvrReminderOpened": "Abri a página no navegador. Escolha a versão compatível com a sua placa de vídeo.",
   "openDownloads": "Abrir a página de downloads",
-  "dontRemind": "Não lembrar mais"
+  "dontRemind": "Não lembrar mais",
+  "catOnline": "Ranking online",
+  "onlineIntro": "Opcional. Com uma conta, as notas de um cantor deste computador também vão para o ranking da internet. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.",
+  "onlineSignIn": "Entrar",
+  "onlineSignInHint": "Já tenho uma conta",
+  "onlineSignUp": "Criar conta",
+  "onlineSignUpHint": "Email, senha e um nome de usuária público",
+  "onlineAccount": "Conta: {name}",
+  "onlineSignOut": "Sair",
+  "onlineSinger": "Cantor desta conta",
+  "onlineSingerHint": "As notas dele que valem recorde vão para o ranking online",
+  "onlineNobody": "Nenhum",
+  "onlineQueue": "Fila de envio",
+  "onlineQueueHint": "{n, plural, =0{Nada esperando} =1{1 nota esperando envio} other{{n} notas esperando envio}}",
+  "onlineSend": "Enviar agora",
+  "onlineEmail": "Email",
+  "onlineEmailHint": "Só para entrar e recuperar a senha; nunca aparece no ranking",
+  "onlinePassword": "Senha",
+  "onlinePasswordHint": "Pelo menos 8 caracteres",
+  "onlineUsername": "Nome de usuária",
+  "onlineUsernameRule": "De 3 a 20 letras sem acento, números, _ . ou -; aparece no ranking",
+  "onlineCheckEmail": "Conta criada. Abra o email de confirmação que chegou e depois entre aqui.",
+  "onlineSignedIn": "Você entrou como {name}.",
+  "onlineOffline": "Sem conexão com o ranking. Tente mais tarde.",
+  "onlineWrongLogin": "Email ou senha errados.",
+  "onlineEmailNotConfirmed": "Falta confirmar o email: abra a mensagem que chegou.",
+  "onlineUsernameTaken": "Esse nome de usuária já existe.",
+  "onlineWeakPassword": "Senha fraca: use pelo menos 8 caracteres.",
+  "onlineEmailTaken": "Já existe uma conta com esse email.",
+  "onlineBadEmail": "Esse email não parece válido.",
+  "onlineTooMany": "Tentativas demais. Espere alguns minutos.",
+  "onlineOther": "O ranking não aceitou agora. Tente mais tarde.",
+  "@onlineAccount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@onlineSignedIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@onlineQueueHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

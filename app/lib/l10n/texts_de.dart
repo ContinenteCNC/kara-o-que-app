@@ -1485,4 +1485,119 @@ class TextsDe extends Texts {
 
   @override
   String get dontRemind => 'Nicht mehr erinnern';
+
+  @override
+  String get catOnline => 'Online-Rangliste';
+
+  @override
+  String get onlineIntro =>
+      'Optional. Mit einem Konto gehen die Punkte eines Sängers dieses Computers auch in die Online-Rangliste. Dort steht nur der Benutzername, nie die E-Mail. Ohne Konto bleibt alles wie bisher.';
+
+  @override
+  String get onlineSignIn => 'Anmelden';
+
+  @override
+  String get onlineSignInHint => 'Ich habe schon ein Konto';
+
+  @override
+  String get onlineSignUp => 'Konto erstellen';
+
+  @override
+  String get onlineSignUpHint =>
+      'E-Mail, Passwort und ein öffentlicher Benutzername';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Konto: $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Abmelden';
+
+  @override
+  String get onlineSinger => 'Sänger dieses Kontos';
+
+  @override
+  String get onlineSingerHint =>
+      'Seine rekordfähigen Punkte gehen in die Online-Rangliste';
+
+  @override
+  String get onlineNobody => 'Keiner';
+
+  @override
+  String get onlineQueue => 'Warteschlange';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Ergebnisse warten',
+      one: '1 Ergebnis wartet',
+      zero: 'Nichts wartet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Jetzt senden';
+
+  @override
+  String get onlineEmail => 'E-Mail';
+
+  @override
+  String get onlineEmailHint =>
+      'Nur zum Anmelden und Zurücksetzen des Passworts; nie in der Rangliste';
+
+  @override
+  String get onlinePassword => 'Passwort';
+
+  @override
+  String get onlinePasswordHint => 'Mindestens 8 Zeichen';
+
+  @override
+  String get onlineUsername => 'Benutzername';
+
+  @override
+  String get onlineUsernameRule =>
+      '3 bis 20 Buchstaben ohne Akzente, Ziffern, _ . oder -; in der Rangliste sichtbar';
+
+  @override
+  String get onlineCheckEmail =>
+      'Konto erstellt. Öffne die Bestätigungs-E-Mail und melde dich dann hier an.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Angemeldet als $name.';
+  }
+
+  @override
+  String get onlineOffline =>
+      'Rangliste nicht erreichbar. Später erneut versuchen.';
+
+  @override
+  String get onlineWrongLogin => 'E-Mail oder Passwort falsch.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'E-Mail noch nicht bestätigt: öffne die erhaltene Nachricht.';
+
+  @override
+  String get onlineUsernameTaken => 'Dieser Benutzername ist vergeben.';
+
+  @override
+  String get onlineWeakPassword => 'Schwaches Passwort: mindestens 8 Zeichen.';
+
+  @override
+  String get onlineEmailTaken => 'Mit dieser E-Mail gibt es schon ein Konto.';
+
+  @override
+  String get onlineBadEmail => 'Diese E-Mail scheint ungültig.';
+
+  @override
+  String get onlineTooMany => 'Zu viele Versuche. Warte ein paar Minuten.';
+
+  @override
+  String get onlineOther =>
+      'Die Rangliste hat es gerade nicht angenommen. Später erneut versuchen.';
 }

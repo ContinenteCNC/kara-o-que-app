@@ -1470,4 +1470,117 @@ class TextsEn extends Texts {
 
   @override
   String get dontRemind => 'Don\'t remind me again';
+
+  @override
+  String get catOnline => 'Online ranking';
+
+  @override
+  String get onlineIntro =>
+      'Optional. With an account, the scores of one singer on this computer also go to the online ranking. Only the username is shown there, never the email. Without an account, nothing changes.';
+
+  @override
+  String get onlineSignIn => 'Sign in';
+
+  @override
+  String get onlineSignInHint => 'I already have an account';
+
+  @override
+  String get onlineSignUp => 'Create account';
+
+  @override
+  String get onlineSignUpHint => 'Email, password and a public username';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Account: $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Sign out';
+
+  @override
+  String get onlineSinger => 'Singer for this account';
+
+  @override
+  String get onlineSingerHint =>
+      'Their record-eligible scores go to the online ranking';
+
+  @override
+  String get onlineNobody => 'None';
+
+  @override
+  String get onlineQueue => 'Upload queue';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n scores waiting to upload',
+      one: '1 score waiting to upload',
+      zero: 'Nothing waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Send now';
+
+  @override
+  String get onlineEmail => 'Email';
+
+  @override
+  String get onlineEmailHint =>
+      'Only to sign in and reset the password; never shown in the ranking';
+
+  @override
+  String get onlinePassword => 'Password';
+
+  @override
+  String get onlinePasswordHint => 'At least 8 characters';
+
+  @override
+  String get onlineUsername => 'Username';
+
+  @override
+  String get onlineUsernameRule =>
+      '3 to 20 letters without accents, numbers, _ . or -; shown in the ranking';
+
+  @override
+  String get onlineCheckEmail =>
+      'Account created. Open the confirmation email, then sign in here.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Signed in as $name.';
+  }
+
+  @override
+  String get onlineOffline => 'Can\'t reach the ranking. Try again later.';
+
+  @override
+  String get onlineWrongLogin => 'Wrong email or password.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'Email not confirmed yet: open the message you received.';
+
+  @override
+  String get onlineUsernameTaken => 'That username is taken.';
+
+  @override
+  String get onlineWeakPassword => 'Weak password: use at least 8 characters.';
+
+  @override
+  String get onlineEmailTaken => 'An account with that email already exists.';
+
+  @override
+  String get onlineBadEmail => 'That email doesn\'t look valid.';
+
+  @override
+  String get onlineTooMany => 'Too many attempts. Wait a few minutes.';
+
+  @override
+  String get onlineOther =>
+      'The ranking didn\'t accept it now. Try again later.';
 }

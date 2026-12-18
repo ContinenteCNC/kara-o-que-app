@@ -79,6 +79,49 @@ ALTER TABLE sessions ADD COLUMN song_hash TEXT;
 ALTER TABLE sessions ADD COLUMN summary TEXT;
 CREATE INDEX IF NOT EXISTS sessions_hash ON sessions(song_hash);
 ";
+/// Ranking online: a conta ligada a cada cantor e a fila de envio. Também só colunas novas.
+const ONLINE: &str = "
+ALTER TABLE users ADD COLUMN account TEXT;
+ALTER TABLE users ADD COLUMN account_name TEXT;
+ALTER TABLE sessions ADD COLUMN upload TEXT;
+ALTER TABLE sessions ADD COLUMN upload_note TEXT;
+CREATE INDEX IF NOT EXISTS sessions_upload ON sessions(upload) WHERE upload = 'pending';
+";
+
+/// Onde a sessão está na fila do ranking online. Sem valor = não vai.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Upload {
+    Pending,
+    Sent,
+    /// O servidor recusou ou a música sumiu: não tenta de novo. O motivo fica em `upload_note`.
+    Refused,
+}
+
+impl Upload {
+    fn code(self) -> &'static str {
+        match self {
+            Self::Pending => "pending",
+            Self::Sent => "sent",
+            Self::Refused => "refused",
+        }
+    }
+
+    fn read(code: Option<String>) -> Option<Self> {
+        match code.as_deref()? {
+            "pending" => Some(Self::Pending),
+            "sent" => Some(Self::Sent),
+            "refused" => Some(Self::Refused),
+            _ => None,
+        }
+    }
+}
+
+/// Conta do ranking online ligada a um cantor: id do Supabase e nome de usuária.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Account {
+    pub id: String,
+    pub username: String,
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct User {
@@ -120,6 +163,7 @@ pub struct Session {
     pub song_hash: Option<String>,
     /// JSON de [`crate::summary::to_json`].
     pub summary: Option<String>,
+    pub upload: Option<Upload>,
 }
 
 impl Session {
@@ -152,6 +196,7 @@ impl Session {
             program_version: r.get("karaoke_version")?,
             song_hash: r.get("song_hash")?,
             summary: r.get("summary")?,
+            upload: Upload::read(r.get("upload")?),
         })
     }
 }
@@ -212,6 +257,9 @@ impl Db {
         if !sql.column_exists(None, "sessions", "song_hash")? {
             sql.execute_batch(&format!("BEGIN; {BOARD} COMMIT;"))?;
         }
+        if !sql.column_exists(None, "sessions", "upload")? {
+            sql.execute_batch(&format!("BEGIN; {ONLINE} COMMIT;"))?;
+        }
         Ok(Self { sql })
     }
 
@@ -261,6 +309,81 @@ impl Db {
         if self.last_user()?.is_none() {
             self.set_last_user(None)?;
         }
+        Ok(())
+    }
+
+    // ---------------------------------------------------------------- ranking online
+
+    /// Liga o cantor a uma conta (`None` desliga). Uma conta fica ligada a um só cantor: quem a tinha a perde.
+    pub fn link_account(&self, user: i64, account: Option<&Account>) -> Result<()> {
+        let tx = self.sql.unchecked_transaction()?;
+        if let Some(a) = account {
+            tx.execute(
+                "UPDATE users SET account = NULL, account_name = NULL WHERE account = ?1",
+                [&a.id],
+            )?;
+        }
+        let n = tx.execute(
+            "UPDATE users SET account = ?2, account_name = ?3 WHERE id = ?1",
+            params![user, account.map(|a| &a.id), account.map(|a| &a.username)],
+        )?;
+        if n == 0 {
+            return Err(StoreError::NotFound);
+        }
+        // O que esperava na fila de quem saiu da conta não vai mais.
+        tx.execute(
+            "UPDATE sessions SET upload = NULL WHERE upload = 'pending' AND user_id NOT IN \
+             (SELECT id FROM users WHERE account IS NOT NULL)",
+            [],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn account(&self, user: Option<i64>) -> Result<Option<Account>> {
+        let found = self
+            .sql
+            .query_row(
+                "SELECT account, account_name FROM users WHERE id = ?1 AND account IS NOT NULL",
+                [user],
+                |r| {
+                    Ok(Account {
+                        id: r.get(0)?,
+                        username: r.get::<_, Option<String>>(1)?.unwrap_or_default(),
+                    })
+                },
+            )
+            .optional()?;
+        Ok(found)
+    }
+
+    /// O cantor ligado à conta, se houver.
+    pub fn user_of_account(&self, account: &str) -> Result<Option<User>> {
+        Ok(self
+            .sql
+            .query_row(
+                "SELECT id, name, active FROM users WHERE account = ?1",
+                [account],
+                read_user,
+            )
+            .optional()?)
+    }
+
+    /// Sessões esperando envio da conta, da mais antiga para a mais nova.
+    pub fn pending_uploads(&self, account: &str) -> Result<Vec<Session>> {
+        let mut q = self.sql.prepare(
+            "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
+             WHERE s.upload = 'pending' AND u.account = ?1 ORDER BY s.started_at, s.id",
+        )?;
+        let rows = q.query_map([account], Session::read)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn set_upload(&self, session: i64, state: Upload, note: Option<&str>) -> Result<()> {
+        self.sql.execute(
+            "UPDATE sessions SET upload = ?2, upload_note = ?3 WHERE id = ?1",
+            params![session, state.code(), note],
+        )?;
         Ok(())
     }
 
@@ -332,9 +455,9 @@ impl Db {
         self.sql.execute(
             "INSERT INTO sessions (user_id, song_txt, artist, title, started_at, finished_at, \
              score_pct, score, ranked, completed, seeks, recording_flac, recording_json, \
-             karaoke_version, precision, coverage, calc, transpose, song_hash, summary) \
+             karaoke_version, precision, coverage, calc, transpose, song_hash, summary, upload) \
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, \
-             ?19, ?20)",
+             ?19, ?20, ?21)",
             params![
                 s.user_id,
                 song_key(Path::new(&s.song_txt))?,
@@ -356,6 +479,7 @@ impl Db {
                 s.transpose.clamp(-6, 6),
                 s.song_hash,
                 s.summary,
+                s.upload.map(Upload::code),
             ],
         )?;
         Ok(self.sql.last_insert_rowid())
@@ -615,6 +739,46 @@ mod tests {
         assert_eq!((leaders.len(), leaders[&hash].score), (2, 6000));
         let all = db.history(Some(b.id), None).unwrap();
         assert_eq!(all[0].summary.as_deref(), Some("{}"));
+    }
+
+    #[test]
+    fn a_singer_linked_to_an_account_queues_sessions() {
+        let db = db();
+        let (a, b) = (db.add_user("A").unwrap(), db.add_user("B").unwrap());
+        let bia = Account {
+            id: "u-1".into(),
+            username: "Bia".into(),
+        };
+        db.link_account(a.id, Some(&bia)).unwrap();
+        assert_eq!(db.account(Some(a.id)).unwrap(), Some(bia.clone()));
+        assert_eq!(db.account(None).unwrap(), None);
+        let mut s = session(&a, "x/T.txt", "2026-12-01T10:00:00", 5000);
+        s.upload = Some(Upload::Pending);
+        let first = db.add_session(&s).unwrap();
+        s.started_at = "2026-12-02T10:00:00".into();
+        let second = db.add_session(&s).unwrap();
+        let ids = |db: &Db| -> Vec<i64> {
+            let all = db.pending_uploads("u-1").unwrap();
+            all.into_iter().map(|s| s.id).collect()
+        };
+        assert_eq!(ids(&db), [first, second]);
+        db.set_upload(first, Upload::Sent, Some("17")).unwrap();
+        assert_eq!(ids(&db), [second]);
+        assert_eq!(
+            db.history(None, None).unwrap()[1].upload,
+            Some(Upload::Sent)
+        );
+        // A conta passa para B: a fila de A deixa de ir.
+        db.link_account(b.id, Some(&bia)).unwrap();
+        assert_eq!(db.account(Some(a.id)).unwrap(), None);
+        assert_eq!(db.user_of_account("u-1").unwrap().unwrap().id, b.id);
+        assert!(ids(&db).is_empty());
+        db.link_account(b.id, None).unwrap();
+        assert_eq!(db.user_of_account("u-1").unwrap(), None);
+        assert!(matches!(
+            db.link_account(99, None),
+            Err(StoreError::NotFound)
+        ));
     }
 
     #[test]

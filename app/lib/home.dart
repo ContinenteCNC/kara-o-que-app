@@ -4,6 +4,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'online.dart';
 import 'rows.dart';
 import 'screens/before.dart';
 import 'screens/library.dart';
@@ -290,6 +291,8 @@ class _HomeState extends State<Home> {
     open.saved = true;
     try {
       final removed = await open.stage!.save(ranked: ranked);
+      // Se o cantor tem conta, a nota entrou na fila: tenta enviar já.
+      unawaited(Online.instance.flush());
       if (removed > 0 && mounted) {
         _tell(tr.removedOld('$removed'));
       }

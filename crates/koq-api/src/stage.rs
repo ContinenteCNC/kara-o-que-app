@@ -20,7 +20,7 @@ use koq_core::score::Scorer;
 use koq_core::summary::Summary;
 use koq_core::ultrastar::{Kind, Song, SongError};
 use koq_media::tone;
-use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session, SongRef};
+use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session, SongRef, Upload};
 use koq_store::recordings::{self, Meta, Sung};
 use koq_store::songs::Files;
 use std::ops::Range;
@@ -1098,6 +1098,11 @@ impl Thread {
         }
         // A nota é guardada mesmo que a gravação falhe.
         let d = data()?;
+        // Vai para o ranking online se o cantor tem conta e a sessão vale recorde.
+        let counts = completed && ranked && jumps == 0 && summary.coverage >= PRACTICE_COVERAGE;
+        if counts && summary.check(&o.song).is_ok() && d.db.account(o.singer)?.is_some() {
+            session.upload = Some(Upload::Pending);
+        }
         d.db.add_session(&session)?;
         d.db.set_last_user(o.singer)?;
         result

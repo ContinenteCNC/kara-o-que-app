@@ -198,3 +198,11 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   (`check_summary`) e guarda a música (`songs.chart`) no primeiro envio, depois de conferir o SHA-256. Leitura pública
   só por `top(hash)` (nome de usuária, nota, tom, data). Perfil nasce de um gatilho em auth.users com o `username`
   dos metadados do cadastro. Apagar o usuário apaga perfil e notas (cascade).
+- Login e fila (etapa 4): pacote `supabase` (Dart puro), NÃO o `supabase_flutter`, que traz plugins (exigiriam o Modo
+  Desenvolvedor no Windows). `app/lib/online.dart` (conta, `flush`, `top`) e `screens/online.dart` (categoria de
+  Configurações). Login guardado em `<dados>/conta-online.json` pelo Rust (`saved_login`/`save_login`). Endereço e chave
+  publicável no `online.dart` (públicos; trocam com `--dart-define=KOQ_SUPABASE_URL=...`).
+- Banco local: `users.account`/`account_name` (uma conta = um cantor) e `sessions.upload` (`pending`, `sent`, `refused`) +
+  `upload_note` (id no servidor ou o `hint` da recusa). Entra na fila só sessão completa, no placar, sem pulos, com 80% ou
+  mais e que passa em `Summary::check`, de cantor com conta. Sem rede ou com limite de envios, a fila espera; recusa do
+  servidor tira da fila. Notas de antes de ligar a conta não são enviadas.

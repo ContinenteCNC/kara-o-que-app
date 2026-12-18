@@ -1472,4 +1472,118 @@ class TextsRu extends Texts {
 
   @override
   String get dontRemind => 'Больше не напоминать';
+
+  @override
+  String get catOnline => 'Онлайн-рейтинг';
+
+  @override
+  String get onlineIntro =>
+      'Необязательно. С учётной записью баллы одного певца с этого компьютера попадают и в онлайн-рейтинг. Там видно только имя пользователя, никогда не почту. Без учётной записи всё работает как раньше.';
+
+  @override
+  String get onlineSignIn => 'Войти';
+
+  @override
+  String get onlineSignInHint => 'У меня уже есть учётная запись';
+
+  @override
+  String get onlineSignUp => 'Создать учётную запись';
+
+  @override
+  String get onlineSignUpHint => 'Почта, пароль и публичное имя пользователя';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Учётная запись: $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Выйти';
+
+  @override
+  String get onlineSinger => 'Певец этой учётной записи';
+
+  @override
+  String get onlineSingerHint =>
+      'Его баллы, идущие в рекорды, попадают в онлайн-рейтинг';
+
+  @override
+  String get onlineNobody => 'Никто';
+
+  @override
+  String get onlineQueue => 'Очередь отправки';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n результатов ждут отправки',
+      few: '$n результата ждут отправки',
+      one: '1 результат ждёт отправки',
+      zero: 'Ничего не ждёт',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Отправить сейчас';
+
+  @override
+  String get onlineEmail => 'Почта';
+
+  @override
+  String get onlineEmailHint =>
+      'Только для входа и восстановления пароля; в рейтинге не видна';
+
+  @override
+  String get onlinePassword => 'Пароль';
+
+  @override
+  String get onlinePasswordHint => 'Не меньше 8 символов';
+
+  @override
+  String get onlineUsername => 'Имя пользователя';
+
+  @override
+  String get onlineUsernameRule =>
+      'От 3 до 20 латинских букв, цифр, _ . или -; видно в рейтинге';
+
+  @override
+  String get onlineCheckEmail =>
+      'Учётная запись создана. Откройте письмо с подтверждением и войдите здесь.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Вы вошли как $name.';
+  }
+
+  @override
+  String get onlineOffline => 'Нет связи с рейтингом. Попробуйте позже.';
+
+  @override
+  String get onlineWrongLogin => 'Неверная почта или пароль.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'Почта ещё не подтверждена: откройте полученное письмо.';
+
+  @override
+  String get onlineUsernameTaken => 'Такое имя пользователя уже занято.';
+
+  @override
+  String get onlineWeakPassword => 'Слабый пароль: не меньше 8 символов.';
+
+  @override
+  String get onlineEmailTaken => 'Учётная запись с этой почтой уже есть.';
+
+  @override
+  String get onlineBadEmail => 'Эта почта выглядит неверной.';
+
+  @override
+  String get onlineTooMany =>
+      'Слишком много попыток. Подождите несколько минут.';
+
+  @override
+  String get onlineOther => 'Рейтинг сейчас не принял. Попробуйте позже.';
 }

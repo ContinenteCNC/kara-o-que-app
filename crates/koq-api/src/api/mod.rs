@@ -1,5 +1,6 @@
 pub mod app;
 pub mod library;
+pub mod online;
 pub mod prepare;
 pub mod recordings;
 pub mod scores;
