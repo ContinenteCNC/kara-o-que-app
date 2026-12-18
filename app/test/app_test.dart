@@ -415,6 +415,7 @@ class _Stage extends Fake implements Stage {
   int jumps = 0;
   bool lost = false;
   int rememberedTone = 0;
+  bool monitor = false;
 
   @override
   Future<bool> toneReady({required int tone}) async => tone == 0;
@@ -452,7 +453,7 @@ class _Stage extends Fake implements Stage {
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
     showNeedle: true,
-    monitor: false,
+    monitor: monitor,
     monitorDb: 0,
     gateDb: -50,
     threshold: .15,
@@ -945,5 +946,28 @@ void main() {
     );
     expect((clock(222.9), clock(double.nan)), ('3:42', '0:00'));
     expect((Avatar.initials('bruno'), Avatar.initials('Tio Zé')), ('BR', 'TZ'));
+  });
+
+  testWidgets('com o retorno ligado, o Cantar inteiro recebe o clique', (
+    tester,
+  ) async {
+    rust.stage.monitor = true;
+    tester.view
+      ..physicalSize = const Size(1100, 620)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const KaraOQueApp());
+    await tester.pumpAndSettle();
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(tester.takeException(), isNull);
+    final button = find.ancestor(
+      of: find.text('Cantar').last,
+      matching: find.byType(InkWell),
+    );
+    final r = tester.getRect(button.first);
+    await tester.tapAt(Offset(r.center.dx, r.bottom - 2));
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(rust.stage.done, contains('sing false'));
   });
 }

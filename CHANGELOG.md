@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.9.2 (2026-12-18)
+
+- Corrige: com "Ouvir minha voz na caixa" ligado, o clique no Cantar às vezes não pegava. A linha do volume do retorno
+  deixava a tela Antes de cantar mais alta que a janela, e a metade de baixo do botão ficava fora da área que recebe
+  cliques. Agora as opções rolam quando não cabem e os botões ficam sempre inteiros embaixo.
+- A tela Antes de cantar mostra o retorno como está salvo também quando a música já estava aberta.
+
 ## 0.9.1 (2026-12-18)
 
 - Corrige: a tela Antes de cantar ficava parada em "Abrindo a música". A 0.9.0 lia a opção do retorno ao vivo

@@ -51,8 +51,12 @@ class _BeforeScreenState extends State<BeforeScreen> {
   @override
   void didUpdateWidget(BeforeScreen old) {
     super.didUpdateWidget(old);
+    _opened();
+  }
+
+  /// A música acabou de abrir (ou já estava aberta ao mostrar a tela): tom lembrado e retorno.
+  void _opened() {
     final open = widget.open;
-    // A música acabou de abrir no tom lembrado.
     if (open.view != null && !_asked) {
       _asked = true;
       _monitor = open.view!.monitor;
@@ -82,6 +86,7 @@ class _BeforeScreenState extends State<BeforeScreen> {
   @override
   void initState() {
     super.initState();
+    _opened();
     _timer = Timer.periodic(const Duration(milliseconds: 100), (_) {
       final stage = widget.open.stage;
       if (stage == null) return;
@@ -260,127 +265,149 @@ class _BeforeScreenState extends State<BeforeScreen> {
     }
     if (open.preparing) return _preparing();
     final delete = view.recordingsToDelete;
+    // As opções rolam quando não cabem; os botões ficam sempre inteiros embaixo. Sem isso, a
+    // metade de baixo do Cantar saía da área que recebe cliques (0.9.0, com o retorno ligado).
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(tr.step3, style: sora(22, FontWeight.w700)),
-        const SizedBox(height: 24),
-        // Enter canta de qualquer campo; nos botões, aciona o botão.
-        CallbackShortcuts(
-          bindings: {
-            const SingleActivator(
-              LogicalKeyboardKey.enter,
-              includeRepeats: false,
-            ): widget.onSing,
-          },
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: Palco.veil(.03),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 2,
-                        children: [
-                          Mnemonic(
-                            tr.recordMyVoice,
-                            letter: 'G',
-                            style: inter(14, weight: FontWeight.w600),
-                          ),
-                          Text(
-                            open.record && delete > 0
-                                ? tr.recordLimit(
-                                    points(view.recordingsMaxMb.round()),
-                                    '$delete',
-                                  )
-                                : tr.recordHint,
-                            style: inter(
-                              12,
-                              color: open.record && delete > 0
-                                  ? Palco.amber
-                                  : Palco.secondary,
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tr.step3, style: sora(22, FontWeight.w700)),
+                const SizedBox(height: 24),
+                // Enter canta de qualquer campo; nos botões, aciona o botão.
+                CallbackShortcuts(
+                  bindings: {
+                    const SingleActivator(
+                      LogicalKeyboardKey.enter,
+                      includeRepeats: false,
+                    ): widget.onSing,
+                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Palco.veil(.03),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 2,
+                                children: [
+                                  Mnemonic(
+                                    tr.recordMyVoice,
+                                    letter: 'G',
+                                    style: inter(14, weight: FontWeight.w600),
+                                  ),
+                                  Text(
+                                    open.record && delete > 0
+                                        ? tr.recordLimit(
+                                            points(
+                                              view.recordingsMaxMb.round(),
+                                            ),
+                                            '$delete',
+                                          )
+                                        : tr.recordHint,
+                                    style: inter(
+                                      12,
+                                      color: open.record && delete > 0
+                                          ? Palco.amber
+                                          : Palco.secondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                            Switch(
+                              value: open.record,
+                              activeTrackColor: Palco.coral,
+                              onChanged: (_) => _toggleRecord(),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    Switch(
-                      value: open.record,
-                      activeTrackColor: Palco.coral,
-                      onChanged: (_) => _toggleRecord(),
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      _monitorRow(),
+                      const SizedBox(height: 8),
+                      ChoiceRow<int>(
+                        tr.tone,
+                        hint: !view.canChangeTone
+                            ? tr.toneNoTool
+                            : (_toneReady ? tr.toneHint : tr.toneSlow),
+                        hintColor: view.canChangeTone && !_toneReady
+                            ? Palco.amber
+                            : null,
+                        options: [
+                          for (
+                            var n = view.canChangeTone ? -6 : 0;
+                            n <= (view.canChangeTone ? 6 : 0);
+                            n++
+                          )
+                            (
+                              n,
+                              n == 0
+                                  ? tr.toneOriginal
+                                  : n.abs() == 1
+                                  ? tr.toneValueOne(signed(n))
+                                  : tr.toneValue(signed(n)),
+                            ),
+                        ],
+                        value: open.tone,
+                        onEnter: widget.onSing,
+                        onChanged: _setTone,
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        'VOLUMES',
+                        style: inter(
+                          12,
+                          weight: FontWeight.w600,
+                          color: Palco.secondary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      _volume(
+                        tr.music,
+                        null,
+                        open.music,
+                        (v) => open.music = v,
+                      ),
+                      _volume(
+                        tr.originalVoice,
+                        view.hasVocal ? tr.guideHint : tr.noVocal,
+                        open.vocal,
+                        view.hasVocal ? (v) => open.vocal = v : null,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              _monitorRow(),
-              const SizedBox(height: 8),
-              ChoiceRow<int>(
-                tr.tone,
-                hint: !view.canChangeTone
-                    ? tr.toneNoTool
-                    : (_toneReady ? tr.toneHint : tr.toneSlow),
-                hintColor: view.canChangeTone && !_toneReady
-                    ? Palco.amber
-                    : null,
-                options: [
-                  for (
-                    var n = view.canChangeTone ? -6 : 0;
-                    n <= (view.canChangeTone ? 6 : 0);
-                    n++
-                  )
-                    (
-                      n,
-                      n == 0
-                          ? tr.toneOriginal
-                          : n.abs() == 1
-                          ? tr.toneValueOne(signed(n))
-                          : tr.toneValue(signed(n)),
-                    ),
+                const SizedBox(height: 20),
+                _device(
+                  Icons.mic_none_rounded,
+                  view.microphone,
+                  LevelBars(_levelDb),
+                ),
+                const SizedBox(height: 8),
+                _device(Icons.headphones_rounded, view.output, null),
+                if (view.fallback) ...[
+                  const SizedBox(height: 8),
+                  Text(tr.deviceFallback, style: inter(13, color: Palco.amber)),
                 ],
-                value: open.tone,
-                onEnter: widget.onSing,
-                onChanged: _setTone,
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'VOLUMES',
-                style: inter(
-                  12,
-                  weight: FontWeight.w600,
-                  color: Palco.secondary,
-                ),
-              ),
-              const SizedBox(height: 8),
-              _volume(tr.music, null, open.music, (v) => open.music = v),
-              _volume(
-                tr.originalVoice,
-                view.hasVocal ? tr.guideHint : tr.noVocal,
-                open.vocal,
-                view.hasVocal ? (v) => open.vocal = v : null,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 20),
-        _device(Icons.mic_none_rounded, view.microphone, LevelBars(_levelDb)),
-        const SizedBox(height: 8),
-        _device(Icons.headphones_rounded, view.output, null),
-        if (view.fallback) ...[
-          const SizedBox(height: 8),
-          Text(tr.deviceFallback, style: inter(13, color: Palco.amber)),
-        ],
-        const Spacer(),
+        const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
           spacing: 12,
