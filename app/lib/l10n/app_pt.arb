@@ -127,8 +127,6 @@
   "errNameDo": "Digite um nome para o cantor.",
   "errNewer": "Seus dados são de uma versão mais nova",
   "errNewerDo": "Atualize o Kara-o-que? para abrir.",
-  "errNoOld": "Não achei os dados do Karaokê 1.x",
-  "errNoOldDo": "O programa antigo não deixou dados neste computador.",
   "errStorage": "Não consegui guardar ou ler os dados",
   "errStorageDo": "Confira o espaço livre no disco. ({detail})",
   "@errStorageDo": {
@@ -367,17 +365,6 @@
   "leave": "Sair",
   "saveAndLeave": "Salvar e sair",
   "restart": "Recomeçar",
-  "imported": "Pronto: {singers} cantores e {sessions} sessões.",
-  "@imported": {
-    "placeholders": {
-      "singers": {
-        "type": "String"
-      },
-      "sessions": {
-        "type": "String"
-      }
-    }
-  },
   "whoSings": "Quem vai cantar?",
   "whoSingsHint": "Escolha um cantor. Notas e gravações ficam guardadas por cantor.",
   "toSing": "Para cantar {title}, de {artist}.",
@@ -392,10 +379,6 @@
     }
   },
   "chooseSong": "Escolher música",
-  "haveOld": "Você já usa o Karaokê neste computador",
-  "haveOldDetail": "Trago uma cópia dos cantores, notas e configurações. O programa atual continua como está.",
-  "importing": "Trazendo…",
-  "importMine": "Trazer meus dados",
   "sessions": "{n, plural, =0{Nunca cantou} =1{1 sessão} other{{n} sessões}}",
   "@sessions": {
     "placeholders": {

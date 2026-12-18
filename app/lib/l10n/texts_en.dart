@@ -298,12 +298,6 @@ class TextsEn extends Texts {
   String get errNewerDo => 'Update Kara-o-que? to open it.';
 
   @override
-  String get errNoOld => 'Could not find data from Karaokê 1.x';
-
-  @override
-  String get errNoOldDo => 'The old program left no data on this computer.';
-
-  @override
   String get errStorage => 'Could not save or read the data';
 
   @override
@@ -685,11 +679,6 @@ class TextsEn extends Texts {
   String get restart => 'Restart';
 
   @override
-  String imported(String singers, String sessions) {
-    return 'Done: $singers singers and $sessions sessions.';
-  }
-
-  @override
   String get whoSings => 'Who is singing?';
 
   @override
@@ -703,19 +692,6 @@ class TextsEn extends Texts {
 
   @override
   String get chooseSong => 'Choose a song';
-
-  @override
-  String get haveOld => 'You already use Karaokê on this computer';
-
-  @override
-  String get haveOldDetail =>
-      'I can bring a copy of the singers, scores and settings. The current program stays as it is.';
-
-  @override
-  String get importing => 'Importing…';
-
-  @override
-  String get importMine => 'Import my data';
 
   @override
   String sessions(int n) {

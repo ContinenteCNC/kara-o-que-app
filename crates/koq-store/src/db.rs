@@ -411,33 +411,6 @@ impl Db {
     }
 }
 
-/// Deixa um banco do 1.x, de qualquer versão, com as colunas atuais. Só numa CÓPIA.
-pub(crate) fn upgrade_old(sql: &Connection) -> Result<()> {
-    sql.execute_batch(SCHEMA)?;
-    let columns: HashSet<String> = sql
-        .prepare("SELECT name FROM pragma_table_info('sessions')")?
-        .query_map([], |r| r.get(0))?
-        .collect::<rusqlite::Result<_>>()?;
-    for (name, kind) in [
-        ("score", "INTEGER"),
-        ("ranked", "INTEGER NOT NULL DEFAULT 1"),
-        ("precision", "REAL"),
-        ("coverage", "REAL"),
-        ("calc", "INTEGER"),
-        ("transpose", "INTEGER NOT NULL DEFAULT 0"),
-    ] {
-        if !columns.contains(name) {
-            sql.execute_batch(&format!("ALTER TABLE sessions ADD COLUMN {name} {kind}"))?;
-        }
-    }
-    sql.execute_batch(
-        "UPDATE sessions SET score = CAST(ROUND(score_pct * 100) AS INTEGER) \
-         WHERE score IS NULL AND score_pct IS NOT NULL; \
-         UPDATE sessions SET calc = 1 WHERE calc IS NULL;",
-    )?;
-    Ok(())
-}
-
 fn read_user(r: &Row) -> rusqlite::Result<User> {
     Ok(User {
         id: r.get(0)?,

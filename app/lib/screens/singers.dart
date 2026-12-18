@@ -28,7 +28,6 @@ class _SingersScreenState extends State<SingersScreen> {
   Singers? _data;
   Object? _error;
   int? _selected;
-  bool _importing = false;
 
   @override
   void initState() {
@@ -62,21 +61,6 @@ class _SingersScreenState extends State<SingersScreen> {
       builder: (_) => const _NewSinger(),
     );
     if (id != null) await _load(select: id);
-  }
-
-  Future<void> _import() async {
-    setState(() => _importing = true);
-    String message;
-    try {
-      final n = await importOld();
-      message = tr.imported('${n.singers}', '${n.sessions}');
-    } catch (e) {
-      message = problemText(e).$1;
-    }
-    if (!mounted) return;
-    tell(context, message);
-    setState(() => _importing = false);
-    await _load();
   }
 
   @override
@@ -114,10 +98,6 @@ class _SingersScreenState extends State<SingersScreen> {
               style: inter(15, color: Palco.secondary),
             ),
             const SizedBox(height: 22),
-            if (data.all.isEmpty && data.canImport) ...[
-              _importPanel(),
-              const SizedBox(height: 18),
-            ],
             Expanded(
               child: GridView(
                 // Espaço para o contorno de foco.
@@ -147,29 +127,6 @@ class _SingersScreenState extends State<SingersScreen> {
       ),
     );
   }
-
-  Widget _importPanel() => Panel(
-    child: Row(
-      spacing: 20,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 4,
-            children: [
-              Text(tr.haveOld, style: sora(17, FontWeight.w700)),
-              Text(tr.haveOldDetail, style: inter(14, color: Palco.secondary)),
-            ],
-          ),
-        ),
-        StageButton(
-          _importing ? tr.importing : tr.importMine,
-          primary: true,
-          onPressed: _importing ? null : _import,
-        ),
-      ],
-    ),
-  );
 
   Widget _card(Singer s) {
     final sessions = tr.sessions(s.sessions);

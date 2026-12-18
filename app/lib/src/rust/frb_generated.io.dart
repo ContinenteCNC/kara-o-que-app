@@ -157,9 +157,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 dco_decode_i_64(dynamic raw);
 
   @protected
-  Imported dco_decode_imported(dynamic raw);
-
-  @protected
   Inbox dco_decode_inbox(dynamic raw);
 
   @protected
@@ -459,9 +456,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
-
-  @protected
-  Imported sse_decode_imported(SseDeserializer deserializer);
 
   @protected
   Inbox sse_decode_inbox(SseDeserializer deserializer);
@@ -796,9 +790,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_imported(Imported self, SseSerializer serializer);
 
   @protected
   void sse_encode_inbox(Inbox self, SseSerializer serializer);

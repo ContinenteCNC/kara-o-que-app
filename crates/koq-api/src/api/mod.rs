@@ -19,7 +19,6 @@ pub enum Problem {
     MusicUnreadable,
     EmptyName,
     NewerDatabase,
-    NothingToImport,
     Storage,
     /// Sem o UVR, que traz o programa que muda o tom.
     ToneToolMissing,

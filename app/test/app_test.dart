@@ -231,7 +231,7 @@ class _Rust extends Fake implements RustLibApi {
 
   @override
   Future<Singers> crateApiLibrarySingers() async =>
-      Singers(all: all, last: all.firstOrNull?.id, canImport: true);
+      Singers(all: all, last: all.firstOrNull?.id);
 
   @override
   Future<int> crateApiLibraryAddSinger({required String name}) async {
@@ -924,7 +924,7 @@ void main() {
   testWidgets('cadastrar um cantor já o escolhe', (tester) async {
     rust.all = [];
     await start(tester);
-    expect(find.text('Trazer meus dados'), findsOneWidget);
+    expect(find.text('Trazer meus dados'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.enterText(find.byType(TextField), 'Lu');
     await tester.testTextInput.receiveAction(TextInputAction.done);

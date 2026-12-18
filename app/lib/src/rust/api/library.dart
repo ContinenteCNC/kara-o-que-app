@@ -14,32 +14,11 @@ Future<Singers> singers() => RustLib.instance.api.crateApiLibrarySingers();
 Future<PlatformInt64> addSinger({required String name}) =>
     RustLib.instance.api.crateApiLibraryAddSinger(name: name);
 
-/// Copia os dados do Karaokê 1.x. Pode repetir: só entra o que é novo.
-Future<Imported> importOld() => RustLib.instance.api.crateApiLibraryImportOld();
-
 Future<Library> listSongs() => RustLib.instance.api.crateApiLibraryListSongs();
 
 /// Sem acentos nem maiúsculas.
 String fold({required String text}) =>
     RustLib.instance.api.crateApiLibraryFold(text: text);
-
-class Imported {
-  final int singers;
-  final int sessions;
-
-  const Imported({required this.singers, required this.sessions});
-
-  @override
-  int get hashCode => singers.hashCode ^ sessions.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is Imported &&
-          runtimeType == other.runtimeType &&
-          singers == other.singers &&
-          sessions == other.sessions;
-}
 
 class Library {
   final List<SongCard> songs;
@@ -91,13 +70,10 @@ class Singers {
   final List<Singer> all;
   final PlatformInt64? last;
 
-  /// Há dados do Karaokê 1.x neste computador para trazer.
-  final bool canImport;
-
-  const Singers({required this.all, this.last, required this.canImport});
+  const Singers({required this.all, this.last});
 
   @override
-  int get hashCode => all.hashCode ^ last.hashCode ^ canImport.hashCode;
+  int get hashCode => all.hashCode ^ last.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -105,8 +81,7 @@ class Singers {
       other is Singers &&
           runtimeType == other.runtimeType &&
           all == other.all &&
-          last == other.last &&
-          canImport == other.canImport;
+          last == other.last;
 }
 
 enum Situation {

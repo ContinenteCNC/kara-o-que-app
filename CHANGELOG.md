@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.8.11 (2026-12-18)
+
+- Sai a importação dos dados do Karaokê 1.x (botão em Cantores, `koq import` e o código), a pedido do Bruno: ele já
+  trouxe os dados no PC. As gravações antigas continuam abrindo de onde estão.
+
 ## 0.8.10 (2026-12-18)
 
 - Ponteiro de afinação de -1 a +1 semitom (era ±0,5), a pedido do Bruno: verde dentro da caixa (±0,5, onde a nota conta),

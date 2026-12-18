@@ -27,7 +27,6 @@ const USAGE: &str = "uso: koq COMANDO [opções]
   fx ARQ --wav SAIDA [--gain DB] [--reverb N] [--room sala|palco|igreja] [--comp N]
         [--low N] [--mid N] [--high N] [--no-low-cut]
                                  voz com efeitos
-  import [--from PASTA]          copia os dados do Karaokê 1.x (pode repetir)
   history [TXT] [--user NOME]    sessões cantadas
   top TXT                        recordes de uma música
   recordings [--user NOME]       gravações, inclusive as do 1.x
@@ -91,7 +90,6 @@ fn run() -> Result<(), String> {
             "high",
             "no-low-cut",
         ])?),
-        "import" => data::import(&args(&["from", "data"])?),
         "history" => data::history(&args(&["user", "data"])?),
         "top" => data::top(&args(&["data"])?),
         "recordings" => data::list(&args(&["user", "data"])?),

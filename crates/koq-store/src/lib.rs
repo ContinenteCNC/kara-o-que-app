@@ -1,8 +1,7 @@
-//! Dados do usuário: banco SQLite, `config.json`, gravações e importação do Karaokê 1.x.
+//! Dados do usuário: banco SQLite, `config.json` e gravações.
 
 pub mod config;
 pub mod db;
-pub mod import;
 pub mod recordings;
 pub mod songs;
 
@@ -44,11 +43,6 @@ impl From<serde_json::Error> for StoreError {
 /// No celular quem diz a pasta é o sistema.
 pub fn data_dir() -> PathBuf {
     folder("KOQ_DATA", "Kara-o-que")
-}
-
-/// Pasta de dados do Karaokê 1.x, pelas regras dele.
-pub fn old_data_dir() -> PathBuf {
-    folder("KARAOKE_DATA", "Karaoke")
 }
 
 fn folder(variable: &str, name: &str) -> PathBuf {

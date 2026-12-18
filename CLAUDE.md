@@ -9,7 +9,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 ## Estrutura
 - `crates/koq-core`: UltraStar, YIN, pontuação, efeitos de voz. Só números entram e saem.
 - `crates/koq-audio`: motor de áudio, gravação, latência. `koq-media`: decodificação, LUFS, tom.
-- `crates/koq-store`: SQLite, config.json, importação do 1.x. `koq-prep`: baixar e separar músicas.
+- `crates/koq-store`: SQLite, config.json, gravações. `koq-prep`: baixar e separar músicas.
 - `crates/koq-platform`: o que muda por sistema, atrás de traits; só de PC = feature `desktop`.
 - `crates/koq-api`: única crate que o Flutter enxerga (flutter_rust_bridge 2.13.0).
 - `crates/koq-cli`: comando `koq`, para medir em hardware sem interface.
@@ -73,19 +73,15 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   para ser liberado fora.
 
 ## Dados: decisões e medidas (2026-12-17)
-- `python scripts/compare_data.py ../karaoke-project` (antes, `cargo build --release -p koq-cli`): rodar ao mexer no
-  koq-store. Trabalha numa cópia. Na 0.4.0: 32 sessões, recordes de 7 músicas e 24 gravações iguais nos dois sentidos.
 - Pasta de dados `%APPDATA%\Kara-o-que` (`KOQ_DATA` troca; testes DEVEM usar, ou `--data`). A do 1.x é só lida.
-- Repetir a importação: entra só o que é novo; valor já existente aqui (configuração, tom, volume) não é trocado.
 - Gravações do 1.x ficam onde estão (`recordings.old_dirs` no config.json), sem copiar (disco C quase cheio). As
   novas vão para `recordings.dir` (padrão: pasta de dados), e o limite de espaço só vale para elas.
-- `latency` do 1.x não é importada (outro motor). `mic.delay_ms` é: conferir na etapa 4 se ainda serve.
 - FLAC das gravações: no máximo 48 kHz. O flacenc 0.5.1 declara o último bloco como o menor do arquivo, e o symphonia
   0.6.1 não abre; `flac.rs` corrige o cabeçalho.
 - No JSON, o nosso `segments` soma a latência informada, como o 1.x: no FLAC a voz está `latency_applied_samples` antes.
 
 ## Comandos
-- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`, `song`, `curve`, `score`, `fx`, `import`, `history`, `top`,
+- `cargo run --release -p koq-cli -- devices` (e `latency`, `stress`, `play`, `decode`, `sim`, `song`, `curve`, `score`, `fx`, `history`, `top`,
   `recordings`, `record`, `resave`)
 - `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo fmt --all`
 - Depois de mudar `crates/koq-api/src/api`: `flutter_rust_bridge_codegen generate` em `app/`.
@@ -153,7 +149,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   músicas já leva ao site do UVR.
 - Runtime do Visual C++ (msvcp140, vcruntime140, vcruntime140_1) instalado ao lado do .exe pelo CMake
   (InstallRequiredSystemLibraries); o build.ps1 confere.
-- Importar do 1.x (DECIDIDO pelo Bruno 2026-12-18): só ele usou o Python (PC e notebook). NÃO vai no instalador; no
-  notebook ele usa o botão de Cantores uma vez, e depois a função sai do programa (botão, textos e koq-store/import.rs).
+- Importação do 1.x REMOVIDA na 0.8.11 (DECIDIDO pelo Bruno 2026-12-18): só ele usou o Python e já importou no PC; no
+  notebook ele só copia as músicas e aceita perder o histórico. As gravações antigas continuam abrindo
+  (`recordings.old_dirs`).
 - Tolerância de acerto ±0,5 desde a 0.8.4 (pedido do Bruno, em teste; era ±0,75, valor sem origem registrada). Medido
   nas 4 Miss You Love inteiras: ±0,5 dá ~17% menos nota que ±0,75, e ±1,0 ~10% mais. Placares antigos são de ±0,75.
