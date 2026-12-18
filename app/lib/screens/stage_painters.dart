@@ -6,13 +6,13 @@ import 'package:material_ui/material_ui.dart';
 import '../src/rust/api/stage.dart';
 import '../theme.dart';
 
-/// Notas em caixas e a voz do cantor como curva contínua. Cores, escala e janela de tempo iguais às
-/// do Karaokê 1.x (karaoke.py, desenho da tela de canto), a pedido do Bruno.
+/// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
   NotesPainter(this.song, this.frame, {this.original}) : super(repaint: frame) {
-    // Uma faixa por semitom, dois semitons de folga em cima e embaixo, como no 1.x.
-    _low = song.low - 2.5;
-    _high = song.high + 2.5;
+    // Poucas notas ficariam enormes: mostra pelo menos 16 semitons.
+    final extra = math.max(4.0, 16.0 - (song.high - song.low)) / 2;
+    _low = song.low - extra;
+    _high = song.high + extra;
   }
 
   final SongView song;
@@ -23,28 +23,17 @@ class NotesPainter extends CustomPainter {
   late final double _low;
   late final double _high;
 
-  /// Onde fica o "agora", em fração da largura (1.x: NOW_FRAC).
+  /// Onde fica o "agora", em fração da largura, e segundos de música à frente: os do Karaokê 1.x
+  /// (NOW_FRAC, VISIBLE_SECONDS), que dão menos caixas à frente e rolagem mais rápida.
   static const nowAt = .20;
-
-  /// Segundos de música depois do agora (1.x: VISIBLE_SECONDS) e antes dele, na mesma escala.
   static const after = 5.0;
+
+  /// Segundos antes do agora, na mesma escala.
   static const before = after * nowAt / (1 - nowAt);
 
   /// Falha maior que isto (s), ou salto maior que isto (semitons), separa a curva em pedaços.
   static const _gap = .1;
   static const _jump = 6.0;
-
-  // Cores do 1.x.
-  static const _natural = Color.fromARGB(255, 32, 35, 48);
-  static const _sharp = Color.fromARGB(255, 24, 26, 36);
-  static const _normal = Color.fromARGB(255, 70, 110, 220);
-  static const _golden = Color.fromARGB(255, 235, 185, 40);
-  static const _free = Color.fromARGB(255, 100, 100, 115);
-  static const _hit = Color.fromARGB(255, 90, 235, 130);
-  static const _voice = Color.fromARGB(255, 245, 245, 250);
-  static const _now = Color.fromARGB(255, 255, 90, 90);
-  static const _labelColor = Color.fromARGB(255, 110, 115, 135);
-  static const _sharps = {1, 3, 6, 8, 10};
 
   static const _names = [
     'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', //
@@ -56,18 +45,11 @@ class NotesPainter extends CustomPainter {
     return TextPainter(
       text: TextSpan(
         text: '${_names[midi % 12]}${midi ~/ 12 - 1}',
-        style: const TextStyle(fontSize: 13, color: _labelColor),
+        style: TextStyle(fontSize: 11, color: Palco.veil(.32)),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
   });
-
-  static Color _brighter(Color c) => Color.fromARGB(
-    255,
-    math.min(255, (c.r * 255).round() + 40),
-    math.min(255, (c.g * 255).round() + 40),
-    math.min(255, (c.b * 255).round() + 40),
-  );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -77,13 +59,20 @@ class NotesPainter extends CustomPainter {
     double x(double t) => size.width * (nowAt + (t - f.t) / (before + after));
     double y(double pitch) => (_high - pitch) * perSemitone;
 
-    // Faixas: semitons sustenidos mais escuros, como as teclas pretas.
+    final stripe = Paint()..color = Palco.veil(.018);
+    for (var p = _low.ceil(); p <= _high; p++) {
+      if (p.isEven) {
+        canvas.drawRect(
+          Rect.fromLTWH(0, y(p + .5), size.width, perSemitone),
+          stripe,
+        );
+      }
+    }
+
+    // Nome de cada semitom à esquerda, como no Karaokê 1.x (0 = C4).
     for (var p = _low.ceil(); p <= _high.floor(); p++) {
-      final color = _sharps.contains((p + 60) % 12) ? _sharp : _natural;
-      canvas.drawRect(
-        Rect.fromLTWH(0, y(p + .5), size.width, perSemitone + 1),
-        Paint()..color = color,
-      );
+      final label = _label(p);
+      label.paint(canvas, Offset(6, y(p.toDouble()) - label.height / 2));
     }
 
     final from = f.t - before - 1, to = f.t + after;
@@ -92,32 +81,37 @@ class NotesPainter extends CustomPainter {
     RRect box(double a, double b, int pitch, double inset) {
       final rect = Rect.fromLTRB(
         x(a),
-        y(pitch.toDouble()) - height / 2 + inset,
-        math.max(x(b), x(a) + 4),
-        y(pitch.toDouble()) + height / 2 - inset,
-      );
-      final radius = math.min(rect.height * .4, rect.width / 2);
+        y(pitch.toDouble()) - height / 2,
+        math.max(x(b), x(a) + 3),
+        y(pitch.toDouble()) + height / 2,
+      ).deflate(math.min(inset, (x(b) - x(a)) / 3));
+      final radius = math.min(12.6 - inset, rect.shortestSide / 2);
       return RRect.fromRectAndRadius(rect, Radius.circular(radius));
     }
 
     for (final n in song.notes) {
       if (n.end < from || n.start > to) continue;
-      final base = switch (n.kind) {
-        NoteKind.normal => _normal,
-        NoteKind.golden => _golden,
-        NoteKind.free => _free,
+      final (fill, stroke) = switch (n.kind) {
+        NoteKind.normal => (Palco.note, Palco.note),
+        NoteKind.golden => (Palco.amber, Palco.amber),
+        NoteKind.free => (Palco.note, Palco.note.withValues(alpha: .35)),
       };
-      final active = n.start <= f.t && f.t < n.end;
-      canvas.drawRRect(
-        box(n.start, n.end, n.pitch, 1),
-        Paint()..color = active ? _brighter(base) : base,
-      );
+      final shape = box(n.start, n.end, n.pitch, 0);
+      canvas
+        ..drawRRect(shape, Paint()..color = fill.withValues(alpha: .10))
+        ..drawRRect(
+          shape,
+          Paint()
+            ..color = stroke
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
     }
 
-    final hit = Paint()..color = _hit;
+    final hit = Paint()..color = Palco.turquoise.withValues(alpha: .85);
     for (var i = 0; i + 2 < f.hits.length; i += 3) {
       final n = song.notes[f.hits[i].toInt()];
-      canvas.drawRRect(box(f.hits[i + 1], f.hits[i + 2], n.pitch, 4), hit);
+      canvas.drawRRect(box(f.hits[i + 1], f.hits[i + 2], n.pitch, 2), hit);
     }
 
     if (original case final o?) {
@@ -141,77 +135,73 @@ class NotesPainter extends CustomPainter {
         Paint()
           ..color = Palco.original
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
+          ..strokeWidth = 2.5
           ..strokeJoin = StrokeJoin.round,
       );
     }
 
-    // Curva do cantor, 5 px. Cor pela distância até a nota (verde na nota, amarela a meio
-    // semitom, vermelha a um semitom); fora das notas, branca como no 1.x. Só desenho.
-    final line = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 5;
-    var note = 0;
+    final curve = Path();
     double? lastT, lastPitch;
     for (var i = 0; i < f.curveT.length; i++) {
-      final t = f.curveT[i].toDouble(), pitch = f.curvePitch[i].toDouble();
+      final t = f.curveT[i], pitch = f.curvePitch[i];
       if (pitch.isNaN) continue;
-      if (lastT != null &&
+      final joined =
+          lastT != null &&
           t - lastT <= _gap &&
-          (pitch - lastPitch!).abs() < _jump) {
-        while (note < song.notes.length && song.notes[note].end < t) {
-          note++;
-        }
-        final n = note < song.notes.length ? song.notes[note] : null;
-        line.color = n == null || n.start > t || n.kind == NoteKind.free
-            ? _voice
-            : closeness(((pitch + lastPitch) / 2 - n.pitch).abs());
-        canvas.drawLine(
-          Offset(x(lastT), y(lastPitch)),
-          Offset(x(t), y(pitch)),
-          line,
-        );
+          (pitch - lastPitch!).abs() < _jump;
+      if (joined) {
+        curve.lineTo(x(t), y(pitch));
+      } else {
+        curve.moveTo(x(t), y(pitch));
       }
       lastT = t;
       lastPitch = pitch;
     }
+    final line = Paint()
+      ..color = Palco.turquoise
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas
+      ..drawPath(
+        curve,
+        Paint.from(line)
+          ..strokeWidth = 10.5
+          ..color = Palco.turquoise.withValues(alpha: .18),
+      )
+      // Contorno escuro: a curva continua visível por cima do trecho acertado.
+      ..drawPath(
+        curve,
+        Paint.from(line)
+          ..strokeWidth = 6
+          ..color = Palco.background.withValues(alpha: .7),
+      )
+      ..drawPath(curve, Paint.from(line)..strokeWidth = 3.5);
 
-    // Linha "agora" e nomes dos semitons à esquerda.
     final now = size.width * nowAt;
-    canvas.drawLine(
-      Offset(now, 0),
-      Offset(now, size.height),
-      Paint()
-        ..color = _now
-        ..strokeWidth = 2,
-    );
-    for (var p = _low.ceil(); p <= _high.floor(); p++) {
-      final label = _label(p);
-      label.paint(canvas, Offset(4, y(p.toDouble()) - label.height / 2));
+    final dash = Paint()
+      ..color = Palco.text.withValues(alpha: .35)
+      ..strokeWidth = 2;
+    for (var top = 0.0; top < size.height; top += 10) {
+      canvas.drawLine(Offset(now, top), Offset(now, top + 4), dash);
     }
-
-    // A voz chega um pouco depois do som: a bolinha branca fica na ponta da curva.
+    // A voz chega um pouco depois do som: a bolinha fica na ponta da curva.
     if (lastT != null && f.t - lastT < .3) {
-      canvas.drawCircle(
-        Offset(x(lastT), y(lastPitch!)),
-        6,
-        Paint()..color = Colors.white,
-      );
+      final tip = Offset(x(lastT), y(lastPitch!));
+      canvas
+        ..drawCircle(
+          tip,
+          14,
+          Paint()..color = Palco.turquoise.withValues(alpha: .25),
+        )
+        ..drawCircle(tip, 7, Paint()..color = Palco.text)
+        ..drawCircle(tip, 5, Paint()..color = Palco.turquoise);
     }
   }
 
   @override
   bool shouldRepaint(NotesPainter old) =>
       old.song != song || old.frame != frame || old.original != original;
-}
-
-/// Cor pela distância até a nota (semitons): verde, amarelo em 0,5, vermelho de 1 em diante.
-Color closeness(double distance) {
-  final d = distance.clamp(0.0, 1.0);
-  return d < .5
-      ? Color.lerp(Palco.good, Palco.amber, d / .5)!
-      : Color.lerp(Palco.amber, Palco.bad, (d - .5) / .5)!;
 }
 
 /// Forma de onda da música com a da voz por cima, a precisão de cada frase e o ponto atual.

@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.8.7 (2026-12-18)
+
+- Tela de canto: volta o visual de antes da 0.8.6 (caixas com contorno, curva turquesa com brilho, bolinha, linha do
+  agora tracejada, escala com pelo menos 16 semitons), a pedido do Bruno. Fica só a janela de tempo do Karaokê 1.x
+  (agora a 20% da largura, 5 s à frente), que era o que deixava a tela pesada. A curva tem cor fixa de novo (sai a cor
+  pela distância da 0.8.5).
+
 ## 0.8.6 (2026-12-18)
 
 - Tela de canto com o desenho do Karaokê 1.x, a pedido do Bruno: uma faixa por semitom (sustenidos mais escuros), caixas
