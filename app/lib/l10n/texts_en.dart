@@ -1447,4 +1447,8 @@ class TextsEn extends Texts {
   String errDiskFullDo(String detail) {
     return 'Free 1.1 GB on $detail.';
   }
+
+  @override
+  String get voiceHeard =>
+      'Green: the detector hears your voice (volume and strictness). Red: one of them blocked it.';
 }

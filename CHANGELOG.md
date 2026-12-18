@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.8.1 (2026-12-18)
+
+- Tela de canto: a barra do microfone fica vermelha por meio segundo a cada estouro, e ao lado dela um sinal verde
+  quando o detector ouve a voz (passou no volume mínimo e no rigor da detecção) e vermelho quando algum dos dois barrou.
+- Nome de cada semitom (C4, D4...) à esquerda das notas, como no Karaokê 1.x.
+- O volume do instrumental passou da tecla M para a I (cantando e ouvindo gravações), como no Karaokê 1.x.
+- Instalador: o runtime do Visual C++ ia para uma pasta errada; agora fica ao lado do programa.
+
 ## 0.8.0 (2026-12-18)
 
 - Instalador: `installer\build.ps1` gera `dist\Kara-o-que-Setup.exe` (Inno Setup, só para o usuário, sem

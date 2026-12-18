@@ -472,6 +472,7 @@ class _Stage extends Fake implements Stage {
     golden: 1,
     jumps: jumps,
     levelDb: -25,
+    clipping: false,
     cmin: .08,
     hz: 220,
     curveT: Float32List.fromList([2, 2.1, 2.2]),

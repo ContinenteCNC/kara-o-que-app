@@ -2730,8 +2730,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Frame dco_decode_frame(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 20)
-      throw Exception('unexpected arr length: expect 20 but see ${arr.length}');
+    if (arr.length != 21)
+      throw Exception('unexpected arr length: expect 21 but see ${arr.length}');
     return Frame(
       t: dco_decode_f_64(arr[0]),
       playing: dco_decode_bool(arr[1]),
@@ -2744,15 +2744,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       golden: dco_decode_u_32(arr[8]),
       jumps: dco_decode_u_32(arr[9]),
       levelDb: dco_decode_f_64(arr[10]),
-      cmin: dco_decode_f_64(arr[11]),
-      hz: dco_decode_opt_box_autoadd_f_64(arr[12]),
-      curveT: dco_decode_list_prim_f_32_strict(arr[13]),
-      curvePitch: dco_decode_list_prim_f_32_strict(arr[14]),
-      hits: dco_decode_list_prim_f_32_strict(arr[15]),
-      line: dco_decode_opt_box_autoadd_u_32(arr[16]),
-      linePoints: dco_decode_u_32(arr[17]),
-      linePrecision: dco_decode_f_64(arr[18]),
-      lines: dco_decode_list_prim_f_32_strict(arr[19]),
+      clipping: dco_decode_bool(arr[11]),
+      cmin: dco_decode_f_64(arr[12]),
+      hz: dco_decode_opt_box_autoadd_f_64(arr[13]),
+      curveT: dco_decode_list_prim_f_32_strict(arr[14]),
+      curvePitch: dco_decode_list_prim_f_32_strict(arr[15]),
+      hits: dco_decode_list_prim_f_32_strict(arr[16]),
+      line: dco_decode_opt_box_autoadd_u_32(arr[17]),
+      linePoints: dco_decode_u_32(arr[18]),
+      linePrecision: dco_decode_f_64(arr[19]),
+      lines: dco_decode_list_prim_f_32_strict(arr[20]),
     );
   }
 
@@ -3668,6 +3669,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_golden = sse_decode_u_32(deserializer);
     var var_jumps = sse_decode_u_32(deserializer);
     var var_levelDb = sse_decode_f_64(deserializer);
+    var var_clipping = sse_decode_bool(deserializer);
     var var_cmin = sse_decode_f_64(deserializer);
     var var_hz = sse_decode_opt_box_autoadd_f_64(deserializer);
     var var_curveT = sse_decode_list_prim_f_32_strict(deserializer);
@@ -3689,6 +3691,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       golden: var_golden,
       jumps: var_jumps,
       levelDb: var_levelDb,
+      clipping: var_clipping,
       cmin: var_cmin,
       hz: var_hz,
       curveT: var_curveT,
@@ -4838,6 +4841,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_u_32(self.golden, serializer);
     sse_encode_u_32(self.jumps, serializer);
     sse_encode_f_64(self.levelDb, serializer);
+    sse_encode_bool(self.clipping, serializer);
     sse_encode_f_64(self.cmin, serializer);
     sse_encode_opt_box_autoadd_f_64(self.hz, serializer);
     sse_encode_list_prim_f_32_strict(self.curveT, serializer);

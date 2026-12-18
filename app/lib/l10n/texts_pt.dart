@@ -1446,4 +1446,8 @@ class TextsPt extends Texts {
   String errDiskFullDo(String detail) {
     return 'Libere 1,1 GB em $detail.';
   }
+
+  @override
+  String get voiceHeard =>
+      'Verde: o detector ouve sua voz (volume e rigor). Vermelho: algum dos dois barrou.';
 }

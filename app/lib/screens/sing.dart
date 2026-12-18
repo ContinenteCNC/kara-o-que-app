@@ -182,7 +182,7 @@ class _SingScreenState extends State<SingScreen>
       LogicalKeyboardKey.comma => () => _line(-1),
       LogicalKeyboardKey.arrowRight ||
       LogicalKeyboardKey.period => () => _line(1),
-      LogicalKeyboardKey.keyM => () => _volume(
+      LogicalKeyboardKey.keyI => () => _volume(
         tr.music,
         music: volumeStep(_music),
       ),
@@ -235,7 +235,7 @@ class _SingScreenState extends State<SingScreen>
               child: KeyHints([
                 (tr.space, tr.keyPause),
                 ('← →', tr.keyLine),
-                ('M', tr.keyMusic),
+                ('I', tr.keyMusic),
                 if (_song.hasVocal) ...[
                   ('V', tr.keyOriginal),
                   ('C', tr.keyOriginalCurve),
@@ -316,8 +316,21 @@ class _SingScreenState extends State<SingScreen>
                 style: inter(14, weight: FontWeight.w600),
               ),
               _watch(
-                (f) => (f.levelDb / 10).floor(),
-                (l) => LevelBars(l * 10 + 5),
+                (f) => ((f.levelDb / 10).floor(), f.clipping, f.hz != null),
+                (l) => Row(
+                  spacing: 8,
+                  children: [
+                    LevelBars(l.$1 * 10 + 5, clipping: l.$2),
+                    // Verde: passou no volume mínimo e no rigor da detecção (há altura).
+                    Tooltip(
+                      message: tr.voiceHeard,
+                      child: CircleAvatar(
+                        radius: 5,
+                        backgroundColor: l.$3 ? Palco.good : Palco.bad,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

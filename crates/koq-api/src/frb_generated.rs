@@ -3186,6 +3186,7 @@ impl SseDecode for crate::api::stage::Frame {
         let mut var_golden = <u32>::sse_decode(deserializer);
         let mut var_jumps = <u32>::sse_decode(deserializer);
         let mut var_levelDb = <f64>::sse_decode(deserializer);
+        let mut var_clipping = <bool>::sse_decode(deserializer);
         let mut var_cmin = <f64>::sse_decode(deserializer);
         let mut var_hz = <Option<f64>>::sse_decode(deserializer);
         let mut var_curveT = <Vec<f32>>::sse_decode(deserializer);
@@ -3207,6 +3208,7 @@ impl SseDecode for crate::api::stage::Frame {
             golden: var_golden,
             jumps: var_jumps,
             level_db: var_levelDb,
+            clipping: var_clipping,
             cmin: var_cmin,
             hz: var_hz,
             curve_t: var_curveT,
@@ -4519,6 +4521,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Frame {
             self.golden.into_into_dart().into_dart(),
             self.jumps.into_into_dart().into_dart(),
             self.level_db.into_into_dart().into_dart(),
+            self.clipping.into_into_dart().into_dart(),
             self.cmin.into_into_dart().into_dart(),
             self.hz.into_into_dart().into_dart(),
             self.curve_t.into_into_dart().into_dart(),
@@ -5489,6 +5492,7 @@ impl SseEncode for crate::api::stage::Frame {
         <u32>::sse_encode(self.golden, serializer);
         <u32>::sse_encode(self.jumps, serializer);
         <f64>::sse_encode(self.level_db, serializer);
+        <bool>::sse_encode(self.clipping, serializer);
         <f64>::sse_encode(self.cmin, serializer);
         <Option<f64>>::sse_encode(self.hz, serializer);
         <Vec<f32>>::sse_encode(self.curve_t, serializer);

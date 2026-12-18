@@ -234,7 +234,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
         () => _volume(tr.yourVoice, voice: volumeStep(_voiceVolume)),
         false,
       ),
-      LogicalKeyboardKey.keyM => (
+      LogicalKeyboardKey.keyI => (
         () => _volume(tr.music, music: volumeStep(_music)),
         false,
       ),
@@ -328,7 +328,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
                   (tr.space, tr.keyPause),
                   ('← →', tr.keyLine),
                   ('G', tr.keyYourVoice),
-                  ('M', tr.keyMusic),
+                  ('I', tr.keyMusic),
                   if (_view.song.hasVocal) ...[
                     ('V', tr.keyOriginal),
                     ('C', tr.keyOriginalCurve),

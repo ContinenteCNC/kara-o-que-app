@@ -114,6 +114,8 @@ pub struct Frame {
     pub golden: u32,
     pub jumps: u32,
     pub level_db: f64,
+    /// O microfone estourou há pouco (meio segundo).
+    pub clipping: bool,
     /// Aperiodicidade da voz (0 = onda que se repete); `NaN` = o volume barrou antes.
     pub cmin: f64,
     /// Frequência detectada agora.

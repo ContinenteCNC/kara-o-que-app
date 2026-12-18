@@ -355,6 +355,7 @@ impl Session {
             golden: 0,
             jumps: 0,
             level_db: 0.0,
+            clipping: false,
             cmin: f64::NAN,
             hz: None,
             curve_t,

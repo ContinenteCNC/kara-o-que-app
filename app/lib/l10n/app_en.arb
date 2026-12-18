@@ -425,5 +425,6 @@
   "errCorrupted": "The downloaded file does not match the official one",
   "errCorruptedDo": "Try again. ({detail})",
   "errDiskFull": "Not enough disk space",
-  "errDiskFullDo": "Free 1.1 GB on {detail}."
+  "errDiskFullDo": "Free 1.1 GB on {detail}.",
+  "voiceHeard": "Green: the detector hears your voice (volume and strictness). Red: one of them blocked it."
 }

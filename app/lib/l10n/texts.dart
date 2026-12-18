@@ -2649,6 +2649,12 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Libere 1,1 GB em {detail}.'**
   String errDiskFullDo(String detail);
+
+  /// No description provided for @voiceHeard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Verde: o detector ouve sua voz (volume e rigor). Vermelho: algum dos dois barrou.'**
+  String get voiceHeard;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

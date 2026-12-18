@@ -37,6 +37,22 @@ class NotesPainter extends CustomPainter {
   static const _gap = .1;
   static const _jump = 6.0;
 
+  static const _names = [
+    'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', //
+  ];
+  static final _labels = <int, TextPainter>{};
+
+  static TextPainter _label(int pitch) => _labels.putIfAbsent(pitch, () {
+    final midi = 60 + pitch;
+    return TextPainter(
+      text: TextSpan(
+        text: '${_names[midi % 12]}${midi ~/ 12 - 1}',
+        style: TextStyle(fontSize: 11, color: Palco.veil(.32)),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+  });
+
   @override
   void paint(Canvas canvas, Size size) {
     final f = frame.value;
@@ -53,6 +69,12 @@ class NotesPainter extends CustomPainter {
           stripe,
         );
       }
+    }
+
+    // Nome de cada semitom à esquerda, como no Karaokê 1.x (0 = C4).
+    for (var p = _low.ceil(); p <= _high.floor(); p++) {
+      final label = _label(p);
+      label.paint(canvas, Offset(6, y(p.toDouble()) - label.height / 2));
     }
 
     final from = f.t - before - 1, to = f.t + after;

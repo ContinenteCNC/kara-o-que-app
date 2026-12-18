@@ -142,6 +142,9 @@ class Frame {
   final int jumps;
   final double levelDb;
 
+  /// O microfone estourou há pouco (meio segundo).
+  final bool clipping;
+
   /// Aperiodicidade da voz (0 = onda que se repete); `NaN` = o volume barrou antes.
   final double cmin;
 
@@ -175,6 +178,7 @@ class Frame {
     required this.golden,
     required this.jumps,
     required this.levelDb,
+    required this.clipping,
     required this.cmin,
     this.hz,
     required this.curveT,
@@ -199,6 +203,7 @@ class Frame {
       golden.hashCode ^
       jumps.hashCode ^
       levelDb.hashCode ^
+      clipping.hashCode ^
       cmin.hashCode ^
       hz.hashCode ^
       curveT.hashCode ^
@@ -225,6 +230,7 @@ class Frame {
           golden == other.golden &&
           jumps == other.jumps &&
           levelDb == other.levelDb &&
+          clipping == other.clipping &&
           cmin == other.cmin &&
           hz == other.hz &&
           curveT == other.curveT &&
