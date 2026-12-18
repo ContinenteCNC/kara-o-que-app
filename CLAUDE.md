@@ -122,8 +122,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   colidem com o Dart.
 - 0.6.1: curva original, forma de onda em camadas e diagnóstico faltaram na 0.6.0 e o Bruno sentiu falta: antes de dizer
   que há paridade, conferir tecla por tecla do 1.x.
-- A caixa da nota tem 1,5 semitom, exatamente a tolerância (0,75 para cada lado). No 1.x ela tem pouco menos de 1
-  semitom e o acerto passa da borda. A tolerância é a mesma nos dois.
+- A caixa da nota tem exatamente a faixa de acerto (2 x tolerância). No 1.x ela tem pouco menos de 1 semitom e o acerto
+  (±0,75) passa da borda. Até a 0.8.3 a tolerância era a mesma nos dois; desde a 0.8.4 o novo usa ±0,5.
 - Nível do microfone e detecção, medido em 4 gravações de Miss You Love. Com bom nível (mediana -18 a -31 dB), baixar o
   volume mínimo de -50 para -60 dB ou dar +12 dB muda a nota em até 2 pontos: os quadros fracos também não são
   periódicos. Com o SYNCO em 0 dB (mediana -46, pico -21) o volume mínimo barrou 20% do tempo das notas, e -60 dB ou
