@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.8.9 (2026-12-18)
+
+- Ponta da curva sem trancos: medido, a posição da música anda lisa (desvio de 0,02 ms), mas os pontos da curva chegam
+  em rajadas (0 a 3 por quadro de tela) e a ponta oscilava ±15 ms em volta do agora. A curva agora vai até 25 ms antes
+  do agora, com o último trecho interpolado, e a ponta desliza junto com a música.
+- Geometria do Karaokê 1.x: dois semitons de folga em cima e embaixo (antes, pelo menos 16 semitons na tela), bolinha
+  de 6 px e a letra com 135 px de altura, o que deixa mais tela para as notas.
+
 ## 0.8.8 (2026-12-18)
 
 - Ponteiro de afinação no canto de baixo da tela de canto: mostra de -0,5 a +0,5 semitom o quanto a voz está fora do

@@ -253,9 +253,10 @@ class _SingScreenState extends State<SingScreen>
         child: Column(
           children: [
             SizedBox(height: 84, child: _header()),
-            Expanded(flex: 43, child: _notes()),
-            Expanded(
-              flex: 19,
+            Expanded(child: _notes()),
+            // Letra com a altura do Karaokê 1.x: sobra mais tela para as notas.
+            SizedBox(
+              height: 135,
               child: Lyrics(_song, _frame, atEnd: tr.enterShowsResult),
             ),
             SizedBox(

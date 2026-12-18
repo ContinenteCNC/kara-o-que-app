@@ -9,10 +9,9 @@ import '../theme.dart';
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
   NotesPainter(this.song, this.frame, {this.original}) : super(repaint: frame) {
-    // Poucas notas ficariam enormes: mostra pelo menos 16 semitons.
-    final extra = math.max(4.0, 16.0 - (song.high - song.low)) / 2;
-    _low = song.low - extra;
-    _high = song.high + extra;
+    // Uma faixa por semitom e dois semitons de folga em cima e embaixo, como no Karaokê 1.x.
+    _low = song.low - 2.5;
+    _high = song.high + 2.5;
   }
 
   final SongView song;
@@ -34,6 +33,9 @@ class NotesPainter extends CustomPainter {
   /// Falha maior que isto (s), ou salto maior que isto (semitons), separa a curva em pedaços.
   static const _gap = .1;
   static const _jump = 6.0;
+
+  /// Quanto a ponta da curva fica antes do agora (s): cobre a chegada irregular dos pontos.
+  static const _settle = .025;
 
   /// Cor das caixas: o violeta da paleta, cheio, para o turquesa do acerto aparecer por cima.
   static const _box = Color(0xFFA78BFA);
@@ -151,9 +153,19 @@ class NotesPainter extends CustomPainter {
 
     final curve = Path();
     double? lastT, lastPitch;
+    // Os pontos chegam em rajadas (de 0 a 3 por quadro de tela; a ponta oscila uns ±15 ms em volta
+    // do agora). A curva vai só até um instante que anda junto com a música, um pouco antes do
+    // agora: a ponta desliza em vez de pular.
+    final cut = f.t - _settle;
     for (var i = 0; i < f.curveT.length; i++) {
-      final t = f.curveT[i], pitch = f.curvePitch[i];
+      var t = f.curveT[i].toDouble(), pitch = f.curvePitch[i].toDouble();
       if (pitch.isNaN) continue;
+      if (t > cut) {
+        if (lastT == null || lastT >= cut || t - lastT > _gap) break;
+        // Último pedaço: até o corte, no meio do caminho entre os dois pontos.
+        pitch = lastPitch! + (pitch - lastPitch) * (cut - lastT) / (t - lastT);
+        t = cut;
+      }
       final joined =
           lastT != null &&
           t - lastT <= _gap &&
@@ -165,6 +177,7 @@ class NotesPainter extends CustomPainter {
       }
       lastT = t;
       lastPitch = pitch;
+      if (t >= cut) break;
     }
     // Curva branca, como no Karaokê 1.x.
     final line = Paint()
@@ -199,7 +212,7 @@ class NotesPainter extends CustomPainter {
     if (lastT != null && f.t - lastT < .3) {
       canvas.drawCircle(
         Offset(x(lastT), y(lastPitch!)),
-        5,
+        6,
         Paint()..color = Palco.text,
       );
     }
