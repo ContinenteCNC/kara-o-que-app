@@ -162,6 +162,7 @@ class SettingsView {
   final bool sameVolume;
   final bool fullScreen;
   final bool showOriginal;
+  final bool showNeedle;
   final String? microphone;
   final String? output;
   final String? language;
@@ -192,6 +193,7 @@ class SettingsView {
     required this.sameVolume,
     required this.fullScreen,
     required this.showOriginal,
+    required this.showNeedle,
     this.microphone,
     this.output,
     this.language,
@@ -220,6 +222,7 @@ class SettingsView {
       sameVolume.hashCode ^
       fullScreen.hashCode ^
       showOriginal.hashCode ^
+      showNeedle.hashCode ^
       microphone.hashCode ^
       output.hashCode ^
       language.hashCode ^
@@ -250,6 +253,7 @@ class SettingsView {
           sameVolume == other.sameVolume &&
           fullScreen == other.fullScreen &&
           showOriginal == other.showOriginal &&
+          showNeedle == other.showNeedle &&
           microphone == other.microphone &&
           output == other.output &&
           language == other.language &&
@@ -290,4 +294,7 @@ enum Toggle {
 
   /// A curva da voz original começa à mostra.
   showOriginal,
+
+  /// O ponteiro de afinação começa à mostra.
+  showNeedle,
 }

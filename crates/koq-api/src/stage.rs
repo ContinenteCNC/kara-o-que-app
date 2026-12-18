@@ -136,6 +136,7 @@ struct Opened {
     waves: [Vec<f32>; 2],
     original: Original,
     show_original: bool,
+    show_needle: bool,
     has_vocal: bool,
     volumes: (f64, f64),
     microphone: String,
@@ -377,6 +378,7 @@ impl Running {
             wave: o.waves[0].clone(),
             voice_wave: o.waves[1].clone(),
             show_original: o.show_original,
+            show_needle: o.show_needle,
             gate_db,
             threshold,
             tolerance: koq_core::score::TOLERANCE,
@@ -594,7 +596,7 @@ fn start(
         loopback: options.loopback,
         ..audio_options(options.output.clone())?
     };
-    let (settings, mut volumes, delay_ms, show_original) = {
+    let (settings, mut volumes, delay_ms, show_original, show_needle) = {
         let d = data()?;
         let c = &d.config;
         let default = Settings::default();
@@ -610,7 +612,13 @@ fn start(
         };
         let volumes = (volume("sing_instrumental", 1.0), volume("sing_vocal", 0.0));
         let delay = c.get("mic", "delay_ms").unwrap_or(DELAY_MS);
-        (settings, volumes, delay, Toggle::ShowOriginal.read(c))
+        (
+            settings,
+            volumes,
+            delay,
+            Toggle::ShowOriginal.read(c),
+            Toggle::ShowNeedle.read(c),
+        )
     };
     let (mut engine, worker, fallback) = open_audio(chosen)?;
     let rate = engine.out_rate;
@@ -657,6 +665,7 @@ fn start(
         ]),
         original: Original::default(),
         show_original,
+        show_needle,
         delay_ms,
         health: Mutex::new(health),
         mic_rate: engine.in_rate,

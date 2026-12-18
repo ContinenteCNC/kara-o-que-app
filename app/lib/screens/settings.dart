@@ -552,6 +552,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         value: s.showOriginal,
         onChanged: (on) => _switch(Toggle.showOriginal, on),
       ),
+      SwitchRow(
+        tr.showNeedle,
+        hint: tr.showNeedleHint,
+        value: s.showNeedle,
+        onChanged: (on) => _switch(Toggle.showNeedle, on),
+      ),
       title(tr.whenListening),
       volume(tr.yourVoice, Number.playbackVoice, s.playbackVoice),
       volume(tr.music, Number.playbackMusic, s.playbackMusic),

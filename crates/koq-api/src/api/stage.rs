@@ -45,6 +45,8 @@ pub struct SongView {
     pub voice_wave: Vec<f32>,
     /// A curva da voz original começa à mostra.
     pub show_original: bool,
+    /// O ponteiro de afinação começa à mostra.
+    pub show_needle: bool,
     /// Volume mínimo (dB) e limiar de periodicidade do microfone.
     pub gate_db: f64,
     pub threshold: f64,

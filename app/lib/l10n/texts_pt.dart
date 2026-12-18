@@ -1145,6 +1145,22 @@ class TextsPt extends Texts {
       'C muda durante a música; vale também nas gravações';
 
   @override
+  String get keyNeedle => 'ponteiro';
+
+  @override
+  String get needleShown => 'Ponteiro de afinação à mostra';
+
+  @override
+  String get needleHidden => 'Ponteiro de afinação escondido';
+
+  @override
+  String get showNeedle => 'Mostrar o ponteiro de afinação';
+
+  @override
+  String get showNeedleHint =>
+      'De -0,5 a +0,5 semitom do centro da nota; P muda durante a música. Não muda a nota';
+
+  @override
   String get diagQuiet => 'Volume baixo';
 
   @override

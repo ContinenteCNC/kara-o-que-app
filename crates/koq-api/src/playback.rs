@@ -217,6 +217,7 @@ impl Session {
             wave,
             voice_wave,
             show_original,
+            show_needle: false,
             gate_db: 0.0,
             threshold: 0.0,
             tolerance: koq_core::score::TOLERANCE,

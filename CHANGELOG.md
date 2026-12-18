@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.8.8 (2026-12-18)
+
+- Ponteiro de afinação no canto de baixo da tela de canto: mostra de -0,5 a +0,5 semitom o quanto a voz está fora do
+  centro da nota (zero para cima, abaixo do tom à esquerda, acima à direita). Sem voz ou fora das notas, fica parado
+  onde estava, apagado. Tecla P liga e desliga; em Configurações, "Mostrar o ponteiro de afinação" (padrão ligado). Só
+  mostra: a nota continua contando pela caixa.
+- Caixas das notas cheias em violeta (douradas em amarelo), curva da voz branca e bolinha branca pequena na ponta, como
+  no Karaokê 1.x. O acerto continua turquesa por dentro da caixa.
+
 ## 0.8.7 (2026-12-18)
 
 - Tela de canto: volta o visual de antes da 0.8.6 (caixas com contorno, curva turquesa com brilho, bolinha, linha do

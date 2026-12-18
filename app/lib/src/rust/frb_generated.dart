@@ -3195,8 +3195,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SettingsView dco_decode_settings_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 24)
-      throw Exception('unexpected arr length: expect 24 but see ${arr.length}');
+    if (arr.length != 25)
+      throw Exception('unexpected arr length: expect 25 but see ${arr.length}');
     return SettingsView(
       gateDb: dco_decode_f_64(arr[0]),
       threshold: dco_decode_f_64(arr[1]),
@@ -3213,15 +3213,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       sameVolume: dco_decode_bool(arr[12]),
       fullScreen: dco_decode_bool(arr[13]),
       showOriginal: dco_decode_bool(arr[14]),
-      microphone: dco_decode_opt_String(arr[15]),
-      output: dco_decode_opt_String(arr[16]),
-      language: dco_decode_opt_String(arr[17]),
-      exportFolder: dco_decode_String(arr[18]),
-      recordingsFolder: dco_decode_String(arr[19]),
-      usedMb: dco_decode_f_64(arr[20]),
-      songFolders: dco_decode_list_String(arr[21]),
-      uvr: dco_decode_opt_String(arr[22]),
-      version: dco_decode_String(arr[23]),
+      showNeedle: dco_decode_bool(arr[15]),
+      microphone: dco_decode_opt_String(arr[16]),
+      output: dco_decode_opt_String(arr[17]),
+      language: dco_decode_opt_String(arr[18]),
+      exportFolder: dco_decode_String(arr[19]),
+      recordingsFolder: dco_decode_String(arr[20]),
+      usedMb: dco_decode_f_64(arr[21]),
+      songFolders: dco_decode_list_String(arr[22]),
+      uvr: dco_decode_opt_String(arr[23]),
+      version: dco_decode_String(arr[24]),
     );
   }
 
@@ -3288,8 +3289,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SongView dco_decode_song_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 27)
-      throw Exception('unexpected arr length: expect 27 but see ${arr.length}');
+    if (arr.length != 28)
+      throw Exception('unexpected arr length: expect 28 but see ${arr.length}');
     return SongView(
       artist: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
@@ -3305,19 +3306,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       wave: dco_decode_list_prim_f_32_strict(arr[11]),
       voiceWave: dco_decode_list_prim_f_32_strict(arr[12]),
       showOriginal: dco_decode_bool(arr[13]),
-      gateDb: dco_decode_f_64(arr[14]),
-      threshold: dco_decode_f_64(arr[15]),
-      tolerance: dco_decode_f_64(arr[16]),
-      hasVocal: dco_decode_bool(arr[17]),
-      musicVolume: dco_decode_f_64(arr[18]),
-      vocalVolume: dco_decode_f_64(arr[19]),
-      record: dco_decode_bool(arr[20]),
-      best: dco_decode_opt_box_autoadd_i_64(arr[21]),
-      microphone: dco_decode_String(arr[22]),
-      output: dco_decode_String(arr[23]),
-      fallback: dco_decode_bool(arr[24]),
-      recordingsToDelete: dco_decode_u_32(arr[25]),
-      recordingsMaxMb: dco_decode_f_64(arr[26]),
+      showNeedle: dco_decode_bool(arr[14]),
+      gateDb: dco_decode_f_64(arr[15]),
+      threshold: dco_decode_f_64(arr[16]),
+      tolerance: dco_decode_f_64(arr[17]),
+      hasVocal: dco_decode_bool(arr[18]),
+      musicVolume: dco_decode_f_64(arr[19]),
+      vocalVolume: dco_decode_f_64(arr[20]),
+      record: dco_decode_bool(arr[21]),
+      best: dco_decode_opt_box_autoadd_i_64(arr[22]),
+      microphone: dco_decode_String(arr[23]),
+      output: dco_decode_String(arr[24]),
+      fallback: dco_decode_bool(arr[25]),
+      recordingsToDelete: dco_decode_u_32(arr[26]),
+      recordingsMaxMb: dco_decode_f_64(arr[27]),
     );
   }
 
@@ -4327,6 +4329,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_sameVolume = sse_decode_bool(deserializer);
     var var_fullScreen = sse_decode_bool(deserializer);
     var var_showOriginal = sse_decode_bool(deserializer);
+    var var_showNeedle = sse_decode_bool(deserializer);
     var var_microphone = sse_decode_opt_String(deserializer);
     var var_output = sse_decode_opt_String(deserializer);
     var var_language = sse_decode_opt_String(deserializer);
@@ -4352,6 +4355,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       sameVolume: var_sameVolume,
       fullScreen: var_fullScreen,
       showOriginal: var_showOriginal,
+      showNeedle: var_showNeedle,
       microphone: var_microphone,
       output: var_output,
       language: var_language,
@@ -4446,6 +4450,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_wave = sse_decode_list_prim_f_32_strict(deserializer);
     var var_voiceWave = sse_decode_list_prim_f_32_strict(deserializer);
     var var_showOriginal = sse_decode_bool(deserializer);
+    var var_showNeedle = sse_decode_bool(deserializer);
     var var_gateDb = sse_decode_f_64(deserializer);
     var var_threshold = sse_decode_f_64(deserializer);
     var var_tolerance = sse_decode_f_64(deserializer);
@@ -4474,6 +4479,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       wave: var_wave,
       voiceWave: var_voiceWave,
       showOriginal: var_showOriginal,
+      showNeedle: var_showNeedle,
       gateDb: var_gateDb,
       threshold: var_threshold,
       tolerance: var_tolerance,
@@ -5358,6 +5364,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.sameVolume, serializer);
     sse_encode_bool(self.fullScreen, serializer);
     sse_encode_bool(self.showOriginal, serializer);
+    sse_encode_bool(self.showNeedle, serializer);
     sse_encode_opt_String(self.microphone, serializer);
     sse_encode_opt_String(self.output, serializer);
     sse_encode_opt_String(self.language, serializer);
@@ -5430,6 +5437,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_list_prim_f_32_strict(self.wave, serializer);
     sse_encode_list_prim_f_32_strict(self.voiceWave, serializer);
     sse_encode_bool(self.showOriginal, serializer);
+    sse_encode_bool(self.showNeedle, serializer);
     sse_encode_f_64(self.gateDb, serializer);
     sse_encode_f_64(self.threshold, serializer);
     sse_encode_f_64(self.tolerance, serializer);

@@ -35,6 +35,9 @@ class NotesPainter extends CustomPainter {
   static const _gap = .1;
   static const _jump = 6.0;
 
+  /// Cor das caixas: o violeta da paleta, cheio, para o turquesa do acerto aparecer por cima.
+  static const _box = Color(0xFFA78BFA);
+
   static const _names = [
     'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', //
   ];
@@ -92,13 +95,19 @@ class NotesPainter extends CustomPainter {
     for (final n in song.notes) {
       if (n.end < from || n.start > to) continue;
       final (fill, stroke) = switch (n.kind) {
-        NoteKind.normal => (Palco.note, Palco.note),
+        NoteKind.normal => (_box, _box.withValues(alpha: .85)),
         NoteKind.golden => (Palco.amber, Palco.amber),
         NoteKind.free => (Palco.note, Palco.note.withValues(alpha: .35)),
       };
       final shape = box(n.start, n.end, n.pitch, 0);
       canvas
-        ..drawRRect(shape, Paint()..color = fill.withValues(alpha: .10))
+        ..drawRRect(
+          shape,
+          Paint()
+            ..color = fill.withValues(
+              alpha: n.kind == NoteKind.free ? .10 : .30,
+            ),
+        )
         ..drawRRect(
           shape,
           Paint()
@@ -157,8 +166,9 @@ class NotesPainter extends CustomPainter {
       lastT = t;
       lastPitch = pitch;
     }
+    // Curva branca, como no Karaokê 1.x.
     final line = Paint()
-      ..color = Palco.turquoise
+      ..color = Palco.text
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
@@ -167,7 +177,7 @@ class NotesPainter extends CustomPainter {
         curve,
         Paint.from(line)
           ..strokeWidth = 10.5
-          ..color = Palco.turquoise.withValues(alpha: .18),
+          ..color = Palco.text.withValues(alpha: .12),
       )
       // Contorno escuro: a curva continua visível por cima do trecho acertado.
       ..drawPath(
@@ -185,17 +195,13 @@ class NotesPainter extends CustomPainter {
     for (var top = 0.0; top < size.height; top += 10) {
       canvas.drawLine(Offset(now, top), Offset(now, top + 4), dash);
     }
-    // A voz chega um pouco depois do som: a bolinha fica na ponta da curva.
+    // A voz chega um pouco depois do som: uma bolinha branca pequena na ponta da curva, como no 1.x.
     if (lastT != null && f.t - lastT < .3) {
-      final tip = Offset(x(lastT), y(lastPitch!));
-      canvas
-        ..drawCircle(
-          tip,
-          14,
-          Paint()..color = Palco.turquoise.withValues(alpha: .25),
-        )
-        ..drawCircle(tip, 7, Paint()..color = Palco.text)
-        ..drawCircle(tip, 5, Paint()..color = Palco.turquoise);
+      canvas.drawCircle(
+        Offset(x(lastT), y(lastPitch!)),
+        5,
+        Paint()..color = Palco.text,
+      );
     }
   }
 
@@ -304,4 +310,70 @@ class WavePainter extends CustomPainter {
   @override
   bool shouldRepaint(WavePainter old) =>
       old.song != song || old.frame != frame || old.voice != voice;
+}
+
+/// Ponteiro de afinação: quanto a voz está acima ou abaixo do centro da nota, de -0,5 a +0,5
+/// semitom. Zero aponta para cima, abaixo do tom vai para a esquerda, acima para a direita. Só
+/// mostra: a nota continua contando pela caixa.
+class NeedlePainter extends CustomPainter {
+  NeedlePainter(this.offset, {required this.on});
+
+  /// Semitons até o centro da nota (o ponteiro para no fim da escala).
+  final double offset;
+
+  /// A voz está numa nota agora; senão o ponteiro fica onde estava, apagado.
+  final bool on;
+
+  /// Abertura do arco para cada lado (radianos): ±0,5 semitom.
+  static const _sweep = math.pi / 3;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height - 6);
+    final r = math.min(size.width / 2, size.height) - 10;
+    Offset at(double k, double radius) => center.translate(
+      radius * math.sin(k * 2 * _sweep),
+      -radius * math.cos(k * 2 * _sweep),
+    );
+    final arc = Rect.fromCircle(center: center, radius: r);
+    final start = -math.pi / 2 - _sweep;
+    // Faixas: verde perto do centro, amarelo, vermelho nas pontas.
+    for (final (from, to, color) in [
+      (-.5, -.3, Palco.bad),
+      (-.3, -.1, Palco.amber),
+      (-.1, .1, Palco.good),
+      (.1, .3, Palco.amber),
+      (.3, .5, Palco.bad),
+    ]) {
+      canvas.drawArc(
+        arc,
+        start + (from + .5) * 2 * _sweep,
+        (to - from) * 2 * _sweep,
+        false,
+        Paint()
+          ..color = color.withValues(alpha: .55)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 6,
+      );
+    }
+    final tick = Paint()
+      ..color = Palco.text.withValues(alpha: .6)
+      ..strokeWidth = 2;
+    canvas.drawLine(at(0, r - 10), at(0, r + 6), tick);
+    final k = offset.clamp(-.5, .5);
+    final color = on ? Palco.text : Palco.dim;
+    canvas
+      ..drawLine(
+        center,
+        at(k, r - 4),
+        Paint()
+          ..color = color
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round,
+      )
+      ..drawCircle(center, 5, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(NeedlePainter old) => old.offset != offset || old.on != on;
 }

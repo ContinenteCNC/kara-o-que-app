@@ -503,6 +503,9 @@ class SongView {
   /// A curva da voz original começa à mostra.
   final bool showOriginal;
 
+  /// O ponteiro de afinação começa à mostra.
+  final bool showNeedle;
+
   /// Volume mínimo (dB) e limiar de periodicidade do microfone.
   final double gateDb;
   final double threshold;
@@ -545,6 +548,7 @@ class SongView {
     required this.wave,
     required this.voiceWave,
     required this.showOriginal,
+    required this.showNeedle,
     required this.gateDb,
     required this.threshold,
     required this.tolerance,
@@ -576,6 +580,7 @@ class SongView {
       wave.hashCode ^
       voiceWave.hashCode ^
       showOriginal.hashCode ^
+      showNeedle.hashCode ^
       gateDb.hashCode ^
       threshold.hashCode ^
       tolerance.hashCode ^
@@ -609,6 +614,7 @@ class SongView {
           wave == other.wave &&
           voiceWave == other.voiceWave &&
           showOriginal == other.showOriginal &&
+          showNeedle == other.showNeedle &&
           gateDb == other.gateDb &&
           threshold == other.threshold &&
           tolerance == other.tolerance &&

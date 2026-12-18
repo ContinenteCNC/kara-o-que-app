@@ -3955,6 +3955,7 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_sameVolume = <bool>::sse_decode(deserializer);
         let mut var_fullScreen = <bool>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
+        let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_microphone = <Option<String>>::sse_decode(deserializer);
         let mut var_output = <Option<String>>::sse_decode(deserializer);
         let mut var_language = <Option<String>>::sse_decode(deserializer);
@@ -3980,6 +3981,7 @@ impl SseDecode for crate::api::settings::SettingsView {
             same_volume: var_sameVolume,
             full_screen: var_fullScreen,
             show_original: var_showOriginal,
+            show_needle: var_showNeedle,
             microphone: var_microphone,
             output: var_output,
             language: var_language,
@@ -4094,6 +4096,7 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_wave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_voiceWave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
+        let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_gateDb = <f64>::sse_decode(deserializer);
         let mut var_threshold = <f64>::sse_decode(deserializer);
         let mut var_tolerance = <f64>::sse_decode(deserializer);
@@ -4122,6 +4125,7 @@ impl SseDecode for crate::api::stage::SongView {
             wave: var_wave,
             voice_wave: var_voiceWave,
             show_original: var_showOriginal,
+            show_needle: var_showNeedle,
             gate_db: var_gateDb,
             threshold: var_threshold,
             tolerance: var_tolerance,
@@ -4161,6 +4165,7 @@ impl SseDecode for crate::api::settings::Toggle {
             2 => crate::api::settings::Toggle::SameVolume,
             3 => crate::api::settings::Toggle::FullScreen,
             4 => crate::api::settings::Toggle::ShowOriginal,
+            5 => crate::api::settings::Toggle::ShowNeedle,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -5081,6 +5086,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.same_volume.into_into_dart().into_dart(),
             self.full_screen.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
+            self.show_needle.into_into_dart().into_dart(),
             self.microphone.into_into_dart().into_dart(),
             self.output.into_into_dart().into_dart(),
             self.language.into_into_dart().into_dart(),
@@ -5227,6 +5233,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.wave.into_into_dart().into_dart(),
             self.voice_wave.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
+            self.show_needle.into_into_dart().into_dart(),
             self.gate_db.into_into_dart().into_dart(),
             self.threshold.into_into_dart().into_dart(),
             self.tolerance.into_into_dart().into_dart(),
@@ -5279,6 +5286,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
             Self::SameVolume => 2.into_dart(),
             Self::FullScreen => 3.into_dart(),
             Self::ShowOriginal => 4.into_dart(),
+            Self::ShowNeedle => 5.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -6106,6 +6114,7 @@ impl SseEncode for crate::api::settings::SettingsView {
         <bool>::sse_encode(self.same_volume, serializer);
         <bool>::sse_encode(self.full_screen, serializer);
         <bool>::sse_encode(self.show_original, serializer);
+        <bool>::sse_encode(self.show_needle, serializer);
         <Option<String>>::sse_encode(self.microphone, serializer);
         <Option<String>>::sse_encode(self.output, serializer);
         <Option<String>>::sse_encode(self.language, serializer);
@@ -6204,6 +6213,7 @@ impl SseEncode for crate::api::stage::SongView {
         <Vec<f32>>::sse_encode(self.wave, serializer);
         <Vec<f32>>::sse_encode(self.voice_wave, serializer);
         <bool>::sse_encode(self.show_original, serializer);
+        <bool>::sse_encode(self.show_needle, serializer);
         <f64>::sse_encode(self.gate_db, serializer);
         <f64>::sse_encode(self.threshold, serializer);
         <f64>::sse_encode(self.tolerance, serializer);
@@ -6238,6 +6248,7 @@ impl SseEncode for crate::api::settings::Toggle {
                 crate::api::settings::Toggle::SameVolume => 2,
                 crate::api::settings::Toggle::FullScreen => 3,
                 crate::api::settings::Toggle::ShowOriginal => 4,
+                crate::api::settings::Toggle::ShowNeedle => 5,
                 _ => {
                     unimplemented!("");
                 }
