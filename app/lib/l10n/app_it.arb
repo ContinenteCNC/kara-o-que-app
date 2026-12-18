@@ -434,5 +434,10 @@
   "openDownloads": "Apri la pagina dei download",
   "dontRemind": "Non ricordarmelo più",
   "keyMonitor": "voce nella cassa",
-  "monitorName": "La tua voce nella cassa"
+  "monitorName": "La tua voce nella cassa",
+  "voiceFile": "Voce da un file al posto del microfono (test)",
+  "voiceFileHint": "Per confrontare versioni: la canzone suona e la voce del file viene misurata come se arrivasse dal microfono. Usa una voce esportata senza effetti che inizia con la canzone. Non registra né salva.",
+  "voiceFilePick": "Scegli file",
+  "voiceFileBadge": "Test: voce da {name} (non salvato)",
+  "voiceFileLoading": "Apertura del file..."
 }

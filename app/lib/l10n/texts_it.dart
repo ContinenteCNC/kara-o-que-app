@@ -1484,4 +1484,22 @@ class TextsIt extends Texts {
 
   @override
   String get monitorName => 'La tua voce nella cassa';
+
+  @override
+  String get voiceFile => 'Voce da un file al posto del microfono (test)';
+
+  @override
+  String get voiceFileHint =>
+      'Per confrontare versioni: la canzone suona e la voce del file viene misurata come se arrivasse dal microfono. Usa una voce esportata senza effetti che inizia con la canzone. Non registra né salva.';
+
+  @override
+  String get voiceFilePick => 'Scegli file';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: voce da $name (non salvato)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Apertura del file...';
 }

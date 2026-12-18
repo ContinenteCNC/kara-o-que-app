@@ -305,6 +305,22 @@ pub fn pick_folder(title: String, from: Option<String>) -> Option<String> {
     Some(shown(&dialog.pick_folder()?))
 }
 
+/// Pergunta um arquivo de áudio numa janela do sistema. `None` = desistiu.
+pub fn pick_audio_file(title: String, from: Option<String>) -> Option<String> {
+    let mut dialog = rfd::FileDialog::new()
+        .set_title(title)
+        .add_filter("Áudio", &["wav", "flac", "mp3", "ogg", "m4a"]);
+    if let Some(dir) = from
+        .as_deref()
+        .map(Path::new)
+        .and_then(Path::parent)
+        .filter(|d| d.is_dir())
+    {
+        dialog = dialog.set_directory(dir);
+    }
+    Some(shown(&dialog.pick_file()?))
+}
+
 /// Tira um cantor da lista. As notas e gravações dele ficam; cadastrar o mesmo nome traz tudo de volta.
 pub fn remove_singer(id: i64) -> Result<(), AppError> {
     let d = data()?;

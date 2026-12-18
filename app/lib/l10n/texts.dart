@@ -2719,6 +2719,36 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Sua voz na caixa'**
   String get monitorName;
+
+  /// No description provided for @voiceFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz de um arquivo no lugar do microfone (teste)'**
+  String get voiceFile;
+
+  /// No description provided for @voiceFileHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para comparar versões: a música toca e a voz do arquivo é medida como se viesse do microfone. Use uma voz exportada sem efeitos, que começa junto com a música. Não grava nem salva.'**
+  String get voiceFileHint;
+
+  /// No description provided for @voiceFilePick.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher arquivo'**
+  String get voiceFilePick;
+
+  /// No description provided for @voiceFileBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Teste: voz de {name} (não salva)'**
+  String voiceFileBadge(String name);
+
+  /// No description provided for @voiceFileLoading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo o arquivo...'**
+  String get voiceFileLoading;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

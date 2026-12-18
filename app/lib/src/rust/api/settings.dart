@@ -41,6 +41,12 @@ Future<void> removeSongFolder({required String path}) =>
 Future<String?> pickFolder({required String title, String? from}) =>
     RustLib.instance.api.crateApiSettingsPickFolder(title: title, from: from);
 
+/// Pergunta um arquivo de áudio numa janela do sistema. `None` = desistiu.
+Future<String?> pickAudioFile({required String title, String? from}) => RustLib
+    .instance
+    .api
+    .crateApiSettingsPickAudioFile(title: title, from: from);
+
 /// Tira um cantor da lista. As notas e gravações dele ficam; cadastrar o mesmo nome traz tudo de volta.
 Future<void> removeSinger({required PlatformInt64 id}) =>
     RustLib.instance.api.crateApiSettingsRemoveSinger(id: id);

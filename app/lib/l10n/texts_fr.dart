@@ -1488,4 +1488,22 @@ class TextsFr extends Texts {
 
   @override
   String get monitorName => 'Votre voix sur l’enceinte';
+
+  @override
+  String get voiceFile => 'Voix d’un fichier à la place du micro (test)';
+
+  @override
+  String get voiceFileHint =>
+      'Pour comparer des versions : la chanson joue et la voix du fichier est mesurée comme si elle venait du micro. Utilisez une voix exportée sans effets, qui commence avec la chanson. Rien n’est enregistré.';
+
+  @override
+  String get voiceFilePick => 'Choisir un fichier';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test : voix de $name (non enregistré)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Ouverture du fichier...';
 }

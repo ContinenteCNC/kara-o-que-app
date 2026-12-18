@@ -434,5 +434,10 @@
   "openDownloads": "Otwórz stronę pobierania",
   "dontRemind": "Nie przypominaj więcej",
   "keyMonitor": "głos w głośniku",
-  "monitorName": "Twój głos w głośniku"
+  "monitorName": "Twój głos w głośniku",
+  "voiceFile": "Głos z pliku zamiast mikrofonu (test)",
+  "voiceFileHint": "Do porównywania wersji: piosenka gra, a głos z pliku jest mierzony tak, jakby szedł z mikrofonu. Użyj głosu wyeksportowanego bez efektów, który zaczyna się razem z piosenką. Nic nie jest nagrywane ani zapisywane.",
+  "voiceFilePick": "Wybierz plik",
+  "voiceFileBadge": "Test: głos z {name} (nie zapisano)",
+  "voiceFileLoading": "Otwieranie pliku..."
 }

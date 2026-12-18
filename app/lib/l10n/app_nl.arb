@@ -434,5 +434,10 @@
   "openDownloads": "Downloadpagina openen",
   "dontRemind": "Niet meer herinneren",
   "keyMonitor": "stem via speaker",
-  "monitorName": "Je stem via de speaker"
+  "monitorName": "Je stem via de speaker",
+  "voiceFile": "Stem uit een bestand in plaats van de microfoon (test)",
+  "voiceFileHint": "Om versies te vergelijken: het nummer speelt en de stem uit het bestand wordt gemeten alsof die van de microfoon komt. Gebruik een zonder effecten geëxporteerde stem die met het nummer begint. Er wordt niets opgenomen of bewaard.",
+  "voiceFilePick": "Bestand kiezen",
+  "voiceFileBadge": "Test: stem uit {name} (niet bewaard)",
+  "voiceFileLoading": "Bestand openen..."
 }

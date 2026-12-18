@@ -857,5 +857,17 @@
   "openDownloads": "Abrir a página de downloads",
   "dontRemind": "Não lembrar mais",
   "keyMonitor": "voz na caixa",
-  "monitorName": "Sua voz na caixa"
+  "monitorName": "Sua voz na caixa",
+  "voiceFile": "Voz de um arquivo no lugar do microfone (teste)",
+  "voiceFileHint": "Para comparar versões: a música toca e a voz do arquivo é medida como se viesse do microfone. Use uma voz exportada sem efeitos, que começa junto com a música. Não grava nem salva.",
+  "voiceFilePick": "Escolher arquivo",
+  "voiceFileBadge": "Teste: voz de {name} (não salva)",
+  "voiceFileLoading": "Abrindo o arquivo...",
+  "@voiceFileBadge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

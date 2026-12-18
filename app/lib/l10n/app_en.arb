@@ -434,5 +434,10 @@
   "openDownloads": "Open the downloads page",
   "dontRemind": "Don't remind me again",
   "keyMonitor": "voice on speaker",
-  "monitorName": "Your voice on the speaker"
+  "monitorName": "Your voice on the speaker",
+  "voiceFile": "Voice from a file instead of the microphone (test)",
+  "voiceFileHint": "To compare versions: the song plays and the file's voice is measured as if it came from the microphone. Use a voice exported without effects that starts with the song. Nothing is recorded or saved.",
+  "voiceFilePick": "Choose file",
+  "voiceFileBadge": "Test: voice from {name} (not saved)",
+  "voiceFileLoading": "Opening the file..."
 }

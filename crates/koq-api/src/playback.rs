@@ -220,6 +220,7 @@ impl Session {
             show_needle: false,
             monitor: false,
             monitor_db: 0.0,
+            voice_file: None,
             gate_db: 0.0,
             threshold: 0.0,
             tolerance: koq_core::score::TOLERANCE,

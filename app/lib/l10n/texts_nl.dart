@@ -1489,4 +1489,23 @@ class TextsNl extends Texts {
 
   @override
   String get monitorName => 'Je stem via de speaker';
+
+  @override
+  String get voiceFile =>
+      'Stem uit een bestand in plaats van de microfoon (test)';
+
+  @override
+  String get voiceFileHint =>
+      'Om versies te vergelijken: het nummer speelt en de stem uit het bestand wordt gemeten alsof die van de microfoon komt. Gebruik een zonder effecten geëxporteerde stem die met het nummer begint. Er wordt niets opgenomen of bewaard.';
+
+  @override
+  String get voiceFilePick => 'Bestand kiezen';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: stem uit $name (niet bewaard)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Bestand openen...';
 }

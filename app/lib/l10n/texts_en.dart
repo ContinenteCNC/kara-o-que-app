@@ -1476,4 +1476,22 @@ class TextsEn extends Texts {
 
   @override
   String get monitorName => 'Your voice on the speaker';
+
+  @override
+  String get voiceFile => 'Voice from a file instead of the microphone (test)';
+
+  @override
+  String get voiceFileHint =>
+      'To compare versions: the song plays and the file\'s voice is measured as if it came from the microphone. Use a voice exported without effects that starts with the song. Nothing is recorded or saved.';
+
+  @override
+  String get voiceFilePick => 'Choose file';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: voice from $name (not saved)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Opening the file...';
 }

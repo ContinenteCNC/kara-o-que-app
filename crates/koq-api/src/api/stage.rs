@@ -50,6 +50,8 @@ pub struct SongView {
     /// Retorno da voz ao vivo: ligado e volume (dB).
     pub monitor: bool,
     pub monitor_db: f64,
+    /// Último arquivo de voz usado no lugar do microfone (teste).
+    pub voice_file: Option<String>,
     /// Volume mínimo (dB) e limiar de periodicidade do microfone.
     pub gate_db: f64,
     pub threshold: f64,
@@ -221,6 +223,18 @@ impl Stage {
     /// Liga ou desliga o retorno da voz ao vivo e acerta o volume (dB). Fica salvo.
     pub fn set_monitor(&self, on: bool, gain_db: f64) -> Result<(), AppError> {
         self.0.set_monitor(on, gain_db)
+    }
+
+    /// Teste: a voz de um arquivo (que começa junto com a música) no lugar do microfone; `None` volta ao
+    /// microfone. Com o arquivo, não grava nem salva a sessão.
+    pub fn set_voice_input(&self, path: Option<String>) -> Result<(), AppError> {
+        self.0.set_voice_input(path.map(Into::into))
+    }
+
+    /// O arquivo no lugar do microfone, se há um.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn voice_input(&self) -> Option<String> {
+        self.0.voice_input().map(|p| p.display().to_string())
     }
 
     /// Começa do zero, ou recomeça descartando o que foi cantado.

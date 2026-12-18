@@ -117,6 +117,12 @@ class _Rust extends Fake implements RustLibApi {
   bool uvrReminder = false;
 
   @override
+  Future<String?> crateApiSettingsPickAudioFile({
+    required String title,
+    String? from,
+  }) async => r'D:\teste\voz.wav';
+
+  @override
   Future<Startup> crateApiSettingsStartup() async =>
       Startup(fullScreen: false, uvrReminder: uvrReminder);
 
@@ -463,6 +469,7 @@ class _Stage extends Fake implements Stage {
     showNeedle: true,
     monitor: monitor,
     monitorDb: 0,
+    voiceFile: null,
     gateDb: -50,
     threshold: .15,
     tolerance: .5,
@@ -574,6 +581,15 @@ class _Stage extends Fake implements Stage {
   @override
   Future<void> setMonitor({required bool on_, required double gainDb}) async =>
       done.add('monitor $on_ $gainDb');
+  String? voice;
+  @override
+  String? voiceInput() => voice;
+  @override
+  Future<void> setVoiceInput({String? path}) async {
+    voice = path;
+    done.add('voz $path');
+  }
+
   @override
   Future<void> close() async => done.add('close');
   @override
@@ -1020,5 +1036,32 @@ void main() {
       find.text('O Ultimate Vocal Remover 6 não foi instalado'),
       findsNothing,
     );
+  });
+
+  testWidgets('a voz de um arquivo no lugar do microfone', (tester) async {
+    tester.view
+      ..physicalSize = const Size(1280, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const KaraOQueApp());
+    await tester.pumpAndSettle();
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.enter);
+    final row = find.ancestor(
+      of: find.text('Voz de um arquivo no lugar do microfone (teste)'),
+      matching: find.byType(Row),
+    );
+    await tester.tap(
+      find.descendant(of: row.first, matching: find.byType(Switch)),
+    );
+    await tester.pumpAndSettle();
+    expect(rust.stage.done, contains(r'voz D:\teste\voz.wav'));
+    expect(find.text('voz.wav'), findsOneWidget);
+    await tester.tap(find.text('Cantar').last);
+    await tester.pump();
+    expect(find.text('Teste: voz de voz.wav (não salva)'), findsOneWidget);
+    expect(rust.stage.done, contains('sing false'));
+    rust.stage.voice = null;
+    await key(tester, LogicalKeyboardKey.escape);
   });
 }

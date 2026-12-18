@@ -35,6 +35,9 @@ class _SingScreenState extends State<SingScreen>
   static const _praise = 2.0;
 
   late final Stage _stage = widget.open.stage!;
+
+  /// Teste: a voz vem deste arquivo, não do microfone.
+  late final String? _voiceFile = _stage.voiceInput();
   late final SongView _song = widget.open.view!;
   late final ValueNotifier<Frame> _frame;
   late final Ticker _ticker;
@@ -516,6 +519,15 @@ class _SingScreenState extends State<SingScreen>
             original: _original,
             status: _stage.audioStatus,
             stalls: () => _stalls,
+          ),
+        ),
+      if (_voiceFile case final file?)
+        Positioned(
+          left: 32,
+          top: 10,
+          child: Text(
+            tr.voiceFileBadge(file.split(RegExp(r'[\\/]')).last),
+            style: inter(13, color: Palco.amber, weight: FontWeight.w600),
           ),
         ),
       if (_hint != null)

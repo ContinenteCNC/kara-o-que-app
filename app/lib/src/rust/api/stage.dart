@@ -51,6 +51,10 @@ abstract class Stage implements RustOpaqueInterface {
   /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
   Future<void> setTone({required int tone});
 
+  /// Teste: a voz de um arquivo (que começa junto com a música) no lugar do microfone; `None` volta ao
+  /// microfone. Com o arquivo, não grava nem salva a sessão.
+  Future<void> setVoiceInput({String? path});
+
   void setVolumes({required double music, required double vocal});
 
   /// Começa do zero, ou recomeça descartando o que foi cantado.
@@ -60,6 +64,9 @@ abstract class Stage implements RustOpaqueInterface {
   Future<bool> toneReady({required int tone});
 
   Future<SongView> view();
+
+  /// O arquivo no lugar do microfone, se há um.
+  String? voiceInput();
 }
 
 /// Estado do áudio, para o diagnóstico.
@@ -513,6 +520,9 @@ class SongView {
   final bool monitor;
   final double monitorDb;
 
+  /// Último arquivo de voz usado no lugar do microfone (teste).
+  final String? voiceFile;
+
   /// Volume mínimo (dB) e limiar de periodicidade do microfone.
   final double gateDb;
   final double threshold;
@@ -558,6 +568,7 @@ class SongView {
     required this.showNeedle,
     required this.monitor,
     required this.monitorDb,
+    this.voiceFile,
     required this.gateDb,
     required this.threshold,
     required this.tolerance,
@@ -592,6 +603,7 @@ class SongView {
       showNeedle.hashCode ^
       monitor.hashCode ^
       monitorDb.hashCode ^
+      voiceFile.hashCode ^
       gateDb.hashCode ^
       threshold.hashCode ^
       tolerance.hashCode ^
@@ -628,6 +640,7 @@ class SongView {
           showNeedle == other.showNeedle &&
           monitor == other.monitor &&
           monitorDb == other.monitorDb &&
+          voiceFile == other.voiceFile &&
           gateDb == other.gateDb &&
           threshold == other.threshold &&
           tolerance == other.tolerance &&

@@ -1481,4 +1481,22 @@ class TextsPl extends Texts {
 
   @override
   String get monitorName => 'Twój głos w głośniku';
+
+  @override
+  String get voiceFile => 'Głos z pliku zamiast mikrofonu (test)';
+
+  @override
+  String get voiceFileHint =>
+      'Do porównywania wersji: piosenka gra, a głos z pliku jest mierzony tak, jakby szedł z mikrofonu. Użyj głosu wyeksportowanego bez efektów, który zaczyna się razem z piosenką. Nic nie jest nagrywane ani zapisywane.';
+
+  @override
+  String get voiceFilePick => 'Wybierz plik';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: głos z $name (nie zapisano)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Otwieranie pliku...';
 }

@@ -1491,4 +1491,22 @@ class TextsDe extends Texts {
 
   @override
   String get monitorName => 'Deine Stimme im Lautsprecher';
+
+  @override
+  String get voiceFile => 'Stimme aus einer Datei statt Mikrofon (Test)';
+
+  @override
+  String get voiceFileHint =>
+      'Zum Vergleichen von Versionen: Das Lied läuft und die Stimme der Datei wird gemessen, als käme sie vom Mikrofon. Nimm eine ohne Effekte exportierte Stimme, die mit dem Lied beginnt. Nichts wird aufgenommen oder gespeichert.';
+
+  @override
+  String get voiceFilePick => 'Datei wählen';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: Stimme aus $name (nicht gespeichert)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Datei wird geöffnet...';
 }

@@ -1478,4 +1478,22 @@ class TextsRu extends Texts {
 
   @override
   String get monitorName => 'Твой голос в колонке';
+
+  @override
+  String get voiceFile => 'Голос из файла вместо микрофона (тест)';
+
+  @override
+  String get voiceFileHint =>
+      'Для сравнения версий: песня играет, а голос из файла измеряется, как будто он идёт с микрофона. Используй голос, экспортированный без эффектов и начинающийся вместе с песней. Ничего не записывается и не сохраняется.';
+
+  @override
+  String get voiceFilePick => 'Выбрать файл';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Тест: голос из $name (не сохраняется)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Открываю файл...';
 }

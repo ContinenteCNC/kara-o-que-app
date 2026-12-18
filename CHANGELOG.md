@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.10.5 (2026-12-18, TESTE)
+
+- Teste para comparar com o Karaokê 1.x: "Voz de um arquivo no lugar do microfone", em Antes de cantar. A música toca e
+  cada amostra que chega do microfone é trocada pela do arquivo no mesmo ponto da música; o relógio, os blocos, o
+  detector e o desenho continuam os do microfone de verdade. O arquivo precisa começar junto com a música (gravação ou
+  voz exportada sem efeitos). Não grava nem salva a sessão. O microfone continua precisando estar ligado.
+
 ## 0.10.4 (2026-12-18)
 
 - Tecla G cantando: desce o volume da sua voz na caixa nos mesmos degraus de M e V (100, 80, 60, 40, 20%, mudo, de novo
