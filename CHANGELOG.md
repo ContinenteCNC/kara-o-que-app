@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.8.0 (2026-12-18)
+
+- Instalador: `installer\build.ps1` gera `dist\Kara-o-que-Setup.exe` (Inno Setup, só para o usuário, sem
+  administrador). Pergunta o idioma (português ou inglês), que vira o idioma inicial do programa até ser trocado em
+  Configurações, e oferece baixar o Ultimate Vocal Remover 6 do site oficial (versão indicada pela placa de vídeo,
+  SHA-256 conferido), como o do Karaokê 1.x. Desinstalar deixa dados, gravações e músicas.
+- O runtime do Visual C++ vai ao lado do programa: abre num PC que nunca o instalou.
+- Ícone do programa (o mesmo do Karaokê 1.x) no lugar do ícone padrão do Flutter.
+
 ## 0.7.3 (2026-12-18)
 
 - A gravação vem ligada por padrão numa instalação nova (Configurações > Começo da música muda; quem já escolheu

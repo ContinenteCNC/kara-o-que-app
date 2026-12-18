@@ -178,11 +178,21 @@ pub struct Startup {
 }
 
 pub fn startup() -> Result<Startup, AppError> {
-    let c = &data()?.config;
+    let d = &*data()?;
     Ok(Startup {
-        language: Choice::Language.read(c),
-        full_screen: Toggle::FullScreen.read(c),
+        language: Choice::Language.read(&d.config).or_else(|| installer_language(&d.dir)),
+        full_screen: Toggle::FullScreen.read(&d.config),
     })
+}
+
+/// Escrito pelo Kara-o-que-Setup com o idioma escolhido nele.
+pub const INSTALLER_LANGUAGE: &str = "idioma-instalador.txt";
+
+/// O idioma do instalador vale até alguém escolher outro em Configurações.
+fn installer_language(dir: &Path) -> Option<String> {
+    let text = std::fs::read_to_string(dir.join(INSTALLER_LANGUAGE)).ok()?;
+    let code = text.trim();
+    (!code.is_empty()).then(|| code.to_owned())
 }
 
 pub fn set_number(which: Number, value: f64) -> Result<(), AppError> {

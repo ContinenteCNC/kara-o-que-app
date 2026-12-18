@@ -143,3 +143,15 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `examples/separate.rs` separa um mp3 de verdade (usar `KOQ_DATA` temporário). Testes do download nunca baixam música:
   o yt-dlp foi conferido só com `--simulate`. Baixar de verdade fica para o Bruno.
 - ONNX (separar sem o UVR) ficou para depois, como opção (decisão 4 do plano).
+
+## Instalador (etapa 7): decisões (2026-12-18)
+- `installer\build.ps1` -> `dist\Kara-o-que-Setup.exe` (fora do git). AppId próprio (nunca mudar), outro programa que o
+  Karaokê 1.x: os dois podem ficar instalados. Por usuário, sem administrador, em %LOCALAPPDATA%\Programs\Kara-o-que.
+- Idiomas do instalador = os do programa (pt, en). Ele grava `%APPDATA%\Kara-o-que\idioma-instalador.txt`; `startup()`
+  usa esse idioma enquanto `ui.lang` não existir.
+- Página do UVR copiada do 1.x (mesmas versões e SHA-256 da 6.0.2). Sem aviso de "UVR pendente" ao abrir: Adicionar
+  músicas já leva ao site do UVR.
+- Runtime do Visual C++ (msvcp140, vcruntime140, vcruntime140_1) instalado ao lado do .exe pelo CMake
+  (InstallRequiredSystemLibraries); o build.ps1 confere.
+- Importar do 1.x (DECIDIDO pelo Bruno 2026-12-18): só ele usou o Python (PC e notebook). NÃO vai no instalador; no
+  notebook ele usa o botão de Cantores uma vez, e depois a função sai do programa (botão, textos e koq-store/import.rs).
