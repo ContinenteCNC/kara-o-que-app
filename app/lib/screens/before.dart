@@ -55,11 +55,29 @@ class _BeforeScreenState extends State<BeforeScreen> {
     // A música acabou de abrir no tom lembrado.
     if (open.view != null && !_asked) {
       _asked = true;
+      _monitor = open.view!.monitor;
+      _monitorDb = open.view!.monitorDb;
       _setTone(open.tone);
     }
   }
 
   bool _asked = false;
+
+  /// Retorno da voz ao vivo: ligado e volume (dB), como estão salvos.
+  bool? _monitor;
+  double _monitorDb = 0;
+
+  Future<void> _setMonitor(bool on, double db) async {
+    setState(() {
+      _monitor = on;
+      _monitorDb = db;
+    });
+    try {
+      await widget.open.stage?.setMonitor(on_: on, gainDb: db);
+    } catch (e) {
+      if (mounted) tell(context, problemText(e).$1);
+    }
+  }
 
   @override
   void initState() {
@@ -305,6 +323,8 @@ class _BeforeScreenState extends State<BeforeScreen> {
                 ),
               ),
               const SizedBox(height: 8),
+              _monitorRow(),
+              const SizedBox(height: 8),
               ChoiceRow<int>(
                 tr.tone,
                 hint: !view.canChangeTone
@@ -380,6 +400,69 @@ class _BeforeScreenState extends State<BeforeScreen> {
           ],
         ),
       ],
+    );
+  }
+
+  /// Voz na caixa pela saída do programa, com os efeitos de Voz e efeitos.
+  Widget _monitorRow() {
+    final on = _monitor ?? false;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      decoration: BoxDecoration(
+        color: Palco.veil(.03),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2,
+                  children: [
+                    Text(
+                      tr.liveMonitor,
+                      style: inter(14, weight: FontWeight.w600),
+                    ),
+                    Text(
+                      tr.liveMonitorHint,
+                      style: inter(12, color: Palco.secondary),
+                    ),
+                  ],
+                ),
+              ),
+              Switch(
+                value: on,
+                activeTrackColor: Palco.coral,
+                onChanged: (v) => _setMonitor(v, _monitorDb),
+              ),
+            ],
+          ),
+          if (on)
+            Row(
+              children: [
+                Expanded(
+                  child: Slider(
+                    value: _monitorDb,
+                    min: -20,
+                    max: 20,
+                    divisions: 40,
+                    onChanged: (v) => _setMonitor(true, v.roundToDouble()),
+                  ),
+                ),
+                SizedBox(
+                  width: 56,
+                  child: Text(
+                    '${signed(_monitorDb.round())} dB',
+                    textAlign: TextAlign.right,
+                    style: inter(14, color: Palco.secondary),
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
     );
   }
 

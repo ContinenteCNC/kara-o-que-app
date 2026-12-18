@@ -410,10 +410,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
   List<Widget> _rows(SettingsView s) => switch (_category) {
     _Category.audio => _audio(s),
     _Category.microphone => _microphone(s),
-    _Category.voice => voiceRows(_voice!, (v) {
-      setState(() => _voice = v);
-      _do(saveVoiceSettings(settings: v));
-    }),
+    _Category.voice => [
+      ...voiceRows(_voice!, (v) {
+        setState(() => _voice = v);
+        _do(saveVoiceSettings(settings: v));
+      }),
+      SwitchRow(
+        tr.liveMonitor,
+        hint: tr.liveMonitorHint,
+        value: s.monitor,
+        onChanged: (on) => _switch(Toggle.monitor, on),
+      ),
+      if (s.monitor)
+        NumberRow(
+          tr.liveMonitorVolume,
+          value: s.monitorDb,
+          min: -20,
+          max: 20,
+          step: 1,
+          show: (v) => '${signed(v.round())} dB',
+          onChanged: (v) => _number(Number.monitorDb, v),
+        ),
+    ],
     _Category.volumes => _volumes(s),
     _Category.recordings => _recordings(s),
     _Category.songs => _songs(s),

@@ -142,6 +142,9 @@ enum Number {
   playbackVoice,
   playbackMusic,
   playbackVocal,
+
+  /// Volume do retorno ao vivo (dB).
+  monitorDb,
 }
 
 class SettingsView {
@@ -163,6 +166,8 @@ class SettingsView {
   final bool fullScreen;
   final bool showOriginal;
   final bool showNeedle;
+  final bool monitor;
+  final double monitorDb;
   final String? microphone;
   final String? output;
   final String? language;
@@ -194,6 +199,8 @@ class SettingsView {
     required this.fullScreen,
     required this.showOriginal,
     required this.showNeedle,
+    required this.monitor,
+    required this.monitorDb,
     this.microphone,
     this.output,
     this.language,
@@ -223,6 +230,8 @@ class SettingsView {
       fullScreen.hashCode ^
       showOriginal.hashCode ^
       showNeedle.hashCode ^
+      monitor.hashCode ^
+      monitorDb.hashCode ^
       microphone.hashCode ^
       output.hashCode ^
       language.hashCode ^
@@ -254,6 +263,8 @@ class SettingsView {
           fullScreen == other.fullScreen &&
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
+          monitor == other.monitor &&
+          monitorDb == other.monitorDb &&
           microphone == other.microphone &&
           output == other.output &&
           language == other.language &&
@@ -297,4 +308,7 @@ enum Toggle {
 
   /// O ponteiro de afinação começa à mostra.
   showNeedle,
+
+  /// Retorno da voz ao vivo pela saída do programa.
+  monitor,
 }

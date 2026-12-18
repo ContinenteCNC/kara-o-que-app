@@ -1441,4 +1441,14 @@ class TextsPt extends Texts {
   @override
   String get voiceHeard =>
       'Verde: o detector ouve sua voz (volume e rigor). Vermelho: algum dos dois barrou.';
+
+  @override
+  String get liveMonitor => 'Ouvir minha voz na caixa';
+
+  @override
+  String get liveMonitorHint =>
+      'Retorno ao vivo pela saída do programa, com os efeitos de Voz e efeitos. Desligue se o microfone já tem retorno próprio';
+
+  @override
+  String get liveMonitorVolume => 'Volume do retorno';
 }

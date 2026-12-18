@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.9.0 (2026-12-18)
+
+- Etapa 8, retorno ao vivo: "Ouvir minha voz na caixa" na tela Antes de cantar (com volume, -20 a +20 dB) e em
+  Configurações > Voz e efeitos. Desligado por padrão. A voz sai pela saída do programa com os efeitos de Voz e efeitos
+  quando eles estão ligados: equalizador, compressor, limitador sem olhar adiante (não soma atraso) e reverb (somado
+  em mono). Os efeitos rodam em blocos de 128 amostras (2,7 ms a 48 kHz), ~9% do tempo real no pior caso (igreja).
+- `koq stress --fx [--church]` e `koq sim` (arranjo KoqFx) testam o retorno com os efeitos.
+
 ## 0.8.11 (2026-12-18)
 
 - Sai a importação dos dados do Karaokê 1.x (botão em Cantores, `koq import` e o código), a pedido do Bruno: ele já

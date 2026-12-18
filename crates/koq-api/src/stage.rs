@@ -1,6 +1,7 @@
 //! O canto: uma thread é dona do áudio, da gravação e da análise; a interface pede retratos.
 
-use crate::api::settings::Toggle;
+use crate::api::recordings::voice_settings;
+use crate::api::settings::{Number, Toggle};
 use crate::api::stage::{
     AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, SongView,
 };
@@ -11,6 +12,7 @@ use crate::tracks::{self, Loaded};
 use koq_audio::engine::{self, AudioError, Engine, Timing};
 use koq_audio::faults::{Fault, Faults};
 use koq_audio::live::{Live, Settings};
+use koq_audio::monitor::{LiveFx, MonitorControl};
 use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
 use koq_audio::record::Recorder;
 use koq_audio::worker::MicWorker;
@@ -38,6 +40,10 @@ const MAX_GUESS: f64 = 0.1;
 const MAX_RATE: u32 = 48_000;
 /// Volta automática: quanto antes da frase (s), como nos pulos do cantor.
 const LEAD: f64 = 1.5;
+/// Nível da voz cantada em cheio no retorno ao vivo (-26 dB): o compressor age em relação a ele.
+const LIVE_TYPICAL: f32 = 0.05;
+/// Volume do retorno ao vivo (dB).
+pub const MONITOR_DB: (f64, f64) = (-20.0, 20.0);
 /// Quantas músicas o registro de travadas guarda.
 const LOG_LINES: usize = 200;
 /// Mais que os pontos de uma tela comum.
@@ -148,6 +154,8 @@ struct Opened {
     tone: AtomicI32,
     delay_ms: f64,
     sound: Mutex<(Arc<OutputShared>, [f32; 2])>,
+    /// Retorno ao vivo; troca com os dispositivos. `None` = teste em laço, sem retorno.
+    monitor: Mutex<Option<MonitorControl>>,
     /// Troca quando os dispositivos são reabertos.
     health: Mutex<(Arc<Timing>, Arc<Faults>)>,
     view: Mutex<View>,
@@ -287,6 +295,19 @@ impl Running {
         s.0.set_volumes(music, vocal);
     }
 
+    pub fn set_monitor(&self, on: bool, gain_db: f64) -> Result<(), AppError> {
+        {
+            let c = &mut data()?.config;
+            let (section, key, _) = Number::MonitorDb.key();
+            c.set(section, key, gain_db.clamp(MONITOR_DB.0, MONITOR_DB.1))?;
+            c.set("monitor", "on", on)?;
+        }
+        if let Some(m) = &*lock(&self.opened.monitor) {
+            apply_monitor(m, self.opened.mic_rate);
+        }
+        Ok(())
+    }
+
     pub fn save(&self, ranked: bool) -> Result<u32, AppError> {
         let (reply, answer) = channel();
         self.send(Order::Save { ranked, reply });
@@ -379,6 +400,8 @@ impl Running {
             voice_wave: o.waves[1].clone(),
             show_original: o.show_original,
             show_needle: o.show_needle,
+            monitor: monitor_on(),
+            monitor_db: monitor_db(),
             gate_db,
             threshold,
             tolerance: koq_core::score::TOLERANCE,
@@ -641,6 +664,11 @@ fn start(
         volumes.1 = 0.0;
     }
     let sound = engine.control.output.clone();
+    // Num teste em laço o retorno realimentaria a si mesmo.
+    let monitor = (!options.loopback).then(|| engine.control.monitor.clone());
+    if let Some(m) = &monitor {
+        apply_monitor(m, engine.in_rate);
+    }
     let health = (engine.timing.clone(), engine.control.faults.clone());
     let delay_ms = if options.loopback { 0.0 } else { delay_ms };
     let start_volumes = [volumes.0 as f32, volumes.1 as f32];
@@ -677,6 +705,7 @@ fn start(
         rate,
         tone: AtomicI32::new(0),
         sound: Mutex::new((sound, start_volumes)),
+        monitor: Mutex::new(monitor),
         view: Mutex::new(view),
         txt,
         song,
@@ -838,6 +867,10 @@ impl Thread {
             s.0.set_volumes(s.1[0], s.1[1]);
         }
         *lock(&o.health) = (engine.timing.clone(), engine.control.faults.clone());
+        if !self.loopback {
+            apply_monitor(&engine.control.monitor, engine.in_rate);
+            *lock(&o.monitor) = Some(engine.control.monitor.clone());
+        }
         let mut v = lock(&o.view);
         // Volta um pouco antes da frase em que parou, para dar tempo de entrar.
         let started = |l: &&Range<usize>| o.song.notes[l.start].start <= v.heard.1;
@@ -1109,4 +1142,24 @@ impl Thread {
         }
         Ok(removed)
     }
+}
+
+fn monitor_on() -> bool {
+    data().is_ok_and(|d| Toggle::Monitor.read(&d.config))
+}
+
+fn monitor_db() -> f64 {
+    data().map_or(0.0, |d| Number::MonitorDb.read(&d.config))
+}
+
+/// Retorno ao vivo como está salvo: ligado, volume e os efeitos de Voz e efeitos (se ligados).
+fn apply_monitor(m: &MonitorControl, mic_rate: u32) {
+    let on = monitor_on();
+    let gain = 10f64.powf(monitor_db().clamp(MONITOR_DB.0, MONITOR_DB.1) / 20.0) as f32;
+    let fx = voice_settings()
+        .ok()
+        .filter(|v| v.enabled)
+        .map(|v| LiveFx::new(v.chain(), mic_rate, LIVE_TYPICAL));
+    m.set_fx(fx);
+    m.set(on, gain);
 }

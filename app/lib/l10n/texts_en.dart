@@ -1443,4 +1443,14 @@ class TextsEn extends Texts {
   @override
   String get voiceHeard =>
       'Green: the detector hears your voice (volume and strictness). Red: one of them blocked it.';
+
+  @override
+  String get liveMonitor => 'Hear my voice on the speaker';
+
+  @override
+  String get liveMonitorHint =>
+      'Live monitoring through the program\'s output, with the Voice and effects settings. Turn it off if your microphone already has its own monitoring';
+
+  @override
+  String get liveMonitorVolume => 'Monitoring volume';
 }

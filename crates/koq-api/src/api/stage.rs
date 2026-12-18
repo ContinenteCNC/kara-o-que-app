@@ -47,6 +47,9 @@ pub struct SongView {
     pub show_original: bool,
     /// O ponteiro de afinação começa à mostra.
     pub show_needle: bool,
+    /// Retorno da voz ao vivo: ligado e volume (dB).
+    pub monitor: bool,
+    pub monitor_db: f64,
     /// Volume mínimo (dB) e limiar de periodicidade do microfone.
     pub gate_db: f64,
     pub threshold: f64,
@@ -213,6 +216,11 @@ impl Stage {
     #[flutter_rust_bridge::frb(sync)]
     pub fn set_volumes(&self, music: f64, vocal: f64) {
         self.0.set_volumes(music as f32, vocal as f32);
+    }
+
+    /// Liga ou desliga o retorno da voz ao vivo e acerta o volume (dB). Fica salvo.
+    pub fn set_monitor(&self, on: bool, gain_db: f64) -> Result<(), AppError> {
+        self.0.set_monitor(on, gain_db)
     }
 
     /// Começa do zero, ou recomeça descartando o que foi cantado.

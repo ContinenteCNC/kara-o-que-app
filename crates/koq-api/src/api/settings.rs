@@ -25,10 +25,12 @@ pub enum Number {
     PlaybackVoice,
     PlaybackMusic,
     PlaybackVocal,
+    /// Volume do retorno ao vivo (dB).
+    MonitorDb,
 }
 
 impl Number {
-    fn key(self) -> (&'static str, &'static str, f64) {
+    pub(crate) fn key(self) -> (&'static str, &'static str, f64) {
         match self {
             Self::GateDb => ("mic", "gate_db", GATE_DB),
             Self::Threshold => ("mic", "yin", THRESHOLD),
@@ -39,10 +41,11 @@ impl Number {
             Self::PlaybackVoice => ("start", "review_voice", 1.0),
             Self::PlaybackMusic => ("start", "review_instrumental", 1.0),
             Self::PlaybackVocal => ("start", "review_vocal", 0.0),
+            Self::MonitorDb => ("monitor", "gain_db", 0.0),
         }
     }
 
-    fn read(self, c: &Config) -> f64 {
+    pub(crate) fn read(self, c: &Config) -> f64 {
         let (section, key, default) = self.key();
         c.get(section, key).unwrap_or(default)
     }
@@ -59,6 +62,8 @@ pub enum Toggle {
     ShowOriginal,
     /// O ponteiro de afinação começa à mostra.
     ShowNeedle,
+    /// Retorno da voz ao vivo pela saída do programa.
+    Monitor,
 }
 
 impl Toggle {
@@ -70,6 +75,7 @@ impl Toggle {
             Self::FullScreen => ("ui", "fullscreen", false),
             Self::ShowOriginal => ("start", "show_orig", true),
             Self::ShowNeedle => ("start", "show_needle", true),
+            Self::Monitor => ("monitor", "on", false),
         }
     }
 
@@ -124,6 +130,8 @@ pub struct SettingsView {
     pub full_screen: bool,
     pub show_original: bool,
     pub show_needle: bool,
+    pub monitor: bool,
+    pub monitor_db: f64,
     pub microphone: Option<String>,
     pub output: Option<String>,
     pub language: Option<String>,
@@ -164,6 +172,8 @@ pub fn settings() -> Result<SettingsView, AppError> {
         full_screen: Toggle::FullScreen.read(c),
         show_original: Toggle::ShowOriginal.read(c),
         show_needle: Toggle::ShowNeedle.read(c),
+        monitor: Toggle::Monitor.read(c),
+        monitor_db: Number::MonitorDb.read(c),
         microphone: Choice::Microphone.read(c),
         output: Choice::Output.read(c),
         language: Choice::Language.read(c),

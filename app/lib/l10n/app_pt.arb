@@ -847,5 +847,8 @@
       }
     }
   },
-  "voiceHeard": "Verde: o detector ouve sua voz (volume e rigor). Vermelho: algum dos dois barrou."
+  "voiceHeard": "Verde: o detector ouve sua voz (volume e rigor). Vermelho: algum dos dois barrou.",
+  "liveMonitor": "Ouvir minha voz na caixa",
+  "liveMonitorHint": "Retorno ao vivo pela saída do programa, com os efeitos de Voz e efeitos. Desligue se o microfone já tem retorno próprio",
+  "liveMonitorVolume": "Volume do retorno"
 }

@@ -2643,6 +2643,24 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Verde: o detector ouve sua voz (volume e rigor). Vermelho: algum dos dois barrou.'**
   String get voiceHeard;
+
+  /// No description provided for @liveMonitor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir minha voz na caixa'**
+  String get liveMonitor;
+
+  /// No description provided for @liveMonitorHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Retorno ao vivo pela saída do programa, com os efeitos de Voz e efeitos. Desligue se o microfone já tem retorno próprio'**
+  String get liveMonitorHint;
+
+  /// No description provided for @liveMonitorVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume do retorno'**
+  String get liveMonitorVolume;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

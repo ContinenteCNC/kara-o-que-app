@@ -44,6 +44,9 @@ abstract class Stage implements RustOpaqueInterface {
 
   void seek({required double t});
 
+  /// Liga ou desliga o retorno da voz ao vivo e acerta o volume (dB). Fica salvo.
+  Future<void> setMonitor({required bool on_, required double gainDb});
+
   /// Muda o tom (-6 a 6 semitons) e descarta o que foi cantado. As notas mudam: pedir [`Self::view`]
   /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
   Future<void> setTone({required int tone});
@@ -506,6 +509,10 @@ class SongView {
   /// O ponteiro de afinação começa à mostra.
   final bool showNeedle;
 
+  /// Retorno da voz ao vivo: ligado e volume (dB).
+  final bool monitor;
+  final double monitorDb;
+
   /// Volume mínimo (dB) e limiar de periodicidade do microfone.
   final double gateDb;
   final double threshold;
@@ -549,6 +556,8 @@ class SongView {
     required this.voiceWave,
     required this.showOriginal,
     required this.showNeedle,
+    required this.monitor,
+    required this.monitorDb,
     required this.gateDb,
     required this.threshold,
     required this.tolerance,
@@ -581,6 +590,8 @@ class SongView {
       voiceWave.hashCode ^
       showOriginal.hashCode ^
       showNeedle.hashCode ^
+      monitor.hashCode ^
+      monitorDb.hashCode ^
       gateDb.hashCode ^
       threshold.hashCode ^
       tolerance.hashCode ^
@@ -615,6 +626,8 @@ class SongView {
           voiceWave == other.voiceWave &&
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
+          monitor == other.monitor &&
+          monitorDb == other.monitorDb &&
           gateDb == other.gateDb &&
           threshold == other.threshold &&
           tolerance == other.tolerance &&

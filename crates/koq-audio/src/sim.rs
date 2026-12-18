@@ -36,6 +36,8 @@ impl Rng {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Arrangement {
     Koq,
+    /// O nosso com os efeitos ao vivo (reverb da igreja, o mais pesado).
+    KoqFx,
     /// Fila de `engine.rs` do Open Karaoke 0.2.1: folga de 128 amostras, excesso jogado fora a seco.
     OpenKaraoke,
 }
@@ -160,7 +162,18 @@ pub fn run(s: &Scenario, seed: u64) -> Report {
     w.worker.hardware_s = HARDWARE_S;
     w.control
         .monitor
-        .set(s.arrangement == Arrangement::Koq, 1.0);
+        .set(s.arrangement != Arrangement::OpenKaraoke, 1.0);
+    if s.arrangement == Arrangement::KoqFx {
+        let fx = crate::monitor::LiveFx::new(
+            koq_core::fx::Settings {
+                room: koq_core::fx::Room::Church,
+                ..koq_core::fx::Settings::default()
+            },
+            RATE,
+            TONE_AMP as f32,
+        );
+        w.control.monitor.set_fx(Some(fx));
+    }
     // Música muda de 60 s em laço: a posição é conferida, e o retorno fica sozinho na saída.
     let track = Arc::new(Track {
         samples: vec![0.0; 2 * 60 * RATE as usize],
@@ -289,10 +302,12 @@ pub fn run(s: &Scenario, seed: u64) -> Report {
     r.output_underruns = f.count(Fault::OutputUnderrun);
     r.mic_lost += f.count(Fault::MicOverrun);
     (r.underruns, r.cuts) = match s.arrangement {
-        Arrangement::Koq => (f.count(Fault::MonitorUnderrun), f.count(Fault::MonitorCut)),
+        Arrangement::Koq | Arrangement::KoqFx => {
+            (f.count(Fault::MonitorUnderrun), f.count(Fault::MonitorCut))
+        }
         Arrangement::OpenKaraoke => (theirs.underruns, theirs.cuts),
     };
-    if s.arrangement == Arrangement::Koq {
+    if s.arrangement != Arrangement::OpenKaraoke {
         let times = f.times(Fault::MonitorUnderrun);
         r.late_underruns = times.iter().filter(|t| **t > 61_000_000_000).count() as u64;
     }

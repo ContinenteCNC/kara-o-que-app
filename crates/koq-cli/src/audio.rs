@@ -295,6 +295,15 @@ pub fn stress(args: &Args) -> Res {
         g => g.unwrap_or(1.0) as f32,
     };
     engine.control.monitor.set(!args.has("no-monitor"), gain);
+    if args.has("fx") {
+        // Efeitos padrão (reverb de palco), com o reverb da igreja se pedido: o caso mais pesado.
+        let mut s = koq_core::fx::Settings::default();
+        if args.has("church") {
+            s.room = koq_core::fx::Room::Church;
+        }
+        let live = koq_audio::monitor::LiveFx::new(s, engine.in_rate, 0.05);
+        engine.control.monitor.set_fx(Some(live));
+    }
     let stop = Arc::new(AtomicBool::new(false));
     let burners: Vec<_> = (0..threads)
         .map(|i| {
@@ -434,7 +443,11 @@ pub fn sim(args: &Args) -> Res {
     for (in_block, out_block) in [(480, 480), (256, 256)] {
         for jitter_ms in [0.2, 1.0, 3.0] {
             for in_ppm in [20.0, 1000.0] {
-                for arrangement in [Arrangement::OpenKaraoke, Arrangement::Koq] {
+                for arrangement in [
+                    Arrangement::OpenKaraoke,
+                    Arrangement::Koq,
+                    Arrangement::KoqFx,
+                ] {
                     let s = Scenario {
                         minutes,
                         in_block,
