@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.10.6 (2026-12-19, TESTE)
+
+- Voz de um arquivo no lugar do microfone: a voz do arquivo também toca na caixa, junto com a música e alinhada a ela,
+  sem ganho nem efeitos (faixa extra da saída). Cantando, G desce o volume dela em degraus de 20% até o mudo e Shift+G
+  sobe; o detector continua recebendo o arquivo sem ganho nenhum.
+
 ## 0.10.5 (2026-12-18, TESTE)
 
 - Teste para comparar com o Karaokê 1.x: "Voz de um arquivo no lugar do microfone", em Antes de cantar. A música toca e

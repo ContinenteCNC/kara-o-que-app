@@ -112,6 +112,7 @@ fn callbacks_do_not_allocate() {
     let song = koq_audio::output::Song {
         instrumental: track.clone(),
         vocal: Some(track),
+        extra: None,
         looped: true,
     };
     w.control.monitor.set(true, 0.5);
