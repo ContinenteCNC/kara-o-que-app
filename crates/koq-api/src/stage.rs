@@ -408,9 +408,9 @@ impl Running {
 
     pub fn view(&self) -> Result<SongView, AppError> {
         let o = &self.opened;
-        let (golden, (gate_db, threshold)) = {
+        let (golden, (gate_db, threshold), any_octave) = {
             let live = &lock(&o.view).live;
-            (live.scorer.golden().total, live.limits())
+            (live.scorer.golden().total, live.limits(), live.any_octave())
         };
         // Antes de `data`: ela também consulta as configurações.
         let can_change_tone = tracks::can_change_tone();
@@ -445,6 +445,12 @@ impl Running {
             gate_db,
             threshold,
             tolerance: koq_core::score::TOLERANCE,
+            window: (koq_core::pitch::WINDOW as f64 * (f64::from(o.mic_rate) / 48_000.0).max(1.0))
+                as u32,
+            analyses: koq_audio::live::FPS,
+            min_hz: koq_core::pitch::MIN_HZ,
+            max_hz: koq_core::pitch::MAX_HZ,
+            any_octave,
             has_vocal: o.has_vocal,
             music_volume: o.volumes.0,
             vocal_volume: o.volumes.1,

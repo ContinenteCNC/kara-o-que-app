@@ -1511,4 +1511,34 @@ class TextsNl extends Texts {
 
   @override
   String get voiceFileVolume => 'Stem uit het bestand';
+
+  @override
+  String get keyPythonStyle => 'kleuren van 1.x (test)';
+
+  @override
+  String get pythonStyleOn => 'Kleuren van Karaokê 1.x: aan';
+
+  @override
+  String get pythonStyleOff => 'Kleuren van Karaokê 1.x: uit';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · minimaal volume $gate dB · venster $window · $low–$high Hz · $rate/s · raak ±$tol · vertraging $delay ms · octaaf $fold';
+  }
+
+  @override
+  String get foldOn => 'aan';
+
+  @override
+  String get foldOff => 'uit';
 }

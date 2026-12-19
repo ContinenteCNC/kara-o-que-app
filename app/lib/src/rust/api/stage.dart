@@ -533,6 +533,13 @@ class SongView {
   /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
   final double tolerance;
 
+  /// Para conferir a detecção: amostras por análise, análises por segundo, faixa (Hz) e dobra de oitava.
+  final int window;
+  final double analyses;
+  final double minHz;
+  final double maxHz;
+  final bool anyOctave;
+
   /// A voz original está num arquivo separado e tem volume próprio.
   final bool hasVocal;
   final double musicVolume;
@@ -575,6 +582,11 @@ class SongView {
     required this.gateDb,
     required this.threshold,
     required this.tolerance,
+    required this.window,
+    required this.analyses,
+    required this.minHz,
+    required this.maxHz,
+    required this.anyOctave,
     required this.hasVocal,
     required this.musicVolume,
     required this.vocalVolume,
@@ -610,6 +622,11 @@ class SongView {
       gateDb.hashCode ^
       threshold.hashCode ^
       tolerance.hashCode ^
+      window.hashCode ^
+      analyses.hashCode ^
+      minHz.hashCode ^
+      maxHz.hashCode ^
+      anyOctave.hashCode ^
       hasVocal.hashCode ^
       musicVolume.hashCode ^
       vocalVolume.hashCode ^
@@ -647,6 +664,11 @@ class SongView {
           gateDb == other.gateDb &&
           threshold == other.threshold &&
           tolerance == other.tolerance &&
+          window == other.window &&
+          analyses == other.analyses &&
+          minHz == other.minHz &&
+          maxHz == other.maxHz &&
+          anyOctave == other.anyOctave &&
           hasVocal == other.hasVocal &&
           musicVolume == other.musicVolume &&
           vocalVolume == other.vocalVolume &&

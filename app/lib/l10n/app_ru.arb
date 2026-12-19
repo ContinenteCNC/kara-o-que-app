@@ -440,5 +440,11 @@
   "voiceFilePick": "Выбрать файл",
   "voiceFileBadge": "Тест: голос из {name} (не сохраняется)",
   "voiceFileLoading": "Открываю файл...",
-  "voiceFileVolume": "Голос из файла"
+  "voiceFileVolume": "Голос из файла",
+  "keyPythonStyle": "цвета 1.x (тест)",
+  "pythonStyleOn": "Цвета Karaokê 1.x: вкл.",
+  "pythonStyleOff": "Цвета Karaokê 1.x: выкл.",
+  "detectionParams": "YIN {yin} · мин. громкость {gate} дБ · окно {window} · {low}–{high} Гц · {rate}/с · попадание ±{tol} · задержка {delay} мс · октава {fold}",
+  "foldOn": "да",
+  "foldOff": "нет"
 }

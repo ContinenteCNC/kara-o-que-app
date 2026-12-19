@@ -440,5 +440,11 @@
   "voiceFilePick": "Вибрати файл",
   "voiceFileBadge": "Тест: голос із {name} (не зберігається)",
   "voiceFileLoading": "Відкриваю файл...",
-  "voiceFileVolume": "Голос із файлу"
+  "voiceFileVolume": "Голос із файлу",
+  "keyPythonStyle": "кольори 1.x (тест)",
+  "pythonStyleOn": "Кольори Karaokê 1.x: увімк.",
+  "pythonStyleOff": "Кольори Karaokê 1.x: вимк.",
+  "detectionParams": "YIN {yin} · мін. гучність {gate} дБ · вікно {window} · {low}–{high} Гц · {rate}/с · влучання ±{tol} · затримка {delay} мс · октава {fold}",
+  "foldOn": "так",
+  "foldOff": "ні"
 }

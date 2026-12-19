@@ -440,5 +440,11 @@
   "voiceFilePick": "Scegli file",
   "voiceFileBadge": "Test: voce da {name} (non salvato)",
   "voiceFileLoading": "Apertura del file...",
-  "voiceFileVolume": "Voce del file"
+  "voiceFileVolume": "Voce del file",
+  "keyPythonStyle": "colori 1.x (test)",
+  "pythonStyleOn": "Colori di Karaokê 1.x: attivi",
+  "pythonStyleOff": "Colori di Karaokê 1.x: disattivi",
+  "detectionParams": "YIN {yin} · volume minimo {gate} dB · finestra {window} · {low}–{high} Hz · {rate}/s · centro ±{tol} · ritardo {delay} ms · ottava {fold}",
+  "foldOn": "sì",
+  "foldOff": "no"
 }

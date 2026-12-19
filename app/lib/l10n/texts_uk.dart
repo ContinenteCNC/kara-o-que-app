@@ -1502,4 +1502,34 @@ class TextsUk extends Texts {
 
   @override
   String get voiceFileVolume => 'Голос із файлу';
+
+  @override
+  String get keyPythonStyle => 'кольори 1.x (тест)';
+
+  @override
+  String get pythonStyleOn => 'Кольори Karaokê 1.x: увімк.';
+
+  @override
+  String get pythonStyleOff => 'Кольори Karaokê 1.x: вимк.';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · мін. гучність $gate дБ · вікно $window · $low–$high Гц · $rate/с · влучання ±$tol · затримка $delay мс · октава $fold';
+  }
+
+  @override
+  String get foldOn => 'так';
+
+  @override
+  String get foldOff => 'ні';
 }

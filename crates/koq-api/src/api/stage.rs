@@ -57,6 +57,12 @@ pub struct SongView {
     pub threshold: f64,
     /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
     pub tolerance: f64,
+    /// Para conferir a detecção: amostras por análise, análises por segundo, faixa (Hz) e dobra de oitava.
+    pub window: u32,
+    pub analyses: f64,
+    pub min_hz: f64,
+    pub max_hz: f64,
+    pub any_octave: bool,
     /// A voz original está num arquivo separado e tem volume próprio.
     pub has_vocal: bool,
     pub music_volume: f64,

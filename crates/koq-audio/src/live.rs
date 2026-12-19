@@ -7,7 +7,8 @@ use koq_core::ultrastar::Song;
 use std::collections::VecDeque;
 
 /// Análises por segundo de voz, como a tela do 1.x. Aqui elas não dependem da tela.
-const FPS: f64 = 120.0;
+/// TESTE 0.10.7: 60, como o 1.x (na 0.10.2 a 0.10.6 eram 120).
+pub const FPS: f64 = 60.0;
 /// Para a frente, um salto menor que isto é áudio perdido, não um pulo do cantor (s).
 const SEEK_AHEAD: f64 = 0.25;
 /// Para trás, os relógios corrigem no máximo isto (s).
@@ -212,6 +213,11 @@ impl Live {
     }
 
     /// Volume mínimo (dB) e limiar de periodicidade.
+    /// Dobra de oitava ligada.
+    pub fn any_octave(&self) -> bool {
+        self.settings.any_octave
+    }
+
     pub fn limits(&self) -> (f64, f64) {
         (20.0 * self.settings.gate.log10(), self.settings.threshold)
     }

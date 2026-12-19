@@ -440,5 +440,11 @@
   "voiceFilePick": "Bestand kiezen",
   "voiceFileBadge": "Test: stem uit {name} (niet bewaard)",
   "voiceFileLoading": "Bestand openen...",
-  "voiceFileVolume": "Stem uit het bestand"
+  "voiceFileVolume": "Stem uit het bestand",
+  "keyPythonStyle": "kleuren van 1.x (test)",
+  "pythonStyleOn": "Kleuren van Karaokê 1.x: aan",
+  "pythonStyleOff": "Kleuren van Karaokê 1.x: uit",
+  "detectionParams": "YIN {yin} · minimaal volume {gate} dB · venster {window} · {low}–{high} Hz · {rate}/s · raak ±{tol} · vertraging {delay} ms · octaaf {fold}",
+  "foldOn": "aan",
+  "foldOff": "uit"
 }

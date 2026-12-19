@@ -41,6 +41,9 @@ class _SingScreenState extends State<SingScreen>
 
   /// Volume da voz do arquivo que toca junto (teste); a detecção não muda.
   double _voiceVolume = 1;
+
+  /// Teste (tecla L): cores e traço do Karaokê 1.x.
+  bool _pythonStyle = false;
   late final SongView _song = widget.open.view!;
   late final ValueNotifier<Frame> _frame;
   late final Ticker _ticker;
@@ -229,6 +232,22 @@ class _SingScreenState extends State<SingScreen>
     }
   }
 
+  String _params() {
+    final s = _song;
+    String n(double v, [int d = 2]) => decimal(v, d);
+    return tr.detectionParams(
+      n(s.threshold),
+      '${s.gateDb.round()}',
+      '${s.window}',
+      '${s.minHz.round()}',
+      '${s.maxHz.round()}',
+      '${s.analyses.round()}',
+      n(s.tolerance),
+      '${_stage.audioStatus().delayMs.round()}',
+      s.anyOctave ? tr.foldOn : tr.foldOff,
+    );
+  }
+
   Future<void> _show(String hint) async {
     final id = ++_hintId;
     setState(() => _hint = hint);
@@ -255,6 +274,10 @@ class _SingScreenState extends State<SingScreen>
       ),
       LogicalKeyboardKey.keyC when _song.hasVocal => _toggleOriginal,
       LogicalKeyboardKey.keyP => _toggleNeedle,
+      LogicalKeyboardKey.keyL => () {
+        setState(() => _pythonStyle = !_pythonStyle);
+        unawaited(_show(_pythonStyle ? tr.pythonStyleOn : tr.pythonStyleOff));
+      },
       LogicalKeyboardKey.keyG when _voiceFile != null => () {
         _voiceVolume = volumeStep(_voiceVolume);
         _stage.setVoiceVolume(volume: _voiceVolume);
@@ -313,6 +336,7 @@ class _SingScreenState extends State<SingScreen>
                 ],
                 ('P', tr.keyNeedle),
                 ('G', tr.keyMonitor),
+                if (_voiceFile != null) ('L', tr.keyPythonStyle),
                 ('Shift', tr.keyLouder),
                 ('D', tr.keyDiagnostics),
                 ('Esc', tr.keyStop),
@@ -451,6 +475,7 @@ class _SingScreenState extends State<SingScreen>
               _song,
               _frame,
               original: _showOriginal ? _original : null,
+              pythonStyle: _pythonStyle,
             ),
           ),
         ),
@@ -533,9 +558,16 @@ class _SingScreenState extends State<SingScreen>
         Positioned(
           left: 32,
           top: 10,
-          child: Text(
-            tr.voiceFileBadge(file.split(RegExp(r'[\\/]')).last),
-            style: inter(13, color: Palco.amber, weight: FontWeight.w600),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                tr.voiceFileBadge(file.split(RegExp(r'[\\/]')).last),
+                style: inter(13, color: Palco.amber, weight: FontWeight.w600),
+              ),
+              // Para conferir que o 1.x e este rodam com os mesmos valores.
+              Text(_params(), style: inter(12, color: Palco.amber)),
+            ],
           ),
         ),
       if (_hint != null)

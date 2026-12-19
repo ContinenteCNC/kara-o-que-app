@@ -372,8 +372,16 @@ class KeyHints extends StatelessWidget {
 
   final List<(String, String)> keys;
 
+  // Muitas teclas numa janela estreita: a linha encolhe inteira em vez de cortar.
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: _row(),
+  );
+
+  Widget _row() => Row(
+    mainAxisSize: MainAxisSize.min,
     spacing: 22,
     children: [
       for (final (key, action) in keys)

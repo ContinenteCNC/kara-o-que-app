@@ -1495,4 +1495,34 @@ class TextsPt extends Texts {
 
   @override
   String get voiceFileVolume => 'Voz do arquivo';
+
+  @override
+  String get keyPythonStyle => 'cores do 1.x (teste)';
+
+  @override
+  String get pythonStyleOn => 'Cores do Karaokê 1.x: ligadas';
+
+  @override
+  String get pythonStyleOff => 'Cores do Karaokê 1.x: desligadas';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · volume mínimo $gate dB · janela $window · $low–$high Hz · $rate/s · acerto ±$tol · atraso $delay ms · dobra de oitava $fold';
+  }
+
+  @override
+  String get foldOn => 'ligada';
+
+  @override
+  String get foldOff => 'desligada';
 }

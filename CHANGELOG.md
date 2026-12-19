@@ -1,5 +1,16 @@
 # Histórico
 
+## 0.10.7 (2026-12-19, TESTE)
+
+- A altura da voz é medida 60 vezes por segundo, como no Karaokê 1.x (120 da 0.10.2 à 0.10.6).
+- A curva quebra em todo ponto sem altura, como no 1.x. Antes, um buraco de até 0,1 s era ligado por cima, e a
+  curva parecia mais contínua do que a detecção.
+- Tecla L, só com a voz de um arquivo (teste): cores do 1.x. Caixa acertada verde (90,235,130), a linha fica verde
+  (120,255,150) por cima dela e branca no resto, 5 px, sem contorno nem halo. Padrão continua o de antes.
+- Com a voz de um arquivo, a tela mostra os valores da detecção (YIN, volume mínimo, janela, faixa, análises por
+  segundo, tolerância, atraso e dobra de oitava), para conferir com o 1.x.
+- A linha de teclas embaixo encolhe quando não cabe na janela.
+
 ## 0.10.6 (2026-12-19, TESTE)
 
 - Voz de um arquivo no lugar do microfone: a voz do arquivo também toca na caixa, junto com a música e alinhada a ela,

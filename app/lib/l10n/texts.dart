@@ -2755,6 +2755,52 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Voz do arquivo'**
   String get voiceFileVolume;
+
+  /// No description provided for @keyPythonStyle.
+  ///
+  /// In pt, this message translates to:
+  /// **'cores do 1.x (teste)'**
+  String get keyPythonStyle;
+
+  /// No description provided for @pythonStyleOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cores do Karaokê 1.x: ligadas'**
+  String get pythonStyleOn;
+
+  /// No description provided for @pythonStyleOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cores do Karaokê 1.x: desligadas'**
+  String get pythonStyleOff;
+
+  /// No description provided for @detectionParams.
+  ///
+  /// In pt, this message translates to:
+  /// **'YIN {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}'**
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  );
+
+  /// No description provided for @foldOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'ligada'**
+  String get foldOn;
+
+  /// No description provided for @foldOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'desligada'**
+  String get foldOff;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

@@ -1505,4 +1505,34 @@ class TextsIt extends Texts {
 
   @override
   String get voiceFileVolume => 'Voce del file';
+
+  @override
+  String get keyPythonStyle => 'colori 1.x (test)';
+
+  @override
+  String get pythonStyleOn => 'Colori di Karaokê 1.x: attivi';
+
+  @override
+  String get pythonStyleOff => 'Colori di Karaokê 1.x: disattivi';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · volume minimo $gate dB · finestra $window · $low–$high Hz · $rate/s · centro ±$tol · ritardo $delay ms · ottava $fold';
+  }
+
+  @override
+  String get foldOn => 'sì';
+
+  @override
+  String get foldOff => 'no';
 }

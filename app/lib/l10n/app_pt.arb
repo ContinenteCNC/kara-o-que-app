@@ -870,5 +870,42 @@
       }
     }
   },
-  "voiceFileVolume": "Voz do arquivo"
+  "voiceFileVolume": "Voz do arquivo",
+  "keyPythonStyle": "cores do 1.x (teste)",
+  "pythonStyleOn": "Cores do Karaokê 1.x: ligadas",
+  "pythonStyleOff": "Cores do Karaokê 1.x: desligadas",
+  "detectionParams": "YIN {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}",
+  "foldOn": "ligada",
+  "foldOff": "desligada",
+  "@detectionParams": {
+    "placeholders": {
+      "yin": {
+        "type": "String"
+      },
+      "gate": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "tol": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      },
+      "fold": {
+        "type": "String"
+      }
+    }
+  }
 }

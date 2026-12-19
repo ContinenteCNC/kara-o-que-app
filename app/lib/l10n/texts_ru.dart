@@ -1499,4 +1499,34 @@ class TextsRu extends Texts {
 
   @override
   String get voiceFileVolume => 'Голос из файла';
+
+  @override
+  String get keyPythonStyle => 'цвета 1.x (тест)';
+
+  @override
+  String get pythonStyleOn => 'Цвета Karaokê 1.x: вкл.';
+
+  @override
+  String get pythonStyleOff => 'Цвета Karaokê 1.x: выкл.';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · мин. громкость $gate дБ · окно $window · $low–$high Гц · $rate/с · попадание ±$tol · задержка $delay мс · октава $fold';
+  }
+
+  @override
+  String get foldOn => 'да';
+
+  @override
+  String get foldOff => 'нет';
 }

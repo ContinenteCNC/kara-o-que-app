@@ -4330,6 +4330,11 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_gateDb = <f64>::sse_decode(deserializer);
         let mut var_threshold = <f64>::sse_decode(deserializer);
         let mut var_tolerance = <f64>::sse_decode(deserializer);
+        let mut var_window = <u32>::sse_decode(deserializer);
+        let mut var_analyses = <f64>::sse_decode(deserializer);
+        let mut var_minHz = <f64>::sse_decode(deserializer);
+        let mut var_maxHz = <f64>::sse_decode(deserializer);
+        let mut var_anyOctave = <bool>::sse_decode(deserializer);
         let mut var_hasVocal = <bool>::sse_decode(deserializer);
         let mut var_musicVolume = <f64>::sse_decode(deserializer);
         let mut var_vocalVolume = <f64>::sse_decode(deserializer);
@@ -4362,6 +4367,11 @@ impl SseDecode for crate::api::stage::SongView {
             gate_db: var_gateDb,
             threshold: var_threshold,
             tolerance: var_tolerance,
+            window: var_window,
+            analyses: var_analyses,
+            min_hz: var_minHz,
+            max_hz: var_maxHz,
+            any_octave: var_anyOctave,
             has_vocal: var_hasVocal,
             music_volume: var_musicVolume,
             vocal_volume: var_vocalVolume,
@@ -5468,6 +5478,11 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.gate_db.into_into_dart().into_dart(),
             self.threshold.into_into_dart().into_dart(),
             self.tolerance.into_into_dart().into_dart(),
+            self.window.into_into_dart().into_dart(),
+            self.analyses.into_into_dart().into_dart(),
+            self.min_hz.into_into_dart().into_dart(),
+            self.max_hz.into_into_dart().into_dart(),
+            self.any_octave.into_into_dart().into_dart(),
             self.has_vocal.into_into_dart().into_dart(),
             self.music_volume.into_into_dart().into_dart(),
             self.vocal_volume.into_into_dart().into_dart(),
@@ -6446,6 +6461,11 @@ impl SseEncode for crate::api::stage::SongView {
         <f64>::sse_encode(self.gate_db, serializer);
         <f64>::sse_encode(self.threshold, serializer);
         <f64>::sse_encode(self.tolerance, serializer);
+        <u32>::sse_encode(self.window, serializer);
+        <f64>::sse_encode(self.analyses, serializer);
+        <f64>::sse_encode(self.min_hz, serializer);
+        <f64>::sse_encode(self.max_hz, serializer);
+        <bool>::sse_encode(self.any_octave, serializer);
         <bool>::sse_encode(self.has_vocal, serializer);
         <f64>::sse_encode(self.music_volume, serializer);
         <f64>::sse_encode(self.vocal_volume, serializer);
