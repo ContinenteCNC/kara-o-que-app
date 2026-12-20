@@ -1700,4 +1700,53 @@ class TextsPl extends Texts {
   @override
   String get uploadNoSummary =>
       'Ta sesja pochodzi sprzed wersji 0.11 i nie ma podsumowania nuta po nucie, które sprawdza ranking online: nie można jej wysłać';
+
+  @override
+  String get tabOnline => 'Online';
+
+  @override
+  String get keyOnline => 'online';
+
+  @override
+  String get keyFilter => 'filtr';
+
+  @override
+  String get boardAll => 'Wszystkie';
+
+  @override
+  String get boardMine => 'Tylko moje';
+
+  @override
+  String get boardEmpty => 'W rankingu online nie ma jeszcze wyników';
+
+  @override
+  String get boardEmptyDetail =>
+      'Zaśpiewaj całą piosenkę i wyślij wynik, aby go tu zobaczyć.';
+
+  @override
+  String get boardMineEmpty =>
+      'Żadnej z twoich piosenek nie ma w rankingu online';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n osoby',
+      many: '$n osób',
+      few: '$n osoby',
+      one: '1 osoba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'zobacz w rankingu online';
+
+  @override
+  String get boardNoSong =>
+      'Nikt jeszcze nie wysłał wyniku tej piosenki do rankingu online';
+
+  @override
+  String get boardLoading => 'Wczytywanie rankingu online…';
 }

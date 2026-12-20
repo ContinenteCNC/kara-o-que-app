@@ -975,5 +975,24 @@
   "uploadNotEligible": "Só vão ao placar online notas completas, sem pulos e que não são treino",
   "showPassword": "Mostrar a senha",
   "hidePassword": "Esconder a senha",
-  "uploadNoSummary": "Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la"
+  "uploadNoSummary": "Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la",
+  "tabOnline": "Online",
+  "keyOnline": "online",
+  "keyFilter": "filtro",
+  "boardAll": "Todas",
+  "boardMine": "Só as que tenho",
+  "boardEmpty": "Ainda não há notas no placar online",
+  "boardEmptyDetail": "Cante uma música inteira e envie a nota para ela aparecer aqui.",
+  "boardMineEmpty": "Nenhuma das suas músicas está no placar online",
+  "boardSingers": "{n, plural, =1{1 pessoa} other{{n} pessoas}}",
+  "keyOnlineSong": "ver no placar online",
+  "boardNoSong": "Ninguém enviou nota desta música ao placar online ainda",
+  "@boardSingers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boardLoading": "Buscando o placar online…"
 }

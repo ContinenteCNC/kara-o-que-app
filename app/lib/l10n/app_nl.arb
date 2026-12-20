@@ -493,5 +493,17 @@
   "uploadNotEligible": "Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst",
   "showPassword": "Wachtwoord tonen",
   "hidePassword": "Wachtwoord verbergen",
-  "uploadNoSummary": "Deze sessie is van vóór versie 0.11 en mist het overzicht per noot dat de online ranglijst controleert: ze kan niet worden verstuurd"
+  "uploadNoSummary": "Deze sessie is van vóór versie 0.11 en mist het overzicht per noot dat de online ranglijst controleert: ze kan niet worden verstuurd",
+  "tabOnline": "Online",
+  "keyOnline": "online",
+  "keyFilter": "filter",
+  "boardAll": "Alle",
+  "boardMine": "Alleen de mijne",
+  "boardEmpty": "Nog geen scores in de online ranglijst",
+  "boardEmptyDetail": "Zing een heel nummer en stuur de score om hem hier te zien.",
+  "boardMineEmpty": "Geen van je nummers staat in de online ranglijst",
+  "boardSingers": "{n, plural, =1{1 persoon} other{{n} personen}}",
+  "keyOnlineSong": "bekijk in de online ranglijst",
+  "boardNoSong": "Niemand heeft nog een score voor dit nummer naar de online ranglijst gestuurd",
+  "boardLoading": "Online ranglijst laden…"
 }

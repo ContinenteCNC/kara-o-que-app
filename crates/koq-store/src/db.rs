@@ -418,6 +418,16 @@ impl Db {
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
+    /// Nomes de usuário das contas ligadas a algum cantor deste PC, para destacar no placar online.
+    pub fn account_names(&self) -> Result<Vec<String>> {
+        let mut q = self.sql.prepare(
+            "SELECT account_name FROM users WHERE account IS NOT NULL AND account_name IS NOT NULL
+             ORDER BY account_name",
+        )?;
+        let rows = q.query_map([], |r| r.get(0))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
     pub fn set_upload(&self, session: i64, state: Upload, note: Option<&str>) -> Result<()> {
         self.sql.execute(
             "UPDATE sessions SET upload = ?2, upload_note = ?3 WHERE id = ?1",
@@ -842,6 +852,7 @@ mod tests {
         db.link_account(b.id, Some(&bia)).unwrap();
         assert_eq!(db.account(Some(a.id)).unwrap(), None);
         assert_eq!(db.user_of_account("u-1").unwrap().unwrap().id, b.id);
+        assert_eq!(db.account_names().unwrap(), std::slice::from_ref(&bia.username));
         assert!(ids(&db).is_empty());
         assert_eq!(db.linked_users().unwrap(), [b.id]);
         assert_eq!(

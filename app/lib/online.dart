@@ -69,6 +69,42 @@ class OnlinePlace {
   final DateTime sungAt;
 }
 
+/// Uma música no placar online, na lista "Geral".
+class OnlineSong {
+  const OnlineSong(
+    this.hash,
+    this.artist,
+    this.title,
+    this.singers,
+    this.leader,
+    this.points,
+  );
+
+  final String hash;
+  final String artist;
+  final String title;
+  final int singers;
+
+  /// 1º lugar: nome e nota.
+  final String leader;
+  final int points;
+}
+
+/// A posição de alguém numa música do placar online.
+class OnlineRank {
+  const OnlineRank(this.place, this.entry);
+
+  final int place;
+  final OnlinePlace entry;
+}
+
+/// Quem responde pelo placar online nos testes.
+abstract interface class OnlineReader {
+  Future<List<OnlineSong>> board();
+  Future<List<OnlinePlace>> top(String songHash);
+  Future<List<OnlineRank>> places(String songHash, List<String> names);
+}
+
 /// Nome de usuário: 3 a 20 letras sem acento, números, `_`, `.` ou `-` (a mesma regra do banco).
 final usernamePattern = RegExp(r'^[A-Za-z0-9_.-]{3,20}$');
 
@@ -103,6 +139,10 @@ class Online {
   Timer? _timer;
 
   bool get available => supabaseUrl.isNotEmpty && supabaseKey.isNotEmpty;
+
+  /// Nos testes: o placar sem servidor.
+  @visibleForTesting
+  OnlineReader? reader;
 
   SupabaseClient get _db => _client ??= SupabaseClient(
     supabaseUrl,
@@ -257,6 +297,7 @@ class Online {
 
   /// O melhor de cada pessoa numa música, do servidor.
   Future<List<OnlinePlace>> top(String songHash) => _guard(() async {
+    if (reader case final r?) return r.top(songHash);
     final rows = await _db.rpc('top', params: {'song_hash': songHash, 'n': 20});
     return [
       for (final r in rows as List)
@@ -268,6 +309,46 @@ class Online {
         ),
     ];
   });
+
+  /// As músicas com nota no placar online, com o 1º lugar (lista "Geral").
+  Future<List<OnlineSong>> board() => _guard(() async {
+    if (reader case final r?) return r.board();
+    final rows = await _db.rpc('board', params: {'n': 500});
+    return [
+      for (final r in rows as List)
+        OnlineSong(
+          r['song_hash'] as String,
+          (r['artist'] as String?) ?? '',
+          (r['title'] as String?) ?? '',
+          (r['singers'] as num).toInt(),
+          r['leader'] as String,
+          (r['points'] as num).toInt(),
+        ),
+    ];
+  });
+
+  /// A posição destes nomes numa música (quem não cantou não volta).
+  Future<List<OnlineRank>> places(String songHash, List<String> names) =>
+      _guard(() async {
+        if (names.isEmpty) return const <OnlineRank>[];
+        if (reader case final r?) return r.places(songHash, names);
+        final rows = await _db.rpc(
+          'places',
+          params: {'song_hash': songHash, 'names': names},
+        );
+        return [
+          for (final r in rows as List)
+            OnlineRank(
+              (r['place'] as num).toInt(),
+              OnlinePlace(
+                r['username'] as String,
+                (r['points'] as num).toInt(),
+                (r['tone'] as num).toInt(),
+                DateTime.parse(r['sung_at'] as String).toLocal(),
+              ),
+            ),
+        ];
+      });
 
   /// Traduz as falhas do Supabase e da rede em [OnlineProblem].
   Future<T> _guard<T>(Future<T> Function() f) async {

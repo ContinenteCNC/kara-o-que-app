@@ -1713,4 +1713,51 @@ class TextsDe extends Texts {
   @override
   String get uploadNoSummary =>
       'Diese Sitzung stammt aus der Zeit vor Version 0.11 und hat nicht die Notenübersicht, die die Online-Rangliste prüft: Sie kann nicht gesendet werden';
+
+  @override
+  String get tabOnline => 'Online';
+
+  @override
+  String get keyOnline => 'online';
+
+  @override
+  String get keyFilter => 'Filter';
+
+  @override
+  String get boardAll => 'Alle';
+
+  @override
+  String get boardMine => 'Nur meine';
+
+  @override
+  String get boardEmpty => 'Noch keine Punkte in der Online-Rangliste';
+
+  @override
+  String get boardEmptyDetail =>
+      'Sing ein ganzes Lied und sende die Punkte, damit sie hier erscheinen.';
+
+  @override
+  String get boardMineEmpty =>
+      'Keines deiner Lieder ist in der Online-Rangliste';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Personen',
+      one: '1 Person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'in der Online-Rangliste ansehen';
+
+  @override
+  String get boardNoSong =>
+      'Für dieses Lied hat noch niemand Punkte an die Online-Rangliste gesendet';
+
+  @override
+  String get boardLoading => 'Online-Rangliste wird geladen…';
 }

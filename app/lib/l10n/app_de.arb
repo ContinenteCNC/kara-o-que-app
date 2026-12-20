@@ -493,5 +493,17 @@
   "uploadNotEligible": "In die Online-Rangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung",
   "showPassword": "Passwort anzeigen",
   "hidePassword": "Passwort verbergen",
-  "uploadNoSummary": "Diese Sitzung stammt aus der Zeit vor Version 0.11 und hat nicht die Notenübersicht, die die Online-Rangliste prüft: Sie kann nicht gesendet werden"
+  "uploadNoSummary": "Diese Sitzung stammt aus der Zeit vor Version 0.11 und hat nicht die Notenübersicht, die die Online-Rangliste prüft: Sie kann nicht gesendet werden",
+  "tabOnline": "Online",
+  "keyOnline": "online",
+  "keyFilter": "Filter",
+  "boardAll": "Alle",
+  "boardMine": "Nur meine",
+  "boardEmpty": "Noch keine Punkte in der Online-Rangliste",
+  "boardEmptyDetail": "Sing ein ganzes Lied und sende die Punkte, damit sie hier erscheinen.",
+  "boardMineEmpty": "Keines deiner Lieder ist in der Online-Rangliste",
+  "boardSingers": "{n, plural, =1{1 Person} other{{n} Personen}}",
+  "keyOnlineSong": "in der Online-Rangliste ansehen",
+  "boardNoSong": "Für dieses Lied hat noch niemand Punkte an die Online-Rangliste gesendet",
+  "boardLoading": "Online-Rangliste wird geladen…"
 }

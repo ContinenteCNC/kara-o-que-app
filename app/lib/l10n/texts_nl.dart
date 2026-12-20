@@ -1712,4 +1712,51 @@ class TextsNl extends Texts {
   @override
   String get uploadNoSummary =>
       'Deze sessie is van vóór versie 0.11 en mist het overzicht per noot dat de online ranglijst controleert: ze kan niet worden verstuurd';
+
+  @override
+  String get tabOnline => 'Online';
+
+  @override
+  String get keyOnline => 'online';
+
+  @override
+  String get keyFilter => 'filter';
+
+  @override
+  String get boardAll => 'Alle';
+
+  @override
+  String get boardMine => 'Alleen de mijne';
+
+  @override
+  String get boardEmpty => 'Nog geen scores in de online ranglijst';
+
+  @override
+  String get boardEmptyDetail =>
+      'Zing een heel nummer en stuur de score om hem hier te zien.';
+
+  @override
+  String get boardMineEmpty =>
+      'Geen van je nummers staat in de online ranglijst';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n personen',
+      one: '1 persoon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'bekijk in de online ranglijst';
+
+  @override
+  String get boardNoSong =>
+      'Niemand heeft nog een score voor dit nummer naar de online ranglijst gestuurd';
+
+  @override
+  String get boardLoading => 'Online ranglijst laden…';
 }

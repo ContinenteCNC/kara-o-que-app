@@ -1705,4 +1705,51 @@ class TextsIt extends Texts {
   @override
   String get uploadNoSummary =>
       'Questa sessione è di prima della versione 0.11 e non ha il riepilogo nota per nota che la classifica online controlla: non si può inviare';
+
+  @override
+  String get tabOnline => 'Online';
+
+  @override
+  String get keyOnline => 'online';
+
+  @override
+  String get keyFilter => 'filtro';
+
+  @override
+  String get boardAll => 'Tutte';
+
+  @override
+  String get boardMine => 'Solo le mie';
+
+  @override
+  String get boardEmpty => 'Ancora nessun punteggio nella classifica online';
+
+  @override
+  String get boardEmptyDetail =>
+      'Canta una canzone intera e invia il punteggio per vederlo qui.';
+
+  @override
+  String get boardMineEmpty =>
+      'Nessuna delle tue canzoni è nella classifica online';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n persone',
+      one: '1 persona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'vedi nella classifica online';
+
+  @override
+  String get boardNoSong =>
+      'Nessuno ha ancora inviato un punteggio di questa canzone alla classifica online';
+
+  @override
+  String get boardLoading => 'Caricamento della classifica online…';
 }

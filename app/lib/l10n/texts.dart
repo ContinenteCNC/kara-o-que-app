@@ -3083,6 +3083,78 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la'**
   String get uploadNoSummary;
+
+  /// No description provided for @tabOnline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Online'**
+  String get tabOnline;
+
+  /// No description provided for @keyOnline.
+  ///
+  /// In pt, this message translates to:
+  /// **'online'**
+  String get keyOnline;
+
+  /// No description provided for @keyFilter.
+  ///
+  /// In pt, this message translates to:
+  /// **'filtro'**
+  String get keyFilter;
+
+  /// No description provided for @boardAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todas'**
+  String get boardAll;
+
+  /// No description provided for @boardMine.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só as que tenho'**
+  String get boardMine;
+
+  /// No description provided for @boardEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda não há notas no placar online'**
+  String get boardEmpty;
+
+  /// No description provided for @boardEmptyDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cante uma música inteira e envie a nota para ela aparecer aqui.'**
+  String get boardEmptyDetail;
+
+  /// No description provided for @boardMineEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma das suas músicas está no placar online'**
+  String get boardMineEmpty;
+
+  /// No description provided for @boardSingers.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 pessoa} other{{n} pessoas}}'**
+  String boardSingers(int n);
+
+  /// No description provided for @keyOnlineSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'ver no placar online'**
+  String get keyOnlineSong;
+
+  /// No description provided for @boardNoSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ninguém enviou nota desta música ao placar online ainda'**
+  String get boardNoSong;
+
+  /// No description provided for @boardLoading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscando o placar online…'**
+  String get boardLoading;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

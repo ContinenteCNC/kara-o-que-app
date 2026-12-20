@@ -493,5 +493,17 @@
   "uploadNotEligible": "Do rankingu online trafiają tylko pełne wyniki, bez przeskoków i nie z ćwiczeń",
   "showPassword": "Pokaż hasło",
   "hidePassword": "Ukryj hasło",
-  "uploadNoSummary": "Ta sesja pochodzi sprzed wersji 0.11 i nie ma podsumowania nuta po nucie, które sprawdza ranking online: nie można jej wysłać"
+  "uploadNoSummary": "Ta sesja pochodzi sprzed wersji 0.11 i nie ma podsumowania nuta po nucie, które sprawdza ranking online: nie można jej wysłać",
+  "tabOnline": "Online",
+  "keyOnline": "online",
+  "keyFilter": "filtr",
+  "boardAll": "Wszystkie",
+  "boardMine": "Tylko moje",
+  "boardEmpty": "W rankingu online nie ma jeszcze wyników",
+  "boardEmptyDetail": "Zaśpiewaj całą piosenkę i wyślij wynik, aby go tu zobaczyć.",
+  "boardMineEmpty": "Żadnej z twoich piosenek nie ma w rankingu online",
+  "boardSingers": "{n, plural, =1{1 osoba} few{{n} osoby} many{{n} osób} other{{n} osoby}}",
+  "keyOnlineSong": "zobacz w rankingu online",
+  "boardNoSong": "Nikt jeszcze nie wysłał wyniku tej piosenki do rankingu online",
+  "boardLoading": "Wczytywanie rankingu online…"
 }

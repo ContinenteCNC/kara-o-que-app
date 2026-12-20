@@ -44,6 +44,9 @@ reset role;
 set role anon;
 \echo '--- placar'
 select * from public.top(:'h');
+\echo '--- geral e posições (anônimo também lê)'
+select song_hash = :'h' as same, singers, leader, points from public.board();
+select username, place, points from public.places(:'h', array['BIA', 'ninguem']);
 reset role;
 \echo '--- limite de envios'
 set role authenticated;

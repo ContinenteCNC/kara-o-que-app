@@ -1710,4 +1710,51 @@ class TextsFr extends Texts {
   @override
   String get uploadNoSummary =>
       'Cette session date d\'avant la version 0.11 et n\'a pas le résumé note par note que le classement en ligne vérifie : impossible de l\'envoyer';
+
+  @override
+  String get tabOnline => 'En ligne';
+
+  @override
+  String get keyOnline => 'en ligne';
+
+  @override
+  String get keyFilter => 'filtre';
+
+  @override
+  String get boardAll => 'Toutes';
+
+  @override
+  String get boardMine => 'Seulement les miennes';
+
+  @override
+  String get boardEmpty => 'Pas encore de scores dans le classement en ligne';
+
+  @override
+  String get boardEmptyDetail =>
+      'Chante une chanson entière et envoie le score pour le voir ici.';
+
+  @override
+  String get boardMineEmpty =>
+      'Aucune de tes chansons n’est dans le classement en ligne';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n personnes',
+      one: '1 personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'voir dans le classement en ligne';
+
+  @override
+  String get boardNoSong =>
+      'Personne n’a encore envoyé de score pour cette chanson au classement en ligne';
+
+  @override
+  String get boardLoading => 'Chargement du classement en ligne…';
 }

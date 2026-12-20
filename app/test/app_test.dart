@@ -150,6 +150,9 @@ class _Rust extends Fake implements RustLibApi {
   Future<int?> crateApiOnlineLinkedSinger({required String account}) async => 1;
 
   @override
+  Future<List<String>> crateApiOnlineLocalUsernames() async => ['ana_canta'];
+
+  @override
   Future<int> crateApiOnlinePendingCount({required String account}) async => 0;
 
   @override
@@ -447,6 +450,7 @@ SongCard _song(String txt, String title, Situation s, {int? record}) =>
       record: record,
       recordBy: record == null ? null : 'Ana',
       key: 'banda aurora ${title.toLowerCase()} quando a luz',
+      hash: 'h-$txt',
     );
 
 class _Stage extends Fake implements Stage {
@@ -659,6 +663,7 @@ void main() {
     SettingsScreen.forgetCategory();
     rust = _Rust();
     RustLib.initMock(api: rust);
+    Online.instance.reader = _Board();
   });
   tearDown(RustLib.dispose);
 
@@ -1021,6 +1026,27 @@ void main() {
     await key(tester, LogicalKeyboardKey.tab);
   });
 
+  testWidgets('aba Online do placar: geral, filtro e top', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    // Recordes: O abre o placar online da música escolhida (Luz de Neon).
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(find.text('2 pessoas'), findsOneWidget);
+    expect(find.text('Luz de Neon'), findsWidgets);
+    expect(find.text('ze_voz'), findsOneWidget);
+    // A conta deste PC fora do top aparece no fim, com a posição.
+    expect(find.text('ana_canta'), findsOneWidget);
+    expect(find.text('31'), findsOneWidget);
+    expect(find.text('1 pessoa'), findsOneWidget);
+    // Filtro: só as músicas da biblioteca.
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    expect(find.text('1 pessoa'), findsNothing);
+    await key(tester, LogicalKeyboardKey.arrowLeft);
+    expect(find.text('1 pessoa'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.tab);
+    expect(find.text('Recordes'), findsWidgets);
+  });
+
   testWidgets('enviar a nota ao placar online pelo resultado', (tester) async {
     rust.stage.saveUpload = UploadStatus.ready;
     await sing(tester);
@@ -1259,4 +1285,25 @@ void main() {
     rust.stage.voice = null;
     await key(tester, LogicalKeyboardKey.escape);
   });
+}
+
+/// O placar online sem servidor.
+class _Board implements OnlineReader {
+  @override
+  Future<List<OnlineSong>> board() async => const [
+    OnlineSong('h-a', 'Banda Aurora', 'Luz de Neon', 2, 'ze_voz', 9120),
+    OnlineSong('h-x', 'Outra Banda', 'Fora da Biblioteca', 1, 'lia', 7000),
+  ];
+
+  @override
+  Future<List<OnlinePlace>> top(String songHash) async => [
+    OnlinePlace('ze_voz', 9120, 0, DateTime(2026, 12, 20, 20, 30)),
+  ];
+
+  @override
+  Future<List<OnlineRank>> places(String songHash, List<String> names) async =>
+      [
+        for (final n in names)
+          OnlineRank(31, OnlinePlace(n, 5012, 0, DateTime(2026, 12, 20))),
+      ];
 }

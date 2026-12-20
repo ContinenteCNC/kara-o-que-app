@@ -1695,4 +1695,50 @@ class TextsEn extends Texts {
   @override
   String get uploadNoSummary =>
       'This session is from before version 0.11 and lacks the note-by-note summary the online ranking checks: it cannot be sent';
+
+  @override
+  String get tabOnline => 'Online';
+
+  @override
+  String get keyOnline => 'online';
+
+  @override
+  String get keyFilter => 'filter';
+
+  @override
+  String get boardAll => 'All';
+
+  @override
+  String get boardMine => 'Only mine';
+
+  @override
+  String get boardEmpty => 'No scores in the online ranking yet';
+
+  @override
+  String get boardEmptyDetail =>
+      'Sing a whole song and send the score to see it here.';
+
+  @override
+  String get boardMineEmpty => 'None of your songs is in the online ranking';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'see in the online ranking';
+
+  @override
+  String get boardNoSong =>
+      'Nobody has sent a score for this song to the online ranking yet';
+
+  @override
+  String get boardLoading => 'Loading the online ranking…';
 }

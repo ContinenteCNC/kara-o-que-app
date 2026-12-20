@@ -1692,4 +1692,50 @@ class TextsPt extends Texts {
   @override
   String get uploadNoSummary =>
       'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la';
+
+  @override
+  String get tabOnline => 'Online';
+
+  @override
+  String get keyOnline => 'online';
+
+  @override
+  String get keyFilter => 'filtro';
+
+  @override
+  String get boardAll => 'Todas';
+
+  @override
+  String get boardMine => 'Só as que tenho';
+
+  @override
+  String get boardEmpty => 'Ainda não há notas no placar online';
+
+  @override
+  String get boardEmptyDetail =>
+      'Cante uma música inteira e envie a nota para ela aparecer aqui.';
+
+  @override
+  String get boardMineEmpty => 'Nenhuma das suas músicas está no placar online';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pessoas',
+      one: '1 pessoa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'ver no placar online';
+
+  @override
+  String get boardNoSong =>
+      'Ninguém enviou nota desta música ao placar online ainda';
+
+  @override
+  String get boardLoading => 'Buscando o placar online…';
 }

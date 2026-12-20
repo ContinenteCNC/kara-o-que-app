@@ -1,5 +1,5 @@
 #!/bin/sh
-# Aplica a migração duas vezes num banco novo e roda os testes. Precisa de um Postgres local
+# Aplica as migrações duas vezes num banco novo e roda os testes. Precisa de um Postgres local
 # (usuário postgres). Uso: sh supabase/tests/run.sh
 set -e
 cd "$(dirname "$0")/.."
@@ -7,4 +7,5 @@ db=koq_ranking_test
 psql -U postgres -qc "drop database if exists $db" -c "create database $db"
 psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f tests/supabase_stub.sql
 for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_ranking.sql 2>/dev/null; done
+for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_board.sql 2>/dev/null; done
 psql -U postgres -q -d $db -f tests/ranking_test.sql 2>&1 | sed 's/^psql:[^ ]* //'

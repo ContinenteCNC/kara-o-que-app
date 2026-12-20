@@ -1698,4 +1698,52 @@ class TextsRu extends Texts {
   @override
   String get uploadNoSummary =>
       'Эта сессия сделана до версии 0.11, и в ней нет сводки по каждой ноте, которую проверяет онлайн-рейтинг: отправить её нельзя';
+
+  @override
+  String get tabOnline => 'Онлайн';
+
+  @override
+  String get keyOnline => 'онлайн';
+
+  @override
+  String get keyFilter => 'фильтр';
+
+  @override
+  String get boardAll => 'Все';
+
+  @override
+  String get boardMine => 'Только мои';
+
+  @override
+  String get boardEmpty => 'В онлайн-рейтинге пока нет результатов';
+
+  @override
+  String get boardEmptyDetail =>
+      'Спой песню целиком и отправь результат, чтобы увидеть его здесь.';
+
+  @override
+  String get boardMineEmpty => 'Ни одной твоей песни нет в онлайн-рейтинге';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n человека',
+      many: '$n человек',
+      few: '$n человека',
+      one: '1 человек',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'смотреть в онлайн-рейтинге';
+
+  @override
+  String get boardNoSong =>
+      'Для этой песни ещё никто не отправил результат в онлайн-рейтинг';
+
+  @override
+  String get boardLoading => 'Загрузка онлайн-рейтинга…';
 }

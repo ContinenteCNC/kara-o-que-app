@@ -493,5 +493,17 @@
   "uploadNotEligible": "Only complete scores, with no skips and not practice, go to the online ranking",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
-  "uploadNoSummary": "This session is from before version 0.11 and lacks the note-by-note summary the online ranking checks: it cannot be sent"
+  "uploadNoSummary": "This session is from before version 0.11 and lacks the note-by-note summary the online ranking checks: it cannot be sent",
+  "tabOnline": "Online",
+  "keyOnline": "online",
+  "keyFilter": "filter",
+  "boardAll": "All",
+  "boardMine": "Only mine",
+  "boardEmpty": "No scores in the online ranking yet",
+  "boardEmptyDetail": "Sing a whole song and send the score to see it here.",
+  "boardMineEmpty": "None of your songs is in the online ranking",
+  "boardSingers": "{n, plural, =1{1 person} other{{n} people}}",
+  "keyOnlineSong": "see in the online ranking",
+  "boardNoSong": "Nobody has sent a score for this song to the online ranking yet",
+  "boardLoading": "Loading the online ranking…"
 }

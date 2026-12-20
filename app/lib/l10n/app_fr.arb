@@ -493,5 +493,17 @@
   "uploadNotEligible": "Seuls les scores complets, sans saut et hors entraînement, vont au classement en ligne",
   "showPassword": "Afficher le mot de passe",
   "hidePassword": "Masquer le mot de passe",
-  "uploadNoSummary": "Cette session date d'avant la version 0.11 et n'a pas le résumé note par note que le classement en ligne vérifie : impossible de l'envoyer"
+  "uploadNoSummary": "Cette session date d'avant la version 0.11 et n'a pas le résumé note par note que le classement en ligne vérifie : impossible de l'envoyer",
+  "tabOnline": "En ligne",
+  "keyOnline": "en ligne",
+  "keyFilter": "filtre",
+  "boardAll": "Toutes",
+  "boardMine": "Seulement les miennes",
+  "boardEmpty": "Pas encore de scores dans le classement en ligne",
+  "boardEmptyDetail": "Chante une chanson entière et envoie le score pour le voir ici.",
+  "boardMineEmpty": "Aucune de tes chansons n’est dans le classement en ligne",
+  "boardSingers": "{n, plural, =1{1 personne} other{{n} personnes}}",
+  "keyOnlineSong": "voir dans le classement en ligne",
+  "boardNoSong": "Personne n’a encore envoyé de score pour cette chanson au classement en ligne",
+  "boardLoading": "Chargement du classement en ligne…"
 }

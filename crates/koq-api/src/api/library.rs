@@ -70,6 +70,8 @@ pub struct SongCard {
     pub record_by: Option<String>,
     /// Artista, título e letra como [`fold`] os deixa, para a busca.
     pub key: String,
+    /// Hash das notas: o mesmo código da música no placar online.
+    pub hash: Option<String>,
 }
 
 pub struct Library {
@@ -117,6 +119,7 @@ pub fn list_songs() -> Result<Library, AppError> {
             record: leader.map(|r| r.score),
             record_by: leader.map(|r| r.user_name.clone()),
             key: s.key,
+            hash: s.hash,
         }
     });
     let name = |f: &std::path::PathBuf| f.to_string_lossy().into_owned();

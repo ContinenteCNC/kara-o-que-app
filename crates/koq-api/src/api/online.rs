@@ -175,6 +175,11 @@ pub fn upload_refused(session: i64, code: String) -> Result<(), AppError> {
         .set_upload(session, State::Refused, Some(&code))?)
 }
 
+/// Nomes de usuário das contas ligadas aos cantores deste PC: ficam em destaque no placar online.
+pub fn local_usernames() -> Result<Vec<String>, AppError> {
+    Ok(data()?.db.account_names()?)
+}
+
 /// Hash das notas de uma música, para pedir o placar online dela.
 pub fn song_hash(txt: String) -> Option<String> {
     koq_store::songs::hash_of(Path::new(&txt))

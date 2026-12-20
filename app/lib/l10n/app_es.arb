@@ -493,5 +493,17 @@
   "uploadNotEligible": "Solo van a la clasificación en línea notas completas, sin saltos y que no son práctica",
   "showPassword": "Mostrar la contraseña",
   "hidePassword": "Ocultar la contraseña",
-  "uploadNoSummary": "Esta sesión es de antes de la versión 0.11 y no tiene el resumen nota por nota que revisa la clasificación en línea: no se puede enviar"
+  "uploadNoSummary": "Esta sesión es de antes de la versión 0.11 y no tiene el resumen nota por nota que revisa la clasificación en línea: no se puede enviar",
+  "tabOnline": "En línea",
+  "keyOnline": "en línea",
+  "keyFilter": "filtro",
+  "boardAll": "Todas",
+  "boardMine": "Solo las mías",
+  "boardEmpty": "Aún no hay notas en la clasificación en línea",
+  "boardEmptyDetail": "Canta una canción entera y envía la nota para verla aquí.",
+  "boardMineEmpty": "Ninguna de tus canciones está en la clasificación en línea",
+  "boardSingers": "{n, plural, =1{1 persona} other{{n} personas}}",
+  "keyOnlineSong": "ver en la clasificación en línea",
+  "boardNoSong": "Nadie ha enviado aún una nota de esta canción a la clasificación en línea",
+  "boardLoading": "Cargando la clasificación en línea…"
 }

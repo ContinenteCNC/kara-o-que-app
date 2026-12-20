@@ -493,5 +493,17 @@
   "uploadNotEligible": "Nella classifica online vanno solo punteggi completi, senza salti e non di allenamento",
   "showPassword": "Mostra la password",
   "hidePassword": "Nascondi la password",
-  "uploadNoSummary": "Questa sessione è di prima della versione 0.11 e non ha il riepilogo nota per nota che la classifica online controlla: non si può inviare"
+  "uploadNoSummary": "Questa sessione è di prima della versione 0.11 e non ha il riepilogo nota per nota che la classifica online controlla: non si può inviare",
+  "tabOnline": "Online",
+  "keyOnline": "online",
+  "keyFilter": "filtro",
+  "boardAll": "Tutte",
+  "boardMine": "Solo le mie",
+  "boardEmpty": "Ancora nessun punteggio nella classifica online",
+  "boardEmptyDetail": "Canta una canzone intera e invia il punteggio per vederlo qui.",
+  "boardMineEmpty": "Nessuna delle tue canzoni è nella classifica online",
+  "boardSingers": "{n, plural, =1{1 persona} other{{n} persone}}",
+  "keyOnlineSong": "vedi nella classifica online",
+  "boardNoSong": "Nessuno ha ancora inviato un punteggio di questa canzone alla classifica online",
+  "boardLoading": "Caricamento della classifica online…"
 }

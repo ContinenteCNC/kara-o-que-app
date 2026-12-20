@@ -9,6 +9,7 @@ import '../src/rust/api/scores.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'online_board.dart';
 import 'recordings.dart';
 
 class ScoresScreen extends StatefulWidget {
@@ -21,9 +22,15 @@ class ScoresScreen extends StatefulWidget {
   State<ScoresScreen> createState() => _ScoresScreenState();
 }
 
+/// As abas do Placar.
+enum _View { records, history, online }
+
 class _ScoresScreenState extends State<ScoresScreen> {
   /// O que estava aberto: quem ouve uma gravação volta na mesma linha.
-  static bool _history = false;
+  static _View _view = _View.records;
+  static String? _focusHash;
+
+  bool get _history => _view == _View.history;
   static SingerFilter _filter = const Everyone();
   static int _song = 0;
   static int _session = 0;
@@ -31,6 +38,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
   List<SongCard> _songs = const [];
   List<SessionCard>? _sessions;
   List<TopPlace> _top = const [];
+  Set<String> _localHashes = const {};
   Object? _error;
 
   List<SessionCard> get _shown => [
@@ -54,6 +62,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
             if (s.record != null) s,
         ];
         _sessions = sessions;
+        _localHashes = {for (final s in songs.songs) ?s.hash};
         if (_song >= _songs.length) _song = 0;
         if (!sessions.any((s) => _filter.accepts(s.singer))) {
           _filter = const Everyone();
@@ -101,6 +110,16 @@ class _ScoresScreenState extends State<ScoresScreen> {
 
   bool _sending = false;
 
+  /// Tecla O nos Recordes: o placar online da música escolhida.
+  void _seeOnline() {
+    final hash = _songs.elementAtOrNull(_song)?.hash;
+    if (hash == null) return;
+    setState(() {
+      _view = _View.online;
+      _focusHash = hash;
+    });
+  }
+
   /// "Enviar ao ranking online" da sessão escolhida.
   Future<void> _send(SessionCard s) async {
     if (_sending || s.upload != UploadStatus.ready) return;
@@ -125,13 +144,19 @@ class _ScoresScreenState extends State<ScoresScreen> {
     if (sessions == null) return const Glow(child: SizedBox.expand());
     SingleActivator on(LogicalKeyboardKey key) =>
         SingleActivator(key, includeRepeats: false);
-    void toggle() => setState(() => _history = !_history);
+    void show(_View v) => setState(() {
+      _view = v;
+      _focusHash = null;
+    });
+    void toggle() =>
+        show(_View.values[(_view.index + 1) % _View.values.length]);
     return CallbackShortcuts(
       bindings: {
         on(LogicalKeyboardKey.tab): toggle,
         on(LogicalKeyboardKey.arrowLeft): () => _turn(-1),
         on(LogicalKeyboardKey.arrowRight): () => _turn(1),
         on(LogicalKeyboardKey.keyO): () {
+          if (_view == _View.records) return _seeOnline();
           final s = _selected;
           if (s == null) return;
           if (_canSend) {
@@ -145,8 +170,18 @@ class _ScoresScreenState extends State<ScoresScreen> {
       },
       child: StagePage(
         keys: [
-          ('Tab', _history ? tr.keyRecords : tr.keyHistory),
+          (
+            'Tab',
+            switch (_view) {
+              _View.records => tr.keyHistory,
+              _View.history => tr.keyOnline,
+              _View.online => tr.keyRecords,
+            },
+          ),
           ('↑ ↓', tr.keyChoose),
+          if (_view == _View.records && _songs.isNotEmpty)
+            ('O', tr.keyOnlineSong),
+          if (_view == _View.online) ('← →', tr.keyFilter),
           if (_history) ...[
             ('← →', tr.keySinger),
             ('Enter', tr.keyListenRecording),
@@ -163,9 +198,13 @@ class _ScoresScreenState extends State<ScoresScreen> {
                 Text(tr.sectionScores, style: sora(36, FontWeight.w800)),
                 Expanded(
                   child: Chips(
-                    [(false, tr.records), (true, tr.history)],
-                    value: _history,
-                    onChanged: (_) => toggle(),
+                    [
+                      (_View.records, tr.records),
+                      (_View.history, tr.history),
+                      (_View.online, tr.tabOnline),
+                    ],
+                    value: _view,
+                    onChanged: show,
                   ),
                 ),
               ],
@@ -179,7 +218,17 @@ class _ScoresScreenState extends State<ScoresScreen> {
               ),
               const SizedBox(height: 16),
             ],
-            Expanded(child: _history ? _sessionsTable(_shown) : _records()),
+            Expanded(
+              child: switch (_view) {
+                _View.records => _records(),
+                _View.history => _sessionsTable(_shown),
+                _View.online => OnlineBoard(
+                  key: ValueKey(_focusHash),
+                  localHashes: _localHashes,
+                  focusHash: _focusHash,
+                ),
+              },
+            ),
           ],
         ),
       ),

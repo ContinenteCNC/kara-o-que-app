@@ -1700,4 +1700,52 @@ class TextsUk extends Texts {
   @override
   String get uploadNoSummary =>
       'Ця сесія з часів до версії 0.11, і в ній немає зведення по нотах, яке перевіряє онлайн-рейтинг: надіслати її не можна';
+
+  @override
+  String get tabOnline => 'Онлайн';
+
+  @override
+  String get keyOnline => 'онлайн';
+
+  @override
+  String get keyFilter => 'фільтр';
+
+  @override
+  String get boardAll => 'Усі';
+
+  @override
+  String get boardMine => 'Лише мої';
+
+  @override
+  String get boardEmpty => 'В онлайн-рейтингу ще немає результатів';
+
+  @override
+  String get boardEmptyDetail =>
+      'Заспівай пісню повністю й надішли результат, щоб побачити його тут.';
+
+  @override
+  String get boardMineEmpty => 'Жодної твоєї пісні немає в онлайн-рейтингу';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n людини',
+      many: '$n людей',
+      few: '$n людини',
+      one: '1 людина',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'дивитися в онлайн-рейтингу';
+
+  @override
+  String get boardNoSong =>
+      'Для цієї пісні ще ніхто не надіслав результат до онлайн-рейтингу';
+
+  @override
+  String get boardLoading => 'Завантаження онлайн-рейтингу…';
 }

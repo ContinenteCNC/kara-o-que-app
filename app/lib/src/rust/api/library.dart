@@ -109,6 +109,9 @@ class SongCard {
   /// Artista, título e letra como [`fold`] os deixa, para a busca.
   final String key;
 
+  /// Hash das notas: o mesmo código da música no placar online.
+  final String? hash;
+
   const SongCard({
     required this.txt,
     required this.artist,
@@ -120,6 +123,7 @@ class SongCard {
     this.record,
     this.recordBy,
     required this.key,
+    this.hash,
   });
 
   @override
@@ -133,7 +137,8 @@ class SongCard {
       sung.hashCode ^
       record.hashCode ^
       recordBy.hashCode ^
-      key.hashCode;
+      key.hashCode ^
+      hash.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -149,5 +154,6 @@ class SongCard {
           sung == other.sung &&
           record == other.record &&
           recordBy == other.recordBy &&
-          key == other.key;
+          key == other.key &&
+          hash == other.hash;
 }

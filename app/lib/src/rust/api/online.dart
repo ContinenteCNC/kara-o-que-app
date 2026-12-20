@@ -65,6 +65,10 @@ Future<void> uploadRefused({
   code: code,
 );
 
+/// Nomes de usuário das contas ligadas aos cantores deste PC: ficam em destaque no placar online.
+Future<List<String>> localUsernames() =>
+    RustLib.instance.api.crateApiOnlineLocalUsernames();
+
 /// Hash das notas de uma música, para pedir o placar online dela.
 Future<String?> songHash({required String txt}) =>
     RustLib.instance.api.crateApiOnlineSongHash(txt: txt);
