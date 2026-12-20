@@ -1513,13 +1513,27 @@ class TextsNl extends Texts {
   String get voiceFileVolume => 'Stem uit het bestand';
 
   @override
-  String get keyPythonStyle => 'kleuren van 1.x (test)';
+  String get keyGreenHits => 'treffers in groen';
 
   @override
-  String get pythonStyleOn => 'Kleuren van Karaokê 1.x: aan';
+  String get greenHitsOn => 'Treffers in groen: aan';
 
   @override
-  String get pythonStyleOff => 'Kleuren van Karaokê 1.x: uit';
+  String get greenHitsOff => 'Treffers in groen: uit';
+
+  @override
+  String get greenHits => 'Treffers in groen';
+
+  @override
+  String get greenHitsHint =>
+      'Vak en curve worden groen waar je de noot raakt; uit: turquoise vak en witte curve. L schakelt tijdens het nummer';
+
+  @override
+  String get curveGap => 'Korte gaten in de curve overbruggen';
+
+  @override
+  String get curveGapHint =>
+      'Detectiegaten tot deze lengte worden overbrugd; 0 = de curve breekt bij elk gat. Verandert de score niet';
 
   @override
   String detectionParams(

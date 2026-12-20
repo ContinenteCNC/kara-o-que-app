@@ -519,6 +519,12 @@ class SongView {
   /// O ponteiro de afinação começa à mostra.
   final bool showNeedle;
 
+  /// Acertos em verde ao abrir (tecla L troca): caixa acertada e curva verdes por cima dela.
+  final bool greenHits;
+
+  /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
+  final double curveGap;
+
   /// Retorno da voz ao vivo: ligado e volume (dB).
   final bool monitor;
   final double monitorDb;
@@ -576,6 +582,8 @@ class SongView {
     required this.voiceWave,
     required this.showOriginal,
     required this.showNeedle,
+    required this.greenHits,
+    required this.curveGap,
     required this.monitor,
     required this.monitorDb,
     this.voiceFile,
@@ -616,6 +624,8 @@ class SongView {
       voiceWave.hashCode ^
       showOriginal.hashCode ^
       showNeedle.hashCode ^
+      greenHits.hashCode ^
+      curveGap.hashCode ^
       monitor.hashCode ^
       monitorDb.hashCode ^
       voiceFile.hashCode ^
@@ -658,6 +668,8 @@ class SongView {
           voiceWave == other.voiceWave &&
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
+          greenHits == other.greenHits &&
+          curveGap == other.curveGap &&
           monitor == other.monitor &&
           monitorDb == other.monitorDb &&
           voiceFile == other.voiceFile &&

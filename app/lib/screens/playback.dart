@@ -440,6 +440,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
             _view.song,
             frame,
             original: _showOriginal ? _original : null,
+            greenHits: _view.song.greenHits,
           ),
         ),
       ),

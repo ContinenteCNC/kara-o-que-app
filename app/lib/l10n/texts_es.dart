@@ -1504,13 +1504,27 @@ class TextsEs extends Texts {
   String get voiceFileVolume => 'Voz del archivo';
 
   @override
-  String get keyPythonStyle => 'colores de 1.x (prueba)';
+  String get keyGreenHits => 'aciertos en verde';
 
   @override
-  String get pythonStyleOn => 'Colores de Karaokê 1.x: activados';
+  String get greenHitsOn => 'Aciertos en verde: activado';
 
   @override
-  String get pythonStyleOff => 'Colores de Karaokê 1.x: desactivados';
+  String get greenHitsOff => 'Aciertos en verde: desactivado';
+
+  @override
+  String get greenHits => 'Aciertos en verde';
+
+  @override
+  String get greenHitsHint =>
+      'La caja y la curva se ponen verdes donde aciertas; desactivado, caja turquesa y curva blanca. L cambia durante la canción';
+
+  @override
+  String get curveGap => 'Unir huecos cortos de la curva';
+
+  @override
+  String get curveGapHint =>
+      'Los huecos de detección de hasta esta duración se unen; 0 = la curva se corta en cada hueco. No cambia la nota';
 
   @override
   String detectionParams(

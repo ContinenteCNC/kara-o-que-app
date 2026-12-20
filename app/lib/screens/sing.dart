@@ -42,9 +42,10 @@ class _SingScreenState extends State<SingScreen>
   /// Volume da voz do arquivo que toca junto (teste); a detecção não muda.
   double _voiceVolume = 1;
 
-  /// Teste (tecla L): cores e traço do Karaokê 1.x.
-  bool _pythonStyle = false;
   late final SongView _song = widget.open.view!;
+
+  /// Acertos em verde (tecla L); começa como está em Configurações.
+  late bool _greenHits = _song.greenHits;
   late final ValueNotifier<Frame> _frame;
   late final Ticker _ticker;
   late final AppLifecycleListener _lifecycle;
@@ -275,8 +276,8 @@ class _SingScreenState extends State<SingScreen>
       LogicalKeyboardKey.keyC when _song.hasVocal => _toggleOriginal,
       LogicalKeyboardKey.keyP => _toggleNeedle,
       LogicalKeyboardKey.keyL => () {
-        setState(() => _pythonStyle = !_pythonStyle);
-        unawaited(_show(_pythonStyle ? tr.pythonStyleOn : tr.pythonStyleOff));
+        setState(() => _greenHits = !_greenHits);
+        unawaited(_show(_greenHits ? tr.greenHitsOn : tr.greenHitsOff));
       },
       LogicalKeyboardKey.keyG when _voiceFile != null => () {
         _voiceVolume = volumeStep(_voiceVolume);
@@ -336,7 +337,7 @@ class _SingScreenState extends State<SingScreen>
                 ],
                 ('P', tr.keyNeedle),
                 ('G', tr.keyMonitor),
-                if (_voiceFile != null) ('L', tr.keyPythonStyle),
+                ('L', tr.keyGreenHits),
                 ('Shift', tr.keyLouder),
                 ('D', tr.keyDiagnostics),
                 ('Esc', tr.keyStop),
@@ -475,7 +476,7 @@ class _SingScreenState extends State<SingScreen>
               _song,
               _frame,
               original: _showOriginal ? _original : null,
-              pythonStyle: _pythonStyle,
+              greenHits: _greenHits,
             ),
           ),
         ),

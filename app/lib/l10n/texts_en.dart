@@ -1499,13 +1499,27 @@ class TextsEn extends Texts {
   String get voiceFileVolume => 'Voice from the file';
 
   @override
-  String get keyPythonStyle => '1.x colors (test)';
+  String get keyGreenHits => 'hits in green';
 
   @override
-  String get pythonStyleOn => 'Karaokê 1.x colors: on';
+  String get greenHitsOn => 'Hits in green: on';
 
   @override
-  String get pythonStyleOff => 'Karaokê 1.x colors: off';
+  String get greenHitsOff => 'Hits in green: off';
+
+  @override
+  String get greenHits => 'Hits in green';
+
+  @override
+  String get greenHitsHint =>
+      'Box and curve turn green where you hit the note; off, turquoise box and white curve. L switches during the song';
+
+  @override
+  String get curveGap => 'Bridge short gaps in the curve';
+
+  @override
+  String get curveGapHint =>
+      'Detection gaps up to this long are bridged; 0 = the curve breaks at every gap. Does not change the score';
 
   @override
   String detectionParams(

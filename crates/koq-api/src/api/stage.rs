@@ -47,6 +47,10 @@ pub struct SongView {
     pub show_original: bool,
     /// O ponteiro de afinação começa à mostra.
     pub show_needle: bool,
+    /// Acertos em verde ao abrir (tecla L troca): caixa acertada e curva verdes por cima dela.
+    pub green_hits: bool,
+    /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
+    pub curve_gap: f64,
     /// Retorno da voz ao vivo: ligado e volume (dB).
     pub monitor: bool,
     pub monitor_db: f64,

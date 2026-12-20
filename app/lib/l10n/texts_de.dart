@@ -1514,13 +1514,27 @@ class TextsDe extends Texts {
   String get voiceFileVolume => 'Stimme aus der Datei';
 
   @override
-  String get keyPythonStyle => 'Farben von 1.x (Test)';
+  String get keyGreenHits => 'Treffer in Grün';
 
   @override
-  String get pythonStyleOn => 'Farben von Karaokê 1.x: an';
+  String get greenHitsOn => 'Treffer in Grün: an';
 
   @override
-  String get pythonStyleOff => 'Farben von Karaokê 1.x: aus';
+  String get greenHitsOff => 'Treffer in Grün: aus';
+
+  @override
+  String get greenHits => 'Treffer in Grün';
+
+  @override
+  String get greenHitsHint =>
+      'Kasten und Kurve werden grün, wo du triffst; aus: türkiser Kasten und weiße Kurve. L schaltet während des Lieds um';
+
+  @override
+  String get curveGap => 'Kurze Lücken der Kurve überbrücken';
+
+  @override
+  String get curveGapHint =>
+      'Erkennungslücken bis zu dieser Länge werden überbrückt; 0 = die Kurve bricht bei jeder Lücke ab. Ändert die Punktzahl nicht';
 
   @override
   String detectionParams(

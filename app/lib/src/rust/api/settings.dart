@@ -8,7 +8,7 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `installer_language`, `key`, `key`, `key`, `read`, `read`, `read`, `shown`, `uvr_pending`
+// These functions are ignored because they are not marked as `pub`: `curve_gap`, `installer_language`, `key`, `key`, `key`, `read`, `read`, `read`, `shown`, `uvr_pending`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
 
 Future<SettingsView> settings() =>
@@ -155,6 +155,9 @@ enum Number {
 
   /// Volume do retorno ao vivo (dB).
   monitorDb,
+
+  /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
+  curveGap,
 }
 
 class SettingsView {
@@ -178,6 +181,8 @@ class SettingsView {
   final bool showNeedle;
   final bool monitor;
   final double monitorDb;
+  final bool greenHits;
+  final double curveGap;
   final String? microphone;
   final String? output;
   final String? language;
@@ -211,6 +216,8 @@ class SettingsView {
     required this.showNeedle,
     required this.monitor,
     required this.monitorDb,
+    required this.greenHits,
+    required this.curveGap,
     this.microphone,
     this.output,
     this.language,
@@ -242,6 +249,8 @@ class SettingsView {
       showNeedle.hashCode ^
       monitor.hashCode ^
       monitorDb.hashCode ^
+      greenHits.hashCode ^
+      curveGap.hashCode ^
       microphone.hashCode ^
       output.hashCode ^
       language.hashCode ^
@@ -275,6 +284,8 @@ class SettingsView {
           showNeedle == other.showNeedle &&
           monitor == other.monitor &&
           monitorDb == other.monitorDb &&
+          greenHits == other.greenHits &&
+          curveGap == other.curveGap &&
           microphone == other.microphone &&
           output == other.output &&
           language == other.language &&
@@ -330,4 +341,7 @@ enum Toggle {
 
   /// Retorno da voz ao vivo pela saída do programa.
   monitor,
+
+  /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
+  greenHits,
 }

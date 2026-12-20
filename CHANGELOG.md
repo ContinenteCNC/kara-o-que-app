@@ -1,5 +1,16 @@
 # Histórico
 
+## 0.10.8 (2026-12-20)
+
+- "Acertos em verde" (tecla L) vira função permanente e vale cantando com o microfone também (na 0.10.7 era teste, só
+  com a voz de um arquivo): caixa acertada verde e a curva verde por cima dela, branca no resto, 5 px, sem contorno.
+  Desligado: caixa turquesa e curva branca com contorno, como antes. Configurações > Começo da música > Ao cantar
+  escolhe como começa (`ui.green_hits`, padrão ligado); ao ouvir uma gravação vale o mesmo.
+- "Ligar falhas curtas da curva", no mesmo lugar (`ui.curve_gap_s`): falha da detecção (tempo sem altura) até esse
+  tamanho é ligada por cima. Padrão 0,1 s, de 0 a 0,5 em passos de 0,05; 0 = quebra em toda falha, como a 0.10.7 e o
+  Karaokê 1.x. Só o desenho: a nota não muda.
+- Tolerância de acerto fica em ±0,5 semitom como padrão (desde a 0.8.4; era "para testar").
+
 ## 0.10.7 (2026-12-19, TESTE)
 
 - A altura da voz é medida 60 vezes por segundo, como no Karaokê 1.x (120 da 0.10.2 à 0.10.6).

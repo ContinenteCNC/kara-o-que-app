@@ -1504,13 +1504,27 @@ class TextsPl extends Texts {
   String get voiceFileVolume => 'Głos z pliku';
 
   @override
-  String get keyPythonStyle => 'kolory 1.x (test)';
+  String get keyGreenHits => 'trafienia na zielono';
 
   @override
-  String get pythonStyleOn => 'Kolory Karaokê 1.x: włączone';
+  String get greenHitsOn => 'Trafienia na zielono: wł.';
 
   @override
-  String get pythonStyleOff => 'Kolory Karaokê 1.x: wyłączone';
+  String get greenHitsOff => 'Trafienia na zielono: wył.';
+
+  @override
+  String get greenHits => 'Trafienia na zielono';
+
+  @override
+  String get greenHitsHint =>
+      'Pole i krzywa robią się zielone tam, gdzie trafiasz; wyłączone: turkusowe pole i biała krzywa. L przełącza w trakcie piosenki';
+
+  @override
+  String get curveGap => 'Łącz krótkie przerwy krzywej';
+
+  @override
+  String get curveGapHint =>
+      'Przerwy w wykrywaniu do tej długości są łączone; 0 = krzywa przerywa się przy każdej przerwie. Nie zmienia wyniku';
 
   @override
   String detectionParams(

@@ -3378,8 +3378,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SettingsView dco_decode_settings_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 27)
-      throw Exception('unexpected arr length: expect 27 but see ${arr.length}');
+    if (arr.length != 29)
+      throw Exception('unexpected arr length: expect 29 but see ${arr.length}');
     return SettingsView(
       gateDb: dco_decode_f_64(arr[0]),
       threshold: dco_decode_f_64(arr[1]),
@@ -3399,15 +3399,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       showNeedle: dco_decode_bool(arr[15]),
       monitor: dco_decode_bool(arr[16]),
       monitorDb: dco_decode_f_64(arr[17]),
-      microphone: dco_decode_opt_String(arr[18]),
-      output: dco_decode_opt_String(arr[19]),
-      language: dco_decode_opt_String(arr[20]),
-      exportFolder: dco_decode_String(arr[21]),
-      recordingsFolder: dco_decode_String(arr[22]),
-      usedMb: dco_decode_f_64(arr[23]),
-      songFolders: dco_decode_list_String(arr[24]),
-      uvr: dco_decode_opt_String(arr[25]),
-      version: dco_decode_String(arr[26]),
+      greenHits: dco_decode_bool(arr[18]),
+      curveGap: dco_decode_f_64(arr[19]),
+      microphone: dco_decode_opt_String(arr[20]),
+      output: dco_decode_opt_String(arr[21]),
+      language: dco_decode_opt_String(arr[22]),
+      exportFolder: dco_decode_String(arr[23]),
+      recordingsFolder: dco_decode_String(arr[24]),
+      usedMb: dco_decode_f_64(arr[25]),
+      songFolders: dco_decode_list_String(arr[26]),
+      uvr: dco_decode_opt_String(arr[27]),
+      version: dco_decode_String(arr[28]),
     );
   }
 
@@ -3473,8 +3475,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SongView dco_decode_song_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 36)
-      throw Exception('unexpected arr length: expect 36 but see ${arr.length}');
+    if (arr.length != 38)
+      throw Exception('unexpected arr length: expect 38 but see ${arr.length}');
     return SongView(
       artist: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
@@ -3491,27 +3493,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       voiceWave: dco_decode_list_prim_f_32_strict(arr[12]),
       showOriginal: dco_decode_bool(arr[13]),
       showNeedle: dco_decode_bool(arr[14]),
-      monitor: dco_decode_bool(arr[15]),
-      monitorDb: dco_decode_f_64(arr[16]),
-      voiceFile: dco_decode_opt_String(arr[17]),
-      gateDb: dco_decode_f_64(arr[18]),
-      threshold: dco_decode_f_64(arr[19]),
-      tolerance: dco_decode_f_64(arr[20]),
-      window: dco_decode_u_32(arr[21]),
-      analyses: dco_decode_f_64(arr[22]),
-      minHz: dco_decode_f_64(arr[23]),
-      maxHz: dco_decode_f_64(arr[24]),
-      anyOctave: dco_decode_bool(arr[25]),
-      hasVocal: dco_decode_bool(arr[26]),
-      musicVolume: dco_decode_f_64(arr[27]),
-      vocalVolume: dco_decode_f_64(arr[28]),
-      record: dco_decode_bool(arr[29]),
-      best: dco_decode_opt_box_autoadd_i_64(arr[30]),
-      microphone: dco_decode_String(arr[31]),
-      output: dco_decode_String(arr[32]),
-      fallback: dco_decode_bool(arr[33]),
-      recordingsToDelete: dco_decode_u_32(arr[34]),
-      recordingsMaxMb: dco_decode_f_64(arr[35]),
+      greenHits: dco_decode_bool(arr[15]),
+      curveGap: dco_decode_f_64(arr[16]),
+      monitor: dco_decode_bool(arr[17]),
+      monitorDb: dco_decode_f_64(arr[18]),
+      voiceFile: dco_decode_opt_String(arr[19]),
+      gateDb: dco_decode_f_64(arr[20]),
+      threshold: dco_decode_f_64(arr[21]),
+      tolerance: dco_decode_f_64(arr[22]),
+      window: dco_decode_u_32(arr[23]),
+      analyses: dco_decode_f_64(arr[24]),
+      minHz: dco_decode_f_64(arr[25]),
+      maxHz: dco_decode_f_64(arr[26]),
+      anyOctave: dco_decode_bool(arr[27]),
+      hasVocal: dco_decode_bool(arr[28]),
+      musicVolume: dco_decode_f_64(arr[29]),
+      vocalVolume: dco_decode_f_64(arr[30]),
+      record: dco_decode_bool(arr[31]),
+      best: dco_decode_opt_box_autoadd_i_64(arr[32]),
+      microphone: dco_decode_String(arr[33]),
+      output: dco_decode_String(arr[34]),
+      fallback: dco_decode_bool(arr[35]),
+      recordingsToDelete: dco_decode_u_32(arr[36]),
+      recordingsMaxMb: dco_decode_f_64(arr[37]),
     );
   }
 
@@ -4517,6 +4521,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_showNeedle = sse_decode_bool(deserializer);
     var var_monitor = sse_decode_bool(deserializer);
     var var_monitorDb = sse_decode_f_64(deserializer);
+    var var_greenHits = sse_decode_bool(deserializer);
+    var var_curveGap = sse_decode_f_64(deserializer);
     var var_microphone = sse_decode_opt_String(deserializer);
     var var_output = sse_decode_opt_String(deserializer);
     var var_language = sse_decode_opt_String(deserializer);
@@ -4545,6 +4551,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       showNeedle: var_showNeedle,
       monitor: var_monitor,
       monitorDb: var_monitorDb,
+      greenHits: var_greenHits,
+      curveGap: var_curveGap,
       microphone: var_microphone,
       output: var_output,
       language: var_language,
@@ -4639,6 +4647,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_voiceWave = sse_decode_list_prim_f_32_strict(deserializer);
     var var_showOriginal = sse_decode_bool(deserializer);
     var var_showNeedle = sse_decode_bool(deserializer);
+    var var_greenHits = sse_decode_bool(deserializer);
+    var var_curveGap = sse_decode_f_64(deserializer);
     var var_monitor = sse_decode_bool(deserializer);
     var var_monitorDb = sse_decode_f_64(deserializer);
     var var_voiceFile = sse_decode_opt_String(deserializer);
@@ -4676,6 +4686,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       voiceWave: var_voiceWave,
       showOriginal: var_showOriginal,
       showNeedle: var_showNeedle,
+      greenHits: var_greenHits,
+      curveGap: var_curveGap,
       monitor: var_monitor,
       monitorDb: var_monitorDb,
       voiceFile: var_voiceFile,
@@ -5569,6 +5581,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.showNeedle, serializer);
     sse_encode_bool(self.monitor, serializer);
     sse_encode_f_64(self.monitorDb, serializer);
+    sse_encode_bool(self.greenHits, serializer);
+    sse_encode_f_64(self.curveGap, serializer);
     sse_encode_opt_String(self.microphone, serializer);
     sse_encode_opt_String(self.output, serializer);
     sse_encode_opt_String(self.language, serializer);
@@ -5641,6 +5655,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_list_prim_f_32_strict(self.voiceWave, serializer);
     sse_encode_bool(self.showOriginal, serializer);
     sse_encode_bool(self.showNeedle, serializer);
+    sse_encode_bool(self.greenHits, serializer);
+    sse_encode_f_64(self.curveGap, serializer);
     sse_encode_bool(self.monitor, serializer);
     sse_encode_f_64(self.monitorDb, serializer);
     sse_encode_opt_String(self.voiceFile, serializer);

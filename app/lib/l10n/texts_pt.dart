@@ -1497,13 +1497,27 @@ class TextsPt extends Texts {
   String get voiceFileVolume => 'Voz do arquivo';
 
   @override
-  String get keyPythonStyle => 'cores do 1.x (teste)';
+  String get keyGreenHits => 'acertos em verde';
 
   @override
-  String get pythonStyleOn => 'Cores do Karaokê 1.x: ligadas';
+  String get greenHitsOn => 'Acertos em verde: ligado';
 
   @override
-  String get pythonStyleOff => 'Cores do Karaokê 1.x: desligadas';
+  String get greenHitsOff => 'Acertos em verde: desligado';
+
+  @override
+  String get greenHits => 'Acertos em verde';
+
+  @override
+  String get greenHitsHint =>
+      'A caixa e a curva ficam verdes onde você acerta; desligado, caixa turquesa e curva branca. L muda durante a música';
+
+  @override
+  String get curveGap => 'Ligar falhas curtas da curva';
+
+  @override
+  String get curveGapHint =>
+      'Falha da detecção até este tamanho é ligada por cima; 0 = a curva quebra em toda falha. Não muda a nota';
 
   @override
   String detectionParams(

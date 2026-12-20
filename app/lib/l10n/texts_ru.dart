@@ -1501,13 +1501,27 @@ class TextsRu extends Texts {
   String get voiceFileVolume => 'Голос из файла';
 
   @override
-  String get keyPythonStyle => 'цвета 1.x (тест)';
+  String get keyGreenHits => 'попадания зелёным';
 
   @override
-  String get pythonStyleOn => 'Цвета Karaokê 1.x: вкл.';
+  String get greenHitsOn => 'Попадания зелёным: вкл.';
 
   @override
-  String get pythonStyleOff => 'Цвета Karaokê 1.x: выкл.';
+  String get greenHitsOff => 'Попадания зелёным: выкл.';
+
+  @override
+  String get greenHits => 'Попадания зелёным';
+
+  @override
+  String get greenHitsHint =>
+      'Блок и кривая становятся зелёными там, где вы попадаете; выкл.: бирюзовый блок и белая кривая. L переключает во время песни';
+
+  @override
+  String get curveGap => 'Соединять короткие разрывы кривой';
+
+  @override
+  String get curveGapHint =>
+      'Разрывы распознавания до этой длины соединяются; 0 = кривая рвётся на каждом разрыве. Не меняет оценку';
 
   @override
   String detectionParams(

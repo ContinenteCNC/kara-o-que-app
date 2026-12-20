@@ -2756,23 +2756,47 @@ abstract class Texts {
   /// **'Voz do arquivo'**
   String get voiceFileVolume;
 
-  /// No description provided for @keyPythonStyle.
+  /// No description provided for @keyGreenHits.
   ///
   /// In pt, this message translates to:
-  /// **'cores do 1.x (teste)'**
-  String get keyPythonStyle;
+  /// **'acertos em verde'**
+  String get keyGreenHits;
 
-  /// No description provided for @pythonStyleOn.
+  /// No description provided for @greenHitsOn.
   ///
   /// In pt, this message translates to:
-  /// **'Cores do Karaokê 1.x: ligadas'**
-  String get pythonStyleOn;
+  /// **'Acertos em verde: ligado'**
+  String get greenHitsOn;
 
-  /// No description provided for @pythonStyleOff.
+  /// No description provided for @greenHitsOff.
   ///
   /// In pt, this message translates to:
-  /// **'Cores do Karaokê 1.x: desligadas'**
-  String get pythonStyleOff;
+  /// **'Acertos em verde: desligado'**
+  String get greenHitsOff;
+
+  /// No description provided for @greenHits.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acertos em verde'**
+  String get greenHits;
+
+  /// No description provided for @greenHitsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A caixa e a curva ficam verdes onde você acerta; desligado, caixa turquesa e curva branca. L muda durante a música'**
+  String get greenHitsHint;
+
+  /// No description provided for @curveGap.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligar falhas curtas da curva'**
+  String get curveGap;
+
+  /// No description provided for @curveGapHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha da detecção até este tamanho é ligada por cima; 0 = a curva quebra em toda falha. Não muda a nota'**
+  String get curveGapHint;
 
   /// No description provided for @detectionParams.
   ///

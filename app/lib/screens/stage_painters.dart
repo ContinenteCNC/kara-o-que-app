@@ -8,7 +8,7 @@ import '../theme.dart';
 
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
-  NotesPainter(this.song, this.frame, {this.original, this.pythonStyle = false})
+  NotesPainter(this.song, this.frame, {this.original, this.greenHits = false})
     : super(repaint: frame) {
     // Uma faixa por semitom e dois semitons de folga em cima e embaixo, como no Karaokê 1.x.
     _low = song.low - 2.5;
@@ -21,9 +21,9 @@ class NotesPainter extends CustomPainter {
   /// Curva da voz original; `null` = escondida.
   final OriginalVoice? original;
 
-  /// Teste (tecla L): cores e traço do Karaokê 1.x. Caixa acertada verde e a linha fica verde por cima
-  /// dela; linha de 5 px, sem contorno.
-  final bool pythonStyle;
+  /// Acertos em verde (tecla L), como no Karaokê 1.x: caixa acertada verde e a curva verde por cima
+  /// dela, branca no resto; 5 px, sem contorno. Desligado: caixa turquesa e curva branca com contorno.
+  final bool greenHits;
   late final double _low;
   late final double _high;
 
@@ -35,8 +35,8 @@ class NotesPainter extends CustomPainter {
   /// Segundos antes do agora, na mesma escala.
   static const before = after * nowAt / (1 - nowAt);
 
-  /// Falha maior que isto (s), ou salto maior que isto (semitons), separa a curva em pedaços.
-  static const _gap = .1;
+  /// Salto maior que isto (semitons) separa a curva em pedaços. A falha da detecção que ainda é ligada
+  /// por cima vem das Configurações (`song.curveGap`, padrão 0,1 s).
   static const _jump = 6.0;
 
   /// Quanto a ponta da curva fica antes do agora (s). Zero desde a 0.10.2, escolhido pelo Bruno: a ponta
@@ -131,7 +131,7 @@ class NotesPainter extends CustomPainter {
     }
 
     final hit = Paint()
-      ..color = pythonStyle
+      ..color = greenHits
           ? const Color(0xFF5AEB82)
           : Palco.turquoise.withValues(alpha: .85);
     for (var i = 0; i + 2 < f.hits.length; i += 3) {
@@ -178,25 +178,24 @@ class NotesPainter extends CustomPainter {
     // do agora). A curva vai só até um instante que anda junto com a música, um pouco antes do
     // agora: a ponta desliza em vez de pular.
     final cut = f.t - _settle;
+    // Falha = tempo sem altura entre dois pontos com altura: a distância entre eles menos um passo da
+    // análise. Até `song.curveGap` a linha passa por cima; 0 = quebra em toda falha, como no Karaokê 1.x.
+    final step = song.analyses > 0 ? 1 / song.analyses : 1 / 60;
+    final maxApart = song.curveGap + step * 1.5;
     for (var i = 0; i < f.curveT.length; i++) {
       var t = f.curveT[i].toDouble(), pitch = f.curvePitch[i].toDouble();
-      // Sem altura neste ponto: a linha quebra, como no Karaokê 1.x (até a 0.10.6 o buraco era ligado
-      // por cima quando durava menos de 0,1 s).
-      if (pitch.isNaN) {
-        lastT = lastPitch = null;
-        continue;
-      }
+      if (pitch.isNaN) continue;
       if (t > cut) {
-        if (lastT == null || lastT >= cut || t - lastT > _gap) break;
+        if (lastT == null || lastT >= cut || t - lastT > maxApart) break;
         // Último pedaço: até o corte, no meio do caminho entre os dois pontos.
         pitch = lastPitch! + (pitch - lastPitch) * (cut - lastT) / (t - lastT);
         t = cut;
       }
       final joined =
           lastT != null &&
-          t - lastT <= _gap &&
+          t - lastT <= maxApart &&
           (pitch - lastPitch!).abs() < _jump;
-      if (joined && pythonStyle && inHit(t)) {
+      if (joined && greenHits && inHit(t)) {
         green
           ..moveTo(x(lastT), y(lastPitch))
           ..lineTo(x(t), y(pitch));
@@ -216,7 +215,7 @@ class NotesPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    if (pythonStyle) {
+    if (greenHits) {
       canvas
         ..drawPath(
           curve,

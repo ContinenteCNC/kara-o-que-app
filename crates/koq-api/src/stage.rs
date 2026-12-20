@@ -1,7 +1,7 @@
 //! O canto: uma thread é dona do áudio, da gravação e da análise; a interface pede retratos.
 
 use crate::api::recordings::voice_settings;
-use crate::api::settings::{Number, Toggle};
+use crate::api::settings::{Number, Toggle, curve_gap};
 use crate::api::stage::{
     AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, SongView,
 };
@@ -439,6 +439,8 @@ impl Running {
             voice_wave: o.waves[1].clone(),
             show_original: o.show_original,
             show_needle: o.show_needle,
+            green_hits: Toggle::GreenHits.read(&d.config),
+            curve_gap: curve_gap(&d.config),
             monitor,
             monitor_db,
             voice_file: d.config.get("test", "voice_file"),

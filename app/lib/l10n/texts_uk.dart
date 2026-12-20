@@ -1504,13 +1504,27 @@ class TextsUk extends Texts {
   String get voiceFileVolume => 'Голос із файлу';
 
   @override
-  String get keyPythonStyle => 'кольори 1.x (тест)';
+  String get keyGreenHits => 'влучання зеленим';
 
   @override
-  String get pythonStyleOn => 'Кольори Karaokê 1.x: увімк.';
+  String get greenHitsOn => 'Влучання зеленим: увімк.';
 
   @override
-  String get pythonStyleOff => 'Кольори Karaokê 1.x: вимк.';
+  String get greenHitsOff => 'Влучання зеленим: вимк.';
+
+  @override
+  String get greenHits => 'Влучання зеленим';
+
+  @override
+  String get greenHitsHint =>
+      'Блок і крива стають зеленими там, де ви влучаєте; вимк.: бірюзовий блок і біла крива. L перемикає під час пісні';
+
+  @override
+  String get curveGap => 'З\'єднувати короткі розриви кривої';
+
+  @override
+  String get curveGapHint =>
+      'Розриви розпізнавання до цієї довжини з\'єднуються; 0 = крива рветься на кожному розриві. Не змінює оцінку';
 
   @override
   String detectionParams(

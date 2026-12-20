@@ -1511,13 +1511,27 @@ class TextsFr extends Texts {
   String get voiceFileVolume => 'Voix du fichier';
 
   @override
-  String get keyPythonStyle => 'couleurs 1.x (test)';
+  String get keyGreenHits => 'réussites en vert';
 
   @override
-  String get pythonStyleOn => 'Couleurs de Karaokê 1.x : activées';
+  String get greenHitsOn => 'Réussites en vert : activé';
 
   @override
-  String get pythonStyleOff => 'Couleurs de Karaokê 1.x : désactivées';
+  String get greenHitsOff => 'Réussites en vert : désactivé';
+
+  @override
+  String get greenHits => 'Réussites en vert';
+
+  @override
+  String get greenHitsHint =>
+      'La case et la courbe deviennent vertes là où vous êtes juste ; désactivé, case turquoise et courbe blanche. L bascule pendant la chanson';
+
+  @override
+  String get curveGap => 'Relier les courts trous de la courbe';
+
+  @override
+  String get curveGapHint =>
+      'Les trous de détection jusqu\'à cette durée sont reliés ; 0 = la courbe se coupe à chaque trou. Ne change pas le score';
 
   @override
   String detectionParams(
