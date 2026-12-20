@@ -1,11 +1,15 @@
 //! Placar: recordes por música e histórico das sessões.
 
 use super::AppError;
+use super::online::{UploadStatus, status_of};
 use crate::data::data;
 use koq_store::db::CALC;
 use std::path::Path;
 
 pub struct SessionCard {
+    pub id: i64,
+    /// Ranking online.
+    pub upload: UploadStatus,
     pub singer: Option<String>,
     pub artist: String,
     pub title: String,
@@ -28,8 +32,13 @@ pub struct SessionCard {
 
 /// Todas as sessões, da mais nova para a mais antiga.
 pub fn list_sessions() -> Result<Vec<SessionCard>, AppError> {
-    let sessions = data()?.db.history(None, None)?;
+    let (sessions, linked) = {
+        let d = data()?;
+        (d.db.history(None, None)?, d.db.linked_users()?)
+    };
     let cards = sessions.into_iter().map(|s| SessionCard {
+        id: s.id,
+        upload: status_of(&s, &linked),
         practice: s.is_practice(),
         old_count: s.calc != CALC,
         recording_deleted: s.recording_deleted_at.is_some(),
@@ -56,7 +65,14 @@ pub struct TopPlace {
 
 /// A melhor nota de cada cantor numa música.
 pub fn song_top(txt: String) -> Result<Vec<TopPlace>, AppError> {
-    let top = data()?.db.top(Path::new(&txt), 8)?;
+    // O arquivo é lido fora da trava.
+    let txt = Path::new(&txt);
+    let hash = koq_store::songs::hash_of(txt);
+    let song = koq_store::db::SongRef {
+        txt,
+        hash: hash.as_deref(),
+    };
+    let top = data()?.db.top(song, 8)?;
     let places = top.into_iter().map(|r| TopPlace {
         singer: r.user_name,
         points: r.score,

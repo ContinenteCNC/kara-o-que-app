@@ -2825,6 +2825,264 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'desligada'**
   String get foldOff;
+
+  /// No description provided for @catOnline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ranking online'**
+  String get catOnline;
+
+  /// No description provided for @onlineIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.'**
+  String get onlineIntro;
+
+  /// No description provided for @onlineSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get onlineSignIn;
+
+  /// No description provided for @onlineSignInHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já tenho uma conta'**
+  String get onlineSignInHint;
+
+  /// No description provided for @onlineSignUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get onlineSignUp;
+
+  /// No description provided for @onlineSignUpHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email, senha e um nome de usuário público'**
+  String get onlineSignUpHint;
+
+  /// No description provided for @onlineAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta: {name}'**
+  String onlineAccount(String name);
+
+  /// No description provided for @onlineSignOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get onlineSignOut;
+
+  /// No description provided for @onlineSinger.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantor desta conta'**
+  String get onlineSinger;
+
+  /// No description provided for @onlineSingerHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas dele que valem recorde podem ir para o ranking online'**
+  String get onlineSingerHint;
+
+  /// No description provided for @onlineNobody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum'**
+  String get onlineNobody;
+
+  /// No description provided for @onlineQueue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fila de envio'**
+  String get onlineQueue;
+
+  /// No description provided for @onlineQueueHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =0{Nada esperando} =1{1 nota esperando envio} other{{n} notas esperando envio}}'**
+  String onlineQueueHint(int n);
+
+  /// No description provided for @onlineSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar agora'**
+  String get onlineSend;
+
+  /// No description provided for @onlineEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email'**
+  String get onlineEmail;
+
+  /// No description provided for @onlineEmailHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só para entrar e recuperar a senha; nunca aparece no ranking'**
+  String get onlineEmailHint;
+
+  /// No description provided for @onlinePassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha'**
+  String get onlinePassword;
+
+  /// No description provided for @onlinePasswordHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pelo menos 8 caracteres'**
+  String get onlinePasswordHint;
+
+  /// No description provided for @onlineUsername.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome de usuário'**
+  String get onlineUsername;
+
+  /// No description provided for @onlineUsernameRule.
+  ///
+  /// In pt, this message translates to:
+  /// **'De 3 a 20 letras sem acento, números, _ . ou -; aparece no ranking'**
+  String get onlineUsernameRule;
+
+  /// No description provided for @onlineCheckEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta criada. Abra o email de confirmação que chegou e depois entre aqui.'**
+  String get onlineCheckEmail;
+
+  /// No description provided for @onlineSignedIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você entrou como {name}.'**
+  String onlineSignedIn(String name);
+
+  /// No description provided for @onlineOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão com o ranking. Tente mais tarde.'**
+  String get onlineOffline;
+
+  /// No description provided for @onlineWrongLogin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email ou senha errados.'**
+  String get onlineWrongLogin;
+
+  /// No description provided for @onlineEmailNotConfirmed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta confirmar o email: abra a mensagem que chegou.'**
+  String get onlineEmailNotConfirmed;
+
+  /// No description provided for @onlineUsernameTaken.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse nome de usuário já existe.'**
+  String get onlineUsernameTaken;
+
+  /// No description provided for @onlineWeakPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha fraca: use pelo menos 8 caracteres.'**
+  String get onlineWeakPassword;
+
+  /// No description provided for @onlineEmailTaken.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma conta com esse email.'**
+  String get onlineEmailTaken;
+
+  /// No description provided for @onlineBadEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse email não parece válido.'**
+  String get onlineBadEmail;
+
+  /// No description provided for @onlineTooMany.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentativas demais. Espere alguns minutos.'**
+  String get onlineTooMany;
+
+  /// No description provided for @onlineOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'O ranking não aceitou agora. Tente mais tarde.'**
+  String get onlineOther;
+
+  /// No description provided for @onlineAutoSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar todas as notas sozinho'**
+  String get onlineAutoSend;
+
+  /// No description provided for @onlineAutoSendHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.'**
+  String get onlineAutoSendHint;
+
+  /// No description provided for @onlineSendThis.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar ao ranking online'**
+  String get onlineSendThis;
+
+  /// No description provided for @keySendOnline.
+  ///
+  /// In pt, this message translates to:
+  /// **'enviar ao ranking online'**
+  String get keySendOnline;
+
+  /// No description provided for @uploadPending.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na fila do ranking online: vai quando houver internet'**
+  String get uploadPending;
+
+  /// No description provided for @uploadSent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviada ao ranking online'**
+  String get uploadSent;
+
+  /// No description provided for @uploadRefused.
+  ///
+  /// In pt, this message translates to:
+  /// **'O ranking online não aceitou esta nota'**
+  String get uploadRefused;
+
+  /// No description provided for @uploadNoAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para mandar ao ranking online, entre numa conta em Configurações > Ranking online e ligue este cantor'**
+  String get uploadNoAccount;
+
+  /// No description provided for @uploadNotEligible.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só vão ao ranking online notas completas, sem pulos e que não são treino'**
+  String get uploadNotEligible;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar a senha'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esconder a senha'**
+  String get hidePassword;
+
+  /// No description provided for @uploadNoSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o ranking online confere: não dá para enviá-la'**
+  String get uploadNoSummary;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

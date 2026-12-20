@@ -69,6 +69,8 @@ pub enum Toggle {
     Monitor,
     /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
     GreenHits,
+    /// Toda sessão que vale vai sozinha para o ranking online (padrão: só as escolhidas).
+    AutoUpload,
 }
 
 impl Toggle {
@@ -82,6 +84,7 @@ impl Toggle {
             Self::ShowNeedle => ("start", "show_needle", true),
             Self::Monitor => ("monitor", "on", false),
             Self::GreenHits => ("ui", "green_hits", true),
+            Self::AutoUpload => ("online", "auto_send", false),
         }
     }
 
@@ -153,6 +156,7 @@ pub struct SettingsView {
     pub monitor: bool,
     pub monitor_db: f64,
     pub green_hits: bool,
+    pub auto_upload: bool,
     pub curve_gap: f64,
     pub microphone: Option<String>,
     pub output: Option<String>,
@@ -197,6 +201,7 @@ pub fn settings() -> Result<SettingsView, AppError> {
         monitor: Toggle::Monitor.read(c),
         monitor_db: Number::MonitorDb.read(c),
         green_hits: Toggle::GreenHits.read(c),
+        auto_upload: Toggle::AutoUpload.read(c),
         curve_gap: curve_gap(c),
         microphone: Choice::Microphone.read(c),
         output: Choice::Output.read(c),

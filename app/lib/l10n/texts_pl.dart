@@ -1546,4 +1546,158 @@ class TextsPl extends Texts {
 
   @override
   String get foldOff => 'nie';
+
+  @override
+  String get catOnline => 'Ranking online';
+
+  @override
+  String get onlineIntro =>
+      'Opcjonalnie. Z kontem możesz wysyłać wyniki jednego śpiewaka z tego komputera do rankingu online: wybierając każdy (na ekranie wyniku lub w Historii) albo wszystkie automatycznie. Widać tam tylko nazwę użytkownika, nigdy e-mail. Bez konta nic się nie zmienia.';
+
+  @override
+  String get onlineSignIn => 'Zaloguj';
+
+  @override
+  String get onlineSignInHint => 'Mam już konto';
+
+  @override
+  String get onlineSignUp => 'Utwórz konto';
+
+  @override
+  String get onlineSignUpHint => 'E-mail, hasło i publiczna nazwa użytkownika';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Konto: $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Wyloguj';
+
+  @override
+  String get onlineSinger => 'Osoba śpiewająca na tym koncie';
+
+  @override
+  String get onlineSingerHint =>
+      'Jego wyniki liczące się do rekordu mogą trafić do rankingu online';
+
+  @override
+  String get onlineNobody => 'Nikt';
+
+  @override
+  String get onlineQueue => 'Kolejka wysyłki';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n wyników czeka',
+      few: '$n wyniki czekają',
+      one: '1 wynik czeka',
+      zero: 'Nic nie czeka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Wyślij teraz';
+
+  @override
+  String get onlineEmail => 'E-mail';
+
+  @override
+  String get onlineEmailHint =>
+      'Tylko do logowania i odzyskania hasła; nigdy nie jest pokazywany';
+
+  @override
+  String get onlinePassword => 'Hasło';
+
+  @override
+  String get onlinePasswordHint => 'Co najmniej 8 znaków';
+
+  @override
+  String get onlineUsername => 'Nazwa użytkownika';
+
+  @override
+  String get onlineUsernameRule =>
+      'Od 3 do 20 liter bez polskich znaków, cyfr, _ . lub -; widoczna w rankingu';
+
+  @override
+  String get onlineCheckEmail =>
+      'Konto utworzone. Otwórz e-mail z potwierdzeniem, a potem zaloguj się tutaj.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Zalogowano jako $name.';
+  }
+
+  @override
+  String get onlineOffline => 'Brak połączenia z rankingiem. Spróbuj później.';
+
+  @override
+  String get onlineWrongLogin => 'Zły e-mail lub hasło.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'E-mail jeszcze niepotwierdzony: otwórz otrzymaną wiadomość.';
+
+  @override
+  String get onlineUsernameTaken => 'Ta nazwa użytkownika jest zajęta.';
+
+  @override
+  String get onlineWeakPassword => 'Słabe hasło: co najmniej 8 znaków.';
+
+  @override
+  String get onlineEmailTaken => 'Konto z tym e-mailem już istnieje.';
+
+  @override
+  String get onlineBadEmail => 'Ten e-mail wygląda na nieprawidłowy.';
+
+  @override
+  String get onlineTooMany => 'Za dużo prób. Poczekaj kilka minut.';
+
+  @override
+  String get onlineOther => 'Ranking teraz tego nie przyjął. Spróbuj później.';
+
+  @override
+  String get onlineAutoSend => 'Wysyłaj wszystkie wyniki automatycznie';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Wyłączone: idą tylko wybrane wyniki, na ekranie wyniku lub w Historii. Włączone: każdy nowy wynik liczący się do rekordu idzie sam.';
+
+  @override
+  String get onlineSendThis => 'Wyślij do rankingu online';
+
+  @override
+  String get keySendOnline => 'wyślij do rankingu';
+
+  @override
+  String get uploadPending =>
+      'W kolejce do rankingu online: pójdzie, gdy będzie internet';
+
+  @override
+  String get uploadSent => 'Wysłano do rankingu online';
+
+  @override
+  String get uploadRefused => 'Ranking online nie przyjął tego wyniku';
+
+  @override
+  String get uploadNoAccount =>
+      'Aby wysłać do rankingu online, zaloguj się w Ustawienia > Ranking online i połącz tego śpiewaka';
+
+  @override
+  String get uploadNotEligible =>
+      'Do rankingu online trafiają tylko pełne wyniki, bez przeskoków i nie z ćwiczeń';
+
+  @override
+  String get showPassword => 'Pokaż hasło';
+
+  @override
+  String get hidePassword => 'Ukryj hasło';
+
+  @override
+  String get uploadNoSummary =>
+      'Ta sesja pochodzi sprzed wersji 0.11 i nie ma podsumowania nuta po nucie, które sprawdza ranking online: nie można jej wysłać';
 }

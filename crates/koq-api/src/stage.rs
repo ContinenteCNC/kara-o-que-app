@@ -1,9 +1,11 @@
 //! O canto: uma thread é dona do áudio, da gravação e da análise; a interface pede retratos.
 
+use crate::api::online::{self, UploadStatus};
 use crate::api::recordings::voice_settings;
 use crate::api::settings::{Number, Toggle, curve_gap};
 use crate::api::stage::{
-    AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, SongView,
+    AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, Saved,
+    SongView,
 };
 use crate::api::{AppError, Problem};
 use crate::data::{DELAY_MS, data, lock};
@@ -17,9 +19,10 @@ use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
 use koq_audio::record::Recorder;
 use koq_audio::worker::{MicBlock, MicWorker};
 use koq_core::score::Scorer;
+use koq_core::summary::Summary;
 use koq_core::ultrastar::{Kind, Song, SongError};
 use koq_media::tone;
-use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session};
+use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session, SongRef, Upload};
 use koq_store::recordings::{self, Meta, Sung};
 use koq_store::songs::Files;
 use std::ops::Range;
@@ -76,7 +79,7 @@ enum Order {
     },
     Save {
         ranked: bool,
-        reply: Sender<Result<u32, AppError>>,
+        reply: Sender<Result<Saved, AppError>>,
     },
     /// Reabre os mesmos dispositivos depois que um deles foi desligado.
     Reconnect {
@@ -136,7 +139,10 @@ struct Opened {
     /// Ganho de "volume igual" da música e da voz original (dB).
     gain_db: f64,
     txt: PathBuf,
+    /// No tom do arquivo.
     song: Song,
+    /// [`koq_core::summary::song_hash`] de `song`: a música no placar.
+    hash: String,
     files: Files,
     singer: Option<i64>,
     seconds: f64,
@@ -166,6 +172,14 @@ struct Opened {
 }
 
 impl Opened {
+    /// A música no placar: por hash das notas, valendo de qualquer pasta.
+    fn board(&self) -> SongRef<'_> {
+        SongRef {
+            txt: &self.txt,
+            hash: Some(&self.hash),
+        }
+    }
+
     fn tag(&self, key: &str) -> String {
         self.song.tag(key).unwrap_or("?").to_owned()
     }
@@ -341,11 +355,11 @@ impl Running {
         Ok(())
     }
 
-    pub fn save(&self, ranked: bool) -> Result<u32, AppError> {
+    pub fn save(&self, ranked: bool) -> Result<Saved, AppError> {
         if lock(&self.opened.voice_in).is_some() {
             // Teste com a voz de um arquivo: nada vai para o histórico nem para o placar.
             self.discard();
-            return Ok(0);
+            return Ok(Saved::nothing());
         }
         let (reply, answer) = channel();
         self.send(Order::Save { ranked, reply });
@@ -416,7 +430,7 @@ impl Running {
         let can_change_tone = tracks::can_change_tone();
         let (monitor, monitor_db) = (monitor_on(), monitor_db());
         let d = data()?;
-        let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
+        let best = o.singer.map(|u| d.db.best(u, o.board())).transpose()?;
         let incoming = o.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
         let (max_mb, victims) = d.cleanup(incoming as u64);
         let loaded_tone = o.tone.load(Relaxed);
@@ -529,9 +543,9 @@ impl Running {
         let o = &self.opened;
         let (mut places, previous_best, name) = {
             let d = data()?;
-            let best = o.singer.map(|u| d.db.best(u, &o.txt)).transpose()?;
+            let best = o.singer.map(|u| d.db.best(u, o.board())).transpose()?;
             (
-                d.db.top(&o.txt, 6)?,
+                d.db.top(o.board(), 6)?,
                 best.flatten(),
                 d.singer_name(o.singer)?,
             )
@@ -757,6 +771,7 @@ fn start(
         view: Mutex::new(view),
         voice_in: Mutex::new(None),
         txt,
+        hash: koq_core::summary::song_hash(&song),
         song,
         files,
         singer,
@@ -810,6 +825,7 @@ pub fn waves(stereo: [&[f32]; 2]) -> [Vec<f32>; 2] {
 /// Uma tentativa em andamento.
 struct Take {
     started_at: String,
+    began: Instant,
     recorder: Option<Recorder>,
     wav: PathBuf,
 }
@@ -976,6 +992,7 @@ impl Thread {
         drop(v);
         self.take = Some(Take {
             started_at: koq_store::now(),
+            began: Instant::now(),
             recorder,
             wav,
         });
@@ -1116,17 +1133,20 @@ impl Thread {
     }
 
     /// Guarda a sessão e a gravação. Se a gravação falhar, o WAV bruto fica na pasta dela.
-    fn save(&mut self, ranked: bool) -> Result<u32, AppError> {
+    fn save(&mut self, ranked: bool) -> Result<Saved, AppError> {
         let Some(take) = self.take.take() else {
-            return Ok(0);
+            return Ok(Saved::nothing());
         };
         let o = &*self.opened;
-        let (score, completed, jumps) = {
+        let tone = o.tone.load(Relaxed);
+        let (score, completed, jumps, summary) = {
             let v = lock(&o.view);
-            (v.live.scorer.score(), o.completed(&v), v.seeks)
+            let elapsed = take.began.elapsed().as_secs_f64();
+            let summary = Summary::new(&o.song, &v.live.scorer, tone, elapsed);
+            (v.live.scorer.score(), o.completed(&v), v.seeks, summary)
         };
         if score.coverage <= 0.0 && take.recorder.is_none() {
-            return Ok(0);
+            return Ok(Saved::nothing());
         }
         let round = |v: f64| (v * 10_000.0).round() / 10_000.0;
         let mut session = Session {
@@ -1138,11 +1158,14 @@ impl Thread {
             score: Some(i64::from(score.points)),
             precision: Some(round(score.precision)),
             coverage: Some(round(score.coverage)),
+            calc: CALC,
             completed,
             ranked,
             seeks: i64::from(jumps),
-            transpose: i64::from(o.tone.load(Relaxed)),
+            transpose: i64::from(tone),
             program_version: Some(koq_core::VERSION.into()),
+            song_hash: Some(summary.song_hash.clone()),
+            summary: Some(koq_store::summary::to_json(&summary)),
             ..Session::default()
         };
         let mut result = Ok(0);
@@ -1154,9 +1177,22 @@ impl Thread {
         }
         // A nota é guardada mesmo que a gravação falhe.
         let d = data()?;
-        d.db.add_session(&session)?;
+        let linked = d.db.linked_users()?;
+        // Vale para o ranking online e o resumo confere: vai sozinha só com o envio automático ligado;
+        // senão espera a pessoa escolher ("Enviar ao ranking online").
+        let ready = online::status_of(&session, &linked) == UploadStatus::Ready;
+        if ready && summary.check(&o.song).is_ok() && Toggle::AutoUpload.read(&d.config) {
+            session.upload = Some(Upload::Pending);
+        }
+        let id = d.db.add_session(&session)?;
         d.db.set_last_user(o.singer)?;
-        result
+        session.id = id;
+        let upload = online::status_of(&session, &linked);
+        result.map(|removed| Saved {
+            removed,
+            session: Some(id),
+            upload,
+        })
     }
 
     /// Anota a gravação na sessão e devolve quantas antigas saíram.

@@ -170,3 +170,52 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `uvr-pendente.txt` em DATA_DIR: escrito pelo Setup quando o UVR não instalou; `startup().uvr_reminder` o lê e o apaga
   quando o UVR aparece; `forget_uvr_reminder()` = "Não lembrar mais".
 
+
+## Placar e ranking online (0.11.0-0.11.1, branch `ranking`)
+- Plano aprovado pelo Bruno em 2026-12-18: (1) hash e resumo no núcleo; (2) placar local por música, offline;
+  (3) Supabase em São Paulo, email e senha com nome de usuário público, RLS e validação; (4) login opcional no
+  Flutter, cantor local ligado à conta, fila de envio; (5) denunciar, excluir conta (LGPD), página de privacidade;
+  (6) GitHub Actions diário para o projeto não pausar. Conta opcional; offline é o padrão; o placar mostra só o
+  nome de usuário, nunca o email; a nota segue a conta de hoje (±0,5). Android fora por enquanto.
+- `koq_core::summary::song_hash`: SHA-256 de `chart(song)` (texto `koq-song 1`, BPM e uma linha `N|G começo duração
+  altura` por nota que pontua, começo contado da primeira). Letra, `#GAP`, quebras e F/R/G ficam fora. Mudar o texto
+  = subir `HASH_VERSION`. SHA-256 próprio em `koq-core/sha256.rs` (o núcleo não usa crates de fora); o Postgres
+  calcula o mesmo com `sha256(convert_to(texto, 'UTF8'))`.
+- `Summary` (núcleo) e `koq_store::summary::to_json` (JSON `v:1`, ~4 KB em 300 notas): nota, precisão, cobertura,
+  douradas, tom, regras (oitava, tolerância), tempo da sessão e, por nota, [acerto 0-1, voz menos nota]. O tempo vem do
+  `Instant` do koq-api. `Summary::check` faz as contas que o servidor vai fazer: hash, regra ±0,5, nota recontada a até
+  10 pontos, e o tempo não pode ser menor que o trecho cantado.
+- Colunas novas `sessions.song_hash` e `sessions.summary`, sem subir a versão do banco (continua 1): a 0.10 da main
+  abre o mesmo banco e ignora as colunas, então dá para alternar entre o branch e a main. Placar (`top`, `best`, `leaders`) por hash; sessão antiga sem
+  hash vale pelo arquivo, e `fill_song_hashes` (chamada ao listar a Biblioteca) liga cada uma ao hash que o arquivo tem
+  hoje. Sessões salvas pela 0.10 depois disso ficam sem hash até a próxima abertura da Biblioteca.
+- Dificuldade não existe no programa: o placar é só por música.
+- Supabase (etapa 3): projeto `kara-o-que`, região São Paulo, criado pelo Bruno em 2026-12-18 com "expor tabelas
+  novas automaticamente" DESLIGADO: toda tabela ou função nova precisa de `grant` explícito. SQL em
+  `supabase/migrations/` (aplicado colando no SQL Editor do painel; pode rodar de novo). Testes num Postgres comum:
+  `sh supabase/tests/run.sh` (o `supabase_stub.sql` imita auth.users, auth.uid() e os papéis).
+- Nenhuma tabela aceita escrita direta: só `submit_score` (com login), que repete `Summary::check` em SQL
+  (`check_summary`) e guarda a música (`songs.chart`) no primeiro envio, depois de conferir o SHA-256. Leitura pública
+  só por `top(hash)` (nome de usuário, nota, tom, data). Perfil nasce de um gatilho em auth.users com o `username`
+  dos metadados do cadastro. Apagar o usuário apaga perfil e notas (cascade).
+- Login e fila (etapa 4): pacote `supabase` (Dart puro), NÃO o `supabase_flutter`, que traz plugins (exigiriam o Modo
+  Desenvolvedor no Windows). `app/lib/online.dart` (conta, `flush`, `top`) e `screens/online.dart` (categoria de
+  Configurações). Login guardado em `<dados>/conta-online.json` pelo Rust (`saved_login`/`save_login`). Endereço e chave
+  publicável no `online.dart` (públicos; trocam com `--dart-define=KOQ_SUPABASE_URL=...`).
+- Banco local: `users.account`/`account_name` (uma conta = um cantor) e `sessions.upload` (`pending`, `sent`, `refused`) +
+  `upload_note` (id no servidor ou o `hint` da recusa). Entra na fila só sessão completa, no placar, sem pulos, com 80% ou
+  mais e que passa em `Summary::check`, de cantor com conta. Sem rede ou com limite de envios, a fila espera; recusa do
+  servidor tira da fila. Notas de antes de ligar a conta não são enviadas.
+- 0.11.1 (pedido do Bruno): envio ESCOLHIDO por padrão. `Session::can_upload` (completa, no placar, sem pulos, >= 80%,
+  conta de hoje, com hash e resumo) + cantor ligado = `UploadStatus::Ready`; "Enviar ao ranking online" (tecla O) no
+  resultado e no Placar > Histórico chama `send_session` (confere música e resumo e põe na fila) e depois `flush`.
+  `online.auto_send` (Toggle::AutoUpload, padrão false) faz a sessão entrar na fila ao ser salva, como na 0.11.0.
+  `Stage.save` devolve `Saved { removed, session, upload }`.
+- Email de confirmação: `emailRedirectTo` = `confirmedPage` (PRIVACY.md na main do GitHub; só existe depois do merge).
+  O Supabase só aceita o endereço se estiver em URL Configuration (Site URL e Redirect URLs). Modelo do email em
+  `supabase/email/confirm-signup.html`, idioma por `user_metadata.lang` (o cadastro manda `tr.localeName`). SMTP próprio
+  (Brevo) passo a passo em `supabase/EMAIL.md`; a chave SMTP fica só no painel. O fluxo é `implicit`: o link volta com
+  os tokens no `#` do endereço (fica no navegador; o GitHub não recebe).
+- Imagens do README (`docs/img`): `KOQ_SHOTS=1 flutter test test/app_test.dart --plain-name "imagens do README"
+  --update-goldens` em `app/`, com a música sintética dos testes (nenhuma música de verdade). Sem `KOQ_SHOTS` o teste
+  é pulado. READMEs em pt (README.md), en, de, es, fr, it: manter juntos (`README.<lang>.md`).

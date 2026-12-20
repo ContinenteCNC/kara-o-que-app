@@ -74,7 +74,13 @@ pub fn history(args: &Args) -> Res {
 
 pub fn top(args: &Args) -> Res {
     let song = args.first().ok_or("qual .txt?")?;
-    for r in db(args)?.top(Path::new(&song), 8).map_err(text)? {
+    let txt = Path::new(&song);
+    let hash = koq_store::songs::hash_of(txt);
+    let song = koq_store::db::SongRef {
+        txt,
+        hash: hash.as_deref(),
+    };
+    for r in db(args)?.top(song, 8).map_err(text)? {
         println!("{};{};{};{}", r.user_name, r.score, r.transpose, r.last_at);
     }
     Ok(())

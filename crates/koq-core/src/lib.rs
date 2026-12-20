@@ -8,6 +8,8 @@ pub mod fx;
 pub mod noise;
 pub mod pitch;
 pub mod score;
+pub mod sha256;
+pub mod summary;
 pub mod ultrastar;
 
 /// Versão do programa, única para todo o workspace.

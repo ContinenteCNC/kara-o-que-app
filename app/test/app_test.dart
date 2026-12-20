@@ -1,12 +1,16 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
+import 'package:kara_o_que/online.dart';
+import 'package:kara_o_que/screens/settings.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
+import 'package:kara_o_que/src/rust/api/online.dart';
 import 'package:kara_o_que/src/rust/api/prepare.dart';
 import 'package:kara_o_que/src/rust/api/recordings.dart';
 import 'package:kara_o_que/src/rust/api/scores.dart';
@@ -137,11 +141,29 @@ class _Rust extends Fake implements RustLibApi {
       asked.add('tela cheia $on_');
 
   @override
+  Future<UploadStatus> crateApiOnlineSendSession({required int session}) async {
+    asked.add('envia $session');
+    return UploadStatus.pending;
+  }
+
+  @override
+  Future<int?> crateApiOnlineLinkedSinger({required String account}) async => 1;
+
+  @override
+  Future<int> crateApiOnlinePendingCount({required String account}) async => 0;
+
+  @override
+  Future<UploadStatus> crateApiOnlineUploadStatus({
+    required int session,
+  }) async => UploadStatus.pending;
+
+  @override
   Future<SettingsView> crateApiSettingsSettings() async => const SettingsView(
     gateDb: -50,
     threshold: .15,
     delayMs: 67,
     calibratedAt: '2026-12-17T21:30:00',
+    autoUpload: false,
     maxMb: 2000,
     singMusic: 1,
     singVocal: 0,
@@ -232,8 +254,8 @@ class _Rust extends Fake implements RustLibApi {
 
   @override
   Future<List<SessionCard>> crateApiScoresListSessions() async => [
-    _session('Ana', 8940, recording: '1.json'),
-    _session(null, 2100, completed: false),
+    _session('Ana', 8940, recording: '1.json', upload: UploadStatus.ready),
+    _session(null, 2100, id: 2, completed: false),
   ];
 
   @override
@@ -301,9 +323,13 @@ RecordingCard _recording(
 SessionCard _session(
   String? singer,
   int points, {
+  int id = 1,
   String? recording,
   bool completed = true,
+  UploadStatus upload = UploadStatus.notEligible,
 }) => SessionCard(
+  id: id,
+  upload: upload,
   singer: singer,
   artist: 'Banda Aurora',
   title: 'Luz de Neon',
@@ -510,14 +536,17 @@ class _Stage extends Fake implements Stage {
     clipping: false,
     cmin: .08,
     hz: 220,
-    curveT: Float32List.fromList([2, 2.1, 2.2]),
-    curvePitch: Float32List.fromList([0, .2, double.nan]),
+    curveT: demoT ?? Float32List.fromList([2, 2.1, 2.2]),
+    curvePitch: demoPitch ?? Float32List.fromList([0, .2, double.nan]),
     hits: Float32List.fromList([0, 2, 2.2]),
     line: t > 5.8 ? 0 : null,
     linePoints: 240,
     linePrecision: .8,
     lines: Float32List.fromList([.9, double.nan]),
   );
+
+  /// Curva da voz das imagens do README.
+  Float32List? demoT, demoPitch;
 
   @override
   void noteStall({required double t, required double ms}) => stalls.add(ms);
@@ -579,10 +608,14 @@ class _Stage extends Fake implements Stage {
   @override
   void setVolumes({required double music, required double vocal}) =>
       done.add('volumes $music $vocal');
+
+  /// Como a sessão fica no ranking online ao salvar.
+  UploadStatus saveUpload = UploadStatus.notEligible;
+
   @override
-  Future<int> save({required bool ranked}) async {
+  Future<Saved> save({required bool ranked}) async {
     done.add('save $ranked');
-    return 0;
+    return Saved(removed: 0, session: 7, upload: saveUpload);
   }
 
   @override
@@ -623,6 +656,7 @@ void main() {
 
   setUp(() {
     setLanguage('pt');
+    SettingsScreen.forgetCategory();
     rust = _Rust();
     RustLib.initMock(api: rust);
   });
@@ -646,14 +680,90 @@ void main() {
   }
 
   /// Do cantor ao canto, só com Enter.
-  Future<void> sing(WidgetTester tester) async {
+  Future<void> sing(WidgetTester tester, {bool check = true}) async {
     await start(tester);
     for (var i = 0; i < 3; i++) {
       await key(tester, LogicalKeyboardKey.enter);
     }
+    if (!check) return;
     expect(rust.stage.done, ['volumes 1.0 0.0', 'sing false']);
     expect(find.text('4.380'), findsOneWidget);
   }
+
+  // Imagens do README, com a música sintética dos testes:
+  // KOQ_SHOTS=1 flutter test test/app_test.dart --plain-name "imagens do README" --update-goldens
+  testWidgets('imagens do README', (tester) async {
+    final fonts =
+        '${Platform.environment['FLUTTER_ROOT'] ?? r'D:\dev\flutter'}'
+        '/bin/cache/artifacts/material_fonts';
+    // Os ícones (o texto sem família, como o nome das notas, sai em blocos).
+    for (final (family, file) in [
+      ('MaterialIcons', 'materialicons-regular.otf'),
+    ]) {
+      final bytes = File('$fonts/$file').readAsBytesSync();
+      await (FontLoader(
+        family,
+      )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    }
+    for (final lang in ['pt', 'en']) {
+      setLanguage(lang);
+      rust = _Rust();
+      RustLib.dispose();
+      RustLib.initMock(api: rust);
+      await tester.pumpWidget(const SizedBox());
+      await sing(tester, check: false);
+      // O mesmo tamanho lógico, com o dobro de pixels.
+      tester.view
+        ..physicalSize = const Size(2560, 1520)
+        ..devicePixelRatio = 2;
+      // Uma voz de mentira: segue as notas com vibrato, chega atrasada e desliza entre elas.
+      final ts = <double>[], ps = <double>[];
+      const notes = [
+        (2.0, 2.8, 0),
+        (3.0, 3.8, 1),
+        (4.0, 4.8, 2),
+        (5.0, 5.8, 3),
+      ];
+      for (var t = 1.95; t < 5.45; t += 1 / 60) {
+        final i = notes.lastIndexWhere((n) => n.$1 - .12 <= t);
+        if (i < 0) continue;
+        final (start, end, pitch) = notes[i];
+        if (t > end + .06) {
+          ts.add(t);
+          ps.add(double.nan);
+          continue;
+        }
+        final attack = ((t - start + .12) / .18).clamp(0.0, 1.0);
+        final from = i == 0 ? pitch - .8 : notes[i - 1].$3.toDouble();
+        final vibrato = .22 * math.sin(2 * math.pi * 5.3 * t) * attack;
+        ts.add(t);
+        ps.add(from + (pitch - from) * attack + vibrato + .08);
+      }
+      rust.stage
+        ..t = 5.45
+        ..demoT = Float32List.fromList(ts)
+        ..demoPitch = Float32List.fromList(ps);
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../../docs/img/cantar-$lang.png'),
+      );
+      rust.stage
+        ..t = 20
+        ..ended = true;
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await key(tester, LogicalKeyboardKey.keyS);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../../docs/img/resultado-$lang.png'),
+      );
+      await key(tester, LogicalKeyboardKey.escape);
+    }
+  }, skip: Platform.environment['KOQ_SHOTS'] == null);
 
   testWidgets('do cantor ao resultado só com o teclado', (tester) async {
     await sing(tester);
@@ -900,7 +1010,76 @@ void main() {
     expect(rust.asked, ['ouve 1.json']);
     await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Incompleta'), findsOneWidget);
+    // A sessão da Ana pode ir ao ranking online: O envia (a primeira linha está escolhida).
+    expect(find.byIcon(Icons.cloud_upload_outlined), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(rust.asked.last, 'envia 1');
+    expect(
+      find.text('Na fila do ranking online: vai quando houver internet'),
+      findsOneWidget,
+    );
     await key(tester, LogicalKeyboardKey.tab);
+  });
+
+  testWidgets('enviar a nota ao ranking online pelo resultado', (tester) async {
+    rust.stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('Enviar ao ranking online'), findsNothing);
+    await key(tester, LogicalKeyboardKey.keyS);
+    expect(find.text('Enviar ao ranking online'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(rust.asked.last, 'envia 7');
+    expect(find.text('Enviar ao ranking online'), findsNothing);
+    expect(
+      find.text('Na fila do ranking online: vai quando houver internet'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('ranking online sem conta: tudo opcional', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    // Antes de Cantores, a última categoria.
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text('Ranking online'), findsWidgets);
+    expect(find.text('Já tenho uma conta'), findsOneWidget);
+    expect(find.text('Criar conta'), findsWidgets);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Senha'), findsOneWidget);
+    bool hidden() => tester
+        .widget<TextField>(find.widgetWithText(TextField, 'Senha'))
+        .obscureText;
+    expect(hidden(), isTrue);
+    await tester.tap(find.byTooltip('Mostrar a senha'));
+    await tester.pump();
+    expect(hidden(), isFalse);
+    expect(find.byTooltip('Esconder a senha'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Senha'), findsNothing);
+  });
+
+  testWidgets('com conta: enviar sozinho começa desligado', (tester) async {
+    Online.instance.account.value = const OnlineAccount('u-1', 'bia', 'b@x.y');
+    addTearDown(() => Online.instance.account.value = null);
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text('Conta: bia'), findsOneWidget);
+    expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'autoUpload true');
   });
 
   testWidgets('configurações só com o teclado', (tester) async {

@@ -1,0 +1,78 @@
+# Privacidade · Privacy
+
+> **Chegou aqui pelo link do email?** Seu email está confirmado. Volte ao Kara-o-que? e entre com seu email e senha
+> em Configurações > Ranking online.
+>
+> **Came here from the email link?** Your email is confirmed. Go back to Kara-o-que? and sign in with your email and
+> password under Settings > Online ranking.
+
+[Português](#português) · [English](#english)
+
+## Português
+
+O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só o **ranking online**, que é opcional,
+manda dados para fora. Sem conta, nada sai do seu computador.
+
+### O que fica só no seu computador
+Gravações da sua voz, músicas, histórico, cantores e configurações. Nada disso é enviado, nem com conta.
+
+### O que vai para o ranking online (só com conta)
+- **Email e senha**: para entrar e para o email de confirmação. O email nunca aparece no ranking. A senha é guardada
+  pelo Supabase só como hash.
+- **Nome de usuário**: o nome público que você escolhe. É a única coisa sua que aparece no placar.
+- **Cada nota que você envia**: a nota (0 a 10000), o tom, a data e um resumo da sessão (quanto acertou em cada nota
+  da música e quão acima ou abaixo cantou), para o servidor conferir que a nota é possível. A sua voz não vai.
+- **A música**: artista, título e as notas que valem pontos (alturas, tempos, BPM). A letra não vai.
+- **Versão do programa** e o idioma das telas (este só para escolher o idioma do email de confirmação).
+
+Por padrão uma nota só vai quando você escolhe ("Enviar ao ranking online", no resultado ou no Histórico). Se você
+ligar "Enviar todas as notas sozinho", toda nota nova que vale recorde vai sem perguntar.
+
+### Onde e com quem
+- Os dados ficam no [Supabase](https://supabase.com/privacy), na região de São Paulo (Brasil).
+- Os emails de confirmação saem por um serviço de envio de emails (SMTP) contratado pelo projeto, que recebe só o
+  endereço e o texto do email.
+- Não há anúncios, rastreadores nem venda de dados. Os dados servem só para o ranking.
+
+### Seus direitos (LGPD)
+Você pode pedir para ver, corrigir ou apagar seus dados. Apagar a conta apaga o perfil e todas as notas enviadas.
+Enquanto o botão de apagar a conta não chega ao programa, peça abrindo uma
+[issue no GitHub](https://github.com/ContinenteCNC/kara-o-que-app/issues) (não escreva seu email nela: diga só o
+nome de usuário; a resposta combina o resto).
+
+Responsável: quem mantém o projeto [ContinenteCNC/kara-o-que-app](https://github.com/ContinenteCNC/kara-o-que-app).
+
+## English
+
+Kara-o-que? runs entirely on your computer, with no account and no internet. Only the **online ranking**, which is
+optional, sends data out. Without an account, nothing leaves your computer.
+
+### What stays on your computer
+Recordings of your voice, songs, history, singers and settings. None of it is sent, not even with an account.
+
+### What goes to the online ranking (account only)
+- **Email and password**: to sign in and for the confirmation email. The email is never shown in the ranking. Supabase
+  keeps the password only as a hash.
+- **Username**: the public name you choose. It is the only thing of yours shown on the scoreboard.
+- **Each score you send**: the score (0 to 10000), the key, the date and a summary of the session (how much of each
+  note you hit and how far above or below you sang), so the server can check the score is possible. Your voice is not
+  sent.
+- **The song**: artist, title and the notes that score (pitches, timing, BPM). The lyrics are not sent.
+- **Program version** and the screen language (the latter only to pick the language of the confirmation email).
+
+By default a score only goes when you choose it ("Send to the online ranking", on the result screen or in History). If
+you turn on "Send every score automatically", every new record-eligible score goes without asking.
+
+### Where and with whom
+- The data is stored at [Supabase](https://supabase.com/privacy), in the São Paulo region (Brazil).
+- Confirmation emails go out through an email sending service (SMTP) used by the project, which receives only the
+  address and the text of the email.
+- No ads, no trackers, no selling of data. The data is used only for the ranking.
+
+### Your rights
+You can ask to see, correct or delete your data. Deleting the account deletes the profile and every score sent. Until
+the delete-account button reaches the program, ask by opening a
+[GitHub issue](https://github.com/ContinenteCNC/kara-o-que-app/issues) (do not write your email there: give only
+your username; the reply arranges the rest).
+
+Controller: the maintainer of [ContinenteCNC/kara-o-que-app](https://github.com/ContinenteCNC/kara-o-que-app).

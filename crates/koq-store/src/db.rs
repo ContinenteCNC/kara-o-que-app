@@ -71,6 +71,57 @@ CREATE TABLE IF NOT EXISTS imported_sessions (
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id, started_at);
 CREATE INDEX IF NOT EXISTS sessions_song ON sessions(song_txt);
 ";
+/// Desde a 0.11: o placar é por música (hash das notas), não por arquivo, e cada sessão guarda o resumo
+/// que o ranking online vai receber. Só colunas novas, que um programa anterior ignora: o banco continua
+/// na versão 1 e abre nos dois.
+const BOARD: &str = "
+ALTER TABLE sessions ADD COLUMN song_hash TEXT;
+ALTER TABLE sessions ADD COLUMN summary TEXT;
+CREATE INDEX IF NOT EXISTS sessions_hash ON sessions(song_hash);
+";
+/// Ranking online: a conta ligada a cada cantor e a fila de envio. Também só colunas novas.
+const ONLINE: &str = "
+ALTER TABLE users ADD COLUMN account TEXT;
+ALTER TABLE users ADD COLUMN account_name TEXT;
+ALTER TABLE sessions ADD COLUMN upload TEXT;
+ALTER TABLE sessions ADD COLUMN upload_note TEXT;
+CREATE INDEX IF NOT EXISTS sessions_upload ON sessions(upload) WHERE upload = 'pending';
+";
+
+/// Onde a sessão está na fila do ranking online. Sem valor = não vai.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Upload {
+    Pending,
+    Sent,
+    /// O servidor recusou ou a música sumiu: não tenta de novo. O motivo fica em `upload_note`.
+    Refused,
+}
+
+impl Upload {
+    fn code(self) -> &'static str {
+        match self {
+            Self::Pending => "pending",
+            Self::Sent => "sent",
+            Self::Refused => "refused",
+        }
+    }
+
+    fn read(code: Option<String>) -> Option<Self> {
+        match code.as_deref()? {
+            "pending" => Some(Self::Pending),
+            "sent" => Some(Self::Sent),
+            "refused" => Some(Self::Refused),
+            _ => None,
+        }
+    }
+}
+
+/// Conta do ranking online ligada a um cantor: id do Supabase e nome de usuário.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Account {
+    pub id: String,
+    pub username: String,
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct User {
@@ -107,12 +158,35 @@ pub struct Session {
     pub recording_json: Option<String>,
     pub recording_deleted_at: Option<String>,
     pub program_version: Option<String>,
+    /// [`koq_core::summary::song_hash`] da música. `None` = sessão de antes da 0.11 que ainda não foi
+    /// ligada à música (ver [`Db::fill_song_hashes`]).
+    pub song_hash: Option<String>,
+    /// JSON de [`crate::summary::to_json`].
+    pub summary: Option<String>,
+    pub upload: Option<Upload>,
 }
 
 impl Session {
     /// Cantou só um trecho da música.
     pub fn is_practice(&self) -> bool {
         self.calc == CALC && self.coverage.is_some_and(|c| c < PRACTICE_COVERAGE)
+    }
+
+    /// Pode ir para o ranking online: a conta de hoje, completa, no placar, sem pulos, não é treino e tem o
+    /// resumo que o servidor confere. Falta ainda o cantor ter conta e a música não ter mudado.
+    pub fn can_upload(&self) -> bool {
+        self.counts_online() && self.song_hash.is_some() && self.summary.is_some()
+    }
+
+    /// Valeria para o ranking online: a conta de hoje, completa, no placar, sem pulos e não é treino. Sem
+    /// o resumo (sessões de antes da 0.11), mesmo assim não dá para enviar.
+    pub fn counts_online(&self) -> bool {
+        self.calc == CALC
+            && self.score.is_some()
+            && self.completed
+            && self.ranked
+            && self.seeks == 0
+            && self.coverage.is_some_and(|c| c >= PRACTICE_COVERAGE)
     }
 
     fn read(r: &Row) -> rusqlite::Result<Self> {
@@ -137,6 +211,9 @@ impl Session {
             recording_json: r.get("recording_json")?,
             recording_deleted_at: r.get("recording_deleted_at")?,
             program_version: r.get("karaoke_version")?,
+            song_hash: r.get("song_hash")?,
+            summary: r.get("summary")?,
+            upload: Upload::read(r.get("upload")?),
         })
     }
 }
@@ -153,6 +230,17 @@ pub struct Record {
 
 /// O que entra no recorde: completa, no ranking e na conta atual.
 const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL";
+/// A música `?1` (hash, pode ser NULL) que está no arquivo `?2`. Com hash, vale toda sessão com o mesmo
+/// hash, de qualquer pasta, e as antigas deste arquivo ainda sem hash.
+const SONG: &str = "((?1 IS NOT NULL AND s.song_hash = ?1) \
+    OR (s.song_txt = ?2 AND (?1 IS NULL OR s.song_hash IS NULL)))";
+
+/// Uma música no placar: o arquivo e o hash das notas, se deu para ler.
+#[derive(Clone, Copy, Debug)]
+pub struct SongRef<'a> {
+    pub txt: &'a Path,
+    pub hash: Option<&'a str>,
+}
 
 pub struct Db {
     pub(crate) sql: Connection,
@@ -182,6 +270,12 @@ impl Db {
             sql.execute_batch(&format!(
                 "BEGIN; {SCHEMA} {OURS} INSERT INTO schema_version VALUES ({SCHEMA_VERSION}); COMMIT;"
             ))?;
+        }
+        if !sql.column_exists(None, "sessions", "song_hash")? {
+            sql.execute_batch(&format!("BEGIN; {BOARD} COMMIT;"))?;
+        }
+        if !sql.column_exists(None, "sessions", "upload")? {
+            sql.execute_batch(&format!("BEGIN; {ONLINE} COMMIT;"))?;
         }
         Ok(Self { sql })
     }
@@ -232,6 +326,103 @@ impl Db {
         if self.last_user()?.is_none() {
             self.set_last_user(None)?;
         }
+        Ok(())
+    }
+
+    // ---------------------------------------------------------------- ranking online
+
+    /// Liga o cantor a uma conta (`None` desliga). Uma conta fica ligada a um só cantor: quem a tinha a perde.
+    pub fn link_account(&self, user: i64, account: Option<&Account>) -> Result<()> {
+        let tx = self.sql.unchecked_transaction()?;
+        if let Some(a) = account {
+            tx.execute(
+                "UPDATE users SET account = NULL, account_name = NULL WHERE account = ?1",
+                [&a.id],
+            )?;
+        }
+        let n = tx.execute(
+            "UPDATE users SET account = ?2, account_name = ?3 WHERE id = ?1",
+            params![user, account.map(|a| &a.id), account.map(|a| &a.username)],
+        )?;
+        if n == 0 {
+            return Err(StoreError::NotFound);
+        }
+        // O que esperava na fila de quem saiu da conta não vai mais.
+        tx.execute(
+            "UPDATE sessions SET upload = NULL WHERE upload = 'pending' AND user_id NOT IN \
+             (SELECT id FROM users WHERE account IS NOT NULL)",
+            [],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn account(&self, user: Option<i64>) -> Result<Option<Account>> {
+        let found = self
+            .sql
+            .query_row(
+                "SELECT account, account_name FROM users WHERE id = ?1 AND account IS NOT NULL",
+                [user],
+                |r| {
+                    Ok(Account {
+                        id: r.get(0)?,
+                        username: r.get::<_, Option<String>>(1)?.unwrap_or_default(),
+                    })
+                },
+            )
+            .optional()?;
+        Ok(found)
+    }
+
+    /// O cantor ligado à conta, se houver.
+    pub fn user_of_account(&self, account: &str) -> Result<Option<User>> {
+        Ok(self
+            .sql
+            .query_row(
+                "SELECT id, name, active FROM users WHERE account = ?1",
+                [account],
+                read_user,
+            )
+            .optional()?)
+    }
+
+    /// Sessões esperando envio da conta, da mais antiga para a mais nova.
+    pub fn pending_uploads(&self, account: &str) -> Result<Vec<Session>> {
+        let mut q = self.sql.prepare(
+            "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
+             WHERE s.upload = 'pending' AND u.account = ?1 ORDER BY s.started_at, s.id",
+        )?;
+        let rows = q.query_map([account], Session::read)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Uma sessão pelo número.
+    pub fn session(&self, id: i64) -> Result<Option<Session>> {
+        Ok(self
+            .sql
+            .query_row(
+                "SELECT s.*, u.name AS user_name FROM sessions s LEFT JOIN users u ON u.id = s.user_id \
+                 WHERE s.id = ?1",
+                [id],
+                Session::read,
+            )
+            .optional()?)
+    }
+
+    /// Cantores ligados a uma conta do ranking online.
+    pub fn linked_users(&self) -> Result<Vec<i64>> {
+        let mut q = self
+            .sql
+            .prepare("SELECT id FROM users WHERE account IS NOT NULL")?;
+        let rows = q.query_map([], |r| r.get(0))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn set_upload(&self, session: i64, state: Upload, note: Option<&str>) -> Result<()> {
+        self.sql.execute(
+            "UPDATE sessions SET upload = ?2, upload_note = ?3 WHERE id = ?1",
+            params![session, state.code(), note],
+        )?;
         Ok(())
     }
 
@@ -303,8 +494,9 @@ impl Db {
         self.sql.execute(
             "INSERT INTO sessions (user_id, song_txt, artist, title, started_at, finished_at, \
              score_pct, score, ranked, completed, seeks, recording_flac, recording_json, \
-             karaoke_version, precision, coverage, calc, transpose) \
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)",
+             karaoke_version, precision, coverage, calc, transpose, song_hash, summary, upload) \
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, \
+             ?19, ?20, ?21)",
             params![
                 s.user_id,
                 song_key(Path::new(&s.song_txt))?,
@@ -324,6 +516,9 @@ impl Db {
                 s.coverage,
                 CALC,
                 s.transpose.clamp(-6, 6),
+                s.song_hash,
+                s.summary,
+                s.upload.map(Upload::code),
             ],
         )?;
         Ok(self.sql.last_insert_rowid())
@@ -357,24 +552,45 @@ impl Db {
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
+    /// Liga as sessões antigas (sem hash) de cada arquivo à música que ele tem hoje. Devolve quantas mudaram.
+    pub fn fill_song_hashes<'a>(
+        &self,
+        songs: impl IntoIterator<Item = (&'a Path, &'a str)>,
+    ) -> Result<usize> {
+        let tx = self.sql.unchecked_transaction()?;
+        let mut n = 0;
+        {
+            let mut q = tx.prepare(
+                "UPDATE sessions SET song_hash = ?1 WHERE song_txt = ?2 AND song_hash IS NULL",
+            )?;
+            for (txt, hash) in songs {
+                n += q.execute(params![hash, song_key(txt)?])?;
+            }
+        }
+        tx.commit()?;
+        Ok(n)
+    }
+
     /// Melhor nota do cantor na música.
-    pub fn best(&self, user: i64, song_txt: &Path) -> Result<Option<i64>> {
+    pub fn best(&self, user: i64, song: SongRef) -> Result<Option<i64>> {
         Ok(self.sql.query_row(
-            &format!("SELECT MAX(score) FROM sessions s WHERE user_id = ?1 AND song_txt = ?2 AND {COUNTS}"),
-            params![user, song_key(song_txt)?],
+            &format!(
+                "SELECT MAX(score) FROM sessions s WHERE user_id = ?3 AND {SONG} AND {COUNTS}"
+            ),
+            params![song.hash, song_key(song.txt)?, user],
             |r| r.get(0),
         )?)
     }
 
     /// A melhor sessão de cada cantor na música, da maior nota para a menor.
-    pub fn top(&self, song_txt: &Path, n: usize) -> Result<Vec<Record>> {
+    pub fn top(&self, song: SongRef, n: usize) -> Result<Vec<Record>> {
         let mut q = self.sql.prepare(&format!(
             "SELECT s.user_id, u.name, s.score, s.transpose, \
              MAX(s.started_at) OVER (PARTITION BY s.user_id) \
              FROM sessions s JOIN users u ON u.id = s.user_id \
-             WHERE s.song_txt = ?1 AND {COUNTS} ORDER BY s.score DESC, s.started_at"
+             WHERE {SONG} AND {COUNTS} ORDER BY s.score DESC, s.started_at"
         ))?;
-        let mut rows = q.query([song_key(song_txt)?])?;
+        let mut rows = q.query(params![song.hash, song_key(song.txt)?])?;
         let (mut seen, mut out) = (HashSet::new(), Vec::new());
         while let Some(r) = rows.next()? {
             if out.len() < n && seen.insert(r.get::<_, i64>(0)?) {
@@ -389,10 +605,10 @@ impl Db {
         Ok(out)
     }
 
-    /// O primeiro lugar de cada música: chave de [`song_key`] e recorde.
+    /// O primeiro lugar de cada música: hash das notas (ou, sem ele, chave de [`song_key`]) e recorde.
     pub fn leaders(&self) -> Result<HashMap<String, Record>> {
         let mut q = self.sql.prepare(&format!(
-            "SELECT s.song_txt, u.name, s.score, s.transpose, s.started_at \
+            "SELECT COALESCE(s.song_hash, s.song_txt), u.name, s.score, s.transpose, s.started_at \
              FROM sessions s JOIN users u ON u.id = s.user_id \
              WHERE {COUNTS} ORDER BY s.score DESC, s.started_at"
         ))?;
@@ -457,6 +673,37 @@ mod tests {
     }
 
     #[test]
+    fn only_full_honest_sessions_can_go_online() {
+        let user = User {
+            id: 1,
+            name: "A".into(),
+            active: true,
+        };
+        let good = Session {
+            calc: CALC,
+            song_hash: Some("h".into()),
+            summary: Some("{}".into()),
+            ..session(&user, "x/T.txt", "2026-12-01T10:00:00", 5000)
+        };
+        assert!(good.can_upload());
+        let changes: [fn(&mut Session); 8] = [
+            |s| s.calc = 1,
+            |s| s.score = None,
+            |s| s.completed = false,
+            |s| s.ranked = false,
+            |s| s.seeks = 1,
+            |s| s.coverage = Some(0.79),
+            |s| s.song_hash = None,
+            |s| s.summary = None,
+        ];
+        for change in changes {
+            let mut s = good.clone();
+            change(&mut s);
+            assert!(!s.can_upload());
+        }
+    }
+
+    #[test]
     fn singers_come_and_go() {
         let db = db();
         assert!(matches!(db.add_user("  "), Err(StoreError::EmptyName)));
@@ -482,7 +729,10 @@ mod tests {
     fn only_complete_ranked_sessions_make_records() {
         let db = db();
         let (a, b) = (db.add_user("A").unwrap(), db.add_user("B").unwrap());
-        let song = Path::new("C:/Músicas/Teste.txt");
+        let song = SongRef {
+            txt: Path::new("C:/Músicas/Teste.txt"),
+            hash: None,
+        };
         let add = |u: &User, at: &str, score, f: &dyn Fn(&mut Session)| {
             let mut s = session(u, "C:/Músicas/Teste.txt", at, score);
             f(&mut s);
@@ -498,7 +748,11 @@ mod tests {
             .execute("UPDATE sessions SET calc = 1 WHERE id = ?1", [old])
             .unwrap();
         assert_eq!(db.best(a.id, song).unwrap(), Some(7000));
-        assert_eq!(db.best(a.id, Path::new("outra.txt")).unwrap(), None);
+        let other = SongRef {
+            txt: Path::new("outra.txt"),
+            hash: None,
+        };
+        assert_eq!(db.best(a.id, other).unwrap(), None);
         let top = db.top(song, 5).unwrap();
         assert_eq!((&*top[0].user_name, top[0].transpose), ("B", -2));
         assert_eq!(
@@ -507,10 +761,126 @@ mod tests {
         );
         assert_eq!(db.top(song, 1).unwrap().len(), 1);
         let leaders = db.leaders().unwrap();
-        assert_eq!(leaders[&song_key(song).unwrap()].score, 8000);
-        let all = db.history(None, Some(song)).unwrap();
+        assert_eq!(leaders[&song_key(song.txt).unwrap()].score, 8000);
+        let all = db.history(None, Some(song.txt)).unwrap();
         assert_eq!((all.len(), all[0].score), (6, Some(6000)));
         assert_eq!(db.history(Some(b.id), None).unwrap().len(), 3);
+    }
+
+    #[test]
+    fn the_same_song_in_two_folders_shares_the_board() {
+        let db = db();
+        let (a, b, c) = (
+            db.add_user("A").unwrap(),
+            db.add_user("B").unwrap(),
+            db.add_user("C").unwrap(),
+        );
+        let (here, there) = (Path::new("x/Teste.txt"), Path::new("y/Teste.txt"));
+        let hash = "ab".repeat(32);
+        // Antiga, sem hash, no arquivo de cá; nova, com hash, no de lá; outra versão das notas, lá também.
+        db.add_session(&session(&a, "x/Teste.txt", "2026-12-01T10:00:00", 5000))
+            .unwrap();
+        let mut s = session(&b, "y/Teste.txt", "2026-12-02T10:00:00", 6000);
+        s.song_hash = Some(hash.clone());
+        s.summary = Some("{}".into());
+        db.add_session(&s).unwrap();
+        let mut s = session(&c, "y/Teste.txt", "2026-12-03T10:00:00", 9000);
+        s.song_hash = Some("cd".repeat(32));
+        db.add_session(&s).unwrap();
+        let names = |song| -> Vec<String> {
+            let top = db.top(song, 5).unwrap();
+            top.into_iter().map(|r| r.user_name).collect()
+        };
+        let here_ref = SongRef {
+            txt: here,
+            hash: Some(&hash),
+        };
+        assert_eq!(names(here_ref), ["B", "A"]);
+        // Sem conseguir ler as notas, vale o arquivo.
+        let blind = SongRef {
+            txt: there,
+            hash: None,
+        };
+        assert_eq!(names(blind), ["C", "B"]);
+        assert_eq!(db.best(a.id, here_ref).unwrap(), Some(5000));
+        assert_eq!(db.fill_song_hashes([(here, &*hash)]).unwrap(), 1);
+        assert_eq!(db.fill_song_hashes([(here, &*hash)]).unwrap(), 0);
+        let leaders = db.leaders().unwrap();
+        assert_eq!((leaders.len(), leaders[&hash].score), (2, 6000));
+        let all = db.history(Some(b.id), None).unwrap();
+        assert_eq!(all[0].summary.as_deref(), Some("{}"));
+    }
+
+    #[test]
+    fn a_singer_linked_to_an_account_queues_sessions() {
+        let db = db();
+        let (a, b) = (db.add_user("A").unwrap(), db.add_user("B").unwrap());
+        let bia = Account {
+            id: "u-1".into(),
+            username: "Bia".into(),
+        };
+        db.link_account(a.id, Some(&bia)).unwrap();
+        assert_eq!(db.account(Some(a.id)).unwrap(), Some(bia.clone()));
+        assert_eq!(db.account(None).unwrap(), None);
+        let mut s = session(&a, "x/T.txt", "2026-12-01T10:00:00", 5000);
+        s.upload = Some(Upload::Pending);
+        let first = db.add_session(&s).unwrap();
+        s.started_at = "2026-12-02T10:00:00".into();
+        let second = db.add_session(&s).unwrap();
+        let ids = |db: &Db| -> Vec<i64> {
+            let all = db.pending_uploads("u-1").unwrap();
+            all.into_iter().map(|s| s.id).collect()
+        };
+        assert_eq!(ids(&db), [first, second]);
+        db.set_upload(first, Upload::Sent, Some("17")).unwrap();
+        assert_eq!(ids(&db), [second]);
+        assert_eq!(
+            db.history(None, None).unwrap()[1].upload,
+            Some(Upload::Sent)
+        );
+        // A conta passa para B: a fila de A deixa de ir.
+        db.link_account(b.id, Some(&bia)).unwrap();
+        assert_eq!(db.account(Some(a.id)).unwrap(), None);
+        assert_eq!(db.user_of_account("u-1").unwrap().unwrap().id, b.id);
+        assert!(ids(&db).is_empty());
+        assert_eq!(db.linked_users().unwrap(), [b.id]);
+        assert_eq!(
+            db.session(first).unwrap().unwrap().upload,
+            Some(Upload::Sent)
+        );
+        assert!(db.session(999).unwrap().is_none());
+        db.link_account(b.id, None).unwrap();
+        assert_eq!(db.user_of_account("u-1").unwrap(), None);
+        assert!(db.linked_users().unwrap().is_empty());
+        assert!(matches!(
+            db.link_account(99, None),
+            Err(StoreError::NotFound)
+        ));
+    }
+
+    #[test]
+    fn an_older_database_gains_the_new_columns_and_stays_version_1() {
+        let sql = Connection::open_in_memory().unwrap();
+        sql.execute_batch(&format!(
+            "{SCHEMA} {OURS} INSERT INTO schema_version VALUES (1); \
+             INSERT INTO users (name, created_at) VALUES ('A', 'x'); \
+             INSERT INTO sessions (user_id, song_txt, started_at, score, calc, completed) \
+             VALUES (1, 'x/Teste.txt', '2026-12-01T10:00:00', 7000, 2, 1);"
+        ))
+        .unwrap();
+        let db = Db::prepare(sql).unwrap();
+        let v: i64 = db
+            .sql
+            .query_row("SELECT MAX(version) FROM schema_version", [], |r| r.get(0))
+            .unwrap();
+        let old = &db.history(None, None).unwrap()[0];
+        assert_eq!(
+            (v, old.score, old.song_hash.as_deref()),
+            (1, Some(7000), None)
+        );
+        // Abrir de novo não mexe em nada.
+        let db = Db::prepare(db.sql).unwrap();
+        assert_eq!(db.history(None, None).unwrap().len(), 1);
     }
 
     #[test]

@@ -53,6 +53,8 @@ pub fn song(args: &Args) -> Res {
         );
     }
     save(args, "csv", out.as_bytes())?;
+    save(args, "chart", koq_core::summary::chart(&song).as_bytes())?;
+    println!("hash {}", koq_core::summary::song_hash(&song));
     println!(
         "{} - {}: {} notas em {} frases, {:.1} s, avisos {:?}",
         song.tag("ARTIST").unwrap_or("?"),
@@ -89,8 +91,10 @@ pub fn curve(args: &Args) -> Res {
 
 /// Nota de uma gravação já alinhada com a música, como se fosse cantada agora a 60 quadros/s.
 pub fn score(args: &Args) -> Res {
-    let mut song = read_song(args.first().ok_or("qual .txt?")?)?;
-    song.transpose(args.number("tone")?.unwrap_or(0.0) as i32);
+    let original = read_song(args.first().ok_or("qual .txt?")?)?;
+    let tone = args.number("tone")?.unwrap_or(0.0) as i32;
+    let mut song = original.clone();
+    song.transpose(tone);
     let voice = mono(&args.get("voice").ok_or("falta --voice ARQ")?, 48_000)?;
     let rate = 48_000.0;
     // O cantor ouviu o ponto `t` da música; a voz dele foi emitida `delay` antes e o arquivo, ao ser
@@ -140,6 +144,14 @@ pub fn score(args: &Args) -> Res {
         }
     }
     save(args, "csv", out.as_bytes())?;
+    // Tempo da sessão = o que foi analisado.
+    let elapsed = segments.iter().map(|(a, b)| (b - a) as f64 / rate).sum();
+    let summary = koq_core::summary::Summary::new(&original, &scorer, tone, elapsed);
+    save(
+        args,
+        "summary",
+        koq_store::summary::to_json(&summary).as_bytes(),
+    )?;
     let s = scorer.score();
     println!(
         "nota {} precisão {:.6} cobertura {:.6}",

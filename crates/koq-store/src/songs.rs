@@ -73,6 +73,8 @@ pub struct Entry {
     pub duet: bool,
     /// O `.txt` tem um erro e não dá para cantar.
     pub broken: bool,
+    /// [`koq_core::summary::song_hash`]; `None` se o `.txt` tem erro.
+    pub hash: Option<String>,
     /// Artista, título e letra sem acentos nem maiúsculas, para a busca.
     pub key: String,
 }
@@ -129,6 +131,14 @@ pub fn scan(folders: &[PathBuf]) -> Vec<Entry> {
     out
 }
 
+/// Hash das notas de um `.txt` ([`koq_core::summary::song_hash`]); `None` se não dá para ler.
+pub fn hash_of(txt: &Path) -> Option<String> {
+    let bytes = std::fs::read(txt).ok()?;
+    Song::parse(&bytes)
+        .ok()
+        .map(|s| koq_core::summary::song_hash(&s))
+}
+
 /// `None` = não é uma música.
 fn read(txt: &Path) -> Result<Option<Entry>> {
     if std::fs::metadata(txt)?.len() > MAX_BYTES {
@@ -149,6 +159,7 @@ fn read(txt: &Path) -> Result<Option<Entry>> {
                 end: 0.0,
                 duet: false,
                 broken: true,
+                hash: None,
             }));
         }
         _ => return Ok(None),
@@ -166,6 +177,7 @@ fn read(txt: &Path) -> Result<Option<Entry>> {
         end: song.end(),
         duet: song.warnings.contains(&Warning::Duet),
         broken: false,
+        hash: Some(koq_core::summary::song_hash(&song)),
     }))
 }
 
@@ -234,5 +246,9 @@ mod tests {
         );
         assert_eq!(all[1].key.trim(), "ebano a coracao");
         assert!(all[1].music.as_ref().unwrap().ends_with("i.mp3"));
+        // A e B têm as mesmas notas: a mesma música para o placar.
+        assert_eq!(all[1].hash.as_ref().map(String::len), Some(64));
+        assert_eq!(all[1].hash, all[2].hash);
+        assert_eq!(all[0].hash, None);
     }
 }

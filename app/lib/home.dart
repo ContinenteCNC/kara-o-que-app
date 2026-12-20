@@ -4,6 +4,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'online.dart';
 import 'rows.dart';
 import 'screens/before.dart';
 import 'screens/library.dart';
@@ -15,6 +16,7 @@ import 'screens/settings.dart';
 import 'screens/sing.dart';
 import 'screens/singers.dart';
 import 'src/rust/api/library.dart';
+import 'src/rust/api/online.dart' show UploadStatus, uploadStatus;
 import 'src/rust/api/prepare.dart';
 import 'src/rust/api/app.dart';
 import 'src/rust/api/settings.dart';
@@ -70,6 +72,10 @@ class OpenSong {
   bool singing = false;
   Outcome? outcome;
   bool saved = false;
+
+  /// A sessão guardada e o pé em que ela está no ranking online.
+  int? session;
+  UploadStatus upload = UploadStatus.notEligible;
 }
 
 class Home extends StatefulWidget {
@@ -293,15 +299,44 @@ class _HomeState extends State<Home> {
   Future<void> _save(OpenSong open, {required bool ranked}) async {
     open.saved = true;
     try {
-      final removed = await open.stage!.save(ranked: ranked);
-      if (removed > 0 && mounted) {
-        _tell(tr.removedOld('$removed'));
+      final saved = await open.stage!.save(ranked: ranked);
+      open
+        ..session = saved.session
+        ..upload = saved.upload;
+      if (saved.removed > 0 && mounted) {
+        _tell(tr.removedOld('${saved.removed}'));
       }
+      // Envio automático ligado: a nota entrou na fila; tenta enviar já.
+      if (saved.upload == UploadStatus.pending) unawaited(_refreshUpload(open));
     } catch (e) {
       final (title, detail) = problemText(e);
       if (mounted) _tell('$title. $detail');
     }
     if (mounted) setState(() {});
+  }
+
+  Future<void> _refreshUpload(OpenSong open) async {
+    await Online.instance.flush();
+    final id = open.session;
+    if (id == null) return;
+    try {
+      final status = await uploadStatus(session: id);
+      if (mounted) setState(() => open.upload = status);
+    } catch (_) {}
+  }
+
+  /// "Enviar ao ranking online" no resultado.
+  Future<void> _sendOnline(OpenSong open) async {
+    final id = open.session;
+    if (id == null || open.upload != UploadStatus.ready) return;
+    setState(() => open.upload = UploadStatus.pending);
+    try {
+      final status = await Online.instance.send(id);
+      if (mounted) setState(() => open.upload = status);
+    } catch (e) {
+      final (title, detail) = problemText(e);
+      if (mounted) _tell('$title. $detail');
+    }
   }
 
   Future<void> _pick(SongCard card) async {
@@ -391,7 +426,9 @@ class _HomeState extends State<Home> {
       open
         ..singing = true
         ..outcome = null
-        ..saved = false;
+        ..saved = false
+        ..session = null
+        ..upload = UploadStatus.notEligible;
     });
   }
 
@@ -427,6 +464,7 @@ class _HomeState extends State<Home> {
           open: open,
           outcome: outcome,
           onSave: (ranked) => _save(open, ranked: ranked),
+          onSendOnline: () => _sendOnline(open),
           onDiscard: () async {
             open.saved = true;
             await open.stage!.discard();

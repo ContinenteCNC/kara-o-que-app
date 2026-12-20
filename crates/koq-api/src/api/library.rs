@@ -85,9 +85,21 @@ pub fn list_songs() -> Result<Library, AppError> {
         let sung: HashSet<String> = history.into_iter().map(|s| s.song_txt).collect();
         (songs::folders(&d.config), d.db.leaders()?, sung)
     };
-    let cards = songs::scan(&folders).into_iter().map(|s| {
+    let found = songs::scan(&folders);
+    // Sessões de antes do placar por música ganham o hash do arquivo em que foram cantadas.
+    let hashed = found
+        .iter()
+        .filter_map(|s| Some((&*s.txt, s.hash.as_deref()?)));
+    let filled = data()?.db.fill_song_hashes(hashed)?;
+    let leaders = if filled > 0 {
+        data()?.db.leaders()?
+    } else {
+        leaders
+    };
+    let cards = found.into_iter().map(|s| {
         let path = koq_store::song_key(&s.txt).unwrap_or_default();
-        let leader = leaders.get(&path);
+        let by_hash = s.hash.as_ref().and_then(|h| leaders.get(h));
+        let leader = by_hash.or_else(|| leaders.get(&path));
         let seconds = s.music.as_deref().and_then(koq_media::decode::duration);
         SongCard {
             txt: s.txt.to_string_lossy().into_owned(),

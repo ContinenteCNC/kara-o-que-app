@@ -1555,4 +1555,161 @@ class TextsNl extends Texts {
 
   @override
   String get foldOff => 'uit';
+
+  @override
+  String get catOnline => 'Online ranglijst';
+
+  @override
+  String get onlineIntro =>
+      'Optioneel. Met een account kun je de scores van één zanger op deze computer naar de online ranglijst sturen: elke score apart (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Zonder account verandert er niets.';
+
+  @override
+  String get onlineSignIn => 'Inloggen';
+
+  @override
+  String get onlineSignInHint => 'Ik heb al een account';
+
+  @override
+  String get onlineSignUp => 'Account maken';
+
+  @override
+  String get onlineSignUpHint =>
+      'E-mail, wachtwoord en een openbare gebruikersnaam';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Account: $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Uitloggen';
+
+  @override
+  String get onlineSinger => 'Zanger van dit account';
+
+  @override
+  String get onlineSingerHint =>
+      'Scores die voor het record tellen kunnen naar de online ranglijst';
+
+  @override
+  String get onlineNobody => 'Geen';
+
+  @override
+  String get onlineQueue => 'Verzendrij';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n scores wachten',
+      one: '1 score wacht',
+      zero: 'Niets in de wacht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Nu versturen';
+
+  @override
+  String get onlineEmail => 'E-mail';
+
+  @override
+  String get onlineEmailHint =>
+      'Alleen om in te loggen en het wachtwoord te herstellen; nooit zichtbaar';
+
+  @override
+  String get onlinePassword => 'Wachtwoord';
+
+  @override
+  String get onlinePasswordHint => 'Minstens 8 tekens';
+
+  @override
+  String get onlineUsername => 'Gebruikersnaam';
+
+  @override
+  String get onlineUsernameRule =>
+      '3 tot 20 letters zonder accenten, cijfers, _ . of -; zichtbaar in de ranglijst';
+
+  @override
+  String get onlineCheckEmail =>
+      'Account gemaakt. Open de bevestigingsmail en log daarna hier in.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Ingelogd als $name.';
+  }
+
+  @override
+  String get onlineOffline => 'Ranglijst niet bereikbaar. Probeer het later.';
+
+  @override
+  String get onlineWrongLogin => 'Verkeerd e-mailadres of wachtwoord.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'E-mail nog niet bevestigd: open het ontvangen bericht.';
+
+  @override
+  String get onlineUsernameTaken => 'Die gebruikersnaam bestaat al.';
+
+  @override
+  String get onlineWeakPassword => 'Zwak wachtwoord: minstens 8 tekens.';
+
+  @override
+  String get onlineEmailTaken =>
+      'Er bestaat al een account met dit e-mailadres.';
+
+  @override
+  String get onlineBadEmail => 'Dit e-mailadres lijkt ongeldig.';
+
+  @override
+  String get onlineTooMany => 'Te veel pogingen. Wacht een paar minuten.';
+
+  @override
+  String get onlineOther =>
+      'De ranglijst nam het nu niet aan. Probeer het later.';
+
+  @override
+  String get onlineAutoSend => 'Alle scores automatisch versturen';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Uit: alleen de scores die je kiest, bij het resultaat of in Geschiedenis. Aan: elke nieuwe score die meetelt gaat vanzelf.';
+
+  @override
+  String get onlineSendThis => 'Naar de online ranglijst sturen';
+
+  @override
+  String get keySendOnline => 'naar online ranglijst';
+
+  @override
+  String get uploadPending =>
+      'In de wachtrij voor de online ranglijst: gaat zodra er internet is';
+
+  @override
+  String get uploadSent => 'Naar de online ranglijst gestuurd';
+
+  @override
+  String get uploadRefused =>
+      'De online ranglijst heeft deze score niet aangenomen';
+
+  @override
+  String get uploadNoAccount =>
+      'Om hem naar de online ranglijst te sturen: log in bij Instellingen > Online ranglijst en koppel deze zanger';
+
+  @override
+  String get uploadNotEligible =>
+      'Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst';
+
+  @override
+  String get showPassword => 'Wachtwoord tonen';
+
+  @override
+  String get hidePassword => 'Wachtwoord verbergen';
+
+  @override
+  String get uploadNoSummary =>
+      'Deze sessie is van vóór versie 0.11 en mist het overzicht per noot dat de online ranglijst controleert: ze kan niet worden verstuurd';
 }

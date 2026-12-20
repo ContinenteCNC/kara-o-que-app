@@ -185,6 +185,25 @@ pub struct Outcome {
     pub places: Vec<Place>,
 }
 
+/// O que `save` fez.
+pub struct Saved {
+    /// Gravações antigas que saíram para caber a nova.
+    pub removed: u32,
+    /// A sessão no histórico; `None` = nada foi guardado (não cantou nada, ou foi teste).
+    pub session: Option<i64>,
+    pub upload: super::online::UploadStatus,
+}
+
+impl Saved {
+    pub(crate) fn nothing() -> Self {
+        Self {
+            removed: 0,
+            session: None,
+            upload: super::online::UploadStatus::NotEligible,
+        }
+    }
+}
+
 /// Uma música aberta, com o áudio ligado.
 #[flutter_rust_bridge::frb(opaque)]
 pub struct Stage(Running);
@@ -284,8 +303,8 @@ impl Stage {
         self.0.outcome()
     }
 
-    /// Guarda a sessão e a gravação, se houver. Devolve quantas gravações antigas saíram.
-    pub fn save(&self, ranked: bool) -> Result<u32, AppError> {
+    /// Guarda a sessão e a gravação, se houver.
+    pub fn save(&self, ranked: bool) -> Result<Saved, AppError> {
         self.0.save(ranked)
     }
 

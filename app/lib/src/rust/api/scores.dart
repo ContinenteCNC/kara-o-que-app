@@ -5,6 +5,7 @@
 
 import '../api.dart';
 import '../frb_generated.dart';
+import 'online.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
@@ -17,6 +18,10 @@ Future<List<TopPlace>> songTop({required String txt}) =>
     RustLib.instance.api.crateApiScoresSongTop(txt: txt);
 
 class SessionCard {
+  final PlatformInt64 id;
+
+  /// Ranking online.
+  final UploadStatus upload;
   final String? singer;
   final String artist;
   final String title;
@@ -43,6 +48,8 @@ class SessionCard {
   final bool recordingDeleted;
 
   const SessionCard({
+    required this.id,
+    required this.upload,
     this.singer,
     required this.artist,
     required this.title,
@@ -59,6 +66,8 @@ class SessionCard {
 
   @override
   int get hashCode =>
+      id.hashCode ^
+      upload.hashCode ^
       singer.hashCode ^
       artist.hashCode ^
       title.hashCode ^
@@ -77,6 +86,8 @@ class SessionCard {
       identical(this, other) ||
       other is SessionCard &&
           runtimeType == other.runtimeType &&
+          id == other.id &&
+          upload == other.upload &&
           singer == other.singer &&
           artist == other.artist &&
           title == other.title &&

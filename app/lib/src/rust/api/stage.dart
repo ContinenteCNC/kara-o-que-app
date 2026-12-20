@@ -5,8 +5,11 @@
 
 import '../api.dart';
 import '../frb_generated.dart';
+import 'online.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+
+// These functions are ignored because they are not marked as `pub`: `nothing`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Stage>>
 abstract class Stage implements RustOpaqueInterface {
@@ -39,8 +42,8 @@ abstract class Stage implements RustOpaqueInterface {
   /// Reabre os mesmos dispositivos depois de `lost`. Volta ao começo da frase, em pausa.
   Future<void> reconnect();
 
-  /// Guarda a sessão e a gravação, se houver. Devolve quantas gravações antigas saíram.
-  Future<int> save({required bool ranked});
+  /// Guarda a sessão e a gravação, se houver.
+  Future<Saved> save({required bool ranked});
 
   void seek({required double t});
 
@@ -488,6 +491,30 @@ class Place {
           tone == other.tone &&
           points == other.points &&
           now == other.now;
+}
+
+/// O que `save` fez.
+class Saved {
+  /// Gravações antigas que saíram para caber a nova.
+  final int removed;
+
+  /// A sessão no histórico; `None` = nada foi guardado (não cantou nada, ou foi teste).
+  final PlatformInt64? session;
+  final UploadStatus upload;
+
+  const Saved({required this.removed, this.session, required this.upload});
+
+  @override
+  int get hashCode => removed.hashCode ^ session.hashCode ^ upload.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Saved &&
+          runtimeType == other.runtimeType &&
+          removed == other.removed &&
+          session == other.session &&
+          upload == other.upload;
 }
 
 class SongView {

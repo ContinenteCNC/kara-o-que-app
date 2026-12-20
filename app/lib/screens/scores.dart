@@ -1,8 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/library.dart';
+import '../src/rust/api/online.dart' show UploadStatus;
 import '../src/rust/api/scores.dart';
 import '../texts.dart';
 import '../theme.dart';
@@ -92,6 +94,27 @@ class _ScoresScreenState extends State<ScoresScreen> {
     );
   }
 
+  SessionCard? get _selected =>
+      _history ? _shown.elementAtOrNull(_session) : null;
+
+  bool get _canSend => _selected?.upload == UploadStatus.ready;
+
+  bool _sending = false;
+
+  /// "Enviar ao ranking online" da sessão escolhida.
+  Future<void> _send(SessionCard s) async {
+    if (_sending || s.upload != UploadStatus.ready) return;
+    setState(() => _sending = true);
+    try {
+      final status = await Online.instance.send(s.id);
+      if (mounted) tell(context, uploadText(status));
+    } catch (e) {
+      if (mounted) tell(context, problemText(e).$1);
+    }
+    _sending = false;
+    await _load();
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_error case final error?) {
@@ -108,6 +131,16 @@ class _ScoresScreenState extends State<ScoresScreen> {
         on(LogicalKeyboardKey.tab): toggle,
         on(LogicalKeyboardKey.arrowLeft): () => _turn(-1),
         on(LogicalKeyboardKey.arrowRight): () => _turn(1),
+        on(LogicalKeyboardKey.keyO): () {
+          final s = _selected;
+          if (s == null) return;
+          if (_canSend) {
+            _send(s);
+            return;
+          }
+          // Não dá para enviar: diz o porquê.
+          tell(context, uploadText(s.upload));
+        },
         on(LogicalKeyboardKey.escape): widget.onBack,
       },
       child: StagePage(
@@ -117,6 +150,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
           if (_history) ...[
             ('← →', tr.keySinger),
             ('Enter', tr.keyListenRecording),
+            if (_canSend) ('O', tr.keySendOnline),
           ],
           ('Esc', tr.keyBack),
         ],
@@ -272,6 +306,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
+              SizedBox(width: 26, child: _uploadIcon(s)),
               SizedBox(
                 width: 22,
                 child: s.recording == null
@@ -290,6 +325,48 @@ class _ScoresScreenState extends State<ScoresScreen> {
     );
   }
 }
+
+/// Ícone do ranking online numa linha do histórico; o de "pode enviar" envia com um clique.
+extension on _ScoresScreenState {
+  Widget? _uploadIcon(SessionCard s) {
+    final (icon, color) = switch (s.upload) {
+      UploadStatus.ready => (Icons.cloud_upload_outlined, Palco.turquoise),
+      UploadStatus.pending => (Icons.cloud_queue_rounded, Palco.secondary),
+      UploadStatus.sent => (Icons.cloud_done_outlined, Palco.good),
+      UploadStatus.refused => (Icons.cloud_off_outlined, Palco.secondary),
+      // Valeria, mas falta a conta ou o resumo: um ícone apagado, que explica ao passar o mouse.
+      UploadStatus.noAccount ||
+      UploadStatus.noSummary => (Icons.cloud_outlined, Palco.veil(.25)),
+      _ => (null, null),
+    };
+    if (icon == null) return null;
+    final shown = Tooltip(
+      message: uploadText(s.upload),
+      child: Icon(
+        icon,
+        size: 20,
+        color: color,
+        semanticLabel: uploadText(s.upload),
+      ),
+    );
+    if (s.upload != UploadStatus.ready) return shown;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(onTap: () => _send(s), child: shown),
+    );
+  }
+}
+
+/// Frase do estado de uma sessão no ranking online.
+String uploadText(UploadStatus s) => switch (s) {
+  UploadStatus.ready => tr.onlineSendThis,
+  UploadStatus.pending => tr.uploadPending,
+  UploadStatus.sent => tr.uploadSent,
+  UploadStatus.refused => tr.uploadRefused,
+  UploadStatus.noAccount => tr.uploadNoAccount,
+  UploadStatus.noSummary => tr.uploadNoSummary,
+  UploadStatus.notEligible => tr.uploadNotEligible,
+};
 
 /// Um lugar no placar.
 class PlaceRow extends StatelessWidget {

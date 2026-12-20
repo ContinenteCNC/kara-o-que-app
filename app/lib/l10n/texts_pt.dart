@@ -1539,4 +1539,157 @@ class TextsPt extends Texts {
 
   @override
   String get foldOff => 'desligada';
+
+  @override
+  String get catOnline => 'Ranking online';
+
+  @override
+  String get onlineIntro =>
+      'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.';
+
+  @override
+  String get onlineSignIn => 'Entrar';
+
+  @override
+  String get onlineSignInHint => 'Já tenho uma conta';
+
+  @override
+  String get onlineSignUp => 'Criar conta';
+
+  @override
+  String get onlineSignUpHint => 'Email, senha e um nome de usuário público';
+
+  @override
+  String onlineAccount(String name) {
+    return 'Conta: $name';
+  }
+
+  @override
+  String get onlineSignOut => 'Sair';
+
+  @override
+  String get onlineSinger => 'Cantor desta conta';
+
+  @override
+  String get onlineSingerHint =>
+      'As notas dele que valem recorde podem ir para o ranking online';
+
+  @override
+  String get onlineNobody => 'Nenhum';
+
+  @override
+  String get onlineQueue => 'Fila de envio';
+
+  @override
+  String onlineQueueHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n notas esperando envio',
+      one: '1 nota esperando envio',
+      zero: 'Nada esperando',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onlineSend => 'Enviar agora';
+
+  @override
+  String get onlineEmail => 'Email';
+
+  @override
+  String get onlineEmailHint =>
+      'Só para entrar e recuperar a senha; nunca aparece no ranking';
+
+  @override
+  String get onlinePassword => 'Senha';
+
+  @override
+  String get onlinePasswordHint => 'Pelo menos 8 caracteres';
+
+  @override
+  String get onlineUsername => 'Nome de usuário';
+
+  @override
+  String get onlineUsernameRule =>
+      'De 3 a 20 letras sem acento, números, _ . ou -; aparece no ranking';
+
+  @override
+  String get onlineCheckEmail =>
+      'Conta criada. Abra o email de confirmação que chegou e depois entre aqui.';
+
+  @override
+  String onlineSignedIn(String name) {
+    return 'Você entrou como $name.';
+  }
+
+  @override
+  String get onlineOffline => 'Sem conexão com o ranking. Tente mais tarde.';
+
+  @override
+  String get onlineWrongLogin => 'Email ou senha errados.';
+
+  @override
+  String get onlineEmailNotConfirmed =>
+      'Falta confirmar o email: abra a mensagem que chegou.';
+
+  @override
+  String get onlineUsernameTaken => 'Esse nome de usuário já existe.';
+
+  @override
+  String get onlineWeakPassword => 'Senha fraca: use pelo menos 8 caracteres.';
+
+  @override
+  String get onlineEmailTaken => 'Já existe uma conta com esse email.';
+
+  @override
+  String get onlineBadEmail => 'Esse email não parece válido.';
+
+  @override
+  String get onlineTooMany => 'Tentativas demais. Espere alguns minutos.';
+
+  @override
+  String get onlineOther => 'O ranking não aceitou agora. Tente mais tarde.';
+
+  @override
+  String get onlineAutoSend => 'Enviar todas as notas sozinho';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.';
+
+  @override
+  String get onlineSendThis => 'Enviar ao ranking online';
+
+  @override
+  String get keySendOnline => 'enviar ao ranking online';
+
+  @override
+  String get uploadPending =>
+      'Na fila do ranking online: vai quando houver internet';
+
+  @override
+  String get uploadSent => 'Enviada ao ranking online';
+
+  @override
+  String get uploadRefused => 'O ranking online não aceitou esta nota';
+
+  @override
+  String get uploadNoAccount =>
+      'Para mandar ao ranking online, entre numa conta em Configurações > Ranking online e ligue este cantor';
+
+  @override
+  String get uploadNotEligible =>
+      'Só vão ao ranking online notas completas, sem pulos e que não são treino';
+
+  @override
+  String get showPassword => 'Mostrar a senha';
+
+  @override
+  String get hidePassword => 'Esconder a senha';
+
+  @override
+  String get uploadNoSummary =>
+      'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o ranking online confere: não dá para enviá-la';
 }

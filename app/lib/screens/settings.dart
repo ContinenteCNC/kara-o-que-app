@@ -4,13 +4,16 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../rows.dart';
+import '../online.dart';
 import '../src/rust/api/library.dart';
+import '../src/rust/api/online.dart';
 import '../src/rust/api/prepare.dart';
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/settings.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'online.dart';
 
 enum _Category {
   audio(Icons.headphones_outlined),
@@ -20,6 +23,7 @@ enum _Category {
   recordings(Icons.album_outlined),
   songs(Icons.library_music_outlined),
   look(Icons.palette_outlined),
+  online(Icons.cloud_outlined),
   singers(Icons.people_outline_rounded);
 
   const _Category(this.icon);
@@ -34,6 +38,7 @@ enum _Category {
     recordings => tr.catRecordings,
     songs => tr.catSongs,
     look => tr.catLook,
+    online => tr.catOnline,
     singers => tr.catSingers,
   };
 }
@@ -54,6 +59,10 @@ class SettingsScreen extends StatefulWidget {
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
+
+  /// Os testes começam sempre na primeira categoria.
+  @visibleForTesting
+  static void forgetCategory() => _SettingsScreenState._last = _Category.audio;
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
@@ -77,11 +86,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Object? _micError;
   int _micId = 0;
 
+  /// Cantor ligado à conta online, se houver.
+  int? _linked;
+
   @override
   void initState() {
     super.initState();
     _load();
     _openMic();
+    Online.instance.account.addListener(_onlineChanged);
+    Online.instance.pending.addListener(_onlineChanged);
+  }
+
+  void _onlineChanged() {
+    if (mounted) _load();
   }
 
   @override
@@ -95,6 +113,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   void dispose() {
+    Online.instance.account.removeListener(_onlineChanged);
+    Online.instance.pending.removeListener(_onlineChanged);
     for (final n in _nav) {
       n.dispose();
     }
@@ -111,8 +131,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         singers(),
         voiceSettings(),
       ).wait;
+      final account = Online.instance.account.value;
+      final linked = account == null
+          ? null
+          : await linkedSinger(account: account.id);
       if (!mounted) return;
       setState(() {
+        _linked = linked;
         _s = s;
         _devices = devs;
         _singers = people.all;
@@ -436,6 +461,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _Category.recordings => _recordings(s),
     _Category.songs => _songs(s),
     _Category.look => _look(s),
+    _Category.online => onlineRows(
+      context,
+      singers: _singers,
+      linked: _linked,
+      autoSend: s.autoUpload,
+      onAutoSend: (on) => _switch(Toggle.autoUpload, on),
+      changed: _load,
+    ),
     _Category.singers => [
       if (_singers.isEmpty) Notice(tr.noSingers),
       for (final p in _singers)

@@ -1,5 +1,52 @@
 # Histórico
 
+## 0.11.4 (2026-12-20)
+
+- Placar > Histórico: sessão completa e sem pulos que não pode ir ao ranking online ganha uma nuvem apagada que explica
+  o motivo (falta entrar na conta, ou é de antes da 0.11 e não tem o resumo nota por nota que o servidor confere). A
+  tecla O numa sessão que não pode ir diz o porquê.
+
+## 0.11.3 (2026-12-20)
+
+- Entrar e Criar conta (ranking online): um olho ao lado da senha mostra ou esconde o que foi digitado.
+
+## 0.11.2 (2026-12-20)
+
+- "Nome de usuária" vira "Nome de usuário" no programa, na página de privacidade e no README.
+
+## 0.11.1 (2026-12-20)
+
+- Ranking online: agora **você escolhe** o que vai. "Enviar ao ranking online" (tecla O) aparece no resultado, depois
+  de salvar, e no Placar > Histórico (tecla O na linha escolhida, ou clique no ícone da nuvem). O ícone mostra o estado
+  de cada sessão: pode enviar, na fila, enviada ou recusada. Só vão notas completas, no placar, sem pulos e que não são
+  treino, de um cantor ligado à conta.
+- Configurações > Ranking online > "Enviar todas as notas sozinho": desligado por padrão. Ligado, toda nota nova que
+  vale recorde vai sem perguntar (o que a 0.11.0 fazia sempre).
+- O link do email de confirmação abre a página de privacidade (`PRIVACY.md`, em português e inglês), que começa com
+  "seu email está confirmado, volte ao programa"; antes abria um endereço `localhost` que não carregava. O email sai no
+  idioma das telas (modelo em `supabase/email/`), e `supabase/EMAIL.md` explica o SMTP próprio (Brevo), necessário
+  para quem não é da equipe do projeto receber o email.
+- README novo, com imagens (feitas com a música de teste), em português, inglês, alemão, espanhol, francês e italiano.
+- Inclui a 0.10.9 da main (retorno pela tecla G, voz de arquivo, acertos em verde...).
+- Corrige: "Música inteira" no resultado aparecia em português em todos os idiomas.
+
+## 0.11.0 (2026-12-18)
+
+- Placar por música, não por arquivo: a mesma música em duas pastas, ou baixada de novo de outro lugar, soma no
+  mesmo placar. A música é reconhecida pelas notas que valem pontos (altura, começo, duração, douradas) e pelo BPM;
+  título, letra, capa, nomes de arquivo e `#GAP` não contam. Se uma nota muda, é outra música, com placar próprio.
+- Os recordes antigos passam para o placar por música na primeira vez que a Biblioteca abre.
+- Cada sessão guarda um resumo (nota, tempo e, por nota, quanto acertou e quão acima ou abaixo cantou), que o
+  ranking online vai usar. Tudo continua funcionando sem internet; nada é enviado ainda.
+- A nota continua a mesma conta de antes (faixa de ±0,5 semitom).
+- Ranking online, lado do servidor (`supabase/`): perfis com nome de usuário, músicas, notas, e a função de envio que
+  confere cada resumo (música certa, nota recontada nota por nota, tempo mínimo, regra ±0,5, limite de 20 envios por
+  hora e 100 por dia). O placar mostra só o nome de usuário. O programa ainda não envia nada.
+- Configurações > Ranking online (opcional): criar conta (nome de usuário público, email e senha), entrar, sair e
+  escolher qual cantor deste computador é o da conta. As notas dele que valem recorde entram numa fila e vão para o
+  ranking quando há internet (na hora, ao abrir o programa e a cada 5 minutos). Sem conta, nada muda.
+- `koq song` mostra o hash da música (`--chart` grava o texto de onde ele sai) e `koq score --summary` grava o resumo.
+
 ## 0.10.9 (2026-12-20)
 
 - Acertos em verde desligado: a caixa acertada fica com o mesmo verde do modo ligado (era turquesa); só a curva muda
