@@ -330,7 +330,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
 extension on _ScoresScreenState {
   Widget? _uploadIcon(SessionCard s) {
     final (icon, color) = switch (s.upload) {
-      UploadStatus.ready => (Icons.cloud_upload_outlined, Palco.turquoise),
+      UploadStatus.ready => (Icons.cloud_upload_outlined, Palco.secondary),
       UploadStatus.pending => (Icons.cloud_queue_rounded, Palco.secondary),
       UploadStatus.sent => (Icons.cloud_done_outlined, Palco.good),
       UploadStatus.refused => (Icons.cloud_off_outlined, Palco.secondary),
