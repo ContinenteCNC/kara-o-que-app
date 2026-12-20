@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.11.4 (2026-12-20)
+
+- Placar > Histórico: sessão completa e sem pulos que não pode ir ao ranking online ganha uma nuvem apagada que explica
+  o motivo (falta entrar na conta, ou é de antes da 0.11 e não tem o resumo nota por nota que o servidor confere). A
+  tecla O numa sessão que não pode ir diz o porquê.
+
 ## 0.11.3 (2026-12-20)
 
 - Entrar e Criar conta (ranking online): um olho ao lado da senha mostra ou esconde o que foi digitado.

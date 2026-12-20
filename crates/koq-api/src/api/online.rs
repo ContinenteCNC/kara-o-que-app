@@ -32,6 +32,8 @@ pub fn linked_singer(account: String) -> Result<Option<i64>, AppError> {
 pub enum UploadStatus {
     /// Não vale: incompleta, fora do placar, com pulos, treino, de antes da 0.11 ou sem cantor.
     NotEligible,
+    /// Completa e sem pulos, mas de antes da 0.11: falta o resumo nota por nota que o servidor confere.
+    NoSummary,
     /// Valeria, mas o cantor não está ligado a uma conta.
     NoAccount,
     /// Pode ser enviada: falta a pessoa escolher.
@@ -48,7 +50,8 @@ pub(crate) fn status_of(s: &Session, linked: &[i64]) -> UploadStatus {
         Some(State::Pending) => UploadStatus::Pending,
         Some(State::Sent) => UploadStatus::Sent,
         Some(State::Refused) => UploadStatus::Refused,
-        None if !s.can_upload() || s.user_id.is_none() => UploadStatus::NotEligible,
+        None if !s.counts_online() || s.user_id.is_none() => UploadStatus::NotEligible,
+        None if !s.can_upload() => UploadStatus::NoSummary,
         None if s.user_id.is_some_and(|u| linked.contains(&u)) => UploadStatus::Ready,
         None => UploadStatus::NoAccount,
     }
@@ -197,4 +200,47 @@ pub fn save_login(session: Option<String>) -> Result<(), AppError> {
         },
     };
     done.map_err(|e| super::Problem::Storage.with(e))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use koq_store::db::{CALC, Session};
+
+    #[test]
+    fn the_status_says_why_a_session_cannot_go() {
+        let full = Session {
+            user_id: Some(1),
+            calc: CALC,
+            score: Some(5000),
+            coverage: Some(1.0),
+            completed: true,
+            ranked: true,
+            song_hash: Some("h".into()),
+            summary: Some("{}".into()),
+            ..Session::default()
+        };
+        assert_eq!(status_of(&full, &[1]), UploadStatus::Ready);
+        assert_eq!(status_of(&full, &[2]), UploadStatus::NoAccount);
+        let old = Session {
+            summary: None,
+            ..full.clone()
+        };
+        assert_eq!(status_of(&old, &[1]), UploadStatus::NoSummary);
+        let cut = Session {
+            completed: false,
+            ..full.clone()
+        };
+        assert_eq!(status_of(&cut, &[1]), UploadStatus::NotEligible);
+        let nobody = Session {
+            user_id: None,
+            ..full.clone()
+        };
+        assert_eq!(status_of(&nobody, &[1]), UploadStatus::NotEligible);
+        let sent = Session {
+            upload: Some(State::Sent),
+            ..old
+        };
+        assert_eq!(status_of(&sent, &[1]), UploadStatus::Sent);
+    }
 }

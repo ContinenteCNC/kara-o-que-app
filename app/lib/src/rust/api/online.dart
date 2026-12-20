@@ -129,6 +129,9 @@ enum UploadStatus {
   /// Não vale: incompleta, fora do placar, com pulos, treino, de antes da 0.11 ou sem cantor.
   notEligible,
 
+  /// Completa e sem pulos, mas de antes da 0.11: falta o resumo nota por nota que o servidor confere.
+  noSummary,
+
   /// Valeria, mas o cantor não está ligado a uma conta.
   noAccount,
 

@@ -4930,11 +4930,12 @@ impl SseDecode for crate::api::online::UploadStatus {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
             0 => crate::api::online::UploadStatus::NotEligible,
-            1 => crate::api::online::UploadStatus::NoAccount,
-            2 => crate::api::online::UploadStatus::Ready,
-            3 => crate::api::online::UploadStatus::Pending,
-            4 => crate::api::online::UploadStatus::Sent,
-            5 => crate::api::online::UploadStatus::Refused,
+            1 => crate::api::online::UploadStatus::NoSummary,
+            2 => crate::api::online::UploadStatus::NoAccount,
+            3 => crate::api::online::UploadStatus::Ready,
+            4 => crate::api::online::UploadStatus::Pending,
+            5 => crate::api::online::UploadStatus::Sent,
+            6 => crate::api::online::UploadStatus::Refused,
             _ => unreachable!("Invalid variant for UploadStatus: {}", inner),
         };
     }
@@ -6113,11 +6114,12 @@ impl flutter_rust_bridge::IntoDart for crate::api::online::UploadStatus {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::NotEligible => 0.into_dart(),
-            Self::NoAccount => 1.into_dart(),
-            Self::Ready => 2.into_dart(),
-            Self::Pending => 3.into_dart(),
-            Self::Sent => 4.into_dart(),
-            Self::Refused => 5.into_dart(),
+            Self::NoSummary => 1.into_dart(),
+            Self::NoAccount => 2.into_dart(),
+            Self::Ready => 3.into_dart(),
+            Self::Pending => 4.into_dart(),
+            Self::Sent => 5.into_dart(),
+            Self::Refused => 6.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -7159,11 +7161,12 @@ impl SseEncode for crate::api::online::UploadStatus {
         <i32>::sse_encode(
             match self {
                 crate::api::online::UploadStatus::NotEligible => 0,
-                crate::api::online::UploadStatus::NoAccount => 1,
-                crate::api::online::UploadStatus::Ready => 2,
-                crate::api::online::UploadStatus::Pending => 3,
-                crate::api::online::UploadStatus::Sent => 4,
-                crate::api::online::UploadStatus::Refused => 5,
+                crate::api::online::UploadStatus::NoSummary => 1,
+                crate::api::online::UploadStatus::NoAccount => 2,
+                crate::api::online::UploadStatus::Ready => 3,
+                crate::api::online::UploadStatus::Pending => 4,
+                crate::api::online::UploadStatus::Sent => 5,
+                crate::api::online::UploadStatus::Refused => 6,
                 _ => {
                     unimplemented!("");
                 }

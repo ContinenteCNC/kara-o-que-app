@@ -1709,4 +1709,8 @@ class TextsDe extends Texts {
 
   @override
   String get hidePassword => 'Passwort verbergen';
+
+  @override
+  String get uploadNoSummary =>
+      'Diese Sitzung stammt aus der Zeit vor Version 0.11 und hat nicht die Notenübersicht, die die Online-Rangliste prüft: Sie kann nicht gesendet werden';
 }

@@ -175,14 +175,18 @@ impl Session {
     /// Pode ir para o ranking online: a conta de hoje, completa, no placar, sem pulos, não é treino e tem o
     /// resumo que o servidor confere. Falta ainda o cantor ter conta e a música não ter mudado.
     pub fn can_upload(&self) -> bool {
+        self.counts_online() && self.song_hash.is_some() && self.summary.is_some()
+    }
+
+    /// Valeria para o ranking online: a conta de hoje, completa, no placar, sem pulos e não é treino. Sem
+    /// o resumo (sessões de antes da 0.11), mesmo assim não dá para enviar.
+    pub fn counts_online(&self) -> bool {
         self.calc == CALC
             && self.score.is_some()
             && self.completed
             && self.ranked
             && self.seeks == 0
             && self.coverage.is_some_and(|c| c >= PRACTICE_COVERAGE)
-            && self.song_hash.is_some()
-            && self.summary.is_some()
     }
 
     fn read(r: &Row) -> rusqlite::Result<Self> {

@@ -1699,4 +1699,8 @@ class TextsEs extends Texts {
 
   @override
   String get hidePassword => 'Ocultar la contraseña';
+
+  @override
+  String get uploadNoSummary =>
+      'Esta sesión es de antes de la versión 0.11 y no tiene el resumen nota por nota que revisa el ranking en línea: no se puede enviar';
 }

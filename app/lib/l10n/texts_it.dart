@@ -1701,4 +1701,8 @@ class TextsIt extends Texts {
 
   @override
   String get hidePassword => 'Nascondi la password';
+
+  @override
+  String get uploadNoSummary =>
+      'Questa sessione è di prima della versione 0.11 e non ha il riepilogo nota per nota che la classifica online controlla: non si può inviare';
 }

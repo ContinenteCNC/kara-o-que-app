@@ -1691,4 +1691,8 @@ class TextsEn extends Texts {
 
   @override
   String get hidePassword => 'Hide password';
+
+  @override
+  String get uploadNoSummary =>
+      'This session is from before version 0.11 and lacks the note-by-note summary the online ranking checks: it cannot be sent';
 }

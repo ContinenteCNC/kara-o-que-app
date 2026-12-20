@@ -3077,6 +3077,12 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Esconder a senha'**
   String get hidePassword;
+
+  /// No description provided for @uploadNoSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o ranking online confere: não dá para enviá-la'**
+  String get uploadNoSummary;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

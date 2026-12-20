@@ -224,6 +224,7 @@ class ResultScreen extends StatelessWidget {
     UploadStatus.pending => (tr.uploadPending, Palco.secondary),
     UploadStatus.sent => (tr.uploadSent, Palco.good),
     UploadStatus.refused => (tr.uploadRefused, Palco.secondary),
+    UploadStatus.noSummary => (tr.uploadNoSummary, Palco.secondary),
     UploadStatus.noAccount when Online.instance.available => (
       tr.uploadNoAccount,
       Palco.secondary,

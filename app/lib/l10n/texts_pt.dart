@@ -1688,4 +1688,8 @@ class TextsPt extends Texts {
 
   @override
   String get hidePassword => 'Esconder a senha';
+
+  @override
+  String get uploadNoSummary =>
+      'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o ranking online confere: não dá para enviá-la';
 }

@@ -132,7 +132,14 @@ class _ScoresScreenState extends State<ScoresScreen> {
         on(LogicalKeyboardKey.arrowLeft): () => _turn(-1),
         on(LogicalKeyboardKey.arrowRight): () => _turn(1),
         on(LogicalKeyboardKey.keyO): () {
-          if (_selected case final s? when _canSend) _send(s);
+          final s = _selected;
+          if (s == null) return;
+          if (_canSend) {
+            _send(s);
+            return;
+          }
+          // Não dá para enviar: diz o porquê.
+          tell(context, uploadText(s.upload));
         },
         on(LogicalKeyboardKey.escape): widget.onBack,
       },
@@ -327,6 +334,9 @@ extension on _ScoresScreenState {
       UploadStatus.pending => (Icons.cloud_queue_rounded, Palco.secondary),
       UploadStatus.sent => (Icons.cloud_done_outlined, Palco.good),
       UploadStatus.refused => (Icons.cloud_off_outlined, Palco.secondary),
+      // Valeria, mas falta a conta ou o resumo: um ícone apagado, que explica ao passar o mouse.
+      UploadStatus.noAccount ||
+      UploadStatus.noSummary => (Icons.cloud_outlined, Palco.veil(.25)),
       _ => (null, null),
     };
     if (icon == null) return null;
@@ -354,6 +364,7 @@ String uploadText(UploadStatus s) => switch (s) {
   UploadStatus.sent => tr.uploadSent,
   UploadStatus.refused => tr.uploadRefused,
   UploadStatus.noAccount => tr.uploadNoAccount,
+  UploadStatus.noSummary => tr.uploadNoSummary,
   UploadStatus.notEligible => tr.uploadNotEligible,
 };
 

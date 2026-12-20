@@ -492,5 +492,6 @@
   "uploadNoAccount": "To send it to the online ranking, sign in under Settings > Online ranking and link this singer",
   "uploadNotEligible": "Only complete scores, with no skips and not practice, go to the online ranking",
   "showPassword": "Show password",
-  "hidePassword": "Hide password"
+  "hidePassword": "Hide password",
+  "uploadNoSummary": "This session is from before version 0.11 and lacks the note-by-note summary the online ranking checks: it cannot be sent"
 }

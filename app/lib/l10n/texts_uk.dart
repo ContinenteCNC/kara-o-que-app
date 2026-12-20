@@ -1696,4 +1696,8 @@ class TextsUk extends Texts {
 
   @override
   String get hidePassword => 'Сховати пароль';
+
+  @override
+  String get uploadNoSummary =>
+      'Ця сесія з часів до версії 0.11, і в ній немає зведення по нотах, яке перевіряє онлайн-рейтинг: надіслати її не можна';
 }

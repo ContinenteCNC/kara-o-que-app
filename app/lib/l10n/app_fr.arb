@@ -492,5 +492,6 @@
   "uploadNoAccount": "Pour l'envoyer au classement en ligne, connectez-vous dans Réglages > Classement en ligne et liez ce chanteur",
   "uploadNotEligible": "Seuls les scores complets, sans saut et hors entraînement, vont au classement en ligne",
   "showPassword": "Afficher le mot de passe",
-  "hidePassword": "Masquer le mot de passe"
+  "hidePassword": "Masquer le mot de passe",
+  "uploadNoSummary": "Cette session date d'avant la version 0.11 et n'a pas le résumé note par note que le classement en ligne vérifie : impossible de l'envoyer"
 }

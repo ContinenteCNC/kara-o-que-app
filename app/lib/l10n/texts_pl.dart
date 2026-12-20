@@ -1696,4 +1696,8 @@ class TextsPl extends Texts {
 
   @override
   String get hidePassword => 'Ukryj hasło';
+
+  @override
+  String get uploadNoSummary =>
+      'Ta sesja pochodzi sprzed wersji 0.11 i nie ma podsumowania nuta po nucie, które sprawdza ranking online: nie można jej wysłać';
 }

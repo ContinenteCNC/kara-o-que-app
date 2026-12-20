@@ -1708,4 +1708,8 @@ class TextsNl extends Texts {
 
   @override
   String get hidePassword => 'Wachtwoord verbergen';
+
+  @override
+  String get uploadNoSummary =>
+      'Deze sessie is van vóór versie 0.11 en mist het overzicht per noot dat de online ranglijst controleert: ze kan niet worden verstuurd';
 }

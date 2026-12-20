@@ -1694,4 +1694,8 @@ class TextsRu extends Texts {
 
   @override
   String get hidePassword => 'Скрыть пароль';
+
+  @override
+  String get uploadNoSummary =>
+      'Эта сессия сделана до версии 0.11, и в ней нет сводки по каждой ноте, которую проверяет онлайн-рейтинг: отправить её нельзя';
 }

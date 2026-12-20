@@ -492,5 +492,6 @@
   "uploadNoAccount": "Zum Senden an die Online-Rangliste unter Einstellungen > Online-Rangliste anmelden und diese Person verknüpfen",
   "uploadNotEligible": "In die Online-Rangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung",
   "showPassword": "Passwort anzeigen",
-  "hidePassword": "Passwort verbergen"
+  "hidePassword": "Passwort verbergen",
+  "uploadNoSummary": "Diese Sitzung stammt aus der Zeit vor Version 0.11 und hat nicht die Notenübersicht, die die Online-Rangliste prüft: Sie kann nicht gesendet werden"
 }

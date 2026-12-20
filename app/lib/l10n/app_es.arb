@@ -492,5 +492,6 @@
   "uploadNoAccount": "Para enviarla al ranking en línea, entra en una cuenta en Ajustes > Ranking en línea y vincula a este cantante",
   "uploadNotEligible": "Solo van al ranking en línea notas completas, sin saltos y que no son práctica",
   "showPassword": "Mostrar la contraseña",
-  "hidePassword": "Ocultar la contraseña"
+  "hidePassword": "Ocultar la contraseña",
+  "uploadNoSummary": "Esta sesión es de antes de la versión 0.11 y no tiene el resumen nota por nota que revisa el ranking en línea: no se puede enviar"
 }

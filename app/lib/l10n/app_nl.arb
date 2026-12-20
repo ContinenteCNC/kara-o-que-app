@@ -492,5 +492,6 @@
   "uploadNoAccount": "Om hem naar de online ranglijst te sturen: log in bij Instellingen > Online ranglijst en koppel deze zanger",
   "uploadNotEligible": "Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst",
   "showPassword": "Wachtwoord tonen",
-  "hidePassword": "Wachtwoord verbergen"
+  "hidePassword": "Wachtwoord verbergen",
+  "uploadNoSummary": "Deze sessie is van vóór versie 0.11 en mist het overzicht per noot dat de online ranglijst controleert: ze kan niet worden verstuurd"
 }

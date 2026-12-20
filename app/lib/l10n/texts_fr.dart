@@ -1706,4 +1706,8 @@ class TextsFr extends Texts {
 
   @override
   String get hidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get uploadNoSummary =>
+      'Cette session date d\'avant la version 0.11 et n\'a pas le résumé note par note que le classement en ligne vérifie : impossible de l\'envoyer';
 }
