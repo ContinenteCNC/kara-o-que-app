@@ -1555,7 +1555,7 @@ class TextsIt extends Texts {
 
   @override
   String get onlineIntro =>
-      'Facoltativo. Con un account, i punteggi di un cantante di questo computer vanno anche nella classifica online. Lì compare solo il nome utente, mai l\'email. Senza account non cambia nulla.';
+      'Facoltativo. Con un account puoi inviare i punteggi di un cantante di questo computer alla classifica online: scegliendo ognuno (nel risultato o nella Cronologia) o tutti automaticamente. Lì appare solo il nome utente, mai l\'email. Senza account non cambia nulla.';
 
   @override
   String get onlineSignIn => 'Accedi';
@@ -1582,7 +1582,7 @@ class TextsIt extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'I suoi punteggi validi per i record vanno nella classifica online';
+      'I suoi punteggi validi per il record possono andare nella classifica online';
 
   @override
   String get onlineNobody => 'Nessuno';
@@ -1663,4 +1663,36 @@ class TextsIt extends Texts {
   @override
   String get onlineOther =>
       'La classifica non l\'ha accettato ora. Riprova più tardi.';
+
+  @override
+  String get onlineAutoSend => 'Invia tutti i punteggi automaticamente';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Spento: vanno solo i punteggi che scegli, nel risultato o nella Cronologia. Acceso: ogni nuovo punteggio valido parte da solo.';
+
+  @override
+  String get onlineSendThis => 'Invia alla classifica online';
+
+  @override
+  String get keySendOnline => 'invia alla classifica';
+
+  @override
+  String get uploadPending =>
+      'In coda per la classifica online: parte quando c\'è internet';
+
+  @override
+  String get uploadSent => 'Inviato alla classifica online';
+
+  @override
+  String get uploadRefused =>
+      'La classifica online non ha accettato questo punteggio';
+
+  @override
+  String get uploadNoAccount =>
+      'Per inviarlo alla classifica online, accedi in Impostazioni > Classifica online e collega questo cantante';
+
+  @override
+  String get uploadNotEligible =>
+      'Nella classifica online vanno solo punteggi completi, senza salti e non di allenamento';
 }

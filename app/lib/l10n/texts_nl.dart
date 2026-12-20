@@ -1561,7 +1561,7 @@ class TextsNl extends Texts {
 
   @override
   String get onlineIntro =>
-      'Optioneel. Met een account gaan de scores van één zanger op deze computer ook naar de online ranglijst. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Zonder account verandert er niets.';
+      'Optioneel. Met een account kun je de scores van één zanger op deze computer naar de online ranglijst sturen: elke score apart (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Zonder account verandert er niets.';
 
   @override
   String get onlineSignIn => 'Inloggen';
@@ -1589,7 +1589,7 @@ class TextsNl extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Zijn recordwaardige scores gaan naar de online ranglijst';
+      'Scores die voor het record tellen kunnen naar de online ranglijst';
 
   @override
   String get onlineNobody => 'Geen';
@@ -1670,4 +1670,36 @@ class TextsNl extends Texts {
   @override
   String get onlineOther =>
       'De ranglijst nam het nu niet aan. Probeer het later.';
+
+  @override
+  String get onlineAutoSend => 'Alle scores automatisch versturen';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Uit: alleen de scores die je kiest, bij het resultaat of in Geschiedenis. Aan: elke nieuwe score die meetelt gaat vanzelf.';
+
+  @override
+  String get onlineSendThis => 'Naar de online ranglijst sturen';
+
+  @override
+  String get keySendOnline => 'naar online ranglijst';
+
+  @override
+  String get uploadPending =>
+      'In de wachtrij voor de online ranglijst: gaat zodra er internet is';
+
+  @override
+  String get uploadSent => 'Naar de online ranglijst gestuurd';
+
+  @override
+  String get uploadRefused =>
+      'De online ranglijst heeft deze score niet aangenomen';
+
+  @override
+  String get uploadNoAccount =>
+      'Om hem naar de online ranglijst te sturen: log in bij Instellingen > Online ranglijst en koppel deze zanger';
+
+  @override
+  String get uploadNotEligible =>
+      'Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst';
 }

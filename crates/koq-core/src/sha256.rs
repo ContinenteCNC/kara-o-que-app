@@ -21,17 +21,18 @@ const START: [u32; 8] = [
 pub fn digest(data: &[u8]) -> [u8; 32] {
     let mut h = START;
     let bits = (data.len() as u64).wrapping_mul(8);
-    let mut tail = data.chunks_exact(64).remainder().to_vec();
+    let (whole, rest) = data.as_chunks::<64>();
+    let mut tail = rest.to_vec();
     tail.push(0x80);
     while tail.len() % 64 != 56 {
         tail.push(0);
     }
     tail.extend_from_slice(&bits.to_be_bytes());
-    let blocks = data.chunks_exact(64).chain(tail.chunks_exact(64));
+    let blocks = whole.iter().chain(tail.as_chunks::<64>().0);
     for block in blocks {
         let mut w = [0u32; 64];
-        for (i, word) in block.chunks_exact(4).enumerate() {
-            w[i] = u32::from_be_bytes([word[0], word[1], word[2], word[3]]);
+        for (i, word) in block.as_chunks::<4>().0.iter().enumerate() {
+            w[i] = u32::from_be_bytes(*word);
         }
         for i in 16..64 {
             let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
@@ -60,8 +61,8 @@ pub fn digest(data: &[u8]) -> [u8; 32] {
         }
     }
     let mut out = [0u8; 32];
-    for (chunk, word) in out.chunks_exact_mut(4).zip(h) {
-        chunk.copy_from_slice(&word.to_be_bytes());
+    for (chunk, word) in out.as_chunks_mut::<4>().0.iter_mut().zip(h) {
+        *chunk = word.to_be_bytes();
     }
     out
 }

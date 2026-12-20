@@ -2835,7 +2835,7 @@ abstract class Texts {
   /// No description provided for @onlineIntro.
   ///
   /// In pt, this message translates to:
-  /// **'Opcional. Com uma conta, as notas de um cantor deste computador também vão para o ranking da internet. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.'**
+  /// **'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.'**
   String get onlineIntro;
 
   /// No description provided for @onlineSignIn.
@@ -2883,7 +2883,7 @@ abstract class Texts {
   /// No description provided for @onlineSingerHint.
   ///
   /// In pt, this message translates to:
-  /// **'As notas dele que valem recorde vão para o ranking online'**
+  /// **'As notas dele que valem recorde podem ir para o ranking online'**
   String get onlineSingerHint;
 
   /// No description provided for @onlineNobody.
@@ -3011,6 +3011,60 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'O ranking não aceitou agora. Tente mais tarde.'**
   String get onlineOther;
+
+  /// No description provided for @onlineAutoSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar todas as notas sozinho'**
+  String get onlineAutoSend;
+
+  /// No description provided for @onlineAutoSendHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.'**
+  String get onlineAutoSendHint;
+
+  /// No description provided for @onlineSendThis.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar ao ranking online'**
+  String get onlineSendThis;
+
+  /// No description provided for @keySendOnline.
+  ///
+  /// In pt, this message translates to:
+  /// **'enviar ao ranking online'**
+  String get keySendOnline;
+
+  /// No description provided for @uploadPending.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na fila do ranking online: vai quando houver internet'**
+  String get uploadPending;
+
+  /// No description provided for @uploadSent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviada ao ranking online'**
+  String get uploadSent;
+
+  /// No description provided for @uploadRefused.
+  ///
+  /// In pt, this message translates to:
+  /// **'O ranking online não aceitou esta nota'**
+  String get uploadRefused;
+
+  /// No description provided for @uploadNoAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para mandar ao ranking online, entre numa conta em Configurações > Ranking online e ligue este cantor'**
+  String get uploadNoAccount;
+
+  /// No description provided for @uploadNotEligible.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só vão ao ranking online notas completas, sem pulos e que não são treino'**
+  String get uploadNotEligible;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

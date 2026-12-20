@@ -1552,7 +1552,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineIntro =>
-      'Opcional. Con una cuenta, las puntuaciones de un cantante de este ordenador también van al ranking en internet. Allí solo aparece el nombre de usuario, nunca el correo. Sin cuenta, todo sigue igual.';
+      'Opcional. Con una cuenta, puedes enviar las notas de un cantante de este ordenador al ranking de internet: eligiendo cada una (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email. Sin cuenta, todo sigue igual.';
 
   @override
   String get onlineSignIn => 'Entrar';
@@ -1580,7 +1580,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Sus puntuaciones válidas para récord van al ranking en línea';
+      'Sus notas que valen récord pueden ir al ranking en línea';
 
   @override
   String get onlineNobody => 'Ninguno';
@@ -1662,4 +1662,35 @@ class TextsEs extends Texts {
   @override
   String get onlineOther =>
       'El ranking no lo aceptó ahora. Inténtalo más tarde.';
+
+  @override
+  String get onlineAutoSend => 'Enviar todas las notas solas';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Apagado: solo van las notas que elijas, en el resultado o en el Historial. Encendido: toda nota nueva que vale récord va sola.';
+
+  @override
+  String get onlineSendThis => 'Enviar al ranking en línea';
+
+  @override
+  String get keySendOnline => 'enviar al ranking en línea';
+
+  @override
+  String get uploadPending =>
+      'En la cola del ranking en línea: se envía cuando haya internet';
+
+  @override
+  String get uploadSent => 'Enviada al ranking en línea';
+
+  @override
+  String get uploadRefused => 'El ranking en línea no aceptó esta nota';
+
+  @override
+  String get uploadNoAccount =>
+      'Para enviarla al ranking en línea, entra en una cuenta en Ajustes > Ranking en línea y vincula a este cantante';
+
+  @override
+  String get uploadNotEligible =>
+      'Solo van al ranking en línea notas completas, sin saltos y que no son práctica';
 }

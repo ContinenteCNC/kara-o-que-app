@@ -452,7 +452,7 @@
   "foldOn": "oui",
   "foldOff": "non",
   "catOnline": "Classement en ligne",
-  "onlineIntro": "Facultatif. Avec un compte, les scores d'un chanteur de cet ordinateur vont aussi au classement en ligne. Seul le nom d'utilisateur y apparaît, jamais l'e-mail. Sans compte, rien ne change.",
+  "onlineIntro": "Facultatif. Avec un compte, vous pouvez envoyer les scores d'un chanteur de cet ordinateur au classement en ligne : en choisissant chacun (sur l'écran de résultat ou dans l'Historique) ou tous automatiquement. Seul le nom d'utilisateur y apparaît, jamais l'e-mail. Sans compte, rien ne change.",
   "onlineSignIn": "Se connecter",
   "onlineSignInHint": "J'ai déjà un compte",
   "onlineSignUp": "Créer un compte",
@@ -460,7 +460,7 @@
   "onlineAccount": "Compte : {name}",
   "onlineSignOut": "Se déconnecter",
   "onlineSinger": "Chanteur de ce compte",
-  "onlineSingerHint": "Ses scores valables pour les records vont au classement en ligne",
+  "onlineSingerHint": "Ses scores qui comptent pour le record peuvent aller au classement en ligne",
   "onlineNobody": "Aucun",
   "onlineQueue": "File d'envoi",
   "onlineQueueHint": "{n, plural, =0{Rien en attente} =1{1 score en attente} other{{n} scores en attente}}",
@@ -481,5 +481,14 @@
   "onlineEmailTaken": "Un compte existe déjà avec cet e-mail.",
   "onlineBadEmail": "Cet e-mail ne semble pas valide.",
   "onlineTooMany": "Trop de tentatives. Attendez quelques minutes.",
-  "onlineOther": "Le classement n'a pas accepté pour l'instant. Réessayez plus tard."
+  "onlineOther": "Le classement n'a pas accepté pour l'instant. Réessayez plus tard.",
+  "onlineAutoSend": "Envoyer tous les scores automatiquement",
+  "onlineAutoSendHint": "Désactivé : seuls les scores que vous choisissez partent, sur l'écran de résultat ou dans l'Historique. Activé : chaque nouveau score qui compte part tout seul.",
+  "onlineSendThis": "Envoyer au classement en ligne",
+  "keySendOnline": "envoyer au classement",
+  "uploadPending": "En attente pour le classement en ligne : part dès qu'il y a internet",
+  "uploadSent": "Envoyé au classement en ligne",
+  "uploadRefused": "Le classement en ligne n'a pas accepté ce score",
+  "uploadNoAccount": "Pour l'envoyer au classement en ligne, connectez-vous dans Réglages > Classement en ligne et liez ce chanteur",
+  "uploadNotEligible": "Seuls les scores complets, sans saut et hors entraînement, vont au classement en ligne"
 }

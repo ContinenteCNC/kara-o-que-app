@@ -1,9 +1,12 @@
 //! Ranking online: conta ligada a um cantor e fila de envio. A rede e o login ficam no Flutter
-//! (`supabase_flutter`); aqui só o que é do banco local.
+//! (pacote `supabase`, Dart puro); aqui só o que é do banco local.
+//!
+//! Por padrão nada vai sozinho: a pessoa escolhe a sessão ("Enviar ao ranking online", no resultado e no
+//! histórico). Com `online.auto_send` ligado, toda sessão que vale entra na fila ao ser salva.
 
-use super::AppError;
+use super::{AppError, Problem};
 use crate::data::data;
-use koq_store::db::{Account, Upload as State};
+use koq_store::db::{Account, Session, Upload as State};
 use std::path::Path;
 
 /// Liga o cantor à conta em que se entrou. Daqui em diante as notas dele que valem vão para a fila.
@@ -22,6 +25,82 @@ pub fn unlink_singer(singer: i64) -> Result<(), AppError> {
 /// O cantor ligado à conta, se houver.
 pub fn linked_singer(account: String) -> Result<Option<i64>, AppError> {
     Ok(data()?.db.user_of_account(&account)?.map(|u| u.id))
+}
+
+/// Em que pé está uma sessão em relação ao ranking online.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UploadStatus {
+    /// Não vale: incompleta, fora do placar, com pulos, treino, de antes da 0.11 ou sem cantor.
+    NotEligible,
+    /// Valeria, mas o cantor não está ligado a uma conta.
+    NoAccount,
+    /// Pode ser enviada: falta a pessoa escolher.
+    Ready,
+    /// Na fila: sobe quando houver internet.
+    Pending,
+    Sent,
+    /// O servidor recusou, ou a música sumiu ou mudou de notas.
+    Refused,
+}
+
+pub(crate) fn status_of(s: &Session, linked: &[i64]) -> UploadStatus {
+    match s.upload {
+        Some(State::Pending) => UploadStatus::Pending,
+        Some(State::Sent) => UploadStatus::Sent,
+        Some(State::Refused) => UploadStatus::Refused,
+        None if !s.can_upload() || s.user_id.is_none() => UploadStatus::NotEligible,
+        None if s.user_id.is_some_and(|u| linked.contains(&u)) => UploadStatus::Ready,
+        None => UploadStatus::NoAccount,
+    }
+}
+
+/// O estado de uma sessão.
+pub fn upload_status(session: i64) -> Result<UploadStatus, AppError> {
+    let d = data()?;
+    let s =
+        d.db.session(session)?
+            .ok_or(Problem::Storage.with("sessão não encontrada"))?;
+    Ok(status_of(&s, &d.db.linked_users()?))
+}
+
+/// Põe a sessão na fila (a pessoa escolheu enviar). O Flutter chama `flush` logo depois. Se a música
+/// mudou ou não confere com o resumo, a sessão fica como recusada e não vai.
+pub fn send_session(session: i64) -> Result<UploadStatus, AppError> {
+    let s = {
+        let d = data()?;
+        let s =
+            d.db.session(session)?
+                .ok_or(Problem::Storage.with("sessão não encontrada"))?;
+        let status = status_of(&s, &d.db.linked_users()?);
+        if status != UploadStatus::Ready {
+            return Ok(status);
+        }
+        s
+    };
+    // O disco é lido fora da trava.
+    let song = std::fs::read(&s.song_txt)
+        .ok()
+        .and_then(|b| koq_core::ultrastar::Song::parse(&b).ok());
+    let summary = s.summary.as_deref().and_then(koq_store::summary::from_json);
+    let problem = match (&song, &summary) {
+        (None, _) => Some("missing"),
+        (Some(song), _) if s.song_hash.as_deref() != Some(&koq_core::summary::song_hash(song)) => {
+            Some("changed")
+        }
+        (Some(song), Some(summary)) if summary.check(song).is_ok() => None,
+        _ => Some("summary"),
+    };
+    let d = data()?;
+    Ok(match problem {
+        Some(code) => {
+            d.db.set_upload(session, State::Refused, Some(code))?;
+            UploadStatus::Refused
+        }
+        None => {
+            d.db.set_upload(session, State::Pending, None)?;
+            UploadStatus::Pending
+        }
+    })
 }
 
 /// Uma nota esperando envio, pronta para `submit_score`.

@@ -30,6 +30,8 @@ List<Widget> onlineRows(
   BuildContext context, {
   required List<Singer> singers,
   required int? linked,
+  required bool autoSend,
+  required void Function(bool) onAutoSend,
   required VoidCallback changed,
 }) {
   final online = Online.instance;
@@ -108,6 +110,12 @@ List<Widget> onlineRows(
       ],
       value: linked,
       onChanged: link,
+    ),
+    SwitchRow(
+      tr.onlineAutoSend,
+      hint: tr.onlineAutoSendHint,
+      value: autoSend,
+      onChanged: onAutoSend,
     ),
     ActionRow(
       tr.onlineQueue,

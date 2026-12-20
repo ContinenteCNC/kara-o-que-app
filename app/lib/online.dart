@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase/supabase.dart';
 
 import 'src/rust/api/online.dart' as local;
+import 'src/rust/api/online.dart' show UploadStatus;
 
 /// Projeto do ranking no Supabase. O endereço e a chave publicável são públicos por natureza (vão dentro
 /// do app); quem protege os dados são as regras do banco. Um build pode trocar com --dart-define.
@@ -227,6 +228,15 @@ class Online {
       _flushing = false;
       await refreshPending();
     }
+  }
+
+  /// A pessoa escolheu mandar esta sessão: entra na fila e sobe já, se houver internet. Devolve o estado
+  /// depois da tentativa ([UploadStatus.pending] = ficou na fila, sem rede ou com limite de envios).
+  Future<UploadStatus> send(int session) async {
+    final status = await local.sendSession(session: session);
+    if (status != UploadStatus.pending) return status;
+    await flush();
+    return local.uploadStatus(session: session);
   }
 
   /// O melhor de cada pessoa numa música, do servidor.

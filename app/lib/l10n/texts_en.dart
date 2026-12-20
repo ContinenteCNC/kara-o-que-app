@@ -1547,7 +1547,7 @@ class TextsEn extends Texts {
 
   @override
   String get onlineIntro =>
-      'Optional. With an account, the scores of one singer on this computer also go to the online ranking. Only the username is shown there, never the email. Without an account, nothing changes.';
+      'Optional. With an account, you can send the scores of one singer on this computer to the online ranking: picking each one (on the result screen or in History) or all of them automatically. Only the username is shown there, never the email. Without an account, nothing changes.';
 
   @override
   String get onlineSignIn => 'Sign in';
@@ -1574,7 +1574,7 @@ class TextsEn extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Their record-eligible scores go to the online ranking';
+      'Their record-eligible scores can go to the online ranking';
 
   @override
   String get onlineNobody => 'None';
@@ -1654,4 +1654,35 @@ class TextsEn extends Texts {
   @override
   String get onlineOther =>
       'The ranking didn\'t accept it now. Try again later.';
+
+  @override
+  String get onlineAutoSend => 'Send every score automatically';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Off: only the scores you pick go, on the result screen or in History. On: every new record-eligible score goes by itself.';
+
+  @override
+  String get onlineSendThis => 'Send to the online ranking';
+
+  @override
+  String get keySendOnline => 'send to online ranking';
+
+  @override
+  String get uploadPending =>
+      'Queued for the online ranking: it goes when there is internet';
+
+  @override
+  String get uploadSent => 'Sent to the online ranking';
+
+  @override
+  String get uploadRefused => 'The online ranking did not accept this score';
+
+  @override
+  String get uploadNoAccount =>
+      'To send it to the online ranking, sign in under Settings > Online ranking and link this singer';
+
+  @override
+  String get uploadNotEligible =>
+      'Only complete scores, with no skips and not practice, go to the online ranking';
 }

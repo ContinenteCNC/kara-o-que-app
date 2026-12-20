@@ -452,7 +452,7 @@
   "foldOn": "sì",
   "foldOff": "no",
   "catOnline": "Classifica online",
-  "onlineIntro": "Facoltativo. Con un account, i punteggi di un cantante di questo computer vanno anche nella classifica online. Lì compare solo il nome utente, mai l'email. Senza account non cambia nulla.",
+  "onlineIntro": "Facoltativo. Con un account puoi inviare i punteggi di un cantante di questo computer alla classifica online: scegliendo ognuno (nel risultato o nella Cronologia) o tutti automaticamente. Lì appare solo il nome utente, mai l'email. Senza account non cambia nulla.",
   "onlineSignIn": "Accedi",
   "onlineSignInHint": "Ho già un account",
   "onlineSignUp": "Crea account",
@@ -460,7 +460,7 @@
   "onlineAccount": "Account: {name}",
   "onlineSignOut": "Esci",
   "onlineSinger": "Cantante di questo account",
-  "onlineSingerHint": "I suoi punteggi validi per i record vanno nella classifica online",
+  "onlineSingerHint": "I suoi punteggi validi per il record possono andare nella classifica online",
   "onlineNobody": "Nessuno",
   "onlineQueue": "Coda di invio",
   "onlineQueueHint": "{n, plural, =0{Niente in attesa} =1{1 punteggio in attesa} other{{n} punteggi in attesa}}",
@@ -481,5 +481,14 @@
   "onlineEmailTaken": "Esiste già un account con questa email.",
   "onlineBadEmail": "Questa email non sembra valida.",
   "onlineTooMany": "Troppi tentativi. Aspetta qualche minuto.",
-  "onlineOther": "La classifica non l'ha accettato ora. Riprova più tardi."
+  "onlineOther": "La classifica non l'ha accettato ora. Riprova più tardi.",
+  "onlineAutoSend": "Invia tutti i punteggi automaticamente",
+  "onlineAutoSendHint": "Spento: vanno solo i punteggi che scegli, nel risultato o nella Cronologia. Acceso: ogni nuovo punteggio valido parte da solo.",
+  "onlineSendThis": "Invia alla classifica online",
+  "keySendOnline": "invia alla classifica",
+  "uploadPending": "In coda per la classifica online: parte quando c'è internet",
+  "uploadSent": "Inviato alla classifica online",
+  "uploadRefused": "La classifica online non ha accettato questo punteggio",
+  "uploadNoAccount": "Per inviarlo alla classifica online, accedi in Impostazioni > Classifica online e collega questo cantante",
+  "uploadNotEligible": "Nella classifica online vanno solo punteggi completi, senza salti e non di allenamento"
 }

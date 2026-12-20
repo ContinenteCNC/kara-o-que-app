@@ -8,6 +8,9 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+// These functions are ignored because they are not marked as `pub`: `status_of`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `eq`, `fmt`
+
 /// Liga o cantor à conta em que se entrou. Daqui em diante as notas dele que valem vão para a fila.
 Future<void> linkSinger({
   required PlatformInt64 singer,
@@ -25,6 +28,15 @@ Future<void> unlinkSinger({required PlatformInt64 singer}) =>
 /// O cantor ligado à conta, se houver.
 Future<PlatformInt64?> linkedSinger({required String account}) =>
     RustLib.instance.api.crateApiOnlineLinkedSinger(account: account);
+
+/// O estado de uma sessão.
+Future<UploadStatus> uploadStatus({required PlatformInt64 session}) =>
+    RustLib.instance.api.crateApiOnlineUploadStatus(session: session);
+
+/// Põe a sessão na fila (a pessoa escolheu enviar). O Flutter chama `flush` logo depois. Se a música
+/// mudou ou não confere com o resumo, a sessão fica como recusada e não vai.
+Future<UploadStatus> sendSession({required PlatformInt64 session}) =>
+    RustLib.instance.api.crateApiOnlineSendSession(session: session);
 
 /// A fila da conta, da mais antiga para a mais nova. Se a música sumiu ou mudou de notas, a sessão sai
 /// da fila como recusada ("missing" ou "changed").
@@ -110,4 +122,23 @@ class Upload {
           artist == other.artist &&
           title == other.title &&
           program == other.program;
+}
+
+/// Em que pé está uma sessão em relação ao ranking online.
+enum UploadStatus {
+  /// Não vale: incompleta, fora do placar, com pulos, treino, de antes da 0.11 ou sem cantor.
+  notEligible,
+
+  /// Valeria, mas o cantor não está ligado a uma conta.
+  noAccount,
+
+  /// Pode ser enviada: falta a pessoa escolher.
+  ready,
+
+  /// Na fila: sobe quando houver internet.
+  pending,
+  sent,
+
+  /// O servidor recusou, ou a música sumiu ou mudou de notas.
+  refused,
 }

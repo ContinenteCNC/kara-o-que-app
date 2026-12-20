@@ -452,7 +452,7 @@
   "foldOn": "on",
   "foldOff": "off",
   "catOnline": "Online ranking",
-  "onlineIntro": "Optional. With an account, the scores of one singer on this computer also go to the online ranking. Only the username is shown there, never the email. Without an account, nothing changes.",
+  "onlineIntro": "Optional. With an account, you can send the scores of one singer on this computer to the online ranking: picking each one (on the result screen or in History) or all of them automatically. Only the username is shown there, never the email. Without an account, nothing changes.",
   "onlineSignIn": "Sign in",
   "onlineSignInHint": "I already have an account",
   "onlineSignUp": "Create account",
@@ -460,7 +460,7 @@
   "onlineAccount": "Account: {name}",
   "onlineSignOut": "Sign out",
   "onlineSinger": "Singer for this account",
-  "onlineSingerHint": "Their record-eligible scores go to the online ranking",
+  "onlineSingerHint": "Their record-eligible scores can go to the online ranking",
   "onlineNobody": "None",
   "onlineQueue": "Upload queue",
   "onlineQueueHint": "{n, plural, =0{Nothing waiting} =1{1 score waiting to upload} other{{n} scores waiting to upload}}",
@@ -481,5 +481,14 @@
   "onlineEmailTaken": "An account with that email already exists.",
   "onlineBadEmail": "That email doesn't look valid.",
   "onlineTooMany": "Too many attempts. Wait a few minutes.",
-  "onlineOther": "The ranking didn't accept it now. Try again later."
+  "onlineOther": "The ranking didn't accept it now. Try again later.",
+  "onlineAutoSend": "Send every score automatically",
+  "onlineAutoSendHint": "Off: only the scores you pick go, on the result screen or in History. On: every new record-eligible score goes by itself.",
+  "onlineSendThis": "Send to the online ranking",
+  "keySendOnline": "send to online ranking",
+  "uploadPending": "Queued for the online ranking: it goes when there is internet",
+  "uploadSent": "Sent to the online ranking",
+  "uploadRefused": "The online ranking did not accept this score",
+  "uploadNoAccount": "To send it to the online ranking, sign in under Settings > Online ranking and link this singer",
+  "uploadNotEligible": "Only complete scores, with no skips and not practice, go to the online ranking"
 }

@@ -31,7 +31,7 @@ use crate::api::recordings::*;
 use crate::api::settings::*;
 use crate::api::stage::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
 use flutter_rust_bridge::{Handler, IntoIntoDart};
 
 // Section: boilerplate
@@ -42,7 +42,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -699404050;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -777066249;
 
 // Section: executor
 
@@ -3034,6 +3034,39 @@ fn wire__crate__api__online__saved_login_impl(
         },
     )
 }
+fn wire__crate__api__online__send_session_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "send_session",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_session = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::online::send_session(api_session)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__prepare__separation_models_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -3491,6 +3524,39 @@ fn wire__crate__api__online__upload_sent_impl(
             move |context| {
                 transform_result_sse::<_, crate::api::AppError>((move || {
                     let output_ok = crate::api::online::upload_sent(api_session, api_remote)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__online__upload_status_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "upload_status",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_session = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::online::upload_status(api_session)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -4463,6 +4529,20 @@ impl SseDecode for crate::api::recordings::Room {
     }
 }
 
+impl SseDecode for crate::api::stage::Saved {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_removed = <u32>::sse_decode(deserializer);
+        let mut var_session = <Option<i64>>::sse_decode(deserializer);
+        let mut var_upload = <crate::api::online::UploadStatus>::sse_decode(deserializer);
+        return crate::api::stage::Saved {
+            removed: var_removed,
+            session: var_session,
+            upload: var_upload,
+        };
+    }
+}
+
 impl SseDecode for crate::api::prepare::SeparationModel {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -4480,6 +4560,8 @@ impl SseDecode for crate::api::prepare::SeparationModel {
 impl SseDecode for crate::api::scores::SessionCard {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <i64>::sse_decode(deserializer);
+        let mut var_upload = <crate::api::online::UploadStatus>::sse_decode(deserializer);
         let mut var_singer = <Option<String>>::sse_decode(deserializer);
         let mut var_artist = <String>::sse_decode(deserializer);
         let mut var_title = <String>::sse_decode(deserializer);
@@ -4493,6 +4575,8 @@ impl SseDecode for crate::api::scores::SessionCard {
         let mut var_recording = <Option<String>>::sse_decode(deserializer);
         let mut var_recordingDeleted = <bool>::sse_decode(deserializer);
         return crate::api::scores::SessionCard {
+            id: var_id,
+            upload: var_upload,
             singer: var_singer,
             artist: var_artist,
             title: var_title,
@@ -4531,6 +4615,7 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_monitor = <bool>::sse_decode(deserializer);
         let mut var_monitorDb = <f64>::sse_decode(deserializer);
         let mut var_greenHits = <bool>::sse_decode(deserializer);
+        let mut var_autoUpload = <bool>::sse_decode(deserializer);
         let mut var_curveGap = <f64>::sse_decode(deserializer);
         let mut var_microphone = <Option<String>>::sse_decode(deserializer);
         let mut var_output = <Option<String>>::sse_decode(deserializer);
@@ -4561,6 +4646,7 @@ impl SseDecode for crate::api::settings::SettingsView {
             monitor: var_monitor,
             monitor_db: var_monitorDb,
             green_hits: var_greenHits,
+            auto_upload: var_autoUpload,
             curve_gap: var_curveGap,
             microphone: var_microphone,
             output: var_output,
@@ -4768,6 +4854,7 @@ impl SseDecode for crate::api::settings::Toggle {
             5 => crate::api::settings::Toggle::ShowNeedle,
             6 => crate::api::settings::Toggle::Monitor,
             7 => crate::api::settings::Toggle::GreenHits,
+            8 => crate::api::settings::Toggle::AutoUpload,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -4833,6 +4920,22 @@ impl SseDecode for crate::api::online::Upload {
             artist: var_artist,
             title: var_title,
             program: var_program,
+        };
+    }
+}
+
+impl SseDecode for crate::api::online::UploadStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::online::UploadStatus::NotEligible,
+            1 => crate::api::online::UploadStatus::NoAccount,
+            2 => crate::api::online::UploadStatus::Ready,
+            3 => crate::api::online::UploadStatus::Pending,
+            4 => crate::api::online::UploadStatus::Sent,
+            5 => crate::api::online::UploadStatus::Refused,
+            _ => unreachable!("Invalid variant for UploadStatus: {}", inner),
         };
     }
 }
@@ -4947,21 +5050,23 @@ fn pde_ffi_dispatcher_primary_impl(
             data_len,
         ),
         72 => wire__crate__api__online__saved_login_impl(port, ptr, rust_vec_len, data_len),
-        73 => wire__crate__api__prepare__separation_models_impl(port, ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
-        75 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
-        76 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
-        78 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
-        79 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__online__song_hash_impl(port, ptr, rust_vec_len, data_len),
-        81 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
-        82 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
-        84 => wire__crate__api__online__unlink_singer_impl(port, ptr, rust_vec_len, data_len),
-        85 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
-        86 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
-        87 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
-        88 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
+        73 => wire__crate__api__online__send_session_impl(port, ptr, rust_vec_len, data_len),
+        74 => wire__crate__api__prepare__separation_models_impl(port, ptr, rust_vec_len, data_len),
+        75 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
+        76 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
+        77 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
+        78 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
+        79 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
+        80 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
+        81 => wire__crate__api__online__song_hash_impl(port, ptr, rust_vec_len, data_len),
+        82 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
+        83 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
+        85 => wire__crate__api__online__unlink_singer_impl(port, ptr, rust_vec_len, data_len),
+        86 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
+        87 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__online__upload_status_impl(port, ptr, rust_vec_len, data_len),
+        89 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
+        90 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -4998,7 +5103,7 @@ fn pde_ffi_dispatcher_sync_impl(
         50 => wire__crate__api__library__fold_impl(ptr, rust_vec_len, data_len),
         65 => wire__crate__api__prepare__prep_status_impl(ptr, rust_vec_len, data_len),
         69 => wire__crate__api__recordings__reveal_file_impl(ptr, rust_vec_len, data_len),
-        83 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -5641,6 +5746,23 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::recordings::Room>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::stage::Saved {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.removed.into_into_dart().into_dart(),
+            self.session.into_into_dart().into_dart(),
+            self.upload.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::stage::Saved {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::stage::Saved> for crate::api::stage::Saved {
+    fn into_into_dart(self) -> crate::api::stage::Saved {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::prepare::SeparationModel {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -5666,6 +5788,8 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::prepare::SeparationModel>
 impl flutter_rust_bridge::IntoDart for crate::api::scores::SessionCard {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
+            self.id.into_into_dart().into_dart(),
+            self.upload.into_into_dart().into_dart(),
             self.singer.into_into_dart().into_dart(),
             self.artist.into_into_dart().into_dart(),
             self.title.into_into_dart().into_dart(),
@@ -5716,6 +5840,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.monitor.into_into_dart().into_dart(),
             self.monitor_db.into_into_dart().into_dart(),
             self.green_hits.into_into_dart().into_dart(),
+            self.auto_upload.into_into_dart().into_dart(),
             self.curve_gap.into_into_dart().into_dart(),
             self.microphone.into_into_dart().into_dart(),
             self.output.into_into_dart().into_dart(),
@@ -5929,6 +6054,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
             Self::ShowNeedle => 5.into_dart(),
             Self::Monitor => 6.into_dart(),
             Self::GreenHits => 7.into_dart(),
+            Self::AutoUpload => 8.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -5979,6 +6105,31 @@ impl flutter_rust_bridge::IntoDart for crate::api::online::Upload {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::online::Upload {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::online::Upload> for crate::api::online::Upload {
     fn into_into_dart(self) -> crate::api::online::Upload {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::online::UploadStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::NotEligible => 0.into_dart(),
+            Self::NoAccount => 1.into_dart(),
+            Self::Ready => 2.into_dart(),
+            Self::Pending => 3.into_dart(),
+            Self::Sent => 4.into_dart(),
+            Self::Refused => 5.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::online::UploadStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::online::UploadStatus>
+    for crate::api::online::UploadStatus
+{
+    fn into_into_dart(self) -> crate::api::online::UploadStatus {
         self
     }
 }
@@ -6735,6 +6886,15 @@ impl SseEncode for crate::api::recordings::Room {
     }
 }
 
+impl SseEncode for crate::api::stage::Saved {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.removed, serializer);
+        <Option<i64>>::sse_encode(self.session, serializer);
+        <crate::api::online::UploadStatus>::sse_encode(self.upload, serializer);
+    }
+}
+
 impl SseEncode for crate::api::prepare::SeparationModel {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -6747,6 +6907,8 @@ impl SseEncode for crate::api::prepare::SeparationModel {
 impl SseEncode for crate::api::scores::SessionCard {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.id, serializer);
+        <crate::api::online::UploadStatus>::sse_encode(self.upload, serializer);
         <Option<String>>::sse_encode(self.singer, serializer);
         <String>::sse_encode(self.artist, serializer);
         <String>::sse_encode(self.title, serializer);
@@ -6784,6 +6946,7 @@ impl SseEncode for crate::api::settings::SettingsView {
         <bool>::sse_encode(self.monitor, serializer);
         <f64>::sse_encode(self.monitor_db, serializer);
         <bool>::sse_encode(self.green_hits, serializer);
+        <bool>::sse_encode(self.auto_upload, serializer);
         <f64>::sse_encode(self.curve_gap, serializer);
         <Option<String>>::sse_encode(self.microphone, serializer);
         <Option<String>>::sse_encode(self.output, serializer);
@@ -6931,6 +7094,7 @@ impl SseEncode for crate::api::settings::Toggle {
                 crate::api::settings::Toggle::ShowNeedle => 5,
                 crate::api::settings::Toggle::Monitor => 6,
                 crate::api::settings::Toggle::GreenHits => 7,
+                crate::api::settings::Toggle::AutoUpload => 8,
                 _ => {
                     unimplemented!("");
                 }
@@ -6989,6 +7153,26 @@ impl SseEncode for crate::api::online::Upload {
     }
 }
 
+impl SseEncode for crate::api::online::UploadStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::online::UploadStatus::NotEligible => 0,
+                crate::api::online::UploadStatus::NoAccount => 1,
+                crate::api::online::UploadStatus::Ready => 2,
+                crate::api::online::UploadStatus::Pending => 3,
+                crate::api::online::UploadStatus::Sent => 4,
+                crate::api::online::UploadStatus::Refused => 5,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for usize {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -7028,7 +7212,7 @@ mod io {
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
     };
-    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
     // Section: boilerplate
@@ -7097,7 +7281,7 @@ mod web {
     };
     use flutter_rust_bridge::for_generated::wasm_bindgen;
     use flutter_rust_bridge::for_generated::wasm_bindgen::prelude::*;
-    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
     // Section: boilerplate

@@ -465,6 +465,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context,
       singers: _singers,
       linked: _linked,
+      autoSend: s.autoUpload,
+      onAutoSend: (on) => _switch(Toggle.autoUpload, on),
       changed: _load,
     ),
     _Category.singers => [

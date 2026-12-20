@@ -4,10 +4,12 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
+import 'package:kara_o_que/online.dart';
 import 'package:kara_o_que/screens/settings.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
+import 'package:kara_o_que/src/rust/api/online.dart';
 import 'package:kara_o_que/src/rust/api/prepare.dart';
 import 'package:kara_o_que/src/rust/api/recordings.dart';
 import 'package:kara_o_que/src/rust/api/scores.dart';
@@ -138,11 +140,29 @@ class _Rust extends Fake implements RustLibApi {
       asked.add('tela cheia $on_');
 
   @override
+  Future<UploadStatus> crateApiOnlineSendSession({required int session}) async {
+    asked.add('envia $session');
+    return UploadStatus.pending;
+  }
+
+  @override
+  Future<int?> crateApiOnlineLinkedSinger({required String account}) async => 1;
+
+  @override
+  Future<int> crateApiOnlinePendingCount({required String account}) async => 0;
+
+  @override
+  Future<UploadStatus> crateApiOnlineUploadStatus({
+    required int session,
+  }) async => UploadStatus.pending;
+
+  @override
   Future<SettingsView> crateApiSettingsSettings() async => const SettingsView(
     gateDb: -50,
     threshold: .15,
     delayMs: 67,
     calibratedAt: '2026-12-17T21:30:00',
+    autoUpload: false,
     maxMb: 2000,
     singMusic: 1,
     singVocal: 0,
@@ -233,8 +253,8 @@ class _Rust extends Fake implements RustLibApi {
 
   @override
   Future<List<SessionCard>> crateApiScoresListSessions() async => [
-    _session('Ana', 8940, recording: '1.json'),
-    _session(null, 2100, completed: false),
+    _session('Ana', 8940, recording: '1.json', upload: UploadStatus.ready),
+    _session(null, 2100, id: 2, completed: false),
   ];
 
   @override
@@ -302,9 +322,13 @@ RecordingCard _recording(
 SessionCard _session(
   String? singer,
   int points, {
+  int id = 1,
   String? recording,
   bool completed = true,
+  UploadStatus upload = UploadStatus.notEligible,
 }) => SessionCard(
+  id: id,
+  upload: upload,
   singer: singer,
   artist: 'Banda Aurora',
   title: 'Luz de Neon',
@@ -580,10 +604,14 @@ class _Stage extends Fake implements Stage {
   @override
   void setVolumes({required double music, required double vocal}) =>
       done.add('volumes $music $vocal');
+
+  /// Como a sessão fica no ranking online ao salvar.
+  UploadStatus saveUpload = UploadStatus.notEligible;
+
   @override
-  Future<int> save({required bool ranked}) async {
+  Future<Saved> save({required bool ranked}) async {
     done.add('save $ranked');
-    return 0;
+    return Saved(removed: 0, session: 7, upload: saveUpload);
   }
 
   @override
@@ -902,7 +930,36 @@ void main() {
     expect(rust.asked, ['ouve 1.json']);
     await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Incompleta'), findsOneWidget);
+    // A sessão da Ana pode ir ao ranking online: O envia (a primeira linha está escolhida).
+    expect(find.byIcon(Icons.cloud_upload_outlined), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(rust.asked.last, 'envia 1');
+    expect(
+      find.text('Na fila do ranking online: vai quando houver internet'),
+      findsOneWidget,
+    );
     await key(tester, LogicalKeyboardKey.tab);
+  });
+
+  testWidgets('enviar a nota ao ranking online pelo resultado', (tester) async {
+    rust.stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('Enviar ao ranking online'), findsNothing);
+    await key(tester, LogicalKeyboardKey.keyS);
+    expect(find.text('Enviar ao ranking online'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(rust.asked.last, 'envia 7');
+    expect(find.text('Enviar ao ranking online'), findsNothing);
+    expect(
+      find.text('Na fila do ranking online: vai quando houver internet'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('ranking online sem conta: tudo opcional', (tester) async {
@@ -920,6 +977,21 @@ void main() {
     await tester.tap(find.text('Cancelar'));
     await tester.pumpAndSettle();
     expect(find.text('Senha'), findsNothing);
+  });
+
+  testWidgets('com conta: enviar sozinho começa desligado', (tester) async {
+    Online.instance.account.value = const OnlineAccount('u-1', 'bia', 'b@x.y');
+    addTearDown(() => Online.instance.account.value = null);
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text('Conta: bia'), findsOneWidget);
+    expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'autoUpload true');
   });
 
   testWidgets('configurações só com o teclado', (tester) async {

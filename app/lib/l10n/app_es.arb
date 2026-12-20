@@ -452,7 +452,7 @@
   "foldOn": "sí",
   "foldOff": "no",
   "catOnline": "Ranking en línea",
-  "onlineIntro": "Opcional. Con una cuenta, las puntuaciones de un cantante de este ordenador también van al ranking en internet. Allí solo aparece el nombre de usuario, nunca el correo. Sin cuenta, todo sigue igual.",
+  "onlineIntro": "Opcional. Con una cuenta, puedes enviar las notas de un cantante de este ordenador al ranking de internet: eligiendo cada una (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email. Sin cuenta, todo sigue igual.",
   "onlineSignIn": "Entrar",
   "onlineSignInHint": "Ya tengo una cuenta",
   "onlineSignUp": "Crear cuenta",
@@ -460,7 +460,7 @@
   "onlineAccount": "Cuenta: {name}",
   "onlineSignOut": "Salir",
   "onlineSinger": "Cantante de esta cuenta",
-  "onlineSingerHint": "Sus puntuaciones válidas para récord van al ranking en línea",
+  "onlineSingerHint": "Sus notas que valen récord pueden ir al ranking en línea",
   "onlineNobody": "Ninguno",
   "onlineQueue": "Cola de envío",
   "onlineQueueHint": "{n, plural, =0{Nada en espera} =1{1 puntuación en espera} other{{n} puntuaciones en espera}}",
@@ -481,5 +481,14 @@
   "onlineEmailTaken": "Ya existe una cuenta con ese correo.",
   "onlineBadEmail": "Ese correo no parece válido.",
   "onlineTooMany": "Demasiados intentos. Espera unos minutos.",
-  "onlineOther": "El ranking no lo aceptó ahora. Inténtalo más tarde."
+  "onlineOther": "El ranking no lo aceptó ahora. Inténtalo más tarde.",
+  "onlineAutoSend": "Enviar todas las notas solas",
+  "onlineAutoSendHint": "Apagado: solo van las notas que elijas, en el resultado o en el Historial. Encendido: toda nota nueva que vale récord va sola.",
+  "onlineSendThis": "Enviar al ranking en línea",
+  "keySendOnline": "enviar al ranking en línea",
+  "uploadPending": "En la cola del ranking en línea: se envía cuando haya internet",
+  "uploadSent": "Enviada al ranking en línea",
+  "uploadRefused": "El ranking en línea no aceptó esta nota",
+  "uploadNoAccount": "Para enviarla al ranking en línea, entra en una cuenta en Ajustes > Ranking en línea y vincula a este cantante",
+  "uploadNotEligible": "Solo van al ranking en línea notas completas, sin saltos y que no son práctica"
 }

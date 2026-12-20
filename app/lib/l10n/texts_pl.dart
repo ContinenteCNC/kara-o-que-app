@@ -1552,7 +1552,7 @@ class TextsPl extends Texts {
 
   @override
   String get onlineIntro =>
-      'Opcjonalne. Z kontem wyniki jednej osoby śpiewającej na tym komputerze trafiają też do rankingu online. Widać tam tylko nazwę użytkownika, nigdy e-mail. Bez konta nic się nie zmienia.';
+      'Opcjonalnie. Z kontem możesz wysyłać wyniki jednego śpiewaka z tego komputera do rankingu online: wybierając każdy (na ekranie wyniku lub w Historii) albo wszystkie automatycznie. Widać tam tylko nazwę użytkownika, nigdy e-mail. Bez konta nic się nie zmienia.';
 
   @override
   String get onlineSignIn => 'Zaloguj';
@@ -1579,7 +1579,7 @@ class TextsPl extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Jej wyniki liczone do rekordów trafiają do rankingu online';
+      'Jego wyniki liczące się do rekordu mogą trafić do rankingu online';
 
   @override
   String get onlineNobody => 'Nikt';
@@ -1659,4 +1659,35 @@ class TextsPl extends Texts {
 
   @override
   String get onlineOther => 'Ranking teraz tego nie przyjął. Spróbuj później.';
+
+  @override
+  String get onlineAutoSend => 'Wysyłaj wszystkie wyniki automatycznie';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Wyłączone: idą tylko wybrane wyniki, na ekranie wyniku lub w Historii. Włączone: każdy nowy wynik liczący się do rekordu idzie sam.';
+
+  @override
+  String get onlineSendThis => 'Wyślij do rankingu online';
+
+  @override
+  String get keySendOnline => 'wyślij do rankingu';
+
+  @override
+  String get uploadPending =>
+      'W kolejce do rankingu online: pójdzie, gdy będzie internet';
+
+  @override
+  String get uploadSent => 'Wysłano do rankingu online';
+
+  @override
+  String get uploadRefused => 'Ranking online nie przyjął tego wyniku';
+
+  @override
+  String get uploadNoAccount =>
+      'Aby wysłać do rankingu online, zaloguj się w Ustawienia > Ranking online i połącz tego śpiewaka';
+
+  @override
+  String get uploadNotEligible =>
+      'Do rankingu online trafiają tylko pełne wyniki, bez przeskoków i nie z ćwiczeń';
 }

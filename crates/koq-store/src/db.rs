@@ -172,6 +172,19 @@ impl Session {
         self.calc == CALC && self.coverage.is_some_and(|c| c < PRACTICE_COVERAGE)
     }
 
+    /// Pode ir para o ranking online: a conta de hoje, completa, no placar, sem pulos, não é treino e tem o
+    /// resumo que o servidor confere. Falta ainda o cantor ter conta e a música não ter mudado.
+    pub fn can_upload(&self) -> bool {
+        self.calc == CALC
+            && self.score.is_some()
+            && self.completed
+            && self.ranked
+            && self.seeks == 0
+            && self.coverage.is_some_and(|c| c >= PRACTICE_COVERAGE)
+            && self.song_hash.is_some()
+            && self.summary.is_some()
+    }
+
     fn read(r: &Row) -> rusqlite::Result<Self> {
         Ok(Self {
             id: r.get("id")?,
@@ -376,6 +389,28 @@ impl Db {
              WHERE s.upload = 'pending' AND u.account = ?1 ORDER BY s.started_at, s.id",
         )?;
         let rows = q.query_map([account], Session::read)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Uma sessão pelo número.
+    pub fn session(&self, id: i64) -> Result<Option<Session>> {
+        Ok(self
+            .sql
+            .query_row(
+                "SELECT s.*, u.name AS user_name FROM sessions s LEFT JOIN users u ON u.id = s.user_id \
+                 WHERE s.id = ?1",
+                [id],
+                Session::read,
+            )
+            .optional()?)
+    }
+
+    /// Cantores ligados a uma conta do ranking online.
+    pub fn linked_users(&self) -> Result<Vec<i64>> {
+        let mut q = self
+            .sql
+            .prepare("SELECT id FROM users WHERE account IS NOT NULL")?;
+        let rows = q.query_map([], |r| r.get(0))?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
@@ -634,6 +669,37 @@ mod tests {
     }
 
     #[test]
+    fn only_full_honest_sessions_can_go_online() {
+        let user = User {
+            id: 1,
+            name: "A".into(),
+            active: true,
+        };
+        let good = Session {
+            calc: CALC,
+            song_hash: Some("h".into()),
+            summary: Some("{}".into()),
+            ..session(&user, "x/T.txt", "2026-12-01T10:00:00", 5000)
+        };
+        assert!(good.can_upload());
+        let changes: [fn(&mut Session); 8] = [
+            |s| s.calc = 1,
+            |s| s.score = None,
+            |s| s.completed = false,
+            |s| s.ranked = false,
+            |s| s.seeks = 1,
+            |s| s.coverage = Some(0.79),
+            |s| s.song_hash = None,
+            |s| s.summary = None,
+        ];
+        for change in changes {
+            let mut s = good.clone();
+            change(&mut s);
+            assert!(!s.can_upload());
+        }
+    }
+
+    #[test]
     fn singers_come_and_go() {
         let db = db();
         assert!(matches!(db.add_user("  "), Err(StoreError::EmptyName)));
@@ -773,8 +839,15 @@ mod tests {
         assert_eq!(db.account(Some(a.id)).unwrap(), None);
         assert_eq!(db.user_of_account("u-1").unwrap().unwrap().id, b.id);
         assert!(ids(&db).is_empty());
+        assert_eq!(db.linked_users().unwrap(), [b.id]);
+        assert_eq!(
+            db.session(first).unwrap().unwrap().upload,
+            Some(Upload::Sent)
+        );
+        assert!(db.session(999).unwrap().is_none());
         db.link_account(b.id, None).unwrap();
         assert_eq!(db.user_of_account("u-1").unwrap(), None);
+        assert!(db.linked_users().unwrap().is_empty());
         assert!(matches!(
             db.link_account(99, None),
             Err(StoreError::NotFound)

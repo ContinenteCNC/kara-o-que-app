@@ -1562,7 +1562,7 @@ class TextsDe extends Texts {
 
   @override
   String get onlineIntro =>
-      'Optional. Mit einem Konto gehen die Punkte eines Sängers dieses Computers auch in die Online-Rangliste. Dort steht nur der Benutzername, nie die E-Mail. Ohne Konto bleibt alles wie bisher.';
+      'Optional. Mit einem Konto kannst du die Punkte einer Sängerin oder eines Sängers dieses Computers an die Online-Rangliste senden: jede einzeln (im Ergebnis oder im Verlauf) oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Ohne Konto ändert sich nichts.';
 
   @override
   String get onlineSignIn => 'Anmelden';
@@ -1590,7 +1590,7 @@ class TextsDe extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Seine rekordfähigen Punkte gehen in die Online-Rangliste';
+      'Die rekordfähigen Punkte können in die Online-Rangliste';
 
   @override
   String get onlineNobody => 'Keiner';
@@ -1671,4 +1671,36 @@ class TextsDe extends Texts {
   @override
   String get onlineOther =>
       'Die Rangliste hat es gerade nicht angenommen. Später erneut versuchen.';
+
+  @override
+  String get onlineAutoSend => 'Alle Punkte automatisch senden';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Aus: Nur die Punkte, die du auswählst, im Ergebnis oder im Verlauf. An: Jedes neue rekordfähige Ergebnis geht von selbst.';
+
+  @override
+  String get onlineSendThis => 'An die Online-Rangliste senden';
+
+  @override
+  String get keySendOnline => 'an Online-Rangliste';
+
+  @override
+  String get uploadPending =>
+      'Wartet auf die Online-Rangliste: wird gesendet, sobald Internet da ist';
+
+  @override
+  String get uploadSent => 'An die Online-Rangliste gesendet';
+
+  @override
+  String get uploadRefused =>
+      'Die Online-Rangliste hat dieses Ergebnis nicht angenommen';
+
+  @override
+  String get uploadNoAccount =>
+      'Zum Senden an die Online-Rangliste unter Einstellungen > Online-Rangliste anmelden und diese Person verknüpfen';
+
+  @override
+  String get uploadNotEligible =>
+      'In die Online-Rangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung';
 }

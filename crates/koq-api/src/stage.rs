@@ -1,9 +1,11 @@
 //! O canto: uma thread é dona do áudio, da gravação e da análise; a interface pede retratos.
 
+use crate::api::online::{self, UploadStatus};
 use crate::api::recordings::voice_settings;
 use crate::api::settings::{Number, Toggle, curve_gap};
 use crate::api::stage::{
-    AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, SongView,
+    AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, Saved,
+    SongView,
 };
 use crate::api::{AppError, Problem};
 use crate::data::{DELAY_MS, data, lock};
@@ -77,7 +79,7 @@ enum Order {
     },
     Save {
         ranked: bool,
-        reply: Sender<Result<u32, AppError>>,
+        reply: Sender<Result<Saved, AppError>>,
     },
     /// Reabre os mesmos dispositivos depois que um deles foi desligado.
     Reconnect {
@@ -353,11 +355,11 @@ impl Running {
         Ok(())
     }
 
-    pub fn save(&self, ranked: bool) -> Result<u32, AppError> {
+    pub fn save(&self, ranked: bool) -> Result<Saved, AppError> {
         if lock(&self.opened.voice_in).is_some() {
             // Teste com a voz de um arquivo: nada vai para o histórico nem para o placar.
             self.discard();
-            return Ok(0);
+            return Ok(Saved::nothing());
         }
         let (reply, answer) = channel();
         self.send(Order::Save { ranked, reply });
@@ -1131,9 +1133,9 @@ impl Thread {
     }
 
     /// Guarda a sessão e a gravação. Se a gravação falhar, o WAV bruto fica na pasta dela.
-    fn save(&mut self, ranked: bool) -> Result<u32, AppError> {
+    fn save(&mut self, ranked: bool) -> Result<Saved, AppError> {
         let Some(take) = self.take.take() else {
-            return Ok(0);
+            return Ok(Saved::nothing());
         };
         let o = &*self.opened;
         let tone = o.tone.load(Relaxed);
@@ -1144,7 +1146,7 @@ impl Thread {
             (v.live.scorer.score(), o.completed(&v), v.seeks, summary)
         };
         if score.coverage <= 0.0 && take.recorder.is_none() {
-            return Ok(0);
+            return Ok(Saved::nothing());
         }
         let round = |v: f64| (v * 10_000.0).round() / 10_000.0;
         let mut session = Session {
@@ -1156,6 +1158,7 @@ impl Thread {
             score: Some(i64::from(score.points)),
             precision: Some(round(score.precision)),
             coverage: Some(round(score.coverage)),
+            calc: CALC,
             completed,
             ranked,
             seeks: i64::from(jumps),
@@ -1174,14 +1177,22 @@ impl Thread {
         }
         // A nota é guardada mesmo que a gravação falhe.
         let d = data()?;
-        // Vai para o ranking online se o cantor tem conta e a sessão vale recorde.
-        let counts = completed && ranked && jumps == 0 && summary.coverage >= PRACTICE_COVERAGE;
-        if counts && summary.check(&o.song).is_ok() && d.db.account(o.singer)?.is_some() {
+        let linked = d.db.linked_users()?;
+        // Vale para o ranking online e o resumo confere: vai sozinha só com o envio automático ligado;
+        // senão espera a pessoa escolher ("Enviar ao ranking online").
+        let ready = online::status_of(&session, &linked) == UploadStatus::Ready;
+        if ready && summary.check(&o.song).is_ok() && Toggle::AutoUpload.read(&d.config) {
             session.upload = Some(Upload::Pending);
         }
-        d.db.add_session(&session)?;
+        let id = d.db.add_session(&session)?;
         d.db.set_last_user(o.singer)?;
-        result
+        session.id = id;
+        let upload = online::status_of(&session, &linked);
+        result.map(|removed| Saved {
+            removed,
+            session: Some(id),
+            upload,
+        })
     }
 
     /// Anota a gravação na sessão e devolve quantas antigas saíram.

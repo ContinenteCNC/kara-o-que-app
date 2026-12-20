@@ -182,6 +182,7 @@ class SettingsView {
   final bool monitor;
   final double monitorDb;
   final bool greenHits;
+  final bool autoUpload;
   final double curveGap;
   final String? microphone;
   final String? output;
@@ -217,6 +218,7 @@ class SettingsView {
     required this.monitor,
     required this.monitorDb,
     required this.greenHits,
+    required this.autoUpload,
     required this.curveGap,
     this.microphone,
     this.output,
@@ -250,6 +252,7 @@ class SettingsView {
       monitor.hashCode ^
       monitorDb.hashCode ^
       greenHits.hashCode ^
+      autoUpload.hashCode ^
       curveGap.hashCode ^
       microphone.hashCode ^
       output.hashCode ^
@@ -285,6 +288,7 @@ class SettingsView {
           monitor == other.monitor &&
           monitorDb == other.monitorDb &&
           greenHits == other.greenHits &&
+          autoUpload == other.autoUpload &&
           curveGap == other.curveGap &&
           microphone == other.microphone &&
           output == other.output &&
@@ -344,4 +348,7 @@ enum Toggle {
 
   /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
   greenHits,
+
+  /// Toda sessão que vale vai sozinha para o ranking online (padrão: só as escolhidas).
+  autoUpload,
 }

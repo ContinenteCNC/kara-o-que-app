@@ -1559,7 +1559,7 @@ class TextsFr extends Texts {
 
   @override
   String get onlineIntro =>
-      'Facultatif. Avec un compte, les scores d\'un chanteur de cet ordinateur vont aussi au classement en ligne. Seul le nom d\'utilisateur y apparaît, jamais l\'e-mail. Sans compte, rien ne change.';
+      'Facultatif. Avec un compte, vous pouvez envoyer les scores d\'un chanteur de cet ordinateur au classement en ligne : en choisissant chacun (sur l\'écran de résultat ou dans l\'Historique) ou tous automatiquement. Seul le nom d\'utilisateur y apparaît, jamais l\'e-mail. Sans compte, rien ne change.';
 
   @override
   String get onlineSignIn => 'Se connecter';
@@ -1587,7 +1587,7 @@ class TextsFr extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Ses scores valables pour les records vont au classement en ligne';
+      'Ses scores qui comptent pour le record peuvent aller au classement en ligne';
 
   @override
   String get onlineNobody => 'Aucun';
@@ -1668,4 +1668,36 @@ class TextsFr extends Texts {
   @override
   String get onlineOther =>
       'Le classement n\'a pas accepté pour l\'instant. Réessayez plus tard.';
+
+  @override
+  String get onlineAutoSend => 'Envoyer tous les scores automatiquement';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Désactivé : seuls les scores que vous choisissez partent, sur l\'écran de résultat ou dans l\'Historique. Activé : chaque nouveau score qui compte part tout seul.';
+
+  @override
+  String get onlineSendThis => 'Envoyer au classement en ligne';
+
+  @override
+  String get keySendOnline => 'envoyer au classement';
+
+  @override
+  String get uploadPending =>
+      'En attente pour le classement en ligne : part dès qu\'il y a internet';
+
+  @override
+  String get uploadSent => 'Envoyé au classement en ligne';
+
+  @override
+  String get uploadRefused =>
+      'Le classement en ligne n\'a pas accepté ce score';
+
+  @override
+  String get uploadNoAccount =>
+      'Pour l\'envoyer au classement en ligne, connectez-vous dans Réglages > Classement en ligne et liez ce chanteur';
+
+  @override
+  String get uploadNotEligible =>
+      'Seuls les scores complets, sans saut et hors entraînement, vont au classement en ligne';
 }

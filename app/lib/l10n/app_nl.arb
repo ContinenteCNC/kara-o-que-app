@@ -452,7 +452,7 @@
   "foldOn": "aan",
   "foldOff": "uit",
   "catOnline": "Online ranglijst",
-  "onlineIntro": "Optioneel. Met een account gaan de scores van één zanger op deze computer ook naar de online ranglijst. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Zonder account verandert er niets.",
+  "onlineIntro": "Optioneel. Met een account kun je de scores van één zanger op deze computer naar de online ranglijst sturen: elke score apart (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Zonder account verandert er niets.",
   "onlineSignIn": "Inloggen",
   "onlineSignInHint": "Ik heb al een account",
   "onlineSignUp": "Account maken",
@@ -460,7 +460,7 @@
   "onlineAccount": "Account: {name}",
   "onlineSignOut": "Uitloggen",
   "onlineSinger": "Zanger van dit account",
-  "onlineSingerHint": "Zijn recordwaardige scores gaan naar de online ranglijst",
+  "onlineSingerHint": "Scores die voor het record tellen kunnen naar de online ranglijst",
   "onlineNobody": "Geen",
   "onlineQueue": "Verzendrij",
   "onlineQueueHint": "{n, plural, =0{Niets in de wacht} =1{1 score wacht} other{{n} scores wachten}}",
@@ -481,5 +481,14 @@
   "onlineEmailTaken": "Er bestaat al een account met dit e-mailadres.",
   "onlineBadEmail": "Dit e-mailadres lijkt ongeldig.",
   "onlineTooMany": "Te veel pogingen. Wacht een paar minuten.",
-  "onlineOther": "De ranglijst nam het nu niet aan. Probeer het later."
+  "onlineOther": "De ranglijst nam het nu niet aan. Probeer het later.",
+  "onlineAutoSend": "Alle scores automatisch versturen",
+  "onlineAutoSendHint": "Uit: alleen de scores die je kiest, bij het resultaat of in Geschiedenis. Aan: elke nieuwe score die meetelt gaat vanzelf.",
+  "onlineSendThis": "Naar de online ranglijst sturen",
+  "keySendOnline": "naar online ranglijst",
+  "uploadPending": "In de wachtrij voor de online ranglijst: gaat zodra er internet is",
+  "uploadSent": "Naar de online ranglijst gestuurd",
+  "uploadRefused": "De online ranglijst heeft deze score niet aangenomen",
+  "uploadNoAccount": "Om hem naar de online ranglijst te sturen: log in bij Instellingen > Online ranglijst en koppel deze zanger",
+  "uploadNotEligible": "Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst"
 }

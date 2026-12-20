@@ -452,7 +452,7 @@
   "foldOn": "an",
   "foldOff": "aus",
   "catOnline": "Online-Rangliste",
-  "onlineIntro": "Optional. Mit einem Konto gehen die Punkte eines Sängers dieses Computers auch in die Online-Rangliste. Dort steht nur der Benutzername, nie die E-Mail. Ohne Konto bleibt alles wie bisher.",
+  "onlineIntro": "Optional. Mit einem Konto kannst du die Punkte einer Sängerin oder eines Sängers dieses Computers an die Online-Rangliste senden: jede einzeln (im Ergebnis oder im Verlauf) oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Ohne Konto ändert sich nichts.",
   "onlineSignIn": "Anmelden",
   "onlineSignInHint": "Ich habe schon ein Konto",
   "onlineSignUp": "Konto erstellen",
@@ -460,7 +460,7 @@
   "onlineAccount": "Konto: {name}",
   "onlineSignOut": "Abmelden",
   "onlineSinger": "Sänger dieses Kontos",
-  "onlineSingerHint": "Seine rekordfähigen Punkte gehen in die Online-Rangliste",
+  "onlineSingerHint": "Die rekordfähigen Punkte können in die Online-Rangliste",
   "onlineNobody": "Keiner",
   "onlineQueue": "Warteschlange",
   "onlineQueueHint": "{n, plural, =0{Nichts wartet} =1{1 Ergebnis wartet} other{{n} Ergebnisse warten}}",
@@ -481,5 +481,14 @@
   "onlineEmailTaken": "Mit dieser E-Mail gibt es schon ein Konto.",
   "onlineBadEmail": "Diese E-Mail scheint ungültig.",
   "onlineTooMany": "Zu viele Versuche. Warte ein paar Minuten.",
-  "onlineOther": "Die Rangliste hat es gerade nicht angenommen. Später erneut versuchen."
+  "onlineOther": "Die Rangliste hat es gerade nicht angenommen. Später erneut versuchen.",
+  "onlineAutoSend": "Alle Punkte automatisch senden",
+  "onlineAutoSendHint": "Aus: Nur die Punkte, die du auswählst, im Ergebnis oder im Verlauf. An: Jedes neue rekordfähige Ergebnis geht von selbst.",
+  "onlineSendThis": "An die Online-Rangliste senden",
+  "keySendOnline": "an Online-Rangliste",
+  "uploadPending": "Wartet auf die Online-Rangliste: wird gesendet, sobald Internet da ist",
+  "uploadSent": "An die Online-Rangliste gesendet",
+  "uploadRefused": "Die Online-Rangliste hat dieses Ergebnis nicht angenommen",
+  "uploadNoAccount": "Zum Senden an die Online-Rangliste unter Einstellungen > Online-Rangliste anmelden und diese Person verknüpfen",
+  "uploadNotEligible": "In die Online-Rangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung"
 }

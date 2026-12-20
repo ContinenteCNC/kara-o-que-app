@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../home.dart';
+import '../online.dart';
+import '../src/rust/api/online.dart' show UploadStatus;
 import '../src/rust/api/stage.dart';
 import '../texts.dart';
 import '../theme.dart';
@@ -14,6 +16,7 @@ class ResultScreen extends StatelessWidget {
     required this.open,
     required this.outcome,
     required this.onSave,
+    required this.onSendOnline,
     required this.onDiscard,
     required this.onAgain,
     required this.onLibrary,
@@ -22,11 +25,16 @@ class ResultScreen extends StatelessWidget {
   final OpenSong open;
   final Outcome outcome;
   final void Function(bool ranked) onSave;
+
+  /// "Enviar ao ranking online", depois de salvar.
+  final VoidCallback onSendOnline;
   final VoidCallback onDiscard;
   final VoidCallback onAgain;
   final VoidCallback onLibrary;
 
   bool get _jumped => outcome.jumps > 0;
+
+  bool get _canSend => open.saved && open.upload == UploadStatus.ready;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +48,7 @@ class ResultScreen extends StatelessWidget {
           if (_jumped) on(LogicalKeyboardKey.keyF): () => onSave(false),
           on(LogicalKeyboardKey.keyD): onDiscard,
         },
+        if (_canSend) on(LogicalKeyboardKey.keyO): onSendOnline,
         on(LogicalKeyboardKey.keyC): onAgain,
         on(LogicalKeyboardKey.escape): onLibrary,
       },
@@ -50,6 +59,7 @@ class ResultScreen extends StatelessWidget {
             if (_jumped) ('F', tr.keySaveOff),
             ('D', tr.keyDiscard),
           ],
+          if (_canSend) ('O', tr.keySendOnline),
           ('C', tr.keySingAgain),
           ('Esc', saved ? tr.keyToLibrary : tr.keySaveAndBack),
         ],
@@ -182,6 +192,13 @@ class ResultScreen extends StatelessWidget {
                   ),
                 StageButton(tr.discard, letter: 'D', onPressed: onDiscard),
               ],
+              if (_canSend)
+                StageButton(
+                  tr.onlineSendThis,
+                  letter: 'O',
+                  icon: Icons.cloud_upload_outlined,
+                  onPressed: onSendOnline,
+                ),
               StageButton(tr.singAgain, letter: 'C', onPressed: onAgain),
             ],
           ),
@@ -192,10 +209,27 @@ class ResultScreen extends StatelessWidget {
                 : (outcome.recorded ? tr.saveBothHint : tr.saveScoreHint),
             style: inter(13, color: Palco.secondary),
           ),
+          if (saved ? _onlineLine() : null case (final text, final color))
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(text, style: inter(13, color: color)),
+            ),
         ],
       ),
     );
   }
+
+  /// Onde a nota está no ranking online, depois de salva.
+  (String, Color)? _onlineLine() => switch (open.upload) {
+    UploadStatus.pending => (tr.uploadPending, Palco.secondary),
+    UploadStatus.sent => (tr.uploadSent, Palco.good),
+    UploadStatus.refused => (tr.uploadRefused, Palco.secondary),
+    UploadStatus.noAccount when Online.instance.available => (
+      tr.uploadNoAccount,
+      Palco.secondary,
+    ),
+    _ => null,
+  };
 
   Widget _bar(String label, double value, Color color) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 7),
@@ -269,7 +303,7 @@ class ResultScreen extends StatelessWidget {
             _fact(
               tr.length,
               clock(outcome.seconds),
-              outcome.completed ? 'Música inteira' : tr.stoppedEarly,
+              outcome.completed ? tr.wholeSong : tr.stoppedEarly,
               Palco.text,
             ),
           ],

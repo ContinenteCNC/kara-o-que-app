@@ -1545,7 +1545,7 @@ class TextsPt extends Texts {
 
   @override
   String get onlineIntro =>
-      'Opcional. Com uma conta, as notas de um cantor deste computador também vão para o ranking da internet. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.';
+      'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.';
 
   @override
   String get onlineSignIn => 'Entrar';
@@ -1572,7 +1572,7 @@ class TextsPt extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'As notas dele que valem recorde vão para o ranking online';
+      'As notas dele que valem recorde podem ir para o ranking online';
 
   @override
   String get onlineNobody => 'Nenhum';
@@ -1651,4 +1651,35 @@ class TextsPt extends Texts {
 
   @override
   String get onlineOther => 'O ranking não aceitou agora. Tente mais tarde.';
+
+  @override
+  String get onlineAutoSend => 'Enviar todas as notas sozinho';
+
+  @override
+  String get onlineAutoSendHint =>
+      'Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.';
+
+  @override
+  String get onlineSendThis => 'Enviar ao ranking online';
+
+  @override
+  String get keySendOnline => 'enviar ao ranking online';
+
+  @override
+  String get uploadPending =>
+      'Na fila do ranking online: vai quando houver internet';
+
+  @override
+  String get uploadSent => 'Enviada ao ranking online';
+
+  @override
+  String get uploadRefused => 'O ranking online não aceitou esta nota';
+
+  @override
+  String get uploadNoAccount =>
+      'Para mandar ao ranking online, entre numa conta em Configurações > Ranking online e ligue este cantor';
+
+  @override
+  String get uploadNotEligible =>
+      'Só vão ao ranking online notas completas, sem pulos e que não são treino';
 }

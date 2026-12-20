@@ -287,6 +287,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Room dco_decode_room(dynamic raw);
 
   @protected
+  Saved dco_decode_saved(dynamic raw);
+
+  @protected
   SeparationModel dco_decode_separation_model(dynamic raw);
 
   @protected
@@ -336,6 +339,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Upload dco_decode_upload(dynamic raw);
+
+  @protected
+  UploadStatus dco_decode_upload_status(dynamic raw);
 
   @protected
   BigInt dco_decode_usize(dynamic raw);
@@ -604,6 +610,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Room sse_decode_room(SseDeserializer deserializer);
 
   @protected
+  Saved sse_decode_saved(SseDeserializer deserializer);
+
+  @protected
   SeparationModel sse_decode_separation_model(SseDeserializer deserializer);
 
   @protected
@@ -653,6 +662,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Upload sse_decode_upload(SseDeserializer deserializer);
+
+  @protected
+  UploadStatus sse_decode_upload_status(SseDeserializer deserializer);
 
   @protected
   BigInt sse_decode_usize(SseDeserializer deserializer);
@@ -970,6 +982,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_room(Room self, SseSerializer serializer);
 
   @protected
+  void sse_encode_saved(Saved self, SseSerializer serializer);
+
+  @protected
   void sse_encode_separation_model(
     SeparationModel self,
     SseSerializer serializer,
@@ -1022,6 +1037,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_upload(Upload self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_upload_status(UploadStatus self, SseSerializer serializer);
 
   @protected
   void sse_encode_usize(BigInt self, SseSerializer serializer);
