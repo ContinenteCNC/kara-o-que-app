@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
@@ -535,14 +536,17 @@ class _Stage extends Fake implements Stage {
     clipping: false,
     cmin: .08,
     hz: 220,
-    curveT: Float32List.fromList([2, 2.1, 2.2]),
-    curvePitch: Float32List.fromList([0, .2, double.nan]),
+    curveT: demoT ?? Float32List.fromList([2, 2.1, 2.2]),
+    curvePitch: demoPitch ?? Float32List.fromList([0, .2, double.nan]),
     hits: Float32List.fromList([0, 2, 2.2]),
     line: t > 5.8 ? 0 : null,
     linePoints: 240,
     linePrecision: .8,
     lines: Float32List.fromList([.9, double.nan]),
   );
+
+  /// Curva da voz das imagens do README.
+  Float32List? demoT, demoPitch;
 
   @override
   void noteStall({required double t, required double ms}) => stalls.add(ms);
@@ -676,14 +680,90 @@ void main() {
   }
 
   /// Do cantor ao canto, só com Enter.
-  Future<void> sing(WidgetTester tester) async {
+  Future<void> sing(WidgetTester tester, {bool check = true}) async {
     await start(tester);
     for (var i = 0; i < 3; i++) {
       await key(tester, LogicalKeyboardKey.enter);
     }
+    if (!check) return;
     expect(rust.stage.done, ['volumes 1.0 0.0', 'sing false']);
     expect(find.text('4.380'), findsOneWidget);
   }
+
+  // Imagens do README, com a música sintética dos testes:
+  // KOQ_SHOTS=1 flutter test test/app_test.dart --plain-name "imagens do README" --update-goldens
+  testWidgets('imagens do README', (tester) async {
+    final fonts =
+        '${Platform.environment['FLUTTER_ROOT'] ?? r'D:\dev\flutter'}'
+        '/bin/cache/artifacts/material_fonts';
+    // Os ícones (o texto sem família, como o nome das notas, sai em blocos).
+    for (final (family, file) in [
+      ('MaterialIcons', 'materialicons-regular.otf'),
+    ]) {
+      final bytes = File('$fonts/$file').readAsBytesSync();
+      await (FontLoader(
+        family,
+      )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    }
+    for (final lang in ['pt', 'en']) {
+      setLanguage(lang);
+      rust = _Rust();
+      RustLib.dispose();
+      RustLib.initMock(api: rust);
+      await tester.pumpWidget(const SizedBox());
+      await sing(tester, check: false);
+      // O mesmo tamanho lógico, com o dobro de pixels.
+      tester.view
+        ..physicalSize = const Size(2560, 1520)
+        ..devicePixelRatio = 2;
+      // Uma voz de mentira: segue as notas com vibrato, chega atrasada e desliza entre elas.
+      final ts = <double>[], ps = <double>[];
+      const notes = [
+        (2.0, 2.8, 0),
+        (3.0, 3.8, 1),
+        (4.0, 4.8, 2),
+        (5.0, 5.8, 3),
+      ];
+      for (var t = 1.95; t < 5.45; t += 1 / 60) {
+        final i = notes.lastIndexWhere((n) => n.$1 - .12 <= t);
+        if (i < 0) continue;
+        final (start, end, pitch) = notes[i];
+        if (t > end + .06) {
+          ts.add(t);
+          ps.add(double.nan);
+          continue;
+        }
+        final attack = ((t - start + .12) / .18).clamp(0.0, 1.0);
+        final from = i == 0 ? pitch - .8 : notes[i - 1].$3.toDouble();
+        final vibrato = .22 * math.sin(2 * math.pi * 5.3 * t) * attack;
+        ts.add(t);
+        ps.add(from + (pitch - from) * attack + vibrato + .08);
+      }
+      rust.stage
+        ..t = 5.45
+        ..demoT = Float32List.fromList(ts)
+        ..demoPitch = Float32List.fromList(ps);
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../../docs/img/cantar-$lang.png'),
+      );
+      rust.stage
+        ..t = 20
+        ..ended = true;
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await key(tester, LogicalKeyboardKey.keyS);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../../docs/img/resultado-$lang.png'),
+      );
+      await key(tester, LogicalKeyboardKey.escape);
+    }
+  }, skip: Platform.environment['KOQ_SHOTS'] == null);
 
   testWidgets('do cantor ao resultado só com o teclado', (tester) async {
     await sing(tester);

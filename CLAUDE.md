@@ -171,7 +171,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   quando o UVR aparece; `forget_uvr_reminder()` = "Não lembrar mais".
 
 
-## Placar e ranking online (0.11.0, branch `ranking`)
+## Placar e ranking online (0.11.0-0.11.1, branch `ranking`)
 - Plano aprovado pelo Bruno em 2026-12-18: (1) hash e resumo no núcleo; (2) placar local por música, offline;
   (3) Supabase em São Paulo, email e senha com nome de usuária pública, RLS e validação; (4) login opcional no
   Flutter, cantor local ligado à conta, fila de envio; (5) denunciar, excluir conta (LGPD), página de privacidade;
@@ -206,3 +206,16 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   `upload_note` (id no servidor ou o `hint` da recusa). Entra na fila só sessão completa, no placar, sem pulos, com 80% ou
   mais e que passa em `Summary::check`, de cantor com conta. Sem rede ou com limite de envios, a fila espera; recusa do
   servidor tira da fila. Notas de antes de ligar a conta não são enviadas.
+- 0.11.1 (pedido do Bruno): envio ESCOLHIDO por padrão. `Session::can_upload` (completa, no placar, sem pulos, >= 80%,
+  conta de hoje, com hash e resumo) + cantor ligado = `UploadStatus::Ready`; "Enviar ao ranking online" (tecla O) no
+  resultado e no Placar > Histórico chama `send_session` (confere música e resumo e põe na fila) e depois `flush`.
+  `online.auto_send` (Toggle::AutoUpload, padrão false) faz a sessão entrar na fila ao ser salva, como na 0.11.0.
+  `Stage.save` devolve `Saved { removed, session, upload }`.
+- Email de confirmação: `emailRedirectTo` = `confirmedPage` (PRIVACY.md na main do GitHub; só existe depois do merge).
+  O Supabase só aceita o endereço se estiver em URL Configuration (Site URL e Redirect URLs). Modelo do email em
+  `supabase/email/confirm-signup.html`, idioma por `user_metadata.lang` (o cadastro manda `tr.localeName`). SMTP próprio
+  (Brevo) passo a passo em `supabase/EMAIL.md`; a chave SMTP fica só no painel. O fluxo é `implicit`: o link volta com
+  os tokens no `#` do endereço (fica no navegador; o GitHub não recebe).
+- Imagens do README (`docs/img`): `KOQ_SHOTS=1 flutter test test/app_test.dart --plain-name "imagens do README"
+  --update-goldens` em `app/`, com a música sintética dos testes (nenhuma música de verdade). Sem `KOQ_SHOTS` o teste
+  é pulado. READMEs em pt (README.md), en, de, es, fr, it: manter juntos (`README.<lang>.md`).

@@ -1,5 +1,21 @@
 # Histórico
 
+## 0.11.1 (2026-12-20)
+
+- Ranking online: agora **você escolhe** o que vai. "Enviar ao ranking online" (tecla O) aparece no resultado, depois
+  de salvar, e no Placar > Histórico (tecla O na linha escolhida, ou clique no ícone da nuvem). O ícone mostra o estado
+  de cada sessão: pode enviar, na fila, enviada ou recusada. Só vão notas completas, no placar, sem pulos e que não são
+  treino, de um cantor ligado à conta.
+- Configurações > Ranking online > "Enviar todas as notas sozinho": desligado por padrão. Ligado, toda nota nova que
+  vale recorde vai sem perguntar (o que a 0.11.0 fazia sempre).
+- O link do email de confirmação abre a página de privacidade (`PRIVACY.md`, em português e inglês), que começa com
+  "seu email está confirmado, volte ao programa"; antes abria um endereço `localhost` que não carregava. O email sai no
+  idioma das telas (modelo em `supabase/email/`), e `supabase/EMAIL.md` explica o SMTP próprio (Brevo), necessário
+  para quem não é da equipe do projeto receber o email.
+- README novo, com imagens (feitas com a música de teste), em português, inglês, alemão, espanhol, francês e italiano.
+- Inclui a 0.10.9 da main (retorno pela tecla G, voz de arquivo, acertos em verde...).
+- Corrige: "Música inteira" no resultado aparecia em português em todos os idiomas.
+
 ## 0.11.0 (2026-12-18)
 
 - Placar por música, não por arquivo: a mesma música em duas pastas, ou baixada de novo de outro lugar, soma no

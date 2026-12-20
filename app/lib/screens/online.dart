@@ -250,6 +250,7 @@ class _SignUpState extends State<_SignUp> {
         _email.text,
         _password.text,
         _username.text,
+        language: tr.localeName,
       );
       if (!mounted) return;
       Navigator.pop(

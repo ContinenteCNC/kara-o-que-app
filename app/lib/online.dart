@@ -18,6 +18,15 @@ const supabaseKey = String.fromEnvironment(
   defaultValue: 'sb_publishable_r1aB365GsXgQH52H4BXeGA_J1V20ytc',
 );
 
+/// Onde o link do email de confirmação leva: a página de privacidade, que também diz "pode voltar ao
+/// programa". O Supabase só aceita um endereço que esteja na lista dele (Authentication > URL
+/// Configuration); fora dela, usa o Site URL. Ver `supabase/EMAIL.md`.
+const confirmedPage = String.fromEnvironment(
+  'KOQ_CONFIRMED_URL',
+  defaultValue:
+      'https://github.com/ContinenteCNC/kara-o-que-app/blob/main/PRIVACY.md',
+);
+
 /// O que pode dar errado na conta; a frase é escolhida na tela.
 enum OnlineProblem {
   /// Sem internet ou o servidor não respondeu.
@@ -156,23 +165,30 @@ class Online {
   });
 
   /// Cria a conta. Devolve `true` se já entrou; `false` = falta confirmar o email.
-  Future<bool> signUp(String email, String password, String username) =>
-      _guard(() async {
-        if (!usernamePattern.hasMatch(username)) {
-          throw const OnlineError(OnlineProblem.usernameInvalid);
-        }
-        if (!await usernameAvailable(username)) {
-          throw const OnlineError(OnlineProblem.usernameTaken);
-        }
-        final r = await _db.auth.signUp(
-          email: email.trim(),
-          password: password,
-          data: {'username': username},
-        );
-        if (r.session == null) return false;
-        await _loadProfile();
-        return true;
-      });
+  /// [language] (das telas) escolhe o idioma do email de confirmação.
+  Future<bool> signUp(
+    String email,
+    String password,
+    String username, {
+    String language = 'pt',
+  }) => _guard(() async {
+    if (!usernamePattern.hasMatch(username)) {
+      throw const OnlineError(OnlineProblem.usernameInvalid);
+    }
+    if (!await usernameAvailable(username)) {
+      throw const OnlineError(OnlineProblem.usernameTaken);
+    }
+    final r = await _db.auth.signUp(
+      email: email.trim(),
+      password: password,
+      emailRedirectTo: confirmedPage,
+      // `lang` escolhe o idioma do email de confirmação (supabase/email/confirm-signup.html).
+      data: {'username': username, 'lang': language},
+    );
+    if (r.session == null) return false;
+    await _loadProfile();
+    return true;
+  });
 
   Future<void> signIn(String email, String password) => _guard(() async {
     await _db.auth.signInWithPassword(email: email.trim(), password: password);
