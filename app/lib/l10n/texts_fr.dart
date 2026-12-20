@@ -1700,4 +1700,10 @@ class TextsFr extends Texts {
   @override
   String get uploadNotEligible =>
       'Seuls les scores complets, sans saut et hors entraînement, vont au classement en ligne';
+
+  @override
+  String get showPassword => 'Afficher le mot de passe';
+
+  @override
+  String get hidePassword => 'Masquer le mot de passe';
 }

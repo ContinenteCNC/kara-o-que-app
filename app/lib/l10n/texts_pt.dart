@@ -1682,4 +1682,10 @@ class TextsPt extends Texts {
   @override
   String get uploadNotEligible =>
       'Só vão ao ranking online notas completas, sem pulos e que não são treino';
+
+  @override
+  String get showPassword => 'Mostrar a senha';
+
+  @override
+  String get hidePassword => 'Esconder a senha';
 }

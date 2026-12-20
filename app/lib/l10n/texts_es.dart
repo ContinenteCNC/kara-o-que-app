@@ -1693,4 +1693,10 @@ class TextsEs extends Texts {
   @override
   String get uploadNotEligible =>
       'Solo van al ranking en línea notas completas, sin saltos y que no son práctica';
+
+  @override
+  String get showPassword => 'Mostrar la contraseña';
+
+  @override
+  String get hidePassword => 'Ocultar la contraseña';
 }

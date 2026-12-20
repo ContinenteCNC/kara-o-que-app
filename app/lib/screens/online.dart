@@ -134,6 +134,47 @@ List<Widget> onlineRows(
 InputDecoration _field(String label, {String? hint, String? error}) =>
     InputDecoration(labelText: label, helperText: hint, errorText: error);
 
+/// Campo de senha com o "olho" para mostrar o que foi digitado. O olho só pega o clique: o Tab vai
+/// direto do campo para os botões.
+class _Password extends StatefulWidget {
+  const _Password({
+    required this.controller,
+    required this.decoration,
+    required this.onSubmitted,
+  });
+
+  final TextEditingController controller;
+  final InputDecoration decoration;
+  final VoidCallback onSubmitted;
+
+  @override
+  State<_Password> createState() => _PasswordState();
+}
+
+class _PasswordState extends State<_Password> {
+  bool _shown = false;
+
+  @override
+  Widget build(BuildContext context) => TextField(
+    controller: widget.controller,
+    obscureText: !_shown,
+    autocorrect: false,
+    enableSuggestions: false,
+    decoration: widget.decoration.copyWith(
+      suffixIcon: ExcludeFocus(
+        child: IconButton(
+          tooltip: _shown ? tr.hidePassword : tr.showPassword,
+          icon: Icon(
+            _shown ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+          ),
+          onPressed: () => setState(() => _shown = !_shown),
+        ),
+      ),
+    ),
+    onSubmitted: (_) => widget.onSubmitted(),
+  );
+}
+
 class _SignIn extends StatefulWidget {
   const _SignIn();
 
@@ -189,11 +230,10 @@ class _SignInState extends State<_SignIn> {
             keyboardType: TextInputType.emailAddress,
             decoration: _field(tr.onlineEmail),
           ),
-          TextField(
+          _Password(
             controller: _password,
-            obscureText: true,
             decoration: _field(tr.onlinePassword, error: _error),
-            onSubmitted: (_) => _go(),
+            onSubmitted: _go,
           ),
         ],
       ),
@@ -288,15 +328,14 @@ class _SignUpState extends State<_SignUp> {
             keyboardType: TextInputType.emailAddress,
             decoration: _field(tr.onlineEmail, hint: tr.onlineEmailHint),
           ),
-          TextField(
+          _Password(
             controller: _password,
-            obscureText: true,
             decoration: _field(
               tr.onlinePassword,
               hint: tr.onlinePasswordHint,
               error: _error,
             ),
-            onSubmitted: (_) => _go(),
+            onSubmitted: _go,
           ),
         ],
       ),

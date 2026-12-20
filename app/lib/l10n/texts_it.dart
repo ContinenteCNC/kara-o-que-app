@@ -1695,4 +1695,10 @@ class TextsIt extends Texts {
   @override
   String get uploadNotEligible =>
       'Nella classifica online vanno solo punteggi completi, senza salti e non di allenamento';
+
+  @override
+  String get showPassword => 'Mostra la password';
+
+  @override
+  String get hidePassword => 'Nascondi la password';
 }

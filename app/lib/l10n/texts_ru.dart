@@ -1688,4 +1688,10 @@ class TextsRu extends Texts {
   @override
   String get uploadNotEligible =>
       'В онлайн-рейтинг идут только полные результаты, без пропусков и не тренировки';
+
+  @override
+  String get showPassword => 'Показать пароль';
+
+  @override
+  String get hidePassword => 'Скрыть пароль';
 }

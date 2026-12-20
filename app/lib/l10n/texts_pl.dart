@@ -1690,4 +1690,10 @@ class TextsPl extends Texts {
   @override
   String get uploadNotEligible =>
       'Do rankingu online trafiają tylko pełne wyniki, bez przeskoków i nie z ćwiczeń';
+
+  @override
+  String get showPassword => 'Pokaż hasło';
+
+  @override
+  String get hidePassword => 'Ukryj hasło';
 }

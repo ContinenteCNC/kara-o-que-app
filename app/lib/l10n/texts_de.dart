@@ -1703,4 +1703,10 @@ class TextsDe extends Texts {
   @override
   String get uploadNotEligible =>
       'In die Online-Rangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung';
+
+  @override
+  String get showPassword => 'Passwort anzeigen';
+
+  @override
+  String get hidePassword => 'Passwort verbergen';
 }

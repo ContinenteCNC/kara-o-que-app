@@ -1690,4 +1690,10 @@ class TextsUk extends Texts {
   @override
   String get uploadNotEligible =>
       'До онлайн-рейтингу йдуть лише повні результати, без пропусків і не тренування';
+
+  @override
+  String get showPassword => 'Показати пароль';
+
+  @override
+  String get hidePassword => 'Сховати пароль';
 }

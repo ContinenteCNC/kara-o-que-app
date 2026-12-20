@@ -490,5 +490,7 @@
   "uploadSent": "Naar de online ranglijst gestuurd",
   "uploadRefused": "De online ranglijst heeft deze score niet aangenomen",
   "uploadNoAccount": "Om hem naar de online ranglijst te sturen: log in bij Instellingen > Online ranglijst en koppel deze zanger",
-  "uploadNotEligible": "Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst"
+  "uploadNotEligible": "Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst",
+  "showPassword": "Wachtwoord tonen",
+  "hidePassword": "Wachtwoord verbergen"
 }

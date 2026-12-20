@@ -1685,4 +1685,10 @@ class TextsEn extends Texts {
   @override
   String get uploadNotEligible =>
       'Only complete scores, with no skips and not practice, go to the online ranking';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
 }

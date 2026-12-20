@@ -490,5 +490,7 @@
   "uploadSent": "An die Online-Rangliste gesendet",
   "uploadRefused": "Die Online-Rangliste hat dieses Ergebnis nicht angenommen",
   "uploadNoAccount": "Zum Senden an die Online-Rangliste unter Einstellungen > Online-Rangliste anmelden und diese Person verknüpfen",
-  "uploadNotEligible": "In die Online-Rangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung"
+  "uploadNotEligible": "In die Online-Rangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung",
+  "showPassword": "Passwort anzeigen",
+  "hidePassword": "Passwort verbergen"
 }

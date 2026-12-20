@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.11.3 (2026-12-20)
+
+- Entrar e Criar conta (ranking online): um olho ao lado da senha mostra ou esconde o que foi digitado.
+
 ## 0.11.2 (2026-12-20)
 
 - "Nome de usuária" vira "Nome de usuário" no programa, na página de privacidade e no README.

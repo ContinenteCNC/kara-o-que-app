@@ -490,5 +490,7 @@
   "uploadSent": "Inviato alla classifica online",
   "uploadRefused": "La classifica online non ha accettato questo punteggio",
   "uploadNoAccount": "Per inviarlo alla classifica online, accedi in Impostazioni > Classifica online e collega questo cantante",
-  "uploadNotEligible": "Nella classifica online vanno solo punteggi completi, senza salti e non di allenamento"
+  "uploadNotEligible": "Nella classifica online vanno solo punteggi completi, senza salti e non di allenamento",
+  "showPassword": "Mostra la password",
+  "hidePassword": "Nascondi la password"
 }

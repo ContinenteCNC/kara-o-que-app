@@ -490,5 +490,7 @@
   "uploadSent": "Sent to the online ranking",
   "uploadRefused": "The online ranking did not accept this score",
   "uploadNoAccount": "To send it to the online ranking, sign in under Settings > Online ranking and link this singer",
-  "uploadNotEligible": "Only complete scores, with no skips and not practice, go to the online ranking"
+  "uploadNotEligible": "Only complete scores, with no skips and not practice, go to the online ranking",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password"
 }

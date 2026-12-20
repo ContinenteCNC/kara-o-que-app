@@ -490,5 +490,7 @@
   "uploadSent": "Enviada al ranking en línea",
   "uploadRefused": "El ranking en línea no aceptó esta nota",
   "uploadNoAccount": "Para enviarla al ranking en línea, entra en una cuenta en Ajustes > Ranking en línea y vincula a este cantante",
-  "uploadNotEligible": "Solo van al ranking en línea notas completas, sin saltos y que no son práctica"
+  "uploadNotEligible": "Solo van al ranking en línea notas completas, sin saltos y que no son práctica",
+  "showPassword": "Mostrar la contraseña",
+  "hidePassword": "Ocultar la contraseña"
 }

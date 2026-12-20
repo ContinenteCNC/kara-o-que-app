@@ -1702,4 +1702,10 @@ class TextsNl extends Texts {
   @override
   String get uploadNotEligible =>
       'Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst';
+
+  @override
+  String get showPassword => 'Wachtwoord tonen';
+
+  @override
+  String get hidePassword => 'Wachtwoord verbergen';
 }

@@ -972,5 +972,7 @@
   "uploadSent": "Enviada ao ranking online",
   "uploadRefused": "O ranking online não aceitou esta nota",
   "uploadNoAccount": "Para mandar ao ranking online, entre numa conta em Configurações > Ranking online e ligue este cantor",
-  "uploadNotEligible": "Só vão ao ranking online notas completas, sem pulos e que não são treino"
+  "uploadNotEligible": "Só vão ao ranking online notas completas, sem pulos e que não são treino",
+  "showPassword": "Mostrar a senha",
+  "hidePassword": "Esconder a senha"
 }

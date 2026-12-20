@@ -1054,6 +1054,14 @@ void main() {
     await key(tester, LogicalKeyboardKey.arrowRight);
     await key(tester, LogicalKeyboardKey.enter);
     expect(find.text('Senha'), findsOneWidget);
+    bool hidden() => tester
+        .widget<TextField>(find.widgetWithText(TextField, 'Senha'))
+        .obscureText;
+    expect(hidden(), isTrue);
+    await tester.tap(find.byTooltip('Mostrar a senha'));
+    await tester.pump();
+    expect(hidden(), isFalse);
+    expect(find.byTooltip('Esconder a senha'), findsOneWidget);
     await tester.tap(find.text('Cancelar'));
     await tester.pumpAndSettle();
     expect(find.text('Senha'), findsNothing);

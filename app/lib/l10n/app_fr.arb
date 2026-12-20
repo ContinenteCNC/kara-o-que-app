@@ -490,5 +490,7 @@
   "uploadSent": "Envoyé au classement en ligne",
   "uploadRefused": "Le classement en ligne n'a pas accepté ce score",
   "uploadNoAccount": "Pour l'envoyer au classement en ligne, connectez-vous dans Réglages > Classement en ligne et liez ce chanteur",
-  "uploadNotEligible": "Seuls les scores complets, sans saut et hors entraînement, vont au classement en ligne"
+  "uploadNotEligible": "Seuls les scores complets, sans saut et hors entraînement, vont au classement en ligne",
+  "showPassword": "Afficher le mot de passe",
+  "hidePassword": "Masquer le mot de passe"
 }

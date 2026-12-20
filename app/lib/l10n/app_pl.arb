@@ -490,5 +490,7 @@
   "uploadSent": "Wysłano do rankingu online",
   "uploadRefused": "Ranking online nie przyjął tego wyniku",
   "uploadNoAccount": "Aby wysłać do rankingu online, zaloguj się w Ustawienia > Ranking online i połącz tego śpiewaka",
-  "uploadNotEligible": "Do rankingu online trafiają tylko pełne wyniki, bez przeskoków i nie z ćwiczeń"
+  "uploadNotEligible": "Do rankingu online trafiają tylko pełne wyniki, bez przeskoków i nie z ćwiczeń",
+  "showPassword": "Pokaż hasło",
+  "hidePassword": "Ukryj hasło"
 }

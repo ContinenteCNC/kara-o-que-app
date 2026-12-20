@@ -3065,6 +3065,18 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Só vão ao ranking online notas completas, sem pulos e que não são treino'**
   String get uploadNotEligible;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar a senha'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esconder a senha'**
+  String get hidePassword;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {
