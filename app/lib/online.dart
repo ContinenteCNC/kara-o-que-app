@@ -69,7 +69,7 @@ class OnlinePlace {
   final DateTime sungAt;
 }
 
-/// Nome de usuária: 3 a 20 letras sem acento, números, `_`, `.` ou `-` (a mesma regra do banco).
+/// Nome de usuário: 3 a 20 letras sem acento, números, `_`, `.` ou `-` (a mesma regra do banco).
 final usernamePattern = RegExp(r'^[A-Za-z0-9_.-]{3,20}$');
 
 /// Códigos de recusa da função `submit_score` (o `hint` do erro): a nota não vai mais.

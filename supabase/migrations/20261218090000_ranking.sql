@@ -1,6 +1,6 @@
 -- Ranking online do Kara-o-que (etapa 3).
 --
--- Quem lê: qualquer um, só pelo placar (`top`), que mostra o nome de usuária e nunca o email.
+-- Quem lê: qualquer um, só pelo placar (`top`), que mostra o nome de usuário e nunca o email.
 -- Quem grava: só pela função `submit_score`, com login, que confere o resumo da sessão com as mesmas
 -- contas de `koq_core::summary::Summary::check`. Nenhuma tabela aceita insert, update ou delete direto.
 --
@@ -257,7 +257,7 @@ $$;
 
 -- ---------------------------------------------------------------- leitura
 
--- A melhor nota de cada pessoa na música, da maior para a menor. Só o nome de usuária.
+-- A melhor nota de cada pessoa na música, da maior para a menor. Só o nome de usuário.
 create or replace function public.top(song_hash text, n integer default 20)
 returns table (username text, points integer, tone smallint, sung_at timestamptz)
 language sql

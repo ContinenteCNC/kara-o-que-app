@@ -1545,7 +1545,7 @@ class TextsPt extends Texts {
 
   @override
   String get onlineIntro =>
-      'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.';
+      'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.';
 
   @override
   String get onlineSignIn => 'Entrar';
@@ -1557,7 +1557,7 @@ class TextsPt extends Texts {
   String get onlineSignUp => 'Criar conta';
 
   @override
-  String get onlineSignUpHint => 'Email, senha e um nome de usuária público';
+  String get onlineSignUpHint => 'Email, senha e um nome de usuário público';
 
   @override
   String onlineAccount(String name) {
@@ -1609,7 +1609,7 @@ class TextsPt extends Texts {
   String get onlinePasswordHint => 'Pelo menos 8 caracteres';
 
   @override
-  String get onlineUsername => 'Nome de usuária';
+  String get onlineUsername => 'Nome de usuário';
 
   @override
   String get onlineUsernameRule =>
@@ -1635,7 +1635,7 @@ class TextsPt extends Texts {
       'Falta confirmar o email: abra a mensagem que chegou.';
 
   @override
-  String get onlineUsernameTaken => 'Esse nome de usuária já existe.';
+  String get onlineUsernameTaken => 'Esse nome de usuário já existe.';
 
   @override
   String get onlineWeakPassword => 'Senha fraca: use pelo menos 8 caracteres.';

@@ -21,7 +21,7 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 - 🎶 **Toca as suas músicas do UltraStar** (`.txt` + áudio), do jeito que já estão, em subpastas.
 - 〰️ **Curva contínua da voz**, com ponteiro de afinação e "acertos em verde" para ver na hora o que valeu ponto.
 - 🏆 **Nota de 0 a 10.000**, notas douradas, placar por música e histórico de cada cantor.
-- 🌍 **Ranking online opcional**: crie uma conta e mande as notas que quiser para o placar da internet. Lá aparece só o seu nome de usuária. Sem conta, tudo funciona offline. [Privacidade](PRIVACY.md).
+- 🌍 **Ranking online opcional**: crie uma conta e mande as notas que quiser para o placar da internet. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. [Privacidade](PRIVACY.md).
 - 🎙️ **Grave a sua voz** e ouça depois com o instrumental, com reverb, equalizador e compressor. Exporte em MP3 ou WAV.
 - 🎚️ **Mude o tom** da música (de -6 a +6 semitons) para caber na sua voz.
 - 🔊 **Mesmo volume em todas as músicas** e **retorno da sua voz na caixa de som**, ao vivo.

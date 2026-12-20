@@ -19,7 +19,7 @@ Gravações da sua voz, músicas, histórico, cantores e configurações. Nada d
 ### O que vai para o ranking online (só com conta)
 - **Email e senha**: para entrar e para o email de confirmação. O email nunca aparece no ranking. A senha é guardada
   pelo Supabase só como hash.
-- **Nome de usuária**: o nome público que você escolhe. É a única coisa sua que aparece no placar.
+- **Nome de usuário**: o nome público que você escolhe. É a única coisa sua que aparece no placar.
 - **Cada nota que você envia**: a nota (0 a 10000), o tom, a data e um resumo da sessão (quanto acertou em cada nota
   da música e quão acima ou abaixo cantou), para o servidor conferir que a nota é possível. A sua voz não vai.
 - **A música**: artista, título e as notas que valem pontos (alturas, tempos, BPM). A letra não vai.
@@ -38,7 +38,7 @@ ligar "Enviar todas as notas sozinho", toda nota nova que vale recorde vai sem p
 Você pode pedir para ver, corrigir ou apagar seus dados. Apagar a conta apaga o perfil e todas as notas enviadas.
 Enquanto o botão de apagar a conta não chega ao programa, peça abrindo uma
 [issue no GitHub](https://github.com/ContinenteCNC/kara-o-que-app/issues) (não escreva seu email nela: diga só o
-nome de usuária; a resposta combina o resto).
+nome de usuário; a resposta combina o resto).
 
 Responsável: quem mantém o projeto [ContinenteCNC/kara-o-que-app](https://github.com/ContinenteCNC/kara-o-que-app).
 

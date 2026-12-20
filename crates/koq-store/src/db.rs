@@ -116,7 +116,7 @@ impl Upload {
     }
 }
 
-/// Conta do ranking online ligada a um cantor: id do Supabase e nome de usuária.
+/// Conta do ranking online ligada a um cantor: id do Supabase e nome de usuário.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Account {
     pub id: String,

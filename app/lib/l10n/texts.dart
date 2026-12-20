@@ -2835,7 +2835,7 @@ abstract class Texts {
   /// No description provided for @onlineIntro.
   ///
   /// In pt, this message translates to:
-  /// **'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.'**
+  /// **'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.'**
   String get onlineIntro;
 
   /// No description provided for @onlineSignIn.
@@ -2859,7 +2859,7 @@ abstract class Texts {
   /// No description provided for @onlineSignUpHint.
   ///
   /// In pt, this message translates to:
-  /// **'Email, senha e um nome de usuária público'**
+  /// **'Email, senha e um nome de usuário público'**
   String get onlineSignUpHint;
 
   /// No description provided for @onlineAccount.
@@ -2937,7 +2937,7 @@ abstract class Texts {
   /// No description provided for @onlineUsername.
   ///
   /// In pt, this message translates to:
-  /// **'Nome de usuária'**
+  /// **'Nome de usuário'**
   String get onlineUsername;
 
   /// No description provided for @onlineUsernameRule.
@@ -2979,7 +2979,7 @@ abstract class Texts {
   /// No description provided for @onlineUsernameTaken.
   ///
   /// In pt, this message translates to:
-  /// **'Esse nome de usuária já existe.'**
+  /// **'Esse nome de usuário já existe.'**
   String get onlineUsernameTaken;
 
   /// No description provided for @onlineWeakPassword.

@@ -173,10 +173,10 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 
 ## Placar e ranking online (0.11.0-0.11.1, branch `ranking`)
 - Plano aprovado pelo Bruno em 2026-12-18: (1) hash e resumo no núcleo; (2) placar local por música, offline;
-  (3) Supabase em São Paulo, email e senha com nome de usuária pública, RLS e validação; (4) login opcional no
+  (3) Supabase em São Paulo, email e senha com nome de usuário público, RLS e validação; (4) login opcional no
   Flutter, cantor local ligado à conta, fila de envio; (5) denunciar, excluir conta (LGPD), página de privacidade;
   (6) GitHub Actions diário para o projeto não pausar. Conta opcional; offline é o padrão; o placar mostra só o
-  nome de usuária, nunca o email; a nota segue a conta de hoje (±0,5). Android fora por enquanto.
+  nome de usuário, nunca o email; a nota segue a conta de hoje (±0,5). Android fora por enquanto.
 - `koq_core::summary::song_hash`: SHA-256 de `chart(song)` (texto `koq-song 1`, BPM e uma linha `N|G começo duração
   altura` por nota que pontua, começo contado da primeira). Letra, `#GAP`, quebras e F/R/G ficam fora. Mudar o texto
   = subir `HASH_VERSION`. SHA-256 próprio em `koq-core/sha256.rs` (o núcleo não usa crates de fora); o Postgres
@@ -196,7 +196,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   `sh supabase/tests/run.sh` (o `supabase_stub.sql` imita auth.users, auth.uid() e os papéis).
 - Nenhuma tabela aceita escrita direta: só `submit_score` (com login), que repete `Summary::check` em SQL
   (`check_summary`) e guarda a música (`songs.chart`) no primeiro envio, depois de conferir o SHA-256. Leitura pública
-  só por `top(hash)` (nome de usuária, nota, tom, data). Perfil nasce de um gatilho em auth.users com o `username`
+  só por `top(hash)` (nome de usuário, nota, tom, data). Perfil nasce de um gatilho em auth.users com o `username`
   dos metadados do cadastro. Apagar o usuário apaga perfil e notas (cascade).
 - Login e fila (etapa 4): pacote `supabase` (Dart puro), NÃO o `supabase_flutter`, que traz plugins (exigiriam o Modo
   Desenvolvedor no Windows). `app/lib/online.dart` (conta, `flush`, `top`) e `screens/online.dart` (categoria de
