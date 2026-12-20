@@ -609,7 +609,7 @@ class _Stage extends Fake implements Stage {
   void setVolumes({required double music, required double vocal}) =>
       done.add('volumes $music $vocal');
 
-  /// Como a sessão fica no ranking online ao salvar.
+  /// Como a sessão fica no placar online ao salvar.
   UploadStatus saveUpload = UploadStatus.notEligible;
 
   @override
@@ -1010,18 +1010,18 @@ void main() {
     expect(rust.asked, ['ouve 1.json']);
     await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Incompleta'), findsOneWidget);
-    // A sessão da Ana pode ir ao ranking online: O envia (a primeira linha está escolhida).
+    // A sessão da Ana pode ir ao placar online: O envia (a primeira linha está escolhida).
     expect(find.byIcon(Icons.cloud_upload_outlined), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(rust.asked.last, 'envia 1');
     expect(
-      find.text('Na fila do ranking online: vai quando houver internet'),
+      find.text('Na fila do placar online: vai quando houver internet'),
       findsOneWidget,
     );
     await key(tester, LogicalKeyboardKey.tab);
   });
 
-  testWidgets('enviar a nota ao ranking online pelo resultado', (tester) async {
+  testWidgets('enviar a nota ao placar online pelo resultado', (tester) async {
     rust.stage.saveUpload = UploadStatus.ready;
     await sing(tester);
     rust.stage
@@ -1030,25 +1030,25 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Enviar ao ranking online'), findsNothing);
+    expect(find.text('Enviar ao placar online'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyS);
-    expect(find.text('Enviar ao ranking online'), findsOneWidget);
+    expect(find.text('Enviar ao placar online'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(rust.asked.last, 'envia 7');
-    expect(find.text('Enviar ao ranking online'), findsNothing);
+    expect(find.text('Enviar ao placar online'), findsNothing);
     expect(
-      find.text('Na fila do ranking online: vai quando houver internet'),
+      find.text('Na fila do placar online: vai quando houver internet'),
       findsOneWidget,
     );
   });
 
-  testWidgets('ranking online sem conta: tudo opcional', (tester) async {
+  testWidgets('placar online sem conta: tudo opcional', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit5);
     // Antes de Cantores, a última categoria.
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
-    expect(find.text('Ranking online'), findsWidgets);
+    expect(find.text('Placar online'), findsWidgets);
     expect(find.text('Já tenho uma conta'), findsOneWidget);
     expect(find.text('Criar conta'), findsWidgets);
     await key(tester, LogicalKeyboardKey.arrowRight);

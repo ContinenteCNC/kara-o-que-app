@@ -1541,11 +1541,11 @@ class TextsPt extends Texts {
   String get foldOff => 'desligada';
 
   @override
-  String get catOnline => 'Ranking online';
+  String get catOnline => 'Placar online';
 
   @override
   String get onlineIntro =>
-      'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.';
+      'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o placar online: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.';
 
   @override
   String get onlineSignIn => 'Entrar';
@@ -1572,7 +1572,7 @@ class TextsPt extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'As notas dele que valem recorde podem ir para o ranking online';
+      'As notas dele que valem recorde podem ir para o placar online';
 
   @override
   String get onlineNobody => 'Nenhum';
@@ -1600,7 +1600,7 @@ class TextsPt extends Texts {
 
   @override
   String get onlineEmailHint =>
-      'Só para entrar e recuperar a senha; nunca aparece no ranking';
+      'Só para entrar e recuperar a senha; nunca aparece no placar';
 
   @override
   String get onlinePassword => 'Senha';
@@ -1613,7 +1613,7 @@ class TextsPt extends Texts {
 
   @override
   String get onlineUsernameRule =>
-      'De 3 a 20 letras sem acento, números, _ . ou -; aparece no ranking';
+      'De 3 a 20 letras sem acento, números, _ . ou -; aparece no placar';
 
   @override
   String get onlineCheckEmail =>
@@ -1625,7 +1625,7 @@ class TextsPt extends Texts {
   }
 
   @override
-  String get onlineOffline => 'Sem conexão com o ranking. Tente mais tarde.';
+  String get onlineOffline => 'Sem conexão com o placar. Tente mais tarde.';
 
   @override
   String get onlineWrongLogin => 'Email ou senha errados.';
@@ -1650,7 +1650,7 @@ class TextsPt extends Texts {
   String get onlineTooMany => 'Tentativas demais. Espere alguns minutos.';
 
   @override
-  String get onlineOther => 'O ranking não aceitou agora. Tente mais tarde.';
+  String get onlineOther => 'O placar não aceitou agora. Tente mais tarde.';
 
   @override
   String get onlineAutoSend => 'Enviar todas as notas sozinho';
@@ -1660,28 +1660,28 @@ class TextsPt extends Texts {
       'Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.';
 
   @override
-  String get onlineSendThis => 'Enviar ao ranking online';
+  String get onlineSendThis => 'Enviar ao placar online';
 
   @override
-  String get keySendOnline => 'enviar ao ranking online';
+  String get keySendOnline => 'enviar ao placar online';
 
   @override
   String get uploadPending =>
-      'Na fila do ranking online: vai quando houver internet';
+      'Na fila do placar online: vai quando houver internet';
 
   @override
-  String get uploadSent => 'Enviada ao ranking online';
+  String get uploadSent => 'Enviada ao placar online';
 
   @override
-  String get uploadRefused => 'O ranking online não aceitou esta nota';
+  String get uploadRefused => 'O placar online não aceitou esta nota';
 
   @override
   String get uploadNoAccount =>
-      'Para mandar ao ranking online, entre numa conta em Configurações > Ranking online e ligue este cantor';
+      'Para mandar ao placar online, entre numa conta em Configurações > Placar online e ligue este cantor';
 
   @override
   String get uploadNotEligible =>
-      'Só vão ao ranking online notas completas, sem pulos e que não são treino';
+      'Só vão ao placar online notas completas, sem pulos e que não são treino';
 
   @override
   String get showPassword => 'Mostrar a senha';
@@ -1691,5 +1691,5 @@ class TextsPt extends Texts {
 
   @override
   String get uploadNoSummary =>
-      'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o ranking online confere: não dá para enviá-la';
+      'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la';
 }

@@ -2829,13 +2829,13 @@ abstract class Texts {
   /// No description provided for @catOnline.
   ///
   /// In pt, this message translates to:
-  /// **'Ranking online'**
+  /// **'Placar online'**
   String get catOnline;
 
   /// No description provided for @onlineIntro.
   ///
   /// In pt, this message translates to:
-  /// **'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.'**
+  /// **'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o placar online: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.'**
   String get onlineIntro;
 
   /// No description provided for @onlineSignIn.
@@ -2883,7 +2883,7 @@ abstract class Texts {
   /// No description provided for @onlineSingerHint.
   ///
   /// In pt, this message translates to:
-  /// **'As notas dele que valem recorde podem ir para o ranking online'**
+  /// **'As notas dele que valem recorde podem ir para o placar online'**
   String get onlineSingerHint;
 
   /// No description provided for @onlineNobody.
@@ -2919,7 +2919,7 @@ abstract class Texts {
   /// No description provided for @onlineEmailHint.
   ///
   /// In pt, this message translates to:
-  /// **'Só para entrar e recuperar a senha; nunca aparece no ranking'**
+  /// **'Só para entrar e recuperar a senha; nunca aparece no placar'**
   String get onlineEmailHint;
 
   /// No description provided for @onlinePassword.
@@ -2943,7 +2943,7 @@ abstract class Texts {
   /// No description provided for @onlineUsernameRule.
   ///
   /// In pt, this message translates to:
-  /// **'De 3 a 20 letras sem acento, números, _ . ou -; aparece no ranking'**
+  /// **'De 3 a 20 letras sem acento, números, _ . ou -; aparece no placar'**
   String get onlineUsernameRule;
 
   /// No description provided for @onlineCheckEmail.
@@ -2961,7 +2961,7 @@ abstract class Texts {
   /// No description provided for @onlineOffline.
   ///
   /// In pt, this message translates to:
-  /// **'Sem conexão com o ranking. Tente mais tarde.'**
+  /// **'Sem conexão com o placar. Tente mais tarde.'**
   String get onlineOffline;
 
   /// No description provided for @onlineWrongLogin.
@@ -3009,7 +3009,7 @@ abstract class Texts {
   /// No description provided for @onlineOther.
   ///
   /// In pt, this message translates to:
-  /// **'O ranking não aceitou agora. Tente mais tarde.'**
+  /// **'O placar não aceitou agora. Tente mais tarde.'**
   String get onlineOther;
 
   /// No description provided for @onlineAutoSend.
@@ -3027,43 +3027,43 @@ abstract class Texts {
   /// No description provided for @onlineSendThis.
   ///
   /// In pt, this message translates to:
-  /// **'Enviar ao ranking online'**
+  /// **'Enviar ao placar online'**
   String get onlineSendThis;
 
   /// No description provided for @keySendOnline.
   ///
   /// In pt, this message translates to:
-  /// **'enviar ao ranking online'**
+  /// **'enviar ao placar online'**
   String get keySendOnline;
 
   /// No description provided for @uploadPending.
   ///
   /// In pt, this message translates to:
-  /// **'Na fila do ranking online: vai quando houver internet'**
+  /// **'Na fila do placar online: vai quando houver internet'**
   String get uploadPending;
 
   /// No description provided for @uploadSent.
   ///
   /// In pt, this message translates to:
-  /// **'Enviada ao ranking online'**
+  /// **'Enviada ao placar online'**
   String get uploadSent;
 
   /// No description provided for @uploadRefused.
   ///
   /// In pt, this message translates to:
-  /// **'O ranking online não aceitou esta nota'**
+  /// **'O placar online não aceitou esta nota'**
   String get uploadRefused;
 
   /// No description provided for @uploadNoAccount.
   ///
   /// In pt, this message translates to:
-  /// **'Para mandar ao ranking online, entre numa conta em Configurações > Ranking online e ligue este cantor'**
+  /// **'Para mandar ao placar online, entre numa conta em Configurações > Placar online e ligue este cantor'**
   String get uploadNoAccount;
 
   /// No description provided for @uploadNotEligible.
   ///
   /// In pt, this message translates to:
-  /// **'Só vão ao ranking online notas completas, sem pulos e que não são treino'**
+  /// **'Só vão ao placar online notas completas, sem pulos e que não são treino'**
   String get uploadNotEligible;
 
   /// No description provided for @showPassword.
@@ -3081,7 +3081,7 @@ abstract class Texts {
   /// No description provided for @uploadNoSummary.
   ///
   /// In pt, this message translates to:
-  /// **'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o ranking online confere: não dá para enviá-la'**
+  /// **'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la'**
   String get uploadNoSummary;
 }
 

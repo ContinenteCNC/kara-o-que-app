@@ -1548,11 +1548,11 @@ class TextsEs extends Texts {
   String get foldOff => 'no';
 
   @override
-  String get catOnline => 'Ranking en línea';
+  String get catOnline => 'Clasificación en línea';
 
   @override
   String get onlineIntro =>
-      'Opcional. Con una cuenta, puedes enviar las notas de un cantante de este ordenador al ranking de internet: eligiendo cada una (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email. Sin cuenta, todo sigue igual.';
+      'Opcional. Con una cuenta, puedes enviar las notas de un cantante de este ordenador a la clasificación en línea: eligiendo cada una (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email. Sin cuenta, todo sigue igual.';
 
   @override
   String get onlineSignIn => 'Entrar';
@@ -1580,7 +1580,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Sus notas que valen récord pueden ir al ranking en línea';
+      'Sus notas que valen récord pueden ir a la clasificación en línea';
 
   @override
   String get onlineNobody => 'Ninguno';
@@ -1608,7 +1608,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineEmailHint =>
-      'Solo para entrar y recuperar la contraseña; nunca aparece en el ranking';
+      'Solo para entrar y recuperar la contraseña; nunca aparece en la clasificación';
 
   @override
   String get onlinePassword => 'Contraseña';
@@ -1621,7 +1621,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineUsernameRule =>
-      'De 3 a 20 letras sin tilde, números, _ . o -; aparece en el ranking';
+      'De 3 a 20 letras sin tilde, números, _ . o -; aparece en la clasificación';
 
   @override
   String get onlineCheckEmail =>
@@ -1634,7 +1634,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineOffline =>
-      'Sin conexión con el ranking. Inténtalo más tarde.';
+      'Sin conexión con la clasificación. Inténtalo más tarde.';
 
   @override
   String get onlineWrongLogin => 'Correo o contraseña incorrectos.';
@@ -1661,7 +1661,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineOther =>
-      'El ranking no lo aceptó ahora. Inténtalo más tarde.';
+      'La clasificación no lo aceptó ahora. Inténtalo más tarde.';
 
   @override
   String get onlineAutoSend => 'Enviar todas las notas solas';
@@ -1671,28 +1671,28 @@ class TextsEs extends Texts {
       'Apagado: solo van las notas que elijas, en el resultado o en el Historial. Encendido: toda nota nueva que vale récord va sola.';
 
   @override
-  String get onlineSendThis => 'Enviar al ranking en línea';
+  String get onlineSendThis => 'Enviar a la clasificación en línea';
 
   @override
-  String get keySendOnline => 'enviar al ranking en línea';
+  String get keySendOnline => 'enviar a la clasificación en línea';
 
   @override
   String get uploadPending =>
-      'En la cola del ranking en línea: se envía cuando haya internet';
+      'En la cola de la clasificación en línea: se envía cuando haya internet';
 
   @override
-  String get uploadSent => 'Enviada al ranking en línea';
+  String get uploadSent => 'Enviada a la clasificación en línea';
 
   @override
-  String get uploadRefused => 'El ranking en línea no aceptó esta nota';
+  String get uploadRefused => 'La clasificación en línea no aceptó esta nota';
 
   @override
   String get uploadNoAccount =>
-      'Para enviarla al ranking en línea, entra en una cuenta en Ajustes > Ranking en línea y vincula a este cantante';
+      'Para enviarla a la clasificación en línea, entra en una cuenta en Ajustes > Clasificación en línea y vincula a este cantante';
 
   @override
   String get uploadNotEligible =>
-      'Solo van al ranking en línea notas completas, sin saltos y que no son práctica';
+      'Solo van a la clasificación en línea notas completas, sin saltos y que no son práctica';
 
   @override
   String get showPassword => 'Mostrar la contraseña';
@@ -1702,5 +1702,5 @@ class TextsEs extends Texts {
 
   @override
   String get uploadNoSummary =>
-      'Esta sesión es de antes de la versión 0.11 y no tiene el resumen nota por nota que revisa el ranking en línea: no se puede enviar';
+      'Esta sesión es de antes de la versión 0.11 y no tiene el resumen nota por nota que revisa la clasificación en línea: no se puede enviar';
 }

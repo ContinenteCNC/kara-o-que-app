@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.11.5 (2026-12-20)
+
+- Em português o programa fala só em "placar": "Placar online" em Configurações, "Enviar ao placar online",
+  e o mesmo no README, na página de privacidade e no email de confirmação. O inglês continua "ranking"; o espanhol
+  passou a "clasificación en línea" (alemão, francês, italiano, holandês, russo e ucraniano já usavam o termo
+  próprio de cada língua; o polonês mantém "ranking", que é a palavra comum lá).
+
 ## 0.11.4 (2026-12-20)
 
 - Placar > Histórico: sessão completa e sem pulos que não pode ir ao ranking online ganha uma nuvem apagada que explica

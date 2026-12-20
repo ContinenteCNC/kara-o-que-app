@@ -21,7 +21,7 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 - 🎶 **Reproduce tus canciones de UltraStar** (`.txt` + audio) tal como están, en subcarpetas.
 - 〰️ **Curva continua de la voz**, con aguja de afinación y "aciertos en verde" para ver al momento qué sumó puntos.
 - 🏆 **Nota de 0 a 10.000**, notas doradas, marcador por canción e historial de cada cantante.
-- 🌍 **Ranking en línea opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. [Privacidad](PRIVACY.md#english).
+- 🌍 **Clasificación en línea opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. [Privacidad](PRIVACY.md#english).
 - 🎙️ **Graba tu voz** y escúchala después con el instrumental, con reverberación, ecualizador y compresor. Exporta a MP3 o WAV.
 - 🎚️ **Cambia el tono** de la canción (de -6 a +6 semitonos) para que encaje con tu voz.
 - 🔊 **Mismo volumen en todas las canciones** y **retorno de tu voz por los altavoces**, en vivo.
@@ -59,7 +59,7 @@ El instalador sale de `installer\build.ps1` (necesita [Inno Setup 6](https://jrs
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decodificación y volumen, base SQLite y grabaciones, canciones nuevas. |
 | `crates/koq-api` | La única parte que Flutter ve ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | La interfaz en Flutter. |
-| `supabase/` | El ranking en línea: base de datos, reglas de acceso y la función que revisa cada nota. |
+| `supabase/` | La clasificación en línea: base de datos, reglas de acceso y la función que revisa cada nota. |
 
 Kara-o-que? es la versión nueva del [karaoke en Python](https://github.com/ContinenteCNC/Kara-oque).
 
