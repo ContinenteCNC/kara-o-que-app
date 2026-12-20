@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/scheduler.dart';
@@ -34,7 +35,17 @@ class _SingScreenState extends State<SingScreen>
   static const _praise = 2.0;
 
   late final Stage _stage = widget.open.stage!;
+
+  /// Teste: a voz vem deste arquivo, não do microfone.
+  late final String? _voiceFile = _stage.voiceInput();
+
+  /// Volume da voz do arquivo que toca junto (teste); a detecção não muda.
+  double _voiceVolume = 1;
+
   late final SongView _song = widget.open.view!;
+
+  /// Acertos em verde (tecla L); começa como está em Configurações.
+  late bool _greenHits = _song.greenHits;
   late final ValueNotifier<Frame> _frame;
   late final Ticker _ticker;
   late final AppLifecycleListener _lifecycle;
@@ -197,6 +208,47 @@ class _SingScreenState extends State<SingScreen>
     await _show(volumeHint(name, music ?? vocal!));
   }
 
+  /// G desce e Shift+G sobe o volume da voz na caixa, nos degraus de M e V (100% = 0 dB; mudo = desligado).
+  /// Fica salvo, como na tela Antes de cantar. Acima de 0 dB, só pelo controle de lá.
+  Future<void> _stepMonitor() async {
+    final open = widget.open;
+    final on = open.monitor ?? open.view?.monitor ?? false;
+    final db = open.monitor == null
+        ? (open.view?.monitorDb ?? 0)
+        : open.monitorDb;
+    final now = on ? math.min(1.0, math.pow(10, db / 20).toDouble()) : 0.0;
+    final next = volumeStep(now);
+    final nextOn = next > 0;
+    final nextDb = nextOn
+        ? (20 * math.log(next) / math.ln10 * 10).round() / 10
+        : db;
+    open
+      ..monitor = nextOn
+      ..monitorDb = nextDb;
+    unawaited(_show(volumeHint(tr.monitorName, next)));
+    try {
+      await _stage.setMonitor(on_: nextOn, gainDb: nextDb);
+    } catch (e) {
+      if (mounted) tell(context, problemText(e).$1);
+    }
+  }
+
+  String _params() {
+    final s = _song;
+    String n(double v, [int d = 2]) => decimal(v, d);
+    return tr.detectionParams(
+      n(s.threshold),
+      '${s.gateDb.round()}',
+      '${s.window}',
+      '${s.minHz.round()}',
+      '${s.maxHz.round()}',
+      '${s.analyses.round()}',
+      n(s.tolerance),
+      '${_stage.audioStatus().delayMs.round()}',
+      s.anyOctave ? tr.foldOn : tr.foldOff,
+    );
+  }
+
   Future<void> _show(String hint) async {
     final id = ++_hintId;
     setState(() => _hint = hint);
@@ -223,6 +275,16 @@ class _SingScreenState extends State<SingScreen>
       ),
       LogicalKeyboardKey.keyC when _song.hasVocal => _toggleOriginal,
       LogicalKeyboardKey.keyP => _toggleNeedle,
+      LogicalKeyboardKey.keyL => () {
+        setState(() => _greenHits = !_greenHits);
+        unawaited(_show(_greenHits ? tr.greenHitsOn : tr.greenHitsOff));
+      },
+      LogicalKeyboardKey.keyG when _voiceFile != null => () {
+        _voiceVolume = volumeStep(_voiceVolume);
+        _stage.setVoiceVolume(volume: _voiceVolume);
+        unawaited(_show(volumeHint(tr.voiceFileVolume, _voiceVolume)));
+      },
+      LogicalKeyboardKey.keyG => _stepMonitor,
       LogicalKeyboardKey.keyD => () => setState(
         () => _diagnostics = !_diagnostics,
       ),
@@ -274,6 +336,8 @@ class _SingScreenState extends State<SingScreen>
                   ('C', tr.keyOriginalCurve),
                 ],
                 ('P', tr.keyNeedle),
+                ('G', tr.keyMonitor),
+                ('L', tr.keyGreenHits),
                 ('Shift', tr.keyLouder),
                 ('D', tr.keyDiagnostics),
                 ('Esc', tr.keyStop),
@@ -412,6 +476,7 @@ class _SingScreenState extends State<SingScreen>
               _song,
               _frame,
               original: _showOriginal ? _original : null,
+              greenHits: _greenHits,
             ),
           ),
         ),
@@ -488,6 +553,22 @@ class _SingScreenState extends State<SingScreen>
             original: _original,
             status: _stage.audioStatus,
             stalls: () => _stalls,
+          ),
+        ),
+      if (_voiceFile case final file?)
+        Positioned(
+          left: 32,
+          top: 10,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                tr.voiceFileBadge(file.split(RegExp(r'[\\/]')).last),
+                style: inter(13, color: Palco.amber, weight: FontWeight.w600),
+              ),
+              // Para conferir que o 1.x e este rodam com os mesmos valores.
+              Text(_params(), style: inter(12, color: Palco.amber)),
+            ],
           ),
         ),
       if (_hint != null)

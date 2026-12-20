@@ -1475,4 +1475,75 @@ class TextsUk extends Texts {
 
   @override
   String get dontRemind => 'Більше не нагадувати';
+
+  @override
+  String get keyMonitor => 'голос у колонці';
+
+  @override
+  String get monitorName => 'Твій голос у колонці';
+
+  @override
+  String get voiceFile => 'Голос із файлу замість мікрофона (тест)';
+
+  @override
+  String get voiceFileHint =>
+      'Для порівняння версій: пісня грає, а голос із файлу вимірюється так, ніби він іде з мікрофона. Використай голос, експортований без ефектів, що починається разом із піснею. Нічого не записується і не зберігається.';
+
+  @override
+  String get voiceFilePick => 'Вибрати файл';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Тест: голос із $name (не зберігається)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Відкриваю файл...';
+
+  @override
+  String get voiceFileVolume => 'Голос із файлу';
+
+  @override
+  String get keyGreenHits => 'влучання зеленим';
+
+  @override
+  String get greenHitsOn => 'Влучання зеленим: увімк.';
+
+  @override
+  String get greenHitsOff => 'Влучання зеленим: вимк.';
+
+  @override
+  String get greenHits => 'Влучання зеленим';
+
+  @override
+  String get greenHitsHint =>
+      'Блок і крива стають зеленими там, де ви влучаєте; вимк.: зеленим стає лише блок, крива біла. L перемикає під час пісні';
+
+  @override
+  String get curveGap => 'З\'єднувати короткі розриви кривої';
+
+  @override
+  String get curveGapHint =>
+      'Розриви розпізнавання до цієї довжини з\'єднуються; 0 = крива рветься на кожному розриві. Не змінює оцінку';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · мін. гучність $gate дБ · вікно $window · $low–$high Гц · $rate/с · влучання ±$tol · затримка $delay мс · октава $fold';
+  }
+
+  @override
+  String get foldOn => 'так';
+
+  @override
+  String get foldOff => 'ні';
 }

@@ -111,6 +111,7 @@ pub fn measure(engine: &mut Engine, worker: &mut MicWorker) -> Result<Measured, 
             samples: sig.signal.iter().flat_map(|s| [*s, *s]).collect(),
         }),
         vocal: None,
+        extra: None,
         looped: false,
     }));
     engine.control.send(Command::Play);

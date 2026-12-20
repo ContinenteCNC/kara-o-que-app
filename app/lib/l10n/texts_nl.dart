@@ -1483,4 +1483,76 @@ class TextsNl extends Texts {
 
   @override
   String get dontRemind => 'Niet meer herinneren';
+
+  @override
+  String get keyMonitor => 'stem via speaker';
+
+  @override
+  String get monitorName => 'Je stem via de speaker';
+
+  @override
+  String get voiceFile =>
+      'Stem uit een bestand in plaats van de microfoon (test)';
+
+  @override
+  String get voiceFileHint =>
+      'Om versies te vergelijken: het nummer speelt en de stem uit het bestand wordt gemeten alsof die van de microfoon komt. Gebruik een zonder effecten geëxporteerde stem die met het nummer begint. Er wordt niets opgenomen of bewaard.';
+
+  @override
+  String get voiceFilePick => 'Bestand kiezen';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: stem uit $name (niet bewaard)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Bestand openen...';
+
+  @override
+  String get voiceFileVolume => 'Stem uit het bestand';
+
+  @override
+  String get keyGreenHits => 'treffers in groen';
+
+  @override
+  String get greenHitsOn => 'Treffers in groen: aan';
+
+  @override
+  String get greenHitsOff => 'Treffers in groen: uit';
+
+  @override
+  String get greenHits => 'Treffers in groen';
+
+  @override
+  String get greenHitsHint =>
+      'Vak en curve worden groen waar je de noot raakt; uit: alleen het vak wordt groen, de curve blijft wit. L schakelt tijdens het nummer';
+
+  @override
+  String get curveGap => 'Korte gaten in de curve overbruggen';
+
+  @override
+  String get curveGapHint =>
+      'Detectiegaten tot deze lengte worden overbrugd; 0 = de curve breekt bij elk gat. Verandert de score niet';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · minimaal volume $gate dB · venster $window · $low–$high Hz · $rate/s · raak ±$tol · vertraging $delay ms · octaaf $fold';
+  }
+
+  @override
+  String get foldOn => 'aan';
+
+  @override
+  String get foldOff => 'uit';
 }

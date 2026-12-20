@@ -1,7 +1,7 @@
 //! O canto: uma thread é dona do áudio, da gravação e da análise; a interface pede retratos.
 
 use crate::api::recordings::voice_settings;
-use crate::api::settings::{Number, Toggle};
+use crate::api::settings::{Number, Toggle, curve_gap};
 use crate::api::stage::{
     AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, SongView,
 };
@@ -15,7 +15,7 @@ use koq_audio::live::{Live, Settings};
 use koq_audio::monitor::{LiveFx, MonitorControl};
 use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
 use koq_audio::record::Recorder;
-use koq_audio::worker::MicWorker;
+use koq_audio::worker::{MicBlock, MicWorker};
 use koq_core::score::Scorer;
 use koq_core::ultrastar::{Kind, Song, SongError};
 use koq_media::tone;
@@ -85,6 +85,8 @@ enum Order {
     Discard {
         reply: Sender<()>,
     },
+    /// Teste: a voz do arquivo também toca, como faixa extra (`None` = tira).
+    Voice(Option<Arc<Track>>),
 }
 
 /// O que a thread do canto mostra à interface.
@@ -159,6 +161,8 @@ struct Opened {
     /// Troca quando os dispositivos são reabertos.
     health: Mutex<(Arc<Timing>, Arc<Faults>)>,
     view: Mutex<View>,
+    /// Teste: voz de um arquivo (na taxa da música, alinhada a ela) no lugar do microfone. Não grava nem salva.
+    voice_in: Mutex<Option<(PathBuf, Arc<Vec<f32>>)>>,
 }
 
 impl Opened {
@@ -289,10 +293,39 @@ impl Running {
         }
     }
 
+    /// Volume da voz do arquivo que toca no teste (0 = muda). A detecção não muda.
+    pub fn set_voice_volume(&self, volume: f32) {
+        lock(&self.opened.sound).0.set_extra_volume(volume);
+    }
+
     pub fn set_volumes(&self, music: f32, vocal: f32) {
         let mut s = lock(&self.opened.sound);
         s.1 = [music, vocal];
         s.0.set_volumes(music, vocal);
+    }
+
+    /// Teste: a voz de um arquivo entra no lugar do microfone (`None` = microfone de novo). O arquivo
+    /// precisa começar junto com a música, como as gravações e a voz exportada. O caminho fica salvo.
+    pub fn set_voice_input(&self, path: Option<PathBuf>) -> Result<(), AppError> {
+        let Some(path) = path else {
+            *lock(&self.opened.voice_in) = None;
+            self.send(Order::Voice(None));
+            return Ok(());
+        };
+        let voice = tracks::load_voice(&path, self.opened.rate)?;
+        // Toca como saiu do microfone: sem ganho nem efeitos, nos dois canais.
+        let stereo = voice.iter().flat_map(|v| [*v, *v]).collect();
+        self.send(Order::Voice(Some(Arc::new(Track { samples: stereo }))));
+        data()?
+            .config
+            .set("test", "voice_file", path.display().to_string())?;
+        *lock(&self.opened.voice_in) = Some((path, Arc::new(voice)));
+        Ok(())
+    }
+
+    /// O arquivo que está no lugar do microfone, se há um.
+    pub fn voice_input(&self) -> Option<PathBuf> {
+        lock(&self.opened.voice_in).as_ref().map(|v| v.0.clone())
     }
 
     pub fn set_monitor(&self, on: bool, gain_db: f64) -> Result<(), AppError> {
@@ -309,6 +342,11 @@ impl Running {
     }
 
     pub fn save(&self, ranked: bool) -> Result<u32, AppError> {
+        if lock(&self.opened.voice_in).is_some() {
+            // Teste com a voz de um arquivo: nada vai para o histórico nem para o placar.
+            self.discard();
+            return Ok(0);
+        }
         let (reply, answer) = channel();
         self.send(Order::Save { ranked, reply });
         let stopped = |_| Problem::Storage.with("o canto já foi fechado");
@@ -370,9 +408,9 @@ impl Running {
 
     pub fn view(&self) -> Result<SongView, AppError> {
         let o = &self.opened;
-        let (golden, (gate_db, threshold)) = {
+        let (golden, (gate_db, threshold), any_octave) = {
             let live = &lock(&o.view).live;
-            (live.scorer.golden().total, live.limits())
+            (live.scorer.golden().total, live.limits(), live.any_octave())
         };
         // Antes de `data`: ela também consulta as configurações.
         let can_change_tone = tracks::can_change_tone();
@@ -401,11 +439,20 @@ impl Running {
             voice_wave: o.waves[1].clone(),
             show_original: o.show_original,
             show_needle: o.show_needle,
+            green_hits: Toggle::GreenHits.read(&d.config),
+            curve_gap: curve_gap(&d.config),
             monitor,
             monitor_db,
+            voice_file: d.config.get("test", "voice_file"),
             gate_db,
             threshold,
             tolerance: koq_core::score::TOLERANCE,
+            window: (koq_core::pitch::WINDOW as f64 * (f64::from(o.mic_rate) / 48_000.0).max(1.0))
+                as u32,
+            analyses: koq_audio::live::FPS,
+            min_hz: koq_core::pitch::MIN_HZ,
+            max_hz: koq_core::pitch::MAX_HZ,
+            any_octave,
             has_vocal: o.has_vocal,
             music_volume: o.volumes.0,
             vocal_volume: o.volumes.1,
@@ -708,6 +755,7 @@ fn start(
         sound: Mutex::new((sound, start_volumes)),
         monitor: Mutex::new(monitor),
         view: Mutex::new(view),
+        voice_in: Mutex::new(None),
         txt,
         song,
         files,
@@ -716,6 +764,7 @@ fn start(
     let playing = Playing {
         instrumental,
         vocal,
+        extra: None,
         looped: false,
     };
     engine.control.send(Command::Load(playing.clone()));
@@ -830,6 +879,11 @@ impl Thread {
                 self.drop_take();
                 let _ = reply.send(());
             }
+            Order::Voice(track) => {
+                // Só na tela Antes de cantar: carregar volta a música ao começo, parada.
+                self.playing.extra = track;
+                self.tell(Command::Load(self.playing.clone()));
+            }
         }
     }
 
@@ -895,6 +949,7 @@ impl Thread {
     }
 
     fn sing(&mut self, record: bool) {
+        let record = record && lock(&self.opened.voice_in).is_none();
         self.drop_take();
         let o = &self.opened;
         if let Ok(d) = data() {
@@ -942,7 +997,28 @@ impl Thread {
         let mut recorder = self.take.as_mut().and_then(|t| t.recorder.as_mut());
         let mut failed = false;
         let began = Instant::now();
+        let voice = lock(&opened.voice_in).as_ref().map(|v| v.1.clone());
+        let mut swapped = Vec::new();
         self.worker.poll(&mut |b| {
+            // Teste: no lugar de cada amostra do microfone, a do arquivo no mesmo ponto da música. O
+            // relógio, os blocos e o caminho até a tela continuam os do microfone de verdade.
+            if let Some(v) = &voice {
+                swapped.clear();
+                swapped.extend((0..b.samples.len()).map(|k| {
+                    b.music
+                        .map(|(p, step)| (p + step * k as f64).round())
+                        .filter(|i| *i >= 0.0)
+                        .and_then(|i| v.get(i as usize).copied())
+                        .unwrap_or(0.0)
+                }));
+                let fake = MicBlock {
+                    index: b.index,
+                    samples: &swapped,
+                    music: b.music,
+                };
+                lock(&opened.view).live.feed(&fake);
+                return;
+            }
             // O disco fica fora da trava: a interface não espera por ele.
             let keep = lock(&opened.view).live.feed(&b);
             if keep && let Some(r) = &mut recorder {

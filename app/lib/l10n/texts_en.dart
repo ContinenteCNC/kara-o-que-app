@@ -1470,4 +1470,75 @@ class TextsEn extends Texts {
 
   @override
   String get dontRemind => 'Don\'t remind me again';
+
+  @override
+  String get keyMonitor => 'voice on speaker';
+
+  @override
+  String get monitorName => 'Your voice on the speaker';
+
+  @override
+  String get voiceFile => 'Voice from a file instead of the microphone (test)';
+
+  @override
+  String get voiceFileHint =>
+      'To compare versions: the song plays and the file\'s voice is measured as if it came from the microphone. Use a voice exported without effects that starts with the song. Nothing is recorded or saved.';
+
+  @override
+  String get voiceFilePick => 'Choose file';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: voice from $name (not saved)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Opening the file...';
+
+  @override
+  String get voiceFileVolume => 'Voice from the file';
+
+  @override
+  String get keyGreenHits => 'hits in green';
+
+  @override
+  String get greenHitsOn => 'Hits in green: on';
+
+  @override
+  String get greenHitsOff => 'Hits in green: off';
+
+  @override
+  String get greenHits => 'Hits in green';
+
+  @override
+  String get greenHitsHint =>
+      'Box and curve turn green where you hit the note; off, only the box turns green and the curve stays white. L switches during the song';
+
+  @override
+  String get curveGap => 'Bridge short gaps in the curve';
+
+  @override
+  String get curveGapHint =>
+      'Detection gaps up to this long are bridged; 0 = the curve breaks at every gap. Does not change the score';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · minimum volume $gate dB · window $window · $low–$high Hz · $rate/s · hit ±$tol · delay $delay ms · octave folding $fold';
+  }
+
+  @override
+  String get foldOn => 'on';
+
+  @override
+  String get foldOff => 'off';
 }

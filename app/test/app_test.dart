@@ -117,6 +117,12 @@ class _Rust extends Fake implements RustLibApi {
   bool uvrReminder = false;
 
   @override
+  Future<String?> crateApiSettingsPickAudioFile({
+    required String title,
+    String? from,
+  }) async => r'D:\teste\voz.wav';
+
+  @override
   Future<Startup> crateApiSettingsStartup() async =>
       Startup(fullScreen: false, uvrReminder: uvrReminder);
 
@@ -148,6 +154,8 @@ class _Rust extends Fake implements RustLibApi {
     fullScreen: false,
     showOriginal: true,
     showNeedle: true,
+    greenHits: true,
+    curveGap: 0,
     monitor: false,
     monitorDb: 0,
     microphone: 'desligado',
@@ -461,11 +469,19 @@ class _Stage extends Fake implements Stage {
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
     showNeedle: true,
+    greenHits: true,
+    curveGap: 0,
     monitor: monitor,
     monitorDb: 0,
+    voiceFile: null,
     gateDb: -50,
     threshold: .15,
     tolerance: .5,
+    window: 2048,
+    analyses: 60,
+    minHz: 70,
+    maxHz: 1100,
+    anyOctave: true,
     hasVocal: true,
     musicVolume: 1,
     vocalVolume: 0,
@@ -571,6 +587,21 @@ class _Stage extends Fake implements Stage {
 
   @override
   Future<void> discard() async => done.add('discard');
+  @override
+  Future<void> setMonitor({required bool on_, required double gainDb}) async =>
+      done.add('monitor $on_ $gainDb');
+  String? voice;
+  @override
+  String? voiceInput() => voice;
+  @override
+  void setVoiceVolume({required double volume}) =>
+      done.add('volume da voz $volume');
+  @override
+  Future<void> setVoiceInput({String? path}) async {
+    voice = path;
+    done.add('voz $path');
+  }
+
   @override
   Future<void> close() async => done.add('close');
   @override
@@ -982,8 +1013,20 @@ void main() {
     );
     final r = tester.getRect(button.first);
     await tester.tapAt(Offset(r.center.dx, r.bottom - 2));
-    await key(tester, LogicalKeyboardKey.escape);
+    await tester.pump();
     expect(rust.stage.done, contains('sing false'));
+    // G desce o volume da voz na caixa (100% -> 80%), Shift+G volta.
+    await key(tester, LogicalKeyboardKey.keyG);
+    expect(find.text('Sua voz na caixa: 80%'), findsOneWidget);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await key(tester, LogicalKeyboardKey.keyG);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    expect(
+      rust.stage.done,
+      containsAllInOrder(['monitor true -1.9', 'monitor true 0.0']),
+    );
+    await tester.pump(const Duration(seconds: 2));
+    await key(tester, LogicalKeyboardKey.escape);
   });
 
   testWidgets('o aviso do UVR que faltou: abrir a página e não lembrar mais', (
@@ -1005,5 +1048,36 @@ void main() {
       find.text('O Ultimate Vocal Remover 6 não foi instalado'),
       findsNothing,
     );
+  });
+
+  testWidgets('a voz de um arquivo no lugar do microfone', (tester) async {
+    tester.view
+      ..physicalSize = const Size(1280, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const KaraOQueApp());
+    await tester.pumpAndSettle();
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.enter);
+    final row = find.ancestor(
+      of: find.text('Voz de um arquivo no lugar do microfone (teste)'),
+      matching: find.byType(Row),
+    );
+    await tester.tap(
+      find.descendant(of: row.first, matching: find.byType(Switch)),
+    );
+    await tester.pumpAndSettle();
+    expect(rust.stage.done, contains(r'voz D:\teste\voz.wav'));
+    expect(find.text('voz.wav'), findsOneWidget);
+    await tester.tap(find.text('Cantar').last);
+    await tester.pump();
+    expect(find.text('Teste: voz de voz.wav (não salva)'), findsOneWidget);
+    expect(rust.stage.done, contains('sing false'));
+    await key(tester, LogicalKeyboardKey.keyG);
+    expect(find.text('Voz do arquivo: 80%'), findsOneWidget);
+    expect(rust.stage.done, contains('volume da voz 0.8'));
+    await tester.pump(const Duration(seconds: 2));
+    rust.stage.voice = null;
+    await key(tester, LogicalKeyboardKey.escape);
   });
 }

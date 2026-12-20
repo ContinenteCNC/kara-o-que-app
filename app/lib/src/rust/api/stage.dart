@@ -51,6 +51,13 @@ abstract class Stage implements RustOpaqueInterface {
   /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
   Future<void> setTone({required int tone});
 
+  /// Teste: a voz de um arquivo (que começa junto com a música) no lugar do microfone; `None` volta ao
+  /// microfone. Com o arquivo, não grava nem salva a sessão.
+  Future<void> setVoiceInput({String? path});
+
+  /// Volume da voz do arquivo que toca no teste (0 = muda). A detecção não muda.
+  void setVoiceVolume({required double volume});
+
   void setVolumes({required double music, required double vocal});
 
   /// Começa do zero, ou recomeça descartando o que foi cantado.
@@ -60,6 +67,9 @@ abstract class Stage implements RustOpaqueInterface {
   Future<bool> toneReady({required int tone});
 
   Future<SongView> view();
+
+  /// O arquivo no lugar do microfone, se há um.
+  String? voiceInput();
 }
 
 /// Estado do áudio, para o diagnóstico.
@@ -509,9 +519,18 @@ class SongView {
   /// O ponteiro de afinação começa à mostra.
   final bool showNeedle;
 
+  /// Acertos em verde ao abrir (tecla L troca): caixa acertada e curva verdes por cima dela.
+  final bool greenHits;
+
+  /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
+  final double curveGap;
+
   /// Retorno da voz ao vivo: ligado e volume (dB).
   final bool monitor;
   final double monitorDb;
+
+  /// Último arquivo de voz usado no lugar do microfone (teste).
+  final String? voiceFile;
 
   /// Volume mínimo (dB) e limiar de periodicidade do microfone.
   final double gateDb;
@@ -519,6 +538,13 @@ class SongView {
 
   /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
   final double tolerance;
+
+  /// Para conferir a detecção: amostras por análise, análises por segundo, faixa (Hz) e dobra de oitava.
+  final int window;
+  final double analyses;
+  final double minHz;
+  final double maxHz;
+  final bool anyOctave;
 
   /// A voz original está num arquivo separado e tem volume próprio.
   final bool hasVocal;
@@ -556,11 +582,19 @@ class SongView {
     required this.voiceWave,
     required this.showOriginal,
     required this.showNeedle,
+    required this.greenHits,
+    required this.curveGap,
     required this.monitor,
     required this.monitorDb,
+    this.voiceFile,
     required this.gateDb,
     required this.threshold,
     required this.tolerance,
+    required this.window,
+    required this.analyses,
+    required this.minHz,
+    required this.maxHz,
+    required this.anyOctave,
     required this.hasVocal,
     required this.musicVolume,
     required this.vocalVolume,
@@ -590,11 +624,19 @@ class SongView {
       voiceWave.hashCode ^
       showOriginal.hashCode ^
       showNeedle.hashCode ^
+      greenHits.hashCode ^
+      curveGap.hashCode ^
       monitor.hashCode ^
       monitorDb.hashCode ^
+      voiceFile.hashCode ^
       gateDb.hashCode ^
       threshold.hashCode ^
       tolerance.hashCode ^
+      window.hashCode ^
+      analyses.hashCode ^
+      minHz.hashCode ^
+      maxHz.hashCode ^
+      anyOctave.hashCode ^
       hasVocal.hashCode ^
       musicVolume.hashCode ^
       vocalVolume.hashCode ^
@@ -626,11 +668,19 @@ class SongView {
           voiceWave == other.voiceWave &&
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
+          greenHits == other.greenHits &&
+          curveGap == other.curveGap &&
           monitor == other.monitor &&
           monitorDb == other.monitorDb &&
+          voiceFile == other.voiceFile &&
           gateDb == other.gateDb &&
           threshold == other.threshold &&
           tolerance == other.tolerance &&
+          window == other.window &&
+          analyses == other.analyses &&
+          minHz == other.minHz &&
+          maxHz == other.maxHz &&
+          anyOctave == other.anyOctave &&
           hasVocal == other.hasVocal &&
           musicVolume == other.musicVolume &&
           vocalVolume == other.vocalVolume &&

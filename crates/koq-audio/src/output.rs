@@ -31,6 +31,8 @@ impl Track {
 pub struct Song {
     pub instrumental: Arc<Track>,
     pub vocal: Option<Arc<Track>>,
+    /// Mais uma faixa com volume próprio (teste: a voz de um arquivo no lugar do microfone).
+    pub extra: Option<Arc<Track>>,
     /// Recomeça ao chegar ao fim (só para testes longos).
     pub looped: bool,
 }
@@ -63,6 +65,7 @@ pub enum OutMark {
 pub struct OutputShared {
     instrumental: AtomicU32,
     vocal: AtomicU32,
+    extra: AtomicU32,
     position: AtomicU64,
     buffer: AtomicU32,
     largest: AtomicU32,
@@ -74,6 +77,7 @@ impl Default for OutputShared {
         Self {
             instrumental: AtomicU32::new(1f32.to_bits()),
             vocal: AtomicU32::new(0f32.to_bits()),
+            extra: AtomicU32::new(1f32.to_bits()),
             position: AtomicU64::new(0),
             buffer: AtomicU32::new(0),
             largest: AtomicU32::new(0),
@@ -86,6 +90,11 @@ impl OutputShared {
     pub fn set_volumes(&self, instrumental: f32, vocal: f32) {
         self.instrumental.store(instrumental.to_bits(), Relaxed);
         self.vocal.store(vocal.to_bits(), Relaxed);
+    }
+
+    /// Volume da faixa extra.
+    pub fn set_extra_volume(&self, extra: f32) {
+        self.extra.store(extra.to_bits(), Relaxed);
     }
 
     /// Posição da música, em amostras.
@@ -119,7 +128,7 @@ pub struct OutputPath {
     pending: Option<Command>,
     fade: f32,
     fade_step: f32,
-    gains: (f32, f32),
+    gains: (f32, f32, f32),
     moving: bool,
     frame: u64,
     buffer: usize,
@@ -148,7 +157,7 @@ impl OutputPath {
             pending: None,
             fade: 0.0,
             fade_step: (1.0 / (FADE_S * f64::from(rate))) as f32,
-            gains: (1.0, 0.0),
+            gains: (1.0, 0.0, 1.0),
             moving: false,
             frame: 0,
             buffer: 0,
@@ -214,11 +223,13 @@ impl OutputPath {
         let want = (
             f32::from_bits(self.shared.instrumental.load(Relaxed)),
             f32::from_bits(self.shared.vocal.load(Relaxed)),
+            f32::from_bits(self.shared.extra.load(Relaxed)),
         );
         let ramp = 1.0 / frames.max(1) as f32;
         let slope = (
             (want.0 - self.gains.0) * ramp,
             (want.1 - self.gains.1) * ramp,
+            (want.2 - self.gains.2) * ramp,
         );
 
         for (k, o) in out.chunks_exact_mut(channels).enumerate() {
@@ -260,6 +271,12 @@ impl OutputPath {
                     let s = v.at(self.pos);
                     l += s.0 * gv;
                     r += s.1 * gv;
+                }
+                if let Some(x) = &song.extra {
+                    let gx = (self.gains.2 + slope.2 * k as f32) * self.fade;
+                    let s = x.at(self.pos);
+                    l += s.0 * gx;
+                    r += s.1 * gx;
                 }
                 self.pos += 1;
             }

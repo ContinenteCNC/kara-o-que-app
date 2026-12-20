@@ -1475,4 +1475,75 @@ class TextsPl extends Texts {
 
   @override
   String get dontRemind => 'Nie przypominaj więcej';
+
+  @override
+  String get keyMonitor => 'głos w głośniku';
+
+  @override
+  String get monitorName => 'Twój głos w głośniku';
+
+  @override
+  String get voiceFile => 'Głos z pliku zamiast mikrofonu (test)';
+
+  @override
+  String get voiceFileHint =>
+      'Do porównywania wersji: piosenka gra, a głos z pliku jest mierzony tak, jakby szedł z mikrofonu. Użyj głosu wyeksportowanego bez efektów, który zaczyna się razem z piosenką. Nic nie jest nagrywane ani zapisywane.';
+
+  @override
+  String get voiceFilePick => 'Wybierz plik';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: głos z $name (nie zapisano)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Otwieranie pliku...';
+
+  @override
+  String get voiceFileVolume => 'Głos z pliku';
+
+  @override
+  String get keyGreenHits => 'trafienia na zielono';
+
+  @override
+  String get greenHitsOn => 'Trafienia na zielono: wł.';
+
+  @override
+  String get greenHitsOff => 'Trafienia na zielono: wył.';
+
+  @override
+  String get greenHits => 'Trafienia na zielono';
+
+  @override
+  String get greenHitsHint =>
+      'Pole i krzywa robią się zielone tam, gdzie trafiasz; wyłączone: tylko pole robi się zielone, krzywa zostaje biała. L przełącza w trakcie piosenki';
+
+  @override
+  String get curveGap => 'Łącz krótkie przerwy krzywej';
+
+  @override
+  String get curveGapHint =>
+      'Przerwy w wykrywaniu do tej długości są łączone; 0 = krzywa przerywa się przy każdej przerwie. Nie zmienia wyniku';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · min. głośność $gate dB · okno $window · $low–$high Hz · $rate/s · trafienie ±$tol · opóźnienie $delay ms · oktawa $fold';
+  }
+
+  @override
+  String get foldOn => 'tak';
+
+  @override
+  String get foldOff => 'nie';
 }
