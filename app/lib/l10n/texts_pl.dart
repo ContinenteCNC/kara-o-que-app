@@ -1517,7 +1517,7 @@ class TextsPl extends Texts {
 
   @override
   String get greenHitsHint =>
-      'Pole i krzywa robią się zielone tam, gdzie trafiasz; wyłączone: turkusowe pole i biała krzywa. L przełącza w trakcie piosenki';
+      'Pole i krzywa robią się zielone tam, gdzie trafiasz; wyłączone: tylko pole robi się zielone, krzywa zostaje biała. L przełącza w trakcie piosenki';
 
   @override
   String get curveGap => 'Łącz krótkie przerwy krzywej';

@@ -445,7 +445,7 @@
   "greenHitsOn": "Hits in green: on",
   "greenHitsOff": "Hits in green: off",
   "greenHits": "Hits in green",
-  "greenHitsHint": "Box and curve turn green where you hit the note; off, turquoise box and white curve. L switches during the song",
+  "greenHitsHint": "Box and curve turn green where you hit the note; off, only the box turns green and the curve stays white. L switches during the song",
   "curveGap": "Bridge short gaps in the curve",
   "curveGapHint": "Detection gaps up to this long are bridged; 0 = the curve breaks at every gap. Does not change the score",
   "detectionParams": "YIN {yin} · minimum volume {gate} dB · window {window} · {low}–{high} Hz · {rate}/s · hit ±{tol} · delay {delay} ms · octave folding {fold}",

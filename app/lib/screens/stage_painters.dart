@@ -22,7 +22,7 @@ class NotesPainter extends CustomPainter {
   final OriginalVoice? original;
 
   /// Acertos em verde (tecla L), como no Karaokê 1.x: caixa acertada verde e a curva verde por cima
-  /// dela, branca no resto; 5 px, sem contorno. Desligado: caixa turquesa e curva branca com contorno.
+  /// dela, branca no resto; 5 px, sem contorno. Desligado: a mesma caixa verde e a curva toda branca com contorno.
   final bool greenHits;
   late final double _low;
   late final double _high;
@@ -36,7 +36,7 @@ class NotesPainter extends CustomPainter {
   static const before = after * nowAt / (1 - nowAt);
 
   /// Salto maior que isto (semitons) separa a curva em pedaços. A falha da detecção que ainda é ligada
-  /// por cima vem das Configurações (`song.curveGap`, padrão 0,1 s).
+  /// por cima vem das Configurações (`song.curveGap`, padrão 0).
   static const _jump = 6.0;
 
   /// Quanto a ponta da curva fica antes do agora (s). Zero desde a 0.10.2, escolhido pelo Bruno: a ponta
@@ -130,10 +130,8 @@ class NotesPainter extends CustomPainter {
         );
     }
 
-    final hit = Paint()
-      ..color = greenHits
-          ? const Color(0xFF5AEB82)
-          : Palco.turquoise.withValues(alpha: .85);
+    // Caixa acertada: o mesmo verde nos dois modos (0.10.9, pedido do Bruno).
+    final hit = Paint()..color = const Color(0xFF5AEB82);
     for (var i = 0; i + 2 < f.hits.length; i += 3) {
       final n = song.notes[f.hits[i].toInt()];
       canvas.drawRRect(box(f.hits[i + 1], f.hits[i + 2], n.pitch, 2), hit);

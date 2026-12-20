@@ -875,7 +875,7 @@
   "greenHitsOn": "Acertos em verde: ligado",
   "greenHitsOff": "Acertos em verde: desligado",
   "greenHits": "Acertos em verde",
-  "greenHitsHint": "A caixa e a curva ficam verdes onde você acerta; desligado, caixa turquesa e curva branca. L muda durante a música",
+  "greenHitsHint": "A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música",
   "curveGap": "Ligar falhas curtas da curva",
   "curveGapHint": "Falha da detecção até este tamanho é ligada por cima; 0 = a curva quebra em toda falha. Não muda a nota",
   "detectionParams": "YIN {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}",

@@ -1524,7 +1524,7 @@ class TextsFr extends Texts {
 
   @override
   String get greenHitsHint =>
-      'La case et la courbe deviennent vertes là où vous êtes juste ; désactivé, case turquoise et courbe blanche. L bascule pendant la chanson';
+      'La case et la courbe deviennent vertes là où vous êtes juste ; désactivé, seule la case devient verte et la courbe reste blanche. L bascule pendant la chanson';
 
   @override
   String get curveGap => 'Relier les courts trous de la courbe';

@@ -1512,7 +1512,7 @@ class TextsEn extends Texts {
 
   @override
   String get greenHitsHint =>
-      'Box and curve turn green where you hit the note; off, turquoise box and white curve. L switches during the song';
+      'Box and curve turn green where you hit the note; off, only the box turns green and the curve stays white. L switches during the song';
 
   @override
   String get curveGap => 'Bridge short gaps in the curve';

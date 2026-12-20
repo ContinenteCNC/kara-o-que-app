@@ -1526,7 +1526,7 @@ class TextsNl extends Texts {
 
   @override
   String get greenHitsHint =>
-      'Vak en curve worden groen waar je de noot raakt; uit: turquoise vak en witte curve. L schakelt tijdens het nummer';
+      'Vak en curve worden groen waar je de noot raakt; uit: alleen het vak wordt groen, de curve blijft wit. L schakelt tijdens het nummer';
 
   @override
   String get curveGap => 'Korte gaten in de curve overbruggen';

@@ -119,7 +119,7 @@ impl Choice {
 }
 
 /// Maior falha da curva ligada por cima, padrão (s). Limites da tela: 0 a [`CURVE_GAP_MAX`].
-pub const CURVE_GAP: f64 = 0.1;
+pub const CURVE_GAP: f64 = 0.0;
 pub const CURVE_GAP_MAX: f64 = 0.5;
 
 /// A falha que a curva liga, lida do config.json e mantida nos limites.

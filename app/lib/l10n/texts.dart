@@ -2783,7 +2783,7 @@ abstract class Texts {
   /// No description provided for @greenHitsHint.
   ///
   /// In pt, this message translates to:
-  /// **'A caixa e a curva ficam verdes onde você acerta; desligado, caixa turquesa e curva branca. L muda durante a música'**
+  /// **'A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música'**
   String get greenHitsHint;
 
   /// No description provided for @curveGap.

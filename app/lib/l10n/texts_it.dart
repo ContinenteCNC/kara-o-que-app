@@ -1520,7 +1520,7 @@ class TextsIt extends Texts {
 
   @override
   String get greenHitsHint =>
-      'Riquadro e curva diventano verdi dove prendi la nota; disattivo, riquadro turchese e curva bianca. L cambia durante la canzone';
+      'Riquadro e curva diventano verdi dove prendi la nota; disattivo, solo il riquadro diventa verde e la curva resta bianca. L cambia durante la canzone';
 
   @override
   String get curveGap => 'Unisci i buchi brevi della curva';

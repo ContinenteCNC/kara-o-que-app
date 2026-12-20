@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.10.9 (2026-12-20)
+
+- Acertos em verde desligado: a caixa acertada fica com o mesmo verde do modo ligado (era turquesa); só a curva muda
+  (toda branca com contorno). Ligado não mudou.
+- "Ligar falhas curtas da curva" passa a ter padrão 0 (a curva quebra em toda falha); era 0,1 s na 0.10.8.
+
 ## 0.10.8 (2026-12-20)
 
 - "Acertos em verde" (tecla L) vira função permanente e vale cantando com o microfone também (na 0.10.7 era teste, só

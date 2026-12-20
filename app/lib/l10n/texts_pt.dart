@@ -1510,7 +1510,7 @@ class TextsPt extends Texts {
 
   @override
   String get greenHitsHint =>
-      'A caixa e a curva ficam verdes onde você acerta; desligado, caixa turquesa e curva branca. L muda durante a música';
+      'A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música';
 
   @override
   String get curveGap => 'Ligar falhas curtas da curva';

@@ -445,7 +445,7 @@
   "greenHitsOn": "Treffers in groen: aan",
   "greenHitsOff": "Treffers in groen: uit",
   "greenHits": "Treffers in groen",
-  "greenHitsHint": "Vak en curve worden groen waar je de noot raakt; uit: turquoise vak en witte curve. L schakelt tijdens het nummer",
+  "greenHitsHint": "Vak en curve worden groen waar je de noot raakt; uit: alleen het vak wordt groen, de curve blijft wit. L schakelt tijdens het nummer",
   "curveGap": "Korte gaten in de curve overbruggen",
   "curveGapHint": "Detectiegaten tot deze lengte worden overbrugd; 0 = de curve breekt bij elk gat. Verandert de score niet",
   "detectionParams": "YIN {yin} · minimaal volume {gate} dB · venster {window} · {low}–{high} Hz · {rate}/s · raak ±{tol} · vertraging {delay} ms · octaaf {fold}",

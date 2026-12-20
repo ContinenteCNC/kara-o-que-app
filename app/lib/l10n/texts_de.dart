@@ -1527,7 +1527,7 @@ class TextsDe extends Texts {
 
   @override
   String get greenHitsHint =>
-      'Kasten und Kurve werden grün, wo du triffst; aus: türkiser Kasten und weiße Kurve. L schaltet während des Lieds um';
+      'Kasten und Kurve werden grün, wo du triffst; aus: nur der Kasten wird grün, die Kurve bleibt weiß. L schaltet während des Lieds um';
 
   @override
   String get curveGap => 'Kurze Lücken der Kurve überbrücken';

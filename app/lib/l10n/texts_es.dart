@@ -1517,7 +1517,7 @@ class TextsEs extends Texts {
 
   @override
   String get greenHitsHint =>
-      'La caja y la curva se ponen verdes donde aciertas; desactivado, caja turquesa y curva blanca. L cambia durante la canción';
+      'La caja y la curva se ponen verdes donde aciertas; desactivado, solo la caja se pone verde y la curva es blanca. L cambia durante la canción';
 
   @override
   String get curveGap => 'Unir huecos cortos de la curva';

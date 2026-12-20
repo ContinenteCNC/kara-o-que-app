@@ -445,7 +445,7 @@
   "greenHitsOn": "Aciertos en verde: activado",
   "greenHitsOff": "Aciertos en verde: desactivado",
   "greenHits": "Aciertos en verde",
-  "greenHitsHint": "La caja y la curva se ponen verdes donde aciertas; desactivado, caja turquesa y curva blanca. L cambia durante la canción",
+  "greenHitsHint": "La caja y la curva se ponen verdes donde aciertas; desactivado, solo la caja se pone verde y la curva es blanca. L cambia durante la canción",
   "curveGap": "Unir huecos cortos de la curva",
   "curveGapHint": "Los huecos de detección de hasta esta duración se unen; 0 = la curva se corta en cada hueco. No cambia la nota",
   "detectionParams": "YIN {yin} · volumen mínimo {gate} dB · ventana {window} · {low}–{high} Hz · {rate}/s · acierto ±{tol} · retardo {delay} ms · octava {fold}",
