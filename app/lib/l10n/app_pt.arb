@@ -856,6 +856,62 @@
   "uvrReminderOpened": "Abri a página no navegador. Escolha a versão compatível com a sua placa de vídeo.",
   "openDownloads": "Abrir a página de downloads",
   "dontRemind": "Não lembrar mais",
+  "keyMonitor": "voz na caixa",
+  "monitorName": "Sua voz na caixa",
+  "voiceFile": "Voz de um arquivo no lugar do microfone (teste)",
+  "voiceFileHint": "Para comparar versões: a música toca e a voz do arquivo é medida como se viesse do microfone. Use uma voz exportada sem efeitos, que começa junto com a música. Não grava nem salva.",
+  "voiceFilePick": "Escolher arquivo",
+  "voiceFileBadge": "Teste: voz de {name} (não salva)",
+  "voiceFileLoading": "Abrindo o arquivo...",
+  "@voiceFileBadge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceFileVolume": "Voz do arquivo",
+  "keyGreenHits": "acertos em verde",
+  "greenHitsOn": "Acertos em verde: ligado",
+  "greenHitsOff": "Acertos em verde: desligado",
+  "greenHits": "Acertos em verde",
+  "greenHitsHint": "A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música",
+  "curveGap": "Ligar falhas curtas da curva",
+  "curveGapHint": "Falha da detecção até este tamanho é ligada por cima; 0 = a curva quebra em toda falha. Não muda a nota",
+  "detectionParams": "YIN {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}",
+  "foldOn": "ligada",
+  "foldOff": "desligada",
+  "@detectionParams": {
+    "placeholders": {
+      "yin": {
+        "type": "String"
+      },
+      "gate": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "tol": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      },
+      "fold": {
+        "type": "String"
+      }
+    }
+  },
   "catOnline": "Ranking online",
   "onlineIntro": "Opcional. Com uma conta, as notas de um cantor deste computador também vão para o ranking da internet. Lá aparece só o nome de usuária, nunca o email. Sem conta, tudo continua igual.",
   "onlineSignIn": "Entrar",

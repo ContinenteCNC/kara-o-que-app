@@ -1,7 +1,7 @@
 //! Uma gravação aberta para ouvir: uma thread mistura e toca; a interface pede retratos.
 
 use crate::api::recordings::{PlaybackView, VoiceSettings, export_folder, voice_settings};
-use crate::api::settings::Toggle;
+use crate::api::settings::{Toggle, curve_gap};
 use crate::api::stage::{Frame, OriginalVoice, SongView};
 use crate::api::{AppError, Problem};
 use crate::data::{data, lock};
@@ -197,7 +197,14 @@ impl Session {
         let m = &self.recording.meta;
         let (notes, lines) = sheet(&self.song, 0);
         let (low, high) = self.song.range().unwrap_or((0, 12));
-        let show_original = Toggle::ShowOriginal.read(&data()?.config);
+        let (show_original, green_hits, curve_gap) = {
+            let c = &data()?.config;
+            (
+                Toggle::ShowOriginal.read(c),
+                Toggle::GreenHits.read(c),
+                curve_gap(c),
+            )
+        };
         let voice = &self.tracks.voice;
         let voice: Vec<f32> = voice.iter().flat_map(|v| [*v, *v]).collect();
         let [wave, voice_wave] = waves([&self.tracks.music.samples, &voice]);
@@ -218,11 +225,19 @@ impl Session {
             voice_wave,
             show_original,
             show_needle: false,
+            green_hits,
+            curve_gap,
             monitor: false,
             monitor_db: 0.0,
+            voice_file: None,
             gate_db: 0.0,
             threshold: 0.0,
             tolerance: koq_core::score::TOLERANCE,
+            window: koq_core::pitch::WINDOW as u32,
+            analyses: koq_audio::live::FPS,
+            min_hz: koq_core::pitch::MIN_HZ,
+            max_hz: koq_core::pitch::MAX_HZ,
+            any_octave: true,
             has_vocal: self.tracks.vocal.is_some(),
             music_volume: choice.levels.music.into(),
             vocal_volume: choice.levels.vocal.into(),

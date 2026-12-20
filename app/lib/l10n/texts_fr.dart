@@ -1484,6 +1484,77 @@ class TextsFr extends Texts {
   String get dontRemind => 'Ne plus me le rappeler';
 
   @override
+  String get keyMonitor => 'voix sur l’enceinte';
+
+  @override
+  String get monitorName => 'Votre voix sur l’enceinte';
+
+  @override
+  String get voiceFile => 'Voix d’un fichier à la place du micro (test)';
+
+  @override
+  String get voiceFileHint =>
+      'Pour comparer des versions : la chanson joue et la voix du fichier est mesurée comme si elle venait du micro. Utilisez une voix exportée sans effets, qui commence avec la chanson. Rien n’est enregistré.';
+
+  @override
+  String get voiceFilePick => 'Choisir un fichier';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test : voix de $name (non enregistré)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Ouverture du fichier...';
+
+  @override
+  String get voiceFileVolume => 'Voix du fichier';
+
+  @override
+  String get keyGreenHits => 'réussites en vert';
+
+  @override
+  String get greenHitsOn => 'Réussites en vert : activé';
+
+  @override
+  String get greenHitsOff => 'Réussites en vert : désactivé';
+
+  @override
+  String get greenHits => 'Réussites en vert';
+
+  @override
+  String get greenHitsHint =>
+      'La case et la courbe deviennent vertes là où vous êtes juste ; désactivé, seule la case devient verte et la courbe reste blanche. L bascule pendant la chanson';
+
+  @override
+  String get curveGap => 'Relier les courts trous de la courbe';
+
+  @override
+  String get curveGapHint =>
+      'Les trous de détection jusqu\'à cette durée sont reliés ; 0 = la courbe se coupe à chaque trou. Ne change pas le score';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · volume minimal $gate dB · fenêtre $window · $low–$high Hz · $rate/s · réussite ±$tol · délai $delay ms · octave $fold';
+  }
+
+  @override
+  String get foldOn => 'oui';
+
+  @override
+  String get foldOff => 'non';
+
+  @override
   String get catOnline => 'Classement en ligne';
 
   @override

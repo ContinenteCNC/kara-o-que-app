@@ -162,6 +162,7 @@ pub fn record(args: &Args) -> Res {
     engine.control.send(Command::Load(Playing {
         instrumental: Arc::new(track),
         vocal: None,
+        extra: None,
         looped: false,
     }));
     engine

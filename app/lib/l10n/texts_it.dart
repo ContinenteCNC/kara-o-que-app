@@ -1480,6 +1480,77 @@ class TextsIt extends Texts {
   String get dontRemind => 'Non ricordarmelo più';
 
   @override
+  String get keyMonitor => 'voce nella cassa';
+
+  @override
+  String get monitorName => 'La tua voce nella cassa';
+
+  @override
+  String get voiceFile => 'Voce da un file al posto del microfono (test)';
+
+  @override
+  String get voiceFileHint =>
+      'Per confrontare versioni: la canzone suona e la voce del file viene misurata come se arrivasse dal microfono. Usa una voce esportata senza effetti che inizia con la canzone. Non registra né salva.';
+
+  @override
+  String get voiceFilePick => 'Scegli file';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: voce da $name (non salvato)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Apertura del file...';
+
+  @override
+  String get voiceFileVolume => 'Voce del file';
+
+  @override
+  String get keyGreenHits => 'note prese in verde';
+
+  @override
+  String get greenHitsOn => 'Note prese in verde: attivo';
+
+  @override
+  String get greenHitsOff => 'Note prese in verde: disattivo';
+
+  @override
+  String get greenHits => 'Note prese in verde';
+
+  @override
+  String get greenHitsHint =>
+      'Riquadro e curva diventano verdi dove prendi la nota; disattivo, solo il riquadro diventa verde e la curva resta bianca. L cambia durante la canzone';
+
+  @override
+  String get curveGap => 'Unisci i buchi brevi della curva';
+
+  @override
+  String get curveGapHint =>
+      'I buchi di rilevamento fino a questa durata vengono uniti; 0 = la curva si interrompe a ogni buco. Non cambia il punteggio';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · volume minimo $gate dB · finestra $window · $low–$high Hz · $rate/s · centro ±$tol · ritardo $delay ms · ottava $fold';
+  }
+
+  @override
+  String get foldOn => 'sì';
+
+  @override
+  String get foldOff => 'no';
+
+  @override
   String get catOnline => 'Classifica online';
 
   @override

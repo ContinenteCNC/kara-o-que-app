@@ -8,7 +8,8 @@ import '../theme.dart';
 
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
-  NotesPainter(this.song, this.frame, {this.original}) : super(repaint: frame) {
+  NotesPainter(this.song, this.frame, {this.original, this.greenHits = false})
+    : super(repaint: frame) {
     // Uma faixa por semitom e dois semitons de folga em cima e embaixo, como no Karaokê 1.x.
     _low = song.low - 2.5;
     _high = song.high + 2.5;
@@ -19,6 +20,10 @@ class NotesPainter extends CustomPainter {
 
   /// Curva da voz original; `null` = escondida.
   final OriginalVoice? original;
+
+  /// Acertos em verde (tecla L), como no Karaokê 1.x: caixa acertada verde e a curva verde por cima
+  /// dela, branca no resto; 5 px, sem contorno. Desligado: a mesma caixa verde e a curva toda branca com contorno.
+  final bool greenHits;
   late final double _low;
   late final double _high;
 
@@ -30,12 +35,13 @@ class NotesPainter extends CustomPainter {
   /// Segundos antes do agora, na mesma escala.
   static const before = after * nowAt / (1 - nowAt);
 
-  /// Falha maior que isto (s), ou salto maior que isto (semitons), separa a curva em pedaços.
-  static const _gap = .1;
+  /// Salto maior que isto (semitons) separa a curva em pedaços. A falha da detecção que ainda é ligada
+  /// por cima vem das Configurações (`song.curveGap`, padrão 0).
   static const _jump = 6.0;
 
-  /// Quanto a ponta da curva fica antes do agora (s): cobre a chegada irregular dos pontos.
-  static const _settle = .025;
+  /// Quanto a ponta da curva fica antes do agora (s). Zero desde a 0.10.2, escolhido pelo Bruno: a ponta
+  /// treme um pouco (os pontos chegam em rajadas), mas responde mais rápido que com os 25 ms da 0.8.9.
+  static const _settle = 0.0;
 
   /// Cor das caixas: o violeta da paleta, cheio, para o turquesa do acerto aparecer por cima.
   static const _box = Color(0xFFA78BFA);
@@ -106,8 +112,13 @@ class NotesPainter extends CustomPainter {
         ..drawRRect(
           shape,
           Paint()
+            // Roxo tão opaco quanto o verde do acerto (pedido do Bruno, 0.10.1).
             ..color = fill.withValues(
-              alpha: n.kind == NoteKind.free ? .10 : .30,
+              alpha: switch (n.kind) {
+                NoteKind.normal => .85,
+                NoteKind.golden => .30,
+                NoteKind.free => .10,
+              },
             ),
         )
         ..drawRRect(
@@ -119,7 +130,8 @@ class NotesPainter extends CustomPainter {
         );
     }
 
-    final hit = Paint()..color = Palco.turquoise.withValues(alpha: .85);
+    // Caixa acertada: o mesmo verde nos dois modos (0.10.9, pedido do Bruno).
+    final hit = Paint()..color = const Color(0xFF5AEB82);
     for (var i = 0; i + 2 < f.hits.length; i += 3) {
       final n = song.notes[f.hits[i].toInt()];
       canvas.drawRRect(box(f.hits[i + 1], f.hits[i + 2], n.pitch, 2), hit);
@@ -151,26 +163,42 @@ class NotesPainter extends CustomPainter {
       );
     }
 
-    final curve = Path();
+    final curve = Path(), green = Path();
     double? lastT, lastPitch;
+    bool inHit(double t) {
+      for (var i = 0; i + 2 < f.hits.length; i += 3) {
+        if (t >= f.hits[i + 1] && t <= f.hits[i + 2]) return true;
+      }
+      return false;
+    }
+
     // Os pontos chegam em rajadas (de 0 a 3 por quadro de tela; a ponta oscila uns ±15 ms em volta
     // do agora). A curva vai só até um instante que anda junto com a música, um pouco antes do
     // agora: a ponta desliza em vez de pular.
     final cut = f.t - _settle;
+    // Falha = tempo sem altura entre dois pontos com altura: a distância entre eles menos um passo da
+    // análise. Até `song.curveGap` a linha passa por cima; 0 = quebra em toda falha, como no Karaokê 1.x.
+    final step = song.analyses > 0 ? 1 / song.analyses : 1 / 60;
+    final maxApart = song.curveGap + step * 1.5;
     for (var i = 0; i < f.curveT.length; i++) {
       var t = f.curveT[i].toDouble(), pitch = f.curvePitch[i].toDouble();
       if (pitch.isNaN) continue;
       if (t > cut) {
-        if (lastT == null || lastT >= cut || t - lastT > _gap) break;
+        if (lastT == null || lastT >= cut || t - lastT > maxApart) break;
         // Último pedaço: até o corte, no meio do caminho entre os dois pontos.
         pitch = lastPitch! + (pitch - lastPitch) * (cut - lastT) / (t - lastT);
         t = cut;
       }
       final joined =
           lastT != null &&
-          t - lastT <= _gap &&
+          t - lastT <= maxApart &&
           (pitch - lastPitch!).abs() < _jump;
-      if (joined) {
+      if (joined && greenHits && inHit(t)) {
+        green
+          ..moveTo(x(lastT), y(lastPitch))
+          ..lineTo(x(t), y(pitch));
+        curve.moveTo(x(t), y(pitch));
+      } else if (joined) {
         curve.lineTo(x(t), y(pitch));
       } else {
         curve.moveTo(x(t), y(pitch));
@@ -185,21 +213,37 @@ class NotesPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    canvas
-      ..drawPath(
-        curve,
-        Paint.from(line)
-          ..strokeWidth = 10.5
-          ..color = Palco.text.withValues(alpha: .12),
-      )
-      // Contorno escuro: a curva continua visível por cima do trecho acertado.
-      ..drawPath(
-        curve,
-        Paint.from(line)
-          ..strokeWidth = 6
-          ..color = Palco.background.withValues(alpha: .7),
-      )
-      ..drawPath(curve, Paint.from(line)..strokeWidth = 3.5);
+    if (greenHits) {
+      canvas
+        ..drawPath(
+          curve,
+          Paint.from(line)
+            ..strokeWidth = 5
+            ..color = const Color(0xFFF5F5FA),
+        )
+        ..drawPath(
+          green,
+          Paint.from(line)
+            ..strokeWidth = 5
+            ..color = const Color(0xFF78FF96),
+        );
+    } else {
+      canvas
+        ..drawPath(
+          curve,
+          Paint.from(line)
+            ..strokeWidth = 10.5
+            ..color = Palco.text.withValues(alpha: .12),
+        )
+        // Contorno escuro: a curva continua visível por cima do trecho acertado.
+        ..drawPath(
+          curve,
+          Paint.from(line)
+            ..strokeWidth = 6
+            ..color = Palco.background.withValues(alpha: .7),
+        )
+        ..drawPath(curve, Paint.from(line)..strokeWidth = 3.5);
+    }
 
     final now = size.width * nowAt;
     final dash = Paint()

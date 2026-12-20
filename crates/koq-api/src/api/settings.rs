@@ -27,6 +27,8 @@ pub enum Number {
     PlaybackVocal,
     /// Volume do retorno ao vivo (dB).
     MonitorDb,
+    /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
+    CurveGap,
 }
 
 impl Number {
@@ -42,6 +44,7 @@ impl Number {
             Self::PlaybackMusic => ("start", "review_instrumental", 1.0),
             Self::PlaybackVocal => ("start", "review_vocal", 0.0),
             Self::MonitorDb => ("monitor", "gain_db", 0.0),
+            Self::CurveGap => ("ui", "curve_gap_s", CURVE_GAP),
         }
     }
 
@@ -64,6 +67,8 @@ pub enum Toggle {
     ShowNeedle,
     /// Retorno da voz ao vivo pela saída do programa.
     Monitor,
+    /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
+    GreenHits,
 }
 
 impl Toggle {
@@ -76,6 +81,7 @@ impl Toggle {
             Self::ShowOriginal => ("start", "show_orig", true),
             Self::ShowNeedle => ("start", "show_needle", true),
             Self::Monitor => ("monitor", "on", false),
+            Self::GreenHits => ("ui", "green_hits", true),
         }
     }
 
@@ -112,6 +118,20 @@ impl Choice {
     }
 }
 
+/// Maior falha da curva ligada por cima, padrão (s). Limites da tela: 0 a [`CURVE_GAP_MAX`].
+pub const CURVE_GAP: f64 = 0.0;
+pub const CURVE_GAP_MAX: f64 = 0.5;
+
+/// A falha que a curva liga, lida do config.json e mantida nos limites.
+pub(crate) fn curve_gap(c: &Config) -> f64 {
+    let v = Number::CurveGap.read(c);
+    if v.is_finite() {
+        v.clamp(0.0, CURVE_GAP_MAX)
+    } else {
+        CURVE_GAP
+    }
+}
+
 pub struct SettingsView {
     pub gate_db: f64,
     pub threshold: f64,
@@ -132,6 +152,8 @@ pub struct SettingsView {
     pub show_needle: bool,
     pub monitor: bool,
     pub monitor_db: f64,
+    pub green_hits: bool,
+    pub curve_gap: f64,
     pub microphone: Option<String>,
     pub output: Option<String>,
     pub language: Option<String>,
@@ -174,6 +196,8 @@ pub fn settings() -> Result<SettingsView, AppError> {
         show_needle: Toggle::ShowNeedle.read(c),
         monitor: Toggle::Monitor.read(c),
         monitor_db: Number::MonitorDb.read(c),
+        green_hits: Toggle::GreenHits.read(c),
+        curve_gap: curve_gap(c),
         microphone: Choice::Microphone.read(c),
         output: Choice::Output.read(c),
         language: Choice::Language.read(c),
@@ -305,6 +329,22 @@ pub fn pick_folder(title: String, from: Option<String>) -> Option<String> {
     Some(shown(&dialog.pick_folder()?))
 }
 
+/// Pergunta um arquivo de áudio numa janela do sistema. `None` = desistiu.
+pub fn pick_audio_file(title: String, from: Option<String>) -> Option<String> {
+    let mut dialog = rfd::FileDialog::new()
+        .set_title(title)
+        .add_filter("Áudio", &["wav", "flac", "mp3", "ogg", "m4a"]);
+    if let Some(dir) = from
+        .as_deref()
+        .map(Path::new)
+        .and_then(Path::parent)
+        .filter(|d| d.is_dir())
+    {
+        dialog = dialog.set_directory(dir);
+    }
+    Some(shown(&dialog.pick_file()?))
+}
+
 /// Tira um cantor da lista. As notas e gravações dele ficam; cadastrar o mesmo nome traz tudo de volta.
 pub fn remove_singer(id: i64) -> Result<(), AppError> {
     let d = data()?;
@@ -396,6 +436,26 @@ mod uvr_reminder {
         assert!(uvr_pending(&dir, None));
         assert!(!uvr_pending(&dir, Some(dir.clone())));
         assert!(!dir.join(UVR_PENDING).exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod curve_gap_limits {
+    use super::{CURVE_GAP, CURVE_GAP_MAX, Toggle, curve_gap};
+    use koq_store::config::Config;
+
+    #[test]
+    fn default_and_limits() {
+        let dir = std::env::temp_dir().join(format!("koq-gap-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut c = Config::open(&dir.join("config.json"));
+        assert_eq!(curve_gap(&c), CURVE_GAP);
+        assert!(Toggle::GreenHits.read(&c));
+        c.set("ui", "curve_gap_s", 2.0).unwrap();
+        assert_eq!(curve_gap(&c), CURVE_GAP_MAX);
+        c.set("ui", "curve_gap_s", -1.0).unwrap();
+        assert_eq!(curve_gap(&c), 0.0);
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

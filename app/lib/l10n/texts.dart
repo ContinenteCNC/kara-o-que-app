@@ -2708,6 +2708,124 @@ abstract class Texts {
   /// **'Não lembrar mais'**
   String get dontRemind;
 
+  /// No description provided for @keyMonitor.
+  ///
+  /// In pt, this message translates to:
+  /// **'voz na caixa'**
+  String get keyMonitor;
+
+  /// No description provided for @monitorName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua voz na caixa'**
+  String get monitorName;
+
+  /// No description provided for @voiceFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz de um arquivo no lugar do microfone (teste)'**
+  String get voiceFile;
+
+  /// No description provided for @voiceFileHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para comparar versões: a música toca e a voz do arquivo é medida como se viesse do microfone. Use uma voz exportada sem efeitos, que começa junto com a música. Não grava nem salva.'**
+  String get voiceFileHint;
+
+  /// No description provided for @voiceFilePick.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher arquivo'**
+  String get voiceFilePick;
+
+  /// No description provided for @voiceFileBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Teste: voz de {name} (não salva)'**
+  String voiceFileBadge(String name);
+
+  /// No description provided for @voiceFileLoading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo o arquivo...'**
+  String get voiceFileLoading;
+
+  /// No description provided for @voiceFileVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz do arquivo'**
+  String get voiceFileVolume;
+
+  /// No description provided for @keyGreenHits.
+  ///
+  /// In pt, this message translates to:
+  /// **'acertos em verde'**
+  String get keyGreenHits;
+
+  /// No description provided for @greenHitsOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acertos em verde: ligado'**
+  String get greenHitsOn;
+
+  /// No description provided for @greenHitsOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acertos em verde: desligado'**
+  String get greenHitsOff;
+
+  /// No description provided for @greenHits.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acertos em verde'**
+  String get greenHits;
+
+  /// No description provided for @greenHitsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música'**
+  String get greenHitsHint;
+
+  /// No description provided for @curveGap.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligar falhas curtas da curva'**
+  String get curveGap;
+
+  /// No description provided for @curveGapHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha da detecção até este tamanho é ligada por cima; 0 = a curva quebra em toda falha. Não muda a nota'**
+  String get curveGapHint;
+
+  /// No description provided for @detectionParams.
+  ///
+  /// In pt, this message translates to:
+  /// **'YIN {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}'**
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  );
+
+  /// No description provided for @foldOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'ligada'**
+  String get foldOn;
+
+  /// No description provided for @foldOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'desligada'**
+  String get foldOff;
+
   /// No description provided for @catOnline.
   ///
   /// In pt, this message translates to:

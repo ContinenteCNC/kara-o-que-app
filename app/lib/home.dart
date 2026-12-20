@@ -59,6 +59,10 @@ class OpenSong {
   double music = 1;
   double vocal = 0;
 
+  /// Retorno da voz na caixa: o que está valendo agora (null = ainda o da música aberta).
+  bool? monitor;
+  double monitorDb = 0;
+
   /// Tom escolhido e tom em que a música está carregada (semitons).
   int tone = 0;
   int loadedTone = 0;

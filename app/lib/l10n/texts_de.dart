@@ -1487,6 +1487,77 @@ class TextsDe extends Texts {
   String get dontRemind => 'Nicht mehr erinnern';
 
   @override
+  String get keyMonitor => 'Stimme im Lautsprecher';
+
+  @override
+  String get monitorName => 'Deine Stimme im Lautsprecher';
+
+  @override
+  String get voiceFile => 'Stimme aus einer Datei statt Mikrofon (Test)';
+
+  @override
+  String get voiceFileHint =>
+      'Zum Vergleichen von Versionen: Das Lied läuft und die Stimme der Datei wird gemessen, als käme sie vom Mikrofon. Nimm eine ohne Effekte exportierte Stimme, die mit dem Lied beginnt. Nichts wird aufgenommen oder gespeichert.';
+
+  @override
+  String get voiceFilePick => 'Datei wählen';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Test: Stimme aus $name (nicht gespeichert)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Datei wird geöffnet...';
+
+  @override
+  String get voiceFileVolume => 'Stimme aus der Datei';
+
+  @override
+  String get keyGreenHits => 'Treffer in Grün';
+
+  @override
+  String get greenHitsOn => 'Treffer in Grün: an';
+
+  @override
+  String get greenHitsOff => 'Treffer in Grün: aus';
+
+  @override
+  String get greenHits => 'Treffer in Grün';
+
+  @override
+  String get greenHitsHint =>
+      'Kasten und Kurve werden grün, wo du triffst; aus: nur der Kasten wird grün, die Kurve bleibt weiß. L schaltet während des Lieds um';
+
+  @override
+  String get curveGap => 'Kurze Lücken der Kurve überbrücken';
+
+  @override
+  String get curveGapHint =>
+      'Erkennungslücken bis zu dieser Länge werden überbrückt; 0 = die Kurve bricht bei jeder Lücke ab. Ändert die Punktzahl nicht';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · Mindestlautstärke $gate dB · Fenster $window · $low–$high Hz · $rate/s · Treffer ±$tol · Verzögerung $delay ms · Oktave $fold';
+  }
+
+  @override
+  String get foldOn => 'an';
+
+  @override
+  String get foldOff => 'aus';
+
+  @override
   String get catOnline => 'Online-Rangliste';
 
   @override

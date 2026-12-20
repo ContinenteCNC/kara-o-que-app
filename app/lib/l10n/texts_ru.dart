@@ -1474,6 +1474,77 @@ class TextsRu extends Texts {
   String get dontRemind => 'Больше не напоминать';
 
   @override
+  String get keyMonitor => 'голос в колонке';
+
+  @override
+  String get monitorName => 'Твой голос в колонке';
+
+  @override
+  String get voiceFile => 'Голос из файла вместо микрофона (тест)';
+
+  @override
+  String get voiceFileHint =>
+      'Для сравнения версий: песня играет, а голос из файла измеряется, как будто он идёт с микрофона. Используй голос, экспортированный без эффектов и начинающийся вместе с песней. Ничего не записывается и не сохраняется.';
+
+  @override
+  String get voiceFilePick => 'Выбрать файл';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Тест: голос из $name (не сохраняется)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Открываю файл...';
+
+  @override
+  String get voiceFileVolume => 'Голос из файла';
+
+  @override
+  String get keyGreenHits => 'попадания зелёным';
+
+  @override
+  String get greenHitsOn => 'Попадания зелёным: вкл.';
+
+  @override
+  String get greenHitsOff => 'Попадания зелёным: выкл.';
+
+  @override
+  String get greenHits => 'Попадания зелёным';
+
+  @override
+  String get greenHitsHint =>
+      'Блок и кривая становятся зелёными там, где вы попадаете; выкл.: зелёным становится только блок, кривая белая. L переключает во время песни';
+
+  @override
+  String get curveGap => 'Соединять короткие разрывы кривой';
+
+  @override
+  String get curveGapHint =>
+      'Разрывы распознавания до этой длины соединяются; 0 = кривая рвётся на каждом разрыве. Не меняет оценку';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · мин. громкость $gate дБ · окно $window · $low–$high Гц · $rate/с · попадание ±$tol · задержка $delay мс · октава $fold';
+  }
+
+  @override
+  String get foldOn => 'да';
+
+  @override
+  String get foldOff => 'нет';
+
+  @override
   String get catOnline => 'Онлайн-рейтинг';
 
   @override

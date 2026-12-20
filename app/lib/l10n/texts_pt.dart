@@ -1470,6 +1470,77 @@ class TextsPt extends Texts {
   String get dontRemind => 'Não lembrar mais';
 
   @override
+  String get keyMonitor => 'voz na caixa';
+
+  @override
+  String get monitorName => 'Sua voz na caixa';
+
+  @override
+  String get voiceFile => 'Voz de um arquivo no lugar do microfone (teste)';
+
+  @override
+  String get voiceFileHint =>
+      'Para comparar versões: a música toca e a voz do arquivo é medida como se viesse do microfone. Use uma voz exportada sem efeitos, que começa junto com a música. Não grava nem salva.';
+
+  @override
+  String get voiceFilePick => 'Escolher arquivo';
+
+  @override
+  String voiceFileBadge(String name) {
+    return 'Teste: voz de $name (não salva)';
+  }
+
+  @override
+  String get voiceFileLoading => 'Abrindo o arquivo...';
+
+  @override
+  String get voiceFileVolume => 'Voz do arquivo';
+
+  @override
+  String get keyGreenHits => 'acertos em verde';
+
+  @override
+  String get greenHitsOn => 'Acertos em verde: ligado';
+
+  @override
+  String get greenHitsOff => 'Acertos em verde: desligado';
+
+  @override
+  String get greenHits => 'Acertos em verde';
+
+  @override
+  String get greenHitsHint =>
+      'A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música';
+
+  @override
+  String get curveGap => 'Ligar falhas curtas da curva';
+
+  @override
+  String get curveGapHint =>
+      'Falha da detecção até este tamanho é ligada por cima; 0 = a curva quebra em toda falha. Não muda a nota';
+
+  @override
+  String detectionParams(
+    String yin,
+    String gate,
+    String window,
+    String low,
+    String high,
+    String rate,
+    String tol,
+    String delay,
+    String fold,
+  ) {
+    return 'YIN $yin · volume mínimo $gate dB · janela $window · $low–$high Hz · $rate/s · acerto ±$tol · atraso $delay ms · dobra de oitava $fold';
+  }
+
+  @override
+  String get foldOn => 'ligada';
+
+  @override
+  String get foldOff => 'desligada';
+
+  @override
   String get catOnline => 'Ranking online';
 
   @override

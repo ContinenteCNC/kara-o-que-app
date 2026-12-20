@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../home.dart';
 import '../rows.dart';
 import '../src/rust/api/recordings.dart' show busyProgress, cancelBusy;
+import '../src/rust/api/settings.dart' show pickAudioFile;
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -59,8 +60,9 @@ class _BeforeScreenState extends State<BeforeScreen> {
     final open = widget.open;
     if (open.view != null && !_asked) {
       _asked = true;
-      _monitor = open.view!.monitor;
-      _monitorDb = open.view!.monitorDb;
+      _monitor = open.monitor ?? open.view!.monitor;
+      _monitorDb = open.monitor == null ? open.view!.monitorDb : open.monitorDb;
+      _voiceFile = open.stage?.voiceInput();
       _setTone(open.tone);
     }
   }
@@ -76,6 +78,9 @@ class _BeforeScreenState extends State<BeforeScreen> {
       _monitor = on;
       _monitorDb = db;
     });
+    widget.open
+      ..monitor = on
+      ..monitorDb = db;
     try {
       await widget.open.stage?.setMonitor(on_: on, gainDb: db);
     } catch (e) {
@@ -339,6 +344,8 @@ class _BeforeScreenState extends State<BeforeScreen> {
                       const SizedBox(height: 8),
                       _monitorRow(),
                       const SizedBox(height: 8),
+                      _voiceRow(),
+                      const SizedBox(height: 8),
                       ChoiceRow<int>(
                         tr.tone,
                         hint: !view.canChangeTone
@@ -488,6 +495,84 @@ class _BeforeScreenState extends State<BeforeScreen> {
                 ),
               ],
             ),
+        ],
+      ),
+    );
+  }
+
+  /// Teste: a voz de um arquivo no lugar do microfone (para comparar versões). Não grava nem salva.
+  String? _voiceFile;
+  bool _voiceLoading = false;
+
+  Future<void> _setVoice(String? path) async {
+    final stage = widget.open.stage;
+    if (stage == null) return;
+    setState(() => _voiceLoading = true);
+    try {
+      await stage.setVoiceInput(path: path);
+      _voiceFile = path;
+      if (path != null) widget.open.record = false;
+    } catch (e) {
+      if (mounted) tell(context, problemText(e).$1);
+    }
+    if (mounted) setState(() => _voiceLoading = false);
+  }
+
+  Future<String?> _pickVoice() => pickAudioFile(
+    title: tr.voiceFile,
+    from: _voiceFile ?? widget.open.view?.voiceFile,
+  );
+
+  Widget _voiceRow() {
+    final on = _voiceFile != null;
+    final name = (_voiceFile ?? '').split(RegExp(r'[\\/]')).last;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      decoration: BoxDecoration(
+        color: Palco.veil(.03),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 2,
+              children: [
+                Text(tr.voiceFile, style: inter(14, weight: FontWeight.w600)),
+                Text(
+                  _voiceLoading
+                      ? tr.voiceFileLoading
+                      : on
+                      ? name
+                      : tr.voiceFileHint,
+                  style: inter(12, color: on ? Palco.amber : Palco.secondary),
+                ),
+              ],
+            ),
+          ),
+          if (on)
+            StageButton(
+              tr.voiceFilePick,
+              onPressed: _voiceLoading
+                  ? null
+                  : () async {
+                      final path = await _pickVoice();
+                      if (path != null) await _setVoice(path);
+                    },
+            ),
+          Switch(
+            value: on,
+            activeTrackColor: Palco.amber,
+            onChanged: _voiceLoading
+                ? null
+                : (v) async {
+                    if (!v) return _setVoice(null);
+                    final last = widget.open.view?.voiceFile;
+                    final path = last ?? await _pickVoice();
+                    if (path != null) await _setVoice(path);
+                  },
+          ),
         ],
       ),
     );

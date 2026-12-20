@@ -59,6 +59,10 @@ class SettingsScreen extends StatefulWidget {
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
+
+  /// Os testes começam sempre na primeira categoria.
+  @visibleForTesting
+  static void forgetCategory() => _SettingsScreenState._last = _Category.audio;
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
@@ -602,6 +606,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
         hint: tr.showNeedleHint,
         value: s.showNeedle,
         onChanged: (on) => _switch(Toggle.showNeedle, on),
+      ),
+      SwitchRow(
+        tr.greenHits,
+        hint: tr.greenHitsHint,
+        value: s.greenHits,
+        onChanged: (on) => _switch(Toggle.greenHits, on),
+      ),
+      NumberRow(
+        tr.curveGap,
+        hint: tr.curveGapHint,
+        value: s.curveGap,
+        min: 0,
+        max: .5,
+        step: .05,
+        show: (v) => '${decimal(v, 2)} s',
+        onChanged: (v) => _number(Number.curveGap, v),
       ),
       title(tr.whenListening),
       volume(tr.yourVoice, Number.playbackVoice, s.playbackVoice),

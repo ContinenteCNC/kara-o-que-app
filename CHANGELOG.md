@@ -17,6 +17,68 @@
   ranking quando há internet (na hora, ao abrir o programa e a cada 5 minutos). Sem conta, nada muda.
 - `koq song` mostra o hash da música (`--chart` grava o texto de onde ele sai) e `koq score --summary` grava o resumo.
 
+## 0.10.9 (2026-12-20)
+
+- Acertos em verde desligado: a caixa acertada fica com o mesmo verde do modo ligado (era turquesa); só a curva muda
+  (toda branca com contorno). Ligado não mudou.
+- "Ligar falhas curtas da curva" passa a ter padrão 0 (a curva quebra em toda falha); era 0,1 s na 0.10.8.
+
+## 0.10.8 (2026-12-20)
+
+- "Acertos em verde" (tecla L) vira função permanente e vale cantando com o microfone também (na 0.10.7 era teste, só
+  com a voz de um arquivo): caixa acertada verde e a curva verde por cima dela, branca no resto, 5 px, sem contorno.
+  Desligado: caixa turquesa e curva branca com contorno, como antes. Configurações > Começo da música > Ao cantar
+  escolhe como começa (`ui.green_hits`, padrão ligado); ao ouvir uma gravação vale o mesmo.
+- "Ligar falhas curtas da curva", no mesmo lugar (`ui.curve_gap_s`): falha da detecção (tempo sem altura) até esse
+  tamanho é ligada por cima. Padrão 0,1 s, de 0 a 0,5 em passos de 0,05; 0 = quebra em toda falha, como a 0.10.7 e o
+  Karaokê 1.x. Só o desenho: a nota não muda.
+- Tolerância de acerto fica em ±0,5 semitom como padrão (desde a 0.8.4; era "para testar").
+
+## 0.10.7 (2026-12-19, TESTE)
+
+- A altura da voz é medida 60 vezes por segundo, como no Karaokê 1.x (120 da 0.10.2 à 0.10.6).
+- A curva quebra em todo ponto sem altura, como no 1.x. Antes, um buraco de até 0,1 s era ligado por cima, e a
+  curva parecia mais contínua do que a detecção.
+- Tecla L, só com a voz de um arquivo (teste): cores do 1.x. Caixa acertada verde (90,235,130), a linha fica verde
+  (120,255,150) por cima dela e branca no resto, 5 px, sem contorno nem halo. Padrão continua o de antes.
+- Com a voz de um arquivo, a tela mostra os valores da detecção (YIN, volume mínimo, janela, faixa, análises por
+  segundo, tolerância, atraso e dobra de oitava), para conferir com o 1.x.
+- A linha de teclas embaixo encolhe quando não cabe na janela.
+
+## 0.10.6 (2026-12-19, TESTE)
+
+- Voz de um arquivo no lugar do microfone: a voz do arquivo também toca na caixa, junto com a música e alinhada a ela,
+  sem ganho nem efeitos (faixa extra da saída). Cantando, G desce o volume dela em degraus de 20% até o mudo e Shift+G
+  sobe; o detector continua recebendo o arquivo sem ganho nenhum.
+
+## 0.10.5 (2026-12-18, TESTE)
+
+- Teste para comparar com o Karaokê 1.x: "Voz de um arquivo no lugar do microfone", em Antes de cantar. A música toca e
+  cada amostra que chega do microfone é trocada pela do arquivo no mesmo ponto da música; o relógio, os blocos, o
+  detector e o desenho continuam os do microfone de verdade. O arquivo precisa começar junto com a música (gravação ou
+  voz exportada sem efeitos). Não grava nem salva a sessão. O microfone continua precisando estar ligado.
+
+## 0.10.4 (2026-12-18)
+
+- Tecla G cantando: desce o volume da sua voz na caixa nos mesmos degraus de M e V (100, 80, 60, 40, 20%, mudo, de novo
+  100%); Shift+G sobe até 100% (0 dB). Mudo desliga o retorno. Só o retorno: a gravação não muda. Fica salvo.
+
+## 0.10.3 (2026-12-18)
+
+- A curva da 0.10.2 vira o padrão (o Bruno preferiu): 120 análises por segundo e a ponta sem os 25 ms de espera.
+
+## 0.10.2 (2026-12-18, TESTE)
+
+- Curva mais rápida, para comparar: a altura da voz é calculada 120 vezes por segundo (era 60) e a ponta não fica mais
+  25 ms antes do agora. Medido em silêncio no microfone do Bruno: o ponto mais novo chega 24 ms depois do agora
+  (mediana; era 29) e a ponta oscila em média 5,8 ms de um quadro para o outro (era 2,1, escondido pelo amortecedor).
+
+## 0.10.1 (2026-12-18)
+
+- Tecla G cantando: liga e desliga a voz na caixa com a música tocando (salva, como a opção da tela Antes de cantar).
+- Caixas das notas: o roxo antes da agulha passar fica tão opaco quanto o verde do acerto (as douradas continuam
+  como estavam).
+
 ## 0.10.0 (2026-12-18)
 
 - Os 10 idiomas do Karaokê 1.x, nas telas e no instalador: português, inglês, espanhol, francês, alemão, italiano,

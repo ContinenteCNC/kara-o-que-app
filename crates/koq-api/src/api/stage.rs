@@ -47,14 +47,26 @@ pub struct SongView {
     pub show_original: bool,
     /// O ponteiro de afinação começa à mostra.
     pub show_needle: bool,
+    /// Acertos em verde ao abrir (tecla L troca): caixa acertada e curva verdes por cima dela.
+    pub green_hits: bool,
+    /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
+    pub curve_gap: f64,
     /// Retorno da voz ao vivo: ligado e volume (dB).
     pub monitor: bool,
     pub monitor_db: f64,
+    /// Último arquivo de voz usado no lugar do microfone (teste).
+    pub voice_file: Option<String>,
     /// Volume mínimo (dB) e limiar de periodicidade do microfone.
     pub gate_db: f64,
     pub threshold: f64,
     /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
     pub tolerance: f64,
+    /// Para conferir a detecção: amostras por análise, análises por segundo, faixa (Hz) e dobra de oitava.
+    pub window: u32,
+    pub analyses: f64,
+    pub min_hz: f64,
+    pub max_hz: f64,
+    pub any_octave: bool,
     /// A voz original está num arquivo separado e tem volume próprio.
     pub has_vocal: bool,
     pub music_volume: f64,
@@ -221,6 +233,24 @@ impl Stage {
     /// Liga ou desliga o retorno da voz ao vivo e acerta o volume (dB). Fica salvo.
     pub fn set_monitor(&self, on: bool, gain_db: f64) -> Result<(), AppError> {
         self.0.set_monitor(on, gain_db)
+    }
+
+    /// Teste: a voz de um arquivo (que começa junto com a música) no lugar do microfone; `None` volta ao
+    /// microfone. Com o arquivo, não grava nem salva a sessão.
+    pub fn set_voice_input(&self, path: Option<String>) -> Result<(), AppError> {
+        self.0.set_voice_input(path.map(Into::into))
+    }
+
+    /// Volume da voz do arquivo que toca no teste (0 = muda). A detecção não muda.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn set_voice_volume(&self, volume: f64) {
+        self.0.set_voice_volume(volume as f32);
+    }
+
+    /// O arquivo no lugar do microfone, se há um.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn voice_input(&self) -> Option<String> {
+        self.0.voice_input().map(|p| p.display().to_string())
     }
 
     /// Começa do zero, ou recomeça descartando o que foi cantado.
