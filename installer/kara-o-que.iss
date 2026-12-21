@@ -293,6 +293,9 @@ Type: filesandordirs; Name: "{app}\data"
 
 [Files]
 Source: "{#Release}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\LICENSE"; DestDir: "{app}\licencas"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\THIRD_PARTY.md"; DestDir: "{app}\licencas"; Flags: ignoreversion
+Source: "licenses\*"; DestDir: "{app}\licencas"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\Kara-o-que"; Filename: "{app}\kara_o_que.exe"
