@@ -19,10 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Exceção: amostras do piano Salamander (licença livre, ver crates/koq-media/piano/LICENSE.md).
       - name: Nenhuma música no repositório
         shell: bash
         run: |
-          bad=$(git ls-files | grep -iE '\.(mp3|ogg|flac|wav|m4a|opus|webm|mp4|txt)$' | grep -v 'CMakeLists\.txt$' || true)
+          bad=$(git ls-files | grep -iE '\.(mp3|ogg|flac|wav|m4a|opus|webm|mp4|txt)$' | grep -v 'CMakeLists\.txt$' \
+            | grep -vE '^crates/koq-media/piano/(A|C|Ds|Fs)[0-8]\.flac$' || true)
           if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
 
       - name: Rust
