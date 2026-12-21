@@ -239,6 +239,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `Song::retime(%)` divide os segundos das notas; beats, BPM e hash ficam. No `stage.rs`, `Opened.song` é o arquivo
   (hash, resumo) e `Opened.timed` (troca no `change_tone`) tem a música nos segundos do andamento, a duração e as
   formas de onda. A curva original usa `hop_s * 100 / andamento`.
-- Andamento diferente de 100 = `ranked` falso ao salvar, fora de `COUNTS` e de `counts_online`. Decisão provisória,
-  sem confirmação do dono ainda.
+- DECIDIDO pelo dono (0.12.1): andamento vale como o tom, no placar local e no online, e aparece ao lado da nota.
+  `Summary.speed`; o JSON sai `v:1` no andamento original e `v:2` com `speed` fora dele (servidor sem a parte 3 do SQL
+  recusa o 2). `TooFast` usa a duração das notas vezes 100/andamento, no Rust e no `check_summary`.
+- `koq score`/`koq-cli analyze` ainda não lê o andamento de uma gravação.
 

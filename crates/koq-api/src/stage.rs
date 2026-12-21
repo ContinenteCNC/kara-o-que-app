@@ -578,11 +578,7 @@ impl Running {
         let (score, golden) = (v.live.scorer.score(), v.live.scorer.golden());
         let completed = o.completed(&v);
         let points = i64::from(score.points);
-        // Com o andamento mudado a nota fica fora do placar: mais lento é mais fácil.
-        let counts = completed
-            && v.seeks == 0
-            && speed == tone::NORMAL
-            && previous_best.is_none_or(|b| points > b);
+        let counts = completed && v.seeks == 0 && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
             places.retain(|p| p.user_name != user_name);
@@ -591,6 +587,7 @@ impl Running {
                 user_name,
                 score: points,
                 transpose: i64::from(o.tone.load(Relaxed)),
+                speed: i64::from(speed),
                 last_at: koq_store::now(),
             };
             places.insert(at, record);
@@ -613,6 +610,7 @@ impl Running {
         let places = places.into_iter().enumerate().map(|(i, p)| Place {
             name: p.user_name,
             tone: p.transpose as i32,
+            speed: p.speed as u32,
             points: p.score,
             now: now == Some(i),
         });
@@ -1193,12 +1191,11 @@ impl Thread {
         let o = &*self.opened;
         let tone = o.tone.load(Relaxed);
         let speed = o.speed.load(Relaxed);
-        // Com o andamento mudado fica só no histórico, fora do placar e do ranking online.
-        let ranked = ranked && speed == tone::NORMAL;
         let (score, completed, jumps, summary) = {
             let v = lock(&o.view);
             let elapsed = take.began.elapsed().as_secs_f64();
-            let summary = Summary::new(&o.song, &v.live.scorer, tone, elapsed);
+            let mut summary = Summary::new(&o.song, &v.live.scorer, tone, elapsed);
+            summary.speed = speed;
             (v.live.scorer.score(), o.completed(&v), v.seeks, summary)
         };
         if score.coverage <= 0.0 && take.recorder.is_none() {

@@ -3881,13 +3881,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Place dco_decode_place(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return Place(
       name: dco_decode_String(arr[0]),
       tone: dco_decode_i_32(arr[1]),
-      points: dco_decode_i_64(arr[2]),
-      now: dco_decode_bool(arr[3]),
+      speed: dco_decode_u_32(arr[2]),
+      points: dco_decode_i_64(arr[3]),
+      now: dco_decode_bool(arr[4]),
     );
   }
 
@@ -4223,13 +4224,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TopPlace dco_decode_top_place(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return TopPlace(
       singer: dco_decode_String(arr[0]),
       points: dco_decode_i_64(arr[1]),
       tone: dco_decode_i_32(arr[2]),
-      lastAt: dco_decode_String(arr[3]),
+      speed: dco_decode_u_32(arr[3]),
+      lastAt: dco_decode_String(arr[4]),
     );
   }
 
@@ -5066,11 +5068,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_name = sse_decode_String(deserializer);
     var var_tone = sse_decode_i_32(deserializer);
+    var var_speed = sse_decode_u_32(deserializer);
     var var_points = sse_decode_i_64(deserializer);
     var var_now = sse_decode_bool(deserializer);
     return Place(
       name: var_name,
       tone: var_tone,
+      speed: var_speed,
       points: var_points,
       now: var_now,
     );
@@ -5511,11 +5515,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_singer = sse_decode_String(deserializer);
     var var_points = sse_decode_i_64(deserializer);
     var var_tone = sse_decode_i_32(deserializer);
+    var var_speed = sse_decode_u_32(deserializer);
     var var_lastAt = sse_decode_String(deserializer);
     return TopPlace(
       singer: var_singer,
       points: var_points,
       tone: var_tone,
+      speed: var_speed,
       lastAt: var_lastAt,
     );
   }
@@ -6278,6 +6284,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.name, serializer);
     sse_encode_i_32(self.tone, serializer);
+    sse_encode_u_32(self.speed, serializer);
     sse_encode_i_64(self.points, serializer);
     sse_encode_bool(self.now, serializer);
   }
@@ -6549,6 +6556,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.singer, serializer);
     sse_encode_i_64(self.points, serializer);
     sse_encode_i_32(self.tone, serializer);
+    sse_encode_u_32(self.speed, serializer);
     sse_encode_String(self.lastAt, serializer);
   }
 

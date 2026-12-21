@@ -291,6 +291,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
                     detail: [
                       when(p.lastAt),
                       if (p.tone != 0) tr.toneShort(signed(p.tone)),
+                      if (p.speed != 100) tr.speedShort('${p.speed}'),
                     ].join(' · '),
                     value: p.points,
                   ),
@@ -344,14 +345,15 @@ class _ScoresScreenState extends State<ScoresScreen> {
                   [
                     if (!s.completed)
                       tr.incomplete
-                    else if (s.speed != 100)
-                      tr.speedShort('${s.speed}')
                     else if (!s.ranked)
                       tr.offScores
                     else if (s.oldCount)
                       tr.oldCount
                     else if (s.practice)
-                      tr.practice,
+                      tr.practice
+                    // Vale como o tom: só aparece.
+                    else if (s.speed != 100)
+                      tr.speedShort('${s.speed}'),
                   ].join(),
                   style: soft,
                   overflow: TextOverflow.ellipsis,

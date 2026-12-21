@@ -296,6 +296,7 @@ class _Rust extends Fake implements RustLibApi {
           singer: 'Ana',
           points: 8940,
           tone: 2,
+          speed: 100,
           lastAt: '2026-12-17T21:30:00',
         ),
       ];
@@ -628,7 +629,9 @@ class _Stage extends Fake implements Stage {
     seconds: 20,
     recorded: false,
     previousBest: 8940,
-    places: const [Place(name: 'Ana', tone: 0, points: 9215, now: true)],
+    places: [
+      Place(name: 'Ana', tone: 0, speed: speed, points: 9215, now: true),
+    ],
   );
 
   @override
@@ -1028,7 +1031,7 @@ void main() {
     expect(rust.stage.done, ['tone 2', 'volumes 1.0 0.0', 'sing false']);
   });
 
-  testWidgets('andamento mudado: preparado junto com o tom e fora do placar', (
+  testWidgets('andamento mudado: preparado junto com o tom e vale como ele', (
     tester,
   ) async {
     await start(tester);
@@ -1053,12 +1056,10 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(
-      find.text('Andamento 80%: fica só no histórico, fora do placar'),
-      findsOneWidget,
-    );
-    expect(find.text('Salvar no placar'), findsNothing);
-    expect(find.text('Salvar fora do placar'), findsNothing);
+    // Como o tom: entra no placar, com o andamento ao lado da nota.
+    expect(find.text('andamento 80%'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyS);
+    expect(rust.stage.done.last, 'save true');
   });
 
   testWidgets('o microfone que cai e volta continua a música em pausa', (

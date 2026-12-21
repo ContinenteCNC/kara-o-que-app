@@ -239,6 +239,7 @@ class _OnlineBoardState extends State<OnlineBoard> {
     detail: [
       when(p.sungAt.toIso8601String()),
       if (p.tone != 0) tr.toneShort(signed(p.tone)),
+      if (p.speed != 100) tr.speedShort('${p.speed}'),
     ].join(' · '),
     value: p.points,
     highlight: _isLocal(p.username),

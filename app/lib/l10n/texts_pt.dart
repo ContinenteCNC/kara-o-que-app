@@ -436,8 +436,7 @@ class TextsPt extends Texts {
   }
 
   @override
-  String get speedHint =>
-      'Mais lento para treinar; fora do original a nota fica fora do placar';
+  String get speedHint => 'Mais lento ou mais rápido; a nota vale igual';
 
   @override
   String get speedSlow =>
@@ -456,11 +455,6 @@ class TextsPt extends Texts {
   @override
   String preparingBoth(String tone, String percent) {
     return 'Preparando a música no tom $tone e andamento $percent%…';
-  }
-
-  @override
-  String speedOffBoard(String percent) {
-    return 'Andamento $percent%: fica só no histórico, fora do placar';
   }
 
   @override

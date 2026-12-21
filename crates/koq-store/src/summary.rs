@@ -9,7 +9,7 @@
 //! semitons ou `null` sem voz]. Três casas decimais: ~4 KB numa música de 300 notas.
 
 use koq_core::score::NoteResult;
-use koq_core::summary::{SUMMARY_VERSION, Summary};
+use koq_core::summary::{NORMAL_SPEED, SUMMARY_VERSION, Summary};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
@@ -21,6 +21,9 @@ struct Wire {
     coverage: f64,
     golden: [u32; 2],
     tone: i32,
+    /// % do andamento original; só no resumo 2.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    speed: Option<u32>,
     any_octave: bool,
     tolerance: f64,
     elapsed_s: f64,
@@ -32,9 +35,13 @@ fn round(v: f64, places: i32) -> f64 {
     (v * scale).round() / scale
 }
 
+/// No andamento original sai como resumo 1, igual ao de antes; fora dele, 2 com `speed`: um servidor que
+/// ainda não conhece o andamento recusa em vez de pôr a nota no placar como se fosse no original.
 pub fn to_json(s: &Summary) -> String {
+    let speed = (s.speed != NORMAL_SPEED).then_some(s.speed);
     let wire = Wire {
-        v: SUMMARY_VERSION,
+        v: if speed.is_some() { SUMMARY_VERSION } else { 1 },
+        speed,
         song: s.song_hash.clone(),
         points: s.points,
         precision: round(s.precision, 4),
@@ -54,7 +61,13 @@ pub fn to_json(s: &Summary) -> String {
 /// `None` = não é um resumo, ou é de uma versão que este programa não conhece.
 pub fn from_json(text: &str) -> Option<Summary> {
     let w: Wire = serde_json::from_str(text).ok()?;
-    (w.v == SUMMARY_VERSION).then(|| Summary {
+    let speed = match (w.v, w.speed) {
+        (1, None) => NORMAL_SPEED,
+        (SUMMARY_VERSION, Some(s)) => s,
+        _ => return None,
+    };
+    Some(Summary {
+        speed,
         song_hash: w.song,
         points: w.points,
         precision: w.precision,
@@ -100,5 +113,23 @@ mod tests {
         );
         assert_eq!(back.check(&song), Ok(()));
         assert!(from_json(&text.replace(r#""v":1"#, r#""v":9"#)).is_none());
+        assert!(!text.contains("speed"));
+        // Fora do andamento original: resumo 2, com o andamento.
+        let slow = Summary {
+            speed: 80,
+            elapsed_s: 3.2,
+            ..s
+        };
+        let text = to_json(&slow);
+        assert!(
+            text.starts_with(r#"{"v":2,"#) && text.contains(r#""speed":80"#),
+            "{text}"
+        );
+        let back = from_json(&text).unwrap();
+        assert_eq!(back.speed, 80);
+        assert_eq!(back.check(&song), Ok(()));
+        // Um resumo 1 com andamento, ou um 2 sem, não é um resumo.
+        assert!(from_json(&text.replace(r#""v":2"#, r#""v":1"#)).is_none());
+        assert!(from_json(&text.replace(r#""speed":80,"#, "")).is_none());
     }
 }

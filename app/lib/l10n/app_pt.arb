@@ -225,7 +225,7 @@
       }
     }
   },
-  "speedHint": "Mais lento para treinar; fora do original a nota fica fora do placar",
+  "speedHint": "Mais lento ou mais rápido; a nota vale igual",
   "speedSlow": "Na primeira vez neste andamento, leva cerca de um minuto para preparar",
   "speedShort": "andamento {percent}%",
   "@speedShort": {
@@ -249,14 +249,6 @@
       "tone": {
         "type": "String"
       },
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
-  "speedOffBoard": "Andamento {percent}%: fica só no histórico, fora do placar",
-  "@speedOffBoard": {
-    "placeholders": {
       "percent": {
         "type": "String"
       }

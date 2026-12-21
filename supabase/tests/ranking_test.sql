@@ -38,6 +38,12 @@ update public.scores set points = 10000;
 \echo '--- Zeca canta 2 tons abaixo'
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false) \g /dev/null
 select public.submit_score(:'h', 'qualquer coisa', :'low'::jsonb);
+\echo '--- andamento: 80% vale (resumo 2); 50% em 5,8 s é rápido demais; resumo 1 com andamento não é resumo'
+select public.submit_score(:'h', '', jsonb_set(jsonb_set(:'good'::jsonb, '{v}', '2'), '{speed}', '80'));
+select public.submit_score(:'h', '', jsonb_set(jsonb_set(:'good'::jsonb, '{v}', '2'), '{speed}', '50'));
+select public.submit_score(:'h', '', jsonb_set(:'good'::jsonb, '{speed}', '80'));
+select public.submit_score(:'h', '', jsonb_set(:'good'::jsonb, '{v}', '2'));
+select public.submit_score(:'h', '', jsonb_set(jsonb_set(:'good'::jsonb, '{v}', '2'), '{speed}', '83'));
 select count(*) as zeca_ve_so_as_dele from public.scores;
 select id, username from public.profiles;
 reset role;

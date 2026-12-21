@@ -438,8 +438,7 @@ class TextsPl extends Texts {
   }
 
   @override
-  String get speedHint =>
-      'Wolniej, żeby ćwiczyć; poza oryginałem wynik nie trafia do rankingu';
+  String get speedHint => 'Wolniej lub szybciej; wynik liczy się tak samo';
 
   @override
   String get speedSlow =>
@@ -458,11 +457,6 @@ class TextsPl extends Texts {
   @override
   String preparingBoth(String tone, String percent) {
     return 'Przygotowanie piosenki w tonacji $tone i tempie $percent%…';
-  }
-
-  @override
-  String speedOffBoard(String percent) {
-    return 'Tempo $percent%: tylko w historii, poza rankingiem';
   }
 
   @override
