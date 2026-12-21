@@ -4,9 +4,10 @@
 
 - Conta do YouTube: ao escolher "Arquivo de cookies", a caixa já mostra essa opção enquanto a janela de escolha do
   arquivo está aberta (antes continuava no navegador anterior). Cancelar a janela, ou o aviso antes de ligar, volta à
-  opção anterior.
-- README em português com um tutorial completo, ilustrado com imagens de todas as telas (feitas com os dados de
-  demonstração dos testes: nenhum dado pessoal nem música de verdade).
+  opção anterior. As setas dessa caixa param nas pontas ("Desligada" e "Arquivo de cookies") em vez de dar a volta.
+- README com um tutorial completo, ilustrado com imagens de todas as telas (feitas com os dados de demonstração dos
+  testes: nenhum dado pessoal nem música de verdade), em português, inglês, alemão, espanhol, francês, italiano e, novos,
+  holandês, polonês, russo e ucraniano. As outras línguas usam as imagens em inglês.
 - O instalador põe as licenças (do programa e das bibliotecas: LGPL do LAME, MPL do Symphonia, OFL das fontes) em
   `<pasta do programa>\licencas`. THIRD_PARTY.md completo.
 

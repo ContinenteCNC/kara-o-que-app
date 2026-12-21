@@ -236,11 +236,15 @@ class ChoiceRow<T> extends StatelessWidget {
     this.onEnter,
     this.width = 260,
     this.autofocus = false,
+    this.wrap = true,
   });
 
   final String label;
   final String? hint;
   final Color? hintColor;
+
+  /// Falso: para na primeira e na última opção em vez de dar a volta.
+  final bool wrap;
 
   /// Sem isto, Enter vai para a próxima opção.
   final VoidCallback? onEnter;
@@ -254,13 +258,19 @@ class ChoiceRow<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final at = options.indexWhere((o) => o.$1 == value);
     void step(int by) {
-      final next = at < 0 ? 0 : (at + by) % options.length;
+      final next = at < 0
+          ? 0
+          : wrap
+          ? (at + by) % options.length
+          : (at + by).clamp(0, options.length - 1);
       if (next != at) onChanged(options[next].$1);
     }
 
+    bool can(int by) =>
+        wrap || at < 0 || (at + by >= 0 && at + by < options.length);
     Widget arrow(IconData icon, int by) => IconButton(
-      icon: Icon(icon, color: Palco.secondary),
-      onPressed: () => step(by),
+      icon: Icon(icon, color: can(by) ? Palco.secondary : Palco.veil(.2)),
+      onPressed: can(by) ? () => step(by) : null,
     );
     return SettingRow(
       label,

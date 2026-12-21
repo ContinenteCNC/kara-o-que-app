@@ -728,6 +728,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ('file', tr.youtubeAccountFile),
       ],
       value: value,
+      wrap: false,
       onChanged: _setCookies,
     );
   }

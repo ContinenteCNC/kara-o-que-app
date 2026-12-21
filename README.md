@@ -6,7 +6,7 @@
 
 Compatível com as músicas do UltraStar Deluxe · Rust + Flutter · Windows · Grátis e de código aberto
 
-**Português** · [English](README.en.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
+**Português** · [English](README.en.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
 ![Cantando: a curva branca é a voz, as caixas são as notas](docs/img/cantar-pt.png)
 
@@ -32,7 +32,7 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 
 ## Instalar
 
-O instalador para Windows (`Kara-o-que-Setup.exe`, ~14 MB) instala sem pedir administrador e oferece instalar o Ultimate Vocal Remover, que separa a voz e muda o tom. **Nenhuma música vem junto**: use as suas. Enquanto não há versão publicada em *Releases*, dá para compilar (abaixo).
+O instalador para Windows (`Kara-o-que-Setup.exe`, ~15 MB) instala sem pedir administrador e oferece instalar o Ultimate Vocal Remover, que separa a voz e muda o tom. **Nenhuma música vem junto**: use as suas. Baixe o instalador mais recente em [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Tutorial
 

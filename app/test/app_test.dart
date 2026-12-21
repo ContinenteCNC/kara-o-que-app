@@ -936,7 +936,10 @@ void main() {
     await (FontLoader(
       'MaterialIcons',
     )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
-    setLanguage('pt');
+    // KOQ_SHOTS_LANG=en faz as imagens dos READMEs nas outras línguas (docs/img/tutorial-en).
+    final lang = Platform.environment['KOQ_SHOTS_LANG'] ?? 'pt';
+    final dir = lang == 'pt' ? 'tutorial' : 'tutorial-$lang';
+    setLanguage(lang);
     rust.all = [
       ...rust.all,
       const Singer(
@@ -949,7 +952,7 @@ void main() {
       ),
     ];
     Online.instance.accounts.value = const [
-      OnlineAccount('u-1', 'lia_canta', 'demo@exemplo.com'),
+      OnlineAccount('u-1', 'lia_canta', 'demo@example.com'),
     ];
     addTearDown(() => Online.instance.accounts.value = const []);
     await start(tester);
@@ -966,7 +969,7 @@ void main() {
       await settle();
       await expectLater(
         find.byType(MaterialApp),
-        matchesGoldenFile('../../docs/img/tutorial/$name.png'),
+        matchesGoldenFile('../../docs/img/$dir/$name.png'),
       );
     }
 
@@ -1246,12 +1249,20 @@ void main() {
       'Edge',
       'Arquivo de cookies',
     ]);
+    // Não dá a volta: de "Desligada", a seta da esquerda não faz nada.
+    expect(row().wrap, isFalse);
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded).last);
+    await tester.pumpAndSettle();
+    expect(find.text('Usar sua conta do YouTube?'), findsNothing);
     row().onChanged('firefox');
     await tester.pumpAndSettle();
     expect(find.text('Usar sua conta do YouTube?'), findsOneWidget);
-    // Cancelar é o padrão.
+    // Enquanto pergunta, a caixa já mostra a escolha.
+    expect(row().value, 'firefox');
+    // Cancelar é o padrão; a caixa volta a "Desligada".
     await key(tester, LogicalKeyboardKey.enter);
     expect(rust.asked.where((a) => a.startsWith('youtube')), isEmpty);
+    expect(row().value, isNull);
     row().onChanged('file');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Usar minha conta'));

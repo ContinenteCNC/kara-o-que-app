@@ -6,7 +6,7 @@
 
 Plays UltraStar Deluxe songs · Rust + Flutter · Windows · Free and open source
 
-[Português](README.md) · **English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
+[Português](README.md) · **English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
 ![Singing: the white curve is the voice, the boxes are the notes](docs/img/cantar-en.png)
 
@@ -32,7 +32,185 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 
 ## Install
 
-The Windows installer (`Kara-o-que-Setup.exe`, ~14 MB) needs no administrator rights and offers to install Ultimate Vocal Remover, which splits the voice and changes the key. **No songs are included**: bring your own. Until a version is published under *Releases*, you can build it (below).
+The Windows installer (`Kara-o-que-Setup.exe`, ~15 MB) needs no administrator rights and offers to install Ultimate Vocal Remover, which splits the voice and changes the key. **No songs are included**: bring your own. Download the latest installer from [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+
+## Tutorial
+
+A tour of everything the program does, in the order you will need it. Everything works with the keyboard or the mouse; each screen lists its keys at the bottom.
+
+### 1. Install and open
+
+1. Run `Kara-o-que-Setup.exe`. It asks for the language, installs into your user folder (no administrator rights) and offers to install **Ultimate Vocal Remover (UVR)**. UVR is optional, but without it the program can't change the key or split the voice of new songs. The installer suggests the right version for your graphics card.
+2. The main screen has five sections: **Sing**, **Library**, **Recordings**, **Scores** and **Settings**. `Ctrl+1` to `Ctrl+5` jump to each of them from any screen. `F11` toggles full screen.
+3. Use headphones. With speakers, the microphone hears the music and the detector gets confused.
+
+### 2. Add your songs
+
+The program reads songs in the **UltraStar Deluxe** format: one folder per song, with the `.txt` (notes and lyrics) and the audio it points to.
+
+1. In **Settings > Songs and separation > Songs folder**, pick the folder where your songs are. Subfolders are included, and you can have several folders.
+2. In the **Library**, each song shows its state:
+   - **Ready**: it has the song, the separate vocals and the instrumental.
+   - **No separate vocals**: you can sing it, but without the original voice curve and without turning the vocals down.
+   - **No audio** or **Error in the .txt**: the audio file is missing or the `.txt` has an error (the message gives the line).
+3. `Ctrl+F` searches by title, artist or a piece of the lyrics. The filters at the top show **All**, **Ready**, **Duets**, **Never sung** and **With a record**.
+
+No songs yet? See step 10.
+
+![Library: the song list with the state of each one](docs/img/tutorial-en/02-escolher-musica.png)
+
+### 3. Set up the audio once
+
+In **Settings > Audio**:
+
+- **Microphone** and **Audio output**: choose your devices. If one of them is unplugged while the program is open, it tells you and goes back to it when you plug it in again.
+- **Calibrate audio**: hold one side of the headphones against the microphone and stay quiet for 14 seconds. The program plays short sounds and measures the delay between the sound going out and coming back through the microphone. This lines up your curve with the notes. Do it again if you change microphone, headphones or sound card.
+- **Delay compensation**: the delay measured by the calibration; you can adjust it by hand if the curve still looks early or late.
+- **Same volume for every song**: evens out songs that were recorded louder or quieter (on by default).
+
+![Settings > Audio: microphone, output, voice level, delay and calibration](docs/img/tutorial-en/11-configuracoes-audio.png)
+
+In **Settings > Microphone and detection**:
+
+- **Microphone sensitivity**: the minimum volume that counts as voice. If the curve disappears when you sing softly, lower it; if it shows up with room noise, raise it.
+- **Accept any octave**: singing the same note an octave higher or lower also counts (on by default, as in UltraStar). Useful when the song's voice is in a different range from yours.
+- **Detection strictness**: advanced. Higher follows the voice more closely, with more octave errors. The default is 0.15.
+
+### 4. Who is singing?
+
+When you choose **Sing**, the first screen asks who is singing. Each **user** has their own scores, records and recordings.
+
+- **N** creates a **local user**: it only exists on this computer and needs no internet or email.
+- **E** (*Sign in with an account*) and **C** (*Create account*) use an **online ranking** account. The user takes the account's public username, and their scores can go to everyone's scoreboard. Several people can each be signed in to their own account on the same computer.
+- Right-click a user (or press the **Menu** key) for the options: **Sign in to an account** (a local user goes online and keeps all their history), **Sign out** and **Rename**.
+- On the card, a green cloud means the account is connected. A grey, crossed-out cloud means the user has an account but nobody is signed in to it on this computer: scores wait in the queue until someone signs in again.
+- To remove a user from the list, use **Settings > Users**. Their scores and recordings are kept, and adding the same name brings everything back.
+
+![Who is singing? Local users and a user with an account (green cloud)](docs/img/tutorial-en/01-usuarios.png)
+
+### 5. Pick the song and get ready
+
+After the user comes the song and the **Before you sing** screen. `Tab` moves between fields and `←` `→` adjust them:
+
+- **Key**: -6 to +6 semitones, so the song fits your voice (`+` and `−` change it too). The notes move with it, and the score counts the same. The first time in a new key, UVR takes about a minute to prepare the audio; after that it is kept. The program remembers each user's key for each song.
+- **Record my voice** (`G`): keeps your voice, without the music, to listen to later. There is a space limit (in **Settings > Recordings**); past it, the oldest recordings are deleted, and the program warns you first.
+- **Music** and **Original voice**: the volume of each at the start. The original voice, kept low, works as a guide.
+- **Hear my voice on the speaker**: live monitoring of your voice through the program's output, with the **Voice and effects** settings. Turn it off if your microphone already has its own monitoring.
+
+`Enter` starts. `Esc` goes back to change the song.
+
+![Before you sing: record, monitoring, key and volumes](docs/img/tutorial-en/03-antes-de-cantar.png)
+
+### 6. Singing
+
+- The **boxes** are the song's notes: the box height is the pitch, the length is the duration. **Golden** boxes are worth double.
+- The **white curve** is your voice, drawn all the time. With **Hits in green** on, the box and the curve turn green where you hit the note.
+- The **tuning needle** shows -1 to +1 semitone from the center of the note: above the center you are sharp; below, flat.
+- The **original voice curve** (when the song has separate vocals) shows how the original singer did it.
+
+![Singing: the white curve is the voice, the boxes are the notes](docs/img/cantar-en.png)
+
+Keys while singing:
+
+| Key | What it does |
+| --- | --- |
+| `Space` | Pause and resume |
+| `←` `→` | Back or forward one line |
+| `M`, `V`, `G` | Turn down the music, the original voice or your voice on the speaker (with `Shift`, turn up) |
+| `C` | Show or hide the original voice curve |
+| `P` | Show or hide the tuning needle |
+| `L` | Hits in green on or off |
+| `D` | Diagnostics panel: microphone level, what the detector hears and the settings in use |
+| `Esc` or `R` | Pause and ask: continue, restart, save and leave, or leave |
+
+**How the score works.** Many times per second the program compares your voice with the note of that moment. You hit it when you are within half a semitone of the center of the note. Each note counts by the time you stayed on it; golden notes weigh double; *freestyle* and *rap* notes don't count. The final score goes from 0 to 10,000 and covers the whole song: skipping parts or stopping early lowers it. If you sang less than 80% of the notes, the session counts as **practice**.
+
+### 7. Result
+
+At the end you see the score, the golden notes, the average tuning (how close you stayed to the center of the notes), the best line and the song's scoreboard.
+
+- **S** saves on the scoreboard. **F** saves off the scoreboard (it stays in the history but doesn't count for records). **D** discards.
+- **O** sends it to the online ranking (when the user has an account).
+- **C** sings again.
+
+Only whole songs, with no skips and not practice, count for records.
+
+![Result: score, golden notes, average tuning and the song's scoreboard](docs/img/resultado-en.png)
+
+### 8. Scores
+
+The **Scores** section has three tabs (`Tab` switches):
+
+- **Records**: the songs with this computer's 1st place; `↑` `↓` choose and the song's top list appears. **O** opens the same song in the online ranking.
+- **History**: every session, newest first. `←` `→` filter by user. `Enter` plays that session's recording. The cloud on each line shows its state in the online ranking: can be sent (grey), queued, sent (green) or refused; **O** sends the chosen session, and on a session that can't go it explains why.
+- **Online**: everyone's scoreboard. On the left, the overall list of songs with how many people sang them and who is 1st; `←` `→` switch between **All** and **Only mine**. On the right, the top 20 of the chosen song, with this computer's users highlighted and their position even when they are outside the top. Each person shows up with their best result.
+
+![Scores > Records](docs/img/tutorial-en/08-placar-recordes.png)
+
+![Scores > History: the sessions and the cloud of each one](docs/img/tutorial-en/09-placar-historico.png)
+
+![Scores > Online: the overall list and the song's top, with this computer's user highlighted](docs/img/tutorial-en/10-placar-online.png)
+
+### 9. Play back recordings
+
+In the **Recordings** section (or with `Enter` on a History line):
+
+- Plays your voice with the instrumental, in the key you sang, with your voice curve.
+- `G`, `M` and `V` change the volume of your voice, the music and the original voice. `←` `→` jump between lines. `C` shows the original curve.
+- `T` turns the **effects** on and off (reverb, EQ, compression and the extra voice volume). `F` adjusts the effects. The recorded file always keeps your original voice; effects only apply when listening and exporting.
+- `E` **exports**: voice and music or voice only, as MP3 or WAV, as it is playing (with the current volumes and effects).
+- `Delete` deletes the recording, after confirming. The score stays in the history.
+
+![Recordings: each user's recordings](docs/img/tutorial-en/06-gravacoes.png)
+
+![Playing a recording, with the volume, effects and export keys](docs/img/tutorial-en/07-ouvir-gravacao.png)
+
+### 10. New songs
+
+In **Library > Add songs** (`Ctrl+N`):
+
+1. **U** opens [USDB](https://usdb.animux.de/), the site with UltraStar notes and lyrics (it needs a free account). Download the song's `.txt`.
+2. **P** opens the **input folder**. Put the `.txt` there.
+3. **Enter** prepares it: the program downloads the YouTube audio named in the `.txt` (`#VIDEO` tag), splits the voice from the instrumental with UVR and puts the finished song in your songs folder. The bar shows the progress and the time left.
+
+![Add songs: USDB, input folder and prepare](docs/img/tutorial-en/05-adicionar-musicas.png)
+
+The first time, it asks to download **yt-dlp** and **Deno** (68 MB, to read YouTube) and the separation model (913 MB), always from the official sites and checking each file. Only download songs you have the right to use; the audio stays on your computer.
+
+**Age-restricted video?** In **Settings > Songs and separation > YouTube account**, choose the browser where you are signed in to YouTube (**Firefox** is the most reliable; on Windows, Chrome and Edge usually block reading) or a `cookies.txt` file exported by an extension. The login is used only while downloading; the program doesn't keep or send anything.
+
+In **Settings > Songs and separation > Separation model** you can change the UVR model. The default is MB-Roformer-Kim; other models are installed through UVR itself. With an NVIDIA graphics card, a 4-minute song takes about a minute and a half; with the processor alone, much longer.
+
+![Settings > Songs and separation: folders, UVR and YouTube account](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+### 11. Settings, one by one
+
+| Category | What it has |
+| --- | --- |
+| **Audio** | Microphone, audio output, calibrate audio, same volume for every song. |
+| **Microphone and detection** | Sensitivity, accept any octave, detection strictness. |
+| **Voice and effects** | Voice monitoring on the speaker and its volume; reverb (small room, stage or church), EQ (bass, mids, treble), compression, cut low rumble and the recorded voice volume. They apply to live monitoring and to playing and exporting recordings. |
+| **Starting volumes** | The volumes of music, original voice and your voice when singing starts and when playing recordings; show the original curve and the needle; hits in green; bridge short gaps in the curve. |
+| **Recordings** | Start with recording on, maximum space, recordings and export folders. |
+| **Songs and separation** | Songs folders, UVR and separation model, YouTube account. |
+| **Look and language** | Language (10 options or the Windows one), full screen, version. |
+| **Online ranking** | Send every score automatically (off by default) and the accounts signed in on this computer, with the queue of each. |
+| **Users** | The list of users, to remove the ones you no longer use. |
+
+### 12. Where your data lives
+
+- Scores, users and settings: `%APPDATA%\Kara-o-que`. Uninstalling the program doesn't delete them.
+- Recordings and exports: in the folders chosen in **Settings > Recordings**.
+- Online ranking login: in the **Windows Credential Manager**, one entry per account. The password is never stored, only the token that renews the login. **Sign out** deletes the entry.
+- The online ranking only receives the username, the song (artist, title and a code made from the notes) and the score summary. Details in [Privacy](PRIVACY.md#english).
+
+### 13. When something goes wrong
+
+- **The curve doesn't show or breaks a lot**: check the microphone in **Settings > Audio** (there is a level meter) and lower the **Microphone sensitivity**. The `D` panel shows in green when the detector hears the voice and in red what blocked it.
+- **The curve is early or late compared to the notes**: run **Calibrate audio** again.
+- **The curve jumps an octave**: keep **Accept any octave** on.
+- **The song doesn't change key or split the voice**: UVR is missing. Install it with the program's installer or from the [UVR page](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **The microphone or headphones were unplugged**: the program pauses and tells you. Plug them in again and press `Space`: the song resumes from the start of the line.
 
 ## Build on Windows
 

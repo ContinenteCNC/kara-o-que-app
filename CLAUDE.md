@@ -226,5 +226,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   os tokens no `#` do endereço (fica no navegador; o GitHub não recebe).
 - Imagens do README (`docs/img`): `KOQ_SHOTS=1 flutter test test/app_test.dart --plain-name "imagens do README"
   --update-goldens` em `app/`, com a música sintética dos testes (nenhuma música de verdade). Sem `KOQ_SHOTS` o teste
-  é pulado. Tutorial do README.md (só pt, `docs/img/tutorial`): mesmo comando com --plain-name "tutorial do
-  README"; dados de demonstração, conferir cada imagem antes de subir. READMEs em pt (README.md), en, de, es, fr, it: manter juntos (`README.<lang>.md`).
+  é pulado. Tutorial dos READMEs: mesmo comando com --plain-name "tutorial do
+  README" (`docs/img/tutorial`, pt) e com `KOQ_SHOTS_LANG=en` (`docs/img/tutorial-en`, usado por todas as outras
+  línguas; ~4 MB por língua, por isso não há imagens por língua); dados de demonstração, conferir cada imagem antes de
+  subir. READMEs em pt (README.md), en, de, es, fr, it, nl, pl, ru, uk: manter juntos (`README.<lang>.md`).
