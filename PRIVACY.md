@@ -10,8 +10,8 @@
 
 ## Português
 
-O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só o **placar online**, que é opcional,
-manda dados para fora. Sem conta, nada sai do seu computador.
+O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só o **placar online** e o **USDB**, ambos
+opcionais, mandam dados para fora. Sem conta, nada sai do seu computador.
 
 ### O que fica só no seu computador
 Gravações da sua voz, músicas, histórico, cantores e configurações. Nada disso é enviado, nem com conta.
@@ -27,6 +27,13 @@ Gravações da sua voz, músicas, histórico, cantores e configurações. Nada d
 
 Por padrão uma nota só vai quando você escolhe ("Enviar ao placar online", no resultado ou no Histórico). Se você
 ligar "Enviar todas as notas sozinho", toda nota nova que vale recorde vai sem perguntar.
+
+### USDB (só se você usar "Buscar no USDB")
+O programa conversa direto com o site [USDB](https://usdb.animux.de/), como o seu navegador faria: manda o seu
+usuário e senha do USDB para entrar, as buscas que você faz e os pedidos dos `.txt` que você escolhe (e, se você criar
+uma conta pelo programa, os dados do cadastro, direto para o site). Nada disso passa pelo projeto Kara-o-que?. Com
+"Lembrar neste PC", a senha fica no Gerenciador de Credenciais do Windows, nunca em arquivo ou log. A privacidade
+desses dados é a do próprio USDB. `"usdb": {"enabled": false}` no `config.json` desliga tudo.
 
 ### Onde e com quem
 - Os dados ficam no [Supabase](https://supabase.com/privacy), na região de São Paulo (Brasil).
@@ -44,8 +51,8 @@ Responsável: quem mantém o projeto [ContinenteCNC/kara-o-que-app](https://gith
 
 ## English
 
-Kara-o-que? runs entirely on your computer, with no account and no internet. Only the **online ranking**, which is
-optional, sends data out. Without an account, nothing leaves your computer.
+Kara-o-que? runs entirely on your computer, with no account and no internet. Only the **online ranking** and **USDB**,
+both optional, send data out. Without an account, nothing leaves your computer.
 
 ### What stays on your computer
 Recordings of your voice, songs, history, singers and settings. None of it is sent, not even with an account.
@@ -62,6 +69,13 @@ Recordings of your voice, songs, history, singers and settings. None of it is se
 
 By default a score only goes when you choose it ("Send to the online ranking", on the result screen or in History). If
 you turn on "Send every score automatically", every new record-eligible score goes without asking.
+
+### USDB (only if you use "Search USDB")
+The program talks directly to the [USDB](https://usdb.animux.de/) website, as your browser would: it sends your USDB
+username and password to sign in, the searches you make and the requests for the `.txt` files you pick (and, if you
+create an account from the program, the sign-up data, straight to the site). None of it goes through the Kara-o-que?
+project. With "Remember on this PC", the password stays in the Windows Credential Manager, never in a file or log.
+USDB's own privacy terms apply to this data. `"usdb": {"enabled": false}` in `config.json` turns it all off.
 
 ### Where and with whom
 - The data is stored at [Supabase](https://supabase.com/privacy), in the São Paulo region (Brazil).
