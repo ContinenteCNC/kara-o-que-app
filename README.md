@@ -34,6 +34,157 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 
 O instalador para Windows (`Kara-o-que-Setup.exe`, ~14 MB) instala sem pedir administrador e oferece instalar o Ultimate Vocal Remover, que separa a voz e muda o tom. **Nenhuma música vem junto**: use as suas. Enquanto não há versão publicada em *Releases*, dá para compilar (abaixo).
 
+## Tutorial
+
+Um passeio por tudo o que o programa faz, na ordem em que você vai precisar. Tudo funciona pelo teclado ou pelo mouse; as teclas de cada tela aparecem no rodapé dela.
+
+### 1. Instalar e abrir
+
+1. Rode o `Kara-o-que-Setup.exe`. Ele pergunta o idioma, instala na sua pasta de usuário (sem pedir administrador) e oferece instalar o **Ultimate Vocal Remover (UVR)**. O UVR é opcional, mas sem ele o programa não muda o tom nem separa a voz de músicas novas. O instalador já sugere a versão certa para a sua placa de vídeo.
+2. Ao abrir, a tela inicial tem cinco seções: **Cantar**, **Biblioteca**, **Gravações**, **Placar** e **Configurações**. `Ctrl+1` a `Ctrl+5` pulam direto para cada uma, de qualquer tela. `F11` liga e desliga a tela cheia.
+3. Use fone de ouvido. Pela caixa de som, o microfone ouve a música e o detector se confunde.
+
+### 2. Pôr as suas músicas
+
+O programa lê músicas no formato do **UltraStar Deluxe**: uma pasta por música, com o `.txt` (notas e letra) e o áudio que ele indica.
+
+1. Em **Configurações > Músicas e separação > Pasta de músicas**, escolha a pasta onde estão as suas músicas. As subpastas também entram, e dá para ter várias pastas.
+2. Na **Biblioteca**, cada música mostra a situação:
+   - **Pronta**: tem a música, a voz separada e o instrumental.
+   - **Sem voz separada**: dá para cantar, mas sem a curva da voz original e sem baixar o vocal.
+   - **Sem áudio** ou **Erro no .txt**: falta o arquivo de áudio ou o `.txt` tem um erro (a mensagem diz a linha).
+3. `Ctrl+F` busca por título, artista ou um trecho da letra. Os filtros no alto mostram **Todas**, **Prontas**, **Duetos**, **Nunca cantadas** e **Com recorde**.
+
+Não tem músicas ainda? Veja o passo 10.
+
+### 3. Acertar o áudio uma vez
+
+Em **Configurações > Áudio**:
+
+- **Microfone** e **Saída de som**: escolha os seus dispositivos. Se um deles for desligado com o programa aberto, ele avisa e volta a usar quando você ligar de novo.
+- **Calibrar áudio**: encoste um lado do fone no microfone e fique em silêncio por 14 segundos. O programa toca sons curtos e mede o atraso entre o som sair e voltar pelo microfone. Com isso a sua curva fica alinhada com as notas. Refaça se trocar de microfone, fone ou placa de som.
+- **Mesmo volume em todas as músicas**: compensa músicas gravadas mais altas ou mais baixas (ligado por padrão).
+
+Em **Configurações > Microfone e detecção**:
+
+- **Sensibilidade do microfone**: o volume mínimo para contar como voz. Se a curva some quando você canta baixo, diminua; se ela aparece com ruído da sala, aumente.
+- **Aceitar qualquer oitava**: cantar a mesma nota uma oitava acima ou abaixo também vale (ligado por padrão, como no UltraStar). Útil quando a voz da música é de outro registro que o seu.
+- **Rigor da detecção**: avançado. Mais alto acompanha mais a voz, com mais erros de oitava. O padrão é 0,15.
+
+### 4. Quem vai cantar?
+
+Ao escolher **Cantar**, a primeira tela pergunta quem vai cantar. Cada **usuário** tem as suas notas, recordes e gravações.
+
+- **N** cria um **usuário local**: só existe neste computador, não precisa de internet nem de email.
+- **E** (*Entrar com uma conta*) e **C** (*Criar conta*) usam uma conta do **placar online**. O usuário passa a ter o nome de usuário público da conta, e as notas dele podem ir para o placar de todo mundo. Várias pessoas podem estar, cada uma, na sua conta no mesmo computador.
+- Clique direito num usuário (ou a tecla **Menu**) abre as opções: **Entrar numa conta** (um usuário local passa a ser online e mantém todo o histórico), **Sair da conta** e **Renomear**.
+- No cartão, a nuvem verde quer dizer conta conectada. A nuvem cinza cortada quer dizer que o usuário tem conta, mas ninguém entrou nela neste computador: as notas esperam na fila até alguém entrar de novo.
+- Para tirar um usuário da lista, use **Configurações > Usuários**. As notas e gravações dele ficam guardadas, e cadastrar o mesmo nome traz tudo de volta.
+
+### 5. Escolher a música e se preparar
+
+Depois do usuário vem a música e a tela **Antes de cantar**. `Tab` passa de um campo para o outro e `←` `→` ajustam:
+
+- **Tom**: de -6 a +6 semitons, para a música caber na sua voz (`+` e `−` também mudam). As notas sobem ou descem junto, e a pontuação vale igual. Na primeira vez num tom novo, o UVR leva cerca de um minuto para preparar o áudio; depois fica guardado. O programa lembra o tom de cada usuário em cada música.
+- **Gravar minha voz** (`G`): guarda a sua voz, sem a música, para ouvir depois. Há um limite de espaço (em **Configurações > Gravações**); ao passar dele, as gravações mais antigas são apagadas, e o programa avisa antes.
+- **Música** e **Voz original**: o volume de cada uma ao começar. A voz original baixinha serve de guia.
+- **Ouvir minha voz na caixa**: retorno ao vivo da sua voz pela saída do programa, com os efeitos de **Voz e efeitos**. Desligue se o seu microfone já tem retorno próprio.
+
+`Enter` começa. `Esc` volta para trocar a música.
+
+### 6. Cantando
+
+- As **caixas** são as notas da música: a altura da caixa é a nota, o comprimento é a duração. Caixas **douradas** valem o dobro.
+- A **curva branca** é a sua voz, desenhada o tempo todo. Com **Acertos em verde** ligado, a caixa e a curva ficam verdes onde você acertou.
+- O **ponteiro de afinação** mostra de -1 a +1 semitom em relação ao centro da nota: acima do centro, você está aguda; abaixo, grave.
+- A **curva da voz original** (quando a música tem a voz separada) mostra como o cantor original fez.
+
+Teclas durante a música:
+
+| Tecla | O que faz |
+| --- | --- |
+| `Espaço` | Pausa e continua |
+| `←` `→` | Volta ou avança uma frase |
+| `M`, `V`, `G` | Baixam o volume da música, da voz original ou da sua voz na caixa (com `Shift`, aumentam) |
+| `C` | Mostra ou esconde a curva da voz original |
+| `P` | Mostra ou esconde o ponteiro de afinação |
+| `L` | Liga ou desliga os acertos em verde |
+| `D` | Painel de diagnóstico: volume do microfone, o que o detector está ouvindo e os ajustes em uso |
+| `Esc` ou `R` | Pausa e pergunta: continuar, recomeçar, salvar e sair ou sair |
+
+**Como a nota é calculada.** Várias vezes por segundo o programa compara a sua voz com a nota daquele instante. Você acerta quando está a até meio semitom do centro da nota. Cada nota vale pelo tempo em que você ficou nela; douradas pesam o dobro; notas *freestyle* e *rap* não contam. A nota final vai de 0 a 10.000 e considera a música inteira: pular trechos ou parar antes reduz a nota. Se você cantou menos de 80% das notas, a sessão conta como **treino**.
+
+### 7. Resultado
+
+No fim aparecem a nota, as douradas, a afinação média (o quanto você ficou perto do centro das notas), a melhor frase e o placar daquela música.
+
+- **S** salva no placar. **F** salva fora do placar (fica no histórico, mas não conta para recorde). **D** descarta.
+- **O** envia ao placar online (quando o usuário tem conta).
+- **C** canta de novo.
+
+Só contam para recorde as músicas inteiras, sem pulos e que não são treino.
+
+### 8. Placar
+
+A seção **Placar** tem três abas (`Tab` troca):
+
+- **Recordes**: as músicas com o 1º lugar deste computador; `↑` `↓` escolhem e o top da música aparece. **O** abre a mesma música no placar online.
+- **Histórico**: todas as sessões, da mais nova para a mais antiga. `←` `→` filtram por usuário. `Enter` ouve a gravação daquela sessão. A nuvem de cada linha mostra o estado no placar online: pode enviar (cinza), na fila, enviada (verde) ou recusada; **O** envia a sessão escolhida, e numa sessão que não pode ir explica o porquê.
+- **Online**: o placar de todo mundo. À esquerda, a lista geral das músicas com quantas pessoas cantaram e quem está em 1º; `←` `→` alternam entre **Todas** e **Só as que tenho**. À direita, o top 20 da música escolhida, com os usuários deste computador em destaque e a posição deles mesmo quando estão fora do top. Cada pessoa aparece com o seu melhor resultado.
+
+### 9. Ouvir gravações
+
+Na seção **Gravações** (ou com `Enter` numa linha do Histórico):
+
+- Toca a sua voz junto com o instrumental, no mesmo tom em que você cantou, com a curva da sua voz.
+- `G`, `M` e `V` mudam o volume da sua voz, da música e da voz original. `←` `→` pulam de frase. `C` mostra a curva original.
+- `T` liga e desliga os **efeitos** (reverberação, equalizador, compressão e o volume extra da voz). `F` ajusta os efeitos. O arquivo gravado guarda sempre a sua voz original; os efeitos entram só ao ouvir e ao exportar.
+- `E` **exporta**: voz e música ou só a voz, em MP3 ou WAV, como está tocando (com os volumes e efeitos de agora).
+- `Delete` apaga a gravação, com confirmação. A nota continua no histórico.
+
+### 10. Músicas novas
+
+Em **Biblioteca > Adicionar músicas** (`Ctrl+N`):
+
+1. **U** abre o [USDB](https://usdb.animux.de/), o site com as notas e letras do UltraStar (precisa de uma conta grátis). Baixe o `.txt` da música.
+2. **P** abre a **pasta de entrada**. Ponha o `.txt` lá.
+3. **Enter** prepara: o programa baixa o áudio do YouTube indicado no `.txt` (tag `#VIDEO`), separa a voz do instrumental com o UVR e põe a música pronta na sua pasta de músicas. A barra mostra o progresso e o tempo que falta.
+
+Na primeira vez ele pede para baixar o **yt-dlp** e o **Deno** (68 MB, para ler o YouTube) e o modelo de separação (913 MB), sempre dos sites oficiais e conferindo cada arquivo. Baixe só músicas que você tem o direito de usar; o áudio fica só no seu computador.
+
+**Vídeo com restrição de idade?** Em **Configurações > Músicas e separação > Conta do YouTube**, escolha o navegador em que você está logado no YouTube (o **Firefox** é o mais confiável; no Windows, Chrome e Edge costumam bloquear a leitura) ou um arquivo `cookies.txt` exportado por uma extensão. O login é usado só na hora de baixar; o programa não guarda nem envia nada.
+
+Em **Configurações > Músicas e separação > Modelo de separação** dá para trocar o modelo do UVR. O padrão é o MB-Roformer-Kim; outros modelos se instalam pelo próprio UVR. Com placa de vídeo NVIDIA, uma música de 4 minutos leva perto de um minuto e meio; só com o processador, bem mais.
+
+### 11. Configurações, uma por uma
+
+| Categoria | O que tem |
+| --- | --- |
+| **Áudio** | Microfone, saída de som, calibrar áudio, mesmo volume em todas as músicas. |
+| **Microfone e detecção** | Sensibilidade, aceitar qualquer oitava, rigor da detecção. |
+| **Voz e efeitos** | Retorno da voz na caixa e o volume dele; reverberação (sala, palco ou igreja), equalizador (graves, médios, agudos), compressão, cortar ruído grave e o volume da voz gravada. Valem para o retorno ao vivo e para ouvir e exportar gravações. |
+| **Volumes ao abrir** | Os volumes de música, voz original e sua voz ao começar a cantar e ao ouvir gravações; mostrar a curva original e o ponteiro; acertos em verde; ligar falhas curtas da curva. |
+| **Gravações** | Começar com a gravação ligada, espaço máximo, pasta das gravações e das exportações. |
+| **Músicas e separação** | Pastas de músicas, UVR e modelo de separação, conta do YouTube. |
+| **Aparência e idioma** | Idioma (10 opções ou o do Windows), tela cheia, versão. |
+| **Placar online** | Enviar todas as notas sozinho (desligado por padrão) e as contas com login neste computador, com a fila de cada uma. |
+| **Usuários** | A lista dos usuários, para tirar quem não usa mais. |
+
+### 12. Onde ficam os seus dados
+
+- Notas, usuários e configurações: `%APPDATA%\Kara-o-que`. Desinstalar o programa não apaga.
+- Gravações e exportações: nas pastas escolhidas em **Configurações > Gravações**.
+- Login do placar online: no **Gerenciador de Credenciais do Windows**, uma entrada por conta. A senha nunca é guardada, só o token que renova o login. **Sair da conta** apaga a entrada.
+- No placar online vão só o nome de usuário, a música (artista, título e um código das notas) e o resumo da nota. Detalhes em [Privacidade](PRIVACY.md).
+
+### 13. Quando algo não vai bem
+
+- **A curva não aparece ou falha muito**: confira o microfone em **Configurações > Áudio** (há um medidor de nível) e diminua a **Sensibilidade do microfone**. O painel `D` mostra em verde quando o detector está ouvindo a voz e em vermelho o que barrou.
+- **A curva fica adiantada ou atrasada em relação às notas**: refaça **Calibrar áudio**.
+- **A curva pula uma oitava**: deixe **Aceitar qualquer oitava** ligado.
+- **A música não muda de tom ou não separa a voz**: falta o UVR. Instale pelo instalador do programa ou pela [página do UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **O microfone ou o fone foi desligado**: o programa pausa e avisa. Ligue de novo e aperte `Espaço`: a música volta do começo da frase.
+
 ## Compilar no Windows
 
 ```powershell
