@@ -57,6 +57,8 @@ O programa lê músicas no formato do **UltraStar Deluxe**: uma pasta por músic
 
 Não tem músicas ainda? Veja o passo 10.
 
+![Biblioteca: a lista das músicas com a situação de cada uma](docs/img/tutorial/02-escolher-musica.png)
+
 ### 3. Acertar o áudio uma vez
 
 Em **Configurações > Áudio**:
@@ -64,6 +66,9 @@ Em **Configurações > Áudio**:
 - **Microfone** e **Saída de som**: escolha os seus dispositivos. Se um deles for desligado com o programa aberto, ele avisa e volta a usar quando você ligar de novo.
 - **Calibrar áudio**: encoste um lado do fone no microfone e fique em silêncio por 14 segundos. O programa toca sons curtos e mede o atraso entre o som sair e voltar pelo microfone. Com isso a sua curva fica alinhada com as notas. Refaça se trocar de microfone, fone ou placa de som.
 - **Mesmo volume em todas as músicas**: compensa músicas gravadas mais altas ou mais baixas (ligado por padrão).
+- **Compensação de atraso**: o atraso medido pela calibração; dá para ajustar à mão se a curva ainda parecer adiantada ou atrasada.
+
+![Configurações > Áudio: microfone, saída, nível da voz, atraso e calibração](docs/img/tutorial/11-configuracoes-audio.png)
 
 Em **Configurações > Microfone e detecção**:
 
@@ -81,6 +86,8 @@ Ao escolher **Cantar**, a primeira tela pergunta quem vai cantar. Cada **usuári
 - No cartão, a nuvem verde quer dizer conta conectada. A nuvem cinza cortada quer dizer que o usuário tem conta, mas ninguém entrou nela neste computador: as notas esperam na fila até alguém entrar de novo.
 - Para tirar um usuário da lista, use **Configurações > Usuários**. As notas e gravações dele ficam guardadas, e cadastrar o mesmo nome traz tudo de volta.
 
+![Quem vai cantar? Usuários locais e um usuário com conta (nuvem verde)](docs/img/tutorial/01-usuarios.png)
+
 ### 5. Escolher a música e se preparar
 
 Depois do usuário vem a música e a tela **Antes de cantar**. `Tab` passa de um campo para o outro e `←` `→` ajustam:
@@ -92,12 +99,16 @@ Depois do usuário vem a música e a tela **Antes de cantar**. `Tab` passa de um
 
 `Enter` começa. `Esc` volta para trocar a música.
 
+![Antes de cantar: gravar, retorno, tom e volumes](docs/img/tutorial/03-antes-de-cantar.png)
+
 ### 6. Cantando
 
 - As **caixas** são as notas da música: a altura da caixa é a nota, o comprimento é a duração. Caixas **douradas** valem o dobro.
 - A **curva branca** é a sua voz, desenhada o tempo todo. Com **Acertos em verde** ligado, a caixa e a curva ficam verdes onde você acertou.
 - O **ponteiro de afinação** mostra de -1 a +1 semitom em relação ao centro da nota: acima do centro, você está aguda; abaixo, grave.
 - A **curva da voz original** (quando a música tem a voz separada) mostra como o cantor original fez.
+
+![Cantando: a curva branca é a voz, as caixas são as notas](docs/img/cantar-pt.png)
 
 Teclas durante a música:
 
@@ -124,6 +135,8 @@ No fim aparecem a nota, as douradas, a afinação média (o quanto você ficou p
 
 Só contam para recorde as músicas inteiras, sem pulos e que não são treino.
 
+![Resultado: nota, douradas, afinação média e placar da música](docs/img/resultado-pt.png)
+
 ### 8. Placar
 
 A seção **Placar** tem três abas (`Tab` troca):
@@ -131,6 +144,12 @@ A seção **Placar** tem três abas (`Tab` troca):
 - **Recordes**: as músicas com o 1º lugar deste computador; `↑` `↓` escolhem e o top da música aparece. **O** abre a mesma música no placar online.
 - **Histórico**: todas as sessões, da mais nova para a mais antiga. `←` `→` filtram por usuário. `Enter` ouve a gravação daquela sessão. A nuvem de cada linha mostra o estado no placar online: pode enviar (cinza), na fila, enviada (verde) ou recusada; **O** envia a sessão escolhida, e numa sessão que não pode ir explica o porquê.
 - **Online**: o placar de todo mundo. À esquerda, a lista geral das músicas com quantas pessoas cantaram e quem está em 1º; `←` `→` alternam entre **Todas** e **Só as que tenho**. À direita, o top 20 da música escolhida, com os usuários deste computador em destaque e a posição deles mesmo quando estão fora do top. Cada pessoa aparece com o seu melhor resultado.
+
+![Placar > Recordes](docs/img/tutorial/08-placar-recordes.png)
+
+![Placar > Histórico: as sessões e a nuvem de cada uma](docs/img/tutorial/09-placar-historico.png)
+
+![Placar > Online: a lista geral e o top da música, com o usuário deste computador em destaque](docs/img/tutorial/10-placar-online.png)
 
 ### 9. Ouvir gravações
 
@@ -142,6 +161,10 @@ Na seção **Gravações** (ou com `Enter` numa linha do Histórico):
 - `E` **exporta**: voz e música ou só a voz, em MP3 ou WAV, como está tocando (com os volumes e efeitos de agora).
 - `Delete` apaga a gravação, com confirmação. A nota continua no histórico.
 
+![Gravações: a lista das gravações de cada usuário](docs/img/tutorial/06-gravacoes.png)
+
+![Ouvindo uma gravação, com as teclas de volume, efeitos e exportar](docs/img/tutorial/07-ouvir-gravacao.png)
+
 ### 10. Músicas novas
 
 Em **Biblioteca > Adicionar músicas** (`Ctrl+N`):
@@ -150,11 +173,15 @@ Em **Biblioteca > Adicionar músicas** (`Ctrl+N`):
 2. **P** abre a **pasta de entrada**. Ponha o `.txt` lá.
 3. **Enter** prepara: o programa baixa o áudio do YouTube indicado no `.txt` (tag `#VIDEO`), separa a voz do instrumental com o UVR e põe a música pronta na sua pasta de músicas. A barra mostra o progresso e o tempo que falta.
 
+![Adicionar músicas: USDB, pasta de entrada e preparar](docs/img/tutorial/05-adicionar-musicas.png)
+
 Na primeira vez ele pede para baixar o **yt-dlp** e o **Deno** (68 MB, para ler o YouTube) e o modelo de separação (913 MB), sempre dos sites oficiais e conferindo cada arquivo. Baixe só músicas que você tem o direito de usar; o áudio fica só no seu computador.
 
 **Vídeo com restrição de idade?** Em **Configurações > Músicas e separação > Conta do YouTube**, escolha o navegador em que você está logado no YouTube (o **Firefox** é o mais confiável; no Windows, Chrome e Edge costumam bloquear a leitura) ou um arquivo `cookies.txt` exportado por uma extensão. O login é usado só na hora de baixar; o programa não guarda nem envia nada.
 
 Em **Configurações > Músicas e separação > Modelo de separação** dá para trocar o modelo do UVR. O padrão é o MB-Roformer-Kim; outros modelos se instalam pelo próprio UVR. Com placa de vídeo NVIDIA, uma música de 4 minutos leva perto de um minuto e meio; só com o processador, bem mais.
+
+![Configurações > Músicas e separação: pastas, UVR e conta do YouTube](docs/img/tutorial/12-configuracoes-musicas.png)
 
 ### 11. Configurações, uma por uma
 

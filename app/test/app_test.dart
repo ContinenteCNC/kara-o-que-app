@@ -926,6 +926,80 @@ void main() {
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
   }
 
+  // Imagens do tutorial do README (só português), com os dados de mentira dos testes:
+  // KOQ_SHOTS=1 flutter test test/app_test.dart --plain-name "tutorial do README" --update-goldens
+  testWidgets('tutorial do README', (tester) async {
+    final fonts =
+        '${Platform.environment['FLUTTER_ROOT'] ?? r'D:\dev\flutter'}'
+        '/bin/cache/artifacts/material_fonts';
+    final bytes = File('$fonts/materialicons-regular.otf').readAsBytesSync();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    setLanguage('pt');
+    rust.all = [
+      ...rust.all,
+      const Singer(
+        id: 5,
+        name: 'lia_canta',
+        sessions: 4,
+        best: 9120,
+        online: 'lia_canta',
+        account: 'u-1',
+      ),
+    ];
+    Online.instance.accounts.value = const [
+      OnlineAccount('u-1', 'lia_canta', 'demo@exemplo.com'),
+    ];
+    addTearDown(() => Online.instance.accounts.value = const []);
+    await start(tester);
+    tester.view
+      ..physicalSize = const Size(2560, 1520)
+      ..devicePixelRatio = 2;
+    Future<void> settle() async {
+      for (var i = 0; i < 12; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    Future<void> shot(String name) async {
+      await settle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../../docs/img/tutorial/$name.png'),
+      );
+    }
+
+    await shot('01-usuarios');
+    await key(tester, LogicalKeyboardKey.enter);
+    await shot('02-escolher-musica');
+    await key(tester, LogicalKeyboardKey.enter);
+    await shot('03-antes-de-cantar');
+    await go(tester, LogicalKeyboardKey.digit2);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyN);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await shot('05-adicionar-musicas');
+    await key(tester, LogicalKeyboardKey.escape);
+    await go(tester, LogicalKeyboardKey.digit3);
+    await shot('06-gravacoes');
+    await key(tester, LogicalKeyboardKey.enter);
+    await shot('07-ouvir-gravacao');
+    await key(tester, LogicalKeyboardKey.escape);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await shot('08-placar-recordes');
+    await key(tester, LogicalKeyboardKey.tab);
+    await shot('09-placar-historico');
+    await key(tester, LogicalKeyboardKey.tab);
+    await shot('10-placar-online');
+    await go(tester, LogicalKeyboardKey.digit5);
+    await shot('11-configuracoes-audio');
+    for (var i = 0; i < 5; i++) {
+      await key(tester, LogicalKeyboardKey.arrowDown);
+    }
+    await shot('12-configuracoes-musicas');
+  }, skip: Platform.environment['KOQ_SHOTS'] == null);
+
   testWidgets('o tom lembrado é preparado antes de cantar', (tester) async {
     rust.stage.rememberedTone = 1;
     await start(tester);

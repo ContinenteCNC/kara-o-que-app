@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.11.8 (2026-12-21)
+
+- Conta do YouTube: ao escolher "Arquivo de cookies", a caixa já mostra essa opção enquanto a janela de escolha do
+  arquivo está aberta (antes continuava no navegador anterior). Cancelar a janela, ou o aviso antes de ligar, volta à
+  opção anterior.
+- README em português com um tutorial completo, ilustrado com imagens de todas as telas (feitas com os dados de
+  demonstração dos testes: nenhum dado pessoal nem música de verdade).
+
 ## 0.11.7 (2026-12-21)
 
 - Configurações > Músicas e separação > "Conta do YouTube" (desligada por padrão): usa a conta de um navegador ou um
