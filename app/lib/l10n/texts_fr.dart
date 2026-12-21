@@ -414,7 +414,8 @@ class TextsFr extends Texts {
   }
 
   @override
-  String get toneHint => 'Plus grave ou plus aigu ; le score compte pareil';
+  String get toneHint =>
+      'Plus grave ou plus aigu ; hors de l\'original, le score reste seulement dans l\'historique';
 
   @override
   String get toneSlow =>
@@ -441,7 +442,7 @@ class TextsFr extends Texts {
 
   @override
   String get speedHint =>
-      'Plus lent pour s\'entraîner ; hors de l\'original, le score reste hors classement';
+      'Plus lent ou plus rapide ; hors de l\'original, le score reste seulement dans l\'historique';
 
   @override
   String get speedSlow =>
@@ -463,9 +464,8 @@ class TextsFr extends Texts {
   }
 
   @override
-  String speedOffBoard(String percent) {
-    return 'Tempo $percent % : seulement dans l\'historique, hors classement';
-  }
+  String get changedOffBoard =>
+      'Tonalité ou tempo changé : seulement dans l\'historique, hors classement';
 
   @override
   String get filterAll => 'Toutes';

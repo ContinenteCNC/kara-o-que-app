@@ -204,7 +204,7 @@
       }
     }
   },
-  "toneHint": "Mais grave ou mais agudo; a nota vale igual",
+  "toneHint": "Mais grave ou mais agudo; fora do original a nota fica só no histórico",
   "toneSlow": "Na primeira vez neste tom, leva cerca de um minuto para preparar",
   "toneNoTool": "Precisa do Ultimate Vocal Remover instalado",
   "preparingTone": "Preparando a música no tom {tone}…",
@@ -225,7 +225,7 @@
       }
     }
   },
-  "speedHint": "Mais lento para treinar; fora do original a nota fica fora do placar",
+  "speedHint": "Mais lento ou mais rápido; fora do original a nota fica só no histórico",
   "speedSlow": "Na primeira vez neste andamento, leva cerca de um minuto para preparar",
   "speedShort": "andamento {percent}%",
   "@speedShort": {
@@ -254,14 +254,7 @@
       }
     }
   },
-  "speedOffBoard": "Andamento {percent}%: fica só no histórico, fora do placar",
-  "@speedOffBoard": {
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
+  "changedOffBoard": "Tom ou andamento mudado: fica só no histórico, fora do placar",
   "filterAll": "Todas",
   "filterReady": "Prontas",
   "filterDuets": "Duetos",

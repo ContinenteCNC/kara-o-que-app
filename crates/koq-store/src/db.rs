@@ -185,7 +185,8 @@ impl Session {
         self.counts_online() && self.song_hash.is_some() && self.summary.is_some()
     }
 
-    /// Valeria para o ranking online: a conta de hoje, completa, no placar, sem pulos e não é treino. Sem
+    /// Valeria para o ranking online: a conta de hoje, completa, no placar, sem pulos, no tom e andamento
+    /// originais e não é treino. Sem
     /// o resumo (sessões de antes da 0.11), mesmo assim não dá para enviar.
     pub fn counts_online(&self) -> bool {
         self.calc == CALC
@@ -193,6 +194,7 @@ impl Session {
             && self.completed
             && self.ranked
             && self.seeks == 0
+            && self.transpose == 0
             && self.speed.is_none_or(|s| s == 100)
             && self.coverage.is_some_and(|c| c >= PRACTICE_COVERAGE)
     }
@@ -237,9 +239,12 @@ pub struct Record {
     pub last_at: String,
 }
 
-/// O que entra no recorde: completa, no ranking, na conta atual e no andamento original.
+/// No tom e no andamento originais (pedido do dono, 0.12.1): mais grave, mais agudo, mais lento ou mais
+/// rápido fica só no histórico. Vale também para as sessões de antes, que continuam no histórico.
+const ORIGINAL: &str = "s.transpose = 0 AND COALESCE(s.speed, 100) = 100";
+/// O que entra no recorde: completa, no ranking, na conta atual e no tom e andamento originais.
 const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL \
-    AND COALESCE(s.speed, 100) = 100";
+    AND s.transpose = 0 AND COALESCE(s.speed, 100) = 100";
 /// A música `?1` (hash, pode ser NULL) que está no arquivo `?2`. Com hash, vale toda sessão com o mesmo
 /// hash, de qualquer pasta, e as antigas deste arquivo ainda sem hash.
 const SONG: &str = "((?1 IS NOT NULL AND s.song_hash = ?1) \
@@ -492,10 +497,12 @@ impl Db {
 
     /// Sessões esperando envio da conta, da mais antiga para a mais nova.
     pub fn pending_uploads(&self, account: &str) -> Result<Vec<Session>> {
-        let mut q = self.sql.prepare(
+        // Uma sessão em outro tom que já estava na fila (antes da 0.12.1) não sai mais.
+        let mut q = self.sql.prepare(&format!(
             "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
-             WHERE s.upload = 'pending' AND u.account = ?1 ORDER BY s.started_at, s.id",
-        )?;
+             WHERE s.upload = 'pending' AND u.account = ?1 AND {ORIGINAL} \
+             ORDER BY s.started_at, s.id"
+        ))?;
         let rows = q.query_map([account], Session::read)?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
@@ -818,7 +825,9 @@ mod tests {
             ..session(&user, "x/T.txt", "2026-12-01T10:00:00", 5000)
         };
         assert!(good.can_upload());
-        let changes: [fn(&mut Session); 8] = [
+        let changes: [fn(&mut Session); 10] = [
+            |s| s.transpose = 2,
+            |s| s.speed = Some(80),
             |s| s.calc = 1,
             |s| s.score = None,
             |s| s.completed = false,
@@ -875,7 +884,7 @@ mod tests {
         add(&b, "2026-12-02T10:00:00", 8000, &|s| s.transpose = -2);
         add(&b, "2026-12-03T10:00:00", 9000, &|s| s.completed = false);
         add(&b, "2026-12-04T10:00:00", 9500, &|s| s.ranked = false);
-        // Mais lento é mais fácil: fica só no histórico, mesmo que tenha chegado marcada como valendo.
+        // Outro andamento, como outro tom: só no histórico, mesmo marcada como valendo.
         let slow = add(&a, "2026-12-06T10:00:00", 9800, &|s| s.speed = Some(70));
         let read = db.history(Some(a.id), None).unwrap();
         let slow = read.iter().find(|s| s.id == slow).unwrap();
@@ -892,14 +901,14 @@ mod tests {
         };
         assert_eq!(db.best(a.id, other).unwrap(), None);
         let top = db.top(song, 5).unwrap();
-        assert_eq!((&*top[0].user_name, top[0].transpose), ("B", -2));
+        // A nota de B 2 tons abaixo fica só no histórico.
+        assert_eq!(top.len(), 1);
         assert_eq!(
-            (top[1].score, &*top[1].last_at),
-            (7000, "2026-12-05T10:00:00")
+            (&*top[0].user_name, top[0].score, &*top[0].last_at),
+            ("A", 7000, "2026-12-05T10:00:00")
         );
-        assert_eq!(db.top(song, 1).unwrap().len(), 1);
         let leaders = db.leaders().unwrap();
-        assert_eq!(leaders[&song_key(song.txt).unwrap()].score, 8000);
+        assert_eq!(leaders[&song_key(song.txt).unwrap()].score, 7000);
         let all = db.history(None, Some(song.txt)).unwrap();
         assert_eq!((all.len(), all[0].score), (7, Some(9800)));
         assert_eq!(db.history(Some(b.id), None).unwrap().len(), 3);
@@ -968,6 +977,13 @@ mod tests {
         let first = db.add_session(&s).unwrap();
         s.started_at = "2026-12-02T10:00:00".into();
         let second = db.add_session(&s).unwrap();
+        // Em outro tom, mesmo já na fila, não sai mais (0.12.1).
+        let toned = Session {
+            transpose: 2,
+            started_at: "2026-11-30T10:00:00".into(),
+            ..s.clone()
+        };
+        db.add_session(&toned).unwrap();
         let ids = |db: &Db| -> Vec<i64> {
             let all = db.pending_uploads("u-1").unwrap();
             all.into_iter().map(|s| s.id).collect()

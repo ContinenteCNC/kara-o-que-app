@@ -412,7 +412,8 @@ class TextsIt extends Texts {
   }
 
   @override
-  String get toneHint => 'Più grave o più acuta; il punteggio conta uguale';
+  String get toneHint =>
+      'Più grave o più acuta; fuori dall\'originale il punteggio resta solo nella cronologia';
 
   @override
   String get toneSlow =>
@@ -439,7 +440,7 @@ class TextsIt extends Texts {
 
   @override
   String get speedHint =>
-      'Più lento per esercitarsi; fuori dall\'originale il punteggio resta fuori classifica';
+      'Più lento o più veloce; fuori dall\'originale il punteggio resta solo nella cronologia';
 
   @override
   String get speedSlow =>
@@ -461,9 +462,8 @@ class TextsIt extends Texts {
   }
 
   @override
-  String speedOffBoard(String percent) {
-    return 'Tempo $percent%: resta solo nella cronologia, fuori classifica';
-  }
+  String get changedOffBoard =>
+      'Tonalità o tempo cambiati: resta solo nella cronologia, fuori classifica';
 
   @override
   String get filterAll => 'Tutte';

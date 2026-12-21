@@ -415,7 +415,8 @@ class TextsNl extends Texts {
   }
 
   @override
-  String get toneHint => 'Lager of hoger; de score telt hetzelfde';
+  String get toneHint =>
+      'Lager of hoger; anders dan het origineel blijft de score alleen in de geschiedenis';
 
   @override
   String get toneSlow =>
@@ -442,7 +443,7 @@ class TextsNl extends Texts {
 
   @override
   String get speedHint =>
-      'Langzamer om te oefenen; anders dan het origineel telt de score niet voor het scorebord';
+      'Langzamer of sneller; anders dan het origineel blijft de score alleen in de geschiedenis';
 
   @override
   String get speedSlow =>
@@ -464,9 +465,8 @@ class TextsNl extends Texts {
   }
 
   @override
-  String speedOffBoard(String percent) {
-    return 'Tempo $percent%: alleen in de geschiedenis, buiten het scorebord';
-  }
+  String get changedOffBoard =>
+      'Toonsoort of tempo gewijzigd: alleen in de geschiedenis, buiten het scorebord';
 
   @override
   String get filterAll => 'Alle';

@@ -1,5 +1,16 @@
 # Histórico
 
+## 0.12.1 (2026-12-21)
+
+- **Placar só no original** (decisão do dono): nota cantada em outro tom OU em outro andamento fica só no histórico,
+  fora do placar local e do ranking online. Antes, o tom alterado contava no placar com a marca "tom +2". Vale também
+  para as notas antigas: as de outro tom saem do placar e dos recordes, e continuam no Histórico. Uma nota de outro tom
+  que estava na fila de envio não sai mais.
+- O resultado avisa "Tom ou andamento mudado: fica só no histórico, fora do placar"; as linhas Tom e Andamento da tela
+  "Antes de cantar" dizem o mesmo.
+- Servidor: `supabase/migrations/20261221170000_original_only.sql` esconde do placar online as notas que já chegaram em
+  outro tom (sem apagar) e recusa as próximas.
+
 ## 0.12.0 (2026-12-21)
 
 - **Andamento**: na tela "Antes de cantar", a linha nova "Andamento" (teclas `,` e `.`) deixa a música de 50% a 150%

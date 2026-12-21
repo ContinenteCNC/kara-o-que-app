@@ -4566,6 +4566,7 @@ impl SseDecode for crate::api::stage::Outcome {
         let mut var_cents = <Option<u32>>::sse_decode(deserializer);
         let mut var_seconds = <f64>::sse_decode(deserializer);
         let mut var_speed = <u32>::sse_decode(deserializer);
+        let mut var_changed = <bool>::sse_decode(deserializer);
         let mut var_recorded = <bool>::sse_decode(deserializer);
         let mut var_previousBest = <Option<i64>>::sse_decode(deserializer);
         let mut var_places = <Vec<crate::api::stage::Place>>::sse_decode(deserializer);
@@ -4584,6 +4585,7 @@ impl SseDecode for crate::api::stage::Outcome {
             cents: var_cents,
             seconds: var_seconds,
             speed: var_speed,
+            changed: var_changed,
             recorded: var_recorded,
             previous_best: var_previousBest,
             places: var_places,
@@ -5798,6 +5800,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Outcome {
             self.cents.into_into_dart().into_dart(),
             self.seconds.into_into_dart().into_dart(),
             self.speed.into_into_dart().into_dart(),
+            self.changed.into_into_dart().into_dart(),
             self.recorded.into_into_dart().into_dart(),
             self.previous_best.into_into_dart().into_dart(),
             self.places.into_into_dart().into_dart(),
@@ -7059,6 +7062,7 @@ impl SseEncode for crate::api::stage::Outcome {
         <Option<u32>>::sse_encode(self.cents, serializer);
         <f64>::sse_encode(self.seconds, serializer);
         <u32>::sse_encode(self.speed, serializer);
+        <bool>::sse_encode(self.changed, serializer);
         <bool>::sse_encode(self.recorded, serializer);
         <Option<i64>>::sse_encode(self.previous_best, serializer);
         <Vec<crate::api::stage::Place>>::sse_encode(self.places, serializer);

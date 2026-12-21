@@ -410,7 +410,8 @@ class TextsPt extends Texts {
   }
 
   @override
-  String get toneHint => 'Mais grave ou mais agudo; a nota vale igual';
+  String get toneHint =>
+      'Mais grave ou mais agudo; fora do original a nota fica só no histórico';
 
   @override
   String get toneSlow =>
@@ -437,7 +438,7 @@ class TextsPt extends Texts {
 
   @override
   String get speedHint =>
-      'Mais lento para treinar; fora do original a nota fica fora do placar';
+      'Mais lento ou mais rápido; fora do original a nota fica só no histórico';
 
   @override
   String get speedSlow =>
@@ -459,9 +460,8 @@ class TextsPt extends Texts {
   }
 
   @override
-  String speedOffBoard(String percent) {
-    return 'Andamento $percent%: fica só no histórico, fora do placar';
-  }
+  String get changedOffBoard =>
+      'Tom ou andamento mudado: fica só no histórico, fora do placar';
 
   @override
   String get filterAll => 'Todas';

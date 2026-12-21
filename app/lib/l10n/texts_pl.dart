@@ -412,7 +412,8 @@ class TextsPl extends Texts {
   }
 
   @override
-  String get toneHint => 'Niżej lub wyżej; wynik liczy się tak samo';
+  String get toneHint =>
+      'Niżej lub wyżej; poza oryginałem wynik zostaje tylko w historii';
 
   @override
   String get toneSlow =>
@@ -439,7 +440,7 @@ class TextsPl extends Texts {
 
   @override
   String get speedHint =>
-      'Wolniej, żeby ćwiczyć; poza oryginałem wynik nie trafia do rankingu';
+      'Wolniej lub szybciej; poza oryginałem wynik zostaje tylko w historii';
 
   @override
   String get speedSlow =>
@@ -461,9 +462,8 @@ class TextsPl extends Texts {
   }
 
   @override
-  String speedOffBoard(String percent) {
-    return 'Tempo $percent%: tylko w historii, poza rankingiem';
-  }
+  String get changedOffBoard =>
+      'Zmieniona tonacja lub tempo: tylko w historii, poza rankingiem';
 
   @override
   String get filterAll => 'Wszystkie';

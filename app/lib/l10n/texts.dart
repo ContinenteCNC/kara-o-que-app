@@ -857,7 +857,7 @@ abstract class Texts {
   /// No description provided for @toneHint.
   ///
   /// In pt, this message translates to:
-  /// **'Mais grave ou mais agudo; a nota vale igual'**
+  /// **'Mais grave ou mais agudo; fora do original a nota fica só no histórico'**
   String get toneHint;
 
   /// No description provided for @toneSlow.
@@ -899,7 +899,7 @@ abstract class Texts {
   /// No description provided for @speedHint.
   ///
   /// In pt, this message translates to:
-  /// **'Mais lento para treinar; fora do original a nota fica fora do placar'**
+  /// **'Mais lento ou mais rápido; fora do original a nota fica só no histórico'**
   String get speedHint;
 
   /// No description provided for @speedSlow.
@@ -926,11 +926,11 @@ abstract class Texts {
   /// **'Preparando a música no tom {tone} e andamento {percent}%…'**
   String preparingBoth(String tone, String percent);
 
-  /// No description provided for @speedOffBoard.
+  /// No description provided for @changedOffBoard.
   ///
   /// In pt, this message translates to:
-  /// **'Andamento {percent}%: fica só no histórico, fora do placar'**
-  String speedOffBoard(String percent);
+  /// **'Tom ou andamento mudado: fica só no histórico, fora do placar'**
+  String get changedOffBoard;
 
   /// No description provided for @filterAll.
   ///

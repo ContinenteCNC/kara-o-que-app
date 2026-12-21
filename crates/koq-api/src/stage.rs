@@ -573,16 +573,15 @@ impl Running {
                 d.singer_name(o.singer)?,
             )
         };
+        let original = o.tone.load(Relaxed) == 0 && o.speed.load(Relaxed) == tone::NORMAL;
         let speed = o.speed.load(Relaxed);
         let v = lock(&o.view);
         let (score, golden) = (v.live.scorer.score(), v.live.scorer.golden());
         let completed = o.completed(&v);
         let points = i64::from(score.points);
-        // Com o andamento mudado a nota fica fora do placar: mais lento é mais fácil.
-        let counts = completed
-            && v.seeks == 0
-            && speed == tone::NORMAL
-            && previous_best.is_none_or(|b| points > b);
+        // Em outro tom ou andamento a nota fica só no histórico (decisão do dono, 0.12.1).
+        let counts =
+            completed && v.seeks == 0 && original && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
             places.retain(|p| p.user_name != user_name);
@@ -631,6 +630,7 @@ impl Running {
             cents: v.live.deviation().map(|d| (d * 100.0).round() as u32),
             seconds: o.timed().seconds,
             speed,
+            changed: !original,
             recorded: v.recording,
             previous_best,
             places: places.collect(),
@@ -1193,8 +1193,6 @@ impl Thread {
         let o = &*self.opened;
         let tone = o.tone.load(Relaxed);
         let speed = o.speed.load(Relaxed);
-        // Com o andamento mudado fica só no histórico, fora do placar e do ranking online.
-        let ranked = ranked && speed == tone::NORMAL;
         let (score, completed, jumps, summary) = {
             let v = lock(&o.view);
             let elapsed = take.began.elapsed().as_secs_f64();

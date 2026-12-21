@@ -34,8 +34,8 @@ class ResultScreen extends StatelessWidget {
 
   bool get _jumped => outcome.jumps > 0;
 
-  /// Andamento mudado: só vai para o histórico, então não há o que escolher.
-  bool get _offBoard => outcome.speed != 100;
+  /// Outro tom ou andamento: só vai para o histórico, então não há o que escolher.
+  bool get _offBoard => outcome.changed;
 
   /// "Salvar no placar" e "Salvar fora do placar".
   bool get _choose => _jumped && !_offBoard;
@@ -96,11 +96,7 @@ class ResultScreen extends StatelessWidget {
       return (tr.incompleteSong, Palco.secondary, Icons.flag_outlined);
     }
     if (_offBoard) {
-      return (
-        tr.speedOffBoard('${outcome.speed}'),
-        Palco.secondary,
-        Icons.speed_rounded,
-      );
+      return (tr.changedOffBoard, Palco.secondary, Icons.speed_rounded);
     }
     if (_jumped) {
       return (

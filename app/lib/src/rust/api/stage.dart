@@ -398,8 +398,11 @@ class Outcome {
   final int? cents;
   final double seconds;
 
-  /// Andamento (% do original). Diferente de 100: a nota fica fora do placar.
+  /// Andamento (% do original).
   final int speed;
+
+  /// Cantou em outro tom ou andamento: a nota fica só no histórico, fora do placar.
+  final bool changed;
   final bool recorded;
   final PlatformInt64? previousBest;
   final List<Place> places;
@@ -419,6 +422,7 @@ class Outcome {
     this.cents,
     required this.seconds,
     required this.speed,
+    required this.changed,
     required this.recorded,
     this.previousBest,
     required this.places,
@@ -440,6 +444,7 @@ class Outcome {
       cents.hashCode ^
       seconds.hashCode ^
       speed.hashCode ^
+      changed.hashCode ^
       recorded.hashCode ^
       previousBest.hashCode ^
       places.hashCode;
@@ -463,6 +468,7 @@ class Outcome {
           cents == other.cents &&
           seconds == other.seconds &&
           speed == other.speed &&
+          changed == other.changed &&
           recorded == other.recorded &&
           previousBest == other.previousBest &&
           places == other.places;

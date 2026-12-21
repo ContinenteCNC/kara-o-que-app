@@ -183,8 +183,10 @@ pub struct Outcome {
     /// Desvio médio nas notas acertadas, em centésimos de semitom.
     pub cents: Option<u32>,
     pub seconds: f64,
-    /// Andamento (% do original). Diferente de 100: a nota fica fora do placar.
+    /// Andamento (% do original).
     pub speed: u32,
+    /// Cantou em outro tom ou andamento: a nota fica só no histórico, fora do placar.
+    pub changed: bool,
     pub recorded: bool,
     pub previous_best: Option<i64>,
     pub places: Vec<Place>,

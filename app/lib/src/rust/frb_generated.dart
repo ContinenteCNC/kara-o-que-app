@@ -3854,8 +3854,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Outcome dco_decode_outcome(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 17)
-      throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
+    if (arr.length != 18)
+      throw Exception('unexpected arr length: expect 18 but see ${arr.length}');
     return Outcome(
       points: dco_decode_u_32(arr[0]),
       precision: dco_decode_f_64(arr[1]),
@@ -3871,9 +3871,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       cents: dco_decode_opt_box_autoadd_u_32(arr[11]),
       seconds: dco_decode_f_64(arr[12]),
       speed: dco_decode_u_32(arr[13]),
-      recorded: dco_decode_bool(arr[14]),
-      previousBest: dco_decode_opt_box_autoadd_i_64(arr[15]),
-      places: dco_decode_list_place(arr[16]),
+      changed: dco_decode_bool(arr[14]),
+      recorded: dco_decode_bool(arr[15]),
+      previousBest: dco_decode_opt_box_autoadd_i_64(arr[16]),
+      places: dco_decode_list_place(arr[17]),
     );
   }
 
@@ -5037,6 +5038,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_cents = sse_decode_opt_box_autoadd_u_32(deserializer);
     var var_seconds = sse_decode_f_64(deserializer);
     var var_speed = sse_decode_u_32(deserializer);
+    var var_changed = sse_decode_bool(deserializer);
     var var_recorded = sse_decode_bool(deserializer);
     var var_previousBest = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_places = sse_decode_list_place(deserializer);
@@ -5055,6 +5057,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       cents: var_cents,
       seconds: var_seconds,
       speed: var_speed,
+      changed: var_changed,
       recorded: var_recorded,
       previousBest: var_previousBest,
       places: var_places,
@@ -6268,6 +6271,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_box_autoadd_u_32(self.cents, serializer);
     sse_encode_f_64(self.seconds, serializer);
     sse_encode_u_32(self.speed, serializer);
+    sse_encode_bool(self.changed, serializer);
     sse_encode_bool(self.recorded, serializer);
     sse_encode_opt_box_autoadd_i_64(self.previousBest, serializer);
     sse_encode_list_place(self.places, serializer);

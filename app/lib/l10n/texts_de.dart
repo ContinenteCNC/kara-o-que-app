@@ -413,7 +413,8 @@ class TextsDe extends Texts {
   }
 
   @override
-  String get toneHint => 'Tiefer oder höher; die Punkte zählen gleich';
+  String get toneHint =>
+      'Tiefer oder höher; abweichend vom Original nur im Verlauf';
 
   @override
   String get toneSlow =>
@@ -440,7 +441,7 @@ class TextsDe extends Texts {
 
   @override
   String get speedHint =>
-      'Langsamer zum Üben; abweichend vom Original zählt es nicht für die Wertung';
+      'Langsamer oder schneller; abweichend vom Original nur im Verlauf';
 
   @override
   String get speedSlow =>
@@ -462,9 +463,8 @@ class TextsDe extends Texts {
   }
 
   @override
-  String speedOffBoard(String percent) {
-    return 'Tempo $percent %: nur im Verlauf, außerhalb der Wertung';
-  }
+  String get changedOffBoard =>
+      'Tonart oder Tempo geändert: nur im Verlauf, außerhalb der Wertung';
 
   @override
   String get filterAll => 'Alle';

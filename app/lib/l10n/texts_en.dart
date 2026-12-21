@@ -411,7 +411,8 @@ class TextsEn extends Texts {
   }
 
   @override
-  String get toneHint => 'Lower or higher; the score counts the same';
+  String get toneHint =>
+      'Lower or higher; away from the original the score stays in the history only';
 
   @override
   String get toneSlow =>
@@ -438,7 +439,7 @@ class TextsEn extends Texts {
 
   @override
   String get speedHint =>
-      'Slower to practice; away from the original the score stays off the scoreboard';
+      'Slower or faster; away from the original the score stays in the history only';
 
   @override
   String get speedSlow =>
@@ -460,9 +461,8 @@ class TextsEn extends Texts {
   }
 
   @override
-  String speedOffBoard(String percent) {
-    return 'Tempo $percent%: kept in the history only, off the scoreboard';
-  }
+  String get changedOffBoard =>
+      'Key or tempo changed: kept in the history only, off the scoreboard';
 
   @override
   String get filterAll => 'All';

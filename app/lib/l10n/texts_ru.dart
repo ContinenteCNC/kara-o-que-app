@@ -410,7 +410,8 @@ class TextsRu extends Texts {
   }
 
   @override
-  String get toneHint => 'Ниже или выше; очки считаются так же';
+  String get toneHint =>
+      'Ниже или выше; не в оригинале очки остаются только в истории';
 
   @override
   String get toneSlow =>
@@ -437,7 +438,7 @@ class TextsRu extends Texts {
 
   @override
   String get speedHint =>
-      'Медленнее для тренировки; не в оригинальном темпе очки не попадают в таблицу';
+      'Медленнее или быстрее; не в оригинале очки остаются только в истории';
 
   @override
   String get speedSlow =>
@@ -459,9 +460,8 @@ class TextsRu extends Texts {
   }
 
   @override
-  String speedOffBoard(String percent) {
-    return 'Темп $percent%: только в истории, вне таблицы';
-  }
+  String get changedOffBoard =>
+      'Тональность или темп изменены: только в истории, вне таблицы';
 
   @override
   String get filterAll => 'Все';

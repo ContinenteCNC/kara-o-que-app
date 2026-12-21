@@ -494,6 +494,7 @@ class _Stage extends Fake implements Stage {
 
   /// Andamento carregado (% do original).
   int speed = 100;
+  int loadedTone = 0;
   bool monitor = false;
 
   @override
@@ -502,6 +503,7 @@ class _Stage extends Fake implements Stage {
   @override
   Future<void> setTone({required int tone, required int speed}) async {
     this.speed = speed;
+    loadedTone = tone;
     done.add(speed == 100 ? 'tone $tone' : 'tone $tone speed $speed');
   }
 
@@ -618,6 +620,7 @@ class _Stage extends Fake implements Stage {
     completed: true,
     jumps: jumps,
     speed: speed,
+    changed: speed != 100 || loadedTone != 0,
     practice: false,
     golden: 1,
     goldenTotal: 1,
@@ -1054,7 +1057,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     expect(
-      find.text('Andamento 80%: fica só no histórico, fora do placar'),
+      find.text(
+        'Tom ou andamento mudado: fica só no histórico, fora do placar',
+      ),
       findsOneWidget,
     );
     expect(find.text('Salvar no placar'), findsNothing);
