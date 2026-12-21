@@ -8,7 +8,7 @@
 - README em português com um tutorial completo, ilustrado com imagens de todas as telas (feitas com os dados de
   demonstração dos testes: nenhum dado pessoal nem música de verdade).
 - O instalador põe as licenças (do programa e das bibliotecas: LGPL do LAME, MPL do Symphonia, OFL das fontes) em
-  <pasta do programa>\\licencas. THIRD_PARTY.md completo.
+  `<pasta do programa>\licencas`. THIRD_PARTY.md completo.
 
 ## 0.11.7 (2026-12-21)
 
