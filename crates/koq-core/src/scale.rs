@@ -4,7 +4,8 @@
 
 use std::fmt::Write;
 
-/// Chave do cabeçalho que marca um exercício: fica só no histórico, fora do placar.
+/// Chave do cabeçalho que marca um exercício: fica só no histórico, fora do placar. O valor é o som
+/// ("piano", "synth").
 pub const TAG: &str = "KOQ-EXERCISE";
 /// Um beat do `.txt` dura 15/BPM s: com 600, 25 ms. Durações e espaços andam de 25 em 25 ms.
 pub const BPM: u32 = 600;
@@ -194,8 +195,16 @@ impl Exercise {
             .map_or(LEAD_MS, |n| n.start_ms + n.ms)
     }
 
-    /// O `.txt` do UltraStar. `names` são os nomes das 12 notas a partir do dó, que viram a letra.
-    pub fn txt(&self, title: &str, artist: &str, audio: &str, names: &[String]) -> String {
+    /// O `.txt` do UltraStar. `names` são os nomes das 12 notas a partir do dó, que viram a letra; `sound`
+    /// vai na marca [`TAG`].
+    pub fn txt(
+        &self,
+        title: &str,
+        artist: &str,
+        audio: &str,
+        names: &[String],
+        sound: &str,
+    ) -> String {
         let clean = |s: &str| s.replace(['\r', '\n'], " ").trim().to_owned();
         let mut out = String::new();
         let _ = writeln!(out, "#TITLE:{}", clean(title));
@@ -203,7 +212,7 @@ impl Exercise {
         let _ = writeln!(out, "#MP3:{}", clean(audio));
         let _ = writeln!(out, "#BPM:{BPM}");
         let _ = writeln!(out, "#GAP:{LEAD_MS}");
-        let _ = writeln!(out, "#{TAG}:scale");
+        let _ = writeln!(out, "#{TAG}:{}", clean(sound));
         let beat = |ms: u32| (ms - LEAD_MS) / BEAT_MS;
         for (i, line) in self.plan().iter().enumerate() {
             if i > 0 {
@@ -357,9 +366,9 @@ mod tests {
             repeats: 2,
             ..ex(Scale::Major, Direction::UpDown)
         };
-        let text = e.txt("Dó maior\n", "Escalas", "dó maior.flac", &names);
+        let text = e.txt("Dó maior\n", "Escalas", "dó maior.flac", &names, "piano");
         let song = Song::parse(text.as_bytes()).unwrap();
-        assert_eq!(song.tag(TAG), Some("scale"));
+        assert_eq!(song.tag(TAG), Some("piano"));
         assert_eq!(song.tag("TITLE"), Some("Dó maior"));
         assert_eq!(song.tag("MP3"), Some("dó maior.flac"));
         let plan: Vec<Timed> = e.plan().into_iter().flatten().collect();

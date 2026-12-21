@@ -36,7 +36,24 @@ pub fn duration(path: &Path) -> Option<f64> {
 
 /// Estéreo intercalado na taxa `rate`. Mono vira dois canais iguais; acima de 2, ficam os 2 primeiros.
 pub fn load_stereo(path: &Path, rate: u32) -> Result<Vec<f32>, MediaError> {
-    let mut format = open(path)?;
+    stereo(open(path)?, rate)
+}
+
+/// [`load_stereo`] de um arquivo que está na memória (`ext` = "flac", "mp3"...).
+pub fn load_bytes(bytes: &'static [u8], ext: &str, rate: u32) -> Result<Vec<f32>, MediaError> {
+    let mut hint = Hint::new();
+    hint.with_extension(ext);
+    let source = Box::new(std::io::Cursor::new(bytes));
+    let format = symphonia::default::get_probe().probe(
+        &hint,
+        MediaSourceStream::new(source, Default::default()),
+        FormatOptions::default(),
+        MetadataOptions::default(),
+    )?;
+    stereo(format, rate)
+}
+
+fn stereo(mut format: Box<dyn FormatReader>, rate: u32) -> Result<Vec<f32>, MediaError> {
     let track = format
         .default_track(TrackType::Audio)
         .ok_or(MediaError::NoAudio)?;

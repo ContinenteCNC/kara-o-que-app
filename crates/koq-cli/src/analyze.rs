@@ -120,8 +120,12 @@ pub fn scale(args: &Args) -> Res {
         artist: "Escalas de treino",
         notes: &notes,
     };
-    let sound = koq_media::instrument::SynthPiano;
-    let txt = koq_media::exercise::create(folder.as_ref(), &ex, &names, &sound)
+    let sound: &dyn koq_media::instrument::Instrument = match args.get("sound").as_deref() {
+        None | Some("piano") => &koq_media::instrument::SampledPiano,
+        Some("sintetizado") => &koq_media::instrument::SynthPiano,
+        _ => return Err("--sound: piano ou sintetizado".into()),
+    };
+    let txt = koq_media::exercise::create(folder.as_ref(), &ex, &names, sound)
         .map_err(|e| format!("{e:?}"))?;
     println!("{:?}", txt);
     Ok(())

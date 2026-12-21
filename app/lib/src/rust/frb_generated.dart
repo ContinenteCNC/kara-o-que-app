@@ -4227,8 +4227,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ScaleRequest dco_decode_scale_request(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 8)
-      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return ScaleRequest(
       kind: dco_decode_scale_kind(arr[0]),
       tonic: dco_decode_i_32(arr[1]),
@@ -4238,7 +4238,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       noteMs: dco_decode_u_32(arr[5]),
       gapMs: dco_decode_u_32(arr[6]),
       repeats: dco_decode_u_32(arr[7]),
+      sound: dco_decode_scale_sound(arr[8]),
     );
+  }
+
+  @protected
+  ScaleSound dco_decode_scale_sound(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ScaleSound.values[raw as int];
   }
 
   @protected
@@ -5538,6 +5545,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_noteMs = sse_decode_u_32(deserializer);
     var var_gapMs = sse_decode_u_32(deserializer);
     var var_repeats = sse_decode_u_32(deserializer);
+    var var_sound = sse_decode_scale_sound(deserializer);
     return ScaleRequest(
       kind: var_kind,
       tonic: var_tonic,
@@ -5547,7 +5555,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       noteMs: var_noteMs,
       gapMs: var_gapMs,
       repeats: var_repeats,
+      sound: var_sound,
     );
+  }
+
+  @protected
+  ScaleSound sse_decode_scale_sound(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ScaleSound.values[inner];
   }
 
   @protected
@@ -6795,6 +6811,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_u_32(self.noteMs, serializer);
     sse_encode_u_32(self.gapMs, serializer);
     sse_encode_u_32(self.repeats, serializer);
+    sse_encode_scale_sound(self.sound, serializer);
+  }
+
+  @protected
+  void sse_encode_scale_sound(ScaleSound self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
   }
 
   @protected

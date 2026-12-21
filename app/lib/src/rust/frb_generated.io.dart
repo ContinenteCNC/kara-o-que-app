@@ -327,6 +327,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ScaleRequest dco_decode_scale_request(dynamic raw);
 
   @protected
+  ScaleSound dco_decode_scale_sound(dynamic raw);
+
+  @protected
   SeparationModel dco_decode_separation_model(dynamic raw);
 
   @protected
@@ -686,6 +689,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ScaleRequest sse_decode_scale_request(SseDeserializer deserializer);
+
+  @protected
+  ScaleSound sse_decode_scale_sound(SseDeserializer deserializer);
 
   @protected
   SeparationModel sse_decode_separation_model(SseDeserializer deserializer);
@@ -1106,6 +1112,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_scale_request(ScaleRequest self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scale_sound(ScaleSound self, SseSerializer serializer);
 
   @protected
   void sse_encode_separation_model(

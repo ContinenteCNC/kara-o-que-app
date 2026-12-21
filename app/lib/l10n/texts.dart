@@ -3417,7 +3417,7 @@ abstract class Texts {
   /// No description provided for @scaleIntro.
   ///
   /// In pt, this message translates to:
-  /// **'O programa toca a escala com um som de piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.'**
+  /// **'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.'**
   String get scaleIntro;
 
   /// No description provided for @scaleKind.
@@ -3671,6 +3671,36 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Escala de treino: fica só no histórico, fora do placar'**
   String get exerciseOffBoard;
+
+  /// No description provided for @scaleTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala {note} {scale}'**
+  String scaleTitle(String note, String scale);
+
+  /// No description provided for @scaleSound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Som'**
+  String get scaleSound;
+
+  /// No description provided for @scaleSoundPiano.
+  ///
+  /// In pt, this message translates to:
+  /// **'Piano'**
+  String get scaleSoundPiano;
+
+  /// No description provided for @scaleSoundSynth.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sintetizado'**
+  String get scaleSoundSynth;
+
+  /// No description provided for @scaleSoundPianoHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)'**
+  String get scaleSoundPianoHint;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

@@ -1,5 +1,19 @@
 # Histórico
 
+## 0.13.1 (2026-12-21)
+
+- **Escalas com piano gravado**: o som padrão das escalas passa a ser um piano de cauda de verdade, o Salamander Grand
+  Piano V3 de Alexander Holm (Yamaha C5, licença CC-BY 3.0; crédito em THIRD_PARTY.md e no instalador). São 29 notas
+  gravadas, de 3 em 3 semitons, de C1 a C8, em mono e cortadas em 5 s (2,1 MB no programa). Cada nota toca a gravação
+  mais próxima, reamostrada até 1,5 semitom. A afinação de cada gravação foi medida (o piano tem a afinação esticada
+  dos pianos de verdade: até -26 cents nos graves e +60 nos agudos extremos) e o programa corrige para o temperamento
+  igual, com o lá em 440 Hz. Na tela, a linha nova "Som" escolhe entre "Piano" e "Sintetizado".
+- A mesma escala com outro som é outra escala: a marca no `.txt` passa a ser `#KOQ-EXERCISE:piano` ou `synth`.
+- O título (e o nome da pasta) começa com "Escala" para as escalas ficarem juntas na lista:
+  "Escala Dó3 Maior - Sobe e desce - 0,8s".
+- `koq scale ... --sound piano|sintetizado`. As amostras são refeitas com
+  `cargo run --release -p koq-media --example piano_samples -- PASTA_DO_SALAMANDER`.
+
 ## 0.13.0 (2026-12-21)
 
 - **Escalas de treino**: Biblioteca > "Criar escala" (`Ctrl+E`). Escolhe a escala (maior, menor natural, harmônica e

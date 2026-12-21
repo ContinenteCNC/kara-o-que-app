@@ -1,7 +1,10 @@
-//! Instrumentos que tocam as escalas de treino. Por enquanto só um timbre sintetizado parecido com piano;
-//! um piano de amostras gravadas entra depois como outro [`Instrument`], sem mudar quem chama.
+//! Instrumentos que tocam as escalas de treino: o piano gravado ([`SampledPiano`], Salamander Grand Piano,
+//! CC-BY 3.0, ver `piano/README.md`) e um timbre sintetizado parecido com piano ([`SynthPiano`]).
 
+use crate::decode;
+use crate::piano_table::SAMPLES;
 use koq_core::scale::Timed;
+use std::sync::OnceLock;
 
 /// Taxa dos arquivos gerados.
 pub const RATE: u32 = 48_000;
@@ -14,6 +17,8 @@ pub trait Instrument {
     fn play(&self, out: &mut [f32], rate: u32, start: usize, pitch: i32, seconds: f64);
     /// Quanto o som continua depois de soltar a nota (s).
     fn tail(&self) -> f64;
+    /// Nome que vai no `.txt` (`#KOQ-EXERCISE:`): a mesma escala com outro som é outro exercício.
+    fn name(&self) -> &'static str;
 }
 
 /// Frequência de uma altura do UltraStar, com o lá central em 440 Hz.
@@ -52,6 +57,10 @@ impl SynthPiano {
 }
 
 impl Instrument for SynthPiano {
+    fn name(&self) -> &'static str {
+        "synth"
+    }
+
     fn tail(&self) -> f64 {
         Self::DAMPER * 6.0
     }
@@ -129,6 +138,70 @@ impl Instrument for SynthPiano {
     }
 }
 
+/// Piano Yamaha C5 gravado (Salamander Grand Piano V3, intensidade 10 de 16), de 3 em 3 semitons: cada nota
+/// toca a gravação mais próxima, reamostrada até 1,5 semitom e corrigida para o temperamento igual (a
+/// afinação de cada gravação foi medida). O abafador corta o som ao soltar, menos nos agudos, que não têm.
+pub struct SampledPiano;
+
+/// As gravações já decodificadas na taxa de [`RATE`]: nota MIDI, amostras e erro de afinação (cents).
+fn recordings() -> &'static [(i32, Vec<f32>, f64)] {
+    static ALL: OnceLock<Vec<(i32, Vec<f32>, f64)>> = OnceLock::new();
+    ALL.get_or_init(|| {
+        let mono = |bytes| {
+            let stereo = decode::load_bytes(bytes, "flac", RATE).unwrap_or_default();
+            stereo.chunks_exact(2).map(|f| f[0]).collect()
+        };
+        SAMPLES
+            .iter()
+            .map(|&(midi, bytes, cents)| (midi, mono(bytes), cents))
+            .collect()
+    })
+}
+
+impl SampledPiano {
+    /// Abaixo disto o piano tem abafador (MIDI 89, fá 6).
+    const DAMPED: i32 = 89;
+}
+
+impl Instrument for SampledPiano {
+    fn name(&self) -> &'static str {
+        "piano"
+    }
+
+    fn tail(&self) -> f64 {
+        1.0
+    }
+
+    fn play(&self, out: &mut [f32], rate: u32, start: usize, pitch: i32, seconds: f64) {
+        let midi = pitch + 60;
+        let all = recordings();
+        let Some((center, x, cents)) = all.iter().min_by_key(|r| (r.0 - midi).abs()) else {
+            return;
+        };
+        // Passo de leitura: a distância até a nota gravada, o erro dela e a taxa de saída.
+        let semitones = f64::from(midi - center) - cents / 100.0;
+        let step = 2f64.powf(semitones / 12.0) * f64::from(RATE) / f64::from(rate);
+        let rate_f = f64::from(rate);
+        let held = (seconds * rate_f) as usize;
+        let damper = if midi < Self::DAMPED { 0.1 } else { 0.6 };
+        let fall = (-1.0 / (damper * rate_f)).exp();
+        let len = held + (self.tail() * rate_f) as usize;
+        let len = len.min(out.len().saturating_sub(start));
+        let mut gain = 1.0f64;
+        for (i, o) in out[start..start + len].iter_mut().enumerate() {
+            let at = i as f64 * step;
+            let k = at as usize;
+            let Some(&a) = x.get(k) else { break };
+            let b = x.get(k + 1).copied().unwrap_or(0.0);
+            let frac = (at - k as f64) as f32;
+            if i >= held {
+                gain *= fall;
+            }
+            *o += (a + (b - a) * frac) * gain as f32;
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -140,16 +213,20 @@ mod tests {
         assert!((hz(0) - 261.6256).abs() < 1e-3);
     }
 
-    /// O detector do programa ouve cada nota sintetizada na altura certa.
+    /// O detector do programa ouve cada nota, sintetizada ou gravada, na altura certa.
     #[test]
     fn the_detector_hears_the_right_pitch() {
-        for pitch in [-17, -5, 0, 7, 12, 19] {
+        let sounds: [&dyn Instrument; 2] = [&SynthPiano, &SampledPiano];
+        for (sound, pitch) in sounds
+            .into_iter()
+            .flat_map(|s| (-17..=19).step_by(4).map(move |p| (s, p)))
+        {
             let notes = [Timed {
                 start_ms: 0,
                 ms: 800,
                 pitch,
             }];
-            let audio = render(&SynthPiano, &notes, RATE);
+            let audio = render(sound, &notes, RATE);
             let mut yin = Yin::new(RATE, 2048);
             let at = (0.3 * f64::from(RATE)) as usize;
             let frame: Vec<f64> = audio[at..at + 2048].iter().map(|&x| f64::from(x)).collect();
@@ -163,12 +240,18 @@ mod tests {
 
     #[test]
     fn notes_stop_after_release() {
+        for sound in [&SynthPiano as &dyn Instrument, &SampledPiano] {
+            stops_after_release(sound);
+        }
+    }
+
+    fn stops_after_release(sound: &dyn Instrument) {
         let notes = [Timed {
             start_ms: 0,
             ms: 500,
             pitch: 0,
         }];
-        let audio = render(&SynthPiano, &notes, RATE);
+        let audio = render(sound, &notes, RATE);
         let rms = |a: usize, b: usize| {
             let s = &audio[a..b];
             (s.iter().map(|x| x * x).sum::<f32>() / s.len() as f32).sqrt()

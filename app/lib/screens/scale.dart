@@ -69,6 +69,7 @@ class _ScaleScreenState extends State<ScaleScreen> {
       noteMs: 800,
       gapMs: 200,
       repeats: 3,
+      sound: ScaleSound.piano,
     );
     lastScale().then((r) {
       if (mounted) setState(() => _r = r);
@@ -84,6 +85,7 @@ class _ScaleScreenState extends State<ScaleScreen> {
     int? noteMs,
     int? gapMs,
     int? repeats,
+    ScaleSound? sound,
   }) => setState(() {
     _r = ScaleRequest(
       kind: kind ?? _r.kind,
@@ -94,18 +96,20 @@ class _ScaleScreenState extends State<ScaleScreen> {
       noteMs: noteMs ?? _r.noteMs,
       gapMs: gapMs ?? _r.gapMs,
       repeats: repeats ?? _r.repeats,
+      sound: sound ?? _r.sound,
     );
   });
 
-  /// "Dó3 maior · sobe e desce · 0,8 s": vira o título da música e o nome da pasta.
+  /// "Escala Dó3 Maior - Sobe e desce - 0,8s": vira o título da música e o nome da pasta. Começa com
+  /// "Escala" para as escalas ficarem juntas na lista.
   String _title() {
     final parts = [
-      '${noteNames()[_r.tonic]}${_r.octave} ${_r.kind.label}',
+      tr.scaleTitle('${noteNames()[_r.tonic]}${_r.octave}', _r.kind.label),
       if (_r.octaves == 2) tr.scaleSpanTwo,
       _r.direction.label,
-      tr.scaleSeconds(_seconds(_r.noteMs)),
+      '${_seconds(_r.noteMs)}s',
     ];
-    return parts.join(' · ');
+    return parts.join(' - ');
   }
 
   String _seconds(int ms) {
@@ -258,6 +262,19 @@ class _ScaleScreenState extends State<ScaleScreen> {
                             step: 1,
                             show: (v) => '${v.round()}×',
                             onChanged: (v) => _set(repeats: v.round()),
+                          ),
+                          ChoiceRow<ScaleSound>(
+                            tr.scaleSound,
+                            hint: _r.sound == ScaleSound.piano
+                                ? tr.scaleSoundPianoHint
+                                : null,
+                            width: width,
+                            options: [
+                              (ScaleSound.piano, tr.scaleSoundPiano),
+                              (ScaleSound.synth, tr.scaleSoundSynth),
+                            ],
+                            value: _r.sound,
+                            onChanged: (v) => _set(sound: v),
                           ),
                         ]) ...[row, const SizedBox(height: 8)],
                       ],

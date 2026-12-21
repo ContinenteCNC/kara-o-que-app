@@ -14,6 +14,13 @@ se apoia nela) e `LAME-LGPL-2.0.txt`. O código do Kara-o-que? é público, ent�
 `symphonia` e os módulos `symphonia-*` (MPL-2.0), sem alterações. Fonte: https://github.com/pdeljanov/Symphonia.
 Texto: `MPL-2.0.txt`.
 
+## Salamander Grand Piano (piano das escalas de treino)
+
+Amostras do Salamander Grand Piano V3, de Alexander Holm, sob Creative Commons Attribution 3.0 (CC-BY 3.0). Fonte:
+https://archive.org/details/SalamanderGrandPianoV3 (FLAC de https://github.com/sfzinstruments/SalamanderGrandPiano).
+Alteradas: uma camada de intensidade, 29 notas, mono, cortadas em 5 s (detalhes em `crates/koq-media/piano/README.md`).
+Texto: `Salamander-CC-BY-3.0.md`.
+
 ## Fontes Inter e Sora
 
 SIL Open Font License 1.1. Textos: `Inter-OFL.md` e `Sora-OFL.md`.

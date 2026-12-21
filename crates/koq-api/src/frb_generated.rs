@@ -5065,6 +5065,7 @@ impl SseDecode for crate::api::exercise::ScaleRequest {
         let mut var_noteMs = <u32>::sse_decode(deserializer);
         let mut var_gapMs = <u32>::sse_decode(deserializer);
         let mut var_repeats = <u32>::sse_decode(deserializer);
+        let mut var_sound = <crate::api::exercise::ScaleSound>::sse_decode(deserializer);
         return crate::api::exercise::ScaleRequest {
             kind: var_kind,
             tonic: var_tonic,
@@ -5074,6 +5075,19 @@ impl SseDecode for crate::api::exercise::ScaleRequest {
             note_ms: var_noteMs,
             gap_ms: var_gapMs,
             repeats: var_repeats,
+            sound: var_sound,
+        };
+    }
+}
+
+impl SseDecode for crate::api::exercise::ScaleSound {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::exercise::ScaleSound::Piano,
+            1 => crate::api::exercise::ScaleSound::Synth,
+            _ => unreachable!("Invalid variant for ScaleSound: {}", inner),
         };
     }
 }
@@ -6488,6 +6502,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScaleRequest {
             self.note_ms.into_into_dart().into_dart(),
             self.gap_ms.into_into_dart().into_dart(),
             self.repeats.into_into_dart().into_dart(),
+            self.sound.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -6500,6 +6515,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleRequest>
     for crate::api::exercise::ScaleRequest
 {
     fn into_into_dart(self) -> crate::api::exercise::ScaleRequest {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScaleSound {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Piano => 0.into_dart(),
+            Self::Synth => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::exercise::ScaleSound
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleSound>
+    for crate::api::exercise::ScaleSound
+{
+    fn into_into_dart(self) -> crate::api::exercise::ScaleSound {
         self
     }
 }
@@ -7781,6 +7817,23 @@ impl SseEncode for crate::api::exercise::ScaleRequest {
         <u32>::sse_encode(self.note_ms, serializer);
         <u32>::sse_encode(self.gap_ms, serializer);
         <u32>::sse_encode(self.repeats, serializer);
+        <crate::api::exercise::ScaleSound>::sse_encode(self.sound, serializer);
+    }
+}
+
+impl SseEncode for crate::api::exercise::ScaleSound {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::exercise::ScaleSound::Piano => 0,
+                crate::api::exercise::ScaleSound::Synth => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 

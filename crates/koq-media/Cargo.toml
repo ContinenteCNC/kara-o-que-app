@@ -19,3 +19,6 @@ ebur128 = "0.1.11"
 hound = "3.5.1"
 mp3lame-encoder = "0.3"
 
+
+[dev-dependencies]
+realfft = "3.5.1"

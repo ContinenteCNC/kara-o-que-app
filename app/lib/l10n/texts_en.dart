@@ -1901,7 +1901,7 @@ class TextsEn extends Texts {
 
   @override
   String get scaleIntro =>
-      'The program plays the scale with a piano sound and adds it to the Library as a song. Practice scales stay in the history only, off the ranking.';
+      'The program plays the scale on a piano and adds it to the Library as a song. Practice scales stay in the history only, off the ranking.';
 
   @override
   String get scaleKind => 'Scale';
@@ -2036,4 +2036,22 @@ class TextsEn extends Texts {
   @override
   String get exerciseOffBoard =>
       'Practice scale: stays in the history only, off the ranking';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Scale $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Sound';
+
+  @override
+  String get scaleSoundPiano => 'Piano';
+
+  @override
+  String get scaleSoundSynth => 'Synthesized';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Recorded grand piano (Salamander Grand Piano by Alexander Holm, CC-BY 3.0 license)';
 }

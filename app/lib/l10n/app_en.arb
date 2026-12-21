@@ -549,7 +549,7 @@
   "createScale": "Create scale",
   "keyCreateScale": "create scale",
   "scaleScreen": "Practice scale",
-  "scaleIntro": "The program plays the scale with a piano sound and adds it to the Library as a song. Practice scales stay in the history only, off the ranking.",
+  "scaleIntro": "The program plays the scale on a piano and adds it to the Library as a song. Practice scales stay in the history only, off the ranking.",
   "scaleKind": "Scale",
   "scaleMajor": "Major",
   "scaleNaturalMinor": "Natural minor",
@@ -591,5 +591,10 @@
   "scaleNoteNames": "C,C#,D,D#,E,F,F#,G,G#,A,A#,B",
   "stateExercise": "Practice scale",
   "filterExercises": "Scales",
-  "exerciseOffBoard": "Practice scale: stays in the history only, off the ranking"
+  "exerciseOffBoard": "Practice scale: stays in the history only, off the ranking",
+  "scaleTitle": "Scale {note} {scale}",
+  "scaleSound": "Sound",
+  "scaleSoundPiano": "Piano",
+  "scaleSoundSynth": "Synthesized",
+  "scaleSoundPianoHint": "Recorded grand piano (Salamander Grand Piano by Alexander Holm, CC-BY 3.0 license)"
 }

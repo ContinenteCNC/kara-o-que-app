@@ -2,7 +2,7 @@
 
 use crate::flac;
 use crate::instrument::{self, Instrument, RATE};
-use koq_core::scale::{Exercise, is_exercise};
+use koq_core::scale::{Exercise, TAG};
 use koq_core::summary::song_hash;
 use koq_core::ultrastar::Song;
 use std::path::{Path, PathBuf};
@@ -55,8 +55,14 @@ pub fn create(
     let exercise = exercise.clamped();
     let base = file_name(names.title);
     let audio_name = format!("{base}.flac");
-    let txt = exercise.txt(names.title, names.artist, &audio_name, names.notes);
-    if let Some(found) = same(folder, &txt) {
+    let txt = exercise.txt(
+        names.title,
+        names.artist,
+        &audio_name,
+        names.notes,
+        sound.name(),
+    );
+    if let Some(found) = same(folder, &txt, sound.name()) {
         return Ok(Created::Existing(found));
     }
     let mut n = 1;
@@ -84,8 +90,8 @@ pub fn create(
     Ok(Created::New(path))
 }
 
-/// Um exercício com as mesmas notas e tempos, com o áudio no lugar, nas subpastas de `folder`.
-fn same(folder: &Path, txt: &str) -> Option<PathBuf> {
+/// Um exercício com as mesmas notas, tempos e som, com o áudio no lugar, nas subpastas de `folder`.
+fn same(folder: &Path, txt: &str, sound: &str) -> Option<PathBuf> {
     let hash = |bytes: &[u8]| Song::parse(bytes).ok().map(|s| song_hash(&s));
     let wanted = hash(txt.as_bytes())?;
     let dirs = std::fs::read_dir(folder).ok()?.flatten();
@@ -103,7 +109,8 @@ fn same(folder: &Path, txt: &str) -> Option<PathBuf> {
         let audio = song
             .tag("MP3")
             .is_some_and(|a| p.with_file_name(a).is_file());
-        is_exercise(&song) && audio && song_hash(&song) == wanted
+        let same_sound = song.tag(TAG).is_some_and(|t| t.eq_ignore_ascii_case(sound));
+        same_sound && audio && song_hash(&song) == wanted
     })
 }
 
@@ -169,6 +176,9 @@ mod tests {
         };
         let again = create(&dir, &ex, &renamed, &SynthPiano).unwrap();
         assert_eq!(again, Created::Existing(txt.clone()));
+        // Com o outro som é outro exercício.
+        let piano = create(&dir, &ex, &names, &crate::instrument::SampledPiano).unwrap();
+        assert!(matches!(piano, Created::New(_)));
         let other = Exercise { repeats: 2, ..ex };
         let second = create(&dir, &other, &names, &SynthPiano).unwrap();
         assert!(matches!(second, Created::New(_)));
@@ -177,7 +187,7 @@ mod tests {
                 .path()
                 .parent()
                 .unwrap()
-                .ends_with("Ré- pentatônica- (2)")
+                .ends_with("Ré- pentatônica- (3)")
         );
         std::fs::remove_dir_all(&dir).unwrap();
     }

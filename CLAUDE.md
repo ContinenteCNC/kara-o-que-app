@@ -253,6 +253,10 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `#BPM:600` (beat de 25 ms), `#GAP:2000`, `#KOQ-EXERCISE:scale` marca o exercício: `Session.ranked` sai falso ao salvar
   e o resultado não entra no placar (`Outcome.exercise`, `SongView.exercise`, `Situation::Exercise`).
 - Medido: o áudio sintetizado como "voz" contra o próprio `.txt` dá 9429 (`koq score --delay 0 --latency 0`).
-- Próximo passo combinado com o dono: piano de amostras Salamander Grand V3 (CC-BY 3.0, de 3 em 3 semitons) como outro
-  `Instrument`, com o sintetizado de alternativa.
+- 0.13.1: `SampledPiano` (padrão) = Salamander Grand V3 (CC-BY 3.0), 29 notas de C1 a C8 em `crates/koq-media/piano`
+  (2,1 MB, embutidas com `include_bytes!`; exceção no `.gitignore`), feitas por `examples/piano_samples.rs`. Afinação
+  medida pelo pico da fundamental (-26 a +60 cents, afinação esticada) em `src/piano_table.rs`, corrigida ao tocar.
+  `#KOQ-EXERCISE:` guarda o som (`piano`/`synth`); o mesmo hash com outro som é outro exercício.
+- Detector (YIN, 70-1100 Hz) não ouve abaixo de ~D2: escala na oitava 2 com piano deu 8016 contra o próprio `.txt`;
+  oitavas 3 e 4 deram 9397 e 9587.
 - Textos novos só em pt e en durante os testes; os 10 idiomas antes de juntar na main (combinado com o dono).

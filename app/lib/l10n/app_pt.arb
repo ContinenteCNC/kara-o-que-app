@@ -1113,7 +1113,7 @@
   "createScale": "Criar escala",
   "keyCreateScale": "criar escala",
   "scaleScreen": "Escala de treino",
-  "scaleIntro": "O programa toca a escala com um som de piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.",
+  "scaleIntro": "O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.",
   "scaleKind": "Escala",
   "scaleMajor": "Maior",
   "scaleNaturalMinor": "Menor natural",
@@ -1169,5 +1169,20 @@
   "scaleNoteNames": "Dó,Dó#,Ré,Ré#,Mi,Fá,Fá#,Sol,Sol#,Lá,Lá#,Si",
   "stateExercise": "Escala de treino",
   "filterExercises": "Escalas",
-  "exerciseOffBoard": "Escala de treino: fica só no histórico, fora do placar"
+  "exerciseOffBoard": "Escala de treino: fica só no histórico, fora do placar",
+  "scaleTitle": "Escala {note} {scale}",
+  "@scaleTitle": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "scale": {
+        "type": "String"
+      }
+    }
+  },
+  "scaleSound": "Som",
+  "scaleSoundPiano": "Piano",
+  "scaleSoundSynth": "Sintetizado",
+  "scaleSoundPianoHint": "Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)"
 }

@@ -7,4 +7,5 @@ pub mod export;
 pub mod flac;
 pub mod instrument;
 pub mod loudness;
+mod piano_table;
 pub mod tone;

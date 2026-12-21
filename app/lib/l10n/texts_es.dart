@@ -1910,7 +1910,7 @@ class TextsEs extends Texts {
 
   @override
   String get scaleIntro =>
-      'O programa toca a escala com um som de piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.';
+      'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.';
 
   @override
   String get scaleKind => 'Escala';
@@ -2046,4 +2046,22 @@ class TextsEs extends Texts {
   @override
   String get exerciseOffBoard =>
       'Escala de treino: fica só no histórico, fora do placar';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Escala $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Som';
+
+  @override
+  String get scaleSoundPiano => 'Piano';
+
+  @override
+  String get scaleSoundSynth => 'Sintetizado';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)';
 }

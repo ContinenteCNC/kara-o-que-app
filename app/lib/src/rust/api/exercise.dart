@@ -9,7 +9,7 @@ import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `clamped`, `exercise`, `numbers`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
 
 ScaleLimits scaleLimits() => RustLib.instance.api.crateApiExerciseScaleLimits();
 
@@ -147,6 +147,7 @@ class ScaleRequest {
   final int noteMs;
   final int gapMs;
   final int repeats;
+  final ScaleSound sound;
 
   const ScaleRequest({
     required this.kind,
@@ -157,6 +158,7 @@ class ScaleRequest {
     required this.noteMs,
     required this.gapMs,
     required this.repeats,
+    required this.sound,
   });
 
   @override
@@ -168,7 +170,8 @@ class ScaleRequest {
       direction.hashCode ^
       noteMs.hashCode ^
       gapMs.hashCode ^
-      repeats.hashCode;
+      repeats.hashCode ^
+      sound.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -182,5 +185,15 @@ class ScaleRequest {
           direction == other.direction &&
           noteMs == other.noteMs &&
           gapMs == other.gapMs &&
-          repeats == other.repeats;
+          repeats == other.repeats &&
+          sound == other.sound;
+}
+
+/// O som da escala.
+enum ScaleSound {
+  /// Piano gravado (Salamander Grand Piano).
+  piano,
+
+  /// Timbre sintetizado parecido com piano.
+  synth,
 }

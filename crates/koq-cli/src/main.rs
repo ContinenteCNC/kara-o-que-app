@@ -37,7 +37,7 @@ const USAGE: &str = "uso: koq COMANDO [opções]
   resave JSON --dir PASTA        abre uma gravação e salva outra igual
   scale PASTA [--scale maior|menor|harmonica|melodica|penta|penta-menor|cromatica|dorico|frigio|lidio|
         mixolidio|locrio] [--tonic 0..11] [--octave N] [--octaves 1|2] [--direction sobe|desce|ambos]
-        [--note-ms N] [--gap-ms N] [--repeats N]
+        [--note-ms N] [--gap-ms N] [--repeats N] [--sound piano|sintetizado]
                                  escala de treino (.txt e .flac) numa pasta
 dados: --data PASTA (padrão: %APPDATA%\\Kara-o-que)
 dispositivos: --in NOME  --out NOME (parte do nome)  --buffer AMOSTRAS (saída)
@@ -121,6 +121,7 @@ fn run() -> Result<(), String> {
             "note-ms",
             "gap-ms",
             "repeats",
+            "sound",
         ])?),
         _ => Err(USAGE.into()),
     }

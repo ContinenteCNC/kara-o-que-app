@@ -344,6 +344,7 @@ class _Rust extends Fake implements RustLibApi {
     noteMs: 800,
     gapMs: 200,
     repeats: 3,
+    sound: ScaleSound.piano,
   );
 
   @override
@@ -987,13 +988,13 @@ void main() {
     await key(tester, LogicalKeyboardKey.keyE);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
     expect(find.text('Escala de treino'), findsOneWidget);
-    expect(find.text('Dó3 Maior · Sobe e desce · 0,8 s'), findsOneWidget);
+    expect(find.text('Escala Dó3 Maior - Sobe e desce - 0,8s'), findsOneWidget);
     // → na primeira linha troca a escala; ↓ → sobe o tom.
     await key(tester, LogicalKeyboardKey.arrowRight);
     await key(tester, LogicalKeyboardKey.arrowDown);
     await key(tester, LogicalKeyboardKey.arrowRight);
     await key(tester, LogicalKeyboardKey.arrowRight);
-    const title = 'Ré3 Menor natural · Sobe e desce · 0,8 s';
+    const title = 'Escala Ré3 Menor natural - Sobe e desce - 0,8s';
     expect(find.text(title), findsOneWidget);
     expect(find.text('Fá3'), findsOneWidget);
     expect(find.text('Fá#3'), findsNothing);
