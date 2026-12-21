@@ -67,6 +67,70 @@ pub fn song(args: &Args) -> Res {
     Ok(())
 }
 
+/// Escala de treino numa pasta, com os nomes das notas em português.
+pub fn scale(args: &Args) -> Res {
+    use koq_core::scale::{Direction, Exercise, Scale};
+    let folder = args.first().ok_or("em que pasta?")?;
+    let kinds = [
+        "maior",
+        "menor",
+        "harmonica",
+        "melodica",
+        "penta",
+        "penta-menor",
+        "cromatica",
+        "dorico",
+        "frigio",
+        "lidio",
+        "mixolidio",
+        "locrio",
+    ];
+    let kind = args.get("scale").unwrap_or_else(|| "maior".into());
+    let at = kinds
+        .iter()
+        .position(|k| *k == kind)
+        .ok_or("escala desconhecida")?;
+    let direction = match args.get("direction").as_deref().unwrap_or("ambos") {
+        "sobe" => Direction::Up,
+        "desce" => Direction::Down,
+        "ambos" => Direction::UpDown,
+        _ => return Err("--direction: sobe, desce ou ambos".into()),
+    };
+    let int = |name: &str, default: f64| -> Result<f64, String> {
+        Ok(args.number(name)?.unwrap_or(default))
+    };
+    let ex = Exercise {
+        scale: Scale::ALL[at],
+        tonic: int("tonic", 0.0)? as i32,
+        octave: int("octave", 4.0)? as i32,
+        octaves: int("octaves", 1.0)? as u32,
+        direction,
+        note_ms: int("note-ms", 600.0)? as u32,
+        gap_ms: int("gap-ms", 100.0)? as u32,
+        repeats: int("repeats", 2.0)? as u32,
+    };
+    let notes: Vec<String> = [
+        "Dó", "Dó#", "Ré", "Ré#", "Mi", "Fá", "Fá#", "Sol", "Sol#", "Lá", "Lá#", "Si",
+    ]
+    .map(String::from)
+    .to_vec();
+    let title = format!("{} {kind}", notes[ex.tonic.rem_euclid(12) as usize]);
+    let names = koq_media::exercise::Names {
+        title: &title,
+        artist: "Escalas de treino",
+        notes: &notes,
+    };
+    let sound: &dyn koq_media::instrument::Instrument = match args.get("sound").as_deref() {
+        None | Some("piano") => &koq_media::instrument::SampledPiano,
+        Some("sintetizado") => &koq_media::instrument::SynthPiano,
+        _ => return Err("--sound: piano ou sintetizado".into()),
+    };
+    let txt = koq_media::exercise::create(folder.as_ref(), &ex, &names, sound)
+        .map_err(|e| format!("{e:?}"))?;
+    println!("{:?}", txt);
+    Ok(())
+}
+
 /// Curva de afinação de um arquivo de voz.
 pub fn curve(args: &Args) -> Res {
     let voice = mono(args.first().ok_or("qual arquivo?")?, 48_000)?;

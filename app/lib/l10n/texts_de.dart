@@ -1908,4 +1908,171 @@ class TextsDe extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Schließe den Browser und versuche es erneut. Chrome und Edge blockieren das unter Windows meist: Verwende Firefox oder eine Cookie-Datei unter $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Tonleiter erstellen';
+
+  @override
+  String get keyCreateScale => 'Tonleiter erstellen';
+
+  @override
+  String get scaleScreen => 'Übungstonleiter';
+
+  @override
+  String get scaleIntro =>
+      'Das Programm spielt die Tonleiter auf einem Klavier und fügt sie der Bibliothek als Lied hinzu. Übungstonleitern bleiben nur im Verlauf, außerhalb der Wertung.';
+
+  @override
+  String get scaleKind => 'Tonleiter';
+
+  @override
+  String get scaleMajor => 'Dur';
+
+  @override
+  String get scaleNaturalMinor => 'Natürliches Moll';
+
+  @override
+  String get scaleHarmonicMinor => 'Harmonisches Moll';
+
+  @override
+  String get scaleMelodicMinor => 'Melodisches Moll';
+
+  @override
+  String get scaleMelodicHint =>
+      'Aufwärts mit großer Sexte und Septime, abwärts wie natürliches Moll';
+
+  @override
+  String get scaleMajorPentatonic => 'Dur-Pentatonik';
+
+  @override
+  String get scaleMinorPentatonic => 'Moll-Pentatonik';
+
+  @override
+  String get scaleChromatic => 'Chromatisch';
+
+  @override
+  String get scaleDorian => 'Dorisch';
+
+  @override
+  String get scalePhrygian => 'Phrygisch';
+
+  @override
+  String get scaleLydian => 'Lydisch';
+
+  @override
+  String get scaleMixolydian => 'Mixolydisch';
+
+  @override
+  String get scaleLocrian => 'Lokrisch';
+
+  @override
+  String get scaleTonic => 'Grundton';
+
+  @override
+  String get scaleTonicHint =>
+      'Der Ton, mit dem die Tonleiter beginnt und endet';
+
+  @override
+  String get scaleOctave => 'Oktave';
+
+  @override
+  String get scaleOctaveHint =>
+      '4 ist die Oktave des mittleren C. Tiefe Stimmen kommen meist gut mit 2 und 3 zurecht, hohe mit 3 und 4';
+
+  @override
+  String get scaleSpan => 'Umfang';
+
+  @override
+  String get scaleSpanOne => '1 Oktave';
+
+  @override
+  String get scaleSpanTwo => '2 Oktaven';
+
+  @override
+  String get scaleDirection => 'Richtung';
+
+  @override
+  String get scaleUp => 'Aufwärts';
+
+  @override
+  String get scaleDown => 'Abwärts';
+
+  @override
+  String get scaleUpDown => 'Auf und ab';
+
+  @override
+  String get scaleNoteLength => 'Dauer jedes Tons';
+
+  @override
+  String get scaleGap => 'Abstand zwischen den Tönen';
+
+  @override
+  String get scaleGapHint =>
+      'Stille zum Atmen oder um sich auf den nächsten Ton vorzubereiten';
+
+  @override
+  String get scaleRepeats => 'Wiederholungen';
+
+  @override
+  String get scaleRepeatsHint =>
+      'Zwischen den Wiederholungen gibt es eine Pause von 1,5 s';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String get scaleNotes => 'Töne';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Gesamtdauer: $time';
+  }
+
+  @override
+  String get scaleCreate => 'Erstellen und öffnen';
+
+  @override
+  String get scaleCreating => 'Tonleiter wird erstellt...';
+
+  @override
+  String get scaleCreated => 'Tonleiter zur Bibliothek hinzugefügt';
+
+  @override
+  String get scaleExisted => 'Diese Tonleiter gab es schon: sie wird geöffnet';
+
+  @override
+  String get scaleFolder => 'Übungstonleitern';
+
+  @override
+  String get scaleNoteNames => 'C,C#,D,D#,E,F,F#,G,G#,A,A#,H';
+
+  @override
+  String get stateExercise => 'Übungstonleiter';
+
+  @override
+  String get filterExercises => 'Tonleitern';
+
+  @override
+  String get exerciseOffBoard =>
+      'Übungstonleiter: nur im Verlauf, außerhalb der Wertung';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Tonleiter $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Klang';
+
+  @override
+  String get scaleSoundPiano => 'Klavier';
+
+  @override
+  String get scaleSoundSynth => 'Synthetisch';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Aufgenommener Flügel (Salamander Grand Piano von Alexander Holm, Lizenz CC-BY 3.0)';
 }

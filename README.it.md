@@ -25,6 +25,7 @@ Nei karaoke di sempre ogni nota diventa un sì o un no: hai preso il riquadro o 
 - 🎙️ **Registra la tua voce** e riascoltala con la base, con riverbero, equalizzatore e compressore. Esporta in MP3 o WAV.
 - 🎚️ **Cambia tonalità** (da -6 a +6 semitoni) e **tempo** (dal 50% al 150%) della canzone, insieme o separatamente, per esercitarti o adattarla alla tua voce.
 - 🔊 **Stesso volume per tutte le canzoni** e **la tua voce nelle casse**, dal vivo.
+- 🎹 **Scale di esercizio**: il programma crea scale (maggiore, minori, pentatoniche, cromatica e modi) in qualsiasi tonalità e ottava, suonate con un pianoforte a coda registrato, e le aggiunge alla Libreria come canzoni. Restano solo nella cronologia, fuori classifica.
 - ✂️ **Canzoni nuove**: separa la voce dalla base con [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tutto con tastiera o mouse**, in 10 lingue: portoghese, inglese, spagnolo, francese, tedesco, italiano, olandese, polacco, russo e ucraino.
 
@@ -53,7 +54,7 @@ Il programma legge le canzoni nel formato di **UltraStar Deluxe**: una cartella 
    - **Pronta**: ha la canzone, la voce separata e la base.
    - **Senza voce separata**: si può cantare, ma senza la curva della voce originale e senza abbassare la voce.
    - **Senza audio** o **Errore nel .txt**: manca il file audio o il `.txt` ha un errore (il messaggio indica la riga).
-3. `Ctrl+F` cerca per titolo, artista o un pezzo del testo. I filtri in alto mostrano **Tutte**, **Pronte**, **Duetti**, **Mai cantate** e **Con record**.
+3. `Ctrl+F` cerca per titolo, artista o un pezzo del testo. I filtri in alto mostrano **Tutte**, **Pronte**, **Duetti**, **Mai cantate**, **Con record** e **Scale**.
 
 Non hai ancora canzoni? Vedi il punto 10.
 
@@ -184,6 +185,8 @@ La prima volta chiede di scaricare **yt-dlp** e **Deno** (68 MB, per leggere You
 In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambiare il modello di UVR. Quello predefinito è MB-Roformer-Kim; altri modelli si installano dallo stesso UVR. Con una scheda video NVIDIA, una canzone di 4 minuti richiede circa un minuto e mezzo; solo con il processore, molto di più.
 
 ![Impostazioni > Canzoni e separazione: cartelle, UVR e account YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Scale di esercizio**: in **Libreria > Crea scala** (`Ctrl+E`) scegli la scala (maggiore, minore naturale, armonica o melodica, pentatonica maggiore o minore, cromatica, o i modi dorico, frigio, lidio, misolidio e locrio), la tonica, l’ottava, l’estensione (1 o 2 ottave), la direzione (sale, scende, o sale e scende), la durata di ogni nota, lo spazio tra le note, le ripetizioni e il suono: **Pianoforte** (il [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) di Alexander Holm, CC-BY 3.0, accordato dal programma in temperamento equabile) o **Sintetizzato**. Lo schermo mostra le note e la durata totale. **C** la crea: il programma scrive il `.txt` UltraStar e l’audio in `Scale di esercizio`, nella tua cartella delle canzoni, e apre la scala per cantare. Una scala con le stesse note e gli stessi tempi non viene ricreata: si apre quella esistente. I punteggi sulle scale restano solo nella cronologia, fuori dalla classifica locale e online.
 
 ### 11. Le impostazioni, una per una
 

@@ -1905,4 +1905,170 @@ class TextsFr extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Fermez le navigateur et réessayez. Chrome et Edge sous Windows bloquent souvent la lecture : utilisez Firefox ou un fichier de cookies dans $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Créer une gamme';
+
+  @override
+  String get keyCreateScale => 'créer une gamme';
+
+  @override
+  String get scaleScreen => 'Gamme d’entraînement';
+
+  @override
+  String get scaleIntro =>
+      'Le programme joue la gamme au piano et l’ajoute à la Bibliothèque comme une chanson. Les gammes d’entraînement restent seulement dans l’historique, hors classement.';
+
+  @override
+  String get scaleKind => 'Gamme';
+
+  @override
+  String get scaleMajor => 'Majeure';
+
+  @override
+  String get scaleNaturalMinor => 'Mineure naturelle';
+
+  @override
+  String get scaleHarmonicMinor => 'Mineure harmonique';
+
+  @override
+  String get scaleMelodicMinor => 'Mineure mélodique';
+
+  @override
+  String get scaleMelodicHint =>
+      'Monte avec la 6te et la 7e majeures et descend comme la mineure naturelle';
+
+  @override
+  String get scaleMajorPentatonic => 'Pentatonique majeure';
+
+  @override
+  String get scaleMinorPentatonic => 'Pentatonique mineure';
+
+  @override
+  String get scaleChromatic => 'Chromatique';
+
+  @override
+  String get scaleDorian => 'Mode dorien';
+
+  @override
+  String get scalePhrygian => 'Mode phrygien';
+
+  @override
+  String get scaleLydian => 'Mode lydien';
+
+  @override
+  String get scaleMixolydian => 'Mode mixolydien';
+
+  @override
+  String get scaleLocrian => 'Mode locrien';
+
+  @override
+  String get scaleTonic => 'Tonique';
+
+  @override
+  String get scaleTonicHint => 'La note où la gamme commence et finit';
+
+  @override
+  String get scaleOctave => 'Octave';
+
+  @override
+  String get scaleOctaveHint =>
+      '4 est l’octave du do central. Les voix graves sont souvent à l’aise en 2 et 3 ; les aiguës en 3 et 4';
+
+  @override
+  String get scaleSpan => 'Étendue';
+
+  @override
+  String get scaleSpanOne => '1 octave';
+
+  @override
+  String get scaleSpanTwo => '2 octaves';
+
+  @override
+  String get scaleDirection => 'Sens';
+
+  @override
+  String get scaleUp => 'Montante';
+
+  @override
+  String get scaleDown => 'Descendante';
+
+  @override
+  String get scaleUpDown => 'Monte et descend';
+
+  @override
+  String get scaleNoteLength => 'Durée de chaque note';
+
+  @override
+  String get scaleGap => 'Espace entre les notes';
+
+  @override
+  String get scaleGapHint =>
+      'Silence pour respirer ou se préparer à la note suivante';
+
+  @override
+  String get scaleRepeats => 'Répétitions';
+
+  @override
+  String get scaleRepeatsHint =>
+      'Il y a une pause de 1,5 s entre deux répétitions';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String get scaleNotes => 'Notes';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Durée totale : $time';
+  }
+
+  @override
+  String get scaleCreate => 'Créer et ouvrir';
+
+  @override
+  String get scaleCreating => 'Création de la gamme...';
+
+  @override
+  String get scaleCreated => 'Gamme ajoutée à la Bibliothèque';
+
+  @override
+  String get scaleExisted => 'Cette gamme existait déjà : ouverture';
+
+  @override
+  String get scaleFolder => 'Gammes d’entraînement';
+
+  @override
+  String get scaleNoteNames => 'Do,Do#,Ré,Ré#,Mi,Fa,Fa#,Sol,Sol#,La,La#,Si';
+
+  @override
+  String get stateExercise => 'Gamme d’entraînement';
+
+  @override
+  String get filterExercises => 'Gammes';
+
+  @override
+  String get exerciseOffBoard =>
+      'Gamme d’entraînement : seulement dans l’historique, hors classement';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Gamme $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Son';
+
+  @override
+  String get scaleSoundPiano => 'Piano';
+
+  @override
+  String get scaleSoundSynth => 'Synthétique';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Piano à queue enregistré (Salamander Grand Piano, d’Alexander Holm, licence CC-BY 3.0)';
 }

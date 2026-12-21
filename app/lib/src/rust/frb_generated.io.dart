@@ -5,6 +5,7 @@
 
 import 'api.dart';
 import 'api/app.dart';
+import 'api/exercise.dart';
 import 'api/library.dart';
 import 'api/online.dart';
 import 'api/prepare.dart';
@@ -128,6 +129,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem dco_decode_box_autoadd_problem(dynamic raw);
 
   @protected
+  ScaleRequest dco_decode_box_autoadd_scale_request(dynamic raw);
+
+  @protected
   int dco_decode_box_autoadd_u_32(dynamic raw);
 
   @protected
@@ -192,6 +196,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Float32List dco_decode_list_prim_f_32_strict(dynamic raw);
+
+  @protected
+  Int32List dco_decode_list_prim_i_32_strict(dynamic raw);
 
   @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
@@ -284,6 +291,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem dco_decode_problem(dynamic raw);
 
   @protected
+  (int, int) dco_decode_record_i_32_i_32(dynamic raw);
+
+  @protected
+  (int, int) dco_decode_record_u_32_u_32(dynamic raw);
+
+  @protected
   RecordingCard dco_decode_recording_card(dynamic raw);
 
   @protected
@@ -294,6 +307,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SavedLogin dco_decode_saved_login(dynamic raw);
+
+  @protected
+  ScaleCreated dco_decode_scale_created(dynamic raw);
+
+  @protected
+  ScaleDirection dco_decode_scale_direction(dynamic raw);
+
+  @protected
+  ScaleKind dco_decode_scale_kind(dynamic raw);
+
+  @protected
+  ScaleLimits dco_decode_scale_limits(dynamic raw);
+
+  @protected
+  ScalePreview dco_decode_scale_preview(dynamic raw);
+
+  @protected
+  ScaleRequest dco_decode_scale_request(dynamic raw);
+
+  @protected
+  ScaleSound dco_decode_scale_sound(dynamic raw);
 
   @protected
   SeparationModel dco_decode_separation_model(dynamic raw);
@@ -445,6 +479,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem sse_decode_box_autoadd_problem(SseDeserializer deserializer);
 
   @protected
+  ScaleRequest sse_decode_box_autoadd_scale_request(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
@@ -511,6 +550,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer);
+
+  @protected
+  Int32List sse_decode_list_prim_i_32_strict(SseDeserializer deserializer);
 
   @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
@@ -613,6 +655,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem sse_decode_problem(SseDeserializer deserializer);
 
   @protected
+  (int, int) sse_decode_record_i_32_i_32(SseDeserializer deserializer);
+
+  @protected
+  (int, int) sse_decode_record_u_32_u_32(SseDeserializer deserializer);
+
+  @protected
   RecordingCard sse_decode_recording_card(SseDeserializer deserializer);
 
   @protected
@@ -623,6 +671,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SavedLogin sse_decode_saved_login(SseDeserializer deserializer);
+
+  @protected
+  ScaleCreated sse_decode_scale_created(SseDeserializer deserializer);
+
+  @protected
+  ScaleDirection sse_decode_scale_direction(SseDeserializer deserializer);
+
+  @protected
+  ScaleKind sse_decode_scale_kind(SseDeserializer deserializer);
+
+  @protected
+  ScaleLimits sse_decode_scale_limits(SseDeserializer deserializer);
+
+  @protected
+  ScalePreview sse_decode_scale_preview(SseDeserializer deserializer);
+
+  @protected
+  ScaleRequest sse_decode_scale_request(SseDeserializer deserializer);
+
+  @protected
+  ScaleSound sse_decode_scale_sound(SseDeserializer deserializer);
 
   @protected
   SeparationModel sse_decode_separation_model(SseDeserializer deserializer);
@@ -796,6 +865,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_problem(Problem self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_scale_request(
+    ScaleRequest self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
 
   @protected
@@ -867,6 +942,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_prim_f_32_strict(
     Float32List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_i_32_strict(
+    Int32List self,
     SseSerializer serializer,
   );
 
@@ -994,6 +1075,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_problem(Problem self, SseSerializer serializer);
 
   @protected
+  void sse_encode_record_i_32_i_32((int, int) self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_record_u_32_u_32((int, int) self, SseSerializer serializer);
+
+  @protected
   void sse_encode_recording_card(RecordingCard self, SseSerializer serializer);
 
   @protected
@@ -1004,6 +1091,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_saved_login(SavedLogin self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scale_created(ScaleCreated self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scale_direction(
+    ScaleDirection self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_scale_kind(ScaleKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scale_limits(ScaleLimits self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scale_preview(ScalePreview self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scale_request(ScaleRequest self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scale_sound(ScaleSound self, SseSerializer serializer);
 
   @protected
   void sse_encode_separation_model(

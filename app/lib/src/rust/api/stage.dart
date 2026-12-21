@@ -403,6 +403,9 @@ class Outcome {
 
   /// Cantou em outro tom ou andamento: a nota fica só no histórico, fora do placar.
   final bool changed;
+
+  /// Escala de treino: a nota fica só no histórico, fora do placar.
+  final bool exercise;
   final bool recorded;
   final PlatformInt64? previousBest;
   final List<Place> places;
@@ -423,6 +426,7 @@ class Outcome {
     required this.seconds,
     required this.speed,
     required this.changed,
+    required this.exercise,
     required this.recorded,
     this.previousBest,
     required this.places,
@@ -445,6 +449,7 @@ class Outcome {
       seconds.hashCode ^
       speed.hashCode ^
       changed.hashCode ^
+      exercise.hashCode ^
       recorded.hashCode ^
       previousBest.hashCode ^
       places.hashCode;
@@ -469,6 +474,7 @@ class Outcome {
           seconds == other.seconds &&
           speed == other.speed &&
           changed == other.changed &&
+          exercise == other.exercise &&
           recorded == other.recorded &&
           previousBest == other.previousBest &&
           places == other.places;
@@ -564,6 +570,9 @@ class SongView {
   /// O ponteiro de afinação começa à mostra.
   final bool showNeedle;
 
+  /// Escala de treino: a nota fica só no histórico.
+  final bool exercise;
+
   /// Acertos em verde ao abrir (tecla L troca): caixa acertada e curva verdes por cima dela.
   final bool greenHits;
 
@@ -628,6 +637,7 @@ class SongView {
     required this.voiceWave,
     required this.showOriginal,
     required this.showNeedle,
+    required this.exercise,
     required this.greenHits,
     required this.curveGap,
     required this.monitor,
@@ -671,6 +681,7 @@ class SongView {
       voiceWave.hashCode ^
       showOriginal.hashCode ^
       showNeedle.hashCode ^
+      exercise.hashCode ^
       greenHits.hashCode ^
       curveGap.hashCode ^
       monitor.hashCode ^
@@ -716,6 +727,7 @@ class SongView {
           voiceWave == other.voiceWave &&
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
+          exercise == other.exercise &&
           greenHits == other.greenHits &&
           curveGap == other.curveGap &&
           monitor == other.monitor &&

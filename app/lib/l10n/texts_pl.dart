@@ -1897,4 +1897,170 @@ class TextsPl extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Zamknij przeglądarkę i spróbuj ponownie. Chrome i Edge w Windows zwykle to blokują: użyj Firefoksa lub pliku cookies w $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Utwórz gamę';
+
+  @override
+  String get keyCreateScale => 'utwórz gamę';
+
+  @override
+  String get scaleScreen => 'Gama do ćwiczeń';
+
+  @override
+  String get scaleIntro =>
+      'Program gra gamę na fortepianie i dodaje ją do Biblioteki jak piosenkę. Gamy do ćwiczeń zostają tylko w historii, poza rankingiem.';
+
+  @override
+  String get scaleKind => 'Gama';
+
+  @override
+  String get scaleMajor => 'Durowa';
+
+  @override
+  String get scaleNaturalMinor => 'Molowa naturalna';
+
+  @override
+  String get scaleHarmonicMinor => 'Molowa harmoniczna';
+
+  @override
+  String get scaleMelodicMinor => 'Molowa melodyczna';
+
+  @override
+  String get scaleMelodicHint =>
+      'W górę z wielką sekstą i septymą, w dół jak molowa naturalna';
+
+  @override
+  String get scaleMajorPentatonic => 'Pentatonika durowa';
+
+  @override
+  String get scaleMinorPentatonic => 'Pentatonika molowa';
+
+  @override
+  String get scaleChromatic => 'Chromatyczna';
+
+  @override
+  String get scaleDorian => 'Skala dorycka';
+
+  @override
+  String get scalePhrygian => 'Skala frygijska';
+
+  @override
+  String get scaleLydian => 'Skala lidyjska';
+
+  @override
+  String get scaleMixolydian => 'Skala miksolidyjska';
+
+  @override
+  String get scaleLocrian => 'Skala lokrycka';
+
+  @override
+  String get scaleTonic => 'Tonika';
+
+  @override
+  String get scaleTonicHint =>
+      'Dźwięk, od którego gama się zaczyna i na którym kończy';
+
+  @override
+  String get scaleOctave => 'Oktawa';
+
+  @override
+  String get scaleOctaveHint =>
+      '4 to oktawa środkowego C. Niskim głosom zwykle pasują 2 i 3, wysokim 3 i 4';
+
+  @override
+  String get scaleSpan => 'Zakres';
+
+  @override
+  String get scaleSpanOne => '1 oktawa';
+
+  @override
+  String get scaleSpanTwo => '2 oktawy';
+
+  @override
+  String get scaleDirection => 'Kierunek';
+
+  @override
+  String get scaleUp => 'W górę';
+
+  @override
+  String get scaleDown => 'W dół';
+
+  @override
+  String get scaleUpDown => 'W górę i w dół';
+
+  @override
+  String get scaleNoteLength => 'Długość każdej nuty';
+
+  @override
+  String get scaleGap => 'Odstęp między nutami';
+
+  @override
+  String get scaleGapHint =>
+      'Cisza na oddech lub przygotowanie do następnej nuty';
+
+  @override
+  String get scaleRepeats => 'Powtórzenia';
+
+  @override
+  String get scaleRepeatsHint => 'Między powtórzeniami jest przerwa 1,5 s';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String get scaleNotes => 'Nuty';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Łączny czas: $time';
+  }
+
+  @override
+  String get scaleCreate => 'Utwórz i otwórz';
+
+  @override
+  String get scaleCreating => 'Tworzenie gamy...';
+
+  @override
+  String get scaleCreated => 'Gama dodana do Biblioteki';
+
+  @override
+  String get scaleExisted => 'Ta gama już istniała: otwieram ją';
+
+  @override
+  String get scaleFolder => 'Gamy do ćwiczeń';
+
+  @override
+  String get scaleNoteNames => 'C,C#,D,D#,E,F,F#,G,G#,A,A#,H';
+
+  @override
+  String get stateExercise => 'Gama do ćwiczeń';
+
+  @override
+  String get filterExercises => 'Gamy';
+
+  @override
+  String get exerciseOffBoard =>
+      'Gama do ćwiczeń: tylko w historii, poza rankingiem';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Gama $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Dźwięk';
+
+  @override
+  String get scaleSoundPiano => 'Fortepian';
+
+  @override
+  String get scaleSoundSynth => 'Syntetyczny';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Nagrany fortepian koncertowy (Salamander Grand Piano, Alexander Holm, licencja CC-BY 3.0)';
 }

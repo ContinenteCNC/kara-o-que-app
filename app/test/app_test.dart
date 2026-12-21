@@ -10,6 +10,7 @@ import 'package:kara_o_que/rows.dart';
 import 'package:kara_o_que/screens/settings.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
+import 'package:kara_o_que/src/rust/api/exercise.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
 import 'package:kara_o_que/src/rust/api/online.dart';
 import 'package:kara_o_que/src/rust/api/prepare.dart';
@@ -317,8 +318,60 @@ class _Rust extends Fake implements RustLibApi {
       _song('a', 'Luz de Neon', Situation.ready, record: 8940),
       _song('b', 'Mar de Setembro', Situation.noAudio),
       _song('c', 'Canção do Céu', Situation.noSplit),
+      for (final t in scales) _song(t, t, Situation.exercise),
     ],
   );
+
+  /// Escalas de treino criadas (o título é também o `.txt`).
+  final scales = <String>[];
+
+  @override
+  ScaleLimits crateApiExerciseScaleLimits() => const ScaleLimits(
+    noteMs: (100, 4000),
+    gapMs: (0, 2000),
+    repeats: (1, 20),
+    octave: (1, 6),
+    stepMs: 25,
+  );
+
+  @override
+  Future<ScaleRequest> crateApiExerciseLastScale() async => const ScaleRequest(
+    kind: ScaleKind.major,
+    tonic: 0,
+    octave: 3,
+    octaves: 1,
+    direction: ScaleDirection.upDown,
+    noteMs: 800,
+    gapMs: 200,
+    repeats: 3,
+    sound: ScaleSound.piano,
+  );
+
+  @override
+  ScalePreview crateApiExerciseScalePreview({required ScaleRequest request}) {
+    final steps = request.kind == ScaleKind.major
+        ? [0, 2, 4, 5, 7, 9, 11, 12]
+        : [0, 2, 3, 5, 7, 8, 10, 12];
+    final root = (request.octave - 4) * 12 + request.tonic;
+    return ScalePreview(
+      pitches: Int32List.fromList([for (final s in steps) root + s]),
+      seconds: 12.5,
+    );
+  }
+
+  @override
+  Future<ScaleCreated> crateApiExerciseCreateScale({
+    required ScaleRequest request,
+    required String folder,
+    required String title,
+    required String artist,
+    required List<String> noteNames,
+  }) async {
+    asked.add('escala $folder | $title | ${noteNames.length}');
+    final existed = scales.contains(title);
+    if (!existed) scales.add(title);
+    return ScaleCreated(txt: title, existed: existed);
+  }
 
   @override
   String crateApiLibraryFold({required String text}) => text.toLowerCase();
@@ -540,6 +593,7 @@ class _Stage extends Fake implements Stage {
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
     showNeedle: true,
+    exercise: false,
     greenHits: true,
     curveGap: 0,
     monitor: monitor,
@@ -621,6 +675,7 @@ class _Stage extends Fake implements Stage {
     jumps: jumps,
     speed: speed,
     changed: speed != 100 || loadedTone != 0,
+    exercise: false,
     practice: false,
     golden: 1,
     goldenTotal: 1,
@@ -921,6 +976,57 @@ void main() {
     rust.prep = null;
     await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Biblioteca'), findsWidgets);
+  });
+
+  testWidgets('criar escala de treino: entra na biblioteca e abre', (
+    tester,
+  ) async {
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Criar escala'), findsOneWidget);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyE);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    expect(find.text('Escala de treino'), findsOneWidget);
+    expect(find.text('Escala Dó3 Maior - Sobe e desce - 0,8s'), findsOneWidget);
+    // → na primeira linha troca a escala; ↓ → sobe o tom.
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    const title = 'Escala Ré3 Menor natural - Sobe e desce - 0,8s';
+    expect(find.text(title), findsOneWidget);
+    expect(find.text('Fá3'), findsOneWidget);
+    expect(find.text('Fá#3'), findsNothing);
+    await key(tester, LogicalKeyboardKey.keyC);
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'escala Escalas de treino | $title | 12');
+    // A escala nova abre sozinha, como uma música.
+    expect(rust.opened, 1);
+    expect(find.text('Escala criada na Biblioteca'), findsOneWidget);
+  });
+
+  testWidgets('a tela de escala cabe em todos os idiomas', (tester) async {
+    for (final (language, _) in languages) {
+      setLanguage(language);
+      await start(tester);
+      await key(tester, LogicalKeyboardKey.enter);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+      await key(tester, LogicalKeyboardKey.keyE);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+      expect(tester.takeException(), isNull, reason: language);
+      // Passa pelos nomes de escala mais compridos (menores e modos).
+      for (var i = 0; i < 11; i++) {
+        await key(tester, LogicalKeyboardKey.arrowRight);
+        expect(tester.takeException(), isNull, reason: language);
+      }
+      for (var i = 0; i < 9; i++) {
+        await key(tester, LogicalKeyboardKey.arrowDown);
+        expect(tester.takeException(), isNull, reason: language);
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+    setLanguage('pt');
   });
 
   testWidgets('sem o UVR, mostra onde baixar', (tester) async {

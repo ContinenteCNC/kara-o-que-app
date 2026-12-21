@@ -108,6 +108,9 @@ enum Situation {
 
   /// Só a música completa: a voz original não pode ser desligada.
   noSplit,
+
+  /// Escala de treino feita pelo programa: canta, mas fica fora do placar.
+  exercise,
   noAudio,
   broken,
 }

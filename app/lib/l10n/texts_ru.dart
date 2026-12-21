@@ -1895,4 +1895,169 @@ class TextsRu extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Закройте браузер и попробуйте снова. Chrome и Edge в Windows обычно это блокируют: используйте Firefox или файл cookies в разделе $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Создать гамму';
+
+  @override
+  String get keyCreateScale => 'создать гамму';
+
+  @override
+  String get scaleScreen => 'Учебная гамма';
+
+  @override
+  String get scaleIntro =>
+      'Программа играет гамму на фортепиано и добавляет её в Библиотеку как песню. Учебные гаммы остаются только в истории, вне таблицы.';
+
+  @override
+  String get scaleKind => 'Гамма';
+
+  @override
+  String get scaleMajor => 'Мажор';
+
+  @override
+  String get scaleNaturalMinor => 'Натуральный минор';
+
+  @override
+  String get scaleHarmonicMinor => 'Гармонический минор';
+
+  @override
+  String get scaleMelodicMinor => 'Мелодический минор';
+
+  @override
+  String get scaleMelodicHint =>
+      'Вверх с большими 6-й и 7-й ступенями, вниз как натуральный минор';
+
+  @override
+  String get scaleMajorPentatonic => 'Мажорная пентатоника';
+
+  @override
+  String get scaleMinorPentatonic => 'Минорная пентатоника';
+
+  @override
+  String get scaleChromatic => 'Хроматическая';
+
+  @override
+  String get scaleDorian => 'Дорийский лад';
+
+  @override
+  String get scalePhrygian => 'Фригийский лад';
+
+  @override
+  String get scaleLydian => 'Лидийский лад';
+
+  @override
+  String get scaleMixolydian => 'Миксолидийский лад';
+
+  @override
+  String get scaleLocrian => 'Локрийский лад';
+
+  @override
+  String get scaleTonic => 'Тоника';
+
+  @override
+  String get scaleTonicHint =>
+      'Нота, с которой гамма начинается и на которой заканчивается';
+
+  @override
+  String get scaleOctave => 'Октава';
+
+  @override
+  String get scaleOctaveHint =>
+      '4 — октава ноты до первой октавы. Низким голосам обычно удобны 2 и 3, высоким 3 и 4';
+
+  @override
+  String get scaleSpan => 'Диапазон';
+
+  @override
+  String get scaleSpanOne => '1 октава';
+
+  @override
+  String get scaleSpanTwo => '2 октавы';
+
+  @override
+  String get scaleDirection => 'Направление';
+
+  @override
+  String get scaleUp => 'Вверх';
+
+  @override
+  String get scaleDown => 'Вниз';
+
+  @override
+  String get scaleUpDown => 'Вверх и вниз';
+
+  @override
+  String get scaleNoteLength => 'Длительность каждой ноты';
+
+  @override
+  String get scaleGap => 'Промежуток между нотами';
+
+  @override
+  String get scaleGapHint =>
+      'Тишина, чтобы вдохнуть или подготовиться к следующей ноте';
+
+  @override
+  String get scaleRepeats => 'Повторы';
+
+  @override
+  String get scaleRepeatsHint => 'Между повторами пауза 1,5 с';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s с';
+  }
+
+  @override
+  String get scaleNotes => 'Ноты';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Общая длительность: $time';
+  }
+
+  @override
+  String get scaleCreate => 'Создать и открыть';
+
+  @override
+  String get scaleCreating => 'Создаём гамму...';
+
+  @override
+  String get scaleCreated => 'Гамма добавлена в Библиотеку';
+
+  @override
+  String get scaleExisted => 'Такая гамма уже есть: открываем её';
+
+  @override
+  String get scaleFolder => 'Учебные гаммы';
+
+  @override
+  String get scaleNoteNames => 'До,До#,Ре,Ре#,Ми,Фа,Фа#,Соль,Соль#,Ля,Ля#,Си';
+
+  @override
+  String get stateExercise => 'Учебная гамма';
+
+  @override
+  String get filterExercises => 'Гаммы';
+
+  @override
+  String get exerciseOffBoard => 'Учебная гамма: только в истории, вне таблицы';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Гамма $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Звук';
+
+  @override
+  String get scaleSoundPiano => 'Фортепиано';
+
+  @override
+  String get scaleSoundSynth => 'Синтезатор';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Записанный рояль (Salamander Grand Piano, Alexander Holm, лицензия CC-BY 3.0)';
 }

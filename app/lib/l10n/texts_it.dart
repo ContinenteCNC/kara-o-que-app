@@ -1901,4 +1901,170 @@ class TextsIt extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Chiudi il browser e riprova. Chrome ed Edge su Windows di solito lo bloccano: usa Firefox o un file di cookie in $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Crea scala';
+
+  @override
+  String get keyCreateScale => 'crea scala';
+
+  @override
+  String get scaleScreen => 'Scala di esercizio';
+
+  @override
+  String get scaleIntro =>
+      'Il programma suona la scala con un pianoforte e la aggiunge alla Libreria come una canzone. Le scale di esercizio restano solo nella cronologia, fuori classifica.';
+
+  @override
+  String get scaleKind => 'Scala';
+
+  @override
+  String get scaleMajor => 'Maggiore';
+
+  @override
+  String get scaleNaturalMinor => 'Minore naturale';
+
+  @override
+  String get scaleHarmonicMinor => 'Minore armonica';
+
+  @override
+  String get scaleMelodicMinor => 'Minore melodica';
+
+  @override
+  String get scaleMelodicHint =>
+      'Sale con la 6ª e la 7ª maggiori e scende come la minore naturale';
+
+  @override
+  String get scaleMajorPentatonic => 'Pentatonica maggiore';
+
+  @override
+  String get scaleMinorPentatonic => 'Pentatonica minore';
+
+  @override
+  String get scaleChromatic => 'Cromatica';
+
+  @override
+  String get scaleDorian => 'Modo dorico';
+
+  @override
+  String get scalePhrygian => 'Modo frigio';
+
+  @override
+  String get scaleLydian => 'Modo lidio';
+
+  @override
+  String get scaleMixolydian => 'Modo misolidio';
+
+  @override
+  String get scaleLocrian => 'Modo locrio';
+
+  @override
+  String get scaleTonic => 'Tonica';
+
+  @override
+  String get scaleTonicHint => 'La nota in cui la scala inizia e finisce';
+
+  @override
+  String get scaleOctave => 'Ottava';
+
+  @override
+  String get scaleOctaveHint =>
+      '4 è l’ottava del do centrale. Le voci gravi di solito stanno bene in 2 e 3; quelle acute in 3 e 4';
+
+  @override
+  String get scaleSpan => 'Estensione';
+
+  @override
+  String get scaleSpanOne => '1 ottava';
+
+  @override
+  String get scaleSpanTwo => '2 ottave';
+
+  @override
+  String get scaleDirection => 'Direzione';
+
+  @override
+  String get scaleUp => 'Sale';
+
+  @override
+  String get scaleDown => 'Scende';
+
+  @override
+  String get scaleUpDown => 'Sale e scende';
+
+  @override
+  String get scaleNoteLength => 'Durata di ogni nota';
+
+  @override
+  String get scaleGap => 'Spazio tra le note';
+
+  @override
+  String get scaleGapHint =>
+      'Silenzio per respirare o prepararsi alla nota successiva';
+
+  @override
+  String get scaleRepeats => 'Ripetizioni';
+
+  @override
+  String get scaleRepeatsHint =>
+      'Tra una ripetizione e l’altra c’è una pausa di 1,5 s';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String get scaleNotes => 'Note';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Durata totale: $time';
+  }
+
+  @override
+  String get scaleCreate => 'Crea e apri';
+
+  @override
+  String get scaleCreating => 'Creazione della scala...';
+
+  @override
+  String get scaleCreated => 'Scala aggiunta alla Libreria';
+
+  @override
+  String get scaleExisted => 'Questa scala esisteva già: la apro';
+
+  @override
+  String get scaleFolder => 'Scale di esercizio';
+
+  @override
+  String get scaleNoteNames => 'Do,Do#,Re,Re#,Mi,Fa,Fa#,Sol,Sol#,La,La#,Si';
+
+  @override
+  String get stateExercise => 'Scala di esercizio';
+
+  @override
+  String get filterExercises => 'Scale';
+
+  @override
+  String get exerciseOffBoard =>
+      'Scala di esercizio: resta solo nella cronologia, fuori classifica';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Scala $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Suono';
+
+  @override
+  String get scaleSoundPiano => 'Pianoforte';
+
+  @override
+  String get scaleSoundSynth => 'Sintetizzato';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Pianoforte a coda registrato (Salamander Grand Piano, di Alexander Holm, licenza CC-BY 3.0)';
 }

@@ -42,7 +42,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1872949924;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -124107339;
 
 // Section: executor
 
@@ -2216,6 +2216,49 @@ fn wire__crate__api__app__core_version_impl(
         },
     )
 }
+fn wire__crate__api__exercise__create_scale_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "create_scale",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_request = <crate::api::exercise::ScaleRequest>::sse_decode(&mut deserializer);
+            let api_folder = <String>::sse_decode(&mut deserializer);
+            let api_title = <String>::sse_decode(&mut deserializer);
+            let api_artist = <String>::sse_decode(&mut deserializer);
+            let api_note_names = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::exercise::create_scale(
+                        api_request,
+                        api_folder,
+                        api_title,
+                        api_artist,
+                        api_note_names,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__recordings__delete_recording_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2433,6 +2476,38 @@ fn wire__crate__api__app__init_app_impl(
                     let output_ok = Ok::<_, ()>({
                         crate::api::app::init_app();
                     })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__exercise__last_scale_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "last_scale",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::api::exercise::last_scale())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -3263,6 +3338,65 @@ fn wire__crate__api__online__saved_logins_impl(
                     std::result::Result::Ok(output_ok)
                 })())
             }
+        },
+    )
+}
+fn wire__crate__api__exercise__scale_limits_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "scale_limits",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::exercise::scale_limits())?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__exercise__scale_preview_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "scale_preview",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_request = <crate::api::exercise::ScaleRequest>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::exercise::scale_preview(api_request))?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -4264,6 +4398,18 @@ impl SseDecode for Vec<f32> {
     }
 }
 
+impl SseDecode for Vec<i32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<i32>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -4567,6 +4713,7 @@ impl SseDecode for crate::api::stage::Outcome {
         let mut var_seconds = <f64>::sse_decode(deserializer);
         let mut var_speed = <u32>::sse_decode(deserializer);
         let mut var_changed = <bool>::sse_decode(deserializer);
+        let mut var_exercise = <bool>::sse_decode(deserializer);
         let mut var_recorded = <bool>::sse_decode(deserializer);
         let mut var_previousBest = <Option<i64>>::sse_decode(deserializer);
         let mut var_places = <Vec<crate::api::stage::Place>>::sse_decode(deserializer);
@@ -4586,6 +4733,7 @@ impl SseDecode for crate::api::stage::Outcome {
             seconds: var_seconds,
             speed: var_speed,
             changed: var_changed,
+            exercise: var_exercise,
             recorded: var_recorded,
             previous_best: var_previousBest,
             places: var_places,
@@ -4742,6 +4890,24 @@ impl SseDecode for crate::api::Problem {
     }
 }
 
+impl SseDecode for (i32, i32) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_field0 = <i32>::sse_decode(deserializer);
+        let mut var_field1 = <i32>::sse_decode(deserializer);
+        return (var_field0, var_field1);
+    }
+}
+
+impl SseDecode for (u32, u32) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_field0 = <u32>::sse_decode(deserializer);
+        let mut var_field1 = <u32>::sse_decode(deserializer);
+        return (var_field0, var_field1);
+    }
+}
+
 impl SseDecode for crate::api::recordings::RecordingCard {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -4807,6 +4973,121 @@ impl SseDecode for crate::api::online::SavedLogin {
         return crate::api::online::SavedLogin {
             account: var_account,
             token: var_token,
+        };
+    }
+}
+
+impl SseDecode for crate::api::exercise::ScaleCreated {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_txt = <String>::sse_decode(deserializer);
+        let mut var_existed = <bool>::sse_decode(deserializer);
+        return crate::api::exercise::ScaleCreated {
+            txt: var_txt,
+            existed: var_existed,
+        };
+    }
+}
+
+impl SseDecode for crate::api::exercise::ScaleDirection {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::exercise::ScaleDirection::Up,
+            1 => crate::api::exercise::ScaleDirection::Down,
+            2 => crate::api::exercise::ScaleDirection::UpDown,
+            _ => unreachable!("Invalid variant for ScaleDirection: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::exercise::ScaleKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::exercise::ScaleKind::Major,
+            1 => crate::api::exercise::ScaleKind::NaturalMinor,
+            2 => crate::api::exercise::ScaleKind::HarmonicMinor,
+            3 => crate::api::exercise::ScaleKind::MelodicMinor,
+            4 => crate::api::exercise::ScaleKind::MajorPentatonic,
+            5 => crate::api::exercise::ScaleKind::MinorPentatonic,
+            6 => crate::api::exercise::ScaleKind::Chromatic,
+            7 => crate::api::exercise::ScaleKind::Dorian,
+            8 => crate::api::exercise::ScaleKind::Phrygian,
+            9 => crate::api::exercise::ScaleKind::Lydian,
+            10 => crate::api::exercise::ScaleKind::Mixolydian,
+            11 => crate::api::exercise::ScaleKind::Locrian,
+            _ => unreachable!("Invalid variant for ScaleKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::exercise::ScaleLimits {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_noteMs = <(u32, u32)>::sse_decode(deserializer);
+        let mut var_gapMs = <(u32, u32)>::sse_decode(deserializer);
+        let mut var_repeats = <(u32, u32)>::sse_decode(deserializer);
+        let mut var_octave = <(i32, i32)>::sse_decode(deserializer);
+        let mut var_stepMs = <u32>::sse_decode(deserializer);
+        return crate::api::exercise::ScaleLimits {
+            note_ms: var_noteMs,
+            gap_ms: var_gapMs,
+            repeats: var_repeats,
+            octave: var_octave,
+            step_ms: var_stepMs,
+        };
+    }
+}
+
+impl SseDecode for crate::api::exercise::ScalePreview {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_pitches = <Vec<i32>>::sse_decode(deserializer);
+        let mut var_seconds = <f64>::sse_decode(deserializer);
+        return crate::api::exercise::ScalePreview {
+            pitches: var_pitches,
+            seconds: var_seconds,
+        };
+    }
+}
+
+impl SseDecode for crate::api::exercise::ScaleRequest {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::exercise::ScaleKind>::sse_decode(deserializer);
+        let mut var_tonic = <i32>::sse_decode(deserializer);
+        let mut var_octave = <i32>::sse_decode(deserializer);
+        let mut var_octaves = <u32>::sse_decode(deserializer);
+        let mut var_direction = <crate::api::exercise::ScaleDirection>::sse_decode(deserializer);
+        let mut var_noteMs = <u32>::sse_decode(deserializer);
+        let mut var_gapMs = <u32>::sse_decode(deserializer);
+        let mut var_repeats = <u32>::sse_decode(deserializer);
+        let mut var_sound = <crate::api::exercise::ScaleSound>::sse_decode(deserializer);
+        return crate::api::exercise::ScaleRequest {
+            kind: var_kind,
+            tonic: var_tonic,
+            octave: var_octave,
+            octaves: var_octaves,
+            direction: var_direction,
+            note_ms: var_noteMs,
+            gap_ms: var_gapMs,
+            repeats: var_repeats,
+            sound: var_sound,
+        };
+    }
+}
+
+impl SseDecode for crate::api::exercise::ScaleSound {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::exercise::ScaleSound::Piano,
+            1 => crate::api::exercise::ScaleSound::Synth,
+            _ => unreachable!("Invalid variant for ScaleSound: {}", inner),
         };
     }
 }
@@ -4986,8 +5267,9 @@ impl SseDecode for crate::api::library::Situation {
         return match inner {
             0 => crate::api::library::Situation::Ready,
             1 => crate::api::library::Situation::NoSplit,
-            2 => crate::api::library::Situation::NoAudio,
-            3 => crate::api::library::Situation::Broken,
+            2 => crate::api::library::Situation::Exercise,
+            3 => crate::api::library::Situation::NoAudio,
+            4 => crate::api::library::Situation::Broken,
             _ => unreachable!("Invalid variant for Situation: {}", inner),
         };
     }
@@ -5042,6 +5324,7 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_voiceWave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
         let mut var_showNeedle = <bool>::sse_decode(deserializer);
+        let mut var_exercise = <bool>::sse_decode(deserializer);
         let mut var_greenHits = <bool>::sse_decode(deserializer);
         let mut var_curveGap = <f64>::sse_decode(deserializer);
         let mut var_monitor = <bool>::sse_decode(deserializer);
@@ -5082,6 +5365,7 @@ impl SseDecode for crate::api::stage::SongView {
             voice_wave: var_voiceWave,
             show_original: var_showOriginal,
             show_needle: var_showNeedle,
+            exercise: var_exercise,
             green_hits: var_greenHits,
             curve_gap: var_curveGap,
             monitor: var_monitor,
@@ -5300,62 +5584,64 @@ fn pde_ffi_dispatcher_primary_impl(
         41 => wire__crate__api__library__add_singer_impl(port, ptr, rust_vec_len, data_len),
         42 => wire__crate__api__settings__add_song_folder_impl(port, ptr, rust_vec_len, data_len),
         45 => wire__crate__api__prepare__choose_model_impl(port, ptr, rust_vec_len, data_len),
-        48 => {
+        48 => wire__crate__api__exercise__create_scale_impl(port, ptr, rust_vec_len, data_len),
+        49 => {
             wire__crate__api__recordings__delete_recording_impl(port, ptr, rust_vec_len, data_len)
         }
-        49 => wire__crate__api__settings__devices_impl(port, ptr, rust_vec_len, data_len),
-        52 => {
+        50 => wire__crate__api__settings__devices_impl(port, ptr, rust_vec_len, data_len),
+        53 => {
             wire__crate__api__settings__forget_uvr_reminder_impl(port, ptr, rust_vec_len, data_len)
         }
-        53 => wire__crate__api__prepare__inbox_impl(port, ptr, rust_vec_len, data_len),
-        54 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
-        55 => wire__crate__api__online__link_singer_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__crate__api__online__linked_accounts_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__crate__api__online__linked_singer_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__recordings__list_recordings_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__crate__api__scores__list_sessions_impl(port, ptr, rust_vec_len, data_len),
-        60 => wire__crate__api__library__list_songs_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__crate__api__online__local_usernames_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__crate__api__prepare__open_inbox_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__crate__api__prepare__open_site_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__crate__api__online__pending_count_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__crate__api__online__pending_uploads_impl(port, ptr, rust_vec_len, data_len),
-        66 => wire__crate__api__settings__pick_audio_file_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__crate__api__settings__pick_cookies_file_impl(port, ptr, rust_vec_len, data_len),
-        68 => wire__crate__api__settings__pick_folder_impl(port, ptr, rust_vec_len, data_len),
-        70 => wire__crate__api__prepare__prepare_songs_impl(port, ptr, rust_vec_len, data_len),
-        71 => wire__crate__api__settings__remove_singer_impl(port, ptr, rust_vec_len, data_len),
-        72 => {
+        54 => wire__crate__api__prepare__inbox_impl(port, ptr, rust_vec_len, data_len),
+        55 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__crate__api__exercise__last_scale_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__online__link_singer_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__online__linked_accounts_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__online__linked_singer_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__crate__api__recordings__list_recordings_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__scores__list_sessions_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__library__list_songs_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__online__local_usernames_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__crate__api__prepare__open_inbox_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__crate__api__prepare__open_site_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__crate__api__online__pending_count_impl(port, ptr, rust_vec_len, data_len),
+        67 => wire__crate__api__online__pending_uploads_impl(port, ptr, rust_vec_len, data_len),
+        68 => wire__crate__api__settings__pick_audio_file_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__crate__api__settings__pick_cookies_file_impl(port, ptr, rust_vec_len, data_len),
+        70 => wire__crate__api__settings__pick_folder_impl(port, ptr, rust_vec_len, data_len),
+        72 => wire__crate__api__prepare__prepare_songs_impl(port, ptr, rust_vec_len, data_len),
+        73 => wire__crate__api__settings__remove_singer_impl(port, ptr, rust_vec_len, data_len),
+        74 => {
             wire__crate__api__settings__remove_song_folder_impl(port, ptr, rust_vec_len, data_len)
         }
-        73 => wire__crate__api__library__rename_singer_impl(port, ptr, rust_vec_len, data_len),
-        75 => wire__crate__api__online__save_login_impl(port, ptr, rust_vec_len, data_len),
-        76 => wire__crate__api__online__save_token_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__recordings__save_voice_settings_impl(
+        75 => wire__crate__api__library__rename_singer_impl(port, ptr, rust_vec_len, data_len),
+        77 => wire__crate__api__online__save_login_impl(port, ptr, rust_vec_len, data_len),
+        78 => wire__crate__api__online__save_token_impl(port, ptr, rust_vec_len, data_len),
+        79 => wire__crate__api__recordings__save_voice_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        78 => wire__crate__api__online__saved_login_impl(port, ptr, rust_vec_len, data_len),
-        79 => wire__crate__api__online__saved_logins_impl(port, ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__online__send_session_impl(port, ptr, rust_vec_len, data_len),
-        81 => wire__crate__api__prepare__separation_models_impl(port, ptr, rust_vec_len, data_len),
-        82 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
-        83 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
-        84 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
-        85 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
-        86 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
-        87 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
-        88 => wire__crate__api__online__song_hash_impl(port, ptr, rust_vec_len, data_len),
-        89 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
-        90 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
-        92 => wire__crate__api__online__unlink_singer_impl(port, ptr, rust_vec_len, data_len),
-        93 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
-        94 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
-        95 => wire__crate__api__online__upload_status_impl(port, ptr, rust_vec_len, data_len),
-        96 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
-        97 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
+        80 => wire__crate__api__online__saved_login_impl(port, ptr, rust_vec_len, data_len),
+        81 => wire__crate__api__online__saved_logins_impl(port, ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__online__send_session_impl(port, ptr, rust_vec_len, data_len),
+        85 => wire__crate__api__prepare__separation_models_impl(port, ptr, rust_vec_len, data_len),
+        86 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
+        87 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
+        89 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
+        90 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
+        91 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
+        92 => wire__crate__api__online__song_hash_impl(port, ptr, rust_vec_len, data_len),
+        93 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
+        96 => wire__crate__api__online__unlink_singer_impl(port, ptr, rust_vec_len, data_len),
+        97 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
+        99 => wire__crate__api__online__upload_status_impl(port, ptr, rust_vec_len, data_len),
+        100 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
+        101 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -5389,11 +5675,13 @@ fn pde_ffi_dispatcher_sync_impl(
         44 => wire__crate__api__recordings__cancel_busy_impl(ptr, rust_vec_len, data_len),
         46 => wire__crate__api__settings__cookie_browsers_impl(ptr, rust_vec_len, data_len),
         47 => wire__crate__api__app__core_version_impl(ptr, rust_vec_len, data_len),
-        50 => wire__crate__api__settings__devices_revision_impl(ptr, rust_vec_len, data_len),
-        51 => wire__crate__api__library__fold_impl(ptr, rust_vec_len, data_len),
-        69 => wire__crate__api__prepare__prep_status_impl(ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__recordings__reveal_file_impl(ptr, rust_vec_len, data_len),
-        91 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
+        51 => wire__crate__api__settings__devices_revision_impl(ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__library__fold_impl(ptr, rust_vec_len, data_len),
+        71 => wire__crate__api__prepare__prep_status_impl(ptr, rust_vec_len, data_len),
+        76 => wire__crate__api__recordings__reveal_file_impl(ptr, rust_vec_len, data_len),
+        82 => wire__crate__api__exercise__scale_limits_impl(ptr, rust_vec_len, data_len),
+        83 => wire__crate__api__exercise__scale_preview_impl(ptr, rust_vec_len, data_len),
+        95 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -5801,6 +6089,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Outcome {
             self.seconds.into_into_dart().into_dart(),
             self.speed.into_into_dart().into_dart(),
             self.changed.into_into_dart().into_dart(),
+            self.exercise.into_into_dart().into_dart(),
             self.recorded.into_into_dart().into_dart(),
             self.previous_best.into_into_dart().into_dart(),
             self.places.into_into_dart().into_dart(),
@@ -6083,6 +6372,174 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::online::SavedLogin>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScaleCreated {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.txt.into_into_dart().into_dart(),
+            self.existed.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::exercise::ScaleCreated
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleCreated>
+    for crate::api::exercise::ScaleCreated
+{
+    fn into_into_dart(self) -> crate::api::exercise::ScaleCreated {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScaleDirection {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Up => 0.into_dart(),
+            Self::Down => 1.into_dart(),
+            Self::UpDown => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::exercise::ScaleDirection
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleDirection>
+    for crate::api::exercise::ScaleDirection
+{
+    fn into_into_dart(self) -> crate::api::exercise::ScaleDirection {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScaleKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Major => 0.into_dart(),
+            Self::NaturalMinor => 1.into_dart(),
+            Self::HarmonicMinor => 2.into_dart(),
+            Self::MelodicMinor => 3.into_dart(),
+            Self::MajorPentatonic => 4.into_dart(),
+            Self::MinorPentatonic => 5.into_dart(),
+            Self::Chromatic => 6.into_dart(),
+            Self::Dorian => 7.into_dart(),
+            Self::Phrygian => 8.into_dart(),
+            Self::Lydian => 9.into_dart(),
+            Self::Mixolydian => 10.into_dart(),
+            Self::Locrian => 11.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::exercise::ScaleKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleKind>
+    for crate::api::exercise::ScaleKind
+{
+    fn into_into_dart(self) -> crate::api::exercise::ScaleKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScaleLimits {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.note_ms.into_into_dart().into_dart(),
+            self.gap_ms.into_into_dart().into_dart(),
+            self.repeats.into_into_dart().into_dart(),
+            self.octave.into_into_dart().into_dart(),
+            self.step_ms.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::exercise::ScaleLimits
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleLimits>
+    for crate::api::exercise::ScaleLimits
+{
+    fn into_into_dart(self) -> crate::api::exercise::ScaleLimits {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScalePreview {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.pitches.into_into_dart().into_dart(),
+            self.seconds.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::exercise::ScalePreview
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScalePreview>
+    for crate::api::exercise::ScalePreview
+{
+    fn into_into_dart(self) -> crate::api::exercise::ScalePreview {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScaleRequest {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.tonic.into_into_dart().into_dart(),
+            self.octave.into_into_dart().into_dart(),
+            self.octaves.into_into_dart().into_dart(),
+            self.direction.into_into_dart().into_dart(),
+            self.note_ms.into_into_dart().into_dart(),
+            self.gap_ms.into_into_dart().into_dart(),
+            self.repeats.into_into_dart().into_dart(),
+            self.sound.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::exercise::ScaleRequest
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleRequest>
+    for crate::api::exercise::ScaleRequest
+{
+    fn into_into_dart(self) -> crate::api::exercise::ScaleRequest {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::exercise::ScaleSound {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Piano => 0.into_dart(),
+            Self::Synth => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::exercise::ScaleSound
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleSound>
+    for crate::api::exercise::ScaleSound
+{
+    fn into_into_dart(self) -> crate::api::exercise::ScaleSound {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::prepare::SeparationModel {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -6251,8 +6708,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::library::Situation {
         match self {
             Self::Ready => 0.into_dart(),
             Self::NoSplit => 1.into_dart(),
-            Self::NoAudio => 2.into_dart(),
-            Self::Broken => 3.into_dart(),
+            Self::Exercise => 2.into_dart(),
+            Self::NoAudio => 3.into_dart(),
+            Self::Broken => 4.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -6315,6 +6773,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.voice_wave.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
             self.show_needle.into_into_dart().into_dart(),
+            self.exercise.into_into_dart().into_dart(),
             self.green_hits.into_into_dart().into_dart(),
             self.curve_gap.into_into_dart().into_dart(),
             self.monitor.into_into_dart().into_dart(),
@@ -6799,6 +7258,16 @@ impl SseEncode for Vec<f32> {
     }
 }
 
+impl SseEncode for Vec<i32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <i32>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -7063,6 +7532,7 @@ impl SseEncode for crate::api::stage::Outcome {
         <f64>::sse_encode(self.seconds, serializer);
         <u32>::sse_encode(self.speed, serializer);
         <bool>::sse_encode(self.changed, serializer);
+        <bool>::sse_encode(self.exercise, serializer);
         <bool>::sse_encode(self.recorded, serializer);
         <Option<i64>>::sse_encode(self.previous_best, serializer);
         <Vec<crate::api::stage::Place>>::sse_encode(self.places, serializer);
@@ -7199,6 +7669,22 @@ impl SseEncode for crate::api::Problem {
     }
 }
 
+impl SseEncode for (i32, i32) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.0, serializer);
+        <i32>::sse_encode(self.1, serializer);
+    }
+}
+
+impl SseEncode for (u32, u32) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.0, serializer);
+        <u32>::sse_encode(self.1, serializer);
+    }
+}
+
 impl SseEncode for crate::api::recordings::RecordingCard {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -7247,6 +7733,107 @@ impl SseEncode for crate::api::online::SavedLogin {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.account, serializer);
         <String>::sse_encode(self.token, serializer);
+    }
+}
+
+impl SseEncode for crate::api::exercise::ScaleCreated {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.txt, serializer);
+        <bool>::sse_encode(self.existed, serializer);
+    }
+}
+
+impl SseEncode for crate::api::exercise::ScaleDirection {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::exercise::ScaleDirection::Up => 0,
+                crate::api::exercise::ScaleDirection::Down => 1,
+                crate::api::exercise::ScaleDirection::UpDown => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::exercise::ScaleKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::exercise::ScaleKind::Major => 0,
+                crate::api::exercise::ScaleKind::NaturalMinor => 1,
+                crate::api::exercise::ScaleKind::HarmonicMinor => 2,
+                crate::api::exercise::ScaleKind::MelodicMinor => 3,
+                crate::api::exercise::ScaleKind::MajorPentatonic => 4,
+                crate::api::exercise::ScaleKind::MinorPentatonic => 5,
+                crate::api::exercise::ScaleKind::Chromatic => 6,
+                crate::api::exercise::ScaleKind::Dorian => 7,
+                crate::api::exercise::ScaleKind::Phrygian => 8,
+                crate::api::exercise::ScaleKind::Lydian => 9,
+                crate::api::exercise::ScaleKind::Mixolydian => 10,
+                crate::api::exercise::ScaleKind::Locrian => 11,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::exercise::ScaleLimits {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <(u32, u32)>::sse_encode(self.note_ms, serializer);
+        <(u32, u32)>::sse_encode(self.gap_ms, serializer);
+        <(u32, u32)>::sse_encode(self.repeats, serializer);
+        <(i32, i32)>::sse_encode(self.octave, serializer);
+        <u32>::sse_encode(self.step_ms, serializer);
+    }
+}
+
+impl SseEncode for crate::api::exercise::ScalePreview {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<i32>>::sse_encode(self.pitches, serializer);
+        <f64>::sse_encode(self.seconds, serializer);
+    }
+}
+
+impl SseEncode for crate::api::exercise::ScaleRequest {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::exercise::ScaleKind>::sse_encode(self.kind, serializer);
+        <i32>::sse_encode(self.tonic, serializer);
+        <i32>::sse_encode(self.octave, serializer);
+        <u32>::sse_encode(self.octaves, serializer);
+        <crate::api::exercise::ScaleDirection>::sse_encode(self.direction, serializer);
+        <u32>::sse_encode(self.note_ms, serializer);
+        <u32>::sse_encode(self.gap_ms, serializer);
+        <u32>::sse_encode(self.repeats, serializer);
+        <crate::api::exercise::ScaleSound>::sse_encode(self.sound, serializer);
+    }
+}
+
+impl SseEncode for crate::api::exercise::ScaleSound {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::exercise::ScaleSound::Piano => 0,
+                crate::api::exercise::ScaleSound::Synth => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -7361,8 +7948,9 @@ impl SseEncode for crate::api::library::Situation {
             match self {
                 crate::api::library::Situation::Ready => 0,
                 crate::api::library::Situation::NoSplit => 1,
-                crate::api::library::Situation::NoAudio => 2,
-                crate::api::library::Situation::Broken => 3,
+                crate::api::library::Situation::Exercise => 2,
+                crate::api::library::Situation::NoAudio => 3,
+                crate::api::library::Situation::Broken => 4,
                 _ => {
                     unimplemented!("");
                 }
@@ -7408,6 +7996,7 @@ impl SseEncode for crate::api::stage::SongView {
         <Vec<f32>>::sse_encode(self.voice_wave, serializer);
         <bool>::sse_encode(self.show_original, serializer);
         <bool>::sse_encode(self.show_needle, serializer);
+        <bool>::sse_encode(self.exercise, serializer);
         <bool>::sse_encode(self.green_hits, serializer);
         <f64>::sse_encode(self.curve_gap, serializer);
         <bool>::sse_encode(self.monitor, serializer);

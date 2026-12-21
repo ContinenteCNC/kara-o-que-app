@@ -25,6 +25,7 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 - 🎙️ **Grave a sua voz** e ouça depois com o instrumental, com reverb, equalizador e compressor. Exporte em MP3 ou WAV.
 - 🎚️ **Mude o tom** (de -6 a +6 semitons) e o **andamento** (de 50% a 150%) da música, juntos ou separados, para treinar ou caber na sua voz.
 - 🔊 **Mesmo volume em todas as músicas** e **retorno da sua voz na caixa de som**, ao vivo.
+- 🎹 **Escalas de treino**: o programa gera escalas (maior, menores, pentatônicas, cromática e modos) em qualquer tom e oitava, tocadas num piano de cauda gravado, e elas entram na Biblioteca como músicas. Ficam só no histórico, fora do placar.
 - ✂️ **Músicas novas**: separa a voz do instrumental com o [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tudo pelo teclado ou pelo mouse**, em 10 idiomas: português, inglês, espanhol, francês, alemão, italiano, holandês, polonês, russo e ucraniano.
 
@@ -53,7 +54,7 @@ O programa lê músicas no formato do **UltraStar Deluxe**: uma pasta por músic
    - **Pronta**: tem a música, a voz separada e o instrumental.
    - **Sem voz separada**: dá para cantar, mas sem a curva da voz original e sem baixar o vocal.
    - **Sem áudio** ou **Erro no .txt**: falta o arquivo de áudio ou o `.txt` tem um erro (a mensagem diz a linha).
-3. `Ctrl+F` busca por título, artista ou um trecho da letra. Os filtros no alto mostram **Todas**, **Prontas**, **Duetos**, **Nunca cantadas** e **Com recorde**.
+3. `Ctrl+F` busca por título, artista ou um trecho da letra. Os filtros no alto mostram **Todas**, **Prontas**, **Duetos**, **Nunca cantadas**, **Com recorde** e **Escalas**.
 
 Não tem músicas ainda? Veja o passo 10.
 
@@ -184,6 +185,8 @@ Na primeira vez ele pede para baixar o **yt-dlp** e o **Deno** (68 MB, para ler 
 Em **Configurações > Músicas e separação > Modelo de separação** dá para trocar o modelo do UVR. O padrão é o MB-Roformer-Kim; outros modelos se instalam pelo próprio UVR. Com placa de vídeo NVIDIA, uma música de 4 minutos leva perto de um minuto e meio; só com o processador, bem mais.
 
 ![Configurações > Músicas e separação: pastas, UVR e conta do YouTube](docs/img/tutorial/12-configuracoes-musicas.png)
+
+**Escalas de treino**: em **Biblioteca > Criar escala** (`Ctrl+E`), escolha a escala (maior, menor natural, harmônica ou melódica, pentatônica maior ou menor, cromática, ou os modos dórico, frígio, lídio, mixolídio e lócrio), o tom, a oitava, a extensão (1 ou 2 oitavas), o sentido (sobe, desce, ou sobe e desce), a duração de cada nota, o espaço entre as notas e as repetições e o som: **Piano** (o [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3), de Alexander Holm, CC-BY 3.0, afinado pelo programa no temperamento igual) ou **Sintetizado**. A tela mostra as notas e a duração total. **C** cria: o programa grava o `.txt` do UltraStar e o áudio em `Escalas de treino`, dentro da sua pasta de músicas, e abre a escala para cantar. Uma escala com as mesmas notas e tempos não é criada de novo: abre a que já existe. A nota de uma escala fica só no histórico, fora do placar local e do online.
 
 ### 11. Configurações, uma por uma
 

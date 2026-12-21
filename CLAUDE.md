@@ -245,3 +245,21 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   `*_original_only.sql` marca `hidden` nas notas com tom e uma restrição recusa novas. O resumo continua `v:1`, sem
   andamento (nunca é enviado fora do original).
 
+
+## Escalas de treino (0.13.0, pedido do dono 2026-12-21)
+- `koq_core::scale` (escalas, tempos, `.txt`), `koq_media::instrument` (`Instrument`; por enquanto só `SynthPiano`),
+  `koq_media::exercise::create` (pasta, FLAC mono 48 kHz, não repete um exercício com o mesmo hash), API em
+  `koq-api/src/api/exercise.rs`, tela `app/lib/screens/scale.dart`. `koq scale PASTA` faz o mesmo pela linha de comando.
+- `#BPM:600` (beat de 25 ms), `#GAP:2000`, `#KOQ-EXERCISE:scale` marca o exercício: `Session.ranked` sai falso ao salvar
+  e o resultado não entra no placar (`Outcome.exercise`, `SongView.exercise`, `Situation::Exercise`).
+- Medido: o áudio sintetizado como "voz" contra o próprio `.txt` dá 9429 (`koq score --delay 0 --latency 0`).
+- 0.13.1: `SampledPiano` (padrão) = Salamander Grand V3 (CC-BY 3.0), 29 notas de C1 a C8 em `crates/koq-media/piano`
+  (2,1 MB, embutidas com `include_bytes!`; exceção no `.gitignore`), feitas por `examples/piano_samples.rs`. Afinação
+  medida pelo pico da fundamental (-26 a +60 cents, afinação esticada) em `src/piano_table.rs`, corrigida ao tocar.
+  `#KOQ-EXERCISE:` guarda o som (`piano`/`synth`); o mesmo hash com outro som é outro exercício.
+- 0.13.2: volume igual entre notas: ganho por gravação (RMS dos primeiros 300 ms igual à mediana, limite ±8 dB) na
+  tabela. Medido na escala de dó3: 15 notas a 0,2 dB (antes, até 8 dB; fá#3 e lá3 eram as baixas).
+- Detector (YIN, 70-1100 Hz) não ouve abaixo de ~D2: escala na oitava 2 com piano deu 8016 contra o próprio `.txt`;
+  oitavas 3 e 4 deram 9397 e 9587.
+- Textos novos só em pt e en durante os testes; os 10 idiomas antes de juntar na main (combinado com o dono). Nomes
+  das notas por idioma em `scaleNoteNames` (12, separados por vírgula): entram no título e no nome da pasta.

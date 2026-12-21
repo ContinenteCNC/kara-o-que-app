@@ -1898,4 +1898,170 @@ class TextsEs extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Cierra el navegador e inténtalo de nuevo. Chrome y Edge en Windows suelen bloquearlo: usa Firefox o un archivo de cookies en $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Crear escala';
+
+  @override
+  String get keyCreateScale => 'crear escala';
+
+  @override
+  String get scaleScreen => 'Escala de práctica';
+
+  @override
+  String get scaleIntro =>
+      'El programa toca la escala con un piano y la añade a la Biblioteca como una canción. Las escalas de práctica quedan solo en el historial, fuera del marcador.';
+
+  @override
+  String get scaleKind => 'Escala';
+
+  @override
+  String get scaleMajor => 'Mayor';
+
+  @override
+  String get scaleNaturalMinor => 'Menor natural';
+
+  @override
+  String get scaleHarmonicMinor => 'Menor armónica';
+
+  @override
+  String get scaleMelodicMinor => 'Menor melódica';
+
+  @override
+  String get scaleMelodicHint =>
+      'Sube con la 6.ª y la 7.ª mayores y baja como la menor natural';
+
+  @override
+  String get scaleMajorPentatonic => 'Pentatónica mayor';
+
+  @override
+  String get scaleMinorPentatonic => 'Pentatónica menor';
+
+  @override
+  String get scaleChromatic => 'Cromática';
+
+  @override
+  String get scaleDorian => 'Modo dórico';
+
+  @override
+  String get scalePhrygian => 'Modo frigio';
+
+  @override
+  String get scaleLydian => 'Modo lidio';
+
+  @override
+  String get scaleMixolydian => 'Modo mixolidio';
+
+  @override
+  String get scaleLocrian => 'Modo locrio';
+
+  @override
+  String get scaleTonic => 'Tónica';
+
+  @override
+  String get scaleTonicHint => 'La nota donde la escala empieza y termina';
+
+  @override
+  String get scaleOctave => 'Octava';
+
+  @override
+  String get scaleOctaveHint =>
+      '4 es la octava del do central. Las voces graves suelen ir bien en 2 y 3; las agudas en 3 y 4';
+
+  @override
+  String get scaleSpan => 'Extensión';
+
+  @override
+  String get scaleSpanOne => '1 octava';
+
+  @override
+  String get scaleSpanTwo => '2 octavas';
+
+  @override
+  String get scaleDirection => 'Sentido';
+
+  @override
+  String get scaleUp => 'Sube';
+
+  @override
+  String get scaleDown => 'Baja';
+
+  @override
+  String get scaleUpDown => 'Sube y baja';
+
+  @override
+  String get scaleNoteLength => 'Duración de cada nota';
+
+  @override
+  String get scaleGap => 'Espacio entre notas';
+
+  @override
+  String get scaleGapHint =>
+      'Silencio para respirar o prepararse para la siguiente nota';
+
+  @override
+  String get scaleRepeats => 'Repeticiones';
+
+  @override
+  String get scaleRepeatsHint =>
+      'Entre una repetición y otra hay una pausa de 1,5 s';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String get scaleNotes => 'Notas';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Duración total: $time';
+  }
+
+  @override
+  String get scaleCreate => 'Crear y abrir';
+
+  @override
+  String get scaleCreating => 'Creando la escala...';
+
+  @override
+  String get scaleCreated => 'Escala añadida a la Biblioteca';
+
+  @override
+  String get scaleExisted => 'Esta escala ya existía: abriéndola';
+
+  @override
+  String get scaleFolder => 'Escalas de práctica';
+
+  @override
+  String get scaleNoteNames => 'Do,Do#,Re,Re#,Mi,Fa,Fa#,Sol,Sol#,La,La#,Si';
+
+  @override
+  String get stateExercise => 'Escala de práctica';
+
+  @override
+  String get filterExercises => 'Escalas';
+
+  @override
+  String get exerciseOffBoard =>
+      'Escala de práctica: queda solo en el historial, fuera del marcador';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Escala $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Sonido';
+
+  @override
+  String get scaleSoundPiano => 'Piano';
+
+  @override
+  String get scaleSoundSynth => 'Sintetizado';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Piano de cola grabado (Salamander Grand Piano, de Alexander Holm, licencia CC-BY 3.0)';
 }

@@ -1908,4 +1908,171 @@ class TextsNl extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Sluit de browser en probeer het opnieuw. Chrome en Edge blokkeren dit op Windows meestal: gebruik Firefox of een cookiebestand in $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Toonladder maken';
+
+  @override
+  String get keyCreateScale => 'toonladder maken';
+
+  @override
+  String get scaleScreen => 'Oefentoonladder';
+
+  @override
+  String get scaleIntro =>
+      'Het programma speelt de toonladder op een piano en zet hem in de Bibliotheek als een nummer. Oefentoonladders blijven alleen in de geschiedenis, buiten het scorebord.';
+
+  @override
+  String get scaleKind => 'Toonladder';
+
+  @override
+  String get scaleMajor => 'Majeur';
+
+  @override
+  String get scaleNaturalMinor => 'Natuurlijk mineur';
+
+  @override
+  String get scaleHarmonicMinor => 'Harmonisch mineur';
+
+  @override
+  String get scaleMelodicMinor => 'Melodisch mineur';
+
+  @override
+  String get scaleMelodicHint =>
+      'Gaat omhoog met grote sext en septiem en omlaag als natuurlijk mineur';
+
+  @override
+  String get scaleMajorPentatonic => 'Majeur-pentatonisch';
+
+  @override
+  String get scaleMinorPentatonic => 'Mineur-pentatonisch';
+
+  @override
+  String get scaleChromatic => 'Chromatisch';
+
+  @override
+  String get scaleDorian => 'Dorisch';
+
+  @override
+  String get scalePhrygian => 'Frygisch';
+
+  @override
+  String get scaleLydian => 'Lydisch';
+
+  @override
+  String get scaleMixolydian => 'Mixolydisch';
+
+  @override
+  String get scaleLocrian => 'Locrisch';
+
+  @override
+  String get scaleTonic => 'Grondtoon';
+
+  @override
+  String get scaleTonicHint =>
+      'De noot waarmee de toonladder begint en eindigt';
+
+  @override
+  String get scaleOctave => 'Octaaf';
+
+  @override
+  String get scaleOctaveHint =>
+      '4 is het octaaf van de middelste C. Lage stemmen zitten meestal goed in 2 en 3; hoge in 3 en 4';
+
+  @override
+  String get scaleSpan => 'Omvang';
+
+  @override
+  String get scaleSpanOne => '1 octaaf';
+
+  @override
+  String get scaleSpanTwo => '2 octaven';
+
+  @override
+  String get scaleDirection => 'Richting';
+
+  @override
+  String get scaleUp => 'Omhoog';
+
+  @override
+  String get scaleDown => 'Omlaag';
+
+  @override
+  String get scaleUpDown => 'Omhoog en omlaag';
+
+  @override
+  String get scaleNoteLength => 'Duur van elke noot';
+
+  @override
+  String get scaleGap => 'Ruimte tussen noten';
+
+  @override
+  String get scaleGapHint =>
+      'Stilte om te ademen of je voor te bereiden op de volgende noot';
+
+  @override
+  String get scaleRepeats => 'Herhalingen';
+
+  @override
+  String get scaleRepeatsHint =>
+      'Tussen twee herhalingen zit een pauze van 1,5 s';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String get scaleNotes => 'Noten';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Totale duur: $time';
+  }
+
+  @override
+  String get scaleCreate => 'Maken en openen';
+
+  @override
+  String get scaleCreating => 'Toonladder maken...';
+
+  @override
+  String get scaleCreated => 'Toonladder toegevoegd aan de Bibliotheek';
+
+  @override
+  String get scaleExisted => 'Deze toonladder bestond al: wordt geopend';
+
+  @override
+  String get scaleFolder => 'Oefentoonladders';
+
+  @override
+  String get scaleNoteNames => 'C,C#,D,D#,E,F,F#,G,G#,A,A#,B';
+
+  @override
+  String get stateExercise => 'Oefentoonladder';
+
+  @override
+  String get filterExercises => 'Toonladders';
+
+  @override
+  String get exerciseOffBoard =>
+      'Oefentoonladder: alleen in de geschiedenis, buiten het scorebord';
+
+  @override
+  String scaleTitle(String note, String scale) {
+    return 'Toonladder $note $scale';
+  }
+
+  @override
+  String get scaleSound => 'Klank';
+
+  @override
+  String get scaleSoundPiano => 'Piano';
+
+  @override
+  String get scaleSoundSynth => 'Synthetisch';
+
+  @override
+  String get scaleSoundPianoHint =>
+      'Opgenomen vleugel (Salamander Grand Piano van Alexander Holm, licentie CC-BY 3.0)';
 }

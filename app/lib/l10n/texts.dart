@@ -3395,6 +3395,312 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Feche o navegador e tente de novo. Chrome e Edge no Windows costumam bloquear: use o Firefox ou um arquivo de cookies em {where}. ({detail})'**
   String errCookiesDo(String where, String detail);
+
+  /// No description provided for @createScale.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar escala'**
+  String get createScale;
+
+  /// No description provided for @keyCreateScale.
+  ///
+  /// In pt, this message translates to:
+  /// **'criar escala'**
+  String get keyCreateScale;
+
+  /// No description provided for @scaleScreen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala de treino'**
+  String get scaleScreen;
+
+  /// No description provided for @scaleIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.'**
+  String get scaleIntro;
+
+  /// No description provided for @scaleKind.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala'**
+  String get scaleKind;
+
+  /// No description provided for @scaleMajor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Maior'**
+  String get scaleMajor;
+
+  /// No description provided for @scaleNaturalMinor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menor natural'**
+  String get scaleNaturalMinor;
+
+  /// No description provided for @scaleHarmonicMinor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menor harmônica'**
+  String get scaleHarmonicMinor;
+
+  /// No description provided for @scaleMelodicMinor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menor melódica'**
+  String get scaleMelodicMinor;
+
+  /// No description provided for @scaleMelodicHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobe com a 6ª e a 7ª maiores e desce como a menor natural'**
+  String get scaleMelodicHint;
+
+  /// No description provided for @scaleMajorPentatonic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pentatônica maior'**
+  String get scaleMajorPentatonic;
+
+  /// No description provided for @scaleMinorPentatonic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pentatônica menor'**
+  String get scaleMinorPentatonic;
+
+  /// No description provided for @scaleChromatic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cromática'**
+  String get scaleChromatic;
+
+  /// No description provided for @scaleDorian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo dórico'**
+  String get scaleDorian;
+
+  /// No description provided for @scalePhrygian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo frígio'**
+  String get scalePhrygian;
+
+  /// No description provided for @scaleLydian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo lídio'**
+  String get scaleLydian;
+
+  /// No description provided for @scaleMixolydian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo mixolídio'**
+  String get scaleMixolydian;
+
+  /// No description provided for @scaleLocrian.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo lócrio'**
+  String get scaleLocrian;
+
+  /// No description provided for @scaleTonic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tom'**
+  String get scaleTonic;
+
+  /// No description provided for @scaleTonicHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A nota em que a escala começa e termina'**
+  String get scaleTonicHint;
+
+  /// No description provided for @scaleOctave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Oitava'**
+  String get scaleOctave;
+
+  /// No description provided for @scaleOctaveHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A 4 é a do dó central do piano. Vozes graves costumam ir bem na 2 e na 3; agudas, na 3 e na 4'**
+  String get scaleOctaveHint;
+
+  /// No description provided for @scaleSpan.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extensão'**
+  String get scaleSpan;
+
+  /// No description provided for @scaleSpanOne.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 oitava'**
+  String get scaleSpanOne;
+
+  /// No description provided for @scaleSpanTwo.
+  ///
+  /// In pt, this message translates to:
+  /// **'2 oitavas'**
+  String get scaleSpanTwo;
+
+  /// No description provided for @scaleDirection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sentido'**
+  String get scaleDirection;
+
+  /// No description provided for @scaleUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobe'**
+  String get scaleUp;
+
+  /// No description provided for @scaleDown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desce'**
+  String get scaleDown;
+
+  /// No description provided for @scaleUpDown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobe e desce'**
+  String get scaleUpDown;
+
+  /// No description provided for @scaleNoteLength.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duração de cada nota'**
+  String get scaleNoteLength;
+
+  /// No description provided for @scaleGap.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço entre as notas'**
+  String get scaleGap;
+
+  /// No description provided for @scaleGapHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Silêncio para respirar ou se preparar para a próxima nota'**
+  String get scaleGapHint;
+
+  /// No description provided for @scaleRepeats.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetições'**
+  String get scaleRepeats;
+
+  /// No description provided for @scaleRepeatsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre uma repetição e outra há uma pausa de 1,5 s'**
+  String get scaleRepeatsHint;
+
+  /// No description provided for @scaleSeconds.
+  ///
+  /// In pt, this message translates to:
+  /// **'{s} s'**
+  String scaleSeconds(String s);
+
+  /// No description provided for @scaleNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas'**
+  String get scaleNotes;
+
+  /// No description provided for @scaleTotal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duração total: {time}'**
+  String scaleTotal(String time);
+
+  /// No description provided for @scaleCreate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar e abrir'**
+  String get scaleCreate;
+
+  /// No description provided for @scaleCreating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criando a escala...'**
+  String get scaleCreating;
+
+  /// No description provided for @scaleCreated.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala criada na Biblioteca'**
+  String get scaleCreated;
+
+  /// No description provided for @scaleExisted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Essa escala já existia: é ela que vai abrir'**
+  String get scaleExisted;
+
+  /// No description provided for @scaleFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escalas de treino'**
+  String get scaleFolder;
+
+  /// No description provided for @scaleNoteNames.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dó,Dó#,Ré,Ré#,Mi,Fá,Fá#,Sol,Sol#,Lá,Lá#,Si'**
+  String get scaleNoteNames;
+
+  /// No description provided for @stateExercise.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala de treino'**
+  String get stateExercise;
+
+  /// No description provided for @filterExercises.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escalas'**
+  String get filterExercises;
+
+  /// No description provided for @exerciseOffBoard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala de treino: fica só no histórico, fora do placar'**
+  String get exerciseOffBoard;
+
+  /// No description provided for @scaleTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala {note} {scale}'**
+  String scaleTitle(String note, String scale);
+
+  /// No description provided for @scaleSound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Som'**
+  String get scaleSound;
+
+  /// No description provided for @scaleSoundPiano.
+  ///
+  /// In pt, this message translates to:
+  /// **'Piano'**
+  String get scaleSoundPiano;
+
+  /// No description provided for @scaleSoundSynth.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sintetizado'**
+  String get scaleSoundSynth;
+
+  /// No description provided for @scaleSoundPianoHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)'**
+  String get scaleSoundPianoHint;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

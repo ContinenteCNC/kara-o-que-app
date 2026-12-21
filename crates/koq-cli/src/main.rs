@@ -35,6 +35,10 @@ const USAGE: &str = "uso: koq COMANDO [opções]
          [--dir PASTA] [--wav ARQ]
                                  toca a música e grava o microfone
   resave JSON --dir PASTA        abre uma gravação e salva outra igual
+  scale PASTA [--scale maior|menor|harmonica|melodica|penta|penta-menor|cromatica|dorico|frigio|lidio|
+        mixolidio|locrio] [--tonic 0..11] [--octave N] [--octaves 1|2] [--direction sobe|desce|ambos]
+        [--note-ms N] [--gap-ms N] [--repeats N] [--sound piano|sintetizado]
+                                 escala de treino (.txt e .flac) numa pasta
 dados: --data PASTA (padrão: %APPDATA%\\Kara-o-que)
 dispositivos: --in NOME  --out NOME (parte do nome)  --buffer AMOSTRAS (saída)
               --loopback = ouve a própria saída em vez do microfone";
@@ -108,6 +112,17 @@ fn run() -> Result<(), String> {
             "data",
         ])?),
         "resave" => data::resave(&args(&["dir"])?),
+        "scale" => analyze::scale(&args(&[
+            "scale",
+            "tonic",
+            "octave",
+            "octaves",
+            "direction",
+            "note-ms",
+            "gap-ms",
+            "repeats",
+            "sound",
+        ])?),
         _ => Err(USAGE.into()),
     }
 }

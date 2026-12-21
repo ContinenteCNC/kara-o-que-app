@@ -474,6 +474,7 @@ impl Running {
             voice_wave: timed.waves[1].clone(),
             show_original: o.show_original,
             show_needle: o.show_needle,
+            exercise: koq_core::scale::is_exercise(&o.song),
             green_hits: Toggle::GreenHits.read(&d.config),
             curve_gap: curve_gap(&d.config),
             monitor,
@@ -574,14 +575,19 @@ impl Running {
             )
         };
         let original = o.tone.load(Relaxed) == 0 && o.speed.load(Relaxed) == tone::NORMAL;
+        let exercise = koq_core::scale::is_exercise(&o.song);
         let speed = o.speed.load(Relaxed);
         let v = lock(&o.view);
         let (score, golden) = (v.live.scorer.score(), v.live.scorer.golden());
         let completed = o.completed(&v);
         let points = i64::from(score.points);
         // Em outro tom ou andamento a nota fica só no histórico (decisão do dono, 0.12.1).
-        let counts =
-            completed && v.seeks == 0 && original && previous_best.is_none_or(|b| points > b);
+        // Escala de treino também: só histórico.
+        let counts = completed
+            && v.seeks == 0
+            && original
+            && !exercise
+            && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
             places.retain(|p| p.user_name != user_name);
@@ -631,6 +637,7 @@ impl Running {
             seconds: o.timed().seconds,
             speed,
             changed: !original,
+            exercise,
             recorded: v.recording,
             previous_best,
             places: places.collect(),
@@ -1214,7 +1221,8 @@ impl Thread {
             coverage: Some(round(score.coverage)),
             calc: CALC,
             completed,
-            ranked,
+            // Escala de treino: só no histórico, nunca no placar.
+            ranked: ranked && !koq_core::scale::is_exercise(&o.song),
             seeks: i64::from(jumps),
             transpose: i64::from(tone),
             speed: (speed != tone::NORMAL).then_some(i64::from(speed)),

@@ -25,6 +25,7 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 - 🎙️ **Nimm deine Stimme auf** und hör sie später mit dem Instrumental, mit Hall, Equalizer und Kompressor. Export als MP3 oder WAV.
 - 🎚️ **Tonart** (-6 bis +6 Halbtöne) und **Tempo** (50 % bis 150 %) des Liedes ändern, zusammen oder einzeln, zum Üben oder passend zu deiner Stimme.
 - 🔊 **Gleiche Lautstärke für alle Songs** und **deine Stimme live über die Lautsprecher**.
+- 🎹 **Übungstonleitern**: Das Programm erzeugt Tonleitern (Dur, Moll, Pentatonik, chromatisch und Kirchentonarten) in jeder Tonart und Oktave, gespielt auf einem aufgenommenen Flügel, und legt sie als Lieder in die Bibliothek. Sie bleiben nur im Verlauf, außerhalb der Wertung.
 - ✂️ **Neue Songs**: trennt Gesang und Instrumental mit [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Alles mit Tastatur oder Maus**, in 10 Sprachen: Portugiesisch, Englisch, Spanisch, Französisch, Deutsch, Italienisch, Niederländisch, Polnisch, Russisch und Ukrainisch.
 
@@ -53,7 +54,7 @@ Das Programm liest Lieder im Format von **UltraStar Deluxe**: ein Ordner pro Lie
    - **Bereit**: Lied, getrennte Stimme und Instrumental sind da.
    - **Ohne getrennte Stimme**: singbar, aber ohne Kurve der Originalstimme und ohne die Stimme leiser zu stellen.
    - **Ohne Ton** oder **Fehler in der .txt**: die Audiodatei fehlt oder die `.txt` hat einen Fehler (die Meldung nennt die Zeile).
-3. `Strg+F` sucht nach Titel, Interpret oder einem Stück Liedtext. Die Filter oben zeigen **Alle**, **Bereit**, **Duette**, **Nie gesungen** und **Mit Rekord**.
+3. `Strg+F` sucht nach Titel, Interpret oder einem Stück Liedtext. Die Filter oben zeigen **Alle**, **Bereit**, **Duette**, **Nie gesungen**, **Mit Rekord** und **Tonleitern**.
 
 Noch keine Lieder? Siehe Schritt 10.
 
@@ -184,6 +185,8 @@ Beim ersten Mal fragt es, ob es **yt-dlp** und **Deno** (68 MB, um YouTube zu le
 Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UVR-Modell wechseln. Standard ist MB-Roformer-Kim; andere Modelle installierst du über UVR selbst. Mit einer NVIDIA-Grafikkarte braucht ein 4-Minuten-Lied etwa anderthalb Minuten; nur mit dem Prozessor viel länger.
 
 ![Einstellungen > Lieder und Trennung: Ordner, UVR und YouTube-Konto](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Übungstonleitern**: Unter **Bibliothek > Tonleiter erstellen** (`Strg+E`) wählst du die Tonleiter (Dur, natürliches, harmonisches oder melodisches Moll, Dur- oder Moll-Pentatonik, chromatisch oder die Modi Dorisch, Phrygisch, Lydisch, Mixolydisch und Lokrisch), den Grundton, die Oktave, den Umfang (1 oder 2 Oktaven), die Richtung (auf, ab oder auf und ab), die Dauer jedes Tons, den Abstand zwischen den Tönen, die Wiederholungen und den Klang: **Klavier** (das [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) von Alexander Holm, CC-BY 3.0, vom Programm gleichstufig gestimmt) oder **Synthetisch**. Der Bildschirm zeigt die Töne und die Gesamtdauer. **C** erstellt sie: Das Programm schreibt die UltraStar-`.txt` und das Audio nach `Übungstonleitern` in deinem Liederordner und öffnet die Tonleiter zum Singen. Eine Tonleiter mit denselben Tönen und Zeiten wird nicht noch einmal erstellt: Die vorhandene öffnet sich. Punkte auf Tonleitern bleiben nur im Verlauf, außerhalb der lokalen und der Online-Rangliste.
 
 ### 11. Die Einstellungen im Einzelnen
 

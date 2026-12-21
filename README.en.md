@@ -25,6 +25,7 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 - 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV.
 - 🎚️ **Change the key** (-6 to +6 semitones) and the **tempo** (50% to 150%) of the song, together or separately, to practice or fit your voice.
 - 🔊 **Same loudness for every song** and **live monitoring of your voice** through the speakers.
+- 🎹 **Practice scales**: the program generates scales (major, minors, pentatonics, chromatic and modes) in any key and octave, played on a recorded grand piano, and adds them to the Library as songs. They stay in the history only, off the ranking.
 - ✂️ **New songs**: splits the voice from the instrumental with [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Everything by keyboard or mouse**, in 10 languages: Portuguese, English, Spanish, French, German, Italian, Dutch, Polish, Russian and Ukrainian.
 
@@ -53,7 +54,7 @@ The program reads songs in the **UltraStar Deluxe** format: one folder per song,
    - **Ready**: it has the song, the separate vocals and the instrumental.
    - **No separate vocals**: you can sing it, but without the original voice curve and without turning the vocals down.
    - **No audio** or **Error in the .txt**: the audio file is missing or the `.txt` has an error (the message gives the line).
-3. `Ctrl+F` searches by title, artist or a piece of the lyrics. The filters at the top show **All**, **Ready**, **Duets**, **Never sung** and **With a record**.
+3. `Ctrl+F` searches by title, artist or a piece of the lyrics. The filters at the top show **All**, **Ready**, **Duets**, **Never sung**, **With a record** and **Scales**.
 
 No songs yet? See step 10.
 
@@ -184,6 +185,8 @@ The first time, it asks to download **yt-dlp** and **Deno** (68 MB, to read YouT
 In **Settings > Songs and separation > Separation model** you can change the UVR model. The default is MB-Roformer-Kim; other models are installed through UVR itself. With an NVIDIA graphics card, a 4-minute song takes about a minute and a half; with the processor alone, much longer.
 
 ![Settings > Songs and separation: folders, UVR and YouTube account](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Practice scales**: in **Library > Create scale** (`Ctrl+E`), choose the scale (major, natural, harmonic or melodic minor, major or minor pentatonic, chromatic, or the Dorian, Phrygian, Lydian, Mixolydian and Locrian modes), the key, the octave, the range (1 or 2 octaves), the direction (up, down, or up and down), the length of each note, the gap between notes, the repetitions and the sound: **Piano** (the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC-BY 3.0, tuned by the program to equal temperament) or **Synthesized**. The screen shows the notes and the total length. **C** creates it: the program writes the UltraStar `.txt` and the audio to `Practice scales` inside your songs folder and opens the scale to sing. A scale with the same notes and timing is not created again: the existing one opens. Scores on a scale stay in the history only, off the local and online rankings.
 
 ### 11. Settings, one by one
 

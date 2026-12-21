@@ -1,5 +1,55 @@
 # Histórico
 
+## 0.13.3 (2026-12-21)
+
+- Escalas de treino nos 10 idiomas: a tela, os nomes das escalas e das notas (Dó Ré Mi em espanhol, francês, italiano,
+  russo e ucraniano; C D E nas outras, com H no alemão e no polonês), a pasta e o título de cada escala saem no idioma
+  do programa. Os READMEs nos 10 idiomas explicam as escalas e o filtro novo "Escalas" da Biblioteca.
+- Teste novo: a tela de escala cabe na janela em todos os idiomas, passando pelos nomes de escala mais compridos.
+
+## 0.13.2 (2026-12-21)
+
+- **Piano das escalas com o mesmo volume em todas as notas**: as gravações do Salamander variam até 8 dB entre
+  vizinhas (fá#3 e lá3 saíam 6 a 8 dB abaixo do dó4, então fá, sol e lá da escala de dó3 soavam bem mais baixos).
+  Agora o volume do começo de cada nota (RMS dos primeiros 300 ms) é medido e igualado ao da mediana, com no máximo
+  8 dB de correção (só os agudos extremos, acima de ré#7, ficam um pouco abaixo). O decaimento natural continua. Na
+  escala de dó3, as 15 notas ficaram a 0,2 dB umas das outras (antes, 8 dB).
+
+## 0.13.1 (2026-12-21)
+
+- **Escalas com piano gravado**: o som padrão das escalas passa a ser um piano de cauda de verdade, o Salamander Grand
+  Piano V3 de Alexander Holm (Yamaha C5, licença CC-BY 3.0; crédito em THIRD_PARTY.md e no instalador). São 29 notas
+  gravadas, de 3 em 3 semitons, de C1 a C8, em mono e cortadas em 5 s (2,1 MB no programa). Cada nota toca a gravação
+  mais próxima, reamostrada até 1,5 semitom. A afinação de cada gravação foi medida (o piano tem a afinação esticada
+  dos pianos de verdade: até -26 cents nos graves e +60 nos agudos extremos) e o programa corrige para o temperamento
+  igual, com o lá em 440 Hz. Na tela, a linha nova "Som" escolhe entre "Piano" e "Sintetizado".
+- A mesma escala com outro som é outra escala: a marca no `.txt` passa a ser `#KOQ-EXERCISE:piano` ou `synth`.
+- O título (e o nome da pasta) começa com "Escala" para as escalas ficarem juntas na lista:
+  "Escala Dó3 Maior - Sobe e desce - 0,8s".
+- `koq scale ... --sound piano|sintetizado`. As amostras são refeitas com
+  `cargo run --release -p koq-media --example piano_samples -- PASTA_DO_SALAMANDER`.
+
+## 0.13.0 (2026-12-21)
+
+- **Escalas de treino**: Biblioteca > "Criar escala" (`Ctrl+E`). Escolhe a escala (maior, menor natural, harmônica e
+  melódica, pentatônicas maior e menor, cromática, modos dórico, frígio, lídio, mixolídio e lócrio), o tom, a oitava (1 a
+  6), a extensão (1 ou 2 oitavas), o sentido (sobe, desce, sobe e desce), a duração de cada nota (0,1 a 4 s), o espaço
+  entre as notas (0 a 2 s) e as repetições (1 a 20). A tela mostra as notas e a duração total e lembra os últimos
+  ajustes. **C** cria e abre.
+- O programa grava o `.txt` do UltraStar (letra = nomes das notas, `#BPM:600`, 2 s antes da primeira nota, pausa de
+  1,5 s entre repetições, uma frase por subida ou descida) e o áudio em FLAC, em `<pasta de músicas>/Escalas de
+  treino/<título>/`. O `.txt` abre em outros programas do UltraStar.
+- Áudio: um timbre sintetizado parecido com piano (parciais levemente esticados, duas cordas, martelo e abafador), sem
+  arquivos de amostra. O detector do programa ouve as notas na altura certa (teste). Um piano de amostras gravadas pode
+  entrar depois como outro instrumento (`koq_media::instrument::Instrument`).
+- Uma escala com as mesmas notas e tempos (o mesmo hash) não é criada de novo: abre a que já existe ("Essa escala já
+  existia"). Outra com o mesmo título ganha " (2)".
+- **Escalas ficam fora do placar**: a marca `#KOQ-EXERCISE` no `.txt` faz a sessão ser salva fora do placar (local e
+  online), como no tom ou andamento mudados. A Biblioteca mostra "Escala de treino" e tem o filtro "Escalas"; o
+  resultado e a tela "Antes de cantar" avisam.
+- `koq scale PASTA [...]` cria uma escala pela linha de comando.
+- Textos novos em português e inglês (os outros 8 idiomas vieram na 0.13.3).
+
 ## 0.12.1 (2026-12-21)
 
 - **Placar só no original** (decisão do dono): nota cantada em outro tom OU em outro andamento fica só no histórico,

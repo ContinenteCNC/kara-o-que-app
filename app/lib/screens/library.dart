@@ -7,13 +7,15 @@ import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'add_songs.dart';
+import 'scale.dart';
 
 enum _Filter {
   all,
   ready,
   duets,
   neverSung,
-  withRecord;
+  withRecord,
+  exercises;
 
   String get label => switch (this) {
     all => tr.filterAll,
@@ -21,6 +23,7 @@ enum _Filter {
     duets => tr.filterDuets,
     neverSung => tr.filterNever,
     withRecord => tr.filterRecord,
+    exercises => tr.filterExercises,
   };
 
   bool accepts(SongCard s) => switch (this) {
@@ -29,12 +32,15 @@ enum _Filter {
     duets => s.duet,
     neverSung => !s.sung,
     withRecord => s.record != null,
+    exercises => s.situation == Situation.exercise,
   };
 }
 
 extension on SongCard {
   bool get canSing =>
-      situation == Situation.ready || situation == Situation.noSplit;
+      situation == Situation.ready ||
+      situation == Situation.noSplit ||
+      situation == Situation.exercise;
 }
 
 class LibraryScreen extends StatefulWidget {
@@ -69,6 +75,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   /// Na tela de adicionar músicas.
   bool _adding = false;
+
+  /// No gerador de escalas.
+  bool _scale = false;
+
+  /// Escala recém-criada: abre sozinha quando a lista voltar.
+  String? _openWhenLoaded;
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
   final _scroll = ScrollController();
@@ -98,6 +110,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
         _selected = last < 0 ? 0 : last;
       });
       WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
+      final created = _openWhenLoaded;
+      _openWhenLoaded = null;
+      if (created != null) {
+        final at = _shown.indexWhere((s) => s.txt == created);
+        if (at >= 0) _open(at);
+      }
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -162,6 +180,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   void _add() => setState(() => _adding = true);
 
+  void _createScale() => setState(() => _scale = true);
+
   @override
   Widget build(BuildContext context) {
     if (_adding) {
@@ -173,6 +193,24 @@ class _LibraryScreenState extends State<LibraryScreen> {
           });
           _load();
         },
+      );
+    }
+    if (_scale) {
+      void back({String? txt}) {
+        setState(() {
+          _scale = false;
+          _data = null;
+          // Todas as músicas, para a escala nova aparecer mesmo com filtro ou busca.
+          _filter = _Filter.all;
+          _search.clear();
+          if (txt != null) _lastTxt = _openWhenLoaded = txt;
+        });
+        _load();
+      }
+
+      return ScaleScreen(
+        onBack: () => setState(() => _scale = false),
+        onDone: (txt) => back(txt: txt),
       );
     }
     if (_error != null) {
@@ -197,6 +235,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
         const SingleActivator(LogicalKeyboardKey.keyF, control: true):
             _searchFocus.requestFocus,
         const SingleActivator(LogicalKeyboardKey.keyN, control: true): _add,
+        const SingleActivator(LogicalKeyboardKey.keyE, control: true):
+            _createScale,
       },
       child: StagePage(
         keys: [
@@ -204,6 +244,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ('Enter', tr.keyOpen),
           ('Ctrl+F', tr.keySearch),
           ('Ctrl+N', tr.keyAddSongs),
+          ('Ctrl+E', tr.keyCreateScale),
           ('Esc', tr.keyBack),
         ],
         child: Column(
@@ -218,6 +259,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     style: sora(36, FontWeight.w800),
                   ),
                 ),
+                StageButton(
+                  tr.createScale,
+                  icon: Icons.piano_rounded,
+                  onPressed: _createScale,
+                ),
+                const SizedBox(width: 12),
                 StageButton(
                   tr.addSongs,
                   icon: Icons.add_rounded,
@@ -325,6 +372,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final (label, color) = switch (s.situation) {
       Situation.ready => (tr.stateReady, Palco.good),
       Situation.noSplit => (tr.stateNoSplit, Palco.amber),
+      Situation.exercise => (tr.stateExercise, Palco.secondary),
       Situation.noAudio => (tr.stateNoAudio, Palco.bad),
       Situation.broken => (tr.stateBroken, Palco.bad),
     };
