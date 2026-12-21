@@ -20,7 +20,7 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 
 - 🎶 **Plays your UltraStar songs** (`.txt` + audio) as they are, in subfolders.
 - 〰️ **Continuous pitch curve**, with a tuning needle and "hits in green" to see right away what scored.
-- 🏆 **Score from 0 to 10,000**, golden notes, per-song scoreboard and each singer's history.
+- 🏆 **Score from 0 to 10,000**, golden notes, per-song scoreboard and each user's history.
 - 🌍 **Optional online ranking**: create an account and send the scores you choose to the internet scoreboard. Several people can each be signed in to their own account on the same PC, and the program shows everyone's scoreboard. Only your username shows there. Without an account, everything works offline. [Privacy](PRIVACY.md#english).
 - 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV.
 - 🎚️ **Change the key** of the song (-6 to +6 semitones) to fit your voice.
