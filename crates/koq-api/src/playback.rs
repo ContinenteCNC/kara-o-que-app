@@ -60,9 +60,11 @@ struct Chosen {
 
 pub struct Session {
     recording: Recording,
-    /// Já no tom em que foi cantada.
+    /// Já no tom e no andamento em que foi cantada.
     song: Song,
     tone: i32,
+    /// % do andamento original.
+    speed: u32,
     singer: Option<i64>,
     song_gain: i32,
     tracks: Tracks,
@@ -105,7 +107,11 @@ impl Session {
         let vocal = m.vocals_original.as_ref().map(|v| &*v.path);
         let vocal = vocal.filter(|p| p.is_file());
         let tone = m.transpose.unwrap_or(0);
+        let speed = m
+            .speed
+            .map_or(koq_media::tone::NORMAL, koq_media::tone::clamp_speed);
         song.transpose(tone);
+        song.retime(speed);
 
         let voice = voice_settings()?;
         let (wanted, singer, song_gain, volumes) = {
@@ -136,7 +142,7 @@ impl Session {
         };
         let output = output.map_err(audio_problem)?;
         let rate = output.rate;
-        let loaded = tracks::load_song(music, vocal, tone, rate)?;
+        let loaded = tracks::load_song(music, vocal, tone, speed, rate)?;
         let gain_db = loaded.gain_db;
         let tracks = Tracks {
             voice: Arc::new(tracks::load_voice(&recording.flac, rate)?),
@@ -176,6 +182,7 @@ impl Session {
         Ok(Self {
             song,
             tone,
+            speed,
             singer,
             song_gain,
             tracks,
@@ -220,6 +227,7 @@ impl Session {
             high,
             golden: 0,
             tone: self.tone,
+            speed: self.speed,
             can_change_tone: false,
             wave,
             voice_wave,
@@ -303,8 +311,14 @@ impl Session {
         let m = &self.recording.meta;
         let vocal = &m.vocals_original.as_ref()?.path;
         let any_octave = m.fold_octave.unwrap_or(true);
-        self.original
-            .voice(vocal, &self.song, self.tone, any_octave, self.gain_db)
+        self.original.voice(
+            vocal,
+            &self.song,
+            self.tone,
+            self.speed,
+            any_octave,
+            self.gain_db,
+        )
     }
 
     pub fn analyze(&self) {

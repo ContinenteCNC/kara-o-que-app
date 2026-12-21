@@ -183,6 +183,17 @@ impl Song {
             n.pitch += semitones;
         }
     }
+
+    /// Acompanha a música tocada em `percent`% do andamento (100 = como está): um ponto `t` do áudio
+    /// original vai para `t * 100 / percent`. Só os segundos mudam; beats, BPM e cabeçalho ficam, e
+    /// com eles o hash da música.
+    pub fn retime(&mut self, percent: u32) {
+        let stretch = 100.0 / f64::from(percent.max(1));
+        for n in &mut self.notes {
+            n.start *= stretch;
+            n.end *= stretch;
+        }
+    }
 }
 
 fn warn(all: &mut Vec<Warning>, w: Warning) {
@@ -249,6 +260,20 @@ mod tests {
         // O freestyle (5) não entra na faixa de alturas.
         assert_eq!(s.range(), Some((-3, 2)));
         assert!(s.warnings.is_empty());
+    }
+
+    #[test]
+    fn follows_the_tempo_without_changing_the_song() {
+        let s = Song::parse(SONG.as_bytes()).unwrap();
+        let mut slow = s.clone();
+        slow.retime(80);
+        assert!((slow.notes[3].start - s.notes[3].start / 0.8).abs() < 1e-12);
+        assert!((slow.end() - s.end() / 0.8).abs() < 1e-12);
+        assert_eq!(slow.notes[3].beat, s.notes[3].beat);
+        assert_eq!(slow.header, s.header);
+        let mut same = s.clone();
+        same.retime(100);
+        assert_eq!(same.notes, s.notes);
     }
 
     #[test]

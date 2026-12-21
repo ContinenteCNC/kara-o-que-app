@@ -1,5 +1,18 @@
 # Histórico
 
+## 0.12.0 (2026-12-21)
+
+- **Andamento**: na tela "Antes de cantar", a linha nova "Andamento" (teclas `,` e `.`) deixa a música de 50% a 150%
+  do original, de 5 em 5, sem mudar o tom. Dá para mudar tom e andamento juntos: o mesmo `rubberband` do UVR faz os
+  dois numa passada só, e o resultado fica no cache como os tons (a primeira vez leva cerca de um minuto).
+- Letra, notas, rolagem, frases, curva da voz original, detector e pontuação andam junto com o áudio esticado: os
+  segundos das notas são divididos pelo andamento (beats e BPM do `.txt` ficam iguais).
+- Com o andamento fora do original, a nota fica só no histórico: fora do placar local e do ranking online (mais lento é
+  mais fácil). O resultado avisa, e o Histórico, as Gravações e a tela de ouvir mostram "andamento 80%". O hash da
+  música não muda. As gravações guardam o andamento (`speed` no JSON) e tocam a música no mesmo andamento.
+- Banco: coluna nova `sessions.speed` (sem valor = original); o banco continua na versão 1 e abre nas versões
+  anteriores, que também deixam essas notas fora do placar (elas são salvas como fora do placar).
+
 ## 0.11.8 (2026-12-21)
 
 - Conta do YouTube: ao escolher "Arquivo de cookies", a caixa já mostra essa opção enquanto a janela de escolha do

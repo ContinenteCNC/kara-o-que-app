@@ -32,6 +32,9 @@ class SessionCard {
 
   /// Semitons.
   final int tone;
+
+  /// % do andamento original.
+  final int speed;
   final bool completed;
 
   /// Entra no placar, se foi até o fim.
@@ -56,6 +59,7 @@ class SessionCard {
     required this.startedAt,
     this.points,
     required this.tone,
+    required this.speed,
     required this.completed,
     required this.ranked,
     required this.practice,
@@ -74,6 +78,7 @@ class SessionCard {
       startedAt.hashCode ^
       points.hashCode ^
       tone.hashCode ^
+      speed.hashCode ^
       completed.hashCode ^
       ranked.hashCode ^
       practice.hashCode ^
@@ -94,6 +99,7 @@ class SessionCard {
           startedAt == other.startedAt &&
           points == other.points &&
           tone == other.tone &&
+          speed == other.speed &&
           completed == other.completed &&
           ranked == other.ranked &&
           practice == other.practice &&

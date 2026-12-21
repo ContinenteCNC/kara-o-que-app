@@ -27,7 +27,7 @@ use koq_store::recordings::{self, Meta, Sung};
 use koq_store::songs::Files;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicI32, Ordering::Relaxed};
+use std::sync::atomic::{AtomicI32, AtomicU32, Ordering::Relaxed};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
@@ -71,9 +71,10 @@ enum Order {
     Play,
     Pause,
     Seek(f64),
-    /// Troca a música pela mesma em outro tom.
+    /// Troca a música pela mesma em outro tom ou andamento.
     Tone {
         tone: i32,
+        speed: u32,
         loaded: Loaded,
         reply: Sender<()>,
     },
@@ -134,20 +135,28 @@ impl Trace {
     }
 }
 
+/// O que muda com o andamento.
+struct Timed {
+    /// No tom do arquivo, com os segundos do andamento carregado.
+    song: Song,
+    seconds: f64,
+    /// Picos da música e da voz original.
+    waves: [Vec<f32>; 2],
+}
+
 /// O que não muda enquanto a música está aberta.
 struct Opened {
     /// Ganho de "volume igual" da música e da voz original (dB).
     gain_db: f64,
     txt: PathBuf,
-    /// No tom do arquivo.
+    /// Como está no arquivo: tom e andamento originais.
     song: Song,
     /// [`koq_core::summary::song_hash`] de `song`: a música no placar.
     hash: String,
     files: Files,
     singer: Option<i64>,
-    seconds: f64,
-    /// Picos da música e da voz original.
-    waves: [Vec<f32>; 2],
+    /// Troca com o andamento.
+    timed: Mutex<Arc<Timed>>,
     original: Original,
     show_original: bool,
     show_needle: bool,
@@ -160,6 +169,8 @@ struct Opened {
     mic_rate: u32,
     /// Tom em que a música está carregada, em semitons.
     tone: AtomicI32,
+    /// Andamento em que a música está carregada (% do original).
+    speed: AtomicU32,
     delay_ms: f64,
     sound: Mutex<(Arc<OutputShared>, [f32; 2])>,
     /// Retorno ao vivo; troca com os dispositivos. `None` = teste em laço, sem retorno.
@@ -184,8 +195,12 @@ impl Opened {
         self.song.tag(key).unwrap_or("?").to_owned()
     }
 
+    fn timed(&self) -> Arc<Timed> {
+        lock(&self.timed).clone()
+    }
+
     fn completed(&self, v: &View) -> bool {
-        v.ended || v.heard.1 > self.song.end()
+        v.ended || v.heard.1 > self.timed().song.end()
     }
 }
 
@@ -253,17 +268,20 @@ impl Running {
         self.send(Order::Seek(t));
     }
 
-    /// Carrega a música em outro tom. Demora na primeira vez; ver [`tracks::progress`].
-    pub fn set_tone(&self, tone: i32) -> Result<(), AppError> {
+    /// Carrega a música em outro tom e andamento (% do original). Demora na primeira vez; ver
+    /// [`tracks::progress`].
+    pub fn set_tone(&self, tone: i32, speed: u32) -> Result<(), AppError> {
         let o = &self.opened;
-        if tone == o.tone.load(Relaxed) {
+        let speed = tone::clamp_speed(speed);
+        if (tone, speed) == (o.tone.load(Relaxed), o.speed.load(Relaxed)) {
             return Ok(());
         }
         let (music, vocal) = o.files.playable().ok_or(Problem::MusicMissing)?;
-        let loaded = tracks::load_song(music, vocal, tone, o.rate)?;
+        let loaded = tracks::load_song(music, vocal, tone, speed, o.rate)?;
         let (reply, answer) = channel();
         self.send(Order::Tone {
             tone,
+            speed,
             loaded,
             reply,
         });
@@ -271,21 +289,22 @@ impl Running {
         Ok(())
     }
 
-    pub fn tone_ready(&self, tone: i32) -> bool {
+    pub fn tone_ready(&self, tone: i32, speed: u32) -> bool {
         let o = &self.opened;
         let files = o.files.playable().map(|(m, v)| [Some(m), v]);
         let files: Vec<&Path> = files.into_iter().flatten().flatten().collect();
-        tracks::tone_ready(&files, tone, o.rate)
+        tracks::tone_ready(&files, tone, tone::clamp_speed(speed), o.rate)
     }
 
     pub fn original(&self) -> Option<OriginalVoice> {
         let o = &self.opened;
-        let tone = o.tone.load(Relaxed);
-        let mut song = o.song.clone();
+        let (tone, speed) = (o.tone.load(Relaxed), o.speed.load(Relaxed));
+        let mut song = o.timed().song.clone();
         song.transpose(tone);
         let any_octave = lock(&o.view).live.scorer.any_octave;
         let vocal = o.files.playable()?.1?;
-        o.original.voice(vocal, &song, tone, any_octave, o.gain_db)
+        o.original
+            .voice(vocal, &song, tone, speed, any_octave, o.gain_db)
     }
 
     pub fn audio_status(&self) -> AudioStatus {
@@ -431,26 +450,28 @@ impl Running {
         let (monitor, monitor_db) = (monitor_on(), monitor_db());
         let d = data()?;
         let best = o.singer.map(|u| d.db.best(u, o.board())).transpose()?;
-        let incoming = o.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
+        let timed = o.timed();
+        let incoming = timed.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
         let (max_mb, victims) = d.cleanup(incoming as u64);
         let loaded_tone = o.tone.load(Relaxed);
         let (low, high) = o.song.range().unwrap_or((0, 12));
-        let (notes, lines) = sheet(&o.song, loaded_tone);
+        let (notes, lines) = sheet(&timed.song, loaded_tone);
         let tone = d.db.song_tone(o.singer, &o.txt)? as i32;
         Ok(SongView {
             artist: o.tag("ARTIST"),
             title: o.tag("TITLE"),
-            seconds: o.seconds,
+            seconds: timed.seconds,
             bpm: o.tag("BPM").replace(',', ".").parse().unwrap_or(0.0),
             notes,
             lines,
             low: low + loaded_tone,
             high: high + loaded_tone,
             tone: tone.clamp(-tone::MAX, tone::MAX),
+            speed: o.speed.load(Relaxed),
             can_change_tone,
             golden,
-            wave: o.waves[0].clone(),
-            voice_wave: o.waves[1].clone(),
+            wave: timed.waves[0].clone(),
+            voice_wave: timed.waves[1].clone(),
             show_original: o.show_original,
             show_needle: o.show_needle,
             green_hits: Toggle::GreenHits.read(&d.config),
@@ -511,14 +532,16 @@ impl Running {
                 hits.extend([note as f32, *a as f32, *b as f32]);
             }
         }
-        let ended = |l: &Range<usize>| o.song.notes[l.end - 1].end < t;
-        let line = o.song.lines.partition_point(ended).checked_sub(1);
-        let notes = line.map(|l| &o.song.lines[l]);
+        let timed = o.timed();
+        let song = &timed.song;
+        let ended = |l: &Range<usize>| song.notes[l.end - 1].end < t;
+        let line = song.lines.partition_point(ended).checked_sub(1);
+        let notes = line.map(|l| &song.lines[l]);
         Frame {
             t,
             playing,
             ended: v.ended,
-            sung_all: t > o.song.end(),
+            sung_all: t > song.end(),
             lost: v.lost,
             recording: v.recording,
             record_failed: v.record_failed,
@@ -535,7 +558,7 @@ impl Running {
             line: line.map(|l| l as u32),
             line_points: notes.map_or(0, |l| scorer.line_points(l)),
             line_precision: notes.and_then(|l| scorer.line(l)).unwrap_or(0.0),
-            lines: line_scores(&o.song, scorer),
+            lines: line_scores(song, scorer),
         }
     }
 
@@ -550,11 +573,16 @@ impl Running {
                 d.singer_name(o.singer)?,
             )
         };
+        let speed = o.speed.load(Relaxed);
         let v = lock(&o.view);
         let (score, golden) = (v.live.scorer.score(), v.live.scorer.golden());
         let completed = o.completed(&v);
         let points = i64::from(score.points);
-        let counts = completed && v.seeks == 0 && previous_best.is_none_or(|b| points > b);
+        // Com o andamento mudado a nota fica fora do placar: mais lento é mais fácil.
+        let counts = completed
+            && v.seeks == 0
+            && speed == tone::NORMAL
+            && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
             places.retain(|p| p.user_name != user_name);
@@ -601,7 +629,8 @@ impl Running {
             best_line: best_line.map(|l| words(l.1)),
             best_line_precision: best_line.map_or(0.0, |l| l.0),
             cents: v.live.deviation().map(|d| (d * 100.0).round() as u32),
-            seconds: o.seconds,
+            seconds: o.timed().seconds,
+            speed,
             recorded: v.recording,
             previous_best,
             places: places.collect(),
@@ -717,7 +746,7 @@ fn start(
             vocal: None,
             gain_db: 0.0,
         },
-        None => tracks::load_song(music, vocal, 0, rate)?,
+        None => tracks::load_song(music, vocal, 0, tone::NORMAL, rate)?,
     };
     let (instrumental, vocal, gain_db) = (loaded.music, loaded.vocal, loaded.gain_db);
     let frames = vocal.as_ref().map_or(0, |v| v.frames());
@@ -746,13 +775,17 @@ fn start(
         seeks: 0,
         clips: (0, None),
     };
-    let opened = Arc::new(Opened {
-        gain_db,
+    let timed = Timed {
+        song: song.clone(),
         seconds: frames as f64 / f64::from(rate),
         waves: waves([
             &instrumental.samples,
             vocal.as_ref().map_or(&[], |v| &v.samples),
         ]),
+    };
+    let opened = Arc::new(Opened {
+        gain_db,
+        timed: Mutex::new(Arc::new(timed)),
         original: Original::default(),
         show_original,
         show_needle,
@@ -766,6 +799,7 @@ fn start(
         fallback,
         rate,
         tone: AtomicI32::new(0),
+        speed: AtomicU32::new(tone::NORMAL),
         sound: Mutex::new((sound, start_volumes)),
         monitor: Mutex::new(monitor),
         view: Mutex::new(view),
@@ -875,11 +909,12 @@ impl Thread {
             }
             Order::Tone {
                 tone,
+                speed,
                 loaded,
                 reply,
             } => {
                 self.drop_take();
-                self.change_tone(tone, loaded);
+                self.change_tone(tone, speed, loaded);
                 let _ = reply.send(());
             }
             Order::Save { ranked, reply } => {
@@ -903,15 +938,27 @@ impl Thread {
         }
     }
 
-    fn change_tone(&mut self, tone: i32, loaded: Loaded) {
+    fn change_tone(&mut self, tone: i32, speed: u32, loaded: Loaded) {
         let o = &self.opened;
-        let mut song = o.song.clone();
+        let (music, vocal) = (loaded.music, loaded.vocal);
+        // Letra, notas, placar e curva andam junto com o áudio esticado.
+        let mut timed = o.song.clone();
+        timed.retime(speed);
+        let mut song = timed.clone();
         song.transpose(tone);
         let (mic, out) = (self.engine.in_rate, self.engine.out_rate);
         lock(&o.view).live = Live::new(&song, self.settings, mic, out);
+        let frames = vocal.as_ref().map_or(0, |v| v.frames());
+        self.frames = music.frames().max(frames);
+        *lock(&o.timed) = Arc::new(Timed {
+            song: timed,
+            seconds: self.frames as f64 / f64::from(out),
+            waves: waves([&music.samples, vocal.as_ref().map_or(&[], |v| &v.samples)]),
+        });
         o.tone.store(tone, Relaxed);
-        self.playing.instrumental = loaded.music;
-        self.playing.vocal = loaded.vocal;
+        o.speed.store(speed, Relaxed);
+        self.playing.instrumental = music;
+        self.playing.vocal = vocal;
         self.tell(Command::Load(self.playing.clone()));
     }
 
@@ -942,11 +989,13 @@ impl Thread {
             apply_monitor(&engine.control.monitor, engine.in_rate);
             *lock(&o.monitor) = Some(engine.control.monitor.clone());
         }
+        let timed = o.timed();
+        let song = &timed.song;
         let mut v = lock(&o.view);
         // Volta um pouco antes da frase em que parou, para dar tempo de entrar.
-        let started = |l: &&Range<usize>| o.song.notes[l.start].start <= v.heard.1;
-        let line = o.song.lines.iter().rev().find(started);
-        let t = line.map_or(0.0, |l| (o.song.notes[l.start].start - LEAD).max(0.0));
+        let started = |l: &&Range<usize>| song.notes[l.start].start <= v.heard.1;
+        let line = song.lines.iter().rev().find(started);
+        let t = line.map_or(0.0, |l| (song.notes[l.start].start - LEAD).max(0.0));
         if self.take.is_some() {
             v.live.resume(t);
         }
@@ -1143,6 +1192,9 @@ impl Thread {
         };
         let o = &*self.opened;
         let tone = o.tone.load(Relaxed);
+        let speed = o.speed.load(Relaxed);
+        // Com o andamento mudado fica só no histórico, fora do placar e do ranking online.
+        let ranked = ranked && speed == tone::NORMAL;
         let (score, completed, jumps, summary) = {
             let v = lock(&o.view);
             let elapsed = take.began.elapsed().as_secs_f64();
@@ -1167,6 +1219,7 @@ impl Thread {
             ranked,
             seeks: i64::from(jumps),
             transpose: i64::from(tone),
+            speed: (speed != tone::NORMAL).then_some(i64::from(speed)),
             program_version: Some(koq_core::VERSION.into()),
             song_hash: Some(summary.song_hash.clone()),
             summary: Some(koq_store::summary::to_json(&summary)),
@@ -1231,6 +1284,7 @@ impl Thread {
         (meta.completed, meta.ranked) = (Some(s.completed), Some(s.ranked));
         meta.seeks = Some(s.seeks);
         meta.transpose = Some(s.transpose as i32);
+        meta.speed = s.speed.map(|v| v as u32);
         meta.fold_octave = Some(any_octave);
         meta.mic_delay_ms = Some(self.latency_ms.round());
         meta.karaoke_version = Some(koq_core::VERSION.into());

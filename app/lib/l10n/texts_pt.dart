@@ -117,6 +117,9 @@ class TextsPt extends Texts {
   String get keyTone => 'tom';
 
   @override
+  String get keySpeed => 'andamento';
+
+  @override
   String get keyChangeSong => 'trocar música';
 
   @override
@@ -419,6 +422,45 @@ class TextsPt extends Texts {
   @override
   String preparingTone(String tone) {
     return 'Preparando a música no tom $tone…';
+  }
+
+  @override
+  String get speed => 'Andamento';
+
+  @override
+  String get speedOriginal => 'Original';
+
+  @override
+  String speedValue(String percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get speedHint =>
+      'Mais lento para treinar; fora do original a nota fica fora do placar';
+
+  @override
+  String get speedSlow =>
+      'Na primeira vez neste andamento, leva cerca de um minuto para preparar';
+
+  @override
+  String speedShort(String percent) {
+    return 'andamento $percent%';
+  }
+
+  @override
+  String preparingSpeed(String percent) {
+    return 'Preparando a música no andamento $percent%…';
+  }
+
+  @override
+  String preparingBoth(String tone, String percent) {
+    return 'Preparando a música no tom $tone e andamento $percent%…';
+  }
+
+  @override
+  String speedOffBoard(String percent) {
+    return 'Andamento $percent%: fica só no histórico, fora do placar';
   }
 
   @override

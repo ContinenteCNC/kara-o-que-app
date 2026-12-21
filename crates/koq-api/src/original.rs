@@ -36,7 +36,8 @@ fn extract(vocal: &Path) -> Option<(Curve, f64)> {
 }
 
 impl Original {
-    /// `song` já está `tone` semitons acima do arquivo. Demora cerca de 1 s na primeira vez.
+    /// `song` já está `tone` semitons acima do arquivo e com os segundos de `speed`% do andamento: a
+    /// curva (do arquivo) é esticada do mesmo jeito. Demora cerca de 1 s na primeira vez.
     /// `gain_db`: ganho com que a voz toca (volume igual entre músicas); volumes e limiar vêm com ele,
     /// na mesma escala do microfone.
     pub fn voice(
@@ -44,21 +45,23 @@ impl Original {
         vocal: &Path,
         song: &Song,
         tone: i32,
+        speed: u32,
         any_octave: bool,
         gain_db: f64,
     ) -> Option<OriginalVoice> {
         let (c, threshold) = self.0.get_or_init(|| extract(vocal)).as_ref()?;
         let scorer = Scorer::new(song, any_octave);
+        let hop_s = c.hop_s * 100.0 / f64::from(speed.max(1));
         let pitch = c.pitch.iter().enumerate().map(|(i, p)| {
             let p = f64::from(*p) + f64::from(tone);
             if any_octave && !p.is_nan() {
-                scorer.fold(i as f64 * c.hop_s, p) as f32
+                scorer.fold(i as f64 * hop_s, p) as f32
             } else {
                 p as f32
             }
         });
         Some(OriginalVoice {
-            hop_s: c.hop_s,
+            hop_s,
             pitch: pitch.collect(),
             level_db: c
                 .rms

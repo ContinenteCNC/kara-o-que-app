@@ -88,6 +88,11 @@ ALTER TABLE sessions ADD COLUMN upload_note TEXT;
 CREATE INDEX IF NOT EXISTS sessions_upload ON sessions(upload) WHERE upload = 'pending';
 ";
 
+/// Andamento (% do original) em que cantou, desde a 0.12. Também só uma coluna nova: sem valor = 100.
+const SPEED: &str = "
+ALTER TABLE sessions ADD COLUMN speed INTEGER;
+";
+
 /// Onde a sessão está na fila do ranking online. Sem valor = não vai.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Upload {
@@ -154,6 +159,8 @@ pub struct Session {
     pub seeks: i64,
     /// Semitons.
     pub transpose: i64,
+    /// % do andamento original; `None` = original.
+    pub speed: Option<i64>,
     pub recording_flac: Option<String>,
     pub recording_json: Option<String>,
     pub recording_deleted_at: Option<String>,
@@ -186,6 +193,7 @@ impl Session {
             && self.completed
             && self.ranked
             && self.seeks == 0
+            && self.speed.is_none_or(|s| s == 100)
             && self.coverage.is_some_and(|c| c >= PRACTICE_COVERAGE)
     }
 
@@ -207,6 +215,7 @@ impl Session {
             ranked: r.get("ranked")?,
             seeks: r.get("seeks")?,
             transpose: r.get("transpose")?,
+            speed: r.get::<_, Option<i64>>("speed")?.filter(|s| *s != 100),
             recording_flac: r.get("recording_flac")?,
             recording_json: r.get("recording_json")?,
             recording_deleted_at: r.get("recording_deleted_at")?,
@@ -228,8 +237,9 @@ pub struct Record {
     pub last_at: String,
 }
 
-/// O que entra no recorde: completa, no ranking e na conta atual.
-const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL";
+/// O que entra no recorde: completa, no ranking, na conta atual e no andamento original.
+const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL \
+    AND COALESCE(s.speed, 100) = 100";
 /// A música `?1` (hash, pode ser NULL) que está no arquivo `?2`. Com hash, vale toda sessão com o mesmo
 /// hash, de qualquer pasta, e as antigas deste arquivo ainda sem hash.
 const SONG: &str = "((?1 IS NOT NULL AND s.song_hash = ?1) \
@@ -276,6 +286,9 @@ impl Db {
         }
         if !sql.column_exists(None, "sessions", "upload")? {
             sql.execute_batch(&format!("BEGIN; {ONLINE} COMMIT;"))?;
+        }
+        if !sql.column_exists(None, "sessions", "speed")? {
+            sql.execute_batch(&format!("BEGIN; {SPEED} COMMIT;"))?;
         }
         let db = Self { sql };
         db.unify_names()?;
@@ -612,9 +625,9 @@ impl Db {
         self.sql.execute(
             "INSERT INTO sessions (user_id, song_txt, artist, title, started_at, finished_at, \
              score_pct, score, ranked, completed, seeks, recording_flac, recording_json, \
-             karaoke_version, precision, coverage, calc, transpose, song_hash, summary, upload) \
+             karaoke_version, precision, coverage, calc, transpose, song_hash, summary, upload, speed) \
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, \
-             ?19, ?20, ?21)",
+             ?19, ?20, ?21, ?22)",
             params![
                 s.user_id,
                 song_key(Path::new(&s.song_txt))?,
@@ -637,6 +650,7 @@ impl Db {
                 s.song_hash,
                 s.summary,
                 s.upload.map(Upload::code),
+                s.speed.filter(|s| *s != 100),
             ],
         )?;
         Ok(self.sql.last_insert_rowid())
@@ -861,6 +875,12 @@ mod tests {
         add(&b, "2026-12-02T10:00:00", 8000, &|s| s.transpose = -2);
         add(&b, "2026-12-03T10:00:00", 9000, &|s| s.completed = false);
         add(&b, "2026-12-04T10:00:00", 9500, &|s| s.ranked = false);
+        // Mais lento é mais fácil: fica só no histórico, mesmo que tenha chegado marcada como valendo.
+        let slow = add(&a, "2026-12-06T10:00:00", 9800, &|s| s.speed = Some(70));
+        let read = db.history(Some(a.id), None).unwrap();
+        let slow = read.iter().find(|s| s.id == slow).unwrap();
+        assert_eq!(slow.speed, Some(70));
+        assert!(!slow.counts_online());
         let old = add(&a, "2026-11-01T10:00:00", 9900, &|_| {});
         db.sql
             .execute("UPDATE sessions SET calc = 1 WHERE id = ?1", [old])
@@ -881,7 +901,7 @@ mod tests {
         let leaders = db.leaders().unwrap();
         assert_eq!(leaders[&song_key(song.txt).unwrap()].score, 8000);
         let all = db.history(None, Some(song.txt)).unwrap();
-        assert_eq!((all.len(), all[0].score), (6, Some(6000)));
+        assert_eq!((all.len(), all[0].score), (7, Some(9800)));
         assert_eq!(db.history(Some(b.id), None).unwrap().len(), 3);
     }
 

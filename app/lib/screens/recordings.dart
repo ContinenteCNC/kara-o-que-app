@@ -224,13 +224,15 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
               ),
               SizedBox(width: 140, child: Text(when(r.startedAt), style: soft)),
               SizedBox(
-                width: 130,
+                width: 190,
                 child: Text(
                   [
                     if (r.points case final p?) points(p),
                     if (r.tone != 0) tr.toneShort(signed(r.tone)),
+                    if (r.speed != 100) tr.speedShort('${r.speed}'),
                   ].join(' · '),
                   style: inter(14, color: Palco.amber),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
               SizedBox(

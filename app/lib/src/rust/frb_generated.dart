@@ -198,6 +198,7 @@ abstract class RustLibApi extends BaseApi {
   Future<void> crateApiStageStageSetTone({
     required Stage that,
     required int tone,
+    required int speed,
   });
 
   Future<void> crateApiStageStageSetVoiceInput({
@@ -221,6 +222,7 @@ abstract class RustLibApi extends BaseApi {
   Future<bool> crateApiStageStageToneReady({
     required Stage that,
     required int tone,
+    required int speed,
   });
 
   Future<SongView> crateApiStageStageView({required Stage that});
@@ -1402,6 +1404,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Future<void> crateApiStageStageSetTone({
     required Stage that,
     required int tone,
+    required int speed,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -1412,6 +1415,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             serializer,
           );
           sse_encode_i_32(tone, serializer);
+          sse_encode_u_32(speed, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -1424,7 +1428,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: sse_decode_app_error,
         ),
         constMeta: kCrateApiStageStageSetToneConstMeta,
-        argValues: [that, tone],
+        argValues: [that, tone, speed],
         apiImpl: this,
       ),
     );
@@ -1432,7 +1436,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiStageStageSetToneConstMeta => const TaskConstMeta(
     debugName: "Stage_set_tone",
-    argNames: ["that", "tone"],
+    argNames: ["that", "tone", "speed"],
   );
 
   @override
@@ -1574,6 +1578,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Future<bool> crateApiStageStageToneReady({
     required Stage that,
     required int tone,
+    required int speed,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -1584,6 +1589,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             serializer,
           );
           sse_encode_i_32(tone, serializer);
+          sse_encode_u_32(speed, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -1596,7 +1602,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: null,
         ),
         constMeta: kCrateApiStageStageToneReadyConstMeta,
-        argValues: [that, tone],
+        argValues: [that, tone, speed],
         apiImpl: this,
       ),
     );
@@ -1605,7 +1611,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiStageStageToneReadyConstMeta =>
       const TaskConstMeta(
         debugName: "Stage_tone_ready",
-        argNames: ["that", "tone"],
+        argNames: ["that", "tone", "speed"],
       );
 
   @override
@@ -3848,8 +3854,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Outcome dco_decode_outcome(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 16)
-      throw Exception('unexpected arr length: expect 16 but see ${arr.length}');
+    if (arr.length != 17)
+      throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
     return Outcome(
       points: dco_decode_u_32(arr[0]),
       precision: dco_decode_f_64(arr[1]),
@@ -3864,9 +3870,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       bestLinePrecision: dco_decode_f_64(arr[10]),
       cents: dco_decode_opt_box_autoadd_u_32(arr[11]),
       seconds: dco_decode_f_64(arr[12]),
-      recorded: dco_decode_bool(arr[13]),
-      previousBest: dco_decode_opt_box_autoadd_i_64(arr[14]),
-      places: dco_decode_list_place(arr[15]),
+      speed: dco_decode_u_32(arr[13]),
+      recorded: dco_decode_bool(arr[14]),
+      previousBest: dco_decode_opt_box_autoadd_i_64(arr[15]),
+      places: dco_decode_list_place(arr[16]),
     );
   }
 
@@ -3955,8 +3962,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   RecordingCard dco_decode_recording_card(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 10)
-      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
     return RecordingCard(
       json: dco_decode_String(arr[0]),
       artist: dco_decode_String(arr[1]),
@@ -3965,9 +3972,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       startedAt: dco_decode_String(arr[4]),
       points: dco_decode_opt_box_autoadd_i_64(arr[5]),
       tone: dco_decode_i_32(arr[6]),
-      sungSeconds: dco_decode_f_64(arr[7]),
-      megabytes: dco_decode_f_64(arr[8]),
-      problem: dco_decode_opt_box_autoadd_problem(arr[9]),
+      speed: dco_decode_u_32(arr[7]),
+      sungSeconds: dco_decode_f_64(arr[8]),
+      megabytes: dco_decode_f_64(arr[9]),
+      problem: dco_decode_opt_box_autoadd_problem(arr[10]),
     );
   }
 
@@ -4019,8 +4027,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SessionCard dco_decode_session_card(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 14)
-      throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
+    if (arr.length != 15)
+      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
     return SessionCard(
       id: dco_decode_i_64(arr[0]),
       upload: dco_decode_upload_status(arr[1]),
@@ -4030,12 +4038,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       startedAt: dco_decode_String(arr[5]),
       points: dco_decode_opt_box_autoadd_i_64(arr[6]),
       tone: dco_decode_i_32(arr[7]),
-      completed: dco_decode_bool(arr[8]),
-      ranked: dco_decode_bool(arr[9]),
-      practice: dco_decode_bool(arr[10]),
-      oldCount: dco_decode_bool(arr[11]),
-      recording: dco_decode_opt_String(arr[12]),
-      recordingDeleted: dco_decode_bool(arr[13]),
+      speed: dco_decode_u_32(arr[8]),
+      completed: dco_decode_bool(arr[9]),
+      ranked: dco_decode_bool(arr[10]),
+      practice: dco_decode_bool(arr[11]),
+      oldCount: dco_decode_bool(arr[12]),
+      recording: dco_decode_opt_String(arr[13]),
+      recordingDeleted: dco_decode_bool(arr[14]),
     );
   }
 
@@ -4146,8 +4155,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SongView dco_decode_song_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 38)
-      throw Exception('unexpected arr length: expect 38 but see ${arr.length}');
+    if (arr.length != 39)
+      throw Exception('unexpected arr length: expect 39 but see ${arr.length}');
     return SongView(
       artist: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
@@ -4159,34 +4168,35 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       high: dco_decode_i_32(arr[7]),
       golden: dco_decode_u_32(arr[8]),
       tone: dco_decode_i_32(arr[9]),
-      canChangeTone: dco_decode_bool(arr[10]),
-      wave: dco_decode_list_prim_f_32_strict(arr[11]),
-      voiceWave: dco_decode_list_prim_f_32_strict(arr[12]),
-      showOriginal: dco_decode_bool(arr[13]),
-      showNeedle: dco_decode_bool(arr[14]),
-      greenHits: dco_decode_bool(arr[15]),
-      curveGap: dco_decode_f_64(arr[16]),
-      monitor: dco_decode_bool(arr[17]),
-      monitorDb: dco_decode_f_64(arr[18]),
-      voiceFile: dco_decode_opt_String(arr[19]),
-      gateDb: dco_decode_f_64(arr[20]),
-      threshold: dco_decode_f_64(arr[21]),
-      tolerance: dco_decode_f_64(arr[22]),
-      window: dco_decode_u_32(arr[23]),
-      analyses: dco_decode_f_64(arr[24]),
-      minHz: dco_decode_f_64(arr[25]),
-      maxHz: dco_decode_f_64(arr[26]),
-      anyOctave: dco_decode_bool(arr[27]),
-      hasVocal: dco_decode_bool(arr[28]),
-      musicVolume: dco_decode_f_64(arr[29]),
-      vocalVolume: dco_decode_f_64(arr[30]),
-      record: dco_decode_bool(arr[31]),
-      best: dco_decode_opt_box_autoadd_i_64(arr[32]),
-      microphone: dco_decode_String(arr[33]),
-      output: dco_decode_String(arr[34]),
-      fallback: dco_decode_bool(arr[35]),
-      recordingsToDelete: dco_decode_u_32(arr[36]),
-      recordingsMaxMb: dco_decode_f_64(arr[37]),
+      speed: dco_decode_u_32(arr[10]),
+      canChangeTone: dco_decode_bool(arr[11]),
+      wave: dco_decode_list_prim_f_32_strict(arr[12]),
+      voiceWave: dco_decode_list_prim_f_32_strict(arr[13]),
+      showOriginal: dco_decode_bool(arr[14]),
+      showNeedle: dco_decode_bool(arr[15]),
+      greenHits: dco_decode_bool(arr[16]),
+      curveGap: dco_decode_f_64(arr[17]),
+      monitor: dco_decode_bool(arr[18]),
+      monitorDb: dco_decode_f_64(arr[19]),
+      voiceFile: dco_decode_opt_String(arr[20]),
+      gateDb: dco_decode_f_64(arr[21]),
+      threshold: dco_decode_f_64(arr[22]),
+      tolerance: dco_decode_f_64(arr[23]),
+      window: dco_decode_u_32(arr[24]),
+      analyses: dco_decode_f_64(arr[25]),
+      minHz: dco_decode_f_64(arr[26]),
+      maxHz: dco_decode_f_64(arr[27]),
+      anyOctave: dco_decode_bool(arr[28]),
+      hasVocal: dco_decode_bool(arr[29]),
+      musicVolume: dco_decode_f_64(arr[30]),
+      vocalVolume: dco_decode_f_64(arr[31]),
+      record: dco_decode_bool(arr[32]),
+      best: dco_decode_opt_box_autoadd_i_64(arr[33]),
+      microphone: dco_decode_String(arr[34]),
+      output: dco_decode_String(arr[35]),
+      fallback: dco_decode_bool(arr[36]),
+      recordingsToDelete: dco_decode_u_32(arr[37]),
+      recordingsMaxMb: dco_decode_f_64(arr[38]),
     );
   }
 
@@ -5026,6 +5036,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_bestLinePrecision = sse_decode_f_64(deserializer);
     var var_cents = sse_decode_opt_box_autoadd_u_32(deserializer);
     var var_seconds = sse_decode_f_64(deserializer);
+    var var_speed = sse_decode_u_32(deserializer);
     var var_recorded = sse_decode_bool(deserializer);
     var var_previousBest = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_places = sse_decode_list_place(deserializer);
@@ -5043,6 +5054,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       bestLinePrecision: var_bestLinePrecision,
       cents: var_cents,
       seconds: var_seconds,
+      speed: var_speed,
       recorded: var_recorded,
       previousBest: var_previousBest,
       places: var_places,
@@ -5154,6 +5166,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_startedAt = sse_decode_String(deserializer);
     var var_points = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_tone = sse_decode_i_32(deserializer);
+    var var_speed = sse_decode_u_32(deserializer);
     var var_sungSeconds = sse_decode_f_64(deserializer);
     var var_megabytes = sse_decode_f_64(deserializer);
     var var_problem = sse_decode_opt_box_autoadd_problem(deserializer);
@@ -5165,6 +5178,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       startedAt: var_startedAt,
       points: var_points,
       tone: var_tone,
+      speed: var_speed,
       sungSeconds: var_sungSeconds,
       megabytes: var_megabytes,
       problem: var_problem,
@@ -5219,6 +5233,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_startedAt = sse_decode_String(deserializer);
     var var_points = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_tone = sse_decode_i_32(deserializer);
+    var var_speed = sse_decode_u_32(deserializer);
     var var_completed = sse_decode_bool(deserializer);
     var var_ranked = sse_decode_bool(deserializer);
     var var_practice = sse_decode_bool(deserializer);
@@ -5234,6 +5249,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       startedAt: var_startedAt,
       points: var_points,
       tone: var_tone,
+      speed: var_speed,
       completed: var_completed,
       ranked: var_ranked,
       practice: var_practice,
@@ -5397,6 +5413,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_high = sse_decode_i_32(deserializer);
     var var_golden = sse_decode_u_32(deserializer);
     var var_tone = sse_decode_i_32(deserializer);
+    var var_speed = sse_decode_u_32(deserializer);
     var var_canChangeTone = sse_decode_bool(deserializer);
     var var_wave = sse_decode_list_prim_f_32_strict(deserializer);
     var var_voiceWave = sse_decode_list_prim_f_32_strict(deserializer);
@@ -5436,6 +5453,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       high: var_high,
       golden: var_golden,
       tone: var_tone,
+      speed: var_speed,
       canChangeTone: var_canChangeTone,
       wave: var_wave,
       voiceWave: var_voiceWave,
@@ -6249,6 +6267,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_f_64(self.bestLinePrecision, serializer);
     sse_encode_opt_box_autoadd_u_32(self.cents, serializer);
     sse_encode_f_64(self.seconds, serializer);
+    sse_encode_u_32(self.speed, serializer);
     sse_encode_bool(self.recorded, serializer);
     sse_encode_opt_box_autoadd_i_64(self.previousBest, serializer);
     sse_encode_list_place(self.places, serializer);
@@ -6325,6 +6344,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.startedAt, serializer);
     sse_encode_opt_box_autoadd_i_64(self.points, serializer);
     sse_encode_i_32(self.tone, serializer);
+    sse_encode_u_32(self.speed, serializer);
     sse_encode_f_64(self.sungSeconds, serializer);
     sse_encode_f_64(self.megabytes, serializer);
     sse_encode_opt_box_autoadd_problem(self.problem, serializer);
@@ -6373,6 +6393,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.startedAt, serializer);
     sse_encode_opt_box_autoadd_i_64(self.points, serializer);
     sse_encode_i_32(self.tone, serializer);
+    sse_encode_u_32(self.speed, serializer);
     sse_encode_bool(self.completed, serializer);
     sse_encode_bool(self.ranked, serializer);
     sse_encode_bool(self.practice, serializer);
@@ -6477,6 +6498,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.high, serializer);
     sse_encode_u_32(self.golden, serializer);
     sse_encode_i_32(self.tone, serializer);
+    sse_encode_u_32(self.speed, serializer);
     sse_encode_bool(self.canChangeTone, serializer);
     sse_encode_list_prim_f_32_strict(self.wave, serializer);
     sse_encode_list_prim_f_32_strict(self.voiceWave, serializer);
@@ -6780,10 +6802,13 @@ class StageImpl extends RustOpaque implements Stage {
         gainDb: gainDb,
       );
 
-  /// Muda o tom (-6 a 6 semitons) e descarta o que foi cantado. As notas mudam: pedir [`Self::view`]
-  /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
-  Future<void> setTone({required int tone}) =>
-      RustLib.instance.api.crateApiStageStageSetTone(that: this, tone: tone);
+  /// Muda o tom (-6 a 6 semitons) e o andamento (50 a 150% do original, de 5 em 5) juntos, e descarta
+  /// o que foi cantado. Notas e tempos mudam: pedir [`Self::view`] de novo. Demora na primeira vez: ver
+  /// `busy_progress` e `cancel_busy`.
+  Future<void> setTone({required int tone, required int speed}) => RustLib
+      .instance
+      .api
+      .crateApiStageStageSetTone(that: this, tone: tone, speed: speed);
 
   /// Teste: a voz de um arquivo (que começa junto com a música) no lugar do microfone; `None` volta ao
   /// microfone. Com o arquivo, não grava nem salva a sessão.
@@ -6803,9 +6828,11 @@ class StageImpl extends RustOpaque implements Stage {
   void sing({required bool record}) =>
       RustLib.instance.api.crateApiStageStageSing(that: this, record: record);
 
-  /// Este tom já está preparado e abre na hora.
-  Future<bool> toneReady({required int tone}) =>
-      RustLib.instance.api.crateApiStageStageToneReady(that: this, tone: tone);
+  /// Este tom e andamento já estão preparados e abrem na hora.
+  Future<bool> toneReady({required int tone, required int speed}) => RustLib
+      .instance
+      .api
+      .crateApiStageStageToneReady(that: this, tone: tone, speed: speed);
 
   Future<SongView> view() =>
       RustLib.instance.api.crateApiStageStageView(that: this);

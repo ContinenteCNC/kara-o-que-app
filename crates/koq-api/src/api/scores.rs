@@ -18,6 +18,8 @@ pub struct SessionCard {
     pub points: Option<i64>,
     /// Semitons.
     pub tone: i32,
+    /// % do andamento original.
+    pub speed: u32,
     pub completed: bool,
     /// Entra no placar, se foi até o fim.
     pub ranked: bool,
@@ -49,6 +51,7 @@ pub fn list_sessions() -> Result<Vec<SessionCard>, AppError> {
         started_at: s.started_at,
         points: s.score,
         tone: s.transpose as i32,
+        speed: s.speed.map_or(100, |v| v as u32),
         completed: s.completed,
         ranked: s.ranked,
     });

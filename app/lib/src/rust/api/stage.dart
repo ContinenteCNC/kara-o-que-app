@@ -50,9 +50,10 @@ abstract class Stage implements RustOpaqueInterface {
   /// Liga ou desliga o retorno da voz ao vivo e acerta o volume (dB). Fica salvo.
   Future<void> setMonitor({required bool on_, required double gainDb});
 
-  /// Muda o tom (-6 a 6 semitons) e descarta o que foi cantado. As notas mudam: pedir [`Self::view`]
-  /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
-  Future<void> setTone({required int tone});
+  /// Muda o tom (-6 a 6 semitons) e o andamento (50 a 150% do original, de 5 em 5) juntos, e descarta
+  /// o que foi cantado. Notas e tempos mudam: pedir [`Self::view`] de novo. Demora na primeira vez: ver
+  /// `busy_progress` e `cancel_busy`.
+  Future<void> setTone({required int tone, required int speed});
 
   /// Teste: a voz de um arquivo (que começa junto com a música) no lugar do microfone; `None` volta ao
   /// microfone. Com o arquivo, não grava nem salva a sessão.
@@ -66,8 +67,8 @@ abstract class Stage implements RustOpaqueInterface {
   /// Começa do zero, ou recomeça descartando o que foi cantado.
   void sing({required bool record});
 
-  /// Este tom já está preparado e abre na hora.
-  Future<bool> toneReady({required int tone});
+  /// Este tom e andamento já estão preparados e abrem na hora.
+  Future<bool> toneReady({required int tone, required int speed});
 
   Future<SongView> view();
 
@@ -396,6 +397,9 @@ class Outcome {
   /// Desvio médio nas notas acertadas, em centésimos de semitom.
   final int? cents;
   final double seconds;
+
+  /// Andamento (% do original). Diferente de 100: a nota fica fora do placar.
+  final int speed;
   final bool recorded;
   final PlatformInt64? previousBest;
   final List<Place> places;
@@ -414,6 +418,7 @@ class Outcome {
     required this.bestLinePrecision,
     this.cents,
     required this.seconds,
+    required this.speed,
     required this.recorded,
     this.previousBest,
     required this.places,
@@ -434,6 +439,7 @@ class Outcome {
       bestLinePrecision.hashCode ^
       cents.hashCode ^
       seconds.hashCode ^
+      speed.hashCode ^
       recorded.hashCode ^
       previousBest.hashCode ^
       places.hashCode;
@@ -456,6 +462,7 @@ class Outcome {
           bestLinePrecision == other.bestLinePrecision &&
           cents == other.cents &&
           seconds == other.seconds &&
+          speed == other.speed &&
           recorded == other.recorded &&
           previousBest == other.previousBest &&
           places == other.places;
@@ -532,6 +539,11 @@ class SongView {
 
   /// Tom que o cantor usou da última vez nesta música, em semitons.
   final int tone;
+
+  /// Andamento em que a música está carregada (% do original; 100 = original).
+  final int speed;
+
+  /// Dá para mudar o tom e o andamento (o programa que faz isso está instalado).
   final bool canChangeTone;
 
   /// Picos ao longo da música, de 0 a 1.
@@ -604,6 +616,7 @@ class SongView {
     required this.high,
     required this.golden,
     required this.tone,
+    required this.speed,
     required this.canChangeTone,
     required this.wave,
     required this.voiceWave,
@@ -646,6 +659,7 @@ class SongView {
       high.hashCode ^
       golden.hashCode ^
       tone.hashCode ^
+      speed.hashCode ^
       canChangeTone.hashCode ^
       wave.hashCode ^
       voiceWave.hashCode ^
@@ -690,6 +704,7 @@ class SongView {
           high == other.high &&
           golden == other.golden &&
           tone == other.tone &&
+          speed == other.speed &&
           canChangeTone == other.canChangeTone &&
           wave == other.wave &&
           voiceWave == other.voiceWave &&

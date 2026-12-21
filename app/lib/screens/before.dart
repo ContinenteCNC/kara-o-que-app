@@ -33,20 +33,42 @@ class _BeforeScreenState extends State<BeforeScreen> {
   late final Timer _timer;
   double _levelDb = -120;
 
-  /// O tom escolhido já está pronto no disco.
+  /// O tom e o andamento escolhidos já estão prontos no disco.
   bool _toneReady = true;
 
+  /// Andamentos oferecidos (% do original).
+  static final _speeds = [for (var p = 50; p <= 150; p += 5) p];
+
+  bool get _canChange =>
+      !widget.open.preparing && (widget.open.view?.canChangeTone ?? false);
+
   void _tone(int by) {
-    final open = widget.open;
-    if (open.preparing || !(open.view?.canChangeTone ?? false)) return;
-    _setTone((open.tone + by).clamp(-6, 6).toInt());
+    if (!_canChange) return;
+    _setTone((widget.open.tone + by).clamp(-6, 6).toInt());
+  }
+
+  void _speed(int by) {
+    if (!_canChange) return;
+    _setSpeed((widget.open.speed + 5 * by).clamp(50, 150).toInt());
   }
 
   Future<void> _setTone(int tone) async {
+    setState(() => widget.open.tone = tone);
+    await _checkReady();
+  }
+
+  Future<void> _setSpeed(int speed) async {
+    setState(() => widget.open.speed = speed);
+    await _checkReady();
+  }
+
+  Future<void> _checkReady() async {
     final open = widget.open;
-    setState(() => open.tone = tone);
-    final ready = await open.stage!.toneReady(tone: tone);
-    if (mounted && open.tone == tone) setState(() => _toneReady = ready);
+    final (tone, speed) = (open.tone, open.speed);
+    final ready = await open.stage!.toneReady(tone: tone, speed: speed);
+    if (mounted && open.tone == tone && open.speed == speed) {
+      setState(() => _toneReady = ready);
+    }
   }
 
   @override
@@ -131,12 +153,18 @@ class _BeforeScreenState extends State<BeforeScreen> {
           SingleActivator(LogicalKeyboardKey.numpadSubtract),
         ])
           key: () => _tone(-1),
+        const SingleActivator(LogicalKeyboardKey.period): () => _speed(1),
+        const SingleActivator(LogicalKeyboardKey.numpadDecimal): () =>
+            _speed(1),
+        const SingleActivator(LogicalKeyboardKey.comma): () => _speed(-1),
+        const SingleActivator(LogicalKeyboardKey.numpadComma): () => _speed(-1),
       },
       child: StagePage(
         keys: [
           ('Tab', tr.keyNextField),
           ('← →', tr.keyAdjust),
           ('+ −', tr.keyTone),
+          (', .', tr.keySpeed),
           ('G', tr.keyRecord),
           ('Enter', tr.keySing),
           ('Esc', tr.keyChangeSong),
@@ -350,8 +378,11 @@ class _BeforeScreenState extends State<BeforeScreen> {
                         tr.tone,
                         hint: !view.canChangeTone
                             ? tr.toneNoTool
-                            : (_toneReady ? tr.toneHint : tr.toneSlow),
-                        hintColor: view.canChangeTone && !_toneReady
+                            : (_toneReady || open.tone == 0
+                                  ? tr.toneHint
+                                  : tr.toneSlow),
+                        hintColor:
+                            view.canChangeTone && !_toneReady && open.tone != 0
                             ? Palco.amber
                             : null,
                         options: [
@@ -372,6 +403,30 @@ class _BeforeScreenState extends State<BeforeScreen> {
                         value: open.tone,
                         onEnter: widget.onSing,
                         onChanged: _setTone,
+                      ),
+                      const SizedBox(height: 8),
+                      ChoiceRow<int>(
+                        tr.speed,
+                        hint: !view.canChangeTone
+                            ? tr.toneNoTool
+                            : (_toneReady || open.speed == 100
+                                  ? tr.speedHint
+                                  : tr.speedSlow),
+                        // Fora do original a nota não vale placar: o aviso fica à vista.
+                        hintColor: view.canChangeTone && open.speed != 100
+                            ? Palco.amber
+                            : null,
+                        wrap: false,
+                        options: [
+                          for (final p in view.canChangeTone ? _speeds : [100])
+                            (
+                              p,
+                              p == 100 ? tr.speedOriginal : tr.speedValue('$p'),
+                            ),
+                        ],
+                        value: open.speed,
+                        onEnter: widget.onSing,
+                        onChanged: _setSpeed,
                       ),
                       const SizedBox(height: 20),
                       Text(
@@ -581,7 +636,11 @@ class _BeforeScreenState extends State<BeforeScreen> {
   Widget _preparing() => Focus(
     autofocus: true,
     child: Notice(
-      tr.preparingTone(signed(widget.open.tone)),
+      switch ((widget.open.tone, widget.open.speed)) {
+        (final t, 100) => tr.preparingTone(signed(t)),
+        (0, final s) => tr.preparingSpeed('$s'),
+        (final t, final s) => tr.preparingBoth(signed(t), '$s'),
+      },
       action: SizedBox(
         width: 420,
         child: Column(

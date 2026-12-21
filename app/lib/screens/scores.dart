@@ -344,6 +344,8 @@ class _ScoresScreenState extends State<ScoresScreen> {
                   [
                     if (!s.completed)
                       tr.incomplete
+                    else if (s.speed != 100)
+                      tr.speedShort('${s.speed}')
                     else if (!s.ranked)
                       tr.offScores
                     else if (s.oldCount)

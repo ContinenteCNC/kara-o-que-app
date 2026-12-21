@@ -67,6 +67,10 @@ class OpenSong {
   /// Tom escolhido e tom em que a música está carregada (semitons).
   int tone = 0;
   int loadedTone = 0;
+
+  /// Andamento escolhido e andamento em que a música está carregada (% do original).
+  int speed = 100;
+  int loadedSpeed = 100;
   bool preparing = false;
 
   bool singing = false;
@@ -386,7 +390,8 @@ class _HomeState extends State<Home> {
         open
           ..stage = stage
           ..view = view
-          ..loadedTone = 0;
+          ..loadedTone = 0
+          ..loadedSpeed = view.speed;
         // Reabrir por causa de um dispositivo mantém as escolhas.
         if (first) {
           open
@@ -404,21 +409,24 @@ class _HomeState extends State<Home> {
   Future<void> _singNow() async {
     final open = _open!;
     if (open.preparing || open.view == null) return;
-    if (open.tone != open.loadedTone) {
+    bool changed() =>
+        open.tone != open.loadedTone || open.speed != open.loadedSpeed;
+    if (changed()) {
       setState(() => open.preparing = true);
       try {
-        await open.stage!.setTone(tone: open.tone);
+        await open.stage!.setTone(tone: open.tone, speed: open.speed);
         final view = await open.stage!.view();
         open
           ..view = view
-          ..loadedTone = open.tone;
+          ..loadedTone = open.tone
+          ..loadedSpeed = open.speed;
       } catch (e) {
         final (title, detail) = problemText(e);
         if (mounted) _tell('$title. $detail');
       }
       if (!mounted) return;
       setState(() => open.preparing = false);
-      if (open.tone != open.loadedTone) return;
+      if (changed()) return;
     }
     open.stage!.setVolumes(music: open.music, vocal: open.vocal);
     open.stage!.sing(record: open.record);

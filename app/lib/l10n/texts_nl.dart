@@ -117,6 +117,9 @@ class TextsNl extends Texts {
   String get keyTone => 'toonsoort';
 
   @override
+  String get keySpeed => 'tempo';
+
+  @override
   String get keyChangeSong => 'ander nummer';
 
   @override
@@ -424,6 +427,45 @@ class TextsNl extends Texts {
   @override
   String preparingTone(String tone) {
     return 'Nummer wordt voorbereid in toonsoort $tone…';
+  }
+
+  @override
+  String get speed => 'Tempo';
+
+  @override
+  String get speedOriginal => 'Origineel';
+
+  @override
+  String speedValue(String percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get speedHint =>
+      'Langzamer om te oefenen; anders dan het origineel telt de score niet voor het scorebord';
+
+  @override
+  String get speedSlow =>
+      'De eerste keer in dit tempo duurt het voorbereiden ongeveer een minuut';
+
+  @override
+  String speedShort(String percent) {
+    return 'tempo $percent%';
+  }
+
+  @override
+  String preparingSpeed(String percent) {
+    return 'Nummer wordt voorbereid op $percent% tempo…';
+  }
+
+  @override
+  String preparingBoth(String tone, String percent) {
+    return 'Nummer wordt voorbereid in toonsoort $tone op $percent% tempo…';
+  }
+
+  @override
+  String speedOffBoard(String percent) {
+    return 'Tempo $percent%: alleen in de geschiedenis, buiten het scorebord';
   }
 
   @override

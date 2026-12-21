@@ -150,6 +150,9 @@ class RecordingCard {
 
   /// Semitons.
   final int tone;
+
+  /// % do andamento original.
+  final int speed;
   final double sungSeconds;
   final double megabytes;
 
@@ -164,6 +167,7 @@ class RecordingCard {
     required this.startedAt,
     this.points,
     required this.tone,
+    required this.speed,
     required this.sungSeconds,
     required this.megabytes,
     this.problem,
@@ -178,6 +182,7 @@ class RecordingCard {
       startedAt.hashCode ^
       points.hashCode ^
       tone.hashCode ^
+      speed.hashCode ^
       sungSeconds.hashCode ^
       megabytes.hashCode ^
       problem.hashCode;
@@ -194,6 +199,7 @@ class RecordingCard {
           startedAt == other.startedAt &&
           points == other.points &&
           tone == other.tone &&
+          speed == other.speed &&
           sungSeconds == other.sungSeconds &&
           megabytes == other.megabytes &&
           problem == other.problem;
