@@ -50,6 +50,8 @@ pub struct SongView {
     pub show_original: bool,
     /// O ponteiro de afinação começa à mostra.
     pub show_needle: bool,
+    /// Escala de treino: a nota fica só no histórico.
+    pub exercise: bool,
     /// Acertos em verde ao abrir (tecla L troca): caixa acertada e curva verdes por cima dela.
     pub green_hits: bool,
     /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
@@ -187,6 +189,8 @@ pub struct Outcome {
     pub speed: u32,
     /// Cantou em outro tom ou andamento: a nota fica só no histórico, fora do placar.
     pub changed: bool,
+    /// Escala de treino: a nota fica só no histórico, fora do placar.
+    pub exercise: bool,
     pub recorded: bool,
     pub previous_best: Option<i64>,
     pub places: Vec<Place>,

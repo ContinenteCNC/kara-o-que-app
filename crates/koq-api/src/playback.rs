@@ -233,6 +233,7 @@ impl Session {
             voice_wave,
             show_original,
             show_needle: false,
+            exercise: koq_core::scale::is_exercise(&self.song),
             green_hits,
             curve_gap,
             monitor: false,

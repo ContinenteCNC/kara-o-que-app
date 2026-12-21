@@ -1,5 +1,26 @@
 # Histórico
 
+## 0.13.0 (2026-12-21)
+
+- **Escalas de treino**: Biblioteca > "Criar escala" (`Ctrl+E`). Escolhe a escala (maior, menor natural, harmônica e
+  melódica, pentatônicas maior e menor, cromática, modos dórico, frígio, lídio, mixolídio e lócrio), o tom, a oitava (1 a
+  6), a extensão (1 ou 2 oitavas), o sentido (sobe, desce, sobe e desce), a duração de cada nota (0,1 a 4 s), o espaço
+  entre as notas (0 a 2 s) e as repetições (1 a 20). A tela mostra as notas e a duração total e lembra os últimos
+  ajustes. **C** cria e abre.
+- O programa grava o `.txt` do UltraStar (letra = nomes das notas, `#BPM:600`, 2 s antes da primeira nota, pausa de
+  1,5 s entre repetições, uma frase por subida ou descida) e o áudio em FLAC, em `<pasta de músicas>/Escalas de
+  treino/<título>/`. O `.txt` abre em outros programas do UltraStar.
+- Áudio: um timbre sintetizado parecido com piano (parciais levemente esticados, duas cordas, martelo e abafador), sem
+  arquivos de amostra. O detector do programa ouve as notas na altura certa (teste). Um piano de amostras gravadas pode
+  entrar depois como outro instrumento (`koq_media::instrument::Instrument`).
+- Uma escala com as mesmas notas e tempos (o mesmo hash) não é criada de novo: abre a que já existe ("Essa escala já
+  existia"). Outra com o mesmo título ganha " (2)".
+- **Escalas ficam fora do placar**: a marca `#KOQ-EXERCISE` no `.txt` faz a sessão ser salva fora do placar (local e
+  online), como no tom ou andamento mudados. A Biblioteca mostra "Escala de treino" e tem o filtro "Escalas"; o
+  resultado e a tela "Antes de cantar" avisam.
+- `koq scale PASTA [...]` cria uma escala pela linha de comando.
+- Textos novos em português e inglês; os outros 8 idiomas vêm antes de juntar na main.
+
 ## 0.12.1 (2026-12-21)
 
 - **Placar só no original** (decisão do dono): nota cantada em outro tom OU em outro andamento fica só no histórico,

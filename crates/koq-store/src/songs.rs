@@ -77,6 +77,8 @@ pub struct Entry {
     pub hash: Option<String>,
     /// Artista, título e letra sem acentos nem maiúsculas, para a busca.
     pub key: String,
+    /// Escala de treino ([`koq_core::scale::is_exercise`]): fica fora do placar.
+    pub exercise: bool,
 }
 
 /// Pastas de músicas do config.json ou, sem nenhuma, a padrão.
@@ -160,6 +162,7 @@ fn read(txt: &Path) -> Result<Option<Entry>> {
                 duet: false,
                 broken: true,
                 hash: None,
+                exercise: false,
             }));
         }
         _ => return Ok(None),
@@ -178,6 +181,7 @@ fn read(txt: &Path) -> Result<Option<Entry>> {
         duet: song.warnings.contains(&Warning::Duet),
         broken: false,
         hash: Some(koq_core::summary::song_hash(&song)),
+        exercise: koq_core::scale::is_exercise(&song),
     }))
 }
 

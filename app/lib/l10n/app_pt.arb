@@ -1109,5 +1109,65 @@
         "type": "String"
       }
     }
-  }
+  },
+  "createScale": "Criar escala",
+  "keyCreateScale": "criar escala",
+  "scaleScreen": "Escala de treino",
+  "scaleIntro": "O programa toca a escala com um som de piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.",
+  "scaleKind": "Escala",
+  "scaleMajor": "Maior",
+  "scaleNaturalMinor": "Menor natural",
+  "scaleHarmonicMinor": "Menor harmônica",
+  "scaleMelodicMinor": "Menor melódica",
+  "scaleMelodicHint": "Sobe com a 6ª e a 7ª maiores e desce como a menor natural",
+  "scaleMajorPentatonic": "Pentatônica maior",
+  "scaleMinorPentatonic": "Pentatônica menor",
+  "scaleChromatic": "Cromática",
+  "scaleDorian": "Modo dórico",
+  "scalePhrygian": "Modo frígio",
+  "scaleLydian": "Modo lídio",
+  "scaleMixolydian": "Modo mixolídio",
+  "scaleLocrian": "Modo lócrio",
+  "scaleTonic": "Tom",
+  "scaleTonicHint": "A nota em que a escala começa e termina",
+  "scaleOctave": "Oitava",
+  "scaleOctaveHint": "A 4 é a do dó central do piano. Vozes graves costumam ir bem na 2 e na 3; agudas, na 3 e na 4",
+  "scaleSpan": "Extensão",
+  "scaleSpanOne": "1 oitava",
+  "scaleSpanTwo": "2 oitavas",
+  "scaleDirection": "Sentido",
+  "scaleUp": "Sobe",
+  "scaleDown": "Desce",
+  "scaleUpDown": "Sobe e desce",
+  "scaleNoteLength": "Duração de cada nota",
+  "scaleGap": "Espaço entre as notas",
+  "scaleGapHint": "Silêncio para respirar ou se preparar para a próxima nota",
+  "scaleRepeats": "Repetições",
+  "scaleRepeatsHint": "Entre uma repetição e outra há uma pausa de 1,5 s",
+  "scaleSeconds": "{s} s",
+  "@scaleSeconds": {
+    "placeholders": {
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "scaleNotes": "Notas",
+  "scaleTotal": "Duração total: {time}",
+  "@scaleTotal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scaleCreate": "Criar e abrir",
+  "scaleCreating": "Criando a escala...",
+  "scaleCreated": "Escala criada na Biblioteca",
+  "scaleExisted": "Essa escala já existia: é ela que vai abrir",
+  "scaleFolder": "Escalas de treino",
+  "scaleNoteNames": "Dó,Dó#,Ré,Ré#,Mi,Fá,Fá#,Sol,Sol#,Lá,Lá#,Si",
+  "stateExercise": "Escala de treino",
+  "filterExercises": "Escalas",
+  "exerciseOffBoard": "Escala de treino: fica só no histórico, fora do placar"
 }

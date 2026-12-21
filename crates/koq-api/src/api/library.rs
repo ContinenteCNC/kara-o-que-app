@@ -66,6 +66,8 @@ pub enum Situation {
     Ready,
     /// Só a música completa: a voz original não pode ser desligada.
     NoSplit,
+    /// Escala de treino feita pelo programa: canta, mas fica fora do placar.
+    Exercise,
     NoAudio,
     Broken,
 }
@@ -123,6 +125,7 @@ pub fn list_songs() -> Result<Library, AppError> {
             seconds: seconds.unwrap_or(s.end),
             situation: match s.audio {
                 _ if s.broken => Situation::Broken,
+                Audio::Mix | Audio::Split if s.exercise => Situation::Exercise,
                 Audio::Split => Situation::Ready,
                 Audio::Mix => Situation::NoSplit,
                 Audio::Missing => Situation::NoAudio,

@@ -245,3 +245,14 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   `*_original_only.sql` marca `hidden` nas notas com tom e uma restrição recusa novas. O resumo continua `v:1`, sem
   andamento (nunca é enviado fora do original).
 
+
+## Escalas de treino (0.13.0, pedido do dono 2026-12-21)
+- `koq_core::scale` (escalas, tempos, `.txt`), `koq_media::instrument` (`Instrument`; por enquanto só `SynthPiano`),
+  `koq_media::exercise::create` (pasta, FLAC mono 48 kHz, não repete um exercício com o mesmo hash), API em
+  `koq-api/src/api/exercise.rs`, tela `app/lib/screens/scale.dart`. `koq scale PASTA` faz o mesmo pela linha de comando.
+- `#BPM:600` (beat de 25 ms), `#GAP:2000`, `#KOQ-EXERCISE:scale` marca o exercício: `Session.ranked` sai falso ao salvar
+  e o resultado não entra no placar (`Outcome.exercise`, `SongView.exercise`, `Situation::Exercise`).
+- Medido: o áudio sintetizado como "voz" contra o próprio `.txt` dá 9429 (`koq score --delay 0 --latency 0`).
+- Próximo passo combinado com o dono: piano de amostras Salamander Grand V3 (CC-BY 3.0, de 3 em 3 semitons) como outro
+  `Instrument`, com o sintetizado de alternativa.
+- Textos novos só em pt e en durante os testes; os 10 idiomas antes de juntar na main (combinado com o dono).

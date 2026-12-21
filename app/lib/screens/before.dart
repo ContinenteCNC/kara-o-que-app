@@ -309,6 +309,13 @@ class _BeforeScreenState extends State<BeforeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(tr.step3, style: sora(22, FontWeight.w700)),
+                if (view.exercise) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    tr.exerciseOffBoard,
+                    style: inter(13, color: Palco.secondary),
+                  ),
+                ],
                 const SizedBox(height: 24),
                 // Enter canta de qualquer campo; nos botões, aciona o botão.
                 CallbackShortcuts(

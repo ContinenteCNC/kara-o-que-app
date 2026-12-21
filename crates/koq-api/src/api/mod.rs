@@ -1,4 +1,5 @@
 pub mod app;
+pub mod exercise;
 pub mod library;
 pub mod online;
 pub mod prepare;

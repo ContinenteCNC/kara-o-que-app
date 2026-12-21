@@ -1908,4 +1908,152 @@ class TextsNl extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Sluit de browser en probeer het opnieuw. Chrome en Edge blokkeren dit op Windows meestal: gebruik Firefox of een cookiebestand in $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Criar escala';
+
+  @override
+  String get keyCreateScale => 'criar escala';
+
+  @override
+  String get scaleScreen => 'Escala de treino';
+
+  @override
+  String get scaleIntro =>
+      'O programa toca a escala com um som de piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.';
+
+  @override
+  String get scaleKind => 'Escala';
+
+  @override
+  String get scaleMajor => 'Maior';
+
+  @override
+  String get scaleNaturalMinor => 'Menor natural';
+
+  @override
+  String get scaleHarmonicMinor => 'Menor harmônica';
+
+  @override
+  String get scaleMelodicMinor => 'Menor melódica';
+
+  @override
+  String get scaleMelodicHint =>
+      'Sobe com a 6ª e a 7ª maiores e desce como a menor natural';
+
+  @override
+  String get scaleMajorPentatonic => 'Pentatônica maior';
+
+  @override
+  String get scaleMinorPentatonic => 'Pentatônica menor';
+
+  @override
+  String get scaleChromatic => 'Cromática';
+
+  @override
+  String get scaleDorian => 'Modo dórico';
+
+  @override
+  String get scalePhrygian => 'Modo frígio';
+
+  @override
+  String get scaleLydian => 'Modo lídio';
+
+  @override
+  String get scaleMixolydian => 'Modo mixolídio';
+
+  @override
+  String get scaleLocrian => 'Modo lócrio';
+
+  @override
+  String get scaleTonic => 'Tom';
+
+  @override
+  String get scaleTonicHint => 'A nota em que a escala começa e termina';
+
+  @override
+  String get scaleOctave => 'Oitava';
+
+  @override
+  String get scaleOctaveHint =>
+      'A 4 é a do dó central do piano. Vozes graves costumam ir bem na 2 e na 3; agudas, na 3 e na 4';
+
+  @override
+  String get scaleSpan => 'Extensão';
+
+  @override
+  String get scaleSpanOne => '1 oitava';
+
+  @override
+  String get scaleSpanTwo => '2 oitavas';
+
+  @override
+  String get scaleDirection => 'Sentido';
+
+  @override
+  String get scaleUp => 'Sobe';
+
+  @override
+  String get scaleDown => 'Desce';
+
+  @override
+  String get scaleUpDown => 'Sobe e desce';
+
+  @override
+  String get scaleNoteLength => 'Duração de cada nota';
+
+  @override
+  String get scaleGap => 'Espaço entre as notas';
+
+  @override
+  String get scaleGapHint =>
+      'Silêncio para respirar ou se preparar para a próxima nota';
+
+  @override
+  String get scaleRepeats => 'Repetições';
+
+  @override
+  String get scaleRepeatsHint =>
+      'Entre uma repetição e outra há uma pausa de 1,5 s';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String get scaleNotes => 'Notas';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Duração total: $time';
+  }
+
+  @override
+  String get scaleCreate => 'Criar e abrir';
+
+  @override
+  String get scaleCreating => 'Criando a escala...';
+
+  @override
+  String get scaleCreated => 'Escala criada na Biblioteca';
+
+  @override
+  String get scaleExisted => 'Essa escala já existia: é ela que vai abrir';
+
+  @override
+  String get scaleFolder => 'Escalas de treino';
+
+  @override
+  String get scaleNoteNames => 'Dó,Dó#,Ré,Ré#,Mi,Fá,Fá#,Sol,Sol#,Lá,Lá#,Si';
+
+  @override
+  String get stateExercise => 'Escala de treino';
+
+  @override
+  String get filterExercises => 'Escalas';
+
+  @override
+  String get exerciseOffBoard =>
+      'Escala de treino: fica só no histórico, fora do placar';
 }

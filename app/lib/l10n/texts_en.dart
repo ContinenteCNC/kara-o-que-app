@@ -1889,4 +1889,151 @@ class TextsEn extends Texts {
   String errCookiesDo(String where, String detail) {
     return 'Close the browser and try again. Chrome and Edge on Windows usually block this: use Firefox or a cookies file in $where. ($detail)';
   }
+
+  @override
+  String get createScale => 'Create scale';
+
+  @override
+  String get keyCreateScale => 'create scale';
+
+  @override
+  String get scaleScreen => 'Practice scale';
+
+  @override
+  String get scaleIntro =>
+      'The program plays the scale with a piano sound and adds it to the Library as a song. Practice scales stay in the history only, off the ranking.';
+
+  @override
+  String get scaleKind => 'Scale';
+
+  @override
+  String get scaleMajor => 'Major';
+
+  @override
+  String get scaleNaturalMinor => 'Natural minor';
+
+  @override
+  String get scaleHarmonicMinor => 'Harmonic minor';
+
+  @override
+  String get scaleMelodicMinor => 'Melodic minor';
+
+  @override
+  String get scaleMelodicHint =>
+      'Goes up with a major 6th and 7th and comes down as the natural minor';
+
+  @override
+  String get scaleMajorPentatonic => 'Major pentatonic';
+
+  @override
+  String get scaleMinorPentatonic => 'Minor pentatonic';
+
+  @override
+  String get scaleChromatic => 'Chromatic';
+
+  @override
+  String get scaleDorian => 'Dorian mode';
+
+  @override
+  String get scalePhrygian => 'Phrygian mode';
+
+  @override
+  String get scaleLydian => 'Lydian mode';
+
+  @override
+  String get scaleMixolydian => 'Mixolydian mode';
+
+  @override
+  String get scaleLocrian => 'Locrian mode';
+
+  @override
+  String get scaleTonic => 'Key';
+
+  @override
+  String get scaleTonicHint => 'The note where the scale starts and ends';
+
+  @override
+  String get scaleOctave => 'Octave';
+
+  @override
+  String get scaleOctaveHint =>
+      '4 is the octave of middle C. Low voices usually do well in 2 and 3; high voices in 3 and 4';
+
+  @override
+  String get scaleSpan => 'Range';
+
+  @override
+  String get scaleSpanOne => '1 octave';
+
+  @override
+  String get scaleSpanTwo => '2 octaves';
+
+  @override
+  String get scaleDirection => 'Direction';
+
+  @override
+  String get scaleUp => 'Up';
+
+  @override
+  String get scaleDown => 'Down';
+
+  @override
+  String get scaleUpDown => 'Up and down';
+
+  @override
+  String get scaleNoteLength => 'Length of each note';
+
+  @override
+  String get scaleGap => 'Gap between notes';
+
+  @override
+  String get scaleGapHint =>
+      'Silence to breathe or get ready for the next note';
+
+  @override
+  String get scaleRepeats => 'Repetitions';
+
+  @override
+  String get scaleRepeatsHint => 'There is a 1.5 s pause between repetitions';
+
+  @override
+  String scaleSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String get scaleNotes => 'Notes';
+
+  @override
+  String scaleTotal(String time) {
+    return 'Total length: $time';
+  }
+
+  @override
+  String get scaleCreate => 'Create and open';
+
+  @override
+  String get scaleCreating => 'Creating the scale...';
+
+  @override
+  String get scaleCreated => 'Scale added to the Library';
+
+  @override
+  String get scaleExisted => 'This scale already existed: opening it';
+
+  @override
+  String get scaleFolder => 'Practice scales';
+
+  @override
+  String get scaleNoteNames => 'C,C#,D,D#,E,F,F#,G,G#,A,A#,B';
+
+  @override
+  String get stateExercise => 'Practice scale';
+
+  @override
+  String get filterExercises => 'Scales';
+
+  @override
+  String get exerciseOffBoard =>
+      'Practice scale: stays in the history only, off the ranking';
 }

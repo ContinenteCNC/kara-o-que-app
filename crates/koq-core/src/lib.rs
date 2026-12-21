@@ -7,6 +7,7 @@ pub mod conv;
 pub mod fx;
 pub mod noise;
 pub mod pitch;
+pub mod scale;
 pub mod score;
 pub mod sha256;
 pub mod summary;
