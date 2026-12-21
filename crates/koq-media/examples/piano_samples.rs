@@ -68,7 +68,9 @@ fn main() {
         let path = Path::new(&src).join("Samples").join(&file);
         let stereo = decode::load_stereo(&path, RATE).unwrap();
         let mono: Vec<f32> = stereo
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|f| 0.5 * (f[0] + f[1]))
             .collect();
         let peak = mono.iter().fold(0.0f32, |m, v| m.max(v.abs()));

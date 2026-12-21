@@ -172,11 +172,17 @@ Nella sezione **Registrazioni** (o con `Invio` su una riga della Cronologia):
 
 In **Libreria > Aggiungi canzoni** (`Ctrl+N`):
 
-1. **U** apre [USDB](https://usdb.animux.de/), il sito con note e testi di UltraStar (serve un account gratuito). Scarica il `.txt` della canzone.
+1. **B** cerca su [USDB](https://usdb.animux.de/), il sito con note e testi di UltraStar, dentro il programma (serve un account gratuito del sito; si può creare dal programma). **U** apre il sito nel browser, se preferisci scaricare lì il `.txt`.
 2. **P** apre la **cartella di ingresso**. Metti lì il `.txt`.
 3. **Invio** prepara: il programma scarica l'audio di YouTube indicato nel `.txt` (tag `#VIDEO`), separa la voce dalla base con UVR e mette la canzone pronta nella tua cartella delle canzoni. La barra mostra l'avanzamento e il tempo che manca.
 
 ![Aggiungi canzoni: USDB, cartella di ingresso e preparare](docs/img/tutorial-en/05-adicionar-musicas.png)
+
+**Cerca su USDB**: entra con il tuo account del sito (**Ricorda su questo PC** salva la password in Gestione credenziali di Windows; dopo il campo mostra solo punti e il programma aspetta che tu clicchi su **Entra**). Cerca per artista e titolo; **Altre opzioni di ricerca** offre gli stessi campi del sito (edizione, lingua, genere, anno, autore, ordine, canzoni per pagina, solo con note dorate, solo verificate [SC]). Clicca una canzone per metterla in **coda**: il programma aspetta il conto alla rovescia che il sito chiede prima di ogni download, come nel browser (chi ha caricato canzoni proprie su USDB aspetta meno), e il `.txt` va da solo nella cartella di ingresso. Con **Prepara automaticamente le nuove canzoni** (Impostazioni > Canzoni e separazione, attivo di default), ogni canzone passa subito alla preparazione: gli audio di YouTube si scaricano insieme (fino a 5 di default) e la voce viene separata una canzone alla volta. La coda continua anche se esci dalla schermata o chiudi il programma.
+
+![Cerca su USDB: altre opzioni e la coda con il conto alla rovescia del sito](docs/usdb/3-buscar-en.png)
+
+> **USDB a tuo rischio.** Kara-o-que? non fa parte di USDB e aspetta ancora l’autorizzazione dello staff del sito. Il programma si comporta come una persona che usa il sito: cerca e scarica solo ciò che chiedi, una richiesta alla volta con almeno 1 secondo tra l’una e l’altra, rispetta l’attesa di ogni download e si ferma se il sito rifiuta o cambia. Per spegnere tutto, metti `"usdb": {"enabled": false}` nel `config.json` della cartella dei dati.
 
 La prima volta chiede di scaricare **yt-dlp** e **Deno** (68 MB, per leggere YouTube) e il modello di separazione (913 MB), sempre dai siti ufficiali e controllando ogni file. Scarica solo canzoni che hai il diritto di usare; l'audio resta sul tuo computer.
 

@@ -114,10 +114,14 @@ pub(crate) fn download(
         other => other.clone(),
     };
     let out = to.join("mix.mp3");
+    // O yt-dlp recomeça a porcentagem a cada parte que baixa (e na 2ª tentativa): a barra só anda para a frente.
+    let shown = std::cell::Cell::new(0.0_f64);
     let on_line = |line: &str| {
         if let Some(percent) = line.strip_prefix("PCT") {
             if let Ok(p) = percent.trim().trim_end_matches('%').parse::<f64>() {
-                progress(Report::new(Step::Downloading, Some(p / 100.0)));
+                let p = (p / 100.0).clamp(0.0, 1.0).max(shown.get());
+                shown.set(p);
+                progress(Report::new(Step::Downloading, Some(p)));
             }
         } else if line.starts_with("[ExtractAudio]") {
             progress(Report::new(Step::Converting, None));
@@ -125,7 +129,10 @@ pub(crate) fn download(
     };
     let mut failure = String::new();
     for attempt in 0..2 {
-        progress(Report::new(Step::Downloading, None));
+        progress(Report::new(
+            Step::Downloading,
+            (shown.get() > 0.0).then(|| shown.get()),
+        ));
         let mut command = ytdlp(&tools, uvr, video, &cookies, to);
         let end = run(&mut command, cancel, on_line, || {})?;
         if end.status.success() && out.is_file() {

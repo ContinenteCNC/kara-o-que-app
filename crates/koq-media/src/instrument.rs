@@ -151,7 +151,12 @@ fn recordings() -> &'static [(i32, Vec<f32>, f64)] {
         let mono = |bytes, gain_db: f64| {
             let gain = 10f64.powf(gain_db / 20.0) as f32;
             let stereo = decode::load_bytes(bytes, "flac", RATE).unwrap_or_default();
-            stereo.chunks_exact(2).map(|f| f[0] * gain).collect()
+            stereo
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|f| f[0] * gain)
+                .collect()
         };
         SAMPLES
             .iter()

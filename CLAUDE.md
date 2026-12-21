@@ -10,6 +10,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `crates/koq-core`: UltraStar, YIN, pontuação, efeitos de voz. Só números entram e saem.
 - `crates/koq-audio`: motor de áudio, gravação, latência. `koq-media`: decodificação, LUFS, tom.
 - `crates/koq-store`: SQLite, config.json, gravações. `koq-prep`: baixar e separar músicas.
+- `crates/koq-usdb`: conta, busca e download do `.txt` no USDB. Todo o HTML do site em `site.rs` ([S] = a confirmar).
+  Na main desde a 0.14.0 (decisão do Bruno, por conta e risco dele, enquanto espera a autorização do pessoal do
+  USDB). Testes só com `tests/fixtures`; o site de verdade só pelo programa, com a espera e o ritmo de `pace.rs`.
 - `crates/koq-platform`: o que muda por sistema, atrás de traits; só de PC = feature `desktop`.
 - `crates/koq-api`: única crate que o Flutter enxerga (flutter_rust_bridge 2.13.0).
 - `crates/koq-cli`: comando `koq`, para medir em hardware sem interface.

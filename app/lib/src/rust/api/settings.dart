@@ -8,8 +8,8 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `curve_gap`, `installer_language`, `key`, `key`, `key`, `read`, `read`, `read`, `shown`, `uvr_pending`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
+// These functions are ignored because they are not marked as `pub`: `curve_gap`, `installer_language`, `key`, `key`, `key`, `read`, `read`, `read`, `shown`, `uvr_pending`, `youtube_parallel`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
 
 Future<SettingsView> settings() =>
     RustLib.instance.api.crateApiSettingsSettings();
@@ -181,6 +181,9 @@ enum Number {
 
   /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
   curveGap,
+
+  /// Downloads do YouTube ao mesmo tempo no preparo (1 a [`YOUTUBE_PARALLEL_MAX`]); a separação é sempre uma.
+  youtubeParallel,
 }
 
 class SettingsView {
@@ -204,8 +207,14 @@ class SettingsView {
   final bool showNeedle;
   final bool monitor;
   final double monitorDb;
+
+  /// Ver [`Number::YoutubeParallel`].
+  final double youtubeParallel;
   final bool greenHits;
   final bool autoUpload;
+
+  /// Ver [`Toggle::UsdbAutoPrepare`].
+  final bool usdbAutoPrepare;
   final double curveGap;
   final String? microphone;
   final String? output;
@@ -244,8 +253,10 @@ class SettingsView {
     required this.showNeedle,
     required this.monitor,
     required this.monitorDb,
+    required this.youtubeParallel,
     required this.greenHits,
     required this.autoUpload,
+    required this.usdbAutoPrepare,
     required this.curveGap,
     this.microphone,
     this.output,
@@ -280,8 +291,10 @@ class SettingsView {
       showNeedle.hashCode ^
       monitor.hashCode ^
       monitorDb.hashCode ^
+      youtubeParallel.hashCode ^
       greenHits.hashCode ^
       autoUpload.hashCode ^
+      usdbAutoPrepare.hashCode ^
       curveGap.hashCode ^
       microphone.hashCode ^
       output.hashCode ^
@@ -318,8 +331,10 @@ class SettingsView {
           showNeedle == other.showNeedle &&
           monitor == other.monitor &&
           monitorDb == other.monitorDb &&
+          youtubeParallel == other.youtubeParallel &&
           greenHits == other.greenHits &&
           autoUpload == other.autoUpload &&
+          usdbAutoPrepare == other.usdbAutoPrepare &&
           curveGap == other.curveGap &&
           microphone == other.microphone &&
           output == other.output &&
@@ -384,4 +399,7 @@ enum Toggle {
 
   /// Toda sessão que vale vai sozinha para o ranking online (padrão: só as escolhidas).
   autoUpload,
+
+  /// Música baixada do USDB já é preparada (áudio do YouTube e separação da voz), sem clicar em Preparar.
+  usdbAutoPrepare,
 }

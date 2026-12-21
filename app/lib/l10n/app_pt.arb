@@ -1184,5 +1184,172 @@
   "scaleSound": "Som",
   "scaleSoundPiano": "Piano",
   "scaleSoundSynth": "Sintetizado",
-  "scaleSoundPianoHint": "Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)"
+  "scaleSoundPianoHint": "Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)",
+  "usdbSearch": "Buscar no USDB",
+  "usdbIntro": "Entre com sua conta do USDB para buscar músicas e baixar o .txt direto para a pasta de entrada.",
+  "usdbUser": "Usuário do USDB",
+  "usdbPassword": "Senha",
+  "usdbRemember": "Lembrar neste PC",
+  "usdbRememberHint": "A senha fica no Gerenciador de Credenciais do Windows.",
+  "usdbSignIn": "Entrar",
+  "usdbSignOut": "Sair",
+  "usdbForget": "Sair e esquecer a senha",
+  "usdbSignedIn": "Conectado como {name}",
+  "@usdbSignedIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbCreate": "Criar conta no USDB",
+  "usdbOpenRegister": "Cadastrar pelo site",
+  "usdbArtist": "Artista",
+  "usdbTitle": "Título",
+  "usdbFind": "Buscar",
+  "usdbSearching": "Buscando no USDB...",
+  "usdbNoResults": "Nenhuma música encontrada.",
+  "usdbResults": "{count} músicas encontradas",
+  "@usdbResults": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbDownload": "Baixar",
+  "usdbDownloaded": "Salvo na pasta de entrada: {file}",
+  "@usdbDownloaded": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbDownloadedMark": "baixada",
+  "usdbDemo": "Modo de demonstração: um USDB de mentira, nada sai deste PC.",
+  "usdbLicenseTitle": "Termo de licença do USDB",
+  "usdbLicenseText": "Ao criar a conta, você aceita o termo de licença do USDB: o site guarda e confere os seus dados, e oferece só os arquivos .txt (nunca áudio nem vídeo). Leia o termo completo no site antes de aceitar.",
+  "usdbLicenseRead": "Ler o termo no site",
+  "usdbAccept": "Aceito",
+  "usdbAcceptWait": "Aceito ({seconds})",
+  "@usdbAcceptWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbEmail": "E-mail",
+  "usdbRepeat": "Repetir a senha",
+  "usdbPasswordsDiffer": "As senhas não são iguais.",
+  "usdbCheckMail": "Conta criada. Se o USDB mandar um e-mail, confirme e depois entre aqui.",
+  "usdbAccountCreated": "Conta criada e conectada.",
+  "usdbSigningIn": "Entrando no USDB...",
+  "usdbFillSearch": "Preencha pelo menos um campo da busca.",
+  "errUsdbOff": "A busca no USDB está desligada",
+  "errUsdbOffDo": "Ela foi desligada no config.json (\"usdb\": \"enabled\").",
+  "errUsdbLogin": "Usuário ou senha do USDB errados",
+  "errUsdbLoginDo": "Confira o que digitou. A conta é a do site do USDB, não a do placar online.",
+  "errUsdbRegister": "O USDB não aceitou o cadastro",
+  "errUsdbRegisterDo": "O nome pode estar em uso ou o e-mail pode ser inválido. Tente outro nome, ou cadastre pelo site.",
+  "errUsdbSession": "A sessão do USDB caiu",
+  "errUsdbSessionDo": "Entre de novo na sua conta do USDB.",
+  "errUsdbSite": "O site do USDB mudou",
+  "errUsdbSiteDo": "O programa não entendeu a página do site e precisa de uma atualização. A página ficou guardada na pasta de dados (usdb-paginas).",
+  "errUsdbBusy": "O USDB pediu para esperar",
+  "errUsdbBusyDo": "Foram pedidos demais. Espere alguns minutos e tente de novo.",
+  "errUsdbOffline": "Sem resposta do USDB",
+  "errUsdbOfflineDo": "Confira a internet ou tente mais tarde. ({detail})",
+  "@errUsdbOfflineDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbPrepareNow": "Preparar agora",
+  "usdbAutoPrepare": "Preparar músicas novas automaticamente",
+  "usdbAutoPrepareHint": "Vale para as baixadas do USDB e para os .txt postos na pasta \"Para baixar\": o programa baixa o áudio do YouTube, separa a voz e põe a música na biblioteca, uma de cada vez. Música que falhou não é tentada de novo sozinha.",
+  "usdbSingReady": "Pronta para cantar",
+  "usdbSingReadyTell": "{title} está pronta para cantar, na biblioteca.",
+  "@usdbSingReadyTell": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbQueueTitle": "Fila de músicas novas",
+  "usdbQueueContinue": "Continuar",
+  "usdbQueueClear": "Limpar a lista",
+  "usdbQueuePaused": "Fila parada.",
+  "usdbQueued": "Na fila",
+  "usdbTxtDownloading": "Baixando o .txt",
+  "usdbDownloadedOnly": "Baixada (falta preparar)",
+  "usdbQueueMore": "+{count} na fila",
+  "usdbSiteWait": "Aguardando o site ({seconds} s)",
+  "autoManyTitle": "{count} músicas esperando na pasta de entrada",
+  "autoManyText": "Preparar todas agora leva um bom tempo (áudio do YouTube e separação da voz de cada uma). Se preferir, deixe para depois e use o botão Preparar quando quiser.",
+  "autoManyYes": "Preparar todas",
+  "@usdbQueueMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@usdbSiteWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "@autoManyTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbWaitHint": "O USDB pede essa espera antes de cada download. Ela pode ser reduzida enviando algumas músicas suas ao banco de dados do site:",
+  "prepDownloaded": "Áudio baixado, aguardando a separação",
+  "youtubeParallel": "Downloads do YouTube ao mesmo tempo",
+  "youtubeParallelHint": "Enquanto a voz de uma música é separada (sempre uma por vez), os áudios das próximas já vão baixando.",
+  "addStep2Usdb": "As músicas baixadas pelo \"Buscar no USDB\" já vão sozinhas para esta pasta.",
+  "addStep3AutoOn": "Novas músicas são preparadas sozinhas. Para desligar, vá em Configurações > Músicas e separação.",
+  "addStep3AutoOff": "O preparo automático está desligado. Para ligar, vá em Configurações > Músicas e separação.",
+  "usdbMoreOptions": "Mais opções de busca",
+  "usdbFewerOptions": "Menos opções",
+  "usdbEdition": "Edição",
+  "usdbLanguage": "Idioma",
+  "usdbGenre": "Gênero",
+  "usdbYear": "Ano",
+  "usdbCreator": "Criador",
+  "usdbSortBy": "Ordenar por",
+  "usdbOrderDefault": "Padrão do site",
+  "usdbOrderDate": "Data",
+  "usdbOrderGolden": "Notas douradas",
+  "usdbOrderRating": "Avaliação",
+  "usdbOrderViews": "Visualizações",
+  "usdbOrderLastChange": "Última alteração",
+  "usdbAscending": "Crescente",
+  "usdbDescending": "Decrescente",
+  "usdbPerPage": "Por página",
+  "usdbOnlyGolden": "Só com notas douradas",
+  "usdbOnlyChecked": "Só músicas conferidas [SC]",
+  "usdbPrevPage": "Anterior",
+  "usdbNextPage": "Próxima",
+  "usdbPage": "Página {n}",
+  "@usdbPage": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbSavedPassword": "Senha guardada no Gerenciador de Credenciais do Windows.",
+  "usdbForgetSaved": "Esquecer senha guardada",
+  "usdbSavedNoReveal": "A senha guardada não é mostrada. Apague e digite para trocar."
 }

@@ -172,11 +172,17 @@ In the **Recordings** section (or with `Enter` on a History line):
 
 In **Library > Add songs** (`Ctrl+N`):
 
-1. **U** opens [USDB](https://usdb.animux.de/), the site with UltraStar notes and lyrics (it needs a free account). Download the song's `.txt`.
+1. **B** searches [USDB](https://usdb.animux.de/), the site with UltraStar notes and lyrics, inside the program (it needs a free account on the site; you can create one from the program). **U** opens the site in the browser, if you prefer to download the `.txt` there.
 2. **P** opens the **input folder**. Put the `.txt` there.
 3. **Enter** prepares it: the program downloads the YouTube audio named in the `.txt` (`#VIDEO` tag), splits the voice from the instrumental with UVR and puts the finished song in your songs folder. The bar shows the progress and the time left.
 
 ![Add songs: USDB, input folder and prepare](docs/img/tutorial-en/05-adicionar-musicas.png)
+
+**Search USDB**: sign in with your account on the site (**Remember on this PC** keeps the password in the Windows Credential Manager; after that the box only shows dots and the program waits for you to click **Sign in**). Search by artist and title; **More search options** brings the same fields as the site (edition, language, genre, year, creator, order, songs per page, only with golden notes, only checked [SC]). Click a song to add it to the **queue**: the program waits the countdown the site asks for before each download, as in the browser (people who uploaded their own songs to USDB wait less), and the `.txt` goes into the input folder by itself. With **Prepare new songs automatically** (Settings > Songs and separation, on by default), each song goes straight to preparation: YouTube audio downloads run together (up to 5 by default) and the voice is separated one song at a time. The queue keeps going if you leave the screen or close the program.
+
+![Search USDB: more options and the queue with the site's countdown](docs/usdb/3-buscar-en.png)
+
+> **USDB at your own risk.** Kara-o-que? is not part of USDB and is still waiting for the site team's approval. The program behaves like a person using the site: it only searches and downloads what you ask for, one request at a time at least 1 second apart, respects each download's wait and stops if the site refuses or changes. To turn it all off, put `"usdb": {"enabled": false}` in `config.json` in the data folder.
 
 The first time, it asks to download **yt-dlp** and **Deno** (68 MB, to read YouTube) and the separation model (913 MB), always from the official sites and checking each file. Only download songs you have the right to use; the audio stays on your computer.
 

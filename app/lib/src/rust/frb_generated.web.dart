@@ -16,6 +16,8 @@ import 'api/recordings.dart';
 import 'api/scores.dart';
 import 'api/settings.dart';
 import 'api/stage.dart';
+import 'api/usdb.dart';
+import 'api/usdb_queue.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -128,6 +130,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PrepStatus dco_decode_box_autoadd_prep_status(dynamic raw);
 
   @protected
+  PrepStep dco_decode_box_autoadd_prep_step(dynamic raw);
+
+  @protected
   Problem dco_decode_box_autoadd_problem(dynamic raw);
 
   @protected
@@ -135,6 +140,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   int dco_decode_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  UsdbOrder dco_decode_box_autoadd_usdb_order(dynamic raw);
+
+  @protected
+  UsdbQuery dco_decode_box_autoadd_usdb_query(dynamic raw);
+
+  @protected
+  UsdbSong dco_decode_box_autoadd_usdb_song(dynamic raw);
 
   @protected
   VoiceSettings dco_decode_box_autoadd_voice_settings(dynamic raw);
@@ -230,6 +244,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Upload> dco_decode_list_upload(dynamic raw);
 
   @protected
+  List<UsdbItem> dco_decode_list_usdb_item(dynamic raw);
+
+  @protected
+  List<UsdbSong> dco_decode_list_usdb_song(dynamic raw);
+
+  @protected
   NoteKind dco_decode_note_kind(dynamic raw);
 
   @protected
@@ -260,10 +280,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PrepStatus? dco_decode_opt_box_autoadd_prep_status(dynamic raw);
 
   @protected
+  PrepStep? dco_decode_opt_box_autoadd_prep_step(dynamic raw);
+
+  @protected
   Problem? dco_decode_opt_box_autoadd_problem(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  UsdbOrder? dco_decode_opt_box_autoadd_usdb_order(dynamic raw);
 
   @protected
   OriginalVoice dco_decode_original_voice(dynamic raw);
@@ -386,6 +412,33 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UploadStatus dco_decode_upload_status(dynamic raw);
 
   @protected
+  UsdbItem dco_decode_usdb_item(dynamic raw);
+
+  @protected
+  UsdbItemState dco_decode_usdb_item_state(dynamic raw);
+
+  @protected
+  UsdbMode dco_decode_usdb_mode(dynamic raw);
+
+  @protected
+  UsdbOrder dco_decode_usdb_order(dynamic raw);
+
+  @protected
+  UsdbQuery dco_decode_usdb_query(dynamic raw);
+
+  @protected
+  UsdbQueue dco_decode_usdb_queue(dynamic raw);
+
+  @protected
+  UsdbRegistered dco_decode_usdb_registered(dynamic raw);
+
+  @protected
+  UsdbSong dco_decode_usdb_song(dynamic raw);
+
+  @protected
+  UsdbState dco_decode_usdb_state(dynamic raw);
+
+  @protected
   BigInt dco_decode_usize(dynamic raw);
 
   @protected
@@ -478,6 +531,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PrepStatus sse_decode_box_autoadd_prep_status(SseDeserializer deserializer);
 
   @protected
+  PrepStep sse_decode_box_autoadd_prep_step(SseDeserializer deserializer);
+
+  @protected
   Problem sse_decode_box_autoadd_problem(SseDeserializer deserializer);
 
   @protected
@@ -487,6 +543,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  UsdbOrder sse_decode_box_autoadd_usdb_order(SseDeserializer deserializer);
+
+  @protected
+  UsdbQuery sse_decode_box_autoadd_usdb_query(SseDeserializer deserializer);
+
+  @protected
+  UsdbSong sse_decode_box_autoadd_usdb_song(SseDeserializer deserializer);
 
   @protected
   VoiceSettings sse_decode_box_autoadd_voice_settings(
@@ -588,6 +653,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Upload> sse_decode_list_upload(SseDeserializer deserializer);
 
   @protected
+  List<UsdbItem> sse_decode_list_usdb_item(SseDeserializer deserializer);
+
+  @protected
+  List<UsdbSong> sse_decode_list_usdb_song(SseDeserializer deserializer);
+
+  @protected
   NoteKind sse_decode_note_kind(SseDeserializer deserializer);
 
   @protected
@@ -624,10 +695,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  PrepStep? sse_decode_opt_box_autoadd_prep_step(SseDeserializer deserializer);
+
+  @protected
   Problem? sse_decode_opt_box_autoadd_problem(SseDeserializer deserializer);
 
   @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  UsdbOrder? sse_decode_opt_box_autoadd_usdb_order(
+    SseDeserializer deserializer,
+  );
 
   @protected
   OriginalVoice sse_decode_original_voice(SseDeserializer deserializer);
@@ -750,6 +829,33 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UploadStatus sse_decode_upload_status(SseDeserializer deserializer);
 
   @protected
+  UsdbItem sse_decode_usdb_item(SseDeserializer deserializer);
+
+  @protected
+  UsdbItemState sse_decode_usdb_item_state(SseDeserializer deserializer);
+
+  @protected
+  UsdbMode sse_decode_usdb_mode(SseDeserializer deserializer);
+
+  @protected
+  UsdbOrder sse_decode_usdb_order(SseDeserializer deserializer);
+
+  @protected
+  UsdbQuery sse_decode_usdb_query(SseDeserializer deserializer);
+
+  @protected
+  UsdbQueue sse_decode_usdb_queue(SseDeserializer deserializer);
+
+  @protected
+  UsdbRegistered sse_decode_usdb_registered(SseDeserializer deserializer);
+
+  @protected
+  UsdbSong sse_decode_usdb_song(SseDeserializer deserializer);
+
+  @protected
+  UsdbState sse_decode_usdb_state(SseDeserializer deserializer);
+
+  @protected
   BigInt sse_decode_usize(SseDeserializer deserializer);
 
   @protected
@@ -864,6 +970,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_prep_step(
+    PrepStep self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_problem(Problem self, SseSerializer serializer);
 
   @protected
@@ -874,6 +986,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_usdb_order(
+    UsdbOrder self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_usdb_query(
+    UsdbQuery self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_usdb_song(
+    UsdbSong self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_voice_settings(
@@ -996,6 +1126,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_upload(List<Upload> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_usdb_item(List<UsdbItem> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_usdb_song(List<UsdbSong> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_note_kind(NoteKind self, SseSerializer serializer);
 
   @protected
@@ -1041,6 +1177,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_prep_step(
+    PrepStep? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_problem(
     Problem? self,
     SseSerializer serializer,
@@ -1048,6 +1190,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_usdb_order(
+    UsdbOrder? self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_original_voice(OriginalVoice self, SseSerializer serializer);
@@ -1174,6 +1322,36 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_upload_status(UploadStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_item(UsdbItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_item_state(UsdbItemState self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_mode(UsdbMode self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_order(UsdbOrder self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_query(UsdbQuery self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_queue(UsdbQueue self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_registered(
+    UsdbRegistered self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_usdb_song(UsdbSong self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_state(UsdbState self, SseSerializer serializer);
 
   @protected
   void sse_encode_usize(BigInt self, SseSerializer serializer);

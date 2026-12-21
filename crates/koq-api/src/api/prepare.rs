@@ -10,9 +10,13 @@ use koq_prep::{PrepError, Step};
 use koq_store::songs;
 use std::path::PathBuf;
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicU32, Ordering};
 
 /// A última lista preparada; continua aqui depois do fim, para mostrar o resultado.
 static BATCH: Mutex<Option<Batch>> = Mutex::new(None);
+
+/// Quantas listas já começaram nesta abertura: a fila do USDB não lê de novo o resultado de uma lista antiga.
+static GENERATION: AtomicU32 = AtomicU32::new(0);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum InboxIssue {
@@ -82,6 +86,11 @@ fn issue(r: Refusal) -> InboxIssue {
     }
 }
 
+/// A pasta de entrada ("Para baixar"), onde o USDB grava o `.txt` baixado.
+pub(crate) fn inbox_folder(english: bool) -> Result<PathBuf, AppError> {
+    Ok(place(english)?.inbox)
+}
+
 /// `english` escolhe o nome da pasta de entrada, se ela ainda não existir.
 pub fn inbox(english: bool) -> Result<Inbox, AppError> {
     let w = place(english)?;
@@ -110,21 +119,72 @@ pub fn accept_notice() -> Result<(), AppError> {
 
 /// Prepara todas as músicas da entrada que dão para preparar. Devolve quantas.
 pub fn prepare_songs(english: bool) -> Result<u32, AppError> {
+    Ok(start(english, |_| true, false)?.len() as u32)
+}
+
+/// Começa uma lista com as músicas da entrada que `pick` escolhe (e que dão para preparar). Devolve os nomes dos
+/// arquivos; vazio se nada serve ou se já há um preparo andando. Com `join`, se há um preparo andando, elas
+/// entram no fim dele (os downloads começam já, sem esperar a separação em andamento).
+fn start(english: bool, pick: impl Fn(&str) -> bool, join: bool) -> Result<Vec<String>, AppError> {
     let mut batch = lock(&BATCH);
-    if batch.as_ref().is_some_and(Batch::running) {
-        return Ok(0);
+    let running = batch.as_ref().is_some_and(Batch::running);
+    if running && !join {
+        return Ok(Vec::new());
     }
     let w = place(english)?;
     let uvr = w.uvr.ok_or(Problem::UvrMissing)?;
     let items: Vec<_> = inbox::pending(&w.inbox)
         .into_iter()
-        .filter(|i| i.video.is_ok())
+        .filter(|i| i.video.is_ok() && pick(&file_name(&i.txt.to_string_lossy())))
         .collect();
-    let count = items.len() as u32;
-    if count > 0 {
-        *batch = Some(Batch::start(uvr, w.model, w.cookies, w.inbox, items));
+    let names = items
+        .iter()
+        .map(|i| file_name(&i.txt.to_string_lossy()))
+        .collect();
+    if running {
+        let added = !items.is_empty() && batch.as_ref().is_some_and(|b| b.add(items));
+        return Ok(if added { names } else { Vec::new() });
     }
-    Ok(count)
+    if !items.is_empty() {
+        GENERATION.fetch_add(1, Ordering::SeqCst);
+        let parallel = data().map_or(5, |d| super::settings::youtube_parallel(&d.config));
+        *batch = Some(Batch::start(
+            uvr, w.model, w.cookies, w.inbox, items, parallel,
+        ));
+    }
+    Ok(names)
+}
+
+/// Só o nome do arquivo, de um caminho com `\` ou `/`.
+pub(crate) fn file_name(path: &str) -> String {
+    path.rsplit(['/', '\\']).next().unwrap_or(path).to_owned()
+}
+
+/// Prepara só estes `.txt` da entrada (nomes de arquivo): a fila do USDB. Entram no preparo em andamento, se houver.
+/// Devolve os nomes que entraram e o número da lista em que entraram.
+pub(crate) fn prepare_only(
+    english: bool,
+    files: &[String],
+) -> Result<(Vec<String>, u32), AppError> {
+    let names = start(english, |name| files.iter().any(|f| f == name), true)?;
+    Ok((names, GENERATION.load(Ordering::SeqCst)))
+}
+
+pub(crate) fn preparing() -> bool {
+    lock(&BATCH).as_ref().is_some_and(Batch::running)
+}
+
+pub(crate) fn notice_seen() -> bool {
+    data().is_ok_and(|d| d.config.get("newsongs", "notice_ok").unwrap_or(false))
+}
+
+/// Por que esta música da entrada não dá para preparar; `None` também se ela não estiver lá.
+pub(crate) fn issue_of(english: bool, file: &str) -> Option<InboxIssue> {
+    let w = place(english).ok()?;
+    let item = inbox::pending(&w.inbox)
+        .into_iter()
+        .find(|i| file_name(&i.txt.to_string_lossy()) == file)?;
+    item.video.err().map(issue)
 }
 
 /// A música em andamento volta para a fila, com o `.txt` intacto.
@@ -155,7 +215,10 @@ pub enum PrepStep {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PrepState {
     Waiting,
+    /// Baixando o áudio ou separando a voz (`PrepRow::step`).
     Working,
+    /// Áudio baixado, esperando a vez da separação.
+    Downloaded,
     Done,
     Failed,
 }
@@ -166,6 +229,10 @@ pub struct PrepRow {
     pub title: String,
     pub state: PrepState,
     pub error: Option<AppError>,
+    /// A etapa desta música (só `Working`): o download e a separação andam juntos, em músicas diferentes.
+    pub step: Option<PrepStep>,
+    pub done: Option<f64>,
+    pub seconds_left: Option<f64>,
 }
 
 pub struct PrepStatus {
@@ -221,11 +288,20 @@ fn step(s: Step) -> PrepStep {
 /// O preparo agora; `None` = nada foi preparado desde que o programa abriu.
 #[flutter_rust_bridge::frb(sync)]
 pub fn prep_status() -> Option<PrepStatus> {
-    let now = lock(&BATCH).as_ref()?.now();
+    status_now().map(|(_, s)| s)
+}
+
+/// O preparo agora e o número da lista (`GENERATION`), lidos juntos.
+pub(crate) fn status_now() -> Option<(u32, PrepStatus)> {
+    let batch = lock(&BATCH);
+    let generation = GENERATION.load(Ordering::SeqCst);
+    let now = batch.as_ref()?.now();
+    drop(batch);
     let rows = now.entries.into_iter().map(|e| {
         let (state, error) = match e.state {
             State::Waiting => (PrepState::Waiting, None),
             State::Working => (PrepState::Working, None),
+            State::Downloaded => (PrepState::Downloaded, None),
             State::Done => (PrepState::Done, None),
             State::Failed(e) => (PrepState::Failed, Some(problem(e))),
         };
@@ -235,16 +311,22 @@ pub fn prep_status() -> Option<PrepStatus> {
             title: e.item.title,
             state,
             error,
+            step: e.report.map(|r| step(r.step)),
+            done: e.report.and_then(|r| r.done),
+            seconds_left: e.report.and_then(|r| r.left),
         }
     });
-    Some(PrepStatus {
-        rows: rows.collect(),
-        step: step(now.report.step),
-        done: now.report.done,
-        seconds_left: now.report.left,
-        running: now.running,
-        failure: now.failure.map(problem),
-    })
+    Some((
+        generation,
+        PrepStatus {
+            rows: rows.collect(),
+            step: step(now.report.step),
+            done: now.report.done,
+            seconds_left: now.report.left,
+            running: now.running,
+            failure: now.failure.map(problem),
+        },
+    ))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -253,12 +335,15 @@ pub enum Site {
     Usdb,
     /// Página oficial do UVR.
     Uvr,
+    /// O termo de licença do USDB, que leva ao cadastro no próprio site.
+    UsdbRegister,
 }
 
 pub fn open_site(which: Site) {
     koq_platform::open(match which {
         Site::Usdb => koq_prep::USDB,
         Site::Uvr => koq_prep::uvr::PAGE,
+        Site::UsdbRegister => koq_usdb::site::LICENSE_URL,
     });
 }
 

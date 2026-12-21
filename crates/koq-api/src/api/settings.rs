@@ -29,6 +29,21 @@ pub enum Number {
     MonitorDb,
     /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
     CurveGap,
+    /// Downloads do YouTube ao mesmo tempo no preparo (1 a [`YOUTUBE_PARALLEL_MAX`]); a separação é sempre uma.
+    YoutubeParallel,
+}
+
+/// Downloads do YouTube ao mesmo tempo (decisão do Bruno, 2026-12-21: 5 por padrão, ajustável).
+pub const YOUTUBE_PARALLEL: f64 = 5.0;
+pub const YOUTUBE_PARALLEL_MAX: f64 = 10.0;
+
+pub(crate) fn youtube_parallel(c: &Config) -> usize {
+    let v = Number::YoutubeParallel.read(c);
+    if v.is_finite() {
+        v.round().clamp(1.0, YOUTUBE_PARALLEL_MAX) as usize
+    } else {
+        YOUTUBE_PARALLEL as usize
+    }
 }
 
 impl Number {
@@ -45,6 +60,7 @@ impl Number {
             Self::PlaybackVocal => ("start", "review_vocal", 0.0),
             Self::MonitorDb => ("monitor", "gain_db", 0.0),
             Self::CurveGap => ("ui", "curve_gap_s", CURVE_GAP),
+            Self::YoutubeParallel => ("newsongs", "youtube_parallel", YOUTUBE_PARALLEL),
         }
     }
 
@@ -71,6 +87,8 @@ pub enum Toggle {
     GreenHits,
     /// Toda sessão que vale vai sozinha para o ranking online (padrão: só as escolhidas).
     AutoUpload,
+    /// Música baixada do USDB já é preparada (áudio do YouTube e separação da voz), sem clicar em Preparar.
+    UsdbAutoPrepare,
 }
 
 impl Toggle {
@@ -85,6 +103,7 @@ impl Toggle {
             Self::Monitor => ("monitor", "on", false),
             Self::GreenHits => ("ui", "green_hits", true),
             Self::AutoUpload => ("online", "auto_send", false),
+            Self::UsdbAutoPrepare => ("newsongs", "auto_prepare", true),
         }
     }
 
@@ -161,8 +180,12 @@ pub struct SettingsView {
     pub show_needle: bool,
     pub monitor: bool,
     pub monitor_db: f64,
+    /// Ver [`Number::YoutubeParallel`].
+    pub youtube_parallel: f64,
     pub green_hits: bool,
     pub auto_upload: bool,
+    /// Ver [`Toggle::UsdbAutoPrepare`].
+    pub usdb_auto_prepare: bool,
     pub curve_gap: f64,
     pub microphone: Option<String>,
     pub output: Option<String>,
@@ -209,8 +232,10 @@ pub fn settings() -> Result<SettingsView, AppError> {
         show_needle: Toggle::ShowNeedle.read(c),
         monitor: Toggle::Monitor.read(c),
         monitor_db: Number::MonitorDb.read(c),
+        youtube_parallel: youtube_parallel(c) as f64,
         green_hits: Toggle::GreenHits.read(c),
         auto_upload: Toggle::AutoUpload.read(c),
+        usdb_auto_prepare: Toggle::UsdbAutoPrepare.read(c),
         curve_gap: curve_gap(c),
         microphone: Choice::Microphone.read(c),
         output: Choice::Output.read(c),

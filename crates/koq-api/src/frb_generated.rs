@@ -42,7 +42,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -124107339;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -566282622;
 
 // Section: executor
 
@@ -3929,6 +3929,483 @@ fn wire__crate__api__online__upload_status_impl(
         },
     )
 }
+fn wire__crate__api__usdb__usdb_download_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_download",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <u32>::sse_decode(&mut deserializer);
+            let api_english = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::usdb::usdb_download(api_id, api_english)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb_queue__usdb_enqueue_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_enqueue",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_song = <crate::api::usdb::UsdbSong>::sse_decode(&mut deserializer);
+            let api_english = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::usdb_queue::usdb_enqueue(api_song, api_english);
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb__usdb_login_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_login",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_user = <String>::sse_decode(&mut deserializer);
+            let api_password = <String>::sse_decode(&mut deserializer);
+            let api_remember = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok =
+                        crate::api::usdb::usdb_login(api_user, api_password, api_remember)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb__usdb_login_saved_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_login_saved",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::usdb::usdb_login_saved()?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb__usdb_logout_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_logout",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_forget = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::usdb::usdb_logout(api_forget);
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb_queue__usdb_queue_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_queue",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::usdb_queue::usdb_queue())?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__usdb_queue__usdb_queue_clear_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_queue_clear",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>({
+                    crate::api::usdb_queue::usdb_queue_clear();
+                })?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__usdb_queue__usdb_queue_new_count_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_queue_new_count",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_english = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::usdb_queue::usdb_queue_new_count(api_english))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb_queue__usdb_queue_pause_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_queue_pause",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>({
+                    crate::api::usdb_queue::usdb_queue_pause();
+                })?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__usdb_queue__usdb_queue_resume_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_queue_resume",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_english = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::usdb_queue::usdb_queue_resume(api_english);
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb_queue__usdb_queue_scan_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_queue_scan",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_english = <bool>::sse_decode(&mut deserializer);
+            let api_take = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::usdb_queue::usdb_queue_scan(api_english, api_take);
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb__usdb_register_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_register",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_user = <String>::sse_decode(&mut deserializer);
+            let api_mail = <String>::sse_decode(&mut deserializer);
+            let api_password = <String>::sse_decode(&mut deserializer);
+            let api_language = <String>::sse_decode(&mut deserializer);
+            let api_remember = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::usdb::usdb_register(
+                        api_user,
+                        api_mail,
+                        api_password,
+                        api_language,
+                        api_remember,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb__usdb_search_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_search",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_query = <crate::api::usdb::UsdbQuery>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::usdb::usdb_search(api_query)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__usdb__usdb_state_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "usdb_state",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::usdb::usdb_state()?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__settings__use_calibration_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -4522,6 +4999,30 @@ impl SseDecode for Vec<crate::api::online::Upload> {
     }
 }
 
+impl SseDecode for Vec<crate::api::usdb_queue::UsdbItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::usdb_queue::UsdbItem>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::usdb::UsdbSong> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::usdb::UsdbSong>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for crate::api::stage::NoteKind {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -4569,6 +5070,7 @@ impl SseDecode for crate::api::settings::Number {
             8 => crate::api::settings::Number::PlaybackVocal,
             9 => crate::api::settings::Number::MonitorDb,
             10 => crate::api::settings::Number::CurveGap,
+            11 => crate::api::settings::Number::YoutubeParallel,
             _ => unreachable!("Invalid variant for Number: {}", inner),
         };
     }
@@ -4651,6 +5153,17 @@ impl SseDecode for Option<crate::api::prepare::PrepStatus> {
     }
 }
 
+impl SseDecode for Option<crate::api::prepare::PrepStep> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::prepare::PrepStep>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::Problem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -4667,6 +5180,17 @@ impl SseDecode for Option<u32> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<u32>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::usdb::UsdbOrder> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::usdb::UsdbOrder>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -4789,12 +5313,18 @@ impl SseDecode for crate::api::prepare::PrepRow {
         let mut var_title = <String>::sse_decode(deserializer);
         let mut var_state = <crate::api::prepare::PrepState>::sse_decode(deserializer);
         let mut var_error = <Option<crate::api::AppError>>::sse_decode(deserializer);
+        let mut var_step = <Option<crate::api::prepare::PrepStep>>::sse_decode(deserializer);
+        let mut var_done = <Option<f64>>::sse_decode(deserializer);
+        let mut var_secondsLeft = <Option<f64>>::sse_decode(deserializer);
         return crate::api::prepare::PrepRow {
             txt: var_txt,
             artist: var_artist,
             title: var_title,
             state: var_state,
             error: var_error,
+            step: var_step,
+            done: var_done,
+            seconds_left: var_secondsLeft,
         };
     }
 }
@@ -4806,8 +5336,9 @@ impl SseDecode for crate::api::prepare::PrepState {
         return match inner {
             0 => crate::api::prepare::PrepState::Waiting,
             1 => crate::api::prepare::PrepState::Working,
-            2 => crate::api::prepare::PrepState::Done,
-            3 => crate::api::prepare::PrepState::Failed,
+            2 => crate::api::prepare::PrepState::Downloaded,
+            3 => crate::api::prepare::PrepState::Done,
+            4 => crate::api::prepare::PrepState::Failed,
             _ => unreachable!("Invalid variant for PrepState: {}", inner),
         };
     }
@@ -4885,6 +5416,13 @@ impl SseDecode for crate::api::Problem {
             24 => crate::api::Problem::NetworkFailed,
             25 => crate::api::Problem::Corrupted,
             26 => crate::api::Problem::DiskFull,
+            27 => crate::api::Problem::UsdbOff,
+            28 => crate::api::Problem::UsdbLoginInvalid,
+            29 => crate::api::Problem::UsdbRegisterRefused,
+            30 => crate::api::Problem::UsdbNotLoggedIn,
+            31 => crate::api::Problem::UsdbSiteChanged,
+            32 => crate::api::Problem::UsdbBusy,
+            33 => crate::api::Problem::UsdbUnreachable,
             _ => unreachable!("Invalid variant for Problem: {}", inner),
         };
     }
@@ -5165,8 +5703,10 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_monitor = <bool>::sse_decode(deserializer);
         let mut var_monitorDb = <f64>::sse_decode(deserializer);
+        let mut var_youtubeParallel = <f64>::sse_decode(deserializer);
         let mut var_greenHits = <bool>::sse_decode(deserializer);
         let mut var_autoUpload = <bool>::sse_decode(deserializer);
+        let mut var_usdbAutoPrepare = <bool>::sse_decode(deserializer);
         let mut var_curveGap = <f64>::sse_decode(deserializer);
         let mut var_microphone = <Option<String>>::sse_decode(deserializer);
         let mut var_output = <Option<String>>::sse_decode(deserializer);
@@ -5198,8 +5738,10 @@ impl SseDecode for crate::api::settings::SettingsView {
             show_needle: var_showNeedle,
             monitor: var_monitor,
             monitor_db: var_monitorDb,
+            youtube_parallel: var_youtubeParallel,
             green_hits: var_greenHits,
             auto_upload: var_autoUpload,
+            usdb_auto_prepare: var_usdbAutoPrepare,
             curve_gap: var_curveGap,
             microphone: var_microphone,
             output: var_output,
@@ -5255,6 +5797,7 @@ impl SseDecode for crate::api::prepare::Site {
         return match inner {
             0 => crate::api::prepare::Site::Usdb,
             1 => crate::api::prepare::Site::Uvr,
+            2 => crate::api::prepare::Site::UsdbRegister,
             _ => unreachable!("Invalid variant for Site: {}", inner),
         };
     }
@@ -5421,6 +5964,7 @@ impl SseDecode for crate::api::settings::Toggle {
             6 => crate::api::settings::Toggle::Monitor,
             7 => crate::api::settings::Toggle::GreenHits,
             8 => crate::api::settings::Toggle::AutoUpload,
+            9 => crate::api::settings::Toggle::UsdbAutoPrepare,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -5503,6 +6047,172 @@ impl SseDecode for crate::api::online::UploadStatus {
             5 => crate::api::online::UploadStatus::Sent,
             6 => crate::api::online::UploadStatus::Refused,
             _ => unreachable!("Invalid variant for UploadStatus: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb_queue::UsdbItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <u32>::sse_decode(deserializer);
+        let mut var_artist = <String>::sse_decode(deserializer);
+        let mut var_title = <String>::sse_decode(deserializer);
+        let mut var_file = <Option<String>>::sse_decode(deserializer);
+        let mut var_state = <crate::api::usdb_queue::UsdbItemState>::sse_decode(deserializer);
+        let mut var_error = <Option<crate::api::AppError>>::sse_decode(deserializer);
+        let mut var_issue = <Option<crate::api::prepare::InboxIssue>>::sse_decode(deserializer);
+        let mut var_wait = <Option<u32>>::sse_decode(deserializer);
+        return crate::api::usdb_queue::UsdbItem {
+            id: var_id,
+            artist: var_artist,
+            title: var_title,
+            file: var_file,
+            state: var_state,
+            error: var_error,
+            issue: var_issue,
+            wait: var_wait,
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb_queue::UsdbItemState {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::usdb_queue::UsdbItemState::Waiting,
+            1 => crate::api::usdb_queue::UsdbItemState::Downloading,
+            2 => crate::api::usdb_queue::UsdbItemState::Downloaded,
+            3 => crate::api::usdb_queue::UsdbItemState::WaitingPrep,
+            4 => crate::api::usdb_queue::UsdbItemState::Preparing,
+            5 => crate::api::usdb_queue::UsdbItemState::Ready,
+            6 => crate::api::usdb_queue::UsdbItemState::Failed,
+            _ => unreachable!("Invalid variant for UsdbItemState: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb::UsdbMode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::usdb::UsdbMode::Off,
+            1 => crate::api::usdb::UsdbMode::Demo,
+            2 => crate::api::usdb::UsdbMode::Online,
+            _ => unreachable!("Invalid variant for UsdbMode: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb::UsdbOrder {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::usdb::UsdbOrder::Date,
+            1 => crate::api::usdb::UsdbOrder::Artist,
+            2 => crate::api::usdb::UsdbOrder::Title,
+            3 => crate::api::usdb::UsdbOrder::Genre,
+            4 => crate::api::usdb::UsdbOrder::Year,
+            5 => crate::api::usdb::UsdbOrder::Edition,
+            6 => crate::api::usdb::UsdbOrder::Golden,
+            7 => crate::api::usdb::UsdbOrder::Language,
+            8 => crate::api::usdb::UsdbOrder::Creator,
+            9 => crate::api::usdb::UsdbOrder::Rating,
+            10 => crate::api::usdb::UsdbOrder::Views,
+            11 => crate::api::usdb::UsdbOrder::LastChange,
+            _ => unreachable!("Invalid variant for UsdbOrder: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb::UsdbQuery {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_artist = <String>::sse_decode(deserializer);
+        let mut var_title = <String>::sse_decode(deserializer);
+        let mut var_edition = <String>::sse_decode(deserializer);
+        let mut var_language = <String>::sse_decode(deserializer);
+        let mut var_genre = <String>::sse_decode(deserializer);
+        let mut var_year = <String>::sse_decode(deserializer);
+        let mut var_creator = <String>::sse_decode(deserializer);
+        let mut var_order = <Option<crate::api::usdb::UsdbOrder>>::sse_decode(deserializer);
+        let mut var_descending = <bool>::sse_decode(deserializer);
+        let mut var_perPage = <u32>::sse_decode(deserializer);
+        let mut var_page = <u32>::sse_decode(deserializer);
+        let mut var_golden = <bool>::sse_decode(deserializer);
+        let mut var_checked = <bool>::sse_decode(deserializer);
+        return crate::api::usdb::UsdbQuery {
+            artist: var_artist,
+            title: var_title,
+            edition: var_edition,
+            language: var_language,
+            genre: var_genre,
+            year: var_year,
+            creator: var_creator,
+            order: var_order,
+            descending: var_descending,
+            per_page: var_perPage,
+            page: var_page,
+            golden: var_golden,
+            checked: var_checked,
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb_queue::UsdbQueue {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_items = <Vec<crate::api::usdb_queue::UsdbItem>>::sse_decode(deserializer);
+        let mut var_paused = <bool>::sse_decode(deserializer);
+        let mut var_blocked = <Option<crate::api::AppError>>::sse_decode(deserializer);
+        return crate::api::usdb_queue::UsdbQueue {
+            items: var_items,
+            paused: var_paused,
+            blocked: var_blocked,
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb::UsdbRegistered {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::usdb::UsdbRegistered::LoggedIn,
+            1 => crate::api::usdb::UsdbRegistered::ConfirmMail,
+            _ => unreachable!("Invalid variant for UsdbRegistered: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb::UsdbSong {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <u32>::sse_decode(deserializer);
+        let mut var_artist = <String>::sse_decode(deserializer);
+        let mut var_title = <String>::sse_decode(deserializer);
+        let mut var_extra = <Vec<String>>::sse_decode(deserializer);
+        return crate::api::usdb::UsdbSong {
+            id: var_id,
+            artist: var_artist,
+            title: var_title,
+            extra: var_extra,
+        };
+    }
+}
+
+impl SseDecode for crate::api::usdb::UsdbState {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_mode = <crate::api::usdb::UsdbMode>::sse_decode(deserializer);
+        let mut var_user = <Option<String>>::sse_decode(deserializer);
+        let mut var_savedUser = <Option<String>>::sse_decode(deserializer);
+        return crate::api::usdb::UsdbState {
+            mode: var_mode,
+            user: var_user,
+            saved_user: var_savedUser,
         };
     }
 }
@@ -5640,8 +6350,28 @@ fn pde_ffi_dispatcher_primary_impl(
         97 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
         98 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
         99 => wire__crate__api__online__upload_status_impl(port, ptr, rust_vec_len, data_len),
-        100 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
-        101 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
+        100 => wire__crate__api__usdb__usdb_download_impl(port, ptr, rust_vec_len, data_len),
+        101 => wire__crate__api__usdb_queue__usdb_enqueue_impl(port, ptr, rust_vec_len, data_len),
+        102 => wire__crate__api__usdb__usdb_login_impl(port, ptr, rust_vec_len, data_len),
+        103 => wire__crate__api__usdb__usdb_login_saved_impl(port, ptr, rust_vec_len, data_len),
+        104 => wire__crate__api__usdb__usdb_logout_impl(port, ptr, rust_vec_len, data_len),
+        107 => wire__crate__api__usdb_queue__usdb_queue_new_count_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        109 => {
+            wire__crate__api__usdb_queue__usdb_queue_resume_impl(port, ptr, rust_vec_len, data_len)
+        }
+        110 => {
+            wire__crate__api__usdb_queue__usdb_queue_scan_impl(port, ptr, rust_vec_len, data_len)
+        }
+        111 => wire__crate__api__usdb__usdb_register_impl(port, ptr, rust_vec_len, data_len),
+        112 => wire__crate__api__usdb__usdb_search_impl(port, ptr, rust_vec_len, data_len),
+        113 => wire__crate__api__usdb__usdb_state_impl(port, ptr, rust_vec_len, data_len),
+        114 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
+        115 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -5682,6 +6412,9 @@ fn pde_ffi_dispatcher_sync_impl(
         82 => wire__crate__api__exercise__scale_limits_impl(ptr, rust_vec_len, data_len),
         83 => wire__crate__api__exercise__scale_preview_impl(ptr, rust_vec_len, data_len),
         95 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
+        105 => wire__crate__api__usdb_queue__usdb_queue_impl(ptr, rust_vec_len, data_len),
+        106 => wire__crate__api__usdb_queue__usdb_queue_clear_impl(ptr, rust_vec_len, data_len),
+        108 => wire__crate__api__usdb_queue__usdb_queue_pause_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -6032,6 +6765,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Number {
             Self::PlaybackVocal => 8.into_dart(),
             Self::MonitorDb => 9.into_dart(),
             Self::CurveGap => 10.into_dart(),
+            Self::YoutubeParallel => 11.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -6157,6 +6891,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::prepare::PrepRow {
             self.title.into_into_dart().into_dart(),
             self.state.into_into_dart().into_dart(),
             self.error.into_into_dart().into_dart(),
+            self.step.into_into_dart().into_dart(),
+            self.done.into_into_dart().into_dart(),
+            self.seconds_left.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -6175,8 +6912,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::prepare::PrepState {
         match self {
             Self::Waiting => 0.into_dart(),
             Self::Working => 1.into_dart(),
-            Self::Done => 2.into_dart(),
-            Self::Failed => 3.into_dart(),
+            Self::Downloaded => 2.into_dart(),
+            Self::Done => 3.into_dart(),
+            Self::Failed => 4.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -6274,6 +7012,13 @@ impl flutter_rust_bridge::IntoDart for crate::api::Problem {
             Self::NetworkFailed => 24.into_dart(),
             Self::Corrupted => 25.into_dart(),
             Self::DiskFull => 26.into_dart(),
+            Self::UsdbOff => 27.into_dart(),
+            Self::UsdbLoginInvalid => 28.into_dart(),
+            Self::UsdbRegisterRefused => 29.into_dart(),
+            Self::UsdbNotLoggedIn => 30.into_dart(),
+            Self::UsdbSiteChanged => 31.into_dart(),
+            Self::UsdbBusy => 32.into_dart(),
+            Self::UsdbUnreachable => 33.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -6617,8 +7362,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.show_needle.into_into_dart().into_dart(),
             self.monitor.into_into_dart().into_dart(),
             self.monitor_db.into_into_dart().into_dart(),
+            self.youtube_parallel.into_into_dart().into_dart(),
             self.green_hits.into_into_dart().into_dart(),
             self.auto_upload.into_into_dart().into_dart(),
+            self.usdb_auto_prepare.into_into_dart().into_dart(),
             self.curve_gap.into_into_dart().into_dart(),
             self.microphone.into_into_dart().into_dart(),
             self.output.into_into_dart().into_dart(),
@@ -6692,6 +7439,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::prepare::Site {
         match self {
             Self::Usdb => 0.into_dart(),
             Self::Uvr => 1.into_dart(),
+            Self::UsdbRegister => 2.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -6841,6 +7589,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
             Self::Monitor => 6.into_dart(),
             Self::GreenHits => 7.into_dart(),
             Self::AutoUpload => 8.into_dart(),
+            Self::UsdbAutoPrepare => 9.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -6917,6 +7666,213 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::online::UploadStatus>
     for crate::api::online::UploadStatus
 {
     fn into_into_dart(self) -> crate::api::online::UploadStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb_queue::UsdbItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.artist.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.file.into_into_dart().into_dart(),
+            self.state.into_into_dart().into_dart(),
+            self.error.into_into_dart().into_dart(),
+            self.issue.into_into_dart().into_dart(),
+            self.wait.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::usdb_queue::UsdbItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb_queue::UsdbItem>
+    for crate::api::usdb_queue::UsdbItem
+{
+    fn into_into_dart(self) -> crate::api::usdb_queue::UsdbItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb_queue::UsdbItemState {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Waiting => 0.into_dart(),
+            Self::Downloading => 1.into_dart(),
+            Self::Downloaded => 2.into_dart(),
+            Self::WaitingPrep => 3.into_dart(),
+            Self::Preparing => 4.into_dart(),
+            Self::Ready => 5.into_dart(),
+            Self::Failed => 6.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::usdb_queue::UsdbItemState
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb_queue::UsdbItemState>
+    for crate::api::usdb_queue::UsdbItemState
+{
+    fn into_into_dart(self) -> crate::api::usdb_queue::UsdbItemState {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb::UsdbMode {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Off => 0.into_dart(),
+            Self::Demo => 1.into_dart(),
+            Self::Online => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::usdb::UsdbMode {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb::UsdbMode> for crate::api::usdb::UsdbMode {
+    fn into_into_dart(self) -> crate::api::usdb::UsdbMode {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb::UsdbOrder {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Date => 0.into_dart(),
+            Self::Artist => 1.into_dart(),
+            Self::Title => 2.into_dart(),
+            Self::Genre => 3.into_dart(),
+            Self::Year => 4.into_dart(),
+            Self::Edition => 5.into_dart(),
+            Self::Golden => 6.into_dart(),
+            Self::Language => 7.into_dart(),
+            Self::Creator => 8.into_dart(),
+            Self::Rating => 9.into_dart(),
+            Self::Views => 10.into_dart(),
+            Self::LastChange => 11.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::usdb::UsdbOrder {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb::UsdbOrder>
+    for crate::api::usdb::UsdbOrder
+{
+    fn into_into_dart(self) -> crate::api::usdb::UsdbOrder {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb::UsdbQuery {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.artist.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.edition.into_into_dart().into_dart(),
+            self.language.into_into_dart().into_dart(),
+            self.genre.into_into_dart().into_dart(),
+            self.year.into_into_dart().into_dart(),
+            self.creator.into_into_dart().into_dart(),
+            self.order.into_into_dart().into_dart(),
+            self.descending.into_into_dart().into_dart(),
+            self.per_page.into_into_dart().into_dart(),
+            self.page.into_into_dart().into_dart(),
+            self.golden.into_into_dart().into_dart(),
+            self.checked.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::usdb::UsdbQuery {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb::UsdbQuery>
+    for crate::api::usdb::UsdbQuery
+{
+    fn into_into_dart(self) -> crate::api::usdb::UsdbQuery {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb_queue::UsdbQueue {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.items.into_into_dart().into_dart(),
+            self.paused.into_into_dart().into_dart(),
+            self.blocked.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::usdb_queue::UsdbQueue
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb_queue::UsdbQueue>
+    for crate::api::usdb_queue::UsdbQueue
+{
+    fn into_into_dart(self) -> crate::api::usdb_queue::UsdbQueue {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb::UsdbRegistered {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::LoggedIn => 0.into_dart(),
+            Self::ConfirmMail => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::usdb::UsdbRegistered
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb::UsdbRegistered>
+    for crate::api::usdb::UsdbRegistered
+{
+    fn into_into_dart(self) -> crate::api::usdb::UsdbRegistered {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb::UsdbSong {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.artist.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.extra.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::usdb::UsdbSong {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb::UsdbSong> for crate::api::usdb::UsdbSong {
+    fn into_into_dart(self) -> crate::api::usdb::UsdbSong {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb::UsdbState {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.mode.into_into_dart().into_dart(),
+            self.user.into_into_dart().into_dart(),
+            self.saved_user.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::usdb::UsdbState {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb::UsdbState>
+    for crate::api::usdb::UsdbState
+{
+    fn into_into_dart(self) -> crate::api::usdb::UsdbState {
         self
     }
 }
@@ -7358,6 +8314,26 @@ impl SseEncode for Vec<crate::api::online::Upload> {
     }
 }
 
+impl SseEncode for Vec<crate::api::usdb_queue::UsdbItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::usdb_queue::UsdbItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::usdb::UsdbSong> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::usdb::UsdbSong>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for crate::api::stage::NoteKind {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -7402,6 +8378,7 @@ impl SseEncode for crate::api::settings::Number {
                 crate::api::settings::Number::PlaybackVocal => 8,
                 crate::api::settings::Number::MonitorDb => 9,
                 crate::api::settings::Number::CurveGap => 10,
+                crate::api::settings::Number::YoutubeParallel => 11,
                 _ => {
                     unimplemented!("");
                 }
@@ -7481,6 +8458,16 @@ impl SseEncode for Option<crate::api::prepare::PrepStatus> {
     }
 }
 
+impl SseEncode for Option<crate::api::prepare::PrepStep> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::prepare::PrepStep>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::Problem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -7497,6 +8484,16 @@ impl SseEncode for Option<u32> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <u32>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::usdb::UsdbOrder> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::usdb::UsdbOrder>::sse_encode(value, serializer);
         }
     }
 }
@@ -7571,6 +8568,9 @@ impl SseEncode for crate::api::prepare::PrepRow {
         <String>::sse_encode(self.title, serializer);
         <crate::api::prepare::PrepState>::sse_encode(self.state, serializer);
         <Option<crate::api::AppError>>::sse_encode(self.error, serializer);
+        <Option<crate::api::prepare::PrepStep>>::sse_encode(self.step, serializer);
+        <Option<f64>>::sse_encode(self.done, serializer);
+        <Option<f64>>::sse_encode(self.seconds_left, serializer);
     }
 }
 
@@ -7581,8 +8581,9 @@ impl SseEncode for crate::api::prepare::PrepState {
             match self {
                 crate::api::prepare::PrepState::Waiting => 0,
                 crate::api::prepare::PrepState::Working => 1,
-                crate::api::prepare::PrepState::Done => 2,
-                crate::api::prepare::PrepState::Failed => 3,
+                crate::api::prepare::PrepState::Downloaded => 2,
+                crate::api::prepare::PrepState::Done => 3,
+                crate::api::prepare::PrepState::Failed => 4,
                 _ => {
                     unimplemented!("");
                 }
@@ -7660,6 +8661,13 @@ impl SseEncode for crate::api::Problem {
                 crate::api::Problem::NetworkFailed => 24,
                 crate::api::Problem::Corrupted => 25,
                 crate::api::Problem::DiskFull => 26,
+                crate::api::Problem::UsdbOff => 27,
+                crate::api::Problem::UsdbLoginInvalid => 28,
+                crate::api::Problem::UsdbRegisterRefused => 29,
+                crate::api::Problem::UsdbNotLoggedIn => 30,
+                crate::api::Problem::UsdbSiteChanged => 31,
+                crate::api::Problem::UsdbBusy => 32,
+                crate::api::Problem::UsdbUnreachable => 33,
                 _ => {
                     unimplemented!("");
                 }
@@ -7888,8 +8896,10 @@ impl SseEncode for crate::api::settings::SettingsView {
         <bool>::sse_encode(self.show_needle, serializer);
         <bool>::sse_encode(self.monitor, serializer);
         <f64>::sse_encode(self.monitor_db, serializer);
+        <f64>::sse_encode(self.youtube_parallel, serializer);
         <bool>::sse_encode(self.green_hits, serializer);
         <bool>::sse_encode(self.auto_upload, serializer);
+        <bool>::sse_encode(self.usdb_auto_prepare, serializer);
         <f64>::sse_encode(self.curve_gap, serializer);
         <Option<String>>::sse_encode(self.microphone, serializer);
         <Option<String>>::sse_encode(self.output, serializer);
@@ -7932,6 +8942,7 @@ impl SseEncode for crate::api::prepare::Site {
             match self {
                 crate::api::prepare::Site::Usdb => 0,
                 crate::api::prepare::Site::Uvr => 1,
+                crate::api::prepare::Site::UsdbRegister => 2,
                 _ => {
                     unimplemented!("");
                 }
@@ -8046,6 +9057,7 @@ impl SseEncode for crate::api::settings::Toggle {
                 crate::api::settings::Toggle::Monitor => 6,
                 crate::api::settings::Toggle::GreenHits => 7,
                 crate::api::settings::Toggle::AutoUpload => 8,
+                crate::api::settings::Toggle::UsdbAutoPrepare => 9,
                 _ => {
                     unimplemented!("");
                 }
@@ -8122,6 +9134,147 @@ impl SseEncode for crate::api::online::UploadStatus {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for crate::api::usdb_queue::UsdbItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.artist, serializer);
+        <String>::sse_encode(self.title, serializer);
+        <Option<String>>::sse_encode(self.file, serializer);
+        <crate::api::usdb_queue::UsdbItemState>::sse_encode(self.state, serializer);
+        <Option<crate::api::AppError>>::sse_encode(self.error, serializer);
+        <Option<crate::api::prepare::InboxIssue>>::sse_encode(self.issue, serializer);
+        <Option<u32>>::sse_encode(self.wait, serializer);
+    }
+}
+
+impl SseEncode for crate::api::usdb_queue::UsdbItemState {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::usdb_queue::UsdbItemState::Waiting => 0,
+                crate::api::usdb_queue::UsdbItemState::Downloading => 1,
+                crate::api::usdb_queue::UsdbItemState::Downloaded => 2,
+                crate::api::usdb_queue::UsdbItemState::WaitingPrep => 3,
+                crate::api::usdb_queue::UsdbItemState::Preparing => 4,
+                crate::api::usdb_queue::UsdbItemState::Ready => 5,
+                crate::api::usdb_queue::UsdbItemState::Failed => 6,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::usdb::UsdbMode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::usdb::UsdbMode::Off => 0,
+                crate::api::usdb::UsdbMode::Demo => 1,
+                crate::api::usdb::UsdbMode::Online => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::usdb::UsdbOrder {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::usdb::UsdbOrder::Date => 0,
+                crate::api::usdb::UsdbOrder::Artist => 1,
+                crate::api::usdb::UsdbOrder::Title => 2,
+                crate::api::usdb::UsdbOrder::Genre => 3,
+                crate::api::usdb::UsdbOrder::Year => 4,
+                crate::api::usdb::UsdbOrder::Edition => 5,
+                crate::api::usdb::UsdbOrder::Golden => 6,
+                crate::api::usdb::UsdbOrder::Language => 7,
+                crate::api::usdb::UsdbOrder::Creator => 8,
+                crate::api::usdb::UsdbOrder::Rating => 9,
+                crate::api::usdb::UsdbOrder::Views => 10,
+                crate::api::usdb::UsdbOrder::LastChange => 11,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::usdb::UsdbQuery {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.artist, serializer);
+        <String>::sse_encode(self.title, serializer);
+        <String>::sse_encode(self.edition, serializer);
+        <String>::sse_encode(self.language, serializer);
+        <String>::sse_encode(self.genre, serializer);
+        <String>::sse_encode(self.year, serializer);
+        <String>::sse_encode(self.creator, serializer);
+        <Option<crate::api::usdb::UsdbOrder>>::sse_encode(self.order, serializer);
+        <bool>::sse_encode(self.descending, serializer);
+        <u32>::sse_encode(self.per_page, serializer);
+        <u32>::sse_encode(self.page, serializer);
+        <bool>::sse_encode(self.golden, serializer);
+        <bool>::sse_encode(self.checked, serializer);
+    }
+}
+
+impl SseEncode for crate::api::usdb_queue::UsdbQueue {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::usdb_queue::UsdbItem>>::sse_encode(self.items, serializer);
+        <bool>::sse_encode(self.paused, serializer);
+        <Option<crate::api::AppError>>::sse_encode(self.blocked, serializer);
+    }
+}
+
+impl SseEncode for crate::api::usdb::UsdbRegistered {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::usdb::UsdbRegistered::LoggedIn => 0,
+                crate::api::usdb::UsdbRegistered::ConfirmMail => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::usdb::UsdbSong {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.artist, serializer);
+        <String>::sse_encode(self.title, serializer);
+        <Vec<String>>::sse_encode(self.extra, serializer);
+    }
+}
+
+impl SseEncode for crate::api::usdb::UsdbState {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::usdb::UsdbMode>::sse_encode(self.mode, serializer);
+        <Option<String>>::sse_encode(self.user, serializer);
+        <Option<String>>::sse_encode(self.saved_user, serializer);
     }
 }
 

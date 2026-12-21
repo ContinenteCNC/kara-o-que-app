@@ -172,11 +172,17 @@ Na seção **Gravações** (ou com `Enter` numa linha do Histórico):
 
 Em **Biblioteca > Adicionar músicas** (`Ctrl+N`):
 
-1. **U** abre o [USDB](https://usdb.animux.de/), o site com as notas e letras do UltraStar (precisa de uma conta grátis). Baixe o `.txt` da música.
+1. **B** busca no [USDB](https://usdb.animux.de/), o site com as notas e letras do UltraStar, dentro do programa (precisa de uma conta grátis do site; dá para criar pelo programa). **U** abre o site no navegador, se preferir baixar o `.txt` por lá.
 2. **P** abre a **pasta de entrada**. Ponha o `.txt` lá.
 3. **Enter** prepara: o programa baixa o áudio do YouTube indicado no `.txt` (tag `#VIDEO`), separa a voz do instrumental com o UVR e põe a música pronta na sua pasta de músicas. A barra mostra o progresso e o tempo que falta.
 
 ![Adicionar músicas: USDB, pasta de entrada e preparar](docs/img/tutorial/05-adicionar-musicas.png)
+
+**Buscar no USDB**: entre com a conta do site (**Lembrar neste PC** guarda a senha no Gerenciador de Credenciais do Windows; depois a caixa mostra só pontos e o programa espera você clicar em **Entrar**). Busque por artista e título; **Mais opções de busca** traz os mesmos campos do site (edição, idioma, gênero, ano, criador, ordem, músicas por página, só com notas douradas, só conferidas [SC]). Clique numa música para pô-la na **fila**: o programa espera a contagem que o site pede antes de cada download, como no navegador (quem enviou músicas próprias ao USDB espera menos), e o `.txt` vai sozinho para a pasta de entrada. Com **Preparar músicas novas automaticamente** (Configurações > Músicas e separação, ligado por padrão), cada música segue direto para o preparo: os áudios do YouTube baixam juntos (até 5 por padrão) e a voz é separada uma música por vez. A fila continua se você sair da tela ou fechar o programa.
+
+![Buscar no USDB: mais opções e a fila com a contagem do site](docs/usdb/3-buscar-pt.png)
+
+> **USDB por sua conta e risco.** O Kara-o-que? não é do USDB e ainda espera a autorização do pessoal do site. O programa se porta como uma pessoa usando o site: só busca e baixa o que você pede, um pedido por vez com pelo menos 1 segundo entre eles, respeita a espera de cada download e para se o site recusar ou mudar. Para desligar tudo, ponha `"usdb": {"enabled": false}` no `config.json` da pasta de dados.
 
 Na primeira vez ele pede para baixar o **yt-dlp** e o **Deno** (68 MB, para ler o YouTube) e o modelo de separação (913 MB), sempre dos sites oficiais e conferindo cada arquivo. Baixe só músicas que você tem o direito de usar; o áudio fica só no seu computador.
 

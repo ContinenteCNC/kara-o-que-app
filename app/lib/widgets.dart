@@ -450,6 +450,9 @@ class Notice extends StatelessWidget {
 }
 
 /// Aviso passageiro embaixo da tela.
+/// Sobe quando músicas novas ficam prontas (fim de um preparo): a biblioteca lê a lista de novo.
+final songsChanged = ValueNotifier<int>(0);
+
 void tell(BuildContext context, String text) => ScaffoldMessenger.of(context)
   ..clearSnackBars()
   ..showSnackBar(SnackBar(content: Text(text)));
@@ -501,5 +504,12 @@ String get songSettings => '${tr.sectionSettings} > ${tr.catSongs}';
     Problem.networkFailed => (tr.errNetwork, tr.errNetworkDo(why)),
     Problem.corrupted => (tr.errCorrupted, tr.errCorruptedDo(why)),
     Problem.diskFull => (tr.errDiskFull, tr.errDiskFullDo(why)),
+    Problem.usdbOff => (tr.errUsdbOff, tr.errUsdbOffDo),
+    Problem.usdbLoginInvalid => (tr.errUsdbLogin, tr.errUsdbLoginDo),
+    Problem.usdbRegisterRefused => (tr.errUsdbRegister, tr.errUsdbRegisterDo),
+    Problem.usdbNotLoggedIn => (tr.errUsdbSession, tr.errUsdbSessionDo),
+    Problem.usdbSiteChanged => (tr.errUsdbSite, tr.errUsdbSiteDo),
+    Problem.usdbBusy => (tr.errUsdbBusy, tr.errUsdbBusyDo),
+    Problem.usdbUnreachable => (tr.errUsdbOffline, tr.errUsdbOfflineDo(why)),
   };
 }

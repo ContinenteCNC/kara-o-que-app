@@ -1,0 +1,19 @@
+[package]
+name = "koq-usdb"
+description = "Conta, busca e download do .txt no USDB (usdb.animux.de), sem servidor nosso"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+# "net" liga o transporte de verdade (ureq). Sem ele a crate só fala com um transporte de teste.
+default = ["net"]
+net = ["dep:ureq"]
+
+[dependencies]
+ureq = { version = "3.6", default-features = false, features = ["native-tls"], optional = true }

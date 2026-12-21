@@ -2063,4 +2063,334 @@ class TextsUk extends Texts {
   @override
   String get scaleSoundPianoHint =>
       'Записаний рояль (Salamander Grand Piano, Alexander Holm, ліцензія CC-BY 3.0)';
+
+  @override
+  String get usdbSearch => 'Пошук у USDB';
+
+  @override
+  String get usdbIntro =>
+      'Увійдіть до свого облікового запису USDB, щоб шукати пісні й завантажувати .txt просто у вхідну теку.';
+
+  @override
+  String get usdbUser => 'Користувач USDB';
+
+  @override
+  String get usdbPassword => 'Пароль';
+
+  @override
+  String get usdbRemember => 'Запам\'ятати на цьому ПК';
+
+  @override
+  String get usdbRememberHint =>
+      'Пароль зберігається в диспетчері облікових даних Windows.';
+
+  @override
+  String get usdbSignIn => 'Увійти';
+
+  @override
+  String get usdbSignOut => 'Вийти';
+
+  @override
+  String get usdbForget => 'Вийти й забути пароль';
+
+  @override
+  String usdbSignedIn(String name) {
+    return 'Вхід виконано: $name';
+  }
+
+  @override
+  String get usdbCreate => 'Створити обліковий запис USDB';
+
+  @override
+  String get usdbOpenRegister => 'Зареєструватися на сайті';
+
+  @override
+  String get usdbArtist => 'Виконавець';
+
+  @override
+  String get usdbTitle => 'Назва';
+
+  @override
+  String get usdbFind => 'Шукати';
+
+  @override
+  String get usdbSearching => 'Пошук у USDB...';
+
+  @override
+  String get usdbNoResults => 'Пісень не знайдено.';
+
+  @override
+  String usdbResults(String count) {
+    return 'Знайдено пісень: $count';
+  }
+
+  @override
+  String get usdbDownload => 'Завантажити';
+
+  @override
+  String usdbDownloaded(String file) {
+    return 'Збережено у вхідній теці: $file';
+  }
+
+  @override
+  String get usdbDownloadedMark => 'завантажена';
+
+  @override
+  String get usdbDemo =>
+      'Демонстраційний режим: несправжній USDB, нічого не виходить з цього ПК.';
+
+  @override
+  String get usdbLicenseTitle => 'Ліцензійна угода USDB';
+
+  @override
+  String get usdbLicenseText =>
+      'Створюючи обліковий запис, ви приймаєте ліцензійну угоду USDB: сайт зберігає й перевіряє ваші дані та пропонує лише файли .txt (ніколи аудіо чи відео). Прочитайте повну угоду на сайті, перш ніж прийняти.';
+
+  @override
+  String get usdbLicenseRead => 'Прочитати угоду на сайті';
+
+  @override
+  String get usdbAccept => 'Приймаю';
+
+  @override
+  String usdbAcceptWait(String seconds) {
+    return 'Приймаю ($seconds)';
+  }
+
+  @override
+  String get usdbEmail => 'Ел. пошта';
+
+  @override
+  String get usdbRepeat => 'Повторіть пароль';
+
+  @override
+  String get usdbPasswordsDiffer => 'Паролі не збігаються.';
+
+  @override
+  String get usdbCheckMail =>
+      'Обліковий запис створено. Якщо USDB надішле лист, підтвердіть його й увійдіть тут.';
+
+  @override
+  String get usdbAccountCreated => 'Обліковий запис створено, вхід виконано.';
+
+  @override
+  String get usdbSigningIn => 'Вхід до USDB...';
+
+  @override
+  String get usdbFillSearch => 'Заповніть хоча б одне поле пошуку.';
+
+  @override
+  String get errUsdbOff => 'Пошук у USDB вимкнено';
+
+  @override
+  String get errUsdbOffDo =>
+      'Його вимкнено в config.json (\"usdb\": \"enabled\").';
+
+  @override
+  String get errUsdbLogin => 'Неправильне ім\'я користувача або пароль USDB';
+
+  @override
+  String get errUsdbLoginDo =>
+      'Перевірте введене. Це обліковий запис сайту USDB, а не онлайн-таблиці результатів.';
+
+  @override
+  String get errUsdbRegister => 'USDB не прийняв реєстрацію';
+
+  @override
+  String get errUsdbRegisterDo =>
+      'Ім\'я може бути зайняте або адреса пошти неправильна. Спробуйте інше ім\'я або зареєструйтеся на сайті.';
+
+  @override
+  String get errUsdbSession => 'Сеанс USDB завершився';
+
+  @override
+  String get errUsdbSessionDo => 'Увійдіть до облікового запису USDB знову.';
+
+  @override
+  String get errUsdbSite => 'Сайт USDB змінився';
+
+  @override
+  String get errUsdbSiteDo =>
+      'Програма не зрозуміла сторінку сайту й потребує оновлення. Сторінку збережено в теці даних (usdb-paginas).';
+
+  @override
+  String get errUsdbBusy => 'USDB просить зачекати';
+
+  @override
+  String get errUsdbBusyDo =>
+      'Забагато запитів. Зачекайте кілька хвилин і спробуйте знову.';
+
+  @override
+  String get errUsdbOffline => 'Немає відповіді від USDB';
+
+  @override
+  String errUsdbOfflineDo(String detail) {
+    return 'Перевірте інтернет або спробуйте пізніше. ($detail)';
+  }
+
+  @override
+  String get usdbPrepareNow => 'Підготувати зараз';
+
+  @override
+  String get usdbAutoPrepare => 'Готувати нові пісні автоматично';
+
+  @override
+  String get usdbAutoPrepareHint =>
+      'Для пісень з USDB і файлів .txt у вхідній теці: програма завантажує звук з YouTube, відокремлює голос і додає пісню до бібліотеки, по одній. Пісня з помилкою сама не повторюється.';
+
+  @override
+  String get usdbSingReady => 'Готова до співу';
+
+  @override
+  String usdbSingReadyTell(String title) {
+    return '$title: готова до співу, у бібліотеці.';
+  }
+
+  @override
+  String get usdbQueueTitle => 'Черга нових пісень';
+
+  @override
+  String get usdbQueueContinue => 'Продовжити';
+
+  @override
+  String get usdbQueueClear => 'Очистити список';
+
+  @override
+  String get usdbQueuePaused => 'Черга зупинена.';
+
+  @override
+  String get usdbQueued => 'У черзі';
+
+  @override
+  String get usdbTxtDownloading => 'Завантажується .txt';
+
+  @override
+  String get usdbDownloadedOnly => 'Завантажена (не підготовлена)';
+
+  @override
+  String usdbQueueMore(String count) {
+    return '+$count у черзі';
+  }
+
+  @override
+  String usdbSiteWait(String seconds) {
+    return 'Очікування сайту ($seconds с)';
+  }
+
+  @override
+  String autoManyTitle(String count) {
+    return 'Пісень у вхідній теці: $count';
+  }
+
+  @override
+  String get autoManyText =>
+      'Підготувати всі зараз займе чимало часу (звук з YouTube і відокремлення голосу для кожної). Можна відкласти й натиснути «Підготувати» пізніше.';
+
+  @override
+  String get autoManyYes => 'Підготувати всі';
+
+  @override
+  String get usdbWaitHint =>
+      'USDB просить зачекати перед кожним завантаженням. Очікування можна скоротити, завантаживши кілька власних пісень до бази сайту:';
+
+  @override
+  String get prepDownloaded => 'Звук завантажено, чекає відокремлення';
+
+  @override
+  String get youtubeParallel => 'Одночасних завантажень з YouTube';
+
+  @override
+  String get youtubeParallelHint =>
+      'Поки в одній пісні відокремлюється голос (завжди по одній), звук наступних уже завантажується.';
+
+  @override
+  String get addStep2Usdb =>
+      'Пісні, завантажені через «Пошук у USDB», самі потрапляють до цієї теки.';
+
+  @override
+  String get addStep3AutoOn =>
+      'Нові пісні готуються самі. Щоб вимкнути, відкрийте Налаштування > Пісні й розділення.';
+
+  @override
+  String get addStep3AutoOff =>
+      'Автоматичну підготовку вимкнено. Щоб увімкнути, відкрийте Налаштування > Пісні й розділення.';
+
+  @override
+  String get usdbMoreOptions => 'Більше параметрів пошуку';
+
+  @override
+  String get usdbFewerOptions => 'Менше параметрів';
+
+  @override
+  String get usdbEdition => 'Видання';
+
+  @override
+  String get usdbLanguage => 'Мова';
+
+  @override
+  String get usdbGenre => 'Жанр';
+
+  @override
+  String get usdbYear => 'Рік';
+
+  @override
+  String get usdbCreator => 'Автор';
+
+  @override
+  String get usdbSortBy => 'Сортування';
+
+  @override
+  String get usdbOrderDefault => 'Як на сайті';
+
+  @override
+  String get usdbOrderDate => 'Дата';
+
+  @override
+  String get usdbOrderGolden => 'Золоті ноти';
+
+  @override
+  String get usdbOrderRating => 'Оцінка';
+
+  @override
+  String get usdbOrderViews => 'Перегляди';
+
+  @override
+  String get usdbOrderLastChange => 'Остання зміна';
+
+  @override
+  String get usdbAscending => 'За зростанням';
+
+  @override
+  String get usdbDescending => 'За спаданням';
+
+  @override
+  String get usdbPerPage => 'На сторінці';
+
+  @override
+  String get usdbOnlyGolden => 'Лише із золотими нотами';
+
+  @override
+  String get usdbOnlyChecked => 'Лише перевірені пісні [SC]';
+
+  @override
+  String get usdbPrevPage => 'Назад';
+
+  @override
+  String get usdbNextPage => 'Далі';
+
+  @override
+  String usdbPage(String n) {
+    return 'Сторінка $n';
+  }
+
+  @override
+  String get usdbSavedPassword =>
+      'Пароль збережено в диспетчері облікових даних Windows.';
+
+  @override
+  String get usdbForgetSaved => 'Забути збережений пароль';
+
+  @override
+  String get usdbSavedNoReveal =>
+      'Збережений пароль не показується. Зітріть його й введіть новий, щоб змінити.';
 }

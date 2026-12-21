@@ -172,11 +172,17 @@ In het onderdeel **Opnames** (of met `Enter` op een regel van de Geschiedenis):
 
 In **Bibliotheek > Nummers toevoegen** (`Ctrl+N`):
 
-1. **U** opent [USDB](https://usdb.animux.de/), de site met noten en teksten voor UltraStar (gratis account nodig). Download de `.txt` van het nummer.
+1. **B** zoekt in [USDB](https://usdb.animux.de/), de site met noten en teksten voor UltraStar, binnen het programma (gratis account van de site nodig; je kunt het in het programma aanmaken). **U** opent de site in de browser, als je de `.txt` liever daar downloadt.
 2. **P** opent de **invoermap**. Zet de `.txt` daarin.
 3. **Enter** bereidt voor: het programma downloadt de YouTube-audio die in de `.txt` staat (tag `#VIDEO`), scheidt met UVR de stem van de instrumentale versie en zet het klare nummer in je map met nummers. De balk toont de voortgang en de resterende tijd.
 
 ![Nummers toevoegen: USDB, invoermap en voorbereiden](docs/img/tutorial-en/05-adicionar-musicas.png)
+
+**Zoeken in USDB**: meld je aan met je account van de site (**Onthouden op deze pc** bewaart het wachtwoord in Windows Referentiebeheer; daarna toont het veld alleen puntjes en wacht het programma tot je op **Aanmelden** klikt). Zoek op artiest en titel; **Meer zoekopties** geeft dezelfde velden als de site (editie, taal, genre, jaar, maker, volgorde, nummers per pagina, alleen met gouden noten, alleen gecontroleerd [SC]). Klik op een nummer om het in de **wachtrij** te zetten: het programma wacht vóór elke download het aftellen af dat de site vraagt, zoals in de browser (wie eigen nummers naar USDB heeft gestuurd, wacht korter), en de `.txt` gaat vanzelf naar de invoermap. Met **Nieuwe nummers automatisch voorbereiden** (Instellingen > Nummers en scheiding, standaard aan) gaat elk nummer meteen naar de voorbereiding: de YouTube-audio downloadt tegelijk (standaard tot 5) en de stem wordt één nummer tegelijk gescheiden. De wachtrij loopt door als je het scherm verlaat of het programma sluit.
+
+![Zoeken in USDB: meer opties en de wachtrij met het aftellen van de site](docs/usdb/3-buscar-en.png)
+
+> **USDB op eigen risico.** Kara-o-que? hoort niet bij USDB en wacht nog op toestemming van het team van de site. Het programma gedraagt zich als iemand die de site gebruikt: het zoekt en downloadt alleen wat jij vraagt, één verzoek tegelijk met minstens 1 seconde ertussen, respecteert de wachttijd van elke download en stopt als de site weigert of verandert. Om alles uit te zetten, zet je `"usdb": {"enabled": false}` in `config.json` in de gegevensmap.
 
 De eerste keer vraagt het om **yt-dlp** en **Deno** (68 MB, om YouTube te lezen) en het scheidingsmodel (913 MB) te downloaden, altijd van de officiële sites en met controle van elk bestand. Download alleen nummers die je mag gebruiken; de audio blijft op je computer.
 

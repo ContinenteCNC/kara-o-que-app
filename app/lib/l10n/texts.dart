@@ -3701,6 +3701,588 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)'**
   String get scaleSoundPianoHint;
+
+  /// No description provided for @usdbSearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar no USDB'**
+  String get usdbSearch;
+
+  /// No description provided for @usdbIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre com sua conta do USDB para buscar músicas e baixar o .txt direto para a pasta de entrada.'**
+  String get usdbIntro;
+
+  /// No description provided for @usdbUser.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário do USDB'**
+  String get usdbUser;
+
+  /// No description provided for @usdbPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha'**
+  String get usdbPassword;
+
+  /// No description provided for @usdbRemember.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrar neste PC'**
+  String get usdbRemember;
+
+  /// No description provided for @usdbRememberHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A senha fica no Gerenciador de Credenciais do Windows.'**
+  String get usdbRememberHint;
+
+  /// No description provided for @usdbSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get usdbSignIn;
+
+  /// No description provided for @usdbSignOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get usdbSignOut;
+
+  /// No description provided for @usdbForget.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair e esquecer a senha'**
+  String get usdbForget;
+
+  /// No description provided for @usdbSignedIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conectado como {name}'**
+  String usdbSignedIn(String name);
+
+  /// No description provided for @usdbCreate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta no USDB'**
+  String get usdbCreate;
+
+  /// No description provided for @usdbOpenRegister.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar pelo site'**
+  String get usdbOpenRegister;
+
+  /// No description provided for @usdbArtist.
+  ///
+  /// In pt, this message translates to:
+  /// **'Artista'**
+  String get usdbArtist;
+
+  /// No description provided for @usdbTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Título'**
+  String get usdbTitle;
+
+  /// No description provided for @usdbFind.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar'**
+  String get usdbFind;
+
+  /// No description provided for @usdbSearching.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscando no USDB...'**
+  String get usdbSearching;
+
+  /// No description provided for @usdbNoResults.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma música encontrada.'**
+  String get usdbNoResults;
+
+  /// No description provided for @usdbResults.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} músicas encontradas'**
+  String usdbResults(String count);
+
+  /// No description provided for @usdbDownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar'**
+  String get usdbDownload;
+
+  /// No description provided for @usdbDownloaded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvo na pasta de entrada: {file}'**
+  String usdbDownloaded(String file);
+
+  /// No description provided for @usdbDownloadedMark.
+  ///
+  /// In pt, this message translates to:
+  /// **'baixada'**
+  String get usdbDownloadedMark;
+
+  /// No description provided for @usdbDemo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo de demonstração: um USDB de mentira, nada sai deste PC.'**
+  String get usdbDemo;
+
+  /// No description provided for @usdbLicenseTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Termo de licença do USDB'**
+  String get usdbLicenseTitle;
+
+  /// No description provided for @usdbLicenseText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao criar a conta, você aceita o termo de licença do USDB: o site guarda e confere os seus dados, e oferece só os arquivos .txt (nunca áudio nem vídeo). Leia o termo completo no site antes de aceitar.'**
+  String get usdbLicenseText;
+
+  /// No description provided for @usdbLicenseRead.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler o termo no site'**
+  String get usdbLicenseRead;
+
+  /// No description provided for @usdbAccept.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aceito'**
+  String get usdbAccept;
+
+  /// No description provided for @usdbAcceptWait.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aceito ({seconds})'**
+  String usdbAcceptWait(String seconds);
+
+  /// No description provided for @usdbEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail'**
+  String get usdbEmail;
+
+  /// No description provided for @usdbRepeat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir a senha'**
+  String get usdbRepeat;
+
+  /// No description provided for @usdbPasswordsDiffer.
+  ///
+  /// In pt, this message translates to:
+  /// **'As senhas não são iguais.'**
+  String get usdbPasswordsDiffer;
+
+  /// No description provided for @usdbCheckMail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta criada. Se o USDB mandar um e-mail, confirme e depois entre aqui.'**
+  String get usdbCheckMail;
+
+  /// No description provided for @usdbAccountCreated.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta criada e conectada.'**
+  String get usdbAccountCreated;
+
+  /// No description provided for @usdbSigningIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrando no USDB...'**
+  String get usdbSigningIn;
+
+  /// No description provided for @usdbFillSearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preencha pelo menos um campo da busca.'**
+  String get usdbFillSearch;
+
+  /// No description provided for @errUsdbOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'A busca no USDB está desligada'**
+  String get errUsdbOff;
+
+  /// No description provided for @errUsdbOffDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ela foi desligada no config.json (\"usdb\": \"enabled\").'**
+  String get errUsdbOffDo;
+
+  /// No description provided for @errUsdbLogin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário ou senha do USDB errados'**
+  String get errUsdbLogin;
+
+  /// No description provided for @errUsdbLoginDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira o que digitou. A conta é a do site do USDB, não a do placar online.'**
+  String get errUsdbLoginDo;
+
+  /// No description provided for @errUsdbRegister.
+  ///
+  /// In pt, this message translates to:
+  /// **'O USDB não aceitou o cadastro'**
+  String get errUsdbRegister;
+
+  /// No description provided for @errUsdbRegisterDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O nome pode estar em uso ou o e-mail pode ser inválido. Tente outro nome, ou cadastre pelo site.'**
+  String get errUsdbRegisterDo;
+
+  /// No description provided for @errUsdbSession.
+  ///
+  /// In pt, this message translates to:
+  /// **'A sessão do USDB caiu'**
+  String get errUsdbSession;
+
+  /// No description provided for @errUsdbSessionDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre de novo na sua conta do USDB.'**
+  String get errUsdbSessionDo;
+
+  /// No description provided for @errUsdbSite.
+  ///
+  /// In pt, this message translates to:
+  /// **'O site do USDB mudou'**
+  String get errUsdbSite;
+
+  /// No description provided for @errUsdbSiteDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa não entendeu a página do site e precisa de uma atualização. A página ficou guardada na pasta de dados (usdb-paginas).'**
+  String get errUsdbSiteDo;
+
+  /// No description provided for @errUsdbBusy.
+  ///
+  /// In pt, this message translates to:
+  /// **'O USDB pediu para esperar'**
+  String get errUsdbBusy;
+
+  /// No description provided for @errUsdbBusyDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foram pedidos demais. Espere alguns minutos e tente de novo.'**
+  String get errUsdbBusyDo;
+
+  /// No description provided for @errUsdbOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem resposta do USDB'**
+  String get errUsdbOffline;
+
+  /// No description provided for @errUsdbOfflineDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira a internet ou tente mais tarde. ({detail})'**
+  String errUsdbOfflineDo(String detail);
+
+  /// No description provided for @usdbPrepareNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparar agora'**
+  String get usdbPrepareNow;
+
+  /// No description provided for @usdbAutoPrepare.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparar músicas novas automaticamente'**
+  String get usdbAutoPrepare;
+
+  /// No description provided for @usdbAutoPrepareHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vale para as baixadas do USDB e para os .txt postos na pasta \"Para baixar\": o programa baixa o áudio do YouTube, separa a voz e põe a música na biblioteca, uma de cada vez. Música que falhou não é tentada de novo sozinha.'**
+  String get usdbAutoPrepareHint;
+
+  /// No description provided for @usdbSingReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronta para cantar'**
+  String get usdbSingReady;
+
+  /// No description provided for @usdbSingReadyTell.
+  ///
+  /// In pt, this message translates to:
+  /// **'{title} está pronta para cantar, na biblioteca.'**
+  String usdbSingReadyTell(String title);
+
+  /// No description provided for @usdbQueueTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fila de músicas novas'**
+  String get usdbQueueTitle;
+
+  /// No description provided for @usdbQueueContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get usdbQueueContinue;
+
+  /// No description provided for @usdbQueueClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar a lista'**
+  String get usdbQueueClear;
+
+  /// No description provided for @usdbQueuePaused.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fila parada.'**
+  String get usdbQueuePaused;
+
+  /// No description provided for @usdbQueued.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na fila'**
+  String get usdbQueued;
+
+  /// No description provided for @usdbTxtDownloading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando o .txt'**
+  String get usdbTxtDownloading;
+
+  /// No description provided for @usdbDownloadedOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixada (falta preparar)'**
+  String get usdbDownloadedOnly;
+
+  /// No description provided for @usdbQueueMore.
+  ///
+  /// In pt, this message translates to:
+  /// **'+{count} na fila'**
+  String usdbQueueMore(String count);
+
+  /// No description provided for @usdbSiteWait.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aguardando o site ({seconds} s)'**
+  String usdbSiteWait(String seconds);
+
+  /// No description provided for @autoManyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} músicas esperando na pasta de entrada'**
+  String autoManyTitle(String count);
+
+  /// No description provided for @autoManyText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparar todas agora leva um bom tempo (áudio do YouTube e separação da voz de cada uma). Se preferir, deixe para depois e use o botão Preparar quando quiser.'**
+  String get autoManyText;
+
+  /// No description provided for @autoManyYes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparar todas'**
+  String get autoManyYes;
+
+  /// No description provided for @usdbWaitHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O USDB pede essa espera antes de cada download. Ela pode ser reduzida enviando algumas músicas suas ao banco de dados do site:'**
+  String get usdbWaitHint;
+
+  /// No description provided for @prepDownloaded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio baixado, aguardando a separação'**
+  String get prepDownloaded;
+
+  /// No description provided for @youtubeParallel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Downloads do YouTube ao mesmo tempo'**
+  String get youtubeParallel;
+
+  /// No description provided for @youtubeParallelHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enquanto a voz de uma música é separada (sempre uma por vez), os áudios das próximas já vão baixando.'**
+  String get youtubeParallelHint;
+
+  /// No description provided for @addStep2Usdb.
+  ///
+  /// In pt, this message translates to:
+  /// **'As músicas baixadas pelo \"Buscar no USDB\" já vão sozinhas para esta pasta.'**
+  String get addStep2Usdb;
+
+  /// No description provided for @addStep3AutoOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novas músicas são preparadas sozinhas. Para desligar, vá em Configurações > Músicas e separação.'**
+  String get addStep3AutoOn;
+
+  /// No description provided for @addStep3AutoOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'O preparo automático está desligado. Para ligar, vá em Configurações > Músicas e separação.'**
+  String get addStep3AutoOff;
+
+  /// No description provided for @usdbMoreOptions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais opções de busca'**
+  String get usdbMoreOptions;
+
+  /// No description provided for @usdbFewerOptions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menos opções'**
+  String get usdbFewerOptions;
+
+  /// No description provided for @usdbEdition.
+  ///
+  /// In pt, this message translates to:
+  /// **'Edição'**
+  String get usdbEdition;
+
+  /// No description provided for @usdbLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma'**
+  String get usdbLanguage;
+
+  /// No description provided for @usdbGenre.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gênero'**
+  String get usdbGenre;
+
+  /// No description provided for @usdbYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ano'**
+  String get usdbYear;
+
+  /// No description provided for @usdbCreator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criador'**
+  String get usdbCreator;
+
+  /// No description provided for @usdbSortBy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordenar por'**
+  String get usdbSortBy;
+
+  /// No description provided for @usdbOrderDefault.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão do site'**
+  String get usdbOrderDefault;
+
+  /// No description provided for @usdbOrderDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data'**
+  String get usdbOrderDate;
+
+  /// No description provided for @usdbOrderGolden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas douradas'**
+  String get usdbOrderGolden;
+
+  /// No description provided for @usdbOrderRating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliação'**
+  String get usdbOrderRating;
+
+  /// No description provided for @usdbOrderViews.
+  ///
+  /// In pt, this message translates to:
+  /// **'Visualizações'**
+  String get usdbOrderViews;
+
+  /// No description provided for @usdbOrderLastChange.
+  ///
+  /// In pt, this message translates to:
+  /// **'Última alteração'**
+  String get usdbOrderLastChange;
+
+  /// No description provided for @usdbAscending.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crescente'**
+  String get usdbAscending;
+
+  /// No description provided for @usdbDescending.
+  ///
+  /// In pt, this message translates to:
+  /// **'Decrescente'**
+  String get usdbDescending;
+
+  /// No description provided for @usdbPerPage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por página'**
+  String get usdbPerPage;
+
+  /// No description provided for @usdbOnlyGolden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só com notas douradas'**
+  String get usdbOnlyGolden;
+
+  /// No description provided for @usdbOnlyChecked.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só músicas conferidas [SC]'**
+  String get usdbOnlyChecked;
+
+  /// No description provided for @usdbPrevPage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anterior'**
+  String get usdbPrevPage;
+
+  /// No description provided for @usdbNextPage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próxima'**
+  String get usdbNextPage;
+
+  /// No description provided for @usdbPage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Página {n}'**
+  String usdbPage(String n);
+
+  /// No description provided for @usdbSavedPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha guardada no Gerenciador de Credenciais do Windows.'**
+  String get usdbSavedPassword;
+
+  /// No description provided for @usdbForgetSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esquecer senha guardada'**
+  String get usdbForgetSaved;
+
+  /// No description provided for @usdbSavedNoReveal.
+  ///
+  /// In pt, this message translates to:
+  /// **'A senha guardada não é mostrada. Apague e digite para trocar.'**
+  String get usdbSavedNoReveal;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

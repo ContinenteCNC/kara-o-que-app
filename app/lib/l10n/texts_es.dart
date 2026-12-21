@@ -2064,4 +2064,334 @@ class TextsEs extends Texts {
   @override
   String get scaleSoundPianoHint =>
       'Piano de cola grabado (Salamander Grand Piano, de Alexander Holm, licencia CC-BY 3.0)';
+
+  @override
+  String get usdbSearch => 'Buscar en USDB';
+
+  @override
+  String get usdbIntro =>
+      'Inicia sesión con tu cuenta de USDB para buscar canciones y descargar el .txt directamente en la carpeta de entrada.';
+
+  @override
+  String get usdbUser => 'Usuario de USDB';
+
+  @override
+  String get usdbPassword => 'Contraseña';
+
+  @override
+  String get usdbRemember => 'Recordar en este PC';
+
+  @override
+  String get usdbRememberHint =>
+      'La contraseña se guarda en el Administrador de credenciales de Windows.';
+
+  @override
+  String get usdbSignIn => 'Entrar';
+
+  @override
+  String get usdbSignOut => 'Salir';
+
+  @override
+  String get usdbForget => 'Salir y olvidar la contraseña';
+
+  @override
+  String usdbSignedIn(String name) {
+    return 'Conectado como $name';
+  }
+
+  @override
+  String get usdbCreate => 'Crear cuenta en USDB';
+
+  @override
+  String get usdbOpenRegister => 'Registrarse en el sitio';
+
+  @override
+  String get usdbArtist => 'Artista';
+
+  @override
+  String get usdbTitle => 'Título';
+
+  @override
+  String get usdbFind => 'Buscar';
+
+  @override
+  String get usdbSearching => 'Buscando en USDB...';
+
+  @override
+  String get usdbNoResults => 'No se encontró ninguna canción.';
+
+  @override
+  String usdbResults(String count) {
+    return '$count canciones encontradas';
+  }
+
+  @override
+  String get usdbDownload => 'Descargar';
+
+  @override
+  String usdbDownloaded(String file) {
+    return 'Guardado en la carpeta de entrada: $file';
+  }
+
+  @override
+  String get usdbDownloadedMark => 'descargada';
+
+  @override
+  String get usdbDemo =>
+      'Modo de demostración: un USDB de mentira, nada sale de este PC.';
+
+  @override
+  String get usdbLicenseTitle => 'Acuerdo de licencia de USDB';
+
+  @override
+  String get usdbLicenseText =>
+      'Al crear la cuenta aceptas el acuerdo de licencia de USDB: el sitio guarda y revisa tus datos, y ofrece solo los archivos .txt (nunca audio ni vídeo). Lee el acuerdo completo en el sitio antes de aceptar.';
+
+  @override
+  String get usdbLicenseRead => 'Leer el acuerdo en el sitio';
+
+  @override
+  String get usdbAccept => 'Acepto';
+
+  @override
+  String usdbAcceptWait(String seconds) {
+    return 'Acepto ($seconds)';
+  }
+
+  @override
+  String get usdbEmail => 'Correo electrónico';
+
+  @override
+  String get usdbRepeat => 'Repetir la contraseña';
+
+  @override
+  String get usdbPasswordsDiffer => 'Las contraseñas no coinciden.';
+
+  @override
+  String get usdbCheckMail =>
+      'Cuenta creada. Si USDB te envía un correo, confírmalo y luego entra aquí.';
+
+  @override
+  String get usdbAccountCreated => 'Cuenta creada y conectada.';
+
+  @override
+  String get usdbSigningIn => 'Entrando en USDB...';
+
+  @override
+  String get usdbFillSearch => 'Rellena al menos un campo de la búsqueda.';
+
+  @override
+  String get errUsdbOff => 'La búsqueda en USDB está desactivada';
+
+  @override
+  String get errUsdbOffDo =>
+      'Se desactivó en config.json (\"usdb\": \"enabled\").';
+
+  @override
+  String get errUsdbLogin => 'Usuario o contraseña de USDB incorrectos';
+
+  @override
+  String get errUsdbLoginDo =>
+      'Revisa lo que escribiste. Es la cuenta del sitio USDB, no la del marcador en línea.';
+
+  @override
+  String get errUsdbRegister => 'USDB no aceptó el registro';
+
+  @override
+  String get errUsdbRegisterDo =>
+      'Puede que el nombre esté en uso o que el correo no sea válido. Prueba otro nombre o regístrate en el sitio.';
+
+  @override
+  String get errUsdbSession => 'La sesión de USDB se cerró';
+
+  @override
+  String get errUsdbSessionDo => 'Vuelve a entrar en tu cuenta de USDB.';
+
+  @override
+  String get errUsdbSite => 'El sitio de USDB cambió';
+
+  @override
+  String get errUsdbSiteDo =>
+      'El programa no entendió la página del sitio y necesita una actualización. La página quedó guardada en la carpeta de datos (usdb-paginas).';
+
+  @override
+  String get errUsdbBusy => 'USDB pidió esperar';
+
+  @override
+  String get errUsdbBusyDo =>
+      'Demasiadas peticiones. Espera unos minutos y vuelve a intentarlo.';
+
+  @override
+  String get errUsdbOffline => 'Sin respuesta de USDB';
+
+  @override
+  String errUsdbOfflineDo(String detail) {
+    return 'Revisa internet o inténtalo más tarde. ($detail)';
+  }
+
+  @override
+  String get usdbPrepareNow => 'Preparar ahora';
+
+  @override
+  String get usdbAutoPrepare => 'Preparar canciones nuevas automáticamente';
+
+  @override
+  String get usdbAutoPrepareHint =>
+      'Vale para las descargadas del USDB y para los .txt puestos en la carpeta de entrada: el programa descarga el audio de YouTube, separa la voz y pone la canción en la biblioteca, una por vez. Una canción que falló no se reintenta sola.';
+
+  @override
+  String get usdbSingReady => 'Lista para cantar';
+
+  @override
+  String usdbSingReadyTell(String title) {
+    return '$title está lista para cantar, en la biblioteca.';
+  }
+
+  @override
+  String get usdbQueueTitle => 'Cola de canciones nuevas';
+
+  @override
+  String get usdbQueueContinue => 'Continuar';
+
+  @override
+  String get usdbQueueClear => 'Limpiar la lista';
+
+  @override
+  String get usdbQueuePaused => 'Cola detenida.';
+
+  @override
+  String get usdbQueued => 'En cola';
+
+  @override
+  String get usdbTxtDownloading => 'Descargando el .txt';
+
+  @override
+  String get usdbDownloadedOnly => 'Descargada (falta preparar)';
+
+  @override
+  String usdbQueueMore(String count) {
+    return '+$count en cola';
+  }
+
+  @override
+  String usdbSiteWait(String seconds) {
+    return 'Esperando al sitio ($seconds s)';
+  }
+
+  @override
+  String autoManyTitle(String count) {
+    return '$count canciones esperando en la carpeta de entrada';
+  }
+
+  @override
+  String get autoManyText =>
+      'Prepararlas todas ahora lleva un buen rato (audio de YouTube y separación de la voz de cada una). Si prefieres, déjalo para después y usa el botón Preparar cuando quieras.';
+
+  @override
+  String get autoManyYes => 'Preparar todas';
+
+  @override
+  String get usdbWaitHint =>
+      'El USDB pide esta espera antes de cada descarga. Se puede reducir subiendo algunas canciones tuyas a la base de datos del sitio:';
+
+  @override
+  String get prepDownloaded => 'Audio descargado, esperando la separación';
+
+  @override
+  String get youtubeParallel => 'Descargas de YouTube a la vez';
+
+  @override
+  String get youtubeParallelHint =>
+      'Mientras se separa la voz de una canción (siempre una por vez), el audio de las siguientes ya se va descargando.';
+
+  @override
+  String get addStep2Usdb =>
+      'Las canciones descargadas con \"Buscar en USDB\" ya van solas a esta carpeta.';
+
+  @override
+  String get addStep3AutoOn =>
+      'Las canciones nuevas se preparan solas. Para desactivarlo, ve a Ajustes > Canciones y separación.';
+
+  @override
+  String get addStep3AutoOff =>
+      'La preparación automática está desactivada. Para activarla, ve a Ajustes > Canciones y separación.';
+
+  @override
+  String get usdbMoreOptions => 'Más opciones de búsqueda';
+
+  @override
+  String get usdbFewerOptions => 'Menos opciones';
+
+  @override
+  String get usdbEdition => 'Edición';
+
+  @override
+  String get usdbLanguage => 'Idioma';
+
+  @override
+  String get usdbGenre => 'Género';
+
+  @override
+  String get usdbYear => 'Año';
+
+  @override
+  String get usdbCreator => 'Creador';
+
+  @override
+  String get usdbSortBy => 'Ordenar por';
+
+  @override
+  String get usdbOrderDefault => 'Orden del sitio';
+
+  @override
+  String get usdbOrderDate => 'Fecha';
+
+  @override
+  String get usdbOrderGolden => 'Notas doradas';
+
+  @override
+  String get usdbOrderRating => 'Valoración';
+
+  @override
+  String get usdbOrderViews => 'Visitas';
+
+  @override
+  String get usdbOrderLastChange => 'Última modificación';
+
+  @override
+  String get usdbAscending => 'Ascendente';
+
+  @override
+  String get usdbDescending => 'Descendente';
+
+  @override
+  String get usdbPerPage => 'Por página';
+
+  @override
+  String get usdbOnlyGolden => 'Solo con notas doradas';
+
+  @override
+  String get usdbOnlyChecked => 'Solo canciones revisadas [SC]';
+
+  @override
+  String get usdbPrevPage => 'Anterior';
+
+  @override
+  String get usdbNextPage => 'Siguiente';
+
+  @override
+  String usdbPage(String n) {
+    return 'Página $n';
+  }
+
+  @override
+  String get usdbSavedPassword =>
+      'Contraseña guardada en el Administrador de credenciales de Windows.';
+
+  @override
+  String get usdbForgetSaved => 'Olvidar la contraseña guardada';
+
+  @override
+  String get usdbSavedNoReveal =>
+      'La contraseña guardada no se muestra. Bórrala y escribe otra para cambiarla.';
 }

@@ -172,11 +172,17 @@ Im Bereich **Aufnahmen** (oder mit `Enter` auf einer Zeile im Verlauf):
 
 Unter **Bibliothek > Lieder hinzufügen** (`Strg+N`):
 
-1. **U** öffnet [USDB](https://usdb.animux.de/), die Seite mit UltraStar-Noten und -Texten (kostenloses Konto nötig). Lade die `.txt` des Lieds herunter.
+1. **B** sucht in [USDB](https://usdb.animux.de/), der Seite mit UltraStar-Noten und -Texten, direkt im Programm (kostenloses Konto der Seite nötig; es lässt sich im Programm anlegen). **U** öffnet die Seite im Browser, falls du die `.txt` lieber dort herunterlädst.
 2. **P** öffnet den **Eingangsordner**. Lege die `.txt` dort ab.
 3. **Enter** bereitet vor: Das Programm lädt das in der `.txt` angegebene YouTube-Audio (Tag `#VIDEO`), trennt mit UVR die Stimme vom Instrumental und legt das fertige Lied in deinen Liederordner. Der Balken zeigt Fortschritt und Restzeit.
 
 ![Lieder hinzufügen: USDB, Eingangsordner und Vorbereiten](docs/img/tutorial-en/05-adicionar-musicas.png)
+
+**In der USDB suchen**: melde dich mit deinem Konto der Seite an (**Auf diesem PC merken** speichert das Passwort in der Windows-Anmeldeinformationsverwaltung; danach zeigt das Feld nur Punkte und das Programm wartet, bis du auf **Anmelden** klickst). Suche nach Interpret und Titel; **Mehr Suchoptionen** bietet dieselben Felder wie die Seite (Edition, Sprache, Genre, Jahr, Ersteller, Sortierung, Lieder pro Seite, nur mit goldenen Noten, nur geprüfte [SC]). Klicke ein Lied an, um es in die **Warteschlange** zu stellen: Das Programm wartet vor jedem Download den Countdown ab, den die Seite verlangt, wie im Browser (wer eigene Lieder zur USDB hochgeladen hat, wartet weniger), und die `.txt` landet von selbst im Eingangsordner. Mit **Neue Lieder automatisch vorbereiten** (Einstellungen > Lieder und Trennung, standardmäßig an) geht jedes Lied direkt in die Vorbereitung: Die YouTube-Audios laden gleichzeitig (standardmäßig bis zu 5), und die Stimme wird ein Lied nach dem anderen getrennt. Die Warteschlange läuft weiter, auch wenn du den Bildschirm verlässt oder das Programm schließt.
+
+![In der USDB suchen: mehr Optionen und die Warteschlange mit dem Countdown der Seite](docs/usdb/3-buscar-en.png)
+
+> **USDB auf eigene Verantwortung.** Kara-o-que? gehört nicht zur USDB und wartet noch auf die Erlaubnis des Teams der Seite. Das Programm verhält sich wie ein Mensch, der die Seite benutzt: Es sucht und lädt nur, was du verlangst, eine Anfrage nach der anderen mit mindestens 1 Sekunde Abstand, hält die Wartezeit jedes Downloads ein und hört auf, wenn die Seite ablehnt oder sich ändert. Um alles abzuschalten, trage `"usdb": {"enabled": false}` in die `config.json` im Datenordner ein.
 
 Beim ersten Mal fragt es, ob es **yt-dlp** und **Deno** (68 MB, um YouTube zu lesen) und das Trennungsmodell (913 MB) herunterladen darf, immer von den offiziellen Seiten und mit Prüfung jeder Datei. Lade nur Lieder, die du nutzen darfst; das Audio bleibt auf deinem Computer.
 

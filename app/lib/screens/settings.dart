@@ -689,6 +689,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     ),
     if (s.uvr != null) _modelRow(),
+    SwitchRow(
+      tr.usdbAutoPrepare,
+      hint: tr.usdbAutoPrepareHint,
+      value: s.usdbAutoPrepare,
+      onChanged: (on) => _switch(Toggle.usdbAutoPrepare, on),
+    ),
+    NumberRow(
+      tr.youtubeParallel,
+      hint: tr.youtubeParallelHint,
+      value: s.youtubeParallel,
+      min: 1,
+      max: 10,
+      step: 1,
+      show: (v) => '${v.round()}',
+      onChanged: (v) => _number(Number.youtubeParallel, v),
+    ),
     _youtubeRow(s),
     if (s.youtubeCookies == 'file')
       ActionRow(

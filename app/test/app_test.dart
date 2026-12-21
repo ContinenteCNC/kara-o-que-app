@@ -18,6 +18,8 @@ import 'package:kara_o_que/src/rust/api/recordings.dart';
 import 'package:kara_o_que/src/rust/api/scores.dart';
 import 'package:kara_o_que/src/rust/api/settings.dart';
 import 'package:kara_o_que/src/rust/api/stage.dart';
+import 'package:kara_o_que/src/rust/api/usdb.dart';
+import 'package:kara_o_que/src/rust/api/usdb_queue.dart';
 import 'package:kara_o_que/src/rust/frb_generated.dart';
 import 'package:kara_o_que/texts.dart';
 import 'package:kara_o_que/theme.dart';
@@ -93,6 +95,9 @@ class _Rust extends Fake implements RustLibApi {
           artist: 'Banda',
           title: 'Nova',
           state: PrepState.working,
+          step: PrepStep.separating,
+          done: .5,
+          secondsLeft: 130,
         ),
       ],
       step: PrepStep.separating,
@@ -109,6 +114,121 @@ class _Rust extends Fake implements RustLibApi {
   @override
   Future<void> crateApiPrepareOpenSite({required Site which}) async =>
       asked.add('site $which');
+
+  String? usdbUser;
+  String? usdbSaved;
+  List<UsdbSong>? usdbHits;
+
+  /// "Preparar músicas novas automaticamente" e a fila do USDB.
+  bool usdbAuto = false;
+  final usdbItems = <UsdbItem>[];
+  bool usdbPaused = false;
+  int usdbNewCount = 0;
+  final scans = <bool>[];
+
+  @override
+  Future<void> crateApiUsdbQueueUsdbEnqueue({
+    required UsdbSong song,
+    required bool english,
+  }) async {
+    asked.add('usdb fila ${song.id}');
+    usdbItems.add(
+      UsdbItem(
+        id: song.id,
+        artist: song.artist,
+        title: song.title,
+        file: '${song.artist} - ${song.title}.txt',
+        state: usdbAuto ? UsdbItemState.waitingPrep : UsdbItemState.downloaded,
+      ),
+    );
+  }
+
+  @override
+  UsdbQueue crateApiUsdbQueueUsdbQueue() =>
+      UsdbQueue(items: List.of(usdbItems), paused: usdbPaused);
+
+  @override
+  void crateApiUsdbQueueUsdbQueuePause() {
+    asked.add('fila parar');
+    usdbPaused = true;
+  }
+
+  @override
+  Future<void> crateApiUsdbQueueUsdbQueueResume({
+    required bool english,
+  }) async => usdbPaused = false;
+
+  @override
+  void crateApiUsdbQueueUsdbQueueClear() => usdbItems.clear();
+
+  @override
+  Future<int> crateApiUsdbQueueUsdbQueueNewCount({
+    required bool english,
+  }) async => usdbNewCount;
+
+  @override
+  Future<void> crateApiUsdbQueueUsdbQueueScan({
+    required bool english,
+    required bool take,
+  }) async => scans.add(take);
+
+  @override
+  Future<UsdbState> crateApiUsdbUsdbState() async =>
+      UsdbState(mode: UsdbMode.online, user: usdbUser, savedUser: usdbSaved);
+
+  @override
+  Future<bool> crateApiUsdbUsdbLoginSaved() async {
+    asked.add('usdb entrar guardada');
+    usdbUser = usdbSaved;
+    return usdbSaved != null;
+  }
+
+  @override
+  Future<void> crateApiUsdbUsdbLogin({
+    required String user,
+    required String password,
+    required bool remember,
+  }) async {
+    if (password == 'errada') {
+      throw const AppError(problem: Problem.usdbLoginInvalid);
+    }
+    asked.add('usdb entrar $user lembrar=$remember');
+    usdbUser = user;
+    usdbSaved = remember ? user : null;
+  }
+
+  @override
+  Future<void> crateApiUsdbUsdbLogout({required bool forget}) async {
+    asked.add('usdb sair esquecer=$forget');
+    usdbUser = null;
+    if (forget) usdbSaved = null;
+  }
+
+  @override
+  Future<List<UsdbSong>> crateApiUsdbUsdbSearch({
+    required UsdbQuery query,
+  }) async {
+    asked.add(
+      'usdb buscar ${query.artist}|${query.title}'
+      '${query.genre.isEmpty ? '' : '|gênero ${query.genre}'}'
+      '${query.order == null ? '' : '|${query.order!.name}'}'
+      '${query.golden ? '|douradas' : ''}|p${query.page}',
+    );
+    if (usdbHits case final hits?) return hits;
+    return const [
+      UsdbSong(id: 9001, artist: 'Banda', title: 'Canção Um', extra: ['PT']),
+      UsdbSong(id: 9002, artist: 'Banda', title: 'Canção Dois', extra: []),
+    ];
+  }
+
+  @override
+  Future<String> crateApiUsdbUsdbDownload({
+    required int id,
+    required bool english,
+  }) async {
+    asked.add('usdb baixar $id');
+    return 'Banda - Canção Um.txt';
+  }
 
   @override
   BigInt crateApiSettingsDevicesRevision() => revision;
@@ -190,7 +310,8 @@ class _Rust extends Fake implements RustLibApi {
   }) async => UploadStatus.pending;
 
   @override
-  Future<SettingsView> crateApiSettingsSettings() async => const SettingsView(
+  Future<SettingsView> crateApiSettingsSettings() async => SettingsView(
+    usdbAutoPrepare: usdbAuto,
     gateDb: -50,
     threshold: .15,
     delayMs: 67,
@@ -212,11 +333,12 @@ class _Rust extends Fake implements RustLibApi {
     curveGap: 0,
     monitor: false,
     monitorDb: 0,
+    youtubeParallel: 5,
     microphone: 'desligado',
     exportFolder: r'C:\Exportadas',
     recordingsFolder: r'C:\Gravações',
     usedMb: 1234,
-    songFolders: [r'C:\Músicas'],
+    songFolders: const [r'C:\Músicas'],
     version: '0.0.0',
   );
 
@@ -868,6 +990,111 @@ void main() {
     }
   }, skip: Platform.environment['KOQ_SHOTS'] == null);
 
+  testWidgets('imagens do README do USDB', (tester) async {
+    final fonts =
+        '${Platform.environment['FLUTTER_ROOT'] ?? r'D:\dev\flutter'}'
+        '/bin/cache/artifacts/material_fonts';
+    final bytes = File('$fonts/materialicons-regular.otf').readAsBytesSync();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    for (final lang in ['pt', 'en']) {
+      setLanguage(lang);
+      rust = _Rust();
+      RustLib.dispose();
+      RustLib.initMock(api: rust);
+      await tester.pumpWidget(const SizedBox());
+      await start(tester);
+      tester.view
+        ..physicalSize = const Size(2560, 1520)
+        ..devicePixelRatio = 2;
+      // Com a fila andando o spinner gira sem parar: aí só um quadro.
+      Future<void> shot(String name, {bool settle = true}) async {
+        settle ? await tester.pumpAndSettle() : await tester.pump();
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('../../docs/usdb/$name-$lang.png'),
+        );
+      }
+
+      rust.usdbHits = const [
+        UsdbSong(
+          id: 1,
+          artist: 'Banda Aurora',
+          title: 'Luz de Neon',
+          extra: ['Portuguese', '3 ★'],
+        ),
+        UsdbSong(
+          id: 2,
+          artist: 'Banda Aurora',
+          title: 'Luz de Neon (Acústico)',
+          extra: ['Portuguese'],
+        ),
+        UsdbSong(
+          id: 3,
+          artist: 'Banda Aurora',
+          title: 'Noite de Verão',
+          extra: ['Portuguese'],
+        ),
+        UsdbSong(
+          id: 4,
+          artist: 'Neon Kids',
+          title: 'Neon Lights',
+          extra: ['English', '5 ★'],
+        ),
+      ];
+      await key(tester, LogicalKeyboardKey.enter);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+      await key(tester, LogicalKeyboardKey.keyN);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+      await shot('1-adicionar');
+      await key(tester, LogicalKeyboardKey.keyB);
+      await tester.enterText(find.byType(TextField).at(0), 'lia_canta');
+      await tester.enterText(find.byType(TextField).at(1), 'example-password');
+      await shot('2-entrar');
+      await tester.tap(find.text(tr.usdbCreate));
+      await shot('4-termo');
+      await tester.pump(const Duration(seconds: 6));
+      await tester.tap(find.text(tr.usdbAccept));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(2), 'lia_canta');
+      await tester.enterText(find.byType(TextField).at(3), 'lia@example.com');
+      await shot('5-criar-conta');
+      await tester.tap(find.text(tr.cancel));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tr.usdbSignIn));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(1), 'neon');
+      await tester.tap(find.text(tr.usdbMoreOptions));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(3), 'Portuguese');
+      await tester.tap(find.text(tr.usdbFind).first);
+      await tester.pumpAndSettle();
+      // A fila: uma na contagem do site, outra esperando a vez.
+      rust.usdbItems
+        ..clear()
+        ..addAll(const [
+          UsdbItem(
+            id: 1,
+            artist: 'Banda Aurora',
+            title: 'Luz de Neon',
+            state: UsdbItemState.downloading,
+            wait: 18,
+          ),
+          UsdbItem(
+            id: 3,
+            artist: 'Banda Aurora',
+            title: 'Noite de Verão',
+            state: UsdbItemState.waiting,
+          ),
+        ]);
+      await tester.pump(const Duration(milliseconds: 600));
+      await shot('3-buscar', settle: false);
+      rust.usdbItems.clear();
+      await tester.pump(const Duration(milliseconds: 600));
+    }
+  }, skip: Platform.environment['KOQ_SHOTS'] == null);
+
   testWidgets('do cantor ao resultado só com o teclado', (tester) async {
     await sing(tester);
     rust.stage.t = 6.2;
@@ -955,6 +1182,10 @@ void main() {
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
     expect(find.text('Preparar 1'), findsOneWidget);
     expect(find.text('Sem link do YouTube na tag #VIDEO'), findsOneWidget);
+    expect(
+      find.textContaining('Configurações > Músicas e separação'),
+      findsOneWidget,
+    );
     await key(tester, LogicalKeyboardKey.keyU);
     expect(rust.asked.last, 'site Site.usdb');
     await key(tester, LogicalKeyboardKey.enter);
@@ -971,11 +1202,239 @@ void main() {
       find.text('Separando a voz · 50% · faltam uns 3 min'),
       findsOneWidget,
     );
+    // Uma música vindo do USDB aparece na caixa sem sair da tela.
+    rust.usdbItems.add(
+      const UsdbItem(
+        id: 77,
+        artist: 'Banda',
+        title: 'Vindo do Site',
+        state: UsdbItemState.downloading,
+        wait: 9,
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Vindo do Site'), findsOneWidget);
+    expect(find.text('Aguardando o site (9 s)'), findsOneWidget);
+    rust.usdbItems.clear();
     await key(tester, LogicalKeyboardKey.delete);
     expect(rust.asked.last, 'parar');
     rust.prep = null;
     await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Biblioteca'), findsWidgets);
+  });
+
+  testWidgets('USDB: entrar, buscar, baixar e sair', (tester) async {
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyN);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyB);
+    await tester.pumpAndSettle();
+    expect(find.text('Usuário do USDB'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(0), 'maria');
+    await tester.enterText(find.byType(TextField).at(1), 'errada');
+    await tester.tap(find.text('Entrar'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Usuário ou senha do USDB errados'),
+      findsOneWidget,
+    );
+    await tester.enterText(find.byType(TextField).at(1), 'certa');
+    await tester.tap(find.text('Entrar'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb entrar maria lembrar=true');
+    expect(find.text('Conectado como maria'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(0), 'banda');
+    await tester.tap(find.text('Buscar').first);
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb buscar banda||p0');
+    expect(find.text('2 músicas encontradas'), findsOneWidget);
+    // A busca completa, com os campos do site, e as páginas.
+    await tester.tap(find.text('Mais opções de busca'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(4), 'Rock');
+    await tester.tap(find.text('Só com notas douradas'));
+    rust.usdbHits = [
+      for (var i = 0; i < 100; i++)
+        UsdbSong(id: 100 + i, artist: 'Banda', title: 'Faixa $i', extra: []),
+    ];
+    await tester.tap(find.text('Buscar').first);
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb buscar banda||gênero Rock|douradas|p0');
+    expect(find.text('100 músicas encontradas · Página 1'), findsOneWidget);
+    await tester.tap(find.text('Próxima'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb buscar banda||gênero Rock|douradas|p1');
+    expect(find.text('Anterior'), findsOneWidget);
+    rust.usdbHits = null;
+    await tester.tap(find.text('Menos opções'));
+    await tester.tap(find.text('Buscar').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Canção Um'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb fila 9001');
+    expect(find.text('baixada'), findsOneWidget);
+    // Sem o preparo automático: a música espera o botão.
+    expect(find.text('Baixada (falta preparar)'), findsOneWidget);
+    expect(find.text('Preparar agora'), findsOneWidget);
+    // Sair sem esquecer: a caixa de senha já vem com pontos (a senha guardada) e Entrar usa a do cofre.
+    await tester.tap(find.text('Sair'));
+    await tester.pumpAndSettle();
+    final box = tester.widget<TextField>(find.byType(TextField).at(1));
+    expect(box.controller!.text, isNotEmpty);
+    expect(box.controller!.text.trim().replaceAll('\u200b', ''), isEmpty);
+    // O olho fica desligado: a senha guardada não é mostrada.
+    expect(
+      find.text('Senha guardada no Gerenciador de Credenciais do Windows.'),
+      findsOneWidget,
+    );
+    final eye = find.descendant(
+      of: find.byType(TextField).at(1),
+      matching: find.byType(IconButton),
+    );
+    expect(tester.widget<IconButton>(eye).onPressed, isNull);
+    await tester.tap(find.text('Entrar'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb entrar guardada');
+    expect(find.text('Conectado como maria'), findsOneWidget);
+    await tester.tap(find.text('Sair e esquecer a senha'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb sair esquecer=true');
+    expect(find.text('Usuário do USDB'), findsOneWidget);
+    // Esc volta mesmo sem nenhum campo com o foco.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await key(tester, LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text('Usuário do USDB'), findsNothing);
+    expect(find.text('Adicionar músicas'), findsWidgets);
+  });
+
+  testWidgets('USDB: fila automática com a contagem do site', (tester) async {
+    rust.usdbAuto = true;
+    rust.usdbUser = 'maria';
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyN);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyB);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(0), 'banda');
+    await tester.tap(find.text('Buscar').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Canção Um'));
+    await tester.pumpAndSettle();
+    // Primeira vez: o aviso e as ferramentas pedem confirmação, como no botão Preparar.
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb fila 9001');
+    expect(find.text('Fila de músicas novas'), findsOneWidget);
+    // A contagem do site aparece na fila.
+    rust.usdbItems[0] = const UsdbItem(
+      id: 9001,
+      artist: 'Banda',
+      title: 'Canção Um',
+      state: UsdbItemState.downloading,
+      wait: 12,
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Aguardando o site (12 s)'), findsOneWidget);
+    expect(find.textContaining('Ela pode ser reduzida'), findsOneWidget);
+    expect(find.text('usdb.animux.de'), findsOneWidget);
+    rust.usdbItems[0] = const UsdbItem(
+      id: 9001,
+      artist: 'Banda',
+      title: 'Canção Um',
+      file: 'a.txt',
+      state: UsdbItemState.preparing,
+    );
+    rust.prep = const PrepStatus(
+      rows: [
+        PrepRow(
+          txt: 'a.txt',
+          artist: 'Banda',
+          title: 'Canção Um',
+          state: PrepState.working,
+          step: PrepStep.separating,
+          done: .5,
+        ),
+      ],
+      step: PrepStep.separating,
+      done: .5,
+      running: true,
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.textContaining('50%'), findsWidgets);
+    expect(find.text('Preparar agora'), findsNothing);
+    await tester.tap(find.text('Parar').first);
+    expect(rust.asked.last, 'fila parar');
+    rust.usdbPaused = false;
+    rust.prep = null;
+    rust.usdbItems[0] = const UsdbItem(
+      id: 9001,
+      artist: 'Banda',
+      title: 'Canção Um',
+      file: 'a.txt',
+      state: UsdbItemState.ready,
+    );
+    await tester.pump(const Duration(milliseconds: 1100));
+    await tester.pump();
+    expect(find.text('Pronta para cantar'), findsWidgets);
+    expect(
+      find.textContaining('Canção Um está pronta para cantar'),
+      findsOneWidget,
+    );
+    // Sem link do YouTube: o motivo aparece e a fila segue.
+    rust.usdbItems.add(
+      const UsdbItem(
+        id: 9002,
+        artist: 'Banda',
+        title: 'Canção Dois',
+        file: 'b.txt',
+        state: UsdbItemState.failed,
+        issue: InboxIssue.noVideo,
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Sem link do YouTube na tag #VIDEO'), findsOneWidget);
+    rust.usdbItems.clear();
+  });
+
+  testWidgets('muitos .txt na pasta ao abrir: pergunta antes', (tester) async {
+    rust.usdbNewCount = 8;
+    await start(tester);
+    expect(
+      find.text('8 músicas esperando na pasta de entrada'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Preparar todas'));
+    await tester.pumpAndSettle();
+    expect(rust.scans.first, isTrue);
+  });
+
+  testWidgets('USDB: criar conta só depois de 5 s no termo', (tester) async {
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyN);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyB);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Criar conta no USDB'));
+    await tester.pumpAndSettle();
+    expect(find.text('Aceito (5)'), findsOneWidget);
+    await tester.tap(find.text('Aceito (5)'));
+    await tester.pump();
+    expect(find.text('Termo de licença do USDB'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(find.text('Aceito'));
+    await tester.pumpAndSettle();
+    expect(find.text('Repetir a senha'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('criar escala de treino: entra na biblioteca e abre', (

@@ -89,10 +89,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
   void initState() {
     super.initState();
     _load();
+    songsChanged.addListener(_changed);
+  }
+
+  void _changed() {
+    if (!_adding) _load();
   }
 
   @override
   void dispose() {
+    songsChanged.removeListener(_changed);
     _search.dispose();
     _searchFocus.dispose();
     _scroll.dispose();

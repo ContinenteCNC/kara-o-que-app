@@ -7,9 +7,11 @@ import '../rows.dart';
 import '../src/rust/api.dart';
 import '../src/rust/api/prepare.dart';
 import '../src/rust/api/settings.dart';
+import '../src/rust/api/usdb_queue.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'usdb.dart';
 
 /// Adicionar músicas: o `.txt` do USDB na pasta de entrada, e o programa baixa e separa a voz.
 class AddSongsScreen extends StatefulWidget {
@@ -22,9 +24,63 @@ class AddSongsScreen extends StatefulWidget {
   State<AddSongsScreen> createState() => _AddSongsScreenState();
 }
 
+String _step(PrepStep s) => switch (s) {
+  PrepStep.starting => tr.stepStarting,
+  PrepStep.downloader => tr.stepDownloader,
+  PrepStep.jsEngine => tr.stepJsEngine,
+  PrepStep.model => tr.stepModel,
+  PrepStep.downloading => tr.stepDownloading,
+  PrepStep.converting => tr.stepConverting,
+  PrepStep.updatingDownloader => tr.stepUpdating,
+  PrepStep.loadingModel => tr.stepLoadingModel,
+  PrepStep.separating => tr.stepSeparating,
+  PrepStep.saving => tr.stepSaving,
+};
+
+/// Arredondado como quem fala: minutos acima de 100 s, senão de 5 em 5 s.
+String prepLeft(double s) => s > 100
+    ? tr.leftMinutes('${(s / 60).ceil()}')
+    : tr.leftSeconds('${((s / 5).ceil() * 5).clamp(5, 100)}');
+
+/// A etapa de uma música do preparo, com porcentagem e tempo restante. O download e a separação andam juntos, em
+/// músicas diferentes: cada linha tem a sua.
+String prepRowText(PrepRow r) => switch (r.state) {
+  PrepState.waiting => tr.prepWaiting,
+  PrepState.downloaded => tr.prepDownloaded,
+  PrepState.working => [
+    _step(r.step ?? PrepStep.starting),
+    if (r.done case final d?) percent(d),
+    if (r.secondsLeft case final l?) prepLeft(l),
+  ].join(' · '),
+  PrepState.done => tr.prepDone,
+  PrepState.failed => '',
+};
+
+/// A linha do preparo de um `.txt` da entrada, pelo nome do arquivo.
+PrepRow? prepRowOf(PrepStatus? s, String? file) => file == null
+    ? null
+    : s?.rows
+          .where((r) => r.txt.replaceAll('\\', '/').split('/').last == file)
+          .firstOrNull;
+
+/// Por que uma música da entrada não dá para preparar.
+String issueText(InboxIssue issue) => switch (issue) {
+  InboxIssue.notASong => tr.issueNotASong,
+  InboxIssue.noVideo => tr.issueNoVideo,
+  InboxIssue.folderExists => tr.issueFolderExists,
+};
+
 /// Uma linha da lista: da pasta de entrada ou do preparo.
 class _Row {
-  _Row(this.txt, this.title, this.artist, this.state, this.text, this.color);
+  _Row(
+    this.txt,
+    this.title,
+    this.artist,
+    this.state,
+    this.text,
+    this.color, [
+    this.done,
+  ]);
 
   final String txt;
   final String title;
@@ -32,11 +88,16 @@ class _Row {
   final PrepState? state;
   final String text;
   final Color color;
+
+  /// O andamento desta música (cada uma tem o seu: os downloads andam juntos).
+  final double? done;
 }
 
 class _AddSongsScreenState extends State<AddSongsScreen> {
   Inbox? _inbox;
   PrepStatus? _status;
+  UsdbQueue? _usdbQueue;
+  bool? _auto;
   Object? _error;
   Timer? _timer;
   bool _wasRunning = false;
@@ -61,7 +122,13 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
   Future<void> _load() async {
     try {
       final inbox = await inboxSongs();
-      if (mounted) setState(() => _inbox = inbox);
+      final auto = (await settings()).usdbAutoPrepare;
+      if (mounted) {
+        setState(() {
+          _inbox = inbox;
+          _auto = auto;
+        });
+      }
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -72,11 +139,29 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
   void _poll() {
     final status = prepStatus();
     final running = status?.running ?? false;
-    setState(() => _status = status);
-    // A pasta de entrada é lida de novo de vez em quando: o usuário põe arquivos nela.
-    if (_wasRunning && !running || ++_tick % 8 == 0 && !running) _load();
+    final queue = usdbQueue();
+    // Uma música do USDB acabou de chegar na pasta: lê a pasta já, sem esperar a volta do relógio.
+    final arrived = _arrived(_usdbQueue) != _arrived(queue);
+    setState(() {
+      _status = status;
+      _usdbQueue = queue;
+    });
+    // A pasta de entrada é lida de novo de vez em quando, também durante o preparo: o usuário põe arquivos nela
+    // e o "Buscar no USDB" também.
+    if (_wasRunning && !running || arrived || ++_tick % 8 == 0) _load();
     _wasRunning = running;
   }
+
+  /// Quantas músicas da fila do USDB já baixaram o .txt.
+  static int _arrived(UsdbQueue? q) =>
+      q?.items
+          .where(
+            (i) =>
+                i.state != UsdbItemState.waiting &&
+                i.state != UsdbItemState.downloading,
+          )
+          .length ??
+      0;
 
   bool get _running => _status?.running ?? false;
 
@@ -85,28 +170,28 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
   Future<void> _prepare() async {
     final inbox = _inbox;
     if (inbox == null || _running || _ready == 0) return;
-    if (!inbox.noticeSeen) {
-      final yes = await _ask(tr.noticeTitle, tr.noticeText);
-      if (!yes) return;
-      await acceptNotice();
-    }
-    final first = [
-      if (inbox.toolsMissing) tr.firstTimeTools,
-      if (inbox.modelMissing) tr.firstTimeModel,
-    ];
-    if (first.isNotEmpty) {
-      final yes = await _ask(
-        tr.firstTimeTitle,
-        tr.firstTimeText(first.join('\n')),
-      );
-      if (!yes) return;
-    }
+    if (!await _confirm(inbox)) return;
     try {
       await prepareSongs(english: _english);
     } catch (e) {
       if (mounted) tell(context, problemText(e).$1);
     }
     _poll();
+  }
+
+  /// O aviso de direitos (uma vez) e o que a primeira vez baixa. `false` = a pessoa desistiu.
+  Future<bool> _confirm(Inbox inbox) async {
+    if (!inbox.noticeSeen) {
+      final yes = await _ask(tr.noticeTitle, tr.noticeText);
+      if (!yes) return false;
+      await acceptNotice();
+    }
+    final first = [
+      if (inbox.toolsMissing) tr.firstTimeTools,
+      if (inbox.modelMissing) tr.firstTimeModel,
+    ];
+    if (first.isEmpty) return true;
+    return _ask(tr.firstTimeTitle, tr.firstTimeText(first.join('\n')));
   }
 
   Future<bool> _ask(String title, String text) async =>
@@ -132,6 +217,18 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
       ) ??
       false;
 
+  /// Busca no USDB dentro do programa; na volta, lê a pasta de entrada de novo.
+  Future<void> _usdb() async {
+    final prepare = await Navigator.of(context).push(
+      MaterialPageRoute<bool>(
+        builder: (_) => UsdbScreen(english: _english, confirm: _confirm),
+      ),
+    );
+    if (!mounted) return;
+    await _load();
+    if (prepare ?? false) await _prepare();
+  }
+
   Future<void> _addFolder() async {
     final path = await pickFolder(title: tr.songFolders);
     if (path == null) return;
@@ -143,33 +240,6 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
     }
   }
 
-  String _step(PrepStep s) => switch (s) {
-    PrepStep.starting => tr.stepStarting,
-    PrepStep.downloader => tr.stepDownloader,
-    PrepStep.jsEngine => tr.stepJsEngine,
-    PrepStep.model => tr.stepModel,
-    PrepStep.downloading => tr.stepDownloading,
-    PrepStep.converting => tr.stepConverting,
-    PrepStep.updatingDownloader => tr.stepUpdating,
-    PrepStep.loadingModel => tr.stepLoadingModel,
-    PrepStep.separating => tr.stepSeparating,
-    PrepStep.saving => tr.stepSaving,
-  };
-
-  /// Arredondado como quem fala: minutos acima de 100 s, senão de 5 em 5 s.
-  static String left(double s) => s > 100
-      ? tr.leftMinutes('${(s / 60).ceil()}')
-      : tr.leftSeconds('${((s / 5).ceil() * 5).clamp(5, 100)}');
-
-  String _now(PrepStatus s) {
-    final parts = [
-      _step(s.step),
-      if (s.done case final d?) percent(d),
-      if (s.secondsLeft case final l?) left(l),
-    ];
-    return parts.join(' · ');
-  }
-
   List<_Row> _rows() {
     final status = _status;
     final rows = <_Row>[];
@@ -178,21 +248,33 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
       seen.add(r.txt);
       final (text, color) = switch (r.state) {
         PrepState.waiting => (tr.prepWaiting, Palco.secondary),
-        PrepState.working => (_now(status!), Palco.turquoise),
+        PrepState.working => (prepRowText(r), Palco.turquoise),
+        PrepState.downloaded => (prepRowText(r), Palco.secondary),
         PrepState.done => (tr.prepDone, Palco.good),
         PrepState.failed => (_failure(r.error), Palco.bad),
       };
-      rows.add(_Row(r.txt, r.title, r.artist, r.state, text, color));
+      rows.add(_Row(r.txt, r.title, r.artist, r.state, text, color, r.done));
     }
     for (final s in _inbox?.songs ?? const <InboxSong>[]) {
       if (seen.contains(s.txt)) continue;
       final (text, color) = switch (s.issue) {
         null => (tr.prepReady, Palco.text),
-        InboxIssue.notASong => (tr.issueNotASong, Palco.amber),
-        InboxIssue.noVideo => (tr.issueNoVideo, Palco.amber),
-        InboxIssue.folderExists => (tr.issueFolderExists, Palco.amber),
+        final InboxIssue issue => (issueText(issue), Palco.amber),
       };
       rows.add(_Row(s.txt, s.title, s.artist, null, text, color));
+    }
+    // As que ainda estão vindo do USDB (na contagem do site ou baixando o .txt).
+    for (final i in _usdbQueue?.items ?? const <UsdbItem>[]) {
+      if (i.state != UsdbItemState.waiting &&
+          i.state != UsdbItemState.downloading) {
+        continue;
+      }
+      final text = i.state == UsdbItemState.waiting
+          ? tr.usdbQueued
+          : waitText(i.wait);
+      rows.add(
+        _Row('usdb:${i.id}', i.title, i.artist, null, text, Palco.secondary),
+      );
     }
     return rows;
   }
@@ -218,6 +300,7 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
       bindings: {
         on(LogicalKeyboardKey.escape): widget.onBack,
         on(LogicalKeyboardKey.keyU): () => openSite(which: Site.usdb),
+        on(LogicalKeyboardKey.keyB): _usdb,
         on(LogicalKeyboardKey.keyP): () => openInbox(english: _english),
         if (inbox.uvr != null && !_running)
           on(LogicalKeyboardKey.enter): _prepare,
@@ -227,6 +310,7 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
         autofocus: true,
         child: StagePage(
           keys: [
+            ('B', tr.usdbSearch),
             ('U', tr.openUsdb),
             ('P', tr.openInbox),
             if (_running)
@@ -293,7 +377,13 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
   );
 
   Widget _steps(Inbox inbox) {
-    Widget step(int n, String title, String detail, Widget action) => Expanded(
+    Widget step(
+      int n,
+      String title,
+      String detail,
+      Widget action, {
+      String? note,
+    }) => Expanded(
       child: Panel(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -328,6 +418,8 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
               ),
             ),
             action,
+            if (note != null)
+              Text(note, style: inter(12, color: Palco.secondary)),
           ],
         ),
       ),
@@ -341,11 +433,24 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
           1,
           tr.addStep1,
           tr.addStep1Do,
-          StageButton(
-            tr.openUsdb,
-            letter: 'U',
-            icon: Icons.open_in_new_rounded,
-            onPressed: () => openSite(which: Site.usdb),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              StageButton(
+                tr.usdbSearch,
+                letter: 'B',
+                primary: true,
+                icon: Icons.search_rounded,
+                onPressed: _usdb,
+              ),
+              StageButton(
+                tr.openUsdb,
+                letter: 'U',
+                icon: Icons.open_in_new_rounded,
+                onPressed: () => openSite(which: Site.usdb),
+              ),
+            ],
           ),
         ),
         step(
@@ -358,6 +463,7 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
             icon: Icons.folder_open_rounded,
             onPressed: () => openInbox(english: _english),
           ),
+          note: tr.addStep2Usdb,
         ),
         step(
           3,
@@ -375,6 +481,11 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
                   icon: Icons.download_rounded,
                   onPressed: ready == 0 ? null : _prepare,
                 ),
+          note: switch (_auto) {
+            true => tr.addStep3AutoOn,
+            false => tr.addStep3AutoOff,
+            null => null,
+          },
         ),
       ],
     );
@@ -385,7 +496,6 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
     if (rows.isEmpty) {
       return Notice(tr.inboxEmpty, detail: tr.inboxEmptyDo);
     }
-    final status = _status;
     return Panel(
       padding: const EdgeInsets.all(10),
       child: ListView.builder(
@@ -419,7 +529,7 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
                       ),
                       if (working)
                         LinearProgressIndicator(
-                          value: status?.done,
+                          value: r.done,
                           minHeight: 6,
                           borderRadius: BorderRadius.circular(3),
                           color: Palco.turquoise,

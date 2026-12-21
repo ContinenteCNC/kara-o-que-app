@@ -1,5 +1,37 @@
 # Histórico
 
+## 0.14.0 (2026-12-21)
+
+Buscar e baixar músicas do USDB dentro do programa (decisão do dono, por conta e risco dele, enquanto espera a
+autorização do pessoal do USDB). `"usdb": {"enabled": false}` no config.json desliga tudo, e nenhum pedido sai.
+
+- Crate `koq-usdb`: login, busca, download do `.txt` e cadastro, com o HTML do site todo em `site.rs`. Um pedido por
+  vez, no mínimo 1 s entre pedidos, tempo limite de 10 s, até 3 tentativas em erro de servidor (esperas de 2 e 4 s),
+  User-Agent `Kara-o-que/<versão> (+GitHub)`. Sessão caiu: refaz o login uma vez. A senha nunca vai para arquivo nem
+  log. Página que o programa não entende fica em `<dados>/usdb-paginas` (todas com `KOQ_USDB_DEBUG=1`);
+  `KOQ_USDB_DEMO=1` = USDB de mentira, sem rede.
+- Tela "Buscar no USDB" (Biblioteca > Adicionar músicas, tecla B). Entrar com a conta do site; "Lembrar neste PC"
+  guarda a senha no Gerenciador de Credenciais do Windows. Com senha guardada a caixa mostra pontos fixos e o olho fica
+  cinza; o programa não entra sozinho, espera o Entrar ("Esquecer senha guardada" apaga). Criar conta pelo programa
+  (termo de licença com espera de 5 s, como no site) ou pelo site.
+- Busca com os campos do formulário do site: artista, título, edição, idioma, gênero, ano, criador, as 12 ordens do
+  site (crescente ou decrescente), 30/50/100 por página, só douradas, só [SC], páginas Anterior/Próxima.
+- Download como no navegador: abre a página do link, lê quantos segundos a conta precisa esperar (do script da
+  página; 0 = sem espera; sem número, 25 s), espera e só então pede o `.txt`, que vai para "Para baixar" como
+  "Artista - Título.txt", sem sobrescrever. Até 10 contagens ao mesmo tempo, mas os pedidos continuam um por vez. A
+  fila lembra que enviar músicas próprias ao site reduz a espera, com link para usdb.animux.de. Erro, bloqueio ou
+  login recusado param a fila inteira.
+- Fila de músicas novas, do programa inteiro: continua fora da tela e ao reabrir (`<dados>/usdb-fila.json`), com
+  andamento na barra lateral, Parar/Continuar e aviso "pronta para cantar". Com "Preparar músicas novas
+  automaticamente" (Configurações > Músicas e separação, ligada por padrão), cada `.txt` baixado, e também os postos à
+  mão em "Para baixar", segue para o preparo (ao abrir, com mais de 5 esperando, pergunta antes). Música que falhou
+  mostra o motivo e não é tentada de novo sozinha.
+- Preparo em linha de montagem: os áudios do YouTube baixam em paralelo ("Downloads do YouTube ao mesmo tempo",
+  1 a 10, padrão 5) enquanto a voz é separada sempre uma por vez; música que chega no meio entra no preparo em
+  andamento. Cada música mostra a sua etapa e a sua barra, que só anda para a frente.
+- Adicionar músicas se atualiza sozinha durante o preparo e mostra as músicas ainda na contagem do site; os passos 2 e
+  3 explicam que o USDB já põe o `.txt` na pasta e onde ligar ou desligar o preparo automático.
+
 ## 0.13.3 (2026-12-21)
 
 - Escalas de treino nos 10 idiomas: a tela, os nomes das escalas e das notas (Dó Ré Mi em espanhol, francês, italiano,

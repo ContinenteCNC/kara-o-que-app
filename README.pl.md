@@ -172,11 +172,17 @@ W sekcji **Nagrania** (lub `Enter` na wierszu Historii):
 
 W **Biblioteka > Dodaj piosenki** (`Ctrl+N`):
 
-1. **U** otwiera [USDB](https://usdb.animux.de/), stronę z nutami i tekstami UltraStar (wymaga darmowego konta). Pobierz `.txt` piosenki.
+1. **B** szuka w [USDB](https://usdb.animux.de/), stronie z nutami i tekstami UltraStar, bez wychodzenia z programu (wymaga darmowego konta na stronie; można je założyć w programie). **U** otwiera stronę w przeglądarce, jeśli wolisz pobrać `.txt` tam.
 2. **P** otwiera **folder wejściowy**. Umieść tam `.txt`.
 3. **Enter** przygotowuje: program pobiera dźwięk z YouTube wskazany w `.txt` (znacznik `#VIDEO`), oddziela głos od podkładu za pomocą UVR i umieszcza gotową piosenkę w twoim folderze piosenek. Pasek pokazuje postęp i pozostały czas.
 
 ![Dodaj piosenki: USDB, folder wejściowy i przygotowanie](docs/img/tutorial-en/05-adicionar-musicas.png)
+
+**Szukaj w USDB**: zaloguj się kontem ze strony (**Zapamiętaj na tym PC** zapisuje hasło w Menedżerze poświadczeń Windows; potem pole pokazuje tylko kropki, a program czeka, aż klikniesz **Zaloguj**). Szukaj po wykonawcy i tytule; **Więcej opcji wyszukiwania** daje te same pola co strona (edycja, język, gatunek, rok, autor, kolejność, utwory na stronę, tylko ze złotymi nutami, tylko sprawdzone [SC]). Kliknij utwór, aby dodać go do **kolejki**: program czeka przed każdym pobraniem odliczanie, którego wymaga strona, jak w przeglądarce (kto wysłał własne utwory do USDB, czeka krócej), a `.txt` sam trafia do folderu wejściowego. Z **Automatycznie przygotowuj nowe utwory** (Ustawienia > Piosenki i separacja, domyślnie włączone) każdy utwór od razu idzie do przygotowania: dźwięki z YouTube pobierają się równocześnie (domyślnie do 5), a głos jest oddzielany po jednym utworze. Kolejka działa dalej, gdy wyjdziesz z ekranu lub zamkniesz program.
+
+![Szukaj w USDB: więcej opcji i kolejka z odliczaniem strony](docs/usdb/3-buscar-en.png)
+
+> **USDB na własne ryzyko.** Kara-o-que? nie należy do USDB i wciąż czeka na zgodę zespołu strony. Program zachowuje się jak osoba korzystająca ze strony: szuka i pobiera tylko to, o co prosisz, jedno zapytanie naraz z co najmniej 1 sekundą przerwy, szanuje czas oczekiwania każdego pobrania i zatrzymuje się, gdy strona odmówi lub się zmieni. Aby wszystko wyłączyć, wpisz `"usdb": {"enabled": false}` w `config.json` w folderze danych.
 
 Za pierwszym razem prosi o pobranie **yt-dlp** i **Deno** (68 MB, do czytania YouTube) oraz modelu separacji (913 MB), zawsze z oficjalnych stron i ze sprawdzeniem każdego pliku. Pobieraj tylko piosenki, do których masz prawo; dźwięk zostaje na twoim komputerze.
 

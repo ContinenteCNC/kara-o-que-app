@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'online.dart';
 import 'rows.dart';
+import 'screens/add_songs.dart' show prepRowOf, prepRowText;
 import 'screens/before.dart';
+import 'screens/usdb.dart' show waitText;
 import 'screens/library.dart';
 import 'screens/playback.dart';
 import 'screens/recordings.dart';
@@ -21,6 +23,7 @@ import 'src/rust/api/prepare.dart';
 import 'src/rust/api/app.dart';
 import 'src/rust/api/settings.dart';
 import 'src/rust/api/stage.dart';
+import 'src/rust/api/usdb_queue.dart';
 import 'texts.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -131,6 +134,9 @@ class _HomeState extends State<Home> {
     _watch = Timer.periodic(const Duration(seconds: 1), (_) {
       _checkDevices();
       _checkPreparing();
+      if (_scanning && ++_scanTick % 3 == 0) {
+        usdbQueueScan(english: _english, take: true).ignore();
+      }
     });
     _start();
   }
@@ -147,6 +153,34 @@ class _HomeState extends State<Home> {
 
   void _tell(String text) => tell(context, text);
 
+  /// Pasta de entrada "To download" em todo idioma que não é o português, como no 1.x.
+  bool get _english => tr.localeName != 'pt';
+
+  /// `.txt` postos à mão na pasta de entrada entram na fila sozinhos (com "Preparar músicas novas
+  /// automaticamente"), depois da pergunta de quando o programa abre.
+  bool _scanning = false;
+  int _scanTick = 0;
+
+  /// Ao abrir: muitos `.txt` esperando (mais de 5, como `ASK_ABOVE` no Rust) é pesado; pergunta uma vez.
+  Future<void> _firstScan() async {
+    try {
+      final waiting = await usdbQueueNewCount(english: _english);
+      var take = true;
+      if (waiting > 5 && mounted) {
+        take = await confirm(
+          context,
+          title: tr.autoManyTitle('$waiting'),
+          detail: tr.autoManyText,
+          yes: tr.autoManyYes,
+        );
+      }
+      await usdbQueueScan(english: _english, take: take);
+    } catch (_) {
+      // Sem a pasta de músicas: a tela de adicionar músicas explica.
+    }
+    _scanning = true;
+  }
+
   void _rebuild() => setState(() {});
 
   Future<void> _start() async {
@@ -156,9 +190,12 @@ class _HomeState extends State<Home> {
       final start = await startup();
       _fullScreen = start.fullScreen;
       remind = start.uvrReminder;
+      // O que ficou na fila do USDB da última vez continua sozinho.
+      await usdbQueueResume(english: _english);
     } catch (_) {
       // Sem áudio ou sem dados: a tela que precisar deles explica.
     }
+    await _firstScan();
     if (remind && mounted) await _uvrReminder();
   }
 
@@ -224,10 +261,26 @@ class _HomeState extends State<Home> {
 
   bool _preparing = false;
 
+  /// A fila do USDB (baixar e preparar), mostrada na barra lateral.
+  UsdbQueue? _usdb;
+
+  /// Músicas do USDB já avisadas como prontas.
+  final _readyTold = <int>{};
+
   /// Avisa quando o preparo de músicas termina, em qualquer tela menos a de canto.
   void _checkPreparing() {
     final status = prepStatus();
     final running = status?.running ?? false;
+    final usdb = usdbQueue();
+    final singing = _open?.singing ?? false;
+    for (final i in usdb.items) {
+      if (i.state != UsdbItemState.ready || !_readyTold.add(i.id)) continue;
+      if (mounted && !singing) _tell(tr.usdbSingReadyTell(i.title));
+    }
+    if (mounted && (usdb.items.isNotEmpty || _usdb != null)) {
+      setState(() => _usdb = usdb.items.isEmpty ? null : usdb);
+    }
+    if (_preparing && !running) songsChanged.value++;
     if (_preparing && !running && status != null && status.failure == null) {
       final open = _open;
       if (mounted && !(open?.singing ?? false)) {
@@ -561,6 +614,7 @@ class _HomeState extends State<Home> {
                 current: open != null ? Section.sing : _section,
                 singer: _singer,
                 onGo: _go,
+                usdb: _usdb,
               ),
               Expanded(child: _page()),
             ],
@@ -576,11 +630,49 @@ class _Sidebar extends StatelessWidget {
     required this.current,
     required this.singer,
     required this.onGo,
+    this.usdb,
   });
 
   final Section current;
   final Singer? singer;
   final void Function(Section) onGo;
+  final UsdbQueue? usdb;
+
+  /// Uma linha sobre a fila do USDB enquanto ela tem o que fazer; `null` = nada a mostrar.
+  String? _usdbLine() {
+    final q = usdb;
+    if (q == null) return null;
+    final left = q.items.where(
+      (i) => switch (i.state) {
+        UsdbItemState.waiting ||
+        UsdbItemState.downloading ||
+        UsdbItemState.waitingPrep ||
+        UsdbItemState.preparing => true,
+        _ => false,
+      },
+    );
+    if (left.isEmpty) return null;
+    if (q.paused || q.blocked != null) return tr.usdbQueuePaused;
+    // A separação é o que mais demora: ela aparece primeiro; senão, um download.
+    final status = prepStatus();
+    bool separating(UsdbItem i) => switch (prepRowOf(status, i.file)) {
+      final r? => r.state == PrepState.working && r.step == PrepStep.separating,
+      null => false,
+    };
+    bool working(UsdbItem i) =>
+        prepRowOf(status, i.file)?.state == PrepState.working;
+    final now =
+        left.where(separating).followedBy(left.where(working)).firstOrNull ??
+        left.where((i) => i.state == UsdbItemState.downloading).firstOrNull;
+    final what = switch (now) {
+      final i? when i.state == UsdbItemState.downloading =>
+        '${i.title}: ${waitText(i.wait)}',
+      final i? => '${i.title}: ${prepRowText(prepRowOf(status, i.file)!)}',
+      null => null,
+    };
+    final more = left.length - (what == null ? 0 : 1);
+    return [?what, if (more > 0) tr.usdbQueueMore('$more')].join('\n');
+  }
 
   @override
   Widget build(BuildContext context) => Container(
@@ -619,6 +711,30 @@ class _Sidebar extends StatelessWidget {
         for (final (i, section) in Section.values.indexed)
           _item(section, 'Ctrl+${i + 1}'),
         const Spacer(),
+        if (_usdbLine() case final line?)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              color: Palco.veil(.03),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 2,
+              children: [
+                Text(
+                  tr.usdbQueueTitle,
+                  style: inter(12, color: Palco.secondary),
+                ),
+                Text(
+                  line,
+                  style: inter(13, color: Palco.turquoise),
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
         if (singer != null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

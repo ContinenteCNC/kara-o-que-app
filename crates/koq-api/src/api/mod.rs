@@ -7,6 +7,8 @@ pub mod recordings;
 pub mod scores;
 pub mod settings;
 pub mod stage;
+pub mod usdb;
+pub mod usdb_queue;
 
 /// O que pode dar errado. A frase é escolhida na interface.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -55,6 +57,20 @@ pub enum Problem {
     Corrupted,
     /// Falta espaço no disco; o detalhe é a pasta.
     DiskFull,
+    /// A busca no USDB está desligada (falta a autorização do site; ver `api/usdb.rs`).
+    UsdbOff,
+    /// Usuário ou senha do USDB errados.
+    UsdbLoginInvalid,
+    /// O USDB não aceitou o cadastro (nome em uso, e-mail inválido...).
+    UsdbRegisterRefused,
+    /// O USDB diz que não estamos logados, mesmo depois de entrar de novo.
+    UsdbNotLoggedIn,
+    /// A página do USDB veio diferente do esperado: o site mudou e o programa precisa de conserto.
+    UsdbSiteChanged,
+    /// O USDB pediu para esperar (pedidos demais).
+    UsdbBusy,
+    /// Sem resposta do USDB (internet, site fora do ar).
+    UsdbUnreachable,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

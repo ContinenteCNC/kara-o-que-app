@@ -172,11 +172,17 @@ Dans la section **Enregistrements** (ou avec `Entrée` sur une ligne de l’Hist
 
 Dans **Bibliothèque > Ajouter des chansons** (`Ctrl+N`) :
 
-1. **U** ouvre [USDB](https://usdb.animux.de/), le site des notes et paroles UltraStar (compte gratuit nécessaire). Téléchargez le `.txt` de la chanson.
+1. **B** cherche dans [USDB](https://usdb.animux.de/), le site des notes et paroles UltraStar, sans quitter le programme (compte gratuit du site nécessaire ; on peut le créer depuis le programme). **U** ouvre le site dans le navigateur, si vous préférez y télécharger le `.txt`.
 2. **P** ouvre le **dossier d’entrée**. Mettez-y le `.txt`.
 3. **Entrée** prépare : le programme télécharge l’audio YouTube indiqué dans le `.txt` (balise `#VIDEO`), sépare la voix de l’instrumental avec UVR et place la chanson prête dans votre dossier de chansons. La barre montre la progression et le temps restant.
 
 ![Ajouter des chansons : USDB, dossier d’entrée et préparer](docs/img/tutorial-en/05-adicionar-musicas.png)
+
+**Chercher sur USDB** : connectez-vous avec votre compte du site (**Se souvenir sur ce PC** garde le mot de passe dans le Gestionnaire d’identification de Windows ; ensuite le champ n’affiche que des points et le programme attend que vous cliquiez sur **Se connecter**). Cherchez par artiste et titre ; **Plus d’options de recherche** donne les mêmes champs que le site (édition, langue, genre, année, créateur, ordre, chansons par page, seulement avec notes dorées, seulement vérifiées [SC]). Cliquez sur une chanson pour la mettre dans la **file** : le programme attend le compte à rebours demandé par le site avant chaque téléchargement, comme dans le navigateur (ceux qui ont envoyé leurs propres chansons à USDB attendent moins), et le `.txt` va tout seul dans le dossier d’entrée. Avec **Préparer automatiquement les nouvelles chansons** (Réglages > Chansons et séparation, activé par défaut), chaque chanson part directement en préparation : les audios YouTube se téléchargent ensemble (jusqu’à 5 par défaut) et la voix est séparée une chanson à la fois. La file continue si vous quittez l’écran ou fermez le programme.
+
+![Chercher sur USDB : plus d’options et la file avec le compte à rebours du site](docs/usdb/3-buscar-en.png)
+
+> **USDB à vos risques.** Kara-o-que? ne fait pas partie d’USDB et attend encore l’autorisation de l’équipe du site. Le programme se comporte comme une personne qui utilise le site : il ne cherche et ne télécharge que ce que vous demandez, une requête à la fois avec au moins 1 seconde d’écart, respecte l’attente de chaque téléchargement et s’arrête si le site refuse ou change. Pour tout désactiver, mettez `"usdb": {"enabled": false}` dans le `config.json` du dossier de données.
 
 La première fois, il demande à télécharger **yt-dlp** et **Deno** (68 Mo, pour lire YouTube) et le modèle de séparation (913 Mo), toujours depuis les sites officiels et en vérifiant chaque fichier. Ne téléchargez que des chansons que vous avez le droit d’utiliser ; l’audio reste sur votre ordinateur.
 

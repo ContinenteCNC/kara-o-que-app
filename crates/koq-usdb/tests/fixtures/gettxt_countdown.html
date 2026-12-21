@@ -1,0 +1,25 @@
+<html><head><title>USDB</title></head><body>
+<!-- Inventada para os testes, na estrutura da página real (2026-12-21): o texto mostra "x" e o número fica no
+     script da contagem, que envia o formulário com wd=1 ao chegar a 0. -->
+<table><tr><td>Welcome <b>ana</b></td></tr>
+<tr><td>Please wait <span style="font-weight:bold" id="timeleft">x</span>  seconds. After this period you can download the TXT file.<br>
+<form id="timeform" method="post" action="?link=gettxt&id=101"><input type="hidden" name="wd" value="1"></form>
+<script type="text/javascript">
+time = 25;
+
+function wait()
+{
+if (time==0)
+document.getElementById('timeform').submit();
+else
+{
+document.getElementById('timeleft').innerHTML = time;
+time= time - 1;
+setTimeout("wait()", 1000);
+}
+}
+
+wait();
+</script>
+</td></tr></table>
+</body></html>

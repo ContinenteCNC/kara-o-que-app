@@ -8,9 +8,9 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `cookies`, `issue`, `place`, `problem`, `step`
+// These functions are ignored because they are not marked as `pub`: `cookies`, `file_name`, `inbox_folder`, `issue_of`, `issue`, `notice_seen`, `place`, `prepare_only`, `preparing`, `problem`, `start`, `status_now`, `step`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Where`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// `english` escolhe o nome da pasta de entrada, se ela ainda não existir.
 Future<Inbox> inbox({required bool english}) =>
@@ -138,12 +138,20 @@ class PrepRow {
   final PrepState state;
   final AppError? error;
 
+  /// A etapa desta música (só `Working`): o download e a separação andam juntos, em músicas diferentes.
+  final PrepStep? step;
+  final double? done;
+  final double? secondsLeft;
+
   const PrepRow({
     required this.txt,
     required this.artist,
     required this.title,
     required this.state,
     this.error,
+    this.step,
+    this.done,
+    this.secondsLeft,
   });
 
   @override
@@ -152,7 +160,10 @@ class PrepRow {
       artist.hashCode ^
       title.hashCode ^
       state.hashCode ^
-      error.hashCode;
+      error.hashCode ^
+      step.hashCode ^
+      done.hashCode ^
+      secondsLeft.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -163,10 +174,23 @@ class PrepRow {
           artist == other.artist &&
           title == other.title &&
           state == other.state &&
-          error == other.error;
+          error == other.error &&
+          step == other.step &&
+          done == other.done &&
+          secondsLeft == other.secondsLeft;
 }
 
-enum PrepState { waiting, working, done, failed }
+enum PrepState {
+  waiting,
+
+  /// Baixando o áudio ou separando a voz (`PrepRow::step`).
+  working,
+
+  /// Áudio baixado, esperando a vez da separação.
+  downloaded,
+  done,
+  failed,
+}
 
 class PrepStatus {
   final List<PrepRow> rows;
@@ -263,4 +287,7 @@ enum Site {
 
   /// Página oficial do UVR.
   uvr,
+
+  /// O termo de licença do USDB, que leva ao cadastro no próprio site.
+  usdbRegister,
 }

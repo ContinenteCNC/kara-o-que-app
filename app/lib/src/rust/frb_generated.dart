@@ -13,6 +13,8 @@ import 'api/recordings.dart';
 import 'api/scores.dart';
 import 'api/settings.dart';
 import 'api/stage.dart';
+import 'api/usdb.dart';
+import 'api/usdb_queue.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -78,7 +80,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -124107339;
+  int get rustContentHash => -566282622;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -398,6 +400,53 @@ abstract class RustLibApi extends BaseApi {
   Future<UploadStatus> crateApiOnlineUploadStatus({
     required PlatformInt64 session,
   });
+
+  Future<String> crateApiUsdbUsdbDownload({
+    required int id,
+    required bool english,
+  });
+
+  Future<void> crateApiUsdbQueueUsdbEnqueue({
+    required UsdbSong song,
+    required bool english,
+  });
+
+  Future<void> crateApiUsdbUsdbLogin({
+    required String user,
+    required String password,
+    required bool remember,
+  });
+
+  Future<bool> crateApiUsdbUsdbLoginSaved();
+
+  Future<void> crateApiUsdbUsdbLogout({required bool forget});
+
+  UsdbQueue crateApiUsdbQueueUsdbQueue();
+
+  void crateApiUsdbQueueUsdbQueueClear();
+
+  Future<int> crateApiUsdbQueueUsdbQueueNewCount({required bool english});
+
+  void crateApiUsdbQueueUsdbQueuePause();
+
+  Future<void> crateApiUsdbQueueUsdbQueueResume({required bool english});
+
+  Future<void> crateApiUsdbQueueUsdbQueueScan({
+    required bool english,
+    required bool take,
+  });
+
+  Future<UsdbRegistered> crateApiUsdbUsdbRegister({
+    required String user,
+    required String mail,
+    required String password,
+    required String language,
+    required bool remember,
+  });
+
+  Future<List<UsdbSong>> crateApiUsdbUsdbSearch({required UsdbQuery query});
+
+  Future<UsdbState> crateApiUsdbUsdbState();
 
   Future<void> crateApiSettingsUseCalibration({required double ms});
 
@@ -3381,6 +3430,436 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "upload_status", argNames: ["session"]);
 
   @override
+  Future<String> crateApiUsdbUsdbDownload({
+    required int id,
+    required bool english,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_u_32(id, serializer);
+          sse_encode_bool(english, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 100,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiUsdbUsdbDownloadConstMeta,
+        argValues: [id, english],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbUsdbDownloadConstMeta => const TaskConstMeta(
+    debugName: "usdb_download",
+    argNames: ["id", "english"],
+  );
+
+  @override
+  Future<void> crateApiUsdbQueueUsdbEnqueue({
+    required UsdbSong song,
+    required bool english,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_usdb_song(song, serializer);
+          sse_encode_bool(english, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 101,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUsdbQueueUsdbEnqueueConstMeta,
+        argValues: [song, english],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbQueueUsdbEnqueueConstMeta =>
+      const TaskConstMeta(
+        debugName: "usdb_enqueue",
+        argNames: ["song", "english"],
+      );
+
+  @override
+  Future<void> crateApiUsdbUsdbLogin({
+    required String user,
+    required String password,
+    required bool remember,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(user, serializer);
+          sse_encode_String(password, serializer);
+          sse_encode_bool(remember, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 102,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiUsdbUsdbLoginConstMeta,
+        argValues: [user, password, remember],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbUsdbLoginConstMeta => const TaskConstMeta(
+    debugName: "usdb_login",
+    argNames: ["user", "password", "remember"],
+  );
+
+  @override
+  Future<bool> crateApiUsdbUsdbLoginSaved() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 103,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiUsdbUsdbLoginSavedConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbUsdbLoginSavedConstMeta =>
+      const TaskConstMeta(debugName: "usdb_login_saved", argNames: []);
+
+  @override
+  Future<void> crateApiUsdbUsdbLogout({required bool forget}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_bool(forget, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 104,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUsdbUsdbLogoutConstMeta,
+        argValues: [forget],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbUsdbLogoutConstMeta =>
+      const TaskConstMeta(debugName: "usdb_logout", argNames: ["forget"]);
+
+  @override
+  UsdbQueue crateApiUsdbQueueUsdbQueue() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 105,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_usdb_queue,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUsdbQueueUsdbQueueConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbQueueUsdbQueueConstMeta =>
+      const TaskConstMeta(debugName: "usdb_queue", argNames: []);
+
+  @override
+  void crateApiUsdbQueueUsdbQueueClear() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 106,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUsdbQueueUsdbQueueClearConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbQueueUsdbQueueClearConstMeta =>
+      const TaskConstMeta(debugName: "usdb_queue_clear", argNames: []);
+
+  @override
+  Future<int> crateApiUsdbQueueUsdbQueueNewCount({required bool english}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_bool(english, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 107,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_u_32,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUsdbQueueUsdbQueueNewCountConstMeta,
+        argValues: [english],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbQueueUsdbQueueNewCountConstMeta =>
+      const TaskConstMeta(
+        debugName: "usdb_queue_new_count",
+        argNames: ["english"],
+      );
+
+  @override
+  void crateApiUsdbQueueUsdbQueuePause() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 108,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUsdbQueueUsdbQueuePauseConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbQueueUsdbQueuePauseConstMeta =>
+      const TaskConstMeta(debugName: "usdb_queue_pause", argNames: []);
+
+  @override
+  Future<void> crateApiUsdbQueueUsdbQueueResume({required bool english}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_bool(english, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 109,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUsdbQueueUsdbQueueResumeConstMeta,
+        argValues: [english],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbQueueUsdbQueueResumeConstMeta =>
+      const TaskConstMeta(
+        debugName: "usdb_queue_resume",
+        argNames: ["english"],
+      );
+
+  @override
+  Future<void> crateApiUsdbQueueUsdbQueueScan({
+    required bool english,
+    required bool take,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_bool(english, serializer);
+          sse_encode_bool(take, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 110,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUsdbQueueUsdbQueueScanConstMeta,
+        argValues: [english, take],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbQueueUsdbQueueScanConstMeta =>
+      const TaskConstMeta(
+        debugName: "usdb_queue_scan",
+        argNames: ["english", "take"],
+      );
+
+  @override
+  Future<UsdbRegistered> crateApiUsdbUsdbRegister({
+    required String user,
+    required String mail,
+    required String password,
+    required String language,
+    required bool remember,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(user, serializer);
+          sse_encode_String(mail, serializer);
+          sse_encode_String(password, serializer);
+          sse_encode_String(language, serializer);
+          sse_encode_bool(remember, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 111,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_usdb_registered,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiUsdbUsdbRegisterConstMeta,
+        argValues: [user, mail, password, language, remember],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbUsdbRegisterConstMeta => const TaskConstMeta(
+    debugName: "usdb_register",
+    argNames: ["user", "mail", "password", "language", "remember"],
+  );
+
+  @override
+  Future<List<UsdbSong>> crateApiUsdbUsdbSearch({required UsdbQuery query}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_usdb_query(query, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 112,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_usdb_song,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiUsdbUsdbSearchConstMeta,
+        argValues: [query],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbUsdbSearchConstMeta =>
+      const TaskConstMeta(debugName: "usdb_search", argNames: ["query"]);
+
+  @override
+  Future<UsdbState> crateApiUsdbUsdbState() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 113,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_usdb_state,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiUsdbUsdbStateConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUsdbUsdbStateConstMeta =>
+      const TaskConstMeta(debugName: "usdb_state", argNames: []);
+
+  @override
   Future<void> crateApiSettingsUseCalibration({required double ms}) {
     return handler.executeNormal(
       NormalTask(
@@ -3390,7 +3869,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 100,
+            funcId: 114,
             port: port_,
           );
         },
@@ -3417,7 +3896,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 101,
+            funcId: 115,
             port: port_,
           );
         },
@@ -3620,6 +4099,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PrepStep dco_decode_box_autoadd_prep_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_prep_step(raw);
+  }
+
+  @protected
   Problem dco_decode_box_autoadd_problem(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_problem(raw);
@@ -3635,6 +4120,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   int dco_decode_box_autoadd_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
+  }
+
+  @protected
+  UsdbOrder dco_decode_box_autoadd_usdb_order(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_usdb_order(raw);
+  }
+
+  @protected
+  UsdbQuery dco_decode_box_autoadd_usdb_query(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_usdb_query(raw);
+  }
+
+  @protected
+  UsdbSong dco_decode_box_autoadd_usdb_song(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_usdb_song(raw);
   }
 
   @protected
@@ -3893,6 +4396,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<UsdbItem> dco_decode_list_usdb_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_usdb_item).toList();
+  }
+
+  @protected
+  List<UsdbSong> dco_decode_list_usdb_song(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_usdb_song).toList();
+  }
+
+  @protected
   NoteKind dco_decode_note_kind(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NoteKind.values[raw as int];
@@ -3962,6 +4477,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PrepStep? dco_decode_opt_box_autoadd_prep_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_prep_step(raw);
+  }
+
+  @protected
   Problem? dco_decode_opt_box_autoadd_problem(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_problem(raw);
@@ -3971,6 +4492,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_u_32(raw);
+  }
+
+  @protected
+  UsdbOrder? dco_decode_opt_box_autoadd_usdb_order(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_usdb_order(raw);
   }
 
   @protected
@@ -4055,14 +4582,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PrepRow dco_decode_prep_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
     return PrepRow(
       txt: dco_decode_String(arr[0]),
       artist: dco_decode_String(arr[1]),
       title: dco_decode_String(arr[2]),
       state: dco_decode_prep_state(arr[3]),
       error: dco_decode_opt_box_autoadd_app_error(arr[4]),
+      step: dco_decode_opt_box_autoadd_prep_step(arr[5]),
+      done: dco_decode_opt_box_autoadd_f_64(arr[6]),
+      secondsLeft: dco_decode_opt_box_autoadd_f_64(arr[7]),
     );
   }
 
@@ -4290,8 +4820,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SettingsView dco_decode_settings_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 32)
-      throw Exception('unexpected arr length: expect 32 but see ${arr.length}');
+    if (arr.length != 34)
+      throw Exception('unexpected arr length: expect 34 but see ${arr.length}');
     return SettingsView(
       gateDb: dco_decode_f_64(arr[0]),
       threshold: dco_decode_f_64(arr[1]),
@@ -4311,20 +4841,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       showNeedle: dco_decode_bool(arr[15]),
       monitor: dco_decode_bool(arr[16]),
       monitorDb: dco_decode_f_64(arr[17]),
-      greenHits: dco_decode_bool(arr[18]),
-      autoUpload: dco_decode_bool(arr[19]),
-      curveGap: dco_decode_f_64(arr[20]),
-      microphone: dco_decode_opt_String(arr[21]),
-      output: dco_decode_opt_String(arr[22]),
-      language: dco_decode_opt_String(arr[23]),
-      exportFolder: dco_decode_String(arr[24]),
-      recordingsFolder: dco_decode_String(arr[25]),
-      youtubeCookies: dco_decode_opt_String(arr[26]),
-      cookiesFile: dco_decode_opt_String(arr[27]),
-      usedMb: dco_decode_f_64(arr[28]),
-      songFolders: dco_decode_list_String(arr[29]),
-      uvr: dco_decode_opt_String(arr[30]),
-      version: dco_decode_String(arr[31]),
+      youtubeParallel: dco_decode_f_64(arr[18]),
+      greenHits: dco_decode_bool(arr[19]),
+      autoUpload: dco_decode_bool(arr[20]),
+      usdbAutoPrepare: dco_decode_bool(arr[21]),
+      curveGap: dco_decode_f_64(arr[22]),
+      microphone: dco_decode_opt_String(arr[23]),
+      output: dco_decode_opt_String(arr[24]),
+      language: dco_decode_opt_String(arr[25]),
+      exportFolder: dco_decode_String(arr[26]),
+      recordingsFolder: dco_decode_String(arr[27]),
+      youtubeCookies: dco_decode_opt_String(arr[28]),
+      cookiesFile: dco_decode_opt_String(arr[29]),
+      usedMb: dco_decode_f_64(arr[30]),
+      songFolders: dco_decode_list_String(arr[31]),
+      uvr: dco_decode_opt_String(arr[32]),
+      version: dco_decode_String(arr[33]),
     );
   }
 
@@ -4517,6 +5049,111 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   UploadStatus dco_decode_upload_status(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return UploadStatus.values[raw as int];
+  }
+
+  @protected
+  UsdbItem dco_decode_usdb_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return UsdbItem(
+      id: dco_decode_u_32(arr[0]),
+      artist: dco_decode_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      file: dco_decode_opt_String(arr[3]),
+      state: dco_decode_usdb_item_state(arr[4]),
+      error: dco_decode_opt_box_autoadd_app_error(arr[5]),
+      issue: dco_decode_opt_box_autoadd_inbox_issue(arr[6]),
+      wait: dco_decode_opt_box_autoadd_u_32(arr[7]),
+    );
+  }
+
+  @protected
+  UsdbItemState dco_decode_usdb_item_state(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return UsdbItemState.values[raw as int];
+  }
+
+  @protected
+  UsdbMode dco_decode_usdb_mode(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return UsdbMode.values[raw as int];
+  }
+
+  @protected
+  UsdbOrder dco_decode_usdb_order(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return UsdbOrder.values[raw as int];
+  }
+
+  @protected
+  UsdbQuery dco_decode_usdb_query(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 13)
+      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    return UsdbQuery(
+      artist: dco_decode_String(arr[0]),
+      title: dco_decode_String(arr[1]),
+      edition: dco_decode_String(arr[2]),
+      language: dco_decode_String(arr[3]),
+      genre: dco_decode_String(arr[4]),
+      year: dco_decode_String(arr[5]),
+      creator: dco_decode_String(arr[6]),
+      order: dco_decode_opt_box_autoadd_usdb_order(arr[7]),
+      descending: dco_decode_bool(arr[8]),
+      perPage: dco_decode_u_32(arr[9]),
+      page: dco_decode_u_32(arr[10]),
+      golden: dco_decode_bool(arr[11]),
+      checked: dco_decode_bool(arr[12]),
+    );
+  }
+
+  @protected
+  UsdbQueue dco_decode_usdb_queue(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return UsdbQueue(
+      items: dco_decode_list_usdb_item(arr[0]),
+      paused: dco_decode_bool(arr[1]),
+      blocked: dco_decode_opt_box_autoadd_app_error(arr[2]),
+    );
+  }
+
+  @protected
+  UsdbRegistered dco_decode_usdb_registered(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return UsdbRegistered.values[raw as int];
+  }
+
+  @protected
+  UsdbSong dco_decode_usdb_song(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return UsdbSong(
+      id: dco_decode_u_32(arr[0]),
+      artist: dco_decode_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      extra: dco_decode_list_String(arr[3]),
+    );
+  }
+
+  @protected
+  UsdbState dco_decode_usdb_state(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return UsdbState(
+      mode: dco_decode_usdb_mode(arr[0]),
+      user: dco_decode_opt_String(arr[1]),
+      savedUser: dco_decode_opt_String(arr[2]),
+    );
   }
 
   @protected
@@ -4737,6 +5374,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PrepStep sse_decode_box_autoadd_prep_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_prep_step(deserializer));
+  }
+
+  @protected
   Problem sse_decode_box_autoadd_problem(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_problem(deserializer));
@@ -4754,6 +5397,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_u_32(deserializer));
+  }
+
+  @protected
+  UsdbOrder sse_decode_box_autoadd_usdb_order(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_usdb_order(deserializer));
+  }
+
+  @protected
+  UsdbQuery sse_decode_box_autoadd_usdb_query(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_usdb_query(deserializer));
+  }
+
+  @protected
+  UsdbSong sse_decode_box_autoadd_usdb_song(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_usdb_song(deserializer));
   }
 
   @protected
@@ -5118,6 +5779,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<UsdbItem> sse_decode_list_usdb_item(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <UsdbItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_usdb_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<UsdbSong> sse_decode_list_usdb_song(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <UsdbSong>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_usdb_song(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   NoteKind sse_decode_note_kind(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
@@ -5232,6 +5917,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PrepStep? sse_decode_opt_box_autoadd_prep_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_prep_step(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   Problem? sse_decode_opt_box_autoadd_problem(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -5248,6 +5944,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_u_32(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  UsdbOrder? sse_decode_opt_box_autoadd_usdb_order(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_usdb_order(deserializer));
     } else {
       return null;
     }
@@ -5365,12 +6074,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_title = sse_decode_String(deserializer);
     var var_state = sse_decode_prep_state(deserializer);
     var var_error = sse_decode_opt_box_autoadd_app_error(deserializer);
+    var var_step = sse_decode_opt_box_autoadd_prep_step(deserializer);
+    var var_done = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_secondsLeft = sse_decode_opt_box_autoadd_f_64(deserializer);
     return PrepRow(
       txt: var_txt,
       artist: var_artist,
       title: var_title,
       state: var_state,
       error: var_error,
+      step: var_step,
+      done: var_done,
+      secondsLeft: var_secondsLeft,
     );
   }
 
@@ -5633,8 +6348,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_showNeedle = sse_decode_bool(deserializer);
     var var_monitor = sse_decode_bool(deserializer);
     var var_monitorDb = sse_decode_f_64(deserializer);
+    var var_youtubeParallel = sse_decode_f_64(deserializer);
     var var_greenHits = sse_decode_bool(deserializer);
     var var_autoUpload = sse_decode_bool(deserializer);
+    var var_usdbAutoPrepare = sse_decode_bool(deserializer);
     var var_curveGap = sse_decode_f_64(deserializer);
     var var_microphone = sse_decode_opt_String(deserializer);
     var var_output = sse_decode_opt_String(deserializer);
@@ -5666,8 +6383,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       showNeedle: var_showNeedle,
       monitor: var_monitor,
       monitorDb: var_monitorDb,
+      youtubeParallel: var_youtubeParallel,
       greenHits: var_greenHits,
       autoUpload: var_autoUpload,
+      usdbAutoPrepare: var_usdbAutoPrepare,
       curveGap: var_curveGap,
       microphone: var_microphone,
       output: var_output,
@@ -5927,6 +6646,127 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  UsdbItem sse_decode_usdb_item(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_u_32(deserializer);
+    var var_artist = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_file = sse_decode_opt_String(deserializer);
+    var var_state = sse_decode_usdb_item_state(deserializer);
+    var var_error = sse_decode_opt_box_autoadd_app_error(deserializer);
+    var var_issue = sse_decode_opt_box_autoadd_inbox_issue(deserializer);
+    var var_wait = sse_decode_opt_box_autoadd_u_32(deserializer);
+    return UsdbItem(
+      id: var_id,
+      artist: var_artist,
+      title: var_title,
+      file: var_file,
+      state: var_state,
+      error: var_error,
+      issue: var_issue,
+      wait: var_wait,
+    );
+  }
+
+  @protected
+  UsdbItemState sse_decode_usdb_item_state(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return UsdbItemState.values[inner];
+  }
+
+  @protected
+  UsdbMode sse_decode_usdb_mode(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return UsdbMode.values[inner];
+  }
+
+  @protected
+  UsdbOrder sse_decode_usdb_order(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return UsdbOrder.values[inner];
+  }
+
+  @protected
+  UsdbQuery sse_decode_usdb_query(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_artist = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_edition = sse_decode_String(deserializer);
+    var var_language = sse_decode_String(deserializer);
+    var var_genre = sse_decode_String(deserializer);
+    var var_year = sse_decode_String(deserializer);
+    var var_creator = sse_decode_String(deserializer);
+    var var_order = sse_decode_opt_box_autoadd_usdb_order(deserializer);
+    var var_descending = sse_decode_bool(deserializer);
+    var var_perPage = sse_decode_u_32(deserializer);
+    var var_page = sse_decode_u_32(deserializer);
+    var var_golden = sse_decode_bool(deserializer);
+    var var_checked = sse_decode_bool(deserializer);
+    return UsdbQuery(
+      artist: var_artist,
+      title: var_title,
+      edition: var_edition,
+      language: var_language,
+      genre: var_genre,
+      year: var_year,
+      creator: var_creator,
+      order: var_order,
+      descending: var_descending,
+      perPage: var_perPage,
+      page: var_page,
+      golden: var_golden,
+      checked: var_checked,
+    );
+  }
+
+  @protected
+  UsdbQueue sse_decode_usdb_queue(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_items = sse_decode_list_usdb_item(deserializer);
+    var var_paused = sse_decode_bool(deserializer);
+    var var_blocked = sse_decode_opt_box_autoadd_app_error(deserializer);
+    return UsdbQueue(
+      items: var_items,
+      paused: var_paused,
+      blocked: var_blocked,
+    );
+  }
+
+  @protected
+  UsdbRegistered sse_decode_usdb_registered(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return UsdbRegistered.values[inner];
+  }
+
+  @protected
+  UsdbSong sse_decode_usdb_song(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_u_32(deserializer);
+    var var_artist = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_extra = sse_decode_list_String(deserializer);
+    return UsdbSong(
+      id: var_id,
+      artist: var_artist,
+      title: var_title,
+      extra: var_extra,
+    );
+  }
+
+  @protected
+  UsdbState sse_decode_usdb_state(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_mode = sse_decode_usdb_mode(deserializer);
+    var var_user = sse_decode_opt_String(deserializer);
+    var var_savedUser = sse_decode_opt_String(deserializer);
+    return UsdbState(mode: var_mode, user: var_user, savedUser: var_savedUser);
+  }
+
+  @protected
   BigInt sse_decode_usize(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getBigUint64();
@@ -6159,6 +6999,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_prep_step(
+    PrepStep self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_prep_step(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_problem(Problem self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_problem(self, serializer);
@@ -6177,6 +7026,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_32(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_usdb_order(
+    UsdbOrder self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usdb_order(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_usdb_query(
+    UsdbQuery self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usdb_query(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_usdb_song(
+    UsdbSong self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usdb_song(self, serializer);
   }
 
   @protected
@@ -6484,6 +7360,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_usdb_item(
+    List<UsdbItem> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_usdb_item(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_usdb_song(
+    List<UsdbSong> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_usdb_song(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_note_kind(NoteKind self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
@@ -6591,6 +7491,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_prep_step(
+    PrepStep? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_prep_step(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_problem(
     Problem? self,
     SseSerializer serializer,
@@ -6610,6 +7523,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_u_32(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_usdb_order(
+    UsdbOrder? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_usdb_order(self, serializer);
     }
   }
 
@@ -6679,6 +7605,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.title, serializer);
     sse_encode_prep_state(self.state, serializer);
     sse_encode_opt_box_autoadd_app_error(self.error, serializer);
+    sse_encode_opt_box_autoadd_prep_step(self.step, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.done, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.secondsLeft, serializer);
   }
 
   @protected
@@ -6872,8 +7801,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.showNeedle, serializer);
     sse_encode_bool(self.monitor, serializer);
     sse_encode_f_64(self.monitorDb, serializer);
+    sse_encode_f_64(self.youtubeParallel, serializer);
     sse_encode_bool(self.greenHits, serializer);
     sse_encode_bool(self.autoUpload, serializer);
+    sse_encode_bool(self.usdbAutoPrepare, serializer);
     sse_encode_f_64(self.curveGap, serializer);
     sse_encode_opt_String(self.microphone, serializer);
     sse_encode_opt_String(self.output, serializer);
@@ -7041,6 +7972,92 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_upload_status(UploadStatus self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_item(UsdbItem self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.id, serializer);
+    sse_encode_String(self.artist, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_opt_String(self.file, serializer);
+    sse_encode_usdb_item_state(self.state, serializer);
+    sse_encode_opt_box_autoadd_app_error(self.error, serializer);
+    sse_encode_opt_box_autoadd_inbox_issue(self.issue, serializer);
+    sse_encode_opt_box_autoadd_u_32(self.wait, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_item_state(
+    UsdbItemState self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_mode(UsdbMode self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_order(UsdbOrder self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_query(UsdbQuery self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.artist, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.edition, serializer);
+    sse_encode_String(self.language, serializer);
+    sse_encode_String(self.genre, serializer);
+    sse_encode_String(self.year, serializer);
+    sse_encode_String(self.creator, serializer);
+    sse_encode_opt_box_autoadd_usdb_order(self.order, serializer);
+    sse_encode_bool(self.descending, serializer);
+    sse_encode_u_32(self.perPage, serializer);
+    sse_encode_u_32(self.page, serializer);
+    sse_encode_bool(self.golden, serializer);
+    sse_encode_bool(self.checked, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_queue(UsdbQueue self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_usdb_item(self.items, serializer);
+    sse_encode_bool(self.paused, serializer);
+    sse_encode_opt_box_autoadd_app_error(self.blocked, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_registered(
+    UsdbRegistered self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_song(UsdbSong self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.id, serializer);
+    sse_encode_String(self.artist, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_list_String(self.extra, serializer);
+  }
+
+  @protected
+  void sse_encode_usdb_state(UsdbState self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usdb_mode(self.mode, serializer);
+    sse_encode_opt_String(self.user, serializer);
+    sse_encode_opt_String(self.savedUser, serializer);
   }
 
   @protected

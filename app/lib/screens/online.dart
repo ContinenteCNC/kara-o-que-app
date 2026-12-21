@@ -150,43 +150,58 @@ List<Widget> onlineRows(
 OnlineAccount? accountOf(Singer u) =>
     Online.instance.accounts.value.where((a) => a.id == u.account).firstOrNull;
 
-InputDecoration _field(String label, {String? hint, String? error}) =>
+InputDecoration fieldDecoration(String label, {String? hint, String? error}) =>
     InputDecoration(labelText: label, helperText: hint, errorText: error);
 
 /// Campo de senha com o "olho" para mostrar o que foi digitado. O olho só pega o clique: o Tab vai
 /// direto do campo para os botões.
-class _Password extends StatefulWidget {
-  const _Password({
+class PasswordField extends StatefulWidget {
+  const PasswordField({
+    super.key,
     required this.controller,
     required this.decoration,
     required this.onSubmitted,
+    this.canReveal = true,
+    this.cannotRevealTip,
   });
 
   final TextEditingController controller;
   final InputDecoration decoration;
   final VoidCallback onSubmitted;
 
+  /// Falso: o olho fica cinza e o texto sempre escondido (a senha guardada no cofre, que não é mostrada).
+  final bool canReveal;
+  final String? cannotRevealTip;
+
   @override
-  State<_Password> createState() => _PasswordState();
+  State<PasswordField> createState() => _PasswordFieldState();
 }
 
-class _PasswordState extends State<_Password> {
+class _PasswordFieldState extends State<PasswordField> {
   bool _shown = false;
 
   @override
   Widget build(BuildContext context) => TextField(
     controller: widget.controller,
-    obscureText: !_shown,
+    obscureText: !_shown || !widget.canReveal,
     autocorrect: false,
     enableSuggestions: false,
     decoration: widget.decoration.copyWith(
       suffixIcon: ExcludeFocus(
         child: IconButton(
-          tooltip: _shown ? tr.hidePassword : tr.showPassword,
+          tooltip: !widget.canReveal
+              ? widget.cannotRevealTip
+              : _shown
+              ? tr.hidePassword
+              : tr.showPassword,
           icon: Icon(
-            _shown ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+            _shown && widget.canReveal
+                ? Icons.visibility_off_outlined
+                : Icons.visibility_outlined,
           ),
-          onPressed: () => setState(() => _shown = !_shown),
+          onPressed: widget.canReveal
+              ? () => setState(() => _shown = !_shown)
+              : null,
         ),
       ),
     ),
@@ -247,11 +262,11 @@ class _SignInState extends State<_SignIn> {
             controller: _email,
             autofocus: true,
             keyboardType: TextInputType.emailAddress,
-            decoration: _field(tr.onlineEmail),
+            decoration: fieldDecoration(tr.onlineEmail),
           ),
-          _Password(
+          PasswordField(
             controller: _password,
-            decoration: _field(tr.onlinePassword, error: _error),
+            decoration: fieldDecoration(tr.onlinePassword, error: _error),
             onSubmitted: _go,
           ),
         ],
@@ -338,16 +353,22 @@ class _SignUpState extends State<_SignUp> {
             controller: _username,
             autofocus: true,
             maxLength: 20,
-            decoration: _field(tr.onlineUsername, hint: tr.onlineUsernameRule),
+            decoration: fieldDecoration(
+              tr.onlineUsername,
+              hint: tr.onlineUsernameRule,
+            ),
           ),
           TextField(
             controller: _email,
             keyboardType: TextInputType.emailAddress,
-            decoration: _field(tr.onlineEmail, hint: tr.onlineEmailHint),
+            decoration: fieldDecoration(
+              tr.onlineEmail,
+              hint: tr.onlineEmailHint,
+            ),
           ),
-          _Password(
+          PasswordField(
             controller: _password,
-            decoration: _field(
+            decoration: fieldDecoration(
               tr.onlinePassword,
               hint: tr.onlinePasswordHint,
               error: _error,

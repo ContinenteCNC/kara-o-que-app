@@ -2075,4 +2075,334 @@ class TextsNl extends Texts {
   @override
   String get scaleSoundPianoHint =>
       'Opgenomen vleugel (Salamander Grand Piano van Alexander Holm, licentie CC-BY 3.0)';
+
+  @override
+  String get usdbSearch => 'Zoeken in USDB';
+
+  @override
+  String get usdbIntro =>
+      'Log in met je USDB-account om nummers te zoeken en de .txt direct in de invoermap te downloaden.';
+
+  @override
+  String get usdbUser => 'USDB-gebruikersnaam';
+
+  @override
+  String get usdbPassword => 'Wachtwoord';
+
+  @override
+  String get usdbRemember => 'Onthouden op deze pc';
+
+  @override
+  String get usdbRememberHint =>
+      'Het wachtwoord staat in Windows Referentiebeheer.';
+
+  @override
+  String get usdbSignIn => 'Inloggen';
+
+  @override
+  String get usdbSignOut => 'Uitloggen';
+
+  @override
+  String get usdbForget => 'Uitloggen en wachtwoord vergeten';
+
+  @override
+  String usdbSignedIn(String name) {
+    return 'Ingelogd als $name';
+  }
+
+  @override
+  String get usdbCreate => 'USDB-account maken';
+
+  @override
+  String get usdbOpenRegister => 'Registreren op de website';
+
+  @override
+  String get usdbArtist => 'Artiest';
+
+  @override
+  String get usdbTitle => 'Titel';
+
+  @override
+  String get usdbFind => 'Zoeken';
+
+  @override
+  String get usdbSearching => 'Zoeken in USDB...';
+
+  @override
+  String get usdbNoResults => 'Geen nummers gevonden.';
+
+  @override
+  String usdbResults(String count) {
+    return '$count nummers gevonden';
+  }
+
+  @override
+  String get usdbDownload => 'Downloaden';
+
+  @override
+  String usdbDownloaded(String file) {
+    return 'Opgeslagen in de invoermap: $file';
+  }
+
+  @override
+  String get usdbDownloadedMark => 'gedownload';
+
+  @override
+  String get usdbDemo =>
+      'Demomodus: een nagemaakte USDB, er gaat niets van deze pc af.';
+
+  @override
+  String get usdbLicenseTitle => 'USDB-licentieovereenkomst';
+
+  @override
+  String get usdbLicenseText =>
+      'Door het account te maken accepteer je de USDB-licentieovereenkomst: de site bewaart en controleert je gegevens en biedt alleen de .txt-bestanden aan (nooit audio of video). Lees de volledige overeenkomst op de website voordat je accepteert.';
+
+  @override
+  String get usdbLicenseRead => 'Overeenkomst op de website lezen';
+
+  @override
+  String get usdbAccept => 'Ik accepteer';
+
+  @override
+  String usdbAcceptWait(String seconds) {
+    return 'Ik accepteer ($seconds)';
+  }
+
+  @override
+  String get usdbEmail => 'E-mail';
+
+  @override
+  String get usdbRepeat => 'Wachtwoord herhalen';
+
+  @override
+  String get usdbPasswordsDiffer => 'De wachtwoorden zijn niet gelijk.';
+
+  @override
+  String get usdbCheckMail =>
+      'Account gemaakt. Als USDB een e-mail stuurt, bevestig die en log dan hier in.';
+
+  @override
+  String get usdbAccountCreated => 'Account gemaakt en ingelogd.';
+
+  @override
+  String get usdbSigningIn => 'Inloggen bij USDB...';
+
+  @override
+  String get usdbFillSearch => 'Vul minstens één zoekveld in.';
+
+  @override
+  String get errUsdbOff => 'Zoeken in USDB staat uit';
+
+  @override
+  String get errUsdbOffDo =>
+      'Het is uitgezet in config.json (\"usdb\": \"enabled\").';
+
+  @override
+  String get errUsdbLogin => 'Verkeerde USDB-gebruikersnaam of wachtwoord';
+
+  @override
+  String get errUsdbLoginDo =>
+      'Controleer wat je typte. Het is het account van de USDB-website, niet dat van het online scorebord.';
+
+  @override
+  String get errUsdbRegister => 'USDB heeft de registratie niet geaccepteerd';
+
+  @override
+  String get errUsdbRegisterDo =>
+      'De naam is misschien bezet of het e-mailadres ongeldig. Probeer een andere naam of registreer op de website.';
+
+  @override
+  String get errUsdbSession => 'De USDB-sessie is verlopen';
+
+  @override
+  String get errUsdbSessionDo => 'Log opnieuw in op je USDB-account.';
+
+  @override
+  String get errUsdbSite => 'De USDB-website is veranderd';
+
+  @override
+  String get errUsdbSiteDo =>
+      'Het programma begreep de pagina niet en heeft een update nodig. De pagina is bewaard in de gegevensmap (usdb-paginas).';
+
+  @override
+  String get errUsdbBusy => 'USDB vraagt om te wachten';
+
+  @override
+  String get errUsdbBusyDo =>
+      'Te veel verzoeken. Wacht een paar minuten en probeer het opnieuw.';
+
+  @override
+  String get errUsdbOffline => 'Geen antwoord van USDB';
+
+  @override
+  String errUsdbOfflineDo(String detail) {
+    return 'Controleer het internet of probeer het later. ($detail)';
+  }
+
+  @override
+  String get usdbPrepareNow => 'Nu voorbereiden';
+
+  @override
+  String get usdbAutoPrepare => 'Nieuwe nummers automatisch voorbereiden';
+
+  @override
+  String get usdbAutoPrepareHint =>
+      'Geldt voor nummers uit de USDB en voor .txt in de invoermap: het programma downloadt de YouTube-audio, scheidt de stem en zet het nummer in de bibliotheek, één tegelijk. Een mislukt nummer wordt niet vanzelf opnieuw geprobeerd.';
+
+  @override
+  String get usdbSingReady => 'Klaar om te zingen';
+
+  @override
+  String usdbSingReadyTell(String title) {
+    return '$title is klaar om te zingen, in de bibliotheek.';
+  }
+
+  @override
+  String get usdbQueueTitle => 'Wachtrij nieuwe nummers';
+
+  @override
+  String get usdbQueueContinue => 'Doorgaan';
+
+  @override
+  String get usdbQueueClear => 'Lijst wissen';
+
+  @override
+  String get usdbQueuePaused => 'Wachtrij gestopt.';
+
+  @override
+  String get usdbQueued => 'In de wachtrij';
+
+  @override
+  String get usdbTxtDownloading => 'De .txt wordt gedownload';
+
+  @override
+  String get usdbDownloadedOnly => 'Gedownload (nog voor te bereiden)';
+
+  @override
+  String usdbQueueMore(String count) {
+    return '+$count in de wachtrij';
+  }
+
+  @override
+  String usdbSiteWait(String seconds) {
+    return 'Wachten op de site ($seconds s)';
+  }
+
+  @override
+  String autoManyTitle(String count) {
+    return '$count nummers wachten in de invoermap';
+  }
+
+  @override
+  String get autoManyText =>
+      'Ze nu allemaal voorbereiden duurt een tijd (YouTube-audio en stemscheiding per nummer). Laat het desgewenst voor later en gebruik de knop Voorbereiden.';
+
+  @override
+  String get autoManyYes => 'Alles voorbereiden';
+
+  @override
+  String get usdbWaitHint =>
+      'USDB vraagt deze wachttijd vóór elke download. Die wordt korter als je wat eigen nummers uploadt naar de database van de site:';
+
+  @override
+  String get prepDownloaded => 'Audio gedownload, wacht op scheiding';
+
+  @override
+  String get youtubeParallel => 'YouTube-downloads tegelijk';
+
+  @override
+  String get youtubeParallelHint =>
+      'Terwijl de stem van één nummer wordt gescheiden (altijd één tegelijk), wordt de audio van de volgende al gedownload.';
+
+  @override
+  String get addStep2Usdb =>
+      'Nummers die je met \"Zoeken in USDB\" downloadt, komen vanzelf in deze map.';
+
+  @override
+  String get addStep3AutoOn =>
+      'Nieuwe nummers worden vanzelf voorbereid. Uitzetten kan in Instellingen > Nummers en scheiding.';
+
+  @override
+  String get addStep3AutoOff =>
+      'Automatisch voorbereiden staat uit. Aanzetten kan in Instellingen > Nummers en scheiding.';
+
+  @override
+  String get usdbMoreOptions => 'Meer zoekopties';
+
+  @override
+  String get usdbFewerOptions => 'Minder opties';
+
+  @override
+  String get usdbEdition => 'Editie';
+
+  @override
+  String get usdbLanguage => 'Taal';
+
+  @override
+  String get usdbGenre => 'Genre';
+
+  @override
+  String get usdbYear => 'Jaar';
+
+  @override
+  String get usdbCreator => 'Maker';
+
+  @override
+  String get usdbSortBy => 'Sorteren op';
+
+  @override
+  String get usdbOrderDefault => 'Standaard van de site';
+
+  @override
+  String get usdbOrderDate => 'Datum';
+
+  @override
+  String get usdbOrderGolden => 'Gouden noten';
+
+  @override
+  String get usdbOrderRating => 'Beoordeling';
+
+  @override
+  String get usdbOrderViews => 'Weergaven';
+
+  @override
+  String get usdbOrderLastChange => 'Laatst gewijzigd';
+
+  @override
+  String get usdbAscending => 'Oplopend';
+
+  @override
+  String get usdbDescending => 'Aflopend';
+
+  @override
+  String get usdbPerPage => 'Per pagina';
+
+  @override
+  String get usdbOnlyGolden => 'Alleen met gouden noten';
+
+  @override
+  String get usdbOnlyChecked => 'Alleen gecontroleerde nummers [SC]';
+
+  @override
+  String get usdbPrevPage => 'Vorige';
+
+  @override
+  String get usdbNextPage => 'Volgende';
+
+  @override
+  String usdbPage(String n) {
+    return 'Pagina $n';
+  }
+
+  @override
+  String get usdbSavedPassword =>
+      'Wachtwoord opgeslagen in Windows Referentiebeheer.';
+
+  @override
+  String get usdbForgetSaved => 'Opgeslagen wachtwoord vergeten';
+
+  @override
+  String get usdbSavedNoReveal =>
+      'Het opgeslagen wachtwoord wordt niet getoond. Wis het en typ een nieuw om het te wijzigen.';
 }
