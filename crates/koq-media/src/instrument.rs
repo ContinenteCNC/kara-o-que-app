@@ -139,21 +139,23 @@ impl Instrument for SynthPiano {
 }
 
 /// Piano Yamaha C5 gravado (Salamander Grand Piano V3, intensidade 10 de 16), de 3 em 3 semitons: cada nota
-/// toca a gravação mais próxima, reamostrada até 1,5 semitom e corrigida para o temperamento igual (a
-/// afinação de cada gravação foi medida). O abafador corta o som ao soltar, menos nos agudos, que não têm.
+/// toca a gravação mais próxima, reamostrada até 1,5 semitom, corrigida para o temperamento igual e no mesmo
+/// volume das outras (afinação e volume de cada gravação foram medidos). O abafador corta o som ao soltar, menos nos agudos, que não têm.
 pub struct SampledPiano;
 
-/// As gravações já decodificadas na taxa de [`RATE`]: nota MIDI, amostras e erro de afinação (cents).
+/// As gravações já decodificadas na taxa de [`RATE`], todas no mesmo volume: nota MIDI, amostras e erro de
+/// afinação (cents).
 fn recordings() -> &'static [(i32, Vec<f32>, f64)] {
     static ALL: OnceLock<Vec<(i32, Vec<f32>, f64)>> = OnceLock::new();
     ALL.get_or_init(|| {
-        let mono = |bytes| {
+        let mono = |bytes, gain_db: f64| {
+            let gain = 10f64.powf(gain_db / 20.0) as f32;
             let stereo = decode::load_bytes(bytes, "flac", RATE).unwrap_or_default();
-            stereo.chunks_exact(2).map(|f| f[0]).collect()
+            stereo.chunks_exact(2).map(|f| f[0] * gain).collect()
         };
         SAMPLES
             .iter()
-            .map(|&(midi, bytes, cents)| (midi, mono(bytes), cents))
+            .map(|&(midi, bytes, cents, gain)| (midi, mono(bytes, gain), cents))
             .collect()
     })
 }
@@ -236,6 +238,23 @@ mod tests {
             let error = semitones(hz) - f64::from(pitch);
             assert!(error.abs() < 0.1, "{pitch}: {error}");
         }
+    }
+
+    /// As gravações variam até 8 dB entre vizinhas; tocadas, todas as notas de C2 a C6 saem no mesmo volume.
+    #[test]
+    fn piano_notes_have_the_same_volume() {
+        let levels: Vec<f64> = (-24..=24)
+            .map(|pitch| {
+                let mut out = vec![0.0f32; RATE as usize];
+                SampledPiano.play(&mut out, RATE, 0, pitch, 0.5);
+                let head = &out[..(0.3 * f64::from(RATE)) as usize];
+                let sum: f64 = head.iter().map(|x| f64::from(x * x)).sum();
+                10.0 * (sum / head.len() as f64).log10()
+            })
+            .collect();
+        let max = levels.iter().copied().fold(f64::MIN, f64::max);
+        let min = levels.iter().copied().fold(f64::MAX, f64::min);
+        assert!(max - min < 3.0, "{levels:.1?}");
     }
 
     #[test]

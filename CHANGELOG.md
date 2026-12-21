@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.13.2 (2026-12-21)
+
+- **Piano das escalas com o mesmo volume em todas as notas**: as gravações do Salamander variam até 8 dB entre
+  vizinhas (fá#3 e lá3 saíam 6 a 8 dB abaixo do dó4, então fá, sol e lá da escala de dó3 soavam bem mais baixos).
+  Agora o volume do começo de cada nota (RMS dos primeiros 300 ms) é medido e igualado ao da mediana, com no máximo
+  8 dB de correção (só os agudos extremos, acima de ré#7, ficam um pouco abaixo). O decaimento natural continua. Na
+  escala de dó3, as 15 notas ficaram a 0,2 dB umas das outras (antes, 8 dB).
+
 ## 0.13.1 (2026-12-21)
 
 - **Escalas com piano gravado**: o som padrão das escalas passa a ser um piano de cauda de verdade, o Salamander Grand

@@ -4,8 +4,9 @@
 //! Pasta = clone de https://github.com/sfzinstruments/SalamanderGrandPiano (só `Samples/*v10.flac`).
 //! Para cada nota gravada (de 3 em 3 semitons, de C1 a C8): camada de intensidade 10 de 16, os dois
 //! microfones somados em mono, começo no ataque, 5 s com 0,3 s de saída suave, 16 bits a 48 kHz, em
-//! `crates/koq-media/piano/`. Mede a afinação de cada uma (pico da fundamental) e escreve a tabela em
-//! `src/piano_table.rs`, para o programa tocar cada nota exatamente no temperamento igual.
+//! `crates/koq-media/piano/`. Mede a afinação (pico da fundamental) e o volume (RMS dos primeiros 300 ms) de
+//! cada uma e escreve a tabela em `src/piano_table.rs`, para o programa tocar cada nota exatamente no
+//! temperamento igual e todas com o mesmo volume (as gravações variam até 8 dB entre vizinhas).
 
 use koq_media::{decode, flac};
 use realfft::RealFftPlanner;
@@ -57,9 +58,11 @@ fn main() {
     std::fs::create_dir_all(&out).unwrap();
     let mut table = String::from(
         "//! Gerado por `examples/piano_samples.rs`: não editar à mão.\n\n\
-         /// Nota gravada (MIDI), arquivo e erro de afinação medido (cents; + = acima do temperamento igual).\n\
-         pub const SAMPLES: &[(i32, &[u8], f64)] = &[\n",
+         /// Nota gravada (MIDI), arquivo, erro de afinação medido (cents; + = acima do temperamento igual) e\n\
+         /// ganho que iguala o volume do começo da nota (dB).\n\
+         pub const SAMPLES: &[(i32, &[u8], f64, f64)] = &[\n",
     );
+    let mut rows = Vec::new();
     for midi in (FIRST..=LAST).step_by(3) {
         let file = format!("{}v10.flac", name(midi));
         let path = Path::new(&src).join("Samples").join(&file);
@@ -86,20 +89,31 @@ fn main() {
         let nominal = 440.0 * 2f64.powf(f64::from(midi - 69) / 12.0);
         let hz = measure(&mono[from..to], nominal);
         let cents = 1200.0 * (hz / nominal).log2();
-        let rms = (cut.iter().map(|v| v * v).sum::<f32>() / cut.len() as f32).sqrt();
+        let head = &cut[..(0.3 * f64::from(RATE)) as usize];
+        let rms = (head.iter().map(|v| v * v).sum::<f32>() / head.len() as f32).sqrt();
+        let rms_db = 20.0 * f64::from(rms).log10();
         println!(
-            "{:>4} {:>8.3} Hz {:+6.1} cents, pico {:.3}, rms {:.4}",
+            "{:>4} {:>8.3} Hz {:+6.1} cents, pico {:.3}, rms 300 ms {:.1} dB",
             name(midi),
             hz,
             cents,
             peak,
-            rms
+            rms_db
         );
         let out_name = format!("{}.flac", name(midi).replace('#', "s"));
         flac::write_mono(&out.join(&out_name), &cut, RATE).unwrap();
+        rows.push((midi, out_name, cents, rms_db));
+    }
+    // Todas no volume da mediana.
+    let mut levels: Vec<f64> = rows.iter().map(|r| r.3).collect();
+    levels.sort_by(f64::total_cmp);
+    let target = levels[levels.len() / 2];
+    for (midi, out_name, cents, rms_db) in rows {
+        // Até 8 dB: nos agudos extremos o som some rápido e a orelha é mais sensível; subir tudo soaria alto.
+        let gain = (target - rms_db).clamp(-8.0, 8.0);
         let _ = writeln!(
             table,
-            "    ({midi}, include_bytes!(\"../piano/{out_name}\"), {cents:.1}),"
+            "    ({midi}, include_bytes!(\"../piano/{out_name}\"), {cents:.1}, {gain:.1}),"
         );
     }
     table.push_str("];\n");
