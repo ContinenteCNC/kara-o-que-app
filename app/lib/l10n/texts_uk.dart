@@ -117,6 +117,9 @@ class TextsUk extends Texts {
   String get keyTone => 'тональність';
 
   @override
+  String get keySpeed => 'темп';
+
+  @override
   String get keyChangeSong => 'змінити пісню';
 
   @override
@@ -408,7 +411,8 @@ class TextsUk extends Texts {
   }
 
   @override
-  String get toneHint => 'Нижче або вище; бали рахуються так само';
+  String get toneHint =>
+      'Нижче або вище; не в оригіналі бали лишаються тільки в історії';
 
   @override
   String get toneSlow =>
@@ -421,6 +425,44 @@ class TextsUk extends Texts {
   String preparingTone(String tone) {
     return 'Готую пісню в тональності $tone…';
   }
+
+  @override
+  String get speed => 'Темп';
+
+  @override
+  String get speedOriginal => 'Оригінал';
+
+  @override
+  String speedValue(String percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get speedHint =>
+      'Повільніше або швидше; не в оригіналі бали лишаються тільки в історії';
+
+  @override
+  String get speedSlow =>
+      'Уперше в цьому темпі підготовка триває близько хвилини';
+
+  @override
+  String speedShort(String percent) {
+    return 'темп $percent%';
+  }
+
+  @override
+  String preparingSpeed(String percent) {
+    return 'Готую пісню в темпі $percent%…';
+  }
+
+  @override
+  String preparingBoth(String tone, String percent) {
+    return 'Готую пісню в тональності $tone і темпі $percent%…';
+  }
+
+  @override
+  String get changedOffBoard =>
+      'Тональність або темп змінено: лише в історії, поза таблицею';
 
   @override
   String get filterAll => 'Усі';

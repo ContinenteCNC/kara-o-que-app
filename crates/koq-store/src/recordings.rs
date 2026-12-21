@@ -103,6 +103,9 @@ pub struct Meta {
     pub seeks: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transpose: Option<i32>,
+    /// Andamento em % do original; sem valor = original.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fold_octave: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]

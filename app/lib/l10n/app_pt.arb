@@ -42,6 +42,7 @@
   "keyRecord": "gravar",
   "keySing": "cantar",
   "keyTone": "tom",
+  "keySpeed": "andamento",
   "keyChangeSong": "trocar música",
   "keyOpen": "abrir",
   "keySearch": "buscar",
@@ -203,7 +204,7 @@
       }
     }
   },
-  "toneHint": "Mais grave ou mais agudo; a nota vale igual",
+  "toneHint": "Mais grave ou mais agudo; fora do original a nota fica só no histórico",
   "toneSlow": "Na primeira vez neste tom, leva cerca de um minuto para preparar",
   "toneNoTool": "Precisa do Ultimate Vocal Remover instalado",
   "preparingTone": "Preparando a música no tom {tone}…",
@@ -214,6 +215,46 @@
       }
     }
   },
+  "speed": "Andamento",
+  "speedOriginal": "Original",
+  "speedValue": "{percent}%",
+  "@speedValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "speedHint": "Mais lento ou mais rápido; fora do original a nota fica só no histórico",
+  "speedSlow": "Na primeira vez neste andamento, leva cerca de um minuto para preparar",
+  "speedShort": "andamento {percent}%",
+  "@speedShort": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "preparingSpeed": "Preparando a música no andamento {percent}%…",
+  "@preparingSpeed": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "preparingBoth": "Preparando a música no tom {tone} e andamento {percent}%…",
+  "@preparingBoth": {
+    "placeholders": {
+      "tone": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "changedOffBoard": "Tom ou andamento mudado: fica só no histórico, fora do placar",
   "filterAll": "Todas",
   "filterReady": "Prontas",
   "filterDuets": "Duetos",

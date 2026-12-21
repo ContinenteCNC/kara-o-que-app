@@ -320,6 +320,12 @@ abstract class Texts {
   /// **'tom'**
   String get keyTone;
 
+  /// No description provided for @keySpeed.
+  ///
+  /// In pt, this message translates to:
+  /// **'andamento'**
+  String get keySpeed;
+
   /// No description provided for @keyChangeSong.
   ///
   /// In pt, this message translates to:
@@ -851,7 +857,7 @@ abstract class Texts {
   /// No description provided for @toneHint.
   ///
   /// In pt, this message translates to:
-  /// **'Mais grave ou mais agudo; a nota vale igual'**
+  /// **'Mais grave ou mais agudo; fora do original a nota fica só no histórico'**
   String get toneHint;
 
   /// No description provided for @toneSlow.
@@ -871,6 +877,60 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Preparando a música no tom {tone}…'**
   String preparingTone(String tone);
+
+  /// No description provided for @speed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Andamento'**
+  String get speed;
+
+  /// No description provided for @speedOriginal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Original'**
+  String get speedOriginal;
+
+  /// No description provided for @speedValue.
+  ///
+  /// In pt, this message translates to:
+  /// **'{percent}%'**
+  String speedValue(String percent);
+
+  /// No description provided for @speedHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais lento ou mais rápido; fora do original a nota fica só no histórico'**
+  String get speedHint;
+
+  /// No description provided for @speedSlow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na primeira vez neste andamento, leva cerca de um minuto para preparar'**
+  String get speedSlow;
+
+  /// No description provided for @speedShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'andamento {percent}%'**
+  String speedShort(String percent);
+
+  /// No description provided for @preparingSpeed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparando a música no andamento {percent}%…'**
+  String preparingSpeed(String percent);
+
+  /// No description provided for @preparingBoth.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparando a música no tom {tone} e andamento {percent}%…'**
+  String preparingBoth(String tone, String percent);
+
+  /// No description provided for @changedOffBoard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tom ou andamento mudado: fica só no histórico, fora do placar'**
+  String get changedOffBoard;
 
   /// No description provided for @filterAll.
   ///

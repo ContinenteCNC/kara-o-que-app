@@ -1,4 +1,4 @@
-//! Carrega a música inteira: no tom pedido e no mesmo volume das outras.
+//! Carrega a música inteira: no tom e no andamento pedidos, e no mesmo volume das outras.
 
 use crate::api::{AppError, Problem};
 use crate::data::{data, lock};
@@ -74,31 +74,39 @@ fn rubberband(uvr: Option<PathBuf>) -> Option<PathBuf> {
     exe.is_file().then_some(exe)
 }
 
-/// Dá para mudar o tom neste computador.
+/// Dá para mudar o tom e o andamento neste computador.
 pub fn can_change_tone() -> bool {
     cache().is_ok_and(|c| rubberband(c.1).is_some())
 }
 
-/// Este tom já foi preparado e abre na hora.
-pub fn tone_ready(files: &[&Path], tone: i32, rate: u32) -> bool {
-    tone == 0 || cache().is_ok_and(|c| tone::ready(&c.0.join("tone"), files, tone, rate))
+/// Tom e andamento como estão no arquivo: nada a preparar.
+pub fn untouched(tone: i32, speed: u32) -> bool {
+    tone == 0 && speed == tone::NORMAL
 }
 
-/// `tone` em semitons.
+/// Este tom e andamento já foram preparados e abrem na hora.
+pub fn tone_ready(files: &[&Path], tone: i32, speed: u32, rate: u32) -> bool {
+    untouched(tone, speed)
+        || cache().is_ok_and(|c| tone::ready(&c.0.join("tone"), files, tone, speed, rate))
+}
+
+/// `tone` em semitons, `speed` em % do andamento original.
 pub fn load_song(
     music: &Path,
     vocal: Option<&Path>,
     tone: i32,
+    speed: u32,
     rate: u32,
 ) -> Result<Loaded, AppError> {
     let (cache, uvr, same_volume) = cache()?;
-    let tool = if tone == 0 { None } else { rubberband(uvr) };
-    let job = (tone != 0).then(Job::start);
+    let changed = !untouched(tone, speed);
+    let tool = if changed { rubberband(uvr) } else { None };
+    let job = changed.then(Job::start);
     let parts = Mutex::new([0.0, 0.0]);
     let files = if vocal.is_some() { 2.0 } else { 1.0 };
     let load = |path: &Path, part: usize| -> Result<(Vec<f32>, Option<f64>), AppError> {
         let x = decode::load_stereo(path, rate).map_err(unreadable)?;
-        // O volume é medido no tom original, e só na música: a voz original acompanha.
+        // O volume é medido no tom e andamento originais, e só na música: a voz original acompanha.
         let lufs = (same_volume && part == 0)
             .then(|| loudness::of_file(path, &x, rate, &cache.join("loudness.txt")))
             .flatten();
@@ -112,7 +120,7 @@ pub fn load_song(
         };
         let dir = cache.join("tone");
         let tool = tool.as_deref();
-        let x = tone::shift(&dir, tool, path, &x, tone, rate, &progress, &CANCEL);
+        let x = tone::shift(&dir, tool, path, &x, tone, speed, rate, &progress, &CANCEL);
         progress(1.0);
         match x {
             Ok(x) => Ok((x, lufs)),

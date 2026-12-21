@@ -23,7 +23,7 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 - 🏆 **Score from 0 to 10,000**, golden notes, per-song scoreboard and each user's history.
 - 🌍 **Optional online ranking**: create an account and send the scores you choose to the internet scoreboard. Several people can each be signed in to their own account on the same PC, and the program shows everyone's scoreboard. Only your username shows there. Without an account, everything works offline. [Privacy](PRIVACY.md#english).
 - 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV.
-- 🎚️ **Change the key** of the song (-6 to +6 semitones) to fit your voice.
+- 🎚️ **Change the key** (-6 to +6 semitones) and the **tempo** (50% to 150%) of the song, together or separately, to practice or fit your voice.
 - 🔊 **Same loudness for every song** and **live monitoring of your voice** through the speakers.
 - ✂️ **New songs**: splits the voice from the instrumental with [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Everything by keyboard or mouse**, in 10 languages: Portuguese, English, Spanish, French, German, Italian, Dutch, Polish, Russian and Ukrainian.
@@ -92,7 +92,9 @@ When you choose **Sing**, the first screen asks who is singing. Each **user** ha
 
 After the user comes the song and the **Before you sing** screen. `Tab` moves between fields and `←` `→` adjust them:
 
-- **Key**: -6 to +6 semitones, so the song fits your voice (`+` and `−` change it too). The notes move with it, and the score counts the same. The first time in a new key, UVR takes about a minute to prepare the audio; after that it is kept. The program remembers each user's key for each song.
+- **Key**: -6 to +6 semitones, so the song fits your voice (`+` and `−` change it too). The notes move with it. The first time in a new key, UVR takes about a minute to prepare the audio; after that it is kept. The program remembers each user's key for each song.
+- **Tempo**: 50% to 150% of the original, in steps of 5 (`,` and `.` change it too), without changing the key. Key and tempo can change at the same time. Lyrics, notes and score follow the song. As with the key, the first time takes about a minute to prepare.
+- In another key or tempo, the score stays **in the history only**, off the local and online scoreboards: the scoreboard compares everyone singing the original song.
 - **Record my voice** (`G`): keeps your voice, without the music, to listen to later. There is a space limit (in **Settings > Recordings**); past it, the oldest recordings are deleted, and the program warns you first.
 - **Music** and **Original voice**: the volume of each at the start. The original voice, kept low, works as a guide.
 - **Hear my voice on the speaker**: live monitoring of your voice through the program's output, with the **Voice and effects** settings. Turn it off if your microphone already has its own monitoring.

@@ -23,7 +23,7 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 - 🏆 **Score van 0 tot 10.000**, gouden noten, scorebord per nummer en de geschiedenis van elke gebruiker.
 - 🌍 **Optionele online ranglijst**: maak een account en stuur de scores die je kiest naar het scorebord op internet. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde pc. Alleen je gebruikersnaam is daar te zien. Zonder account werkt alles offline. [Privacy](PRIVACY.md#english).
 - 🎙️ **Neem je stem op** en luister terug met de instrumentale versie, met galm, EQ en compressor. Exporteer naar MP3 of WAV.
-- 🎚️ **Verander de toonsoort** van het nummer (-6 tot +6 halve tonen) zodat het bij je stem past.
+- 🎚️ **Verander de toonsoort** (-6 tot +6 halve tonen) en het **tempo** (50% tot 150%) van het nummer, samen of apart, om te oefenen of zodat het bij je stem past.
 - 🔊 **Hetzelfde volume voor elk nummer** en **je stem live meeluisteren** via de luidsprekers.
 - ✂️ **Nieuwe nummers**: scheidt de stem van de instrumentale versie met [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Alles met toetsenbord of muis**, in 10 talen: Portugees, Engels, Spaans, Frans, Duits, Italiaans, Nederlands, Pools, Russisch en Oekraïens.
@@ -92,7 +92,9 @@ Als je **Zingen** kiest, vraagt het eerste scherm wie er zingt. Elke **gebruiker
 
 Na de gebruiker komen het nummer en het scherm **Voor het zingen**. `Tab` gaat naar het volgende veld en `←` `→` stellen in:
 
-- **Toonsoort**: -6 tot +6 halve tonen, zodat het nummer bij je stem past (`+` en `−` veranderen hem ook). De noten gaan mee omhoog of omlaag, en de score telt hetzelfde. De eerste keer in een nieuwe toonsoort heeft UVR ongeveer een minuut nodig om de audio voor te bereiden; daarna wordt die bewaard. Het programma onthoudt de toonsoort van elke gebruiker per nummer.
+- **Toonsoort**: -6 tot +6 halve tonen, zodat het nummer bij je stem past (`+` en `−` veranderen hem ook). De noten gaan mee omhoog of omlaag. De eerste keer in een nieuwe toonsoort heeft UVR ongeveer een minuut nodig om de audio voor te bereiden; daarna wordt die bewaard. Het programma onthoudt de toonsoort van elke gebruiker per nummer.
+- **Tempo**: 50% tot 150% van het origineel, in stappen van 5 (`,` en `.` veranderen het ook), zonder de toonsoort te veranderen. Toonsoort en tempo kunnen tegelijk veranderen. Tekst, noten en score volgen het nummer. Net als bij de toonsoort duurt de eerste keer ongeveer een minuut.
+- In een andere toonsoort of een ander tempo blijft de score **alleen in de geschiedenis**, buiten het lokale en het online scorebord: het scorebord vergelijkt iedereen op het originele nummer.
 - **Mijn stem opnemen** (`G`): bewaart je stem, zonder de muziek, om later te beluisteren. Er is een ruimtelimiet (in **Instellingen > Opnames**); daarboven worden de oudste opnames gewist, met een waarschuwing vooraf.
 - **Muziek** en **Originele stem**: het volume van elk bij de start. De zachte originele stem dient als gids.
 - **Mijn stem in de luidspreker horen**: live meeluisteren van je stem via de uitgang van het programma, met de effecten uit **Stem en effecten**. Zet het uit als je microfoon al zelf kan meeluisteren.

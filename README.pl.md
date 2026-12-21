@@ -23,7 +23,7 @@ W zwykłych grach karaoke każda nuta to tak albo nie: trafiłeś w ramkę albo 
 - 🏆 **Wynik od 0 do 10 000**, złote nuty, tabela każdej piosenki i historia każdego użytkownika.
 - 🌍 **Opcjonalny ranking online**: załóż konto i wysyłaj wybrane wyniki do tabeli w internecie. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto. Widać tam tylko twoją nazwę użytkownika. Bez konta wszystko działa offline. [Prywatność](PRIVACY.md#english).
 - 🎙️ **Nagrywaj swój głos** i odsłuchuj go z podkładem, z pogłosem, korektorem i kompresorem. Eksport do MP3 lub WAV.
-- 🎚️ **Zmień tonację** piosenki (od -6 do +6 półtonów), żeby pasowała do twojego głosu.
+- 🎚️ **Zmień tonację** (od -6 do +6 półtonów) i **tempo** (od 50% do 150%) piosenki, razem lub osobno, żeby ćwiczyć albo dopasować ją do głosu.
 - 🔊 **Ta sama głośność dla każdej piosenki** i **odsłuch głosu na żywo** w głośnikach.
 - ✂️ **Nowe piosenki**: oddziela głos od podkładu za pomocą [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Wszystko klawiaturą lub myszą**, w 10 językach: portugalskim, angielskim, hiszpańskim, francuskim, niemieckim, włoskim, niderlandzkim, polskim, rosyjskim i ukraińskim.
@@ -92,7 +92,9 @@ Po wybraniu **Śpiewaj** pierwszy ekran pyta, kto śpiewa. Każdy **użytkownik*
 
 Po użytkowniku przychodzi piosenka i ekran **Przed śpiewaniem**. `Tab` przechodzi między polami, a `←` `→` ustawiają:
 
-- **Tonacja**: od -6 do +6 półtonów, żeby piosenka pasowała do głosu (`+` i `−` też ją zmieniają). Nuty przesuwają się razem z nią, a wynik liczy się tak samo. Za pierwszym razem w nowej tonacji UVR potrzebuje około minuty na przygotowanie dźwięku; potem jest zapamiętany. Program pamięta tonację każdego użytkownika dla każdej piosenki.
+- **Tonacja**: od -6 do +6 półtonów, żeby piosenka pasowała do głosu (`+` i `−` też ją zmieniają). Nuty przesuwają się razem z nią. Za pierwszym razem w nowej tonacji UVR potrzebuje około minuty na przygotowanie dźwięku; potem jest zapamiętany. Program pamięta tonację każdego użytkownika dla każdej piosenki.
+- **Tempo**: od 50% do 150% oryginału, co 5 (`,` i `.` też je zmieniają), bez zmiany tonacji. Tonację i tempo można zmienić jednocześnie. Tekst, nuty i wynik nadążają za piosenką. Jak przy tonacji, pierwszy raz trwa około minuty.
+- W innej tonacji lub tempie wynik zostaje **tylko w historii**, poza rankingiem lokalnym i online: ranking porównuje wszystkich śpiewających oryginalną piosenkę.
 - **Nagrywaj mój głos** (`G`): zapisuje twój głos, bez muzyki, do odsłuchania później. Jest limit miejsca (w **Ustawienia > Nagrania**); po jego przekroczeniu najstarsze nagrania są usuwane, a program uprzedza o tym wcześniej.
 - **Muzyka** i **Oryginalny głos**: głośność każdego na starcie. Cichy oryginalny głos służy za przewodnika.
 - **Słysz mój głos w głośniku**: odsłuch głosu na żywo przez wyjście programu, z efektami z **Głos i efekty**. Wyłącz, jeśli twój mikrofon ma własny odsłuch.

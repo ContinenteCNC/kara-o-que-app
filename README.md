@@ -23,7 +23,7 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 - 🏆 **Nota de 0 a 10.000**, notas douradas, placar por música e histórico de cada usuário.
 - 🌍 **Placar online opcional**: crie uma conta e mande as notas que quiser para o placar online. Várias pessoas podem estar cada uma na sua conta no mesmo PC, e no programa aparece o placar de todo mundo. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. [Privacidade](PRIVACY.md).
 - 🎙️ **Grave a sua voz** e ouça depois com o instrumental, com reverb, equalizador e compressor. Exporte em MP3 ou WAV.
-- 🎚️ **Mude o tom** da música (de -6 a +6 semitons) para caber na sua voz.
+- 🎚️ **Mude o tom** (de -6 a +6 semitons) e o **andamento** (de 50% a 150%) da música, juntos ou separados, para treinar ou caber na sua voz.
 - 🔊 **Mesmo volume em todas as músicas** e **retorno da sua voz na caixa de som**, ao vivo.
 - ✂️ **Músicas novas**: separa a voz do instrumental com o [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tudo pelo teclado ou pelo mouse**, em 10 idiomas: português, inglês, espanhol, francês, alemão, italiano, holandês, polonês, russo e ucraniano.
@@ -92,7 +92,9 @@ Ao escolher **Cantar**, a primeira tela pergunta quem vai cantar. Cada **usuári
 
 Depois do usuário vem a música e a tela **Antes de cantar**. `Tab` passa de um campo para o outro e `←` `→` ajustam:
 
-- **Tom**: de -6 a +6 semitons, para a música caber na sua voz (`+` e `−` também mudam). As notas sobem ou descem junto, e a pontuação vale igual. Na primeira vez num tom novo, o UVR leva cerca de um minuto para preparar o áudio; depois fica guardado. O programa lembra o tom de cada usuário em cada música.
+- **Tom**: de -6 a +6 semitons, para a música caber na sua voz (`+` e `−` também mudam). As notas sobem ou descem junto. Na primeira vez num tom novo, o UVR leva cerca de um minuto para preparar o áudio; depois fica guardado. O programa lembra o tom de cada usuário em cada música.
+- **Andamento**: de 50% a 150% do original, de 5 em 5 (`,` e `.` também mudam), sem mudar o tom. Dá para mudar tom e andamento ao mesmo tempo. Letra, notas e pontuação acompanham a música. Como no tom, a primeira vez leva cerca de um minuto para preparar.
+- Em outro tom ou andamento, a nota fica **só no histórico**, fora do placar local e do online: o placar compara todo mundo cantando a música original.
 - **Gravar minha voz** (`G`): guarda a sua voz, sem a música, para ouvir depois. Há um limite de espaço (em **Configurações > Gravações**); ao passar dele, as gravações mais antigas são apagadas, e o programa avisa antes.
 - **Música** e **Voz original**: o volume de cada uma ao começar. A voz original baixinha serve de guia.
 - **Ouvir minha voz na caixa**: retorno ao vivo da sua voz pela saída do programa, com os efeitos de **Voz e efeitos**. Desligue se o seu microfone já tem retorno próprio.

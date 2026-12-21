@@ -21,6 +21,8 @@ pub struct RecordingCard {
     pub points: Option<i64>,
     /// Semitons.
     pub tone: i32,
+    /// % do andamento original.
+    pub speed: u32,
     pub sung_seconds: f64,
     pub megabytes: f64,
     /// Por que não dá para ouvir.
@@ -47,6 +49,7 @@ pub fn list_recordings() -> Result<Vec<RecordingCard>, AppError> {
         json: r.json.to_string_lossy().into_owned(),
         points: r.meta.points(),
         tone: r.meta.transpose.unwrap_or(0),
+        speed: r.meta.speed.unwrap_or(100),
         problem: r.problem().map(problem),
         megabytes: r.bytes as f64 / 1_048_576.0,
         artist: r.meta.artist,

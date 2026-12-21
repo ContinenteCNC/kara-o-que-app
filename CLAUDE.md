@@ -230,3 +230,18 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   README" (`docs/img/tutorial`, pt) e com `KOQ_SHOTS_LANG=en` (`docs/img/tutorial-en`, usado por todas as outras
   línguas; ~4 MB por língua, por isso não há imagens por língua); dados de demonstração, conferir cada imagem antes de
   subir. READMEs em pt (README.md), en, de, es, fr, it, nl, pl, ru, uk: manter juntos (`README.<lang>.md`).
+
+## Andamento (0.12.0, pedido do dono 2026-12-21)
+- `rubberband -p TOM -t 100/ANDAMENTO` numa passada só (`koq_media::tone::shift`). Cache: `<chave>_<tom>.flac` no
+  andamento original (mesmo nome de antes) e `<chave>_<tom>_a<andamento>.flac` fora dele. 50 a 150%, passo 5
+  (`tone::clamp_speed`). Conferido com o rubberband 3.3 do Ubuntu: 440 Hz, -2 semitons a 80% = 392 Hz e duração 1,25x
+  exata; o teste `changes_tone_and_tempo_together` só roda com um `rubberband` no PATH.
+- `Song::retime(%)` divide os segundos das notas; beats, BPM e hash ficam. No `stage.rs`, `Opened.song` é o arquivo
+  (hash, resumo) e `Opened.timed` (troca no `change_tone`) tem a música nos segundos do andamento, a duração e as
+  formas de onda. A curva original usa `hop_s * 100 / andamento`.
+- DECIDIDO pelo dono (0.12.1, 2026-12-21): placar (local e online) só no tom 0 e andamento 100. Outro tom ou andamento
+  = só no histórico, inclusive as sessões antigas: o filtro está em `COUNTS`, `counts_online` e `pending_uploads` (o
+  `ranked` salvo continua sendo a escolha da pessoa). `Outcome.changed` avisa no resultado. No Supabase,
+  `*_original_only.sql` marca `hidden` nas notas com tom e uma restrição recusa novas. O resumo continua `v:1`, sem
+  andamento (nunca é enviado fora do original).
+

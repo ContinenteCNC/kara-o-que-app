@@ -38,6 +38,9 @@ pub struct SongView {
     pub golden: u32,
     /// Tom que o cantor usou da última vez nesta música, em semitons.
     pub tone: i32,
+    /// Andamento em que a música está carregada (% do original; 100 = original).
+    pub speed: u32,
+    /// Dá para mudar o tom e o andamento (o programa que faz isso está instalado).
     pub can_change_tone: bool,
     /// Picos ao longo da música, de 0 a 1.
     pub wave: Vec<f32>,
@@ -180,6 +183,10 @@ pub struct Outcome {
     /// Desvio médio nas notas acertadas, em centésimos de semitom.
     pub cents: Option<u32>,
     pub seconds: f64,
+    /// Andamento (% do original).
+    pub speed: u32,
+    /// Cantou em outro tom ou andamento: a nota fica só no histórico, fora do placar.
+    pub changed: bool,
     pub recorded: bool,
     pub previous_best: Option<i64>,
     pub places: Vec<Place>,
@@ -228,10 +235,11 @@ impl Stage {
         self.0.audio_status()
     }
 
-    /// Muda o tom (-6 a 6 semitons) e descarta o que foi cantado. As notas mudam: pedir [`Self::view`]
-    /// de novo. Demora na primeira vez: ver `busy_progress` e `cancel_busy`.
-    pub fn set_tone(&self, tone: i32) -> Result<(), AppError> {
-        self.0.set_tone(tone)
+    /// Muda o tom (-6 a 6 semitons) e o andamento (50 a 150% do original, de 5 em 5) juntos, e descarta
+    /// o que foi cantado. Notas e tempos mudam: pedir [`Self::view`] de novo. Demora na primeira vez: ver
+    /// `busy_progress` e `cancel_busy`.
+    pub fn set_tone(&self, tone: i32, speed: u32) -> Result<(), AppError> {
+        self.0.set_tone(tone, speed)
     }
 
     /// Reabre os mesmos dispositivos depois de `lost`. Volta ao começo da frase, em pausa.
@@ -239,9 +247,9 @@ impl Stage {
         self.0.reconnect()
     }
 
-    /// Este tom já está preparado e abre na hora.
-    pub fn tone_ready(&self, tone: i32) -> bool {
-        self.0.tone_ready(tone)
+    /// Este tom e andamento já estão preparados e abrem na hora.
+    pub fn tone_ready(&self, tone: i32, speed: u32) -> bool {
+        self.0.tone_ready(tone, speed)
     }
 
     #[flutter_rust_bridge::frb(sync)]

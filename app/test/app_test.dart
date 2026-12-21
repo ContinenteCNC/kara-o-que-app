@@ -346,6 +346,7 @@ RecordingCard _recording(
   startedAt: '2026-12-17T21:30:00',
   points: 8940,
   tone: -2,
+  speed: 100,
   sungSeconds: 200,
   megabytes: 12,
   problem: problem,
@@ -367,6 +368,7 @@ SessionCard _session(
   startedAt: '2026-12-17T21:30:00',
   points: points,
   tone: 0,
+  speed: 100,
   completed: completed,
   ranked: true,
   practice: false,
@@ -489,12 +491,22 @@ class _Stage extends Fake implements Stage {
   int jumps = 0;
   bool lost = false;
   int rememberedTone = 0;
+
+  /// Andamento carregado (% do original).
+  int speed = 100;
+  int loadedTone = 0;
   bool monitor = false;
 
   @override
-  Future<bool> toneReady({required int tone}) async => tone == 0;
+  Future<bool> toneReady({required int tone, required int speed}) async =>
+      tone == 0 && speed == 100;
   @override
-  Future<void> setTone({required int tone}) async => done.add('tone $tone');
+  Future<void> setTone({required int tone, required int speed}) async {
+    this.speed = speed;
+    loadedTone = tone;
+    done.add(speed == 100 ? 'tone $tone' : 'tone $tone speed $speed');
+  }
+
   @override
   Future<void> reconnect() async {
     done.add('reconnect');
@@ -522,6 +534,7 @@ class _Stage extends Fake implements Stage {
     high: 7,
     golden: 1,
     tone: rememberedTone,
+    speed: speed,
     canChangeTone: true,
     wave: Float32List.fromList([.2, .8, 1, .4]),
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
@@ -606,6 +619,8 @@ class _Stage extends Fake implements Stage {
     coverage: 1,
     completed: true,
     jumps: jumps,
+    speed: speed,
+    changed: speed != 100 || loadedTone != 0,
     practice: false,
     golden: 1,
     goldenTotal: 1,
@@ -1014,6 +1029,41 @@ void main() {
     expect(find.text('+2 semitons'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.enter);
     expect(rust.stage.done, ['tone 2', 'volumes 1.0 0.0', 'sing false']);
+  });
+
+  testWidgets('andamento mudado: preparado junto com o tom e fora do placar', (
+    tester,
+  ) async {
+    await start(tester);
+    for (var i = 0; i < 2; i++) {
+      await key(tester, LogicalKeyboardKey.enter);
+    }
+    expect(find.text('Andamento'), findsOneWidget);
+    for (var i = 0; i < 4; i++) {
+      await key(tester, LogicalKeyboardKey.comma);
+    }
+    expect(find.text('80%'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.numpadAdd);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.stage.done, [
+      'tone 1 speed 80',
+      'volumes 1.0 0.0',
+      'sing false',
+    ]);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(
+      find.text(
+        'Tom ou andamento mudado: fica só no histórico, fora do placar',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Salvar no placar'), findsNothing);
+    expect(find.text('Salvar fora do placar'), findsNothing);
   });
 
   testWidgets('o microfone que cai e volta continua a música em pausa', (

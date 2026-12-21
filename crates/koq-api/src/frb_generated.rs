@@ -1590,6 +1590,7 @@ fn wire__crate__api__stage__Stage_set_tone_impl(
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Stage>,
             >>::sse_decode(&mut deserializer);
             let api_tone = <i32>::sse_decode(&mut deserializer);
+            let api_speed = <u32>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, crate::api::AppError>((move || {
@@ -1607,7 +1608,8 @@ fn wire__crate__api__stage__Stage_set_tone_impl(
                         }
                     }
                     let api_that_guard = api_that_guard.unwrap();
-                    let output_ok = crate::api::stage::Stage::set_tone(&*api_that_guard, api_tone)?;
+                    let output_ok =
+                        crate::api::stage::Stage::set_tone(&*api_that_guard, api_tone, api_speed)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1839,6 +1841,7 @@ fn wire__crate__api__stage__Stage_tone_ready_impl(
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Stage>,
             >>::sse_decode(&mut deserializer);
             let api_tone = <i32>::sse_decode(&mut deserializer);
+            let api_speed = <u32>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -1859,6 +1862,7 @@ fn wire__crate__api__stage__Stage_tone_ready_impl(
                     let output_ok = Ok::<_, ()>(crate::api::stage::Stage::tone_ready(
                         &*api_that_guard,
                         api_tone,
+                        api_speed,
                     ))?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -4561,6 +4565,8 @@ impl SseDecode for crate::api::stage::Outcome {
         let mut var_bestLinePrecision = <f64>::sse_decode(deserializer);
         let mut var_cents = <Option<u32>>::sse_decode(deserializer);
         let mut var_seconds = <f64>::sse_decode(deserializer);
+        let mut var_speed = <u32>::sse_decode(deserializer);
+        let mut var_changed = <bool>::sse_decode(deserializer);
         let mut var_recorded = <bool>::sse_decode(deserializer);
         let mut var_previousBest = <Option<i64>>::sse_decode(deserializer);
         let mut var_places = <Vec<crate::api::stage::Place>>::sse_decode(deserializer);
@@ -4578,6 +4584,8 @@ impl SseDecode for crate::api::stage::Outcome {
             best_line_precision: var_bestLinePrecision,
             cents: var_cents,
             seconds: var_seconds,
+            speed: var_speed,
+            changed: var_changed,
             recorded: var_recorded,
             previous_best: var_previousBest,
             places: var_places,
@@ -4744,6 +4752,7 @@ impl SseDecode for crate::api::recordings::RecordingCard {
         let mut var_startedAt = <String>::sse_decode(deserializer);
         let mut var_points = <Option<i64>>::sse_decode(deserializer);
         let mut var_tone = <i32>::sse_decode(deserializer);
+        let mut var_speed = <u32>::sse_decode(deserializer);
         let mut var_sungSeconds = <f64>::sse_decode(deserializer);
         let mut var_megabytes = <f64>::sse_decode(deserializer);
         let mut var_problem = <Option<crate::api::Problem>>::sse_decode(deserializer);
@@ -4755,6 +4764,7 @@ impl SseDecode for crate::api::recordings::RecordingCard {
             started_at: var_startedAt,
             points: var_points,
             tone: var_tone,
+            speed: var_speed,
             sung_seconds: var_sungSeconds,
             megabytes: var_megabytes,
             problem: var_problem,
@@ -4826,6 +4836,7 @@ impl SseDecode for crate::api::scores::SessionCard {
         let mut var_startedAt = <String>::sse_decode(deserializer);
         let mut var_points = <Option<i64>>::sse_decode(deserializer);
         let mut var_tone = <i32>::sse_decode(deserializer);
+        let mut var_speed = <u32>::sse_decode(deserializer);
         let mut var_completed = <bool>::sse_decode(deserializer);
         let mut var_ranked = <bool>::sse_decode(deserializer);
         let mut var_practice = <bool>::sse_decode(deserializer);
@@ -4841,6 +4852,7 @@ impl SseDecode for crate::api::scores::SessionCard {
             started_at: var_startedAt,
             points: var_points,
             tone: var_tone,
+            speed: var_speed,
             completed: var_completed,
             ranked: var_ranked,
             practice: var_practice,
@@ -5024,6 +5036,7 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_high = <i32>::sse_decode(deserializer);
         let mut var_golden = <u32>::sse_decode(deserializer);
         let mut var_tone = <i32>::sse_decode(deserializer);
+        let mut var_speed = <u32>::sse_decode(deserializer);
         let mut var_canChangeTone = <bool>::sse_decode(deserializer);
         let mut var_wave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_voiceWave = <Vec<f32>>::sse_decode(deserializer);
@@ -5063,6 +5076,7 @@ impl SseDecode for crate::api::stage::SongView {
             high: var_high,
             golden: var_golden,
             tone: var_tone,
+            speed: var_speed,
             can_change_tone: var_canChangeTone,
             wave: var_wave,
             voice_wave: var_voiceWave,
@@ -5785,6 +5799,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Outcome {
             self.best_line_precision.into_into_dart().into_dart(),
             self.cents.into_into_dart().into_dart(),
             self.seconds.into_into_dart().into_dart(),
+            self.speed.into_into_dart().into_dart(),
+            self.changed.into_into_dart().into_dart(),
             self.recorded.into_into_dart().into_dart(),
             self.previous_best.into_into_dart().into_dart(),
             self.places.into_into_dart().into_dart(),
@@ -5990,6 +6006,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::recordings::RecordingCard {
             self.started_at.into_into_dart().into_dart(),
             self.points.into_into_dart().into_dart(),
             self.tone.into_into_dart().into_dart(),
+            self.speed.into_into_dart().into_dart(),
             self.sung_seconds.into_into_dart().into_dart(),
             self.megabytes.into_into_dart().into_dart(),
             self.problem.into_into_dart().into_dart(),
@@ -6099,6 +6116,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::scores::SessionCard {
             self.started_at.into_into_dart().into_dart(),
             self.points.into_into_dart().into_dart(),
             self.tone.into_into_dart().into_dart(),
+            self.speed.into_into_dart().into_dart(),
             self.completed.into_into_dart().into_dart(),
             self.ranked.into_into_dart().into_dart(),
             self.practice.into_into_dart().into_dart(),
@@ -6291,6 +6309,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.high.into_into_dart().into_dart(),
             self.golden.into_into_dart().into_dart(),
             self.tone.into_into_dart().into_dart(),
+            self.speed.into_into_dart().into_dart(),
             self.can_change_tone.into_into_dart().into_dart(),
             self.wave.into_into_dart().into_dart(),
             self.voice_wave.into_into_dart().into_dart(),
@@ -7042,6 +7061,8 @@ impl SseEncode for crate::api::stage::Outcome {
         <f64>::sse_encode(self.best_line_precision, serializer);
         <Option<u32>>::sse_encode(self.cents, serializer);
         <f64>::sse_encode(self.seconds, serializer);
+        <u32>::sse_encode(self.speed, serializer);
+        <bool>::sse_encode(self.changed, serializer);
         <bool>::sse_encode(self.recorded, serializer);
         <Option<i64>>::sse_encode(self.previous_best, serializer);
         <Vec<crate::api::stage::Place>>::sse_encode(self.places, serializer);
@@ -7188,6 +7209,7 @@ impl SseEncode for crate::api::recordings::RecordingCard {
         <String>::sse_encode(self.started_at, serializer);
         <Option<i64>>::sse_encode(self.points, serializer);
         <i32>::sse_encode(self.tone, serializer);
+        <u32>::sse_encode(self.speed, serializer);
         <f64>::sse_encode(self.sung_seconds, serializer);
         <f64>::sse_encode(self.megabytes, serializer);
         <Option<crate::api::Problem>>::sse_encode(self.problem, serializer);
@@ -7248,6 +7270,7 @@ impl SseEncode for crate::api::scores::SessionCard {
         <String>::sse_encode(self.started_at, serializer);
         <Option<i64>>::sse_encode(self.points, serializer);
         <i32>::sse_encode(self.tone, serializer);
+        <u32>::sse_encode(self.speed, serializer);
         <bool>::sse_encode(self.completed, serializer);
         <bool>::sse_encode(self.ranked, serializer);
         <bool>::sse_encode(self.practice, serializer);
@@ -7379,6 +7402,7 @@ impl SseEncode for crate::api::stage::SongView {
         <i32>::sse_encode(self.high, serializer);
         <u32>::sse_encode(self.golden, serializer);
         <i32>::sse_encode(self.tone, serializer);
+        <u32>::sse_encode(self.speed, serializer);
         <bool>::sse_encode(self.can_change_tone, serializer);
         <Vec<f32>>::sse_encode(self.wave, serializer);
         <Vec<f32>>::sse_encode(self.voice_wave, serializer);

@@ -23,7 +23,7 @@ Nei karaoke di sempre ogni nota diventa un sì o un no: hai preso il riquadro o 
 - 🏆 **Punteggio da 0 a 10.000**, note d'oro, classifica per canzone e cronologia di ogni cantante.
 - 🌍 **Classifica online facoltativa**: crea un account e invia i punteggi che vuoi alla classifica su internet. Lì compare solo il tuo nome utente. Senza account tutto funziona offline. [Privacy](PRIVACY.md#english).
 - 🎙️ **Registra la tua voce** e riascoltala con la base, con riverbero, equalizzatore e compressore. Esporta in MP3 o WAV.
-- 🎚️ **Cambia tonalità** (da -6 a +6 semitoni) per adattarla alla tua voce.
+- 🎚️ **Cambia tonalità** (da -6 a +6 semitoni) e **tempo** (dal 50% al 150%) della canzone, insieme o separatamente, per esercitarti o adattarla alla tua voce.
 - 🔊 **Stesso volume per tutte le canzoni** e **la tua voce nelle casse**, dal vivo.
 - ✂️ **Canzoni nuove**: separa la voce dalla base con [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tutto con tastiera o mouse**, in 10 lingue: portoghese, inglese, spagnolo, francese, tedesco, italiano, olandese, polacco, russo e ucraino.
@@ -92,7 +92,9 @@ Quando scegli **Canta**, la prima schermata chiede chi canta. Ogni **utente** ha
 
 Dopo l'utente vengono la canzone e la schermata **Prima di cantare**. `Tab` passa da un campo all'altro e `←` `→` regolano:
 
-- **Tonalità**: da -6 a +6 semitoni, perché la canzone stia nella tua voce (anche `+` e `−` la cambiano). Le note salgono o scendono con lei, e il punteggio vale uguale. La prima volta in una tonalità nuova, UVR impiega circa un minuto a preparare l'audio; poi resta salvato. Il programma ricorda la tonalità di ogni utente per ogni canzone.
+- **Tonalità**: da -6 a +6 semitoni, perché la canzone stia nella tua voce (anche `+` e `−` la cambiano). Le note salgono o scendono con lei. La prima volta in una tonalità nuova, UVR impiega circa un minuto a preparare l'audio; poi resta salvato. Il programma ricorda la tonalità di ogni utente per ogni canzone.
+- **Tempo**: dal 50% al 150% dell'originale, a passi di 5 (anche `,` e `.` lo cambiano), senza cambiare la tonalità. Tonalità e tempo si possono cambiare insieme. Testo, note e punteggio seguono la canzone. Come per la tonalità, la prima volta richiede circa un minuto.
+- In un'altra tonalità o un altro tempo il punteggio resta **solo nella cronologia**, fuori dalla classifica locale e online: la classifica confronta tutti sulla canzone originale.
 - **Registra la mia voce** (`G`): salva la tua voce, senza la musica, per ascoltarla dopo. C'è un limite di spazio (in **Impostazioni > Registrazioni**); oltre, le registrazioni più vecchie vengono cancellate, e il programma avvisa prima.
 - **Musica** e **Voce originale**: il volume di ciascuna all'inizio. La voce originale bassa fa da guida.
 - **Sentire la mia voce nella cassa**: ascolto dal vivo della tua voce dall'uscita del programma, con gli effetti di **Voce ed effetti**. Spegnilo se il tuo microfono ha già un ascolto proprio.

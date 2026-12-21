@@ -117,6 +117,9 @@ class TextsPl extends Texts {
   String get keyTone => 'tonacja';
 
   @override
+  String get keySpeed => 'tempo';
+
+  @override
   String get keyChangeSong => 'zmień piosenkę';
 
   @override
@@ -409,7 +412,8 @@ class TextsPl extends Texts {
   }
 
   @override
-  String get toneHint => 'Niżej lub wyżej; wynik liczy się tak samo';
+  String get toneHint =>
+      'Niżej lub wyżej; poza oryginałem wynik zostaje tylko w historii';
 
   @override
   String get toneSlow =>
@@ -422,6 +426,44 @@ class TextsPl extends Texts {
   String preparingTone(String tone) {
     return 'Przygotowanie piosenki w tonacji $tone…';
   }
+
+  @override
+  String get speed => 'Tempo';
+
+  @override
+  String get speedOriginal => 'Oryginalne';
+
+  @override
+  String speedValue(String percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get speedHint =>
+      'Wolniej lub szybciej; poza oryginałem wynik zostaje tylko w historii';
+
+  @override
+  String get speedSlow =>
+      'Za pierwszym razem w tym tempie przygotowanie trwa około minuty';
+
+  @override
+  String speedShort(String percent) {
+    return 'tempo $percent%';
+  }
+
+  @override
+  String preparingSpeed(String percent) {
+    return 'Przygotowanie piosenki w tempie $percent%…';
+  }
+
+  @override
+  String preparingBoth(String tone, String percent) {
+    return 'Przygotowanie piosenki w tonacji $tone i tempie $percent%…';
+  }
+
+  @override
+  String get changedOffBoard =>
+      'Zmieniona tonacja lub tempo: tylko w historii, poza rankingiem';
 
   @override
   String get filterAll => 'Wszystkie';

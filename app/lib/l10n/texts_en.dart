@@ -117,6 +117,9 @@ class TextsEn extends Texts {
   String get keyTone => 'key';
 
   @override
+  String get keySpeed => 'tempo';
+
+  @override
   String get keyChangeSong => 'change song';
 
   @override
@@ -408,7 +411,8 @@ class TextsEn extends Texts {
   }
 
   @override
-  String get toneHint => 'Lower or higher; the score counts the same';
+  String get toneHint =>
+      'Lower or higher; away from the original the score stays in the history only';
 
   @override
   String get toneSlow =>
@@ -421,6 +425,44 @@ class TextsEn extends Texts {
   String preparingTone(String tone) {
     return 'Preparing the song in key $tone…';
   }
+
+  @override
+  String get speed => 'Tempo';
+
+  @override
+  String get speedOriginal => 'Original';
+
+  @override
+  String speedValue(String percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get speedHint =>
+      'Slower or faster; away from the original the score stays in the history only';
+
+  @override
+  String get speedSlow =>
+      'The first time at this tempo takes about a minute to prepare';
+
+  @override
+  String speedShort(String percent) {
+    return 'tempo $percent%';
+  }
+
+  @override
+  String preparingSpeed(String percent) {
+    return 'Preparing the song at $percent% tempo…';
+  }
+
+  @override
+  String preparingBoth(String tone, String percent) {
+    return 'Preparing the song in key $tone at $percent% tempo…';
+  }
+
+  @override
+  String get changedOffBoard =>
+      'Key or tempo changed: kept in the history only, off the scoreboard';
 
   @override
   String get filterAll => 'All';

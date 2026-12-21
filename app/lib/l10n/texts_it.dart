@@ -117,6 +117,9 @@ class TextsIt extends Texts {
   String get keyTone => 'tonalità';
 
   @override
+  String get keySpeed => 'tempo';
+
+  @override
   String get keyChangeSong => 'cambia canzone';
 
   @override
@@ -409,7 +412,8 @@ class TextsIt extends Texts {
   }
 
   @override
-  String get toneHint => 'Più grave o più acuta; il punteggio conta uguale';
+  String get toneHint =>
+      'Più grave o più acuta; fuori dall\'originale il punteggio resta solo nella cronologia';
 
   @override
   String get toneSlow =>
@@ -422,6 +426,44 @@ class TextsIt extends Texts {
   String preparingTone(String tone) {
     return 'Preparazione della canzone in tonalità $tone…';
   }
+
+  @override
+  String get speed => 'Tempo';
+
+  @override
+  String get speedOriginal => 'Originale';
+
+  @override
+  String speedValue(String percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get speedHint =>
+      'Più lento o più veloce; fuori dall\'originale il punteggio resta solo nella cronologia';
+
+  @override
+  String get speedSlow =>
+      'La prima volta a questo tempo la preparazione richiede circa un minuto';
+
+  @override
+  String speedShort(String percent) {
+    return 'tempo $percent%';
+  }
+
+  @override
+  String preparingSpeed(String percent) {
+    return 'Preparazione della canzone al $percent% del tempo…';
+  }
+
+  @override
+  String preparingBoth(String tone, String percent) {
+    return 'Preparazione della canzone in tonalità $tone al $percent% del tempo…';
+  }
+
+  @override
+  String get changedOffBoard =>
+      'Tonalità o tempo cambiati: resta solo nella cronologia, fuori classifica';
 
   @override
   String get filterAll => 'Tutte';

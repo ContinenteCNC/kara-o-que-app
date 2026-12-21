@@ -1,6 +1,6 @@
 //! Ouve e exporta uma gravação sem interface, e prepara a música dela em outro tom.
 //!
-//! `KOQ_DATA=PASTA cargo run --release -p koq-api --example listen -- GRAVACAO.json [--tone N]`
+//! `KOQ_DATA=PASTA cargo run --release -p koq-api --example listen -- GRAVACAO.json [--tone N [--speed %]]`
 
 use koq_api::api::recordings::{Playback, busy_progress, voice_settings};
 use koq_api::stage::{Options, Running};
@@ -61,15 +61,20 @@ fn main() {
         return;
     };
     let tone = args[i + 1].parse().expect("tom");
+    let speed = args.iter().position(|a| a == "--speed");
+    let speed = speed.map_or(100, |i| args[i + 1].parse().expect("andamento"));
     let text = std::fs::read_to_string(json).expect("json");
     let meta: serde_json::Value = serde_json::from_str(&text).expect("json");
     let txt = meta["song_txt"].as_str().expect("música");
     let stage = Running::open(txt.into(), None, Options::default()).expect("abrir");
     let before = stage.view().expect("música");
-    println!("tom {tone} pronto antes: {}", stage.tone_ready(tone));
+    println!(
+        "tom {tone}, andamento {speed}% pronto antes: {}",
+        stage.tone_ready(tone, speed)
+    );
     let start = Instant::now();
     std::thread::scope(|s| {
-        let job = s.spawn(|| stage.set_tone(tone));
+        let job = s.spawn(|| stage.set_tone(tone, speed));
         let mut shown = 0.0;
         while !job.is_finished() {
             let done = busy_progress().unwrap_or(0.0);
@@ -87,10 +92,12 @@ fn main() {
     });
     let after = stage.view().expect("música");
     println!(
-        "preparado em {:.1} s; primeira nota {} -> {}; pronto agora: {}",
+        "preparado em {:.1} s; primeira nota {} -> {} ({:.2} s -> {:.2} s); pronto agora: {}",
         start.elapsed().as_secs_f64(),
         before.notes[0].pitch,
         after.notes[0].pitch,
-        stage.tone_ready(tone)
+        before.notes[0].start,
+        after.notes[0].start,
+        stage.tone_ready(tone, speed)
     );
 }

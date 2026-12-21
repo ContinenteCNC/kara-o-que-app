@@ -35,9 +35,10 @@ select public.submit_score(:'h', :'chart', (:'good'::jsonb) - 'v');
 \echo '--- tentativa de gravar direto (deve falhar)'
 insert into public.scores (user_id, song_hash, points, tone, any_octave, summary) values ('00000000-0000-0000-0000-00000000000a', :'h', 10000, 0, true, '{}');
 update public.scores set points = 10000;
-\echo '--- Zeca canta 2 tons abaixo'
+\echo '--- Zeca canta 2 tons abaixo (deve falhar: só vale o tom original), depois no original'
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false) \g /dev/null
 select public.submit_score(:'h', 'qualquer coisa', :'low'::jsonb);
+select public.submit_score(:'h', 'qualquer coisa', jsonb_set(:'low'::jsonb, '{tone}', '0'));
 select count(*) as zeca_ve_so_as_dele from public.scores;
 select id, username from public.profiles;
 reset role;

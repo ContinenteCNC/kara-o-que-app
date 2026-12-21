@@ -395,6 +395,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
                     _view.singer ?? tr.noSinger,
                     when(_view.startedAt),
                     if (song.tone != 0) tr.toneShort(signed(song.tone)),
+                    if (song.speed != 100) tr.speedShort('${song.speed}'),
                   ].join(' · '),
                   style: inter(13, color: Palco.secondary),
                   overflow: TextOverflow.ellipsis,

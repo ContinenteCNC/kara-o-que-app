@@ -23,7 +23,7 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 - 🏆 **Nota de 0 a 10.000**, notas doradas, marcador por canción e historial de cada cantante.
 - 🌍 **Clasificación en línea opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. [Privacidad](PRIVACY.md#english).
 - 🎙️ **Graba tu voz** y escúchala después con el instrumental, con reverberación, ecualizador y compresor. Exporta a MP3 o WAV.
-- 🎚️ **Cambia el tono** de la canción (de -6 a +6 semitonos) para que encaje con tu voz.
+- 🎚️ **Cambia el tono** (de -6 a +6 semitonos) y el **tempo** (del 50% al 150%) de la canción, juntos o por separado, para practicar o encajar con tu voz.
 - 🔊 **Mismo volumen en todas las canciones** y **retorno de tu voz por los altavoces**, en vivo.
 - ✂️ **Canciones nuevas**: separa la voz del instrumental con [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Todo con teclado o ratón**, en 10 idiomas: portugués, inglés, español, francés, alemán, italiano, neerlandés, polaco, ruso y ucraniano.
@@ -92,7 +92,9 @@ Al elegir **Cantar**, la primera pantalla pregunta quién canta. Cada **usuario*
 
 Después del usuario vienen la canción y la pantalla **Antes de cantar**. `Tab` pasa de un campo a otro y `←` `→` ajustan:
 
-- **Tono**: de -6 a +6 semitonos, para que la canción encaje en tu voz (`+` y `−` también lo cambian). Las notas suben o bajan con él, y la nota vale igual. La primera vez en un tono nuevo, UVR tarda alrededor de un minuto en preparar el audio; después queda guardado. El programa recuerda el tono de cada usuario en cada canción.
+- **Tono**: de -6 a +6 semitonos, para que la canción encaje en tu voz (`+` y `−` también lo cambian). Las notas suben o bajan con él. La primera vez en un tono nuevo, UVR tarda alrededor de un minuto en preparar el audio; después queda guardado. El programa recuerda el tono de cada usuario en cada canción.
+- **Tempo**: del 50% al 150% del original, de 5 en 5 (`,` y `.` también lo cambian), sin cambiar el tono. Se pueden cambiar tono y tempo a la vez. Letra, notas y puntuación siguen a la canción. Como con el tono, la primera vez tarda cerca de un minuto en prepararse.
+- En otro tono o tempo, la puntuación queda **solo en el historial**, fuera del marcador local y del online: el marcador compara a todos cantando la canción original.
 - **Grabar mi voz** (`G`): guarda tu voz, sin la música, para escucharla después. Hay un límite de espacio (en **Ajustes > Grabaciones**); al pasarlo, se borran las grabaciones más antiguas, y el programa avisa antes.
 - **Música** y **Voz original**: el volumen de cada una al empezar. La voz original bajita sirve de guía.
 - **Oír mi voz en el altavoz**: retorno en directo de tu voz por la salida del programa, con los efectos de **Voz y efectos**. Desactívalo si tu micrófono ya tiene retorno propio.
