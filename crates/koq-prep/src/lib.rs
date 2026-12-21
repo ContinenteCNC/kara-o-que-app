@@ -25,6 +25,13 @@ pub enum PrepError {
     FolderExists,
     /// O yt-dlp não baixou a música.
     Download(String),
+    /// O vídeo tem restrição de idade. `account`: os cookies de uma conta foram usados e não bastaram.
+    AgeRestricted {
+        account: bool,
+        detail: String,
+    },
+    /// O yt-dlp não leu os cookies do navegador ou do arquivo escolhido.
+    Cookies(String),
     /// O UVR não separou.
     Separation(String),
     /// O modelo escolhido (o detalhe) não separa a voz do resto.

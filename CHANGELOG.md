@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.11.7 (2026-12-21)
+
+- Configurações > Músicas e separação > "Conta do YouTube" (desligada por padrão): usa a conta de um navegador ou um
+  arquivo cookies.txt para baixar vídeos com restrição de idade. Os cookies só vão ao yt-dlp na hora de baixar; o
+  arquivo vai como cópia, apagada no fim. No Windows, Chrome e Edge trancam os cookies: o mais confiável é o Firefox ou
+  o arquivo. Mensagens próprias para vídeo com restrição de idade e para conta que não deu para ler.
+- A nuvem do cartão do usuário usa o mesmo verde da nuvem "enviada" do Histórico quando a conta está conectada, e
+  cinza quando não está.
+
 ## 0.11.6 (2026-12-21)
 
 - **Usuário único**: "cantor" vira "usuário". Sem conta, o usuário é local e funciona como o cantor de antes. Na tela

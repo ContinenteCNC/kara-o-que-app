@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
 import 'package:kara_o_que/online.dart';
+import 'package:kara_o_que/rows.dart';
 import 'package:kara_o_que/screens/settings.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
@@ -119,6 +120,19 @@ class _Rust extends Fake implements RustLibApi {
   String crateApiAppCoreVersion() => '0.0.0';
 
   bool uvrReminder = false;
+
+  @override
+  List<String> crateApiSettingsCookieBrowsers() => [
+    'firefox',
+    'chrome',
+    'edge',
+  ];
+
+  @override
+  Future<String?> crateApiSettingsPickCookiesFile({
+    required String title,
+    String? from,
+  }) async => r'D:\teste\cookies.txt';
 
   @override
   Future<String?> crateApiSettingsPickAudioFile({
@@ -1138,6 +1152,48 @@ void main() {
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'autoUpload true');
+  });
+
+  testWidgets('conta do YouTube: avisa antes de ligar', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    await tester.tap(find.text('Músicas e separação'));
+    await tester.pumpAndSettle();
+    expect(find.text('Conta do YouTube'), findsOneWidget);
+    ChoiceRow<String?> row() => tester.widget(
+      find.byWidgetPredicate(
+        (w) => w is ChoiceRow<String?> && w.label == 'Conta do YouTube',
+      ),
+    );
+    expect(row().options.map((o) => o.$2), [
+      'Desligada',
+      'Firefox',
+      'Chrome',
+      'Edge',
+      'Arquivo de cookies',
+    ]);
+    row().onChanged('firefox');
+    await tester.pumpAndSettle();
+    expect(find.text('Usar sua conta do YouTube?'), findsOneWidget);
+    // Cancelar é o padrão.
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked.where((a) => a.startsWith('youtube')), isEmpty);
+    row().onChanged('file');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Usar minha conta'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.sublist(rust.asked.length - 2), [
+      'cookiesFile D:\\teste\\cookies.txt',
+      'youtubeCookies file',
+    ]);
+  });
+
+  test('restrição de idade aponta para a configuração', () {
+    final (title, detail) = textOf(Problem.ageRestricted);
+    expect(title, 'Vídeo com restrição de idade');
+    expect(detail, contains('Configurações > Músicas e separação'));
+    final (_, cookies) = textOf(Problem.cookiesFailed, 'DPAPI');
+    expect(cookies, allOf(contains('Firefox'), contains('(DPAPI)')));
   });
 
   testWidgets('configurações só com o teclado', (tester) async {

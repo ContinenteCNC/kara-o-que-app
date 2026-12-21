@@ -139,6 +139,14 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `examples/separate.rs` separa um mp3 de verdade (usar `KOQ_DATA` temporário). Testes do download nunca baixam música:
   o yt-dlp foi conferido só com `--simulate`. Baixar de verdade fica para o Bruno.
 - ONNX (separar sem o UVR) ficou para depois, como opção (decisão 4 do plano).
+- Conta do YouTube (pedido do Bruno 2026-12-20, "Poly" do Nirvana tinha restrição de idade): `youtube.cookies` =
+  navegador de `koq_prep::tools::BROWSERS` ou `"file"` (+ `youtube.cookies_file`), padrão desligado. O yt-dlp recebe
+  `--cookies-from-browser` ou `--cookies` só ao baixar; o arquivo vai como CÓPIA na pasta de trabalho (o yt-dlp reescreve
+  o arquivo no fim). O programa nunca guarda nem envia cookies. Aviso ao ligar (Cancelar é o padrão). Falhas lidas da
+  saída do yt-dlp (`tools::why`): restrição de idade (`AgeRestricted`, com ou sem conta) e cookies não lidos
+  (`CookiesFailed`), sem atualizar o yt-dlp e repetir. Chrome/Edge no Windows (127+) cifram os cookies para o próprio
+  navegador (app-bound encryption) e o yt-dlp quase nunca lê: a tela recomenda Firefox ou arquivo. Só testado com
+  mensagens copiadas do yt-dlp, sem baixar de verdade.
 
 ## Instalador (etapa 7): decisões (2026-12-18)
 - `installer\build.ps1` -> `dist\Kara-o-que-Setup.exe` (fora do git). AppId próprio (nunca mudar), outro programa que o

@@ -102,6 +102,10 @@ pub enum Choice {
     Language,
     ExportFolder,
     RecordingsFolder,
+    /// Conta do YouTube para vídeos com restrição de idade: um dos [`cookie_browsers`], `"file"`, ou nada.
+    YoutubeCookies,
+    /// O `cookies.txt` usado quando [`Choice::YoutubeCookies`] é `"file"`.
+    CookiesFile,
 }
 
 impl Choice {
@@ -112,6 +116,8 @@ impl Choice {
             Self::Language => ("ui", "lang"),
             Self::ExportFolder => ("export", "dir"),
             Self::RecordingsFolder => ("recordings", "dir"),
+            Self::YoutubeCookies => ("youtube", "cookies"),
+            Self::CookiesFile => ("youtube", "cookies_file"),
         }
     }
 
@@ -163,6 +169,9 @@ pub struct SettingsView {
     pub language: Option<String>,
     pub export_folder: String,
     pub recordings_folder: String,
+    /// Conta do YouTube: navegador, `"file"` ou `None` (desligada).
+    pub youtube_cookies: Option<String>,
+    pub cookies_file: Option<String>,
     /// Espaço usado pelas gravações novas (MB).
     pub used_mb: f64,
     pub song_folders: Vec<String>,
@@ -208,6 +217,8 @@ pub fn settings() -> Result<SettingsView, AppError> {
         language: Choice::Language.read(c),
         export_folder: shown(&exports),
         recordings_folder: shown(&folder),
+        youtube_cookies: Choice::YoutubeCookies.read(c),
+        cookies_file: Choice::CookiesFile.read(c),
         used_mb: used as f64 / 1_048_576.0,
         song_folders: songs::folders(c).iter().map(|f| shown(f)).collect(),
         uvr: koq_platform::uvr_folder(c.get("uvr", "dir")).map(|p| shown(&p)),
@@ -332,6 +343,28 @@ pub fn pick_folder(title: String, from: Option<String>) -> Option<String> {
         dialog = dialog.set_directory(dir);
     }
     Some(shown(&dialog.pick_folder()?))
+}
+
+/// Navegadores de onde dá para usar a conta do YouTube, com o nome que o yt-dlp usa.
+#[flutter_rust_bridge::frb(sync)]
+pub fn cookie_browsers() -> Vec<String> {
+    koq_prep::tools::BROWSERS.map(String::from).to_vec()
+}
+
+/// Pergunta o arquivo de cookies (`cookies.txt`) numa janela do sistema. `None` = desistiu.
+pub fn pick_cookies_file(title: String, from: Option<String>) -> Option<String> {
+    let mut dialog = rfd::FileDialog::new()
+        .set_title(title)
+        .add_filter("cookies.txt", &["txt"]);
+    if let Some(dir) = from
+        .as_deref()
+        .map(Path::new)
+        .and_then(Path::parent)
+        .filter(|d| d.is_dir())
+    {
+        dialog = dialog.set_directory(dir);
+    }
+    Some(shown(&dialog.pick_file()?))
 }
 
 /// Pergunta um arquivo de áudio numa janela do sistema. `None` = desistiu.
