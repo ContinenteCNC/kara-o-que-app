@@ -1369,7 +1369,7 @@ void main() {
       ('940', '8.940', '10.000'),
     );
     expect((clock(222.9), clock(double.nan)), ('3:42', '0:00'));
-    expect((Avatar.initials('bruno'), Avatar.initials('Tio Zé')), ('BR', 'TZ'));
+    expect((Avatar.initials('lia'), Avatar.initials('Tio Zé')), ('LI', 'TZ'));
   });
 
   testWidgets('com o retorno ligado, o Cantar inteiro recebe o clique', (
