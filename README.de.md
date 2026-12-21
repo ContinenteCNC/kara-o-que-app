@@ -23,7 +23,7 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 - 🏆 **Punkte von 0 bis 10.000**, goldene Noten, Bestenliste pro Song und Verlauf jeder Person.
 - 🌍 **Optionale Online-Rangliste**: Konto anlegen und die Ergebnisse, die du willst, an die Internet-Bestenliste senden. Dort steht nur dein Benutzername. Ohne Konto läuft alles offline. [Datenschutz](PRIVACY.md#english).
 - 🎙️ **Nimm deine Stimme auf** und hör sie später mit dem Instrumental, mit Hall, Equalizer und Kompressor. Export als MP3 oder WAV.
-- 🎚️ **Tonart ändern** (-6 bis +6 Halbtöne), passend zu deiner Stimme.
+- 🎚️ **Tonart** (-6 bis +6 Halbtöne) und **Tempo** (50 % bis 150 %) des Liedes ändern, zusammen oder einzeln, zum Üben oder passend zu deiner Stimme.
 - 🔊 **Gleiche Lautstärke für alle Songs** und **deine Stimme live über die Lautsprecher**.
 - ✂️ **Neue Songs**: trennt Gesang und Instrumental mit [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Alles mit Tastatur oder Maus**, in 10 Sprachen: Portugiesisch, Englisch, Spanisch, Französisch, Deutsch, Italienisch, Niederländisch, Polnisch, Russisch und Ukrainisch.
@@ -92,7 +92,9 @@ Wenn du **Singen** wählst, fragt der erste Bildschirm, wer singt. Jeder **Benut
 
 Nach dem Benutzer kommen das Lied und der Bildschirm **Vor dem Singen**. `Tab` wechselt das Feld, `←` `→` stellen ein:
 
-- **Tonart**: -6 bis +6 Halbtöne, damit das Lied zu deiner Stimme passt (`+` und `−` ändern sie auch). Die Noten wandern mit, und die Punkte zählen gleich. Beim ersten Mal in einer neuen Tonart braucht UVR etwa eine Minute für das Audio; danach bleibt es gespeichert. Das Programm merkt sich die Tonart jedes Benutzers für jedes Lied.
+- **Tonart**: -6 bis +6 Halbtöne, damit das Lied zu deiner Stimme passt (`+` und `−` ändern sie auch). Die Noten wandern mit. Beim ersten Mal in einer neuen Tonart braucht UVR etwa eine Minute für das Audio; danach bleibt es gespeichert. Das Programm merkt sich die Tonart jedes Benutzers für jedes Lied.
+- **Tempo**: 50 % bis 150 % des Originals, in 5er-Schritten (`,` und `.` ändern es auch), ohne die Tonart zu ändern. Tonart und Tempo lassen sich gleichzeitig ändern. Text, Noten und Punkte folgen dem Lied. Wie bei der Tonart dauert das erste Mal etwa eine Minute.
+- In anderer Tonart oder anderem Tempo bleibt die Punktzahl **nur im Verlauf**, außerhalb der lokalen und der Online-Wertung: die Wertung vergleicht alle mit dem Originallied.
 - **Meine Stimme aufnehmen** (`G`): speichert deine Stimme ohne Musik zum späteren Anhören. Es gibt ein Platzlimit (unter **Einstellungen > Aufnahmen**); darüber werden die ältesten Aufnahmen gelöscht, mit Hinweis vorher.
 - **Musik** und **Originalstimme**: die Lautstärke beider zu Beginn. Die leise Originalstimme dient als Führung.
 - **Meine Stimme im Lautsprecher hören**: Live-Mithören deiner Stimme über die Ausgabe des Programms, mit den Effekten aus **Stimme und Effekte**. Schalte es aus, wenn dein Mikrofon schon ein eigenes Mithören hat.

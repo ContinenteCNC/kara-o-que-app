@@ -23,7 +23,7 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 - 🏆 **Score de 0 à 10 000**, notes dorées, classement par chanson et historique de chaque chanteur.
 - 🌍 **Classement en ligne facultatif** : créez un compte et envoyez les scores de votre choix au classement sur internet. Seul votre nom d'utilisateur y apparaît. Sans compte, tout fonctionne hors ligne. [Confidentialité](PRIVACY.md#english).
 - 🎙️ **Enregistrez votre voix** et réécoutez-la avec l'instrumental, avec réverbération, égaliseur et compresseur. Export en MP3 ou WAV.
-- 🎚️ **Changez la tonalité** (de -6 à +6 demi-tons) pour l'adapter à votre voix.
+- 🎚️ **Changez la tonalité** (de -6 à +6 demi-tons) et le **tempo** (de 50 % à 150 %) de la chanson, ensemble ou séparément, pour vous entraîner ou l'adapter à votre voix.
 - 🔊 **Même volume pour toutes les chansons** et **retour de votre voix dans les enceintes**, en direct.
 - ✂️ **Nouvelles chansons** : sépare la voix de l'instrumental avec [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tout au clavier ou à la souris**, en 10 langues : portugais, anglais, espagnol, français, allemand, italien, néerlandais, polonais, russe et ukrainien.
@@ -92,7 +92,9 @@ Quand vous choisissez **Chanter**, le premier écran demande qui chante. Chaque 
 
 Après l’utilisateur viennent la chanson et l’écran **Avant de chanter**. `Tab` passe d’un champ à l’autre et `←` `→` règlent :
 
-- **Tonalité** : de -6 à +6 demi-tons, pour que la chanson tienne dans votre voix (`+` et `−` la changent aussi). Les notes montent ou descendent avec elle, et le score compte pareil. La première fois dans une nouvelle tonalité, UVR met environ une minute à préparer l’audio ; ensuite c’est gardé. Le programme retient la tonalité de chaque utilisateur pour chaque chanson.
+- **Tonalité** : de -6 à +6 demi-tons, pour que la chanson tienne dans votre voix (`+` et `−` la changent aussi). Les notes montent ou descendent avec elle. La première fois dans une nouvelle tonalité, UVR met environ une minute à préparer l’audio ; ensuite c’est gardé. Le programme retient la tonalité de chaque utilisateur pour chaque chanson.
+- **Tempo** : de 50 % à 150 % de l’original, par pas de 5 (`,` et `.` le changent aussi), sans changer la tonalité. Tonalité et tempo peuvent changer en même temps. Paroles, notes et score suivent la chanson. Comme pour la tonalité, la première fois prend environ une minute.
+- Dans une autre tonalité ou un autre tempo, le score reste **seulement dans l’historique**, hors des classements local et en ligne : le classement compare tout le monde sur la chanson originale.
 - **Enregistrer ma voix** (`G`) : garde votre voix, sans la musique, pour l’écouter plus tard. Il y a une limite d’espace (dans **Réglages > Enregistrements**) ; au-delà, les plus anciens enregistrements sont supprimés, et le programme prévient avant.
 - **Musique** et **Voix originale** : le volume de chacune au départ. La voix originale, basse, sert de guide.
 - **Entendre ma voix dans l’enceinte** : retour en direct de votre voix par la sortie du programme, avec les effets de **Voix et effets**. Désactivez-le si votre micro a déjà son propre retour.
