@@ -441,7 +441,8 @@ class TextsNl extends Texts {
   }
 
   @override
-  String get speedHint => 'Langzamer of sneller; de score telt hetzelfde';
+  String get speedHint =>
+      'Langzamer om te oefenen; anders dan het origineel telt de score niet voor het scorebord';
 
   @override
   String get speedSlow =>
@@ -460,6 +461,11 @@ class TextsNl extends Texts {
   @override
   String preparingBoth(String tone, String percent) {
     return 'Nummer wordt voorbereid in toonsoort $tone op $percent% tempo…';
+  }
+
+  @override
+  String speedOffBoard(String percent) {
+    return 'Tempo $percent%: alleen in de geschiedenis, buiten het scorebord';
   }
 
   @override

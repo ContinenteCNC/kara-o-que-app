@@ -4596,13 +4596,11 @@ impl SseDecode for crate::api::stage::Place {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_name = <String>::sse_decode(deserializer);
         let mut var_tone = <i32>::sse_decode(deserializer);
-        let mut var_speed = <u32>::sse_decode(deserializer);
         let mut var_points = <i64>::sse_decode(deserializer);
         let mut var_now = <bool>::sse_decode(deserializer);
         return crate::api::stage::Place {
             name: var_name,
             tone: var_tone,
-            speed: var_speed,
             points: var_points,
             now: var_now,
         };
@@ -5148,13 +5146,11 @@ impl SseDecode for crate::api::scores::TopPlace {
         let mut var_singer = <String>::sse_decode(deserializer);
         let mut var_points = <i64>::sse_decode(deserializer);
         let mut var_tone = <i32>::sse_decode(deserializer);
-        let mut var_speed = <u32>::sse_decode(deserializer);
         let mut var_lastAt = <String>::sse_decode(deserializer);
         return crate::api::scores::TopPlace {
             singer: var_singer,
             points: var_points,
             tone: var_tone,
-            speed: var_speed,
             last_at: var_lastAt,
         };
     }
@@ -5821,7 +5817,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Place {
         [
             self.name.into_into_dart().into_dart(),
             self.tone.into_into_dart().into_dart(),
-            self.speed.into_into_dart().into_dart(),
             self.points.into_into_dart().into_dart(),
             self.now.into_into_dart().into_dart(),
         ]
@@ -6403,7 +6398,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::scores::TopPlace {
             self.singer.into_into_dart().into_dart(),
             self.points.into_into_dart().into_dart(),
             self.tone.into_into_dart().into_dart(),
-            self.speed.into_into_dart().into_dart(),
             self.last_at.into_into_dart().into_dart(),
         ]
         .into_dart()
@@ -7076,7 +7070,6 @@ impl SseEncode for crate::api::stage::Place {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.name, serializer);
         <i32>::sse_encode(self.tone, serializer);
-        <u32>::sse_encode(self.speed, serializer);
         <i64>::sse_encode(self.points, serializer);
         <bool>::sse_encode(self.now, serializer);
     }
@@ -7475,7 +7468,6 @@ impl SseEncode for crate::api::scores::TopPlace {
         <String>::sse_encode(self.singer, serializer);
         <i64>::sse_encode(self.points, serializer);
         <i32>::sse_encode(self.tone, serializer);
-        <u32>::sse_encode(self.speed, serializer);
         <String>::sse_encode(self.last_at, serializer);
     }
 }

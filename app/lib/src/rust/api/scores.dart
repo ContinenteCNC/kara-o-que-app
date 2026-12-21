@@ -113,9 +113,6 @@ class TopPlace {
   final PlatformInt64 points;
   final int tone;
 
-  /// % do andamento original.
-  final int speed;
-
   /// Última vez em que cantou a música valendo.
   final String lastAt;
 
@@ -123,17 +120,12 @@ class TopPlace {
     required this.singer,
     required this.points,
     required this.tone,
-    required this.speed,
     required this.lastAt,
   });
 
   @override
   int get hashCode =>
-      singer.hashCode ^
-      points.hashCode ^
-      tone.hashCode ^
-      speed.hashCode ^
-      lastAt.hashCode;
+      singer.hashCode ^ points.hashCode ^ tone.hashCode ^ lastAt.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -143,6 +135,5 @@ class TopPlace {
           singer == other.singer &&
           points == other.points &&
           tone == other.tone &&
-          speed == other.speed &&
           lastAt == other.lastAt;
 }

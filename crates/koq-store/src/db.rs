@@ -193,6 +193,7 @@ impl Session {
             && self.completed
             && self.ranked
             && self.seeks == 0
+            && self.speed.is_none_or(|s| s == 100)
             && self.coverage.is_some_and(|c| c >= PRACTICE_COVERAGE)
     }
 
@@ -232,14 +233,13 @@ pub struct Record {
     pub user_name: String,
     pub score: i64,
     pub transpose: i64,
-    /// % do andamento original.
-    pub speed: i64,
     /// Última vez em que cantou a música valendo.
     pub last_at: String,
 }
 
-/// O que entra no recorde: completa, no ranking e na conta atual. Tom e andamento valem igual, e aparecem.
-const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL";
+/// O que entra no recorde: completa, no ranking, na conta atual e no andamento original.
+const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL \
+    AND COALESCE(s.speed, 100) = 100";
 /// A música `?1` (hash, pode ser NULL) que está no arquivo `?2`. Com hash, vale toda sessão com o mesmo
 /// hash, de qualquer pasta, e as antigas deste arquivo ainda sem hash.
 const SONG: &str = "((?1 IS NOT NULL AND s.song_hash = ?1) \
@@ -718,7 +718,7 @@ impl Db {
     pub fn top(&self, song: SongRef, n: usize) -> Result<Vec<Record>> {
         let mut q = self.sql.prepare(&format!(
             "SELECT s.user_id, u.name, s.score, s.transpose, \
-             MAX(s.started_at) OVER (PARTITION BY s.user_id), COALESCE(s.speed, 100) \
+             MAX(s.started_at) OVER (PARTITION BY s.user_id) \
              FROM sessions s JOIN users u ON u.id = s.user_id \
              WHERE {SONG} AND {COUNTS} ORDER BY s.score DESC, s.started_at"
         ))?;
@@ -730,7 +730,6 @@ impl Db {
                     user_name: r.get(1)?,
                     score: r.get(2)?,
                     transpose: r.get(3)?,
-                    speed: r.get(5)?,
                     last_at: r.get(4)?,
                 });
             }
@@ -741,8 +740,7 @@ impl Db {
     /// O primeiro lugar de cada música: hash das notas (ou, sem ele, chave de [`song_key`]) e recorde.
     pub fn leaders(&self) -> Result<HashMap<String, Record>> {
         let mut q = self.sql.prepare(&format!(
-            "SELECT COALESCE(s.song_hash, s.song_txt), u.name, s.score, s.transpose, s.started_at, \
-             COALESCE(s.speed, 100) \
+            "SELECT COALESCE(s.song_hash, s.song_txt), u.name, s.score, s.transpose, s.started_at \
              FROM sessions s JOIN users u ON u.id = s.user_id \
              WHERE {COUNTS} ORDER BY s.score DESC, s.started_at"
         ))?;
@@ -753,7 +751,6 @@ impl Db {
                 user_name: r.get(1)?,
                 score: r.get(2)?,
                 transpose: r.get(3)?,
-                speed: r.get(5)?,
                 last_at: r.get(4)?,
             };
             out.entry(r.get(0)?).or_insert(record);
@@ -878,6 +875,12 @@ mod tests {
         add(&b, "2026-12-02T10:00:00", 8000, &|s| s.transpose = -2);
         add(&b, "2026-12-03T10:00:00", 9000, &|s| s.completed = false);
         add(&b, "2026-12-04T10:00:00", 9500, &|s| s.ranked = false);
+        // Mais lento é mais fácil: fica só no histórico, mesmo que tenha chegado marcada como valendo.
+        let slow = add(&a, "2026-12-06T10:00:00", 9800, &|s| s.speed = Some(70));
+        let read = db.history(Some(a.id), None).unwrap();
+        let slow = read.iter().find(|s| s.id == slow).unwrap();
+        assert_eq!(slow.speed, Some(70));
+        assert!(!slow.counts_online());
         let old = add(&a, "2026-11-01T10:00:00", 9900, &|_| {});
         db.sql
             .execute("UPDATE sessions SET calc = 1 WHERE id = ?1", [old])
@@ -898,32 +901,8 @@ mod tests {
         let leaders = db.leaders().unwrap();
         assert_eq!(leaders[&song_key(song.txt).unwrap()].score, 8000);
         let all = db.history(None, Some(song.txt)).unwrap();
-        assert_eq!((all.len(), all[0].score), (6, Some(6000)));
+        assert_eq!((all.len(), all[0].score), (7, Some(9800)));
         assert_eq!(db.history(Some(b.id), None).unwrap().len(), 3);
-    }
-
-    #[test]
-    fn the_tempo_counts_like_the_tone_and_shows() {
-        let db = db();
-        let a = db.add_user("A").unwrap();
-        let song = SongRef {
-            txt: Path::new("C:/Músicas/Teste.txt"),
-            hash: None,
-        };
-        let mut s = session(&a, "C:/Músicas/Teste.txt", "2026-12-06T10:00:00", 9800);
-        s.speed = Some(70);
-        let id = db.add_session(&s).unwrap();
-        let read = db.history(Some(a.id), None).unwrap();
-        let read = read.iter().find(|s| s.id == id).unwrap();
-        assert_eq!(read.speed, Some(70));
-        assert!(read.counts_online());
-        assert_eq!(db.best(a.id, song).unwrap(), Some(9800));
-        assert_eq!(db.top(song, 5).unwrap()[0].speed, 70);
-        // No andamento original fica sem valor, como as sessões de antes.
-        s.speed = Some(100);
-        let id = db.add_session(&s).unwrap();
-        let back = db.history(Some(a.id), None).unwrap();
-        assert_eq!(back.iter().find(|s| s.id == id).unwrap().speed, None);
     }
 
     #[test]

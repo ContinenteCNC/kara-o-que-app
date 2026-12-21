@@ -398,7 +398,7 @@ class Outcome {
   final int? cents;
   final double seconds;
 
-  /// Andamento (% do original). Vale no placar como o tom, e aparece ao lado da nota.
+  /// Andamento (% do original). Diferente de 100: a nota fica fora do placar.
   final int speed;
   final bool recorded;
   final PlatformInt64? previousBest;
@@ -473,9 +473,6 @@ class Place {
 
   /// Semitons.
   final int tone;
-
-  /// % do andamento original.
-  final int speed;
   final PlatformInt64 points;
 
   /// É a nota que acabou de sair.
@@ -484,18 +481,13 @@ class Place {
   const Place({
     required this.name,
     required this.tone,
-    required this.speed,
     required this.points,
     required this.now,
   });
 
   @override
   int get hashCode =>
-      name.hashCode ^
-      tone.hashCode ^
-      speed.hashCode ^
-      points.hashCode ^
-      now.hashCode;
+      name.hashCode ^ tone.hashCode ^ points.hashCode ^ now.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -504,7 +496,6 @@ class Place {
           runtimeType == other.runtimeType &&
           name == other.name &&
           tone == other.tone &&
-          speed == other.speed &&
           points == other.points &&
           now == other.now;
 }

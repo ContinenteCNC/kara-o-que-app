@@ -440,7 +440,8 @@ class TextsFr extends Texts {
   }
 
   @override
-  String get speedHint => 'Plus lent ou plus rapide ; le score compte pareil';
+  String get speedHint =>
+      'Plus lent pour s\'entraîner ; hors de l\'original, le score reste hors classement';
 
   @override
   String get speedSlow =>
@@ -459,6 +460,11 @@ class TextsFr extends Texts {
   @override
   String preparingBoth(String tone, String percent) {
     return 'Préparation de la chanson en tonalité $tone à $percent % du tempo…';
+  }
+
+  @override
+  String speedOffBoard(String percent) {
+    return 'Tempo $percent % : seulement dans l\'historique, hors classement';
   }
 
   @override

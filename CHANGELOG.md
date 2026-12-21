@@ -1,16 +1,5 @@
 # Histórico
 
-## 0.12.1 (2026-12-21)
-
-- Andamento vale como o tom (pedido do dono): a nota com o andamento mudado entra no placar local e no ranking online, e
-  o andamento aparece ao lado da nota ("andamento 80%") no placar, no resultado, no Histórico e na aba Online, como
-  "tom +2". A 0.12.0 deixava essas notas só no histórico.
-- Resumo da sessão: no andamento original continua saindo como versão 1, igual ao de antes; fora dele sai como versão 2,
-  com `speed`. O limite "cantou mais depressa que a música" leva o andamento em conta.
-- Servidor: `supabase/migrations/20261221170000_speed.sql` (coluna `scores.speed`, conferência do resumo 2, `top` e
-  `places` com o andamento). Precisa ser aplicado no SQL Editor; antes disso o servidor recusa as notas com andamento
-  mudado (não entram como se fossem no original).
-
 ## 0.12.0 (2026-12-21)
 
 - **Andamento**: na tela "Antes de cantar", a linha nova "Andamento" (teclas `,` e `.`) deixa a música de 50% a 150%

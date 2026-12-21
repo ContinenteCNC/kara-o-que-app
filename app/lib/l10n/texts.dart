@@ -899,7 +899,7 @@ abstract class Texts {
   /// No description provided for @speedHint.
   ///
   /// In pt, this message translates to:
-  /// **'Mais lento ou mais rápido; a nota vale igual'**
+  /// **'Mais lento para treinar; fora do original a nota fica fora do placar'**
   String get speedHint;
 
   /// No description provided for @speedSlow.
@@ -925,6 +925,12 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Preparando a música no tom {tone} e andamento {percent}%…'**
   String preparingBoth(String tone, String percent);
+
+  /// No description provided for @speedOffBoard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Andamento {percent}%: fica só no histórico, fora do placar'**
+  String speedOffBoard(String percent);
 
   /// No description provided for @filterAll.
   ///

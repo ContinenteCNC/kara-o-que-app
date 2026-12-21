@@ -159,8 +159,6 @@ pub struct Place {
     pub name: String,
     /// Semitons.
     pub tone: i32,
-    /// % do andamento original.
-    pub speed: u32,
     pub points: i64,
     /// É a nota que acabou de sair.
     pub now: bool,
@@ -185,7 +183,7 @@ pub struct Outcome {
     /// Desvio médio nas notas acertadas, em centésimos de semitom.
     pub cents: Option<u32>,
     pub seconds: f64,
-    /// Andamento (% do original). Vale no placar como o tom, e aparece ao lado da nota.
+    /// Andamento (% do original). Diferente de 100: a nota fica fora do placar.
     pub speed: u32,
     pub recorded: bool,
     pub previous_best: Option<i64>,

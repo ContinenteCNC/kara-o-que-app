@@ -61,20 +61,11 @@ class OnlineAccount {
 }
 
 class OnlinePlace {
-  const OnlinePlace(
-    this.username,
-    this.points,
-    this.tone,
-    this.sungAt, {
-    this.speed = 100,
-  });
+  const OnlinePlace(this.username, this.points, this.tone, this.sungAt);
 
   final String username;
   final int points;
   final int tone;
-
-  /// % do andamento original (100 num servidor sem a parte 3 do SQL).
-  final int speed;
   final DateTime sungAt;
 }
 
@@ -435,7 +426,6 @@ class Online {
           (r['points'] as num).toInt(),
           (r['tone'] as num).toInt(),
           DateTime.parse(r['sung_at'] as String).toLocal(),
-          speed: (r['speed'] as num?)?.toInt() ?? 100,
         ),
     ];
   });
@@ -475,7 +465,6 @@ class Online {
                 (r['points'] as num).toInt(),
                 (r['tone'] as num).toInt(),
                 DateTime.parse(r['sung_at'] as String).toLocal(),
-                speed: (r['speed'] as num?)?.toInt() ?? 100,
               ),
             ),
         ];

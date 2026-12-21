@@ -34,6 +34,12 @@ class ResultScreen extends StatelessWidget {
 
   bool get _jumped => outcome.jumps > 0;
 
+  /// Andamento mudado: só vai para o histórico, então não há o que escolher.
+  bool get _offBoard => outcome.speed != 100;
+
+  /// "Salvar no placar" e "Salvar fora do placar".
+  bool get _choose => _jumped && !_offBoard;
+
   bool get _canSend => open.saved && open.upload == UploadStatus.ready;
 
   @override
@@ -45,7 +51,7 @@ class ResultScreen extends StatelessWidget {
       bindings: {
         if (!saved) ...{
           on(LogicalKeyboardKey.keyS): () => onSave(true),
-          if (_jumped) on(LogicalKeyboardKey.keyF): () => onSave(false),
+          if (_choose) on(LogicalKeyboardKey.keyF): () => onSave(false),
           on(LogicalKeyboardKey.keyD): onDiscard,
         },
         if (_canSend) on(LogicalKeyboardKey.keyO): onSendOnline,
@@ -56,7 +62,7 @@ class ResultScreen extends StatelessWidget {
         keys: [
           if (!saved) ...[
             ('S', tr.keySave),
-            if (_jumped) ('F', tr.keySaveOff),
+            if (_choose) ('F', tr.keySaveOff),
             ('D', tr.keyDiscard),
           ],
           if (_canSend) ('O', tr.keySendOnline),
@@ -88,6 +94,13 @@ class ResultScreen extends StatelessWidget {
   (String, Color, IconData) get _badge {
     if (!outcome.completed) {
       return (tr.incompleteSong, Palco.secondary, Icons.flag_outlined);
+    }
+    if (_offBoard) {
+      return (
+        tr.speedOffBoard('${outcome.speed}'),
+        Palco.secondary,
+        Icons.speed_rounded,
+      );
     }
     if (_jumped) {
       return (
@@ -177,14 +190,14 @@ class ResultScreen extends StatelessWidget {
                 )
               else ...[
                 StageButton(
-                  _jumped ? tr.saveOn : tr.save,
+                  _choose ? tr.saveOn : tr.save,
                   letter: 'S',
                   icon: Icons.check_rounded,
                   primary: true,
                   autofocus: true,
                   onPressed: () => onSave(true),
                 ),
-                if (_jumped)
+                if (_choose)
                   StageButton(
                     tr.saveOff,
                     letter: 'F',
@@ -365,10 +378,7 @@ class ResultScreen extends StatelessWidget {
                       PlaceRow(
                         place: i + 1,
                         name: p.name,
-                        detail: [
-                          if (p.tone != 0) tr.toneShort(signed(p.tone)),
-                          if (p.speed != 100) tr.speedShort('${p.speed}'),
-                        ].join(' · '),
+                        detail: p.tone == 0 ? '' : tr.toneShort(signed(p.tone)),
                         value: p.points,
                         highlight: p.now,
                       ),

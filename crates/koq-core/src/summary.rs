@@ -10,11 +10,8 @@ use crate::ultrastar::{Kind, Song, number};
 
 /// Muda se o texto de [`chart`] mudar: os hashes antigos deixam de bater.
 pub const HASH_VERSION: u32 = 1;
-/// Muda se os campos de [`Summary`] mudarem de sentido. A 2 só acrescenta o andamento; um resumo no
-/// andamento original continua saindo como 1, que os servidores antigos também aceitam.
-pub const SUMMARY_VERSION: u32 = 2;
-/// Andamento original (% ), o único que existia no resumo 1.
-pub const NORMAL_SPEED: u32 = 100;
+/// Muda se os campos de [`Summary`] mudarem de sentido.
+pub const SUMMARY_VERSION: u32 = 1;
 
 /// Texto de onde sai o hash, uma linha por nota que pontua:
 ///
@@ -60,8 +57,6 @@ pub struct Summary {
     pub golden_total: u32,
     /// Tom em que cantou, semitons.
     pub tone: i32,
-    /// Andamento em que cantou, % do original. As notas duraram `100 / speed` vezes o que o arquivo diz.
-    pub speed: u32,
     /// Aceita a nota em qualquer oitava.
     pub any_octave: bool,
     /// Semitons; o programa usa [`TOLERANCE`].
@@ -102,7 +97,6 @@ impl Summary {
             golden_hit: golden.hit,
             golden_total: golden.total,
             tone,
-            speed: NORMAL_SPEED,
             any_octave: scorer.any_octave,
             tolerance: scorer.tolerance,
             elapsed_s,
@@ -154,9 +148,8 @@ impl Summary {
             .filter(|(_, r)| r.offset.is_some() || r.hit > 0.0)
             .map(|(n, _)| n)
             .collect();
-        let stretch = f64::from(NORMAL_SPEED) / f64::from(self.speed.max(1));
         if let (Some(a), Some(b)) = (sung.first(), sung.last())
-            && self.elapsed_s + 1.0 < (b.end - a.start) * stretch
+            && self.elapsed_s + 1.0 < b.end - a.start
         {
             return Err(Mismatch::TooFast);
         }
@@ -259,21 +252,5 @@ mod tests {
             s.elapsed_s = 0.5;
         };
         assert_eq!(bad(&fast), Mismatch::TooFast);
-        // A 150% as notas passam mais depressa, mas nunca mais depressa que o andamento.
-        let quick = |s: &mut Summary| {
-            fast(s);
-            s.speed = 150;
-            s.elapsed_s = 0.9;
-        };
-        assert_eq!(bad(&quick), Mismatch::TooFast);
-        let mut ok = good.clone();
-        (ok.speed, ok.elapsed_s) = (150, 0.7);
-        assert_eq!(ok.check(&song), Ok(()));
-        // Mais devagar, o mesmo trecho precisa de mais tempo.
-        let slow = |s: &mut Summary| {
-            s.speed = 50;
-            s.elapsed_s = 0.5;
-        };
-        assert_eq!(bad(&slow), Mismatch::TooFast);
     }
 }

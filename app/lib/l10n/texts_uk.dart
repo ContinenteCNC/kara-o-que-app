@@ -437,7 +437,8 @@ class TextsUk extends Texts {
   }
 
   @override
-  String get speedHint => 'Повільніше або швидше; бали рахуються так само';
+  String get speedHint =>
+      'Повільніше для тренування; не в оригінальному темпі бали не потрапляють до таблиці';
 
   @override
   String get speedSlow =>
@@ -456,6 +457,11 @@ class TextsUk extends Texts {
   @override
   String preparingBoth(String tone, String percent) {
     return 'Готую пісню в тональності $tone і темпі $percent%…';
+  }
+
+  @override
+  String speedOffBoard(String percent) {
+    return 'Темп $percent%: лише в історії, поза таблицею';
   }
 
   @override

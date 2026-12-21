@@ -62,8 +62,6 @@ pub struct TopPlace {
     pub singer: String,
     pub points: i64,
     pub tone: i32,
-    /// % do andamento original.
-    pub speed: u32,
     /// Última vez em que cantou a música valendo.
     pub last_at: String,
 }
@@ -82,7 +80,6 @@ pub fn song_top(txt: String) -> Result<Vec<TopPlace>, AppError> {
         singer: r.user_name,
         points: r.score,
         tone: r.transpose as i32,
-        speed: r.speed as u32,
         last_at: r.last_at,
     });
     Ok(places.collect())

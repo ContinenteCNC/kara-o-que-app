@@ -437,7 +437,8 @@ class TextsEn extends Texts {
   }
 
   @override
-  String get speedHint => 'Slower or faster; the score counts the same';
+  String get speedHint =>
+      'Slower to practice; away from the original the score stays off the scoreboard';
 
   @override
   String get speedSlow =>
@@ -456,6 +457,11 @@ class TextsEn extends Texts {
   @override
   String preparingBoth(String tone, String percent) {
     return 'Preparing the song in key $tone at $percent% tempo…';
+  }
+
+  @override
+  String speedOffBoard(String percent) {
+    return 'Tempo $percent%: kept in the history only, off the scoreboard';
   }
 
   @override

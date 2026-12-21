@@ -412,10 +412,8 @@ class _BeforeScreenState extends State<BeforeScreen> {
                             : (_toneReady || open.speed == 100
                                   ? tr.speedHint
                                   : tr.speedSlow),
-                        hintColor:
-                            view.canChangeTone &&
-                                !_toneReady &&
-                                open.speed != 100
+                        // Fora do original a nota não vale placar: o aviso fica à vista.
+                        hintColor: view.canChangeTone && open.speed != 100
                             ? Palco.amber
                             : null,
                         wrap: false,
