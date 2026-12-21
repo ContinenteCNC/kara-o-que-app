@@ -150,6 +150,23 @@ class _Rust extends Fake implements RustLibApi {
   Future<int?> crateApiOnlineLinkedSinger({required String account}) async => 1;
 
   @override
+  Future<List<String>> crateApiOnlineLocalUsernames() async => ['ana_canta'];
+
+  @override
+  Future<List<String>> crateApiOnlineLinkedAccounts() async => [
+    for (final s in all) ?s.account,
+  ];
+
+  @override
+  Future<List<SavedLogin>> crateApiOnlineSavedLogins() async => const [];
+
+  @override
+  Future<void> crateApiOnlineSaveToken({
+    required String account,
+    String? token,
+  }) async => asked.add('token $account ${token != null}');
+
+  @override
   Future<int> crateApiOnlinePendingCount({required String account}) async => 0;
 
   @override
@@ -447,6 +464,7 @@ SongCard _song(String txt, String title, Situation s, {int? record}) =>
       record: record,
       recordBy: record == null ? null : 'Ana',
       key: 'banda aurora ${title.toLowerCase()} quando a luz',
+      hash: 'h-$txt',
     );
 
 class _Stage extends Fake implements Stage {
@@ -609,7 +627,7 @@ class _Stage extends Fake implements Stage {
   void setVolumes({required double music, required double vocal}) =>
       done.add('volumes $music $vocal');
 
-  /// Como a sessão fica no ranking online ao salvar.
+  /// Como a sessão fica no placar online ao salvar.
   UploadStatus saveUpload = UploadStatus.notEligible;
 
   @override
@@ -659,6 +677,7 @@ void main() {
     SettingsScreen.forgetCategory();
     rust = _Rust();
     RustLib.initMock(api: rust);
+    Online.instance.reader = _Board();
   });
   tearDown(RustLib.dispose);
 
@@ -1010,18 +1029,39 @@ void main() {
     expect(rust.asked, ['ouve 1.json']);
     await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Incompleta'), findsOneWidget);
-    // A sessão da Ana pode ir ao ranking online: O envia (a primeira linha está escolhida).
+    // A sessão da Ana pode ir ao placar online: O envia (a primeira linha está escolhida).
     expect(find.byIcon(Icons.cloud_upload_outlined), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(rust.asked.last, 'envia 1');
     expect(
-      find.text('Na fila do ranking online: vai quando houver internet'),
+      find.text('Na fila do placar online: vai quando houver internet'),
       findsOneWidget,
     );
     await key(tester, LogicalKeyboardKey.tab);
   });
 
-  testWidgets('enviar a nota ao ranking online pelo resultado', (tester) async {
+  testWidgets('aba Online do placar: geral, filtro e top', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    // Recordes: O abre o placar online da música escolhida (Luz de Neon).
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(find.text('2 pessoas'), findsOneWidget);
+    expect(find.text('Luz de Neon'), findsWidgets);
+    expect(find.text('ze_voz'), findsOneWidget);
+    // A conta deste PC fora do top aparece no fim, com a posição.
+    expect(find.text('ana_canta'), findsOneWidget);
+    expect(find.text('31'), findsOneWidget);
+    expect(find.text('1 pessoa'), findsOneWidget);
+    // Filtro: só as músicas da biblioteca.
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    expect(find.text('1 pessoa'), findsNothing);
+    await key(tester, LogicalKeyboardKey.arrowLeft);
+    expect(find.text('1 pessoa'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.tab);
+    expect(find.text('Recordes'), findsWidgets);
+  });
+
+  testWidgets('enviar a nota ao placar online pelo resultado', (tester) async {
     rust.stage.saveUpload = UploadStatus.ready;
     await sing(tester);
     rust.stage
@@ -1030,29 +1070,31 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Enviar ao ranking online'), findsNothing);
+    expect(find.text('Enviar ao placar online'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyS);
-    expect(find.text('Enviar ao ranking online'), findsOneWidget);
+    expect(find.text('Enviar ao placar online'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(rust.asked.last, 'envia 7');
-    expect(find.text('Enviar ao ranking online'), findsNothing);
+    expect(find.text('Enviar ao placar online'), findsNothing);
     expect(
-      find.text('Na fila do ranking online: vai quando houver internet'),
+      find.text('Na fila do placar online: vai quando houver internet'),
       findsOneWidget,
     );
   });
 
-  testWidgets('ranking online sem conta: tudo opcional', (tester) async {
+  testWidgets('placar online sem conta: tudo opcional', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit5);
-    // Antes de Cantores, a última categoria.
+    // Antes de Usuários, a última categoria: o que vale para todos; entrar fica na tela de usuários.
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
-    expect(find.text('Ranking online'), findsWidgets);
-    expect(find.text('Já tenho uma conta'), findsOneWidget);
-    expect(find.text('Criar conta'), findsWidgets);
-    await key(tester, LogicalKeyboardKey.arrowRight);
-    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Placar online'), findsWidgets);
+    expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
+    expect(find.text('Sair'), findsNothing);
+    await go(tester, LogicalKeyboardKey.digit1);
+    expect(find.text('Entrar com uma conta'), findsOneWidget);
+    expect(find.text('Criar conta'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyE);
     expect(find.text('Senha'), findsOneWidget);
     bool hidden() => tester
         .widget<TextField>(find.widgetWithText(TextField, 'Senha'))
@@ -1068,13 +1110,29 @@ void main() {
   });
 
   testWidgets('com conta: enviar sozinho começa desligado', (tester) async {
-    Online.instance.account.value = const OnlineAccount('u-1', 'bia', 'b@x.y');
-    addTearDown(() => Online.instance.account.value = null);
+    rust.all = [
+      ...rust.all,
+      const Singer(
+        id: 5,
+        name: 'bia',
+        sessions: 1,
+        online: 'bia',
+        account: 'u-1',
+      ),
+    ];
+    Online.instance.accounts.value = const [
+      OnlineAccount('u-1', 'bia', 'b@x.y'),
+    ];
+    addTearDown(() => Online.instance.accounts.value = const []);
     await start(tester);
+    // O usuário com conta tem a nuvem no cartão.
+    expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
     await go(tester, LogicalKeyboardKey.digit5);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
-    expect(find.text('Conta: bia'), findsOneWidget);
+    expect(find.text('bia'), findsOneWidget);
+    expect(find.textContaining('b@x.y'), findsOneWidget);
+    expect(find.text('Sair'), findsOneWidget);
     expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
     await tester.tap(find.byType(Switch));
@@ -1151,7 +1209,7 @@ void main() {
     expect(rust.asked, ['tela cheia true', 'fullScreen true']);
   });
 
-  testWidgets('cadastrar um cantor já o escolhe', (tester) async {
+  testWidgets('cadastrar um usuário já o escolhe', (tester) async {
     rust.all = [];
     await start(tester);
     expect(find.text('Trazer meus dados'), findsNothing);
@@ -1160,7 +1218,7 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     await key(tester, LogicalKeyboardKey.enter);
-    expect(find.text('Cantor da vez'), findsOneWidget);
+    expect(find.text('Usuário da vez'), findsOneWidget);
     expect(find.text('Lu'), findsOneWidget);
   });
 
@@ -1259,4 +1317,25 @@ void main() {
     rust.stage.voice = null;
     await key(tester, LogicalKeyboardKey.escape);
   });
+}
+
+/// O placar online sem servidor.
+class _Board implements OnlineReader {
+  @override
+  Future<List<OnlineSong>> board() async => const [
+    OnlineSong('h-a', 'Banda Aurora', 'Luz de Neon', 2, 'ze_voz', 9120),
+    OnlineSong('h-x', 'Outra Banda', 'Fora da Biblioteca', 1, 'lia', 7000),
+  ];
+
+  @override
+  Future<List<OnlinePlace>> top(String songHash) async => [
+    OnlinePlace('ze_voz', 9120, 0, DateTime(2026, 12, 20, 20, 30)),
+  ];
+
+  @override
+  Future<List<OnlineRank>> places(String songHash, List<String> names) async =>
+      [
+        for (final n in names)
+          OnlineRank(31, OnlinePlace(n, 5012, 0, DateTime(2026, 12, 20))),
+      ];
 }

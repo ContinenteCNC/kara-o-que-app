@@ -25,7 +25,7 @@ class TextsEn extends Texts {
   String get sectionSettings => 'Settings';
 
   @override
-  String get currentSinger => 'Current singer';
+  String get currentSinger => 'Current user';
 
   @override
   String removedOld(String count) {
@@ -42,7 +42,7 @@ class TextsEn extends Texts {
   String get keyChoose => 'choose';
 
   @override
-  String get keySinger => 'singer';
+  String get keySinger => 'user';
 
   @override
   String get keyListen => 'listen';
@@ -150,13 +150,13 @@ class TextsEn extends Texts {
   String get keyStop => 'stop';
 
   @override
-  String get keyChooseSinger => 'choose singer';
+  String get keyChooseSinger => 'choose user';
 
   @override
   String get keyContinue => 'continue';
 
   @override
-  String get keyNewSinger => 'new singer';
+  String get keyNewSinger => 'new user';
 
   @override
   String get keySections => 'sections';
@@ -213,7 +213,7 @@ class TextsEn extends Texts {
   String get everyone => 'Everyone';
 
   @override
-  String get noSinger => 'No singer';
+  String get noSinger => 'No user';
 
   @override
   String toneShort(String tone) {
@@ -289,7 +289,7 @@ class TextsEn extends Texts {
   String get errName => 'The name is missing';
 
   @override
-  String get errNameDo => 'Type a name for the singer.';
+  String get errNameDo => 'Type a name for the user.';
 
   @override
   String get errNewer => 'Your data comes from a newer version';
@@ -349,7 +349,7 @@ class TextsEn extends Texts {
       'Hold the headphone against the microphone, turn the volume up and try again.';
 
   @override
-  String get singer => 'Singer';
+  String get singer => 'User';
 
   @override
   String get yourRecord => 'Your record';
@@ -683,7 +683,7 @@ class TextsEn extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Choose a singer. Scores and recordings are kept per singer.';
+      'Choose a user. Scores and recordings are kept per user. With an account, their scores can also go to the online ranking.';
 
   @override
   String toSing(String title, String artist) {
@@ -711,7 +711,7 @@ class TextsEn extends Texts {
   }
 
   @override
-  String get newSinger => 'New singer';
+  String get newSinger => 'New user';
 
   @override
   String get name => 'Name';
@@ -788,7 +788,7 @@ class TextsEn extends Texts {
   String get songGain => 'Volume for this song only';
 
   @override
-  String get songGainHint => 'Added to the general volume, for this singer';
+  String get songGainHint => 'Added to the general volume, for this user';
 
   @override
   String get reverb => 'Reverb';
@@ -918,10 +918,10 @@ class TextsEn extends Texts {
   String get catLook => 'Look and language';
 
   @override
-  String get catSingers => 'Singers';
+  String get catSingers => 'Users';
 
   @override
-  String get noSingers => 'No singers yet';
+  String get noSingers => 'No users yet';
 
   @override
   String get microphone => 'Microphone';
@@ -1547,7 +1547,7 @@ class TextsEn extends Texts {
 
   @override
   String get onlineIntro =>
-      'Optional. With an account, you can send the scores of one singer on this computer to the online ranking: picking each one (on the result screen or in History) or all of them automatically. Only the username is shown there, never the email. Without an account, nothing changes.';
+      'Optional. Each user can sign in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the online ranking when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email.';
 
   @override
   String get onlineSignIn => 'Sign in';
@@ -1680,7 +1680,7 @@ class TextsEn extends Texts {
 
   @override
   String get uploadNoAccount =>
-      'To send it to the online ranking, sign in under Settings > Online ranking and link this singer';
+      'To send it to the online ranking, this user needs to sign in to an account (\"Who is singing?\" screen, key E)';
 
   @override
   String get uploadNotEligible =>
@@ -1695,4 +1695,98 @@ class TextsEn extends Texts {
   @override
   String get uploadNoSummary =>
       'This session is from before version 0.11 and lacks the note-by-note summary the online ranking checks: it cannot be sent';
+
+  @override
+  String get tabOnline => 'Online';
+
+  @override
+  String get keyOnline => 'online';
+
+  @override
+  String get keyFilter => 'filter';
+
+  @override
+  String get boardAll => 'All';
+
+  @override
+  String get boardMine => 'Only mine';
+
+  @override
+  String get boardEmpty => 'No scores in the online ranking yet';
+
+  @override
+  String get boardEmptyDetail =>
+      'Sing a whole song and send the score to see it here.';
+
+  @override
+  String get boardMineEmpty => 'None of your songs is in the online ranking';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'see in the online ranking';
+
+  @override
+  String get boardNoSong =>
+      'Nobody has sent a score for this song to the online ranking yet';
+
+  @override
+  String get boardLoading => 'Loading the online ranking…';
+
+  @override
+  String get errNameTaken => 'That name is already taken';
+
+  @override
+  String get errNameTakenDo =>
+      'Another user on this PC already has that name. Rename them first (right-click > Rename).';
+
+  @override
+  String linkAsk(String user, String account) {
+    return 'Link $user to the account $account?';
+  }
+
+  @override
+  String linkAskDetail(String user, String account) {
+    return 'The scores of $user on this PC become part of the account $account, and the name becomes $account. No history is lost.';
+  }
+
+  @override
+  String get link => 'Link';
+
+  @override
+  String get userSignIn => 'Sign in to an account';
+
+  @override
+  String get userSignInAgain => 'Sign in to the account again';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get keySignIn => 'sign in';
+
+  @override
+  String get keySignUp => 'create account';
+
+  @override
+  String get keyUserMenu => 'user options';
+
+  @override
+  String get signInWithAccount => 'Sign in with an account';
+
+  @override
+  String get userOnline => 'Connected to the online ranking';
+
+  @override
+  String get onlineNoLogin =>
+      'Not signed in on this PC: scores wait in the queue';
 }

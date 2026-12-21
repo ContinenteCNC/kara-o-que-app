@@ -277,7 +277,9 @@ impl Db {
         if !sql.column_exists(None, "sessions", "upload")? {
             sql.execute_batch(&format!("BEGIN; {ONLINE} COMMIT;"))?;
         }
-        Ok(Self { sql })
+        let db = Self { sql };
+        db.unify_names()?;
+        Ok(db)
     }
 
     // ---------------------------------------------------------------- cantores
@@ -319,6 +321,81 @@ impl Db {
         self.find_user(&name)?.ok_or(StoreError::NotFound)
     }
 
+    /// Troca o nome. Nome de outro usuário ativo: [`StoreError::NameTaken`]; de um apagado, ele cede
+    /// o nome (ganha um número).
+    pub fn rename_user(&self, id: i64, name: &str) -> Result<User> {
+        let name = clean_name(name);
+        if name.is_empty() {
+            return Err(StoreError::EmptyName);
+        }
+        let tx = self.sql.unchecked_transaction()?;
+        self.free_name(id, &name)?;
+        let n = tx.execute(
+            "UPDATE users SET name = ?2 WHERE id = ?1",
+            params![id, name],
+        )?;
+        if n == 0 {
+            return Err(StoreError::NotFound);
+        }
+        tx.commit()?;
+        self.find_user(&name)?.ok_or(StoreError::NotFound)
+    }
+
+    /// Deixa `name` livre para `id`: um usuário apagado com esse nome ganha um número; um ativo
+    /// impede ([`StoreError::NameTaken`]).
+    fn free_name(&self, id: i64, name: &str) -> Result<()> {
+        let other: Option<(i64, bool)> = self
+            .sql
+            .query_row(
+                "SELECT id, active FROM users WHERE name = ?1 COLLATE NOCASE AND id <> ?2",
+                params![name, id],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .optional()?;
+        let Some((other, active)) = other else {
+            return Ok(());
+        };
+        if active {
+            return Err(StoreError::NameTaken);
+        }
+        self.give_way(other, name)
+    }
+
+    /// `id` deixa o nome `name` e passa a `name (2)`, `name (3)`... o primeiro livre.
+    fn give_way(&self, id: i64, name: &str) -> Result<()> {
+        for n in 2.. {
+            let spare = format!("{name} ({n})");
+            if self.find_user(&spare)?.is_none() {
+                self.sql.execute(
+                    "UPDATE users SET name = ?2 WHERE id = ?1",
+                    params![id, spare],
+                )?;
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    /// Usuário com conta tem um nome só: o de usuário do placar online (desde a 0.11.6). Quem ainda
+    /// tem o nome antigo e não briga com outro ativo passa a usar o da conta.
+    fn unify_names(&self) -> Result<()> {
+        let mut q = self.sql.prepare(
+            "SELECT id, account_name FROM users
+             WHERE account IS NOT NULL AND account_name IS NOT NULL AND name <> account_name",
+        )?;
+        let pending = q
+            .query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        drop(q);
+        for (id, name) in pending {
+            match self.rename_user(id, &name) {
+                Ok(_) | Err(StoreError::NameTaken) => {}
+                Err(e) => return Err(e),
+            }
+        }
+        Ok(())
+    }
+
     /// Tira o cantor da lista. Sessões, notas e gravações ficam.
     pub fn deactivate_user(&self, id: i64) -> Result<()> {
         self.sql
@@ -331,10 +408,24 @@ impl Db {
 
     // ---------------------------------------------------------------- ranking online
 
-    /// Liga o cantor a uma conta (`None` desliga). Uma conta fica ligada a um só cantor: quem a tinha a perde.
+    /// Liga o usuário a uma conta (`None` desliga). Uma conta fica ligada a um só usuário: quem a tinha a
+    /// perde. Ao ligar, o nome passa a ser o de usuário da conta; se outro usuário ativo já o usa,
+    /// [`StoreError::NameTaken`] e nada muda.
     pub fn link_account(&self, user: i64, account: Option<&Account>) -> Result<()> {
         let tx = self.sql.unchecked_transaction()?;
         if let Some(a) = account {
+            // Quem tinha a conta e o nome dela cede o nome: a conta muda de usuário.
+            if let Some(h) = self.user_of_account(&a.id)?
+                && h.id != user
+                && h.name.eq_ignore_ascii_case(&clean_name(&a.username))
+            {
+                self.give_way(h.id, &h.name)?;
+            }
+            self.free_name(user, &a.username)?;
+            tx.execute(
+                "UPDATE users SET name = ?2 WHERE id = ?1",
+                params![user, clean_name(&a.username)],
+            )?;
             tx.execute(
                 "UPDATE users SET account = NULL, account_name = NULL WHERE account = ?1",
                 [&a.id],
@@ -414,6 +505,33 @@ impl Db {
         let mut q = self
             .sql
             .prepare("SELECT id FROM users WHERE account IS NOT NULL")?;
+        let rows = q.query_map([], |r| r.get(0))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// As contas ligadas, por usuário.
+    pub fn accounts(&self) -> Result<std::collections::HashMap<i64, Account>> {
+        let mut q = self
+            .sql
+            .prepare("SELECT id, account, account_name FROM users WHERE account IS NOT NULL")?;
+        let rows = q.query_map([], |r| {
+            Ok((
+                r.get::<_, i64>(0)?,
+                Account {
+                    id: r.get(1)?,
+                    username: r.get::<_, Option<String>>(2)?.unwrap_or_default(),
+                },
+            ))
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Nomes de usuário das contas ligadas a algum cantor deste PC, para destacar no placar online.
+    pub fn account_names(&self) -> Result<Vec<String>> {
+        let mut q = self.sql.prepare(
+            "SELECT account_name FROM users WHERE account IS NOT NULL AND account_name IS NOT NULL
+             ORDER BY account_name",
+        )?;
         let rows = q.query_map([], |r| r.get(0))?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
@@ -821,6 +939,9 @@ mod tests {
         };
         db.link_account(a.id, Some(&bia)).unwrap();
         assert_eq!(db.account(Some(a.id)).unwrap(), Some(bia.clone()));
+        // Um nome só: o usuário passa a se chamar como a conta.
+        assert_eq!(db.find_user("Bia").unwrap().unwrap().id, a.id);
+        assert_eq!(db.accounts().unwrap()[&a.id], bia);
         assert_eq!(db.account(None).unwrap(), None);
         let mut s = session(&a, "x/T.txt", "2026-12-01T10:00:00", 5000);
         s.upload = Some(Upload::Pending);
@@ -842,6 +963,10 @@ mod tests {
         db.link_account(b.id, Some(&bia)).unwrap();
         assert_eq!(db.account(Some(a.id)).unwrap(), None);
         assert_eq!(db.user_of_account("u-1").unwrap().unwrap().id, b.id);
+        assert_eq!(
+            db.account_names().unwrap(),
+            std::slice::from_ref(&bia.username)
+        );
         assert!(ids(&db).is_empty());
         assert_eq!(db.linked_users().unwrap(), [b.id]);
         assert_eq!(
@@ -856,6 +981,61 @@ mod tests {
             db.link_account(99, None),
             Err(StoreError::NotFound)
         ));
+    }
+
+    #[test]
+    fn one_name_per_user_with_an_account() {
+        let db = db();
+        let (a, b) = (db.add_user("Ana").unwrap(), db.add_user("Bia").unwrap());
+        let bia = Account {
+            id: "u-1".into(),
+            username: "bia".into(),
+        };
+        // Outro usuário ativo já se chama "Bia": nada muda até ele trocar de nome.
+        assert!(matches!(
+            db.link_account(a.id, Some(&bia)),
+            Err(StoreError::NameTaken)
+        ));
+        assert_eq!(db.account(Some(a.id)).unwrap(), None);
+        db.rename_user(b.id, "Beatriz").unwrap();
+        db.link_account(a.id, Some(&bia)).unwrap();
+        assert_eq!(db.find_user("bia").unwrap().unwrap().id, a.id);
+        // Um apagado cede o nome.
+        let c = db.add_user("Caio").unwrap();
+        db.deactivate_user(c.id).unwrap();
+        let caio = Account {
+            id: "u-2".into(),
+            username: "caio".into(),
+        };
+        db.link_account(b.id, Some(&caio)).unwrap();
+        assert_eq!(db.find_user("caio").unwrap().unwrap().id, b.id);
+        assert!(db.find_user("Caio (2)").unwrap().is_some());
+        assert!(matches!(
+            db.rename_user(b.id, "bia"),
+            Err(StoreError::NameTaken)
+        ));
+    }
+
+    #[test]
+    fn opening_gives_linked_users_the_account_name() {
+        let path = std::env::temp_dir().join(format!("koq-unify-{}.db", std::process::id()));
+        let _ = std::fs::remove_file(&path);
+        {
+            let db = Db::open(&path).unwrap();
+            let u = db.add_user("Bruno").unwrap();
+            db.add_user("Bruno 2").unwrap();
+            db.sql
+                .execute(
+                    "UPDATE users SET account = 'u-9', account_name = 'continentecnc' WHERE id = ?1",
+                    [u.id],
+                )
+                .unwrap();
+        }
+        let db = Db::open(&path).unwrap();
+        let names: Vec<String> = db.users().unwrap().into_iter().map(|u| u.name).collect();
+        assert_eq!(names, ["Bruno 2", "continentecnc"]);
+        drop(db);
+        std::fs::remove_file(&path).unwrap();
     }
 
     #[test]

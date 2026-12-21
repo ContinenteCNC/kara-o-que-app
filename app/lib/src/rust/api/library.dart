@@ -14,6 +14,10 @@ Future<Singers> singers() => RustLib.instance.api.crateApiLibrarySingers();
 Future<PlatformInt64> addSinger({required String name}) =>
     RustLib.instance.api.crateApiLibraryAddSinger(name: name);
 
+/// Troca o nome de um usuário. Nome de outro usuário: [`super::Problem::NameTaken`].
+Future<void> renameSinger({required PlatformInt64 id, required String name}) =>
+    RustLib.instance.api.crateApiLibraryRenameSinger(id: id, name: name);
+
 Future<Library> listSongs() => RustLib.instance.api.crateApiLibraryListSongs();
 
 /// Sem acentos nem maiúsculas.
@@ -44,16 +48,29 @@ class Singer {
   final int sessions;
   final PlatformInt64? best;
 
+  /// Nome de usuário da conta do placar online; `None` = usuário local.
+  final String? online;
+
+  /// Id da conta no servidor.
+  final String? account;
+
   const Singer({
     required this.id,
     required this.name,
     required this.sessions,
     this.best,
+    this.online,
+    this.account,
   });
 
   @override
   int get hashCode =>
-      id.hashCode ^ name.hashCode ^ sessions.hashCode ^ best.hashCode;
+      id.hashCode ^
+      name.hashCode ^
+      sessions.hashCode ^
+      best.hashCode ^
+      online.hashCode ^
+      account.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -63,7 +80,9 @@ class Singer {
           id == other.id &&
           name == other.name &&
           sessions == other.sessions &&
-          best == other.best;
+          best == other.best &&
+          online == other.online &&
+          account == other.account;
 }
 
 class Singers {
@@ -109,6 +128,9 @@ class SongCard {
   /// Artista, título e letra como [`fold`] os deixa, para a busca.
   final String key;
 
+  /// Hash das notas: o mesmo código da música no placar online.
+  final String? hash;
+
   const SongCard({
     required this.txt,
     required this.artist,
@@ -120,6 +142,7 @@ class SongCard {
     this.record,
     this.recordBy,
     required this.key,
+    this.hash,
   });
 
   @override
@@ -133,7 +156,8 @@ class SongCard {
       sung.hashCode ^
       record.hashCode ^
       recordBy.hashCode ^
-      key.hashCode;
+      key.hashCode ^
+      hash.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -149,5 +173,6 @@ class SongCard {
           sung == other.sung &&
           record == other.record &&
           recordBy == other.recordBy &&
-          key == other.key;
+          key == other.key &&
+          hash == other.hash;
 }

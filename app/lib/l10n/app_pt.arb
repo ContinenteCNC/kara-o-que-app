@@ -5,7 +5,7 @@
   "sectionRecordings": "Gravações",
   "sectionScores": "Placar",
   "sectionSettings": "Configurações",
-  "currentSinger": "Cantor da vez",
+  "currentSinger": "Usuário da vez",
   "removedOld": "Para caber no limite, apaguei as gravações mais antigas: {count}.",
   "@removedOld": {
     "placeholders": {
@@ -17,7 +17,7 @@
   "sessionSaved": "Sessão salva.",
   "space": "Espaço",
   "keyChoose": "escolher",
-  "keySinger": "cantor",
+  "keySinger": "usuário",
   "keyListen": "ouvir",
   "keyListenRecording": "ouvir a gravação",
   "keyDelete": "apagar",
@@ -53,9 +53,9 @@
   "keySaveAndBack": "salvar e voltar",
   "keyLouder": "aumenta o volume",
   "keyStop": "parar",
-  "keyChooseSinger": "escolher cantor",
+  "keyChooseSinger": "escolher usuário",
   "keyContinue": "continuar",
-  "keyNewSinger": "novo cantor",
+  "keyNewSinger": "novo usuário",
   "keySections": "seções",
   "music": "Música",
   "originalVoice": "Voz original",
@@ -74,7 +74,7 @@
   "start": "Começar",
   "repeat": "Repetir",
   "everyone": "Todos",
-  "noSinger": "Sem cantor",
+  "noSinger": "Sem usuário",
   "toneShort": "tom {tone}",
   "@toneShort": {
     "placeholders": {
@@ -124,7 +124,7 @@
     }
   },
   "errName": "Falta o nome",
-  "errNameDo": "Digite um nome para o cantor.",
+  "errNameDo": "Digite um nome para o usuário.",
   "errNewer": "Seus dados são de uma versão mais nova",
   "errNewerDo": "Atualize o Kara-o-que? para abrir.",
   "errStorage": "Não consegui guardar ou ler os dados",
@@ -162,7 +162,7 @@
   },
   "errNotHeard": "O microfone não ouviu os sons",
   "errNotHeardDo": "Encoste o fone no microfone, aumente o volume e tente de novo.",
-  "singer": "Cantor",
+  "singer": "Usuário",
   "yourRecord": "Seu recorde",
   "goldenNotes": "Notas douradas",
   "openingSong": "Abrindo a música…",
@@ -366,7 +366,7 @@
   "saveAndLeave": "Salvar e sair",
   "restart": "Recomeçar",
   "whoSings": "Quem vai cantar?",
-  "whoSingsHint": "Escolha um cantor. Notas e gravações ficam guardadas por cantor.",
+  "whoSingsHint": "Escolha um usuário. Notas e gravações ficam guardadas por usuário. Com uma conta, as notas dele também podem ir ao placar online.",
   "toSing": "Para cantar {title}, de {artist}.",
   "@toSing": {
     "placeholders": {
@@ -398,7 +398,7 @@
       }
     }
   },
-  "newSinger": "Novo cantor",
+  "newSinger": "Novo usuário",
   "name": "Nome",
   "register": "Cadastrar",
   "noRecordings": "Nenhuma gravação ainda",
@@ -451,7 +451,7 @@
   "voiceGain": "Volume da voz gravada",
   "voiceGainHint": "Para todas as gravações",
   "songGain": "Volume só nesta música",
-  "songGainHint": "Soma com o volume geral, para este cantor",
+  "songGainHint": "Soma com o volume geral, para este usuário",
   "reverb": "Reverberação",
   "reverbHint": "Eco de um ambiente",
   "room": "Ambiente",
@@ -494,8 +494,8 @@
   "catRecordings": "Gravações",
   "catSongs": "Músicas e separação",
   "catLook": "Aparência e idioma",
-  "catSingers": "Cantores",
-  "noSingers": "Nenhum cantor ainda",
+  "catSingers": "Usuários",
+  "noSingers": "Nenhum usuário ainda",
   "microphone": "Microfone",
   "output": "Saída de som",
   "systemDefault": "Padrão do Windows",
@@ -912,8 +912,8 @@
       }
     }
   },
-  "catOnline": "Ranking online",
-  "onlineIntro": "Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o ranking da internet: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.",
+  "catOnline": "Placar online",
+  "onlineIntro": "Opcional. Cada usuário pode entrar na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email.",
   "onlineSignIn": "Entrar",
   "onlineSignInHint": "Já tenho uma conta",
   "onlineSignUp": "Criar conta",
@@ -921,20 +921,20 @@
   "onlineAccount": "Conta: {name}",
   "onlineSignOut": "Sair",
   "onlineSinger": "Cantor desta conta",
-  "onlineSingerHint": "As notas dele que valem recorde podem ir para o ranking online",
+  "onlineSingerHint": "As notas dele que valem recorde podem ir para o placar online",
   "onlineNobody": "Nenhum",
   "onlineQueue": "Fila de envio",
   "onlineQueueHint": "{n, plural, =0{Nada esperando} =1{1 nota esperando envio} other{{n} notas esperando envio}}",
   "onlineSend": "Enviar agora",
   "onlineEmail": "Email",
-  "onlineEmailHint": "Só para entrar e recuperar a senha; nunca aparece no ranking",
+  "onlineEmailHint": "Só para entrar e recuperar a senha; nunca aparece no placar",
   "onlinePassword": "Senha",
   "onlinePasswordHint": "Pelo menos 8 caracteres",
   "onlineUsername": "Nome de usuário",
-  "onlineUsernameRule": "De 3 a 20 letras sem acento, números, _ . ou -; aparece no ranking",
+  "onlineUsernameRule": "De 3 a 20 letras sem acento, números, _ . ou -; aparece no placar",
   "onlineCheckEmail": "Conta criada. Abra o email de confirmação que chegou e depois entre aqui.",
   "onlineSignedIn": "Você entrou como {name}.",
-  "onlineOffline": "Sem conexão com o ranking. Tente mais tarde.",
+  "onlineOffline": "Sem conexão com o placar. Tente mais tarde.",
   "onlineWrongLogin": "Email ou senha errados.",
   "onlineEmailNotConfirmed": "Falta confirmar o email: abra a mensagem que chegou.",
   "onlineUsernameTaken": "Esse nome de usuário já existe.",
@@ -942,7 +942,7 @@
   "onlineEmailTaken": "Já existe uma conta com esse email.",
   "onlineBadEmail": "Esse email não parece válido.",
   "onlineTooMany": "Tentativas demais. Espere alguns minutos.",
-  "onlineOther": "O ranking não aceitou agora. Tente mais tarde.",
+  "onlineOther": "O placar não aceitou agora. Tente mais tarde.",
   "@onlineAccount": {
     "placeholders": {
       "name": {
@@ -966,14 +966,67 @@
   },
   "onlineAutoSend": "Enviar todas as notas sozinho",
   "onlineAutoSendHint": "Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.",
-  "onlineSendThis": "Enviar ao ranking online",
-  "keySendOnline": "enviar ao ranking online",
-  "uploadPending": "Na fila do ranking online: vai quando houver internet",
-  "uploadSent": "Enviada ao ranking online",
-  "uploadRefused": "O ranking online não aceitou esta nota",
-  "uploadNoAccount": "Para mandar ao ranking online, entre numa conta em Configurações > Ranking online e ligue este cantor",
-  "uploadNotEligible": "Só vão ao ranking online notas completas, sem pulos e que não são treino",
+  "onlineSendThis": "Enviar ao placar online",
+  "keySendOnline": "enviar ao placar online",
+  "uploadPending": "Na fila do placar online: vai quando houver internet",
+  "uploadSent": "Enviada ao placar online",
+  "uploadRefused": "O placar online não aceitou esta nota",
+  "uploadNoAccount": "Para mandar ao placar online, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)",
+  "uploadNotEligible": "Só vão ao placar online notas completas, sem pulos e que não são treino",
   "showPassword": "Mostrar a senha",
   "hidePassword": "Esconder a senha",
-  "uploadNoSummary": "Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o ranking online confere: não dá para enviá-la"
+  "uploadNoSummary": "Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la",
+  "tabOnline": "Online",
+  "keyOnline": "online",
+  "keyFilter": "filtro",
+  "boardAll": "Todas",
+  "boardMine": "Só as que tenho",
+  "boardEmpty": "Ainda não há notas no placar online",
+  "boardEmptyDetail": "Cante uma música inteira e envie a nota para ela aparecer aqui.",
+  "boardMineEmpty": "Nenhuma das suas músicas está no placar online",
+  "boardSingers": "{n, plural, =1{1 pessoa} other{{n} pessoas}}",
+  "keyOnlineSong": "ver no placar online",
+  "boardNoSong": "Ninguém enviou nota desta música ao placar online ainda",
+  "@boardSingers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boardLoading": "Buscando o placar online…",
+  "errNameTaken": "Esse nome já está em uso",
+  "errNameTakenDo": "Outro usuário deste PC já se chama assim. Troque o nome dele antes (clique direito > Renomear).",
+  "linkAsk": "Ligar {user} à conta {account}?",
+  "linkAskDetail": "As notas de {user} neste PC passam a ser da conta {account}, e o nome vira {account}. Nada do histórico se perde.",
+  "link": "Ligar",
+  "userSignIn": "Entrar numa conta",
+  "userSignInAgain": "Entrar de novo na conta",
+  "rename": "Renomear",
+  "keySignIn": "entrar com conta",
+  "keySignUp": "criar conta",
+  "keyUserMenu": "opções do usuário",
+  "signInWithAccount": "Entrar com uma conta",
+  "userOnline": "Conectado ao placar online",
+  "onlineNoLogin": "Sem login neste PC: as notas esperam na fila",
+  "@linkAsk": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "@linkAskDetail": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -19,9 +19,9 @@ koq-prep.workspace = true
 koq-platform.workspace = true
 flutter_rust_bridge = "=2.13.0"
 rfd = "0.18.0"
+serde_json = "1.0.157"
 
 [lib]
 crate-type = ["cdylib", "staticlib", "rlib"]
 
 [dev-dependencies]
-serde_json = "1.0.157"

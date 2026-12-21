@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../online.dart';
@@ -25,103 +27,116 @@ String onlineProblemText(Object e) {
   };
 }
 
-/// As linhas de Configurações > Ranking online.
+/// Entra numa conta e liga ao usuário: [to] (menu do usuário) ou, sem ele, o usuário que já tem essa
+/// conta ou o mesmo nome, ou um novo. Pergunta antes de ligar uma conta a um usuário que já existe.
+/// Devolve o usuário ligado, ou `null` se não deu ou a pessoa desistiu.
+Future<int?> signInAndLink(
+  BuildContext context, {
+  Singer? to,
+  required List<Singer> users,
+  bool create = false,
+}) async {
+  final a = await showDialog<OnlineAccount>(
+    context: context,
+    builder: (_) => create ? const _SignUp() : const _SignIn(),
+  );
+  if (a == null || !context.mounted) return null;
+  return linkTo(context, a, to: to, users: users);
+}
+
+/// Liga a conta [a] (com login) a um usuário; ver [signInAndLink].
+Future<int?> linkTo(
+  BuildContext context,
+  OnlineAccount a, {
+  Singer? to,
+  required List<Singer> users,
+}) async {
+  final online = Online.instance;
+  final holder = await linkedSinger(account: a.id);
+  if (holder != null && (to == null || to.id == holder)) {
+    await online.refreshPending();
+    return holder;
+  }
+  final same = users
+      .where((u) => u.name.toLowerCase() == a.username.toLowerCase())
+      .firstOrNull;
+  final target = to ?? same;
+  if (target != null && context.mounted) {
+    final yes = await confirm(
+      context,
+      title: tr.linkAsk(target.name, a.username),
+      detail: tr.linkAskDetail(target.name, a.username),
+      yes: tr.link,
+    );
+    if (!yes) {
+      if (holder == null) await online.signOut(a.id);
+      return null;
+    }
+  }
+  try {
+    final id = target?.id ?? await addSinger(name: a.username);
+    await linkSinger(singer: id, account: a.id, username: a.username);
+    await online.refreshPending();
+    unawaited(online.flush());
+    return id;
+  } catch (e) {
+    if (holder == null) await online.signOut(a.id);
+    if (context.mounted) {
+      final (title, detail) = problemText(e);
+      tell(context, '$title $detail');
+    }
+    return null;
+  }
+}
+
+/// As linhas de Configurações > Placar online: o que vale para todos. Entrar e sair de uma conta ficam
+/// na tela de usuários.
 List<Widget> onlineRows(
   BuildContext context, {
   required List<Singer> singers,
-  required int? linked,
   required bool autoSend,
   required void Function(bool) onAutoSend,
   required VoidCallback changed,
 }) {
   final online = Online.instance;
-  final account = online.account.value;
-  if (account == null) {
-    return [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-        child: Text(tr.onlineIntro, style: inter(14, color: Palco.secondary)),
-      ),
-      ActionRow(
-        tr.onlineSignIn,
-        hint: tr.onlineSignInHint,
-        action: tr.onlineSignIn,
-        autofocus: true,
-        onPressed: () async {
-          await showDialog<void>(
-            context: context,
-            builder: (_) => const _SignIn(),
-          );
-          changed();
-        },
-      ),
-      ActionRow(
-        tr.onlineSignUp,
-        hint: tr.onlineSignUpHint,
-        action: tr.onlineSignUp,
-        onPressed: () async {
-          final message = await showDialog<String>(
-            context: context,
-            builder: (_) => const _SignUp(),
-          );
-          if (message != null && context.mounted) tell(context, message);
-          changed();
-        },
-      ),
-    ];
-  }
-  Future<void> link(int? singer) async {
-    try {
-      if (singer == null) {
-        if (linked != null) await unlinkSinger(singer: linked);
-      } else {
-        await linkSinger(
-          singer: singer,
-          account: account.id,
-          username: account.username,
-        );
-      }
-    } catch (e) {
-      if (context.mounted) tell(context, problemText(e).$1);
-    }
-    await online.refreshPending();
-    changed();
-  }
-
-  final count = online.pending.value;
+  final queue = online.pending.value;
+  final total = queue.values.fold(0, (a, b) => a + b);
+  final linked = [
+    for (final u in singers)
+      if (u.online != null) u,
+  ];
   return [
-    ActionRow(
-      tr.onlineAccount(account.username),
-      hint: account.email,
-      action: tr.onlineSignOut,
-      onPressed: () async {
-        await online.signOut();
-        changed();
-      },
+    Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Text(tr.onlineIntro, style: inter(14, color: Palco.secondary)),
     ),
-    ChoiceRow<int?>(
-      tr.onlineSinger,
-      hint: tr.onlineSingerHint,
-      width: 300,
-      autofocus: true,
-      options: [
-        (null, tr.onlineNobody),
-        for (final s in singers) (s.id, s.name),
-      ],
-      value: linked,
-      onChanged: link,
-    ),
+    for (final u in linked)
+      ActionRow(
+        u.online!,
+        hint: [
+          if (accountOf(u) case final a?) a.email else tr.onlineNoLogin,
+          tr.onlineQueueHint(queue[u.account] ?? 0),
+        ].join(' · '),
+        action: tr.onlineSignOut,
+        onPressed: accountOf(u) == null
+            ? null
+            : () async {
+                await online.signOut(accountOf(u)!.id);
+                changed();
+              },
+      ),
     SwitchRow(
       tr.onlineAutoSend,
       hint: tr.onlineAutoSendHint,
       value: autoSend,
       onChanged: onAutoSend,
+      autofocus: true,
     ),
     ActionRow(
       tr.onlineQueue,
-      hint: tr.onlineQueueHint(count),
+      hint: tr.onlineQueueHint(total),
       action: tr.onlineSend,
-      onPressed: count == 0
+      onPressed: total == 0 || online.accounts.value.isEmpty
           ? null
           : () async {
               await online.flush();
@@ -130,6 +145,10 @@ List<Widget> onlineRows(
     ),
   ];
 }
+
+/// A conta com login de um usuário, se houver.
+OnlineAccount? accountOf(Singer u) =>
+    Online.instance.accounts.value.where((a) => a.id == u.account).firstOrNull;
 
 InputDecoration _field(String label, {String? hint, String? error}) =>
     InputDecoration(labelText: label, helperText: hint, errorText: error);
@@ -202,8 +221,8 @@ class _SignInState extends State<_SignIn> {
       _error = null;
     });
     try {
-      await Online.instance.signIn(_email.text, _password.text);
-      if (mounted) Navigator.pop(context);
+      final a = await Online.instance.signIn(_email.text, _password.text);
+      if (mounted) Navigator.pop(context, a);
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -286,17 +305,15 @@ class _SignUpState extends State<_SignUp> {
       _error = null;
     });
     try {
-      final inside = await Online.instance.signUp(
+      final a = await Online.instance.signUp(
         _email.text,
         _password.text,
         _username.text,
         language: tr.localeName,
       );
       if (!mounted) return;
-      Navigator.pop(
-        context,
-        inside ? tr.onlineSignedIn(_username.text) : tr.onlineCheckEmail,
-      );
+      if (a == null) tell(context, tr.onlineCheckEmail);
+      Navigator.pop(context, a);
     } catch (e) {
       if (mounted) {
         setState(() {

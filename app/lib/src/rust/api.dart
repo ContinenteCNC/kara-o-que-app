@@ -43,6 +43,9 @@ enum Problem {
   musicMissing,
   musicUnreadable,
   emptyName,
+
+  /// Outro usuário já usa esse nome.
+  nameTaken,
   newerDatabase,
   storage,
 

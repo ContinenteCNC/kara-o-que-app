@@ -20,8 +20,8 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 
 - 🎶 **Toca as suas músicas do UltraStar** (`.txt` + áudio), do jeito que já estão, em subpastas.
 - 〰️ **Curva contínua da voz**, com ponteiro de afinação e "acertos em verde" para ver na hora o que valeu ponto.
-- 🏆 **Nota de 0 a 10.000**, notas douradas, placar por música e histórico de cada cantor.
-- 🌍 **Ranking online opcional**: crie uma conta e mande as notas que quiser para o placar da internet. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. [Privacidade](PRIVACY.md).
+- 🏆 **Nota de 0 a 10.000**, notas douradas, placar por música e histórico de cada usuário.
+- 🌍 **Placar online opcional**: crie uma conta e mande as notas que quiser para o placar online. Várias pessoas podem estar cada uma na sua conta no mesmo PC, e no programa aparece o placar de todo mundo. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. [Privacidade](PRIVACY.md).
 - 🎙️ **Grave a sua voz** e ouça depois com o instrumental, com reverb, equalizador e compressor. Exporte em MP3 ou WAV.
 - 🎚️ **Mude o tom** da música (de -6 a +6 semitons) para caber na sua voz.
 - 🔊 **Mesmo volume em todas as músicas** e **retorno da sua voz na caixa de som**, ao vivo.
@@ -59,7 +59,7 @@ O instalador sai de `installer\build.ps1` (precisa do [Inno Setup 6](https://jrs
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decodificação e volume, banco SQLite e gravações, músicas novas. |
 | `crates/koq-api` | A única parte que o Flutter enxerga ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | A interface em Flutter. |
-| `supabase/` | O ranking online: banco, regras de acesso e a função que confere cada nota. |
+| `supabase/` | O placar online: banco, regras de acesso e a função que confere cada nota. |
 
 O Kara-o-que? é a versão nova do [Karaokê em Python](https://github.com/ContinenteCNC/Kara-oque).
 

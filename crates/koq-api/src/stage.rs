@@ -16,7 +16,7 @@ use koq_audio::faults::{Fault, Faults};
 use koq_audio::live::{Live, Settings};
 use koq_audio::monitor::{LiveFx, MonitorControl};
 use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
-use koq_audio::record::Recorder;
+use koq_audio::record::BackgroundRecorder;
 use koq_audio::worker::{MicBlock, MicWorker};
 use koq_core::score::Scorer;
 use koq_core::summary::Summary;
@@ -826,7 +826,7 @@ pub fn waves(stereo: [&[f32]; 2]) -> [Vec<f32>; 2] {
 struct Take {
     started_at: String,
     began: Instant,
-    recorder: Option<Recorder>,
+    recorder: Option<BackgroundRecorder>,
     wav: PathBuf,
 }
 
@@ -1000,13 +1000,16 @@ impl Thread {
         self.tell(Command::Play);
     }
 
-    fn recorder(&self) -> (Option<Recorder>, PathBuf) {
+    fn recorder(&self) -> (Option<BackgroundRecorder>, PathBuf) {
         let Ok(folder) = data().map(|d| recordings::folder(&d.config, &d.dir)) else {
             return (None, PathBuf::new());
         };
         let _ = std::fs::create_dir_all(&folder);
         let wav = folder.join("gravando.wav");
-        (Recorder::create(&wav, self.engine.in_rate).ok(), wav)
+        (
+            BackgroundRecorder::create(&wav, self.engine.in_rate).ok(),
+            wav,
+        )
     }
 
     fn poll(&mut self) {
@@ -1036,10 +1039,11 @@ impl Thread {
                 lock(&opened.view).live.feed(&fake);
                 return;
             }
-            // O disco fica fora da trava: a interface não espera por ele.
+            // O disco fica numa linha própria: nem a interface nem a análise esperam por ele (um HD
+            // que demora segurava a análise: 0,5 s e até 12,8 s no PC do Bruno, 0.11.4).
             let keep = lock(&opened.view).live.feed(&b);
             if keep && let Some(r) = &mut recorder {
-                failed |= r.write(&b).is_err();
+                failed |= !r.write(&b);
             }
         });
         if failed && let Some(t) = &mut self.take {
@@ -1196,7 +1200,11 @@ impl Thread {
     }
 
     /// Anota a gravação na sessão e devolve quantas antigas saíram.
-    fn save_recording(&self, recorder: Recorder, s: &mut Session) -> Result<u32, AppError> {
+    fn save_recording(
+        &self,
+        recorder: BackgroundRecorder,
+        s: &mut Session,
+    ) -> Result<u32, AppError> {
         let o = &*self.opened;
         let rate = self.engine.out_rate.min(MAX_RATE);
         let scale = f64::from(rate) / f64::from(self.engine.out_rate);

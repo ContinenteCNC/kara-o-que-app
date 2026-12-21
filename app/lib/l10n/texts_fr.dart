@@ -25,7 +25,7 @@ class TextsFr extends Texts {
   String get sectionSettings => 'Réglages';
 
   @override
-  String get currentSinger => 'Chanteur actuel';
+  String get currentSinger => 'Utilisateur actuel';
 
   @override
   String removedOld(String count) {
@@ -42,7 +42,7 @@ class TextsFr extends Texts {
   String get keyChoose => 'choisir';
 
   @override
-  String get keySinger => 'chanteur';
+  String get keySinger => 'utilisateur';
 
   @override
   String get keyListen => 'écouter';
@@ -150,13 +150,13 @@ class TextsFr extends Texts {
   String get keyStop => 'arrêter';
 
   @override
-  String get keyChooseSinger => 'choisir le chanteur';
+  String get keyChooseSinger => 'choisir l’utilisateur';
 
   @override
   String get keyContinue => 'continuer';
 
   @override
-  String get keyNewSinger => 'nouveau chanteur';
+  String get keyNewSinger => 'nouvel utilisateur';
 
   @override
   String get keySections => 'sections';
@@ -213,7 +213,7 @@ class TextsFr extends Texts {
   String get everyone => 'Tous';
 
   @override
-  String get noSinger => 'Sans chanteur';
+  String get noSinger => 'Sans utilisateur';
 
   @override
   String toneShort(String tone) {
@@ -292,7 +292,7 @@ class TextsFr extends Texts {
   String get errName => 'Le nom manque';
 
   @override
-  String get errNameDo => 'Tapez un nom pour le chanteur.';
+  String get errNameDo => 'Tapez un nom pour l’utilisateur.';
 
   @override
   String get errNewer => 'Vos données viennent d’une version plus récente';
@@ -352,7 +352,7 @@ class TextsFr extends Texts {
       'Collez l’écouteur contre le micro, montez le volume et réessayez.';
 
   @override
-  String get singer => 'Chanteur';
+  String get singer => 'Utilisateur';
 
   @override
   String get yourRecord => 'Votre record';
@@ -688,7 +688,7 @@ class TextsFr extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Choisissez un chanteur. Les scores et les enregistrements sont gardés par chanteur.';
+      'Choisissez un utilisateur. Les scores et les enregistrements sont gardés par utilisateur. Avec un compte, ses scores peuvent aussi aller au classement en ligne.';
 
   @override
   String toSing(String title, String artist) {
@@ -716,7 +716,7 @@ class TextsFr extends Texts {
   }
 
   @override
-  String get newSinger => 'Nouveau chanteur';
+  String get newSinger => 'Nouvel utilisateur';
 
   @override
   String get name => 'Nom';
@@ -794,7 +794,7 @@ class TextsFr extends Texts {
   String get songGain => 'Volume pour cette chanson seulement';
 
   @override
-  String get songGainHint => 'S’ajoute au volume général, pour ce chanteur';
+  String get songGainHint => 'S’ajoute au volume général, pour cet utilisateur';
 
   @override
   String get reverb => 'Réverbération';
@@ -927,10 +927,10 @@ class TextsFr extends Texts {
   String get catLook => 'Apparence et langue';
 
   @override
-  String get catSingers => 'Chanteurs';
+  String get catSingers => 'Utilisateurs';
 
   @override
-  String get noSingers => 'Pas encore de chanteurs';
+  String get noSingers => 'Pas encore d’utilisateurs';
 
   @override
   String get microphone => 'Micro';
@@ -1559,7 +1559,7 @@ class TextsFr extends Texts {
 
   @override
   String get onlineIntro =>
-      'Facultatif. Avec un compte, vous pouvez envoyer les scores d\'un chanteur de cet ordinateur au classement en ligne : en choisissant chacun (sur l\'écran de résultat ou dans l\'Historique) ou tous automatiquement. Seul le nom d\'utilisateur y apparaît, jamais l\'e-mail. Sans compte, rien ne change.';
+      'Facultatif. Chaque utilisateur peut se connecter à son compte sur l’écran « Qui chante ? » (E se connecte, C crée un compte), et plusieurs personnes peuvent être chacune dans son compte sur cet ordinateur. Les scores valables vont au classement en ligne quand vous choisissez (sur l’écran de résultat ou dans l’Historique) ou tous automatiquement. Seul le nom d’utilisateur y apparaît, jamais l’email.';
 
   @override
   String get onlineSignIn => 'Se connecter';
@@ -1695,7 +1695,7 @@ class TextsFr extends Texts {
 
   @override
   String get uploadNoAccount =>
-      'Pour l\'envoyer au classement en ligne, connectez-vous dans Réglages > Classement en ligne et liez ce chanteur';
+      'Pour l’envoyer au classement en ligne, cet utilisateur doit se connecter à un compte (écran « Qui chante ? », touche E)';
 
   @override
   String get uploadNotEligible =>
@@ -1710,4 +1710,99 @@ class TextsFr extends Texts {
   @override
   String get uploadNoSummary =>
       'Cette session date d\'avant la version 0.11 et n\'a pas le résumé note par note que le classement en ligne vérifie : impossible de l\'envoyer';
+
+  @override
+  String get tabOnline => 'En ligne';
+
+  @override
+  String get keyOnline => 'en ligne';
+
+  @override
+  String get keyFilter => 'filtre';
+
+  @override
+  String get boardAll => 'Toutes';
+
+  @override
+  String get boardMine => 'Seulement les miennes';
+
+  @override
+  String get boardEmpty => 'Pas encore de scores dans le classement en ligne';
+
+  @override
+  String get boardEmptyDetail =>
+      'Chantez une chanson entière et envoyez le score pour le voir ici.';
+
+  @override
+  String get boardMineEmpty =>
+      'Aucune de vos chansons n’est dans le classement en ligne';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n personnes',
+      one: '1 personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'voir dans le classement en ligne';
+
+  @override
+  String get boardNoSong =>
+      'Personne n’a encore envoyé de score pour cette chanson au classement en ligne';
+
+  @override
+  String get boardLoading => 'Chargement du classement en ligne…';
+
+  @override
+  String get errNameTaken => 'Ce nom est déjà pris';
+
+  @override
+  String get errNameTakenDo =>
+      'Un autre utilisateur de cet ordinateur porte déjà ce nom. Renommez-le d’abord (clic droit > Renommer).';
+
+  @override
+  String linkAsk(String user, String account) {
+    return 'Lier $user au compte $account ?';
+  }
+
+  @override
+  String linkAskDetail(String user, String account) {
+    return 'Les scores de $user sur cet ordinateur passent au compte $account, et le nom devient $account. Rien de l’historique n’est perdu.';
+  }
+
+  @override
+  String get link => 'Lier';
+
+  @override
+  String get userSignIn => 'Se connecter à un compte';
+
+  @override
+  String get userSignInAgain => 'Se reconnecter au compte';
+
+  @override
+  String get rename => 'Renommer';
+
+  @override
+  String get keySignIn => 'se connecter';
+
+  @override
+  String get keySignUp => 'créer un compte';
+
+  @override
+  String get keyUserMenu => 'options de l’utilisateur';
+
+  @override
+  String get signInWithAccount => 'Se connecter avec un compte';
+
+  @override
+  String get userOnline => 'Connecté au classement en ligne';
+
+  @override
+  String get onlineNoLogin =>
+      'Pas connecté sur cet ordinateur : les scores attendent dans la file';
 }

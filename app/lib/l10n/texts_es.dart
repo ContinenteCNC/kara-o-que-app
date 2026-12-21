@@ -25,7 +25,7 @@ class TextsEs extends Texts {
   String get sectionSettings => 'Ajustes';
 
   @override
-  String get currentSinger => 'Cantante actual';
+  String get currentSinger => 'Usuario actual';
 
   @override
   String removedOld(String count) {
@@ -42,7 +42,7 @@ class TextsEs extends Texts {
   String get keyChoose => 'elegir';
 
   @override
-  String get keySinger => 'cantante';
+  String get keySinger => 'usuario';
 
   @override
   String get keyListen => 'escuchar';
@@ -150,13 +150,13 @@ class TextsEs extends Texts {
   String get keyStop => 'parar';
 
   @override
-  String get keyChooseSinger => 'elegir cantante';
+  String get keyChooseSinger => 'elegir usuario';
 
   @override
   String get keyContinue => 'continuar';
 
   @override
-  String get keyNewSinger => 'nuevo cantante';
+  String get keyNewSinger => 'nuevo usuario';
 
   @override
   String get keySections => 'secciones';
@@ -213,7 +213,7 @@ class TextsEs extends Texts {
   String get everyone => 'Todos';
 
   @override
-  String get noSinger => 'Sin cantante';
+  String get noSinger => 'Sin usuario';
 
   @override
   String toneShort(String tone) {
@@ -290,7 +290,7 @@ class TextsEs extends Texts {
   String get errName => 'Falta el nombre';
 
   @override
-  String get errNameDo => 'Escribe un nombre para el cantante.';
+  String get errNameDo => 'Escribe un nombre para el usuario.';
 
   @override
   String get errNewer => 'Tus datos son de una versión más nueva';
@@ -350,7 +350,7 @@ class TextsEs extends Texts {
       'Acerca el auricular al micrófono, sube el volumen e inténtalo de nuevo.';
 
   @override
-  String get singer => 'Cantante';
+  String get singer => 'Usuario';
 
   @override
   String get yourRecord => 'Tu récord';
@@ -685,7 +685,7 @@ class TextsEs extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Elige un cantante. Las puntuaciones y grabaciones se guardan por cantante.';
+      'Elige un usuario. Las puntuaciones y grabaciones se guardan por usuario. Con una cuenta, sus notas también pueden ir a la clasificación en línea.';
 
   @override
   String toSing(String title, String artist) {
@@ -713,7 +713,7 @@ class TextsEs extends Texts {
   }
 
   @override
-  String get newSinger => 'Nuevo cantante';
+  String get newSinger => 'Nuevo usuario';
 
   @override
   String get name => 'Nombre';
@@ -790,7 +790,7 @@ class TextsEs extends Texts {
   String get songGain => 'Volumen solo de esta canción';
 
   @override
-  String get songGainHint => 'Se suma al volumen general, para este cantante';
+  String get songGainHint => 'Se suma al volumen general, para este usuario';
 
   @override
   String get reverb => 'Reverberación';
@@ -921,10 +921,10 @@ class TextsEs extends Texts {
   String get catLook => 'Apariencia e idioma';
 
   @override
-  String get catSingers => 'Cantantes';
+  String get catSingers => 'Usuarios';
 
   @override
-  String get noSingers => 'Todavía no hay cantantes';
+  String get noSingers => 'Todavía no hay usuarios';
 
   @override
   String get microphone => 'Micrófono';
@@ -1548,11 +1548,11 @@ class TextsEs extends Texts {
   String get foldOff => 'no';
 
   @override
-  String get catOnline => 'Ranking en línea';
+  String get catOnline => 'Clasificación en línea';
 
   @override
   String get onlineIntro =>
-      'Opcional. Con una cuenta, puedes enviar las notas de un cantante de este ordenador al ranking de internet: eligiendo cada una (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email. Sin cuenta, todo sigue igual.';
+      'Opcional. Cada usuario puede entrar en su cuenta en la pantalla \"¿Quién canta?\" (E entra, C crea una cuenta), y varias personas pueden estar cada una en su cuenta en este ordenador. Las notas válidas van a la clasificación en línea cuando eliges (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email.';
 
   @override
   String get onlineSignIn => 'Entrar';
@@ -1580,7 +1580,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Sus notas que valen récord pueden ir al ranking en línea';
+      'Sus notas que valen récord pueden ir a la clasificación en línea';
 
   @override
   String get onlineNobody => 'Ninguno';
@@ -1608,7 +1608,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineEmailHint =>
-      'Solo para entrar y recuperar la contraseña; nunca aparece en el ranking';
+      'Solo para entrar y recuperar la contraseña; nunca aparece en la clasificación';
 
   @override
   String get onlinePassword => 'Contraseña';
@@ -1621,7 +1621,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineUsernameRule =>
-      'De 3 a 20 letras sin tilde, números, _ . o -; aparece en el ranking';
+      'De 3 a 20 letras sin tilde, números, _ . o -; aparece en la clasificación';
 
   @override
   String get onlineCheckEmail =>
@@ -1634,7 +1634,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineOffline =>
-      'Sin conexión con el ranking. Inténtalo más tarde.';
+      'Sin conexión con la clasificación. Inténtalo más tarde.';
 
   @override
   String get onlineWrongLogin => 'Correo o contraseña incorrectos.';
@@ -1661,7 +1661,7 @@ class TextsEs extends Texts {
 
   @override
   String get onlineOther =>
-      'El ranking no lo aceptó ahora. Inténtalo más tarde.';
+      'La clasificación no lo aceptó ahora. Inténtalo más tarde.';
 
   @override
   String get onlineAutoSend => 'Enviar todas las notas solas';
@@ -1671,28 +1671,28 @@ class TextsEs extends Texts {
       'Apagado: solo van las notas que elijas, en el resultado o en el Historial. Encendido: toda nota nueva que vale récord va sola.';
 
   @override
-  String get onlineSendThis => 'Enviar al ranking en línea';
+  String get onlineSendThis => 'Enviar a la clasificación en línea';
 
   @override
-  String get keySendOnline => 'enviar al ranking en línea';
+  String get keySendOnline => 'enviar a la clasificación en línea';
 
   @override
   String get uploadPending =>
-      'En la cola del ranking en línea: se envía cuando haya internet';
+      'En la cola de la clasificación en línea: se envía cuando haya internet';
 
   @override
-  String get uploadSent => 'Enviada al ranking en línea';
+  String get uploadSent => 'Enviada a la clasificación en línea';
 
   @override
-  String get uploadRefused => 'El ranking en línea no aceptó esta nota';
+  String get uploadRefused => 'La clasificación en línea no aceptó esta nota';
 
   @override
   String get uploadNoAccount =>
-      'Para enviarla al ranking en línea, entra en una cuenta en Ajustes > Ranking en línea y vincula a este cantante';
+      'Para enviarla a la clasificación en línea, este usuario necesita entrar en una cuenta (pantalla \"¿Quién canta?\", tecla E)';
 
   @override
   String get uploadNotEligible =>
-      'Solo van al ranking en línea notas completas, sin saltos y que no son práctica';
+      'Solo van a la clasificación en línea notas completas, sin saltos y que no son práctica';
 
   @override
   String get showPassword => 'Mostrar la contraseña';
@@ -1702,5 +1702,100 @@ class TextsEs extends Texts {
 
   @override
   String get uploadNoSummary =>
-      'Esta sesión es de antes de la versión 0.11 y no tiene el resumen nota por nota que revisa el ranking en línea: no se puede enviar';
+      'Esta sesión es de antes de la versión 0.11 y no tiene el resumen nota por nota que revisa la clasificación en línea: no se puede enviar';
+
+  @override
+  String get tabOnline => 'En línea';
+
+  @override
+  String get keyOnline => 'en línea';
+
+  @override
+  String get keyFilter => 'filtro';
+
+  @override
+  String get boardAll => 'Todas';
+
+  @override
+  String get boardMine => 'Solo las mías';
+
+  @override
+  String get boardEmpty => 'Aún no hay notas en la clasificación en línea';
+
+  @override
+  String get boardEmptyDetail =>
+      'Canta una canción entera y envía la nota para verla aquí.';
+
+  @override
+  String get boardMineEmpty =>
+      'Ninguna de tus canciones está en la clasificación en línea';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n personas',
+      one: '1 persona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'ver en la clasificación en línea';
+
+  @override
+  String get boardNoSong =>
+      'Nadie ha enviado aún una nota de esta canción a la clasificación en línea';
+
+  @override
+  String get boardLoading => 'Cargando la clasificación en línea…';
+
+  @override
+  String get errNameTaken => 'Ese nombre ya está en uso';
+
+  @override
+  String get errNameTakenDo =>
+      'Otro usuario de este ordenador ya se llama así. Cámbiale el nombre antes (clic derecho > Renombrar).';
+
+  @override
+  String linkAsk(String user, String account) {
+    return '¿Vincular $user a la cuenta $account?';
+  }
+
+  @override
+  String linkAskDetail(String user, String account) {
+    return 'Las notas de $user en este ordenador pasan a ser de la cuenta $account, y el nombre pasa a ser $account. No se pierde nada del historial.';
+  }
+
+  @override
+  String get link => 'Vincular';
+
+  @override
+  String get userSignIn => 'Entrar en una cuenta';
+
+  @override
+  String get userSignInAgain => 'Volver a entrar en la cuenta';
+
+  @override
+  String get rename => 'Renombrar';
+
+  @override
+  String get keySignIn => 'entrar con cuenta';
+
+  @override
+  String get keySignUp => 'crear cuenta';
+
+  @override
+  String get keyUserMenu => 'opciones del usuario';
+
+  @override
+  String get signInWithAccount => 'Entrar con una cuenta';
+
+  @override
+  String get userOnline => 'Conectado a la clasificación en línea';
+
+  @override
+  String get onlineNoLogin =>
+      'Sin sesión en este ordenador: las notas esperan en la cola';
 }

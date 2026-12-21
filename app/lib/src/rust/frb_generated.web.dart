@@ -202,6 +202,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<RecordingCard> dco_decode_list_recording_card(dynamic raw);
 
   @protected
+  List<SavedLogin> dco_decode_list_saved_login(dynamic raw);
+
+  @protected
   List<SeparationModel> dco_decode_list_separation_model(dynamic raw);
 
   @protected
@@ -290,6 +293,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Saved dco_decode_saved(dynamic raw);
+
+  @protected
+  SavedLogin dco_decode_saved_login(dynamic raw);
 
   @protected
   SeparationModel dco_decode_separation_model(dynamic raw);
@@ -517,6 +523,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<SavedLogin> sse_decode_list_saved_login(SseDeserializer deserializer);
+
+  @protected
   List<SeparationModel> sse_decode_list_separation_model(
     SseDeserializer deserializer,
   );
@@ -613,6 +622,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Saved sse_decode_saved(SseDeserializer deserializer);
+
+  @protected
+  SavedLogin sse_decode_saved_login(SseDeserializer deserializer);
 
   @protected
   SeparationModel sse_decode_separation_model(SseDeserializer deserializer);
@@ -873,6 +885,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_saved_login(
+    List<SavedLogin> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_separation_model(
     List<SeparationModel> self,
     SseSerializer serializer,
@@ -985,6 +1003,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_saved(Saved self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_saved_login(SavedLogin self, SseSerializer serializer);
 
   @protected
   void sse_encode_separation_model(

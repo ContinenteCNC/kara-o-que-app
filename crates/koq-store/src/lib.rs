@@ -15,6 +15,8 @@ pub enum StoreError {
     Json(serde_json::Error),
     /// Nome de cantor vazio.
     EmptyName,
+    /// Outro usuário ativo já tem esse nome.
+    NameTaken,
     /// O banco é de uma versão mais nova do programa.
     NewerDatabase,
     NotFound,

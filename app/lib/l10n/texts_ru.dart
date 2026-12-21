@@ -25,7 +25,7 @@ class TextsRu extends Texts {
   String get sectionSettings => 'Настройки';
 
   @override
-  String get currentSinger => 'Текущий певец';
+  String get currentSinger => 'Текущий пользователь';
 
   @override
   String removedOld(String count) {
@@ -42,7 +42,7 @@ class TextsRu extends Texts {
   String get keyChoose => 'выбрать';
 
   @override
-  String get keySinger => 'певец';
+  String get keySinger => 'пользователь';
 
   @override
   String get keyListen => 'слушать';
@@ -150,13 +150,13 @@ class TextsRu extends Texts {
   String get keyStop => 'остановить';
 
   @override
-  String get keyChooseSinger => 'выбрать певца';
+  String get keyChooseSinger => 'выбрать пользователя';
 
   @override
   String get keyContinue => 'продолжить';
 
   @override
-  String get keyNewSinger => 'новый певец';
+  String get keyNewSinger => 'новый пользователь';
 
   @override
   String get keySections => 'разделы';
@@ -213,7 +213,7 @@ class TextsRu extends Texts {
   String get everyone => 'Все';
 
   @override
-  String get noSinger => 'Без певца';
+  String get noSinger => 'Без пользователя';
 
   @override
   String toneShort(String tone) {
@@ -288,7 +288,7 @@ class TextsRu extends Texts {
   String get errName => 'Нет имени';
 
   @override
-  String get errNameDo => 'Введи имя певца.';
+  String get errNameDo => 'Введите имя пользователя.';
 
   @override
   String get errNewer => 'Твои данные из более новой версии';
@@ -348,7 +348,7 @@ class TextsRu extends Texts {
       'Приложи наушник к микрофону, сделай громче и попробуй снова.';
 
   @override
-  String get singer => 'Певец';
+  String get singer => 'Пользователь';
 
   @override
   String get yourRecord => 'Твой рекорд';
@@ -684,7 +684,7 @@ class TextsRu extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Выбери певца. Очки и записи хранятся для каждого певца.';
+      'Выберите пользователя. Очки и записи хранятся для каждого пользователя. С учётной записью его результаты могут попадать и в онлайн-рейтинг.';
 
   @override
   String toSing(String title, String artist) {
@@ -714,7 +714,7 @@ class TextsRu extends Texts {
   }
 
   @override
-  String get newSinger => 'Новый певец';
+  String get newSinger => 'Новый пользователь';
 
   @override
   String get name => 'Имя';
@@ -792,7 +792,8 @@ class TextsRu extends Texts {
   String get songGain => 'Громкость только для этой песни';
 
   @override
-  String get songGainHint => 'Добавляется к общей громкости, для этого певца';
+  String get songGainHint =>
+      'Добавляется к общей громкости, для этого пользователя';
 
   @override
   String get reverb => 'Реверберация';
@@ -923,10 +924,10 @@ class TextsRu extends Texts {
   String get catLook => 'Вид и язык';
 
   @override
-  String get catSingers => 'Певцы';
+  String get catSingers => 'Пользователи';
 
   @override
-  String get noSingers => 'Певцов пока нет';
+  String get noSingers => 'Пользователей пока нет';
 
   @override
   String get microphone => 'Микрофон';
@@ -1549,7 +1550,7 @@ class TextsRu extends Texts {
 
   @override
   String get onlineIntro =>
-      'Необязательно. С учётной записью можно отправлять результаты одного певца с этого компьютера в онлайн-рейтинг: выбирая каждый (на экране результата или в Истории) или все автоматически. Там видно только имя пользователя, никогда не e-mail. Без учётной записи ничего не меняется.';
+      'Необязательно. Каждый пользователь может войти в свою учётную запись на экране «Кто поёт?» (E — войти, C — создать), и на этом компьютере несколько человек могут быть каждый в своей учётной записи. Подходящие результаты попадают в онлайн-рейтинг, когда вы выбираете (на экране результата или в Истории), или все автоматически. Там виден только логин, никогда email.';
 
   @override
   String get onlineSignIn => 'Войти';
@@ -1683,7 +1684,7 @@ class TextsRu extends Texts {
 
   @override
   String get uploadNoAccount =>
-      'Чтобы отправить в онлайн-рейтинг, войдите в Настройки > Онлайн-рейтинг и привяжите этого певца';
+      'Чтобы отправить в онлайн-рейтинг, этому пользователю нужно войти в учётную запись (экран «Кто поёт?», клавиша E)';
 
   @override
   String get uploadNotEligible =>
@@ -1698,4 +1699,100 @@ class TextsRu extends Texts {
   @override
   String get uploadNoSummary =>
       'Эта сессия сделана до версии 0.11, и в ней нет сводки по каждой ноте, которую проверяет онлайн-рейтинг: отправить её нельзя';
+
+  @override
+  String get tabOnline => 'Онлайн';
+
+  @override
+  String get keyOnline => 'онлайн';
+
+  @override
+  String get keyFilter => 'фильтр';
+
+  @override
+  String get boardAll => 'Все';
+
+  @override
+  String get boardMine => 'Только мои';
+
+  @override
+  String get boardEmpty => 'В онлайн-рейтинге пока нет результатов';
+
+  @override
+  String get boardEmptyDetail =>
+      'Спой песню целиком и отправь результат, чтобы увидеть его здесь.';
+
+  @override
+  String get boardMineEmpty => 'Ни одной твоей песни нет в онлайн-рейтинге';
+
+  @override
+  String boardSingers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n человека',
+      many: '$n человек',
+      few: '$n человека',
+      one: '1 человек',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyOnlineSong => 'смотреть в онлайн-рейтинге';
+
+  @override
+  String get boardNoSong =>
+      'Для этой песни ещё никто не отправил результат в онлайн-рейтинг';
+
+  @override
+  String get boardLoading => 'Загрузка онлайн-рейтинга…';
+
+  @override
+  String get errNameTaken => 'Это имя уже занято';
+
+  @override
+  String get errNameTakenDo =>
+      'Другой пользователь на этом компьютере уже так называется. Сначала переименуйте его (правый клик > Переименовать).';
+
+  @override
+  String linkAsk(String user, String account) {
+    return 'Привязать $user к учётной записи $account?';
+  }
+
+  @override
+  String linkAskDetail(String user, String account) {
+    return 'Результаты $user на этом компьютере перейдут к учётной записи $account, а имя станет $account. Ничего из истории не пропадёт.';
+  }
+
+  @override
+  String get link => 'Привязать';
+
+  @override
+  String get userSignIn => 'Войти в учётную запись';
+
+  @override
+  String get userSignInAgain => 'Снова войти в учётную запись';
+
+  @override
+  String get rename => 'Переименовать';
+
+  @override
+  String get keySignIn => 'войти';
+
+  @override
+  String get keySignUp => 'создать запись';
+
+  @override
+  String get keyUserMenu => 'параметры пользователя';
+
+  @override
+  String get signInWithAccount => 'Войти с учётной записью';
+
+  @override
+  String get userOnline => 'Подключён к онлайн-рейтингу';
+
+  @override
+  String get onlineNoLogin =>
+      'Нет входа на этом компьютере: результаты ждут в очереди';
 }

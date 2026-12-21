@@ -19,6 +19,8 @@ pub enum Problem {
     MusicMissing,
     MusicUnreadable,
     EmptyName,
+    /// Outro usuário já usa esse nome.
+    NameTaken,
     NewerDatabase,
     Storage,
     /// Sem o UVR, que traz o programa que muda o tom.

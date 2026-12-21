@@ -1007,7 +1007,7 @@ dependencies = [
 
 [[package]]
 name = "koq-api"
-version = "0.11.4"
+version = "0.11.6"
 dependencies = [
  "flutter_rust_bridge",
  "koq-audio",
@@ -1022,7 +1022,7 @@ dependencies = [
 
 [[package]]
 name = "koq-audio"
-version = "0.11.4"
+version = "0.11.6"
 dependencies = [
  "cpal",
  "hound",
@@ -1034,7 +1034,7 @@ dependencies = [
 
 [[package]]
 name = "koq-cli"
-version = "0.11.4"
+version = "0.11.6"
 dependencies = [
  "hound",
  "koq-audio",
@@ -1047,14 +1047,14 @@ dependencies = [
 
 [[package]]
 name = "koq-core"
-version = "0.11.4"
+version = "0.11.6"
 dependencies = [
  "realfft",
 ]
 
 [[package]]
 name = "koq-media"
-version = "0.11.4"
+version = "0.11.6"
 dependencies = [
  "ebur128",
  "flacenc",
@@ -1067,7 +1067,7 @@ dependencies = [
 
 [[package]]
 name = "koq-platform"
-version = "0.11.4"
+version = "0.11.6"
 dependencies = [
  "koq-core",
  "windows",
@@ -1077,7 +1077,7 @@ dependencies = [
 
 [[package]]
 name = "koq-prep"
-version = "0.11.4"
+version = "0.11.6"
 dependencies = [
  "getrandom",
  "hmac",
@@ -1093,7 +1093,7 @@ dependencies = [
 
 [[package]]
 name = "koq-store"
-version = "0.11.4"
+version = "0.11.6"
 dependencies = [
  "chrono",
  "koq-core",

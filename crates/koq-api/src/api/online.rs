@@ -175,6 +175,18 @@ pub fn upload_refused(session: i64, code: String) -> Result<(), AppError> {
         .set_upload(session, State::Refused, Some(&code))?)
 }
 
+/// As contas (id do Supabase) ligadas a algum usuário deste PC.
+pub fn linked_accounts() -> Result<Vec<String>, AppError> {
+    let mut all: Vec<String> = data()?.db.accounts()?.into_values().map(|a| a.id).collect();
+    all.sort();
+    Ok(all)
+}
+
+/// Nomes de usuário das contas ligadas aos cantores deste PC: ficam em destaque no placar online.
+pub fn local_usernames() -> Result<Vec<String>, AppError> {
+    Ok(data()?.db.account_names()?)
+}
+
 /// Hash das notas de uma música, para pedir o placar online dela.
 pub fn song_hash(txt: String) -> Option<String> {
     koq_store::songs::hash_of(Path::new(&txt))
@@ -189,7 +201,65 @@ pub fn saved_login() -> Option<String> {
     std::fs::read_to_string(dir.join(LOGIN_FILE)).ok()
 }
 
-/// Guarda o login; `None` apaga (saiu da conta).
+/// Um login guardado no cofre: a conta e o token que renova a entrada sem pedir a senha.
+pub struct SavedLogin {
+    pub account: String,
+    pub token: String,
+}
+
+/// Nome do login de uma conta no cofre.
+const VAULT: &str = "conta/";
+
+/// Sem cofre no sistema, os logins ficam neste arquivo da pasta de dados.
+const LOGINS_FILE: &str = "contas-online.json";
+
+fn logins_file() -> Result<std::collections::BTreeMap<String, String>, AppError> {
+    let path = data()?.dir.join(LOGINS_FILE);
+    Ok(std::fs::read_to_string(path)
+        .ok()
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .unwrap_or_default())
+}
+
+/// Os logins de todas as contas que entraram neste PC.
+pub fn saved_logins() -> Result<Vec<SavedLogin>, AppError> {
+    let found = match koq_platform::secrets::list(VAULT) {
+        Ok(all) => all
+            .into_iter()
+            .filter_map(|(name, token)| {
+                let account = name.strip_prefix(VAULT)?.to_owned();
+                Some((account, token))
+            })
+            .collect(),
+        Err(_) => logins_file()?.into_iter().collect::<Vec<_>>(),
+    };
+    Ok(found
+        .into_iter()
+        .map(|(account, token)| SavedLogin { account, token })
+        .collect())
+}
+
+/// Guarda o token de uma conta (`None` = saiu dela neste PC).
+pub fn save_token(account: String, token: Option<String>) -> Result<(), AppError> {
+    let name = format!("{VAULT}{account}");
+    let vault = match &token {
+        Some(t) => koq_platform::secrets::put(&name, t),
+        None => koq_platform::secrets::delete(&name),
+    };
+    if vault.is_ok() {
+        return Ok(());
+    }
+    let mut all = logins_file()?;
+    match token {
+        Some(t) => all.insert(account, t),
+        None => all.remove(&account),
+    };
+    let path = data()?.dir.join(LOGINS_FILE);
+    let text = serde_json::to_string_pretty(&all).unwrap_or_default();
+    std::fs::write(path, text).map_err(|e| super::Problem::Storage.with(e))
+}
+
+/// Guarda o login antigo (0.11.0 a 0.11.5, uma conta só); `None` apaga.
 pub fn save_login(session: Option<String>) -> Result<(), AppError> {
     let path = data()?.dir.join(LOGIN_FILE);
     let done = match session {

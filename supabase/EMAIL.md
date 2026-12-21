@@ -1,13 +1,13 @@
-# Email de confirmação do ranking online
+# Email de confirmação do placar online
 
-O cadastro no ranking online pede confirmar o email (Authentication > Sign In / Providers > Email > **Confirm email**
+O cadastro no placar online pede confirmar o email (Authentication > Sign In / Providers > Email > **Confirm email**
 ligado). Isso evita contas com email falso no placar.
 
 ## Por que precisa de SMTP próprio
 
 O servidor de email que vem com o Supabase é só para testes: ele **só entrega para quem é da equipe do projeto** e
 manda no máximo **2 emails por hora** ([documentação](https://supabase.com/docs/guides/auth/auth-smtp)). Com ele,
-uma pessoa de fora não recebe o link e não consegue criar conta. Para abrir o ranking a outras pessoas é preciso
+uma pessoa de fora não recebe o link e não consegue criar conta. Para abrir o placar a outras pessoas é preciso
 ligar um SMTP próprio. Escolhido: **Brevo**, plano grátis (300 emails por dia), porque aceita um email comum como
 remetente, sem domínio próprio.
 
@@ -54,6 +54,6 @@ Olhe também a caixa de spam: remetente `@gmail.com` enviado pelo Brevo às veze
 domínio próprio (registrado no Brevo, com SPF e DKIM) resolve.
 
 ## Limites
-- Brevo grátis: 300 emails por dia. Se o ranking crescer além disso, subir de plano ou trocar de serviço é só
+- Brevo grátis: 300 emails por dia. Se o placar crescer além disso, subir de plano ou trocar de serviço é só
   mudar o passo 2.1.
 - Cada cadastro gasta 1 email; "esqueci a senha" ainda não existe no programa.

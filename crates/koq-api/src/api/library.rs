@@ -11,6 +11,10 @@ pub struct Singer {
     pub name: String,
     pub sessions: u32,
     pub best: Option<i64>,
+    /// Nome de usuário da conta do placar online; `None` = usuário local.
+    pub online: Option<String>,
+    /// Id da conta no servidor.
+    pub account: Option<String>,
 }
 
 pub struct Singers {
@@ -29,6 +33,7 @@ pub fn singers() -> Result<Singers, AppError> {
             entry.1 = entry.1.max(s.score);
         }
     }
+    let mut accounts = d.db.accounts()?;
     let all = d.db.users()?.into_iter().map(|u| {
         let (sessions, best) = stats.get(&u.id).copied().unwrap_or_default();
         Singer {
@@ -36,6 +41,8 @@ pub fn singers() -> Result<Singers, AppError> {
             name: u.name,
             sessions,
             best,
+            account: accounts.get(&u.id).map(|a| a.id.clone()),
+            online: accounts.remove(&u.id).map(|a| a.username),
         }
     });
     Ok(Singers {
@@ -47,6 +54,12 @@ pub fn singers() -> Result<Singers, AppError> {
 /// Cadastra um cantor; com um nome que já existe, devolve o mesmo.
 pub fn add_singer(name: String) -> Result<i64, AppError> {
     Ok(data()?.db.add_user(&name)?.id)
+}
+
+/// Troca o nome de um usuário. Nome de outro usuário: [`super::Problem::NameTaken`].
+pub fn rename_singer(id: i64, name: String) -> Result<(), AppError> {
+    data()?.db.rename_user(id, &name)?;
+    Ok(())
 }
 
 pub enum Situation {
@@ -70,6 +83,8 @@ pub struct SongCard {
     pub record_by: Option<String>,
     /// Artista, título e letra como [`fold`] os deixa, para a busca.
     pub key: String,
+    /// Hash das notas: o mesmo código da música no placar online.
+    pub hash: Option<String>,
 }
 
 pub struct Library {
@@ -117,6 +132,7 @@ pub fn list_songs() -> Result<Library, AppError> {
             record: leader.map(|r| r.score),
             record_by: leader.map(|r| r.user_name.clone()),
             key: s.key,
+            hash: s.hash,
         }
     });
     let name = |f: &std::path::PathBuf| f.to_string_lossy().into_owned();

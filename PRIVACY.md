@@ -1,7 +1,7 @@
 # Privacidade · Privacy
 
 > **Chegou aqui pelo link do email?** Seu email está confirmado. Volte ao Kara-o-que? e entre com seu email e senha
-> em Configurações > Ranking online.
+> em Configurações > Placar online.
 >
 > **Came here from the email link?** Your email is confirmed. Go back to Kara-o-que? and sign in with your email and
 > password under Settings > Online ranking.
@@ -10,14 +10,14 @@
 
 ## Português
 
-O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só o **ranking online**, que é opcional,
+O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só o **placar online**, que é opcional,
 manda dados para fora. Sem conta, nada sai do seu computador.
 
 ### O que fica só no seu computador
 Gravações da sua voz, músicas, histórico, cantores e configurações. Nada disso é enviado, nem com conta.
 
-### O que vai para o ranking online (só com conta)
-- **Email e senha**: para entrar e para o email de confirmação. O email nunca aparece no ranking. A senha é guardada
+### O que vai para o placar online (só com conta)
+- **Email e senha**: para entrar e para o email de confirmação. O email nunca aparece no placar. A senha é guardada
   pelo Supabase só como hash.
 - **Nome de usuário**: o nome público que você escolhe. É a única coisa sua que aparece no placar.
 - **Cada nota que você envia**: a nota (0 a 10000), o tom, a data e um resumo da sessão (quanto acertou em cada nota
@@ -25,14 +25,14 @@ Gravações da sua voz, músicas, histórico, cantores e configurações. Nada d
 - **A música**: artista, título e as notas que valem pontos (alturas, tempos, BPM). A letra não vai.
 - **Versão do programa** e o idioma das telas (este só para escolher o idioma do email de confirmação).
 
-Por padrão uma nota só vai quando você escolhe ("Enviar ao ranking online", no resultado ou no Histórico). Se você
+Por padrão uma nota só vai quando você escolhe ("Enviar ao placar online", no resultado ou no Histórico). Se você
 ligar "Enviar todas as notas sozinho", toda nota nova que vale recorde vai sem perguntar.
 
 ### Onde e com quem
 - Os dados ficam no [Supabase](https://supabase.com/privacy), na região de São Paulo (Brasil).
 - Os emails de confirmação saem por um serviço de envio de emails (SMTP) contratado pelo projeto, que recebe só o
   endereço e o texto do email.
-- Não há anúncios, rastreadores nem venda de dados. Os dados servem só para o ranking.
+- Não há anúncios, rastreadores nem venda de dados. Os dados servem só para o placar.
 
 ### Seus direitos (LGPD)
 Você pode pedir para ver, corrigir ou apagar seus dados. Apagar a conta apaga o perfil e todas as notas enviadas.

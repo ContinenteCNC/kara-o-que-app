@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../rows.dart';
 import '../online.dart';
 import '../src/rust/api/library.dart';
-import '../src/rust/api/online.dart';
 import '../src/rust/api/prepare.dart';
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/settings.dart';
@@ -87,14 +86,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   int _micId = 0;
 
   /// Cantor ligado à conta online, se houver.
-  int? _linked;
 
   @override
   void initState() {
     super.initState();
     _load();
     _openMic();
-    Online.instance.account.addListener(_onlineChanged);
+    Online.instance.accounts.addListener(_onlineChanged);
     Online.instance.pending.addListener(_onlineChanged);
   }
 
@@ -113,7 +111,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   void dispose() {
-    Online.instance.account.removeListener(_onlineChanged);
+    Online.instance.accounts.removeListener(_onlineChanged);
     Online.instance.pending.removeListener(_onlineChanged);
     for (final n in _nav) {
       n.dispose();
@@ -131,13 +129,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         singers(),
         voiceSettings(),
       ).wait;
-      final account = Online.instance.account.value;
-      final linked = account == null
-          ? null
-          : await linkedSinger(account: account.id);
       if (!mounted) return;
       setState(() {
-        _linked = linked;
         _s = s;
         _devices = devs;
         _singers = people.all;
@@ -464,7 +457,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _Category.online => onlineRows(
       context,
       singers: _singers,
-      linked: _linked,
       autoSend: s.autoUpload,
       onAutoSend: (on) => _switch(Toggle.autoUpload, on),
       changed: _load,

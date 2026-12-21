@@ -141,6 +141,108 @@ impl Recorder {
     }
 }
 
+/// O que vai à linha de escrita.
+enum Job {
+    Block {
+        index: u64,
+        samples: Vec<f32>,
+        music: Option<(f64, f64)>,
+    },
+    Reopened,
+}
+
+/// Um [`Recorder`] que escreve no disco numa linha de execução própria: quem analisa a voz só entrega
+/// o bloco e segue. Um disco lento (HD que acorda, antivírus) atrasa só a escrita, nunca a análise.
+pub struct BackgroundRecorder {
+    jobs: Option<std::sync::mpsc::Sender<Job>>,
+    writer: Option<std::thread::JoinHandle<Result<Recorder, hound::Error>>>,
+    failed: std::sync::Arc<std::sync::atomic::AtomicBool>,
+}
+
+impl BackgroundRecorder {
+    pub fn create(path: &Path, rate: u32) -> Result<Self, hound::Error> {
+        use std::sync::atomic::Ordering::Relaxed;
+        let mut rec = Recorder::create(path, rate)?;
+        let (jobs, rx) = std::sync::mpsc::channel::<Job>();
+        let failed = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let flag = failed.clone();
+        let writer = std::thread::Builder::new()
+            .name("gravacao".into())
+            .spawn(move || {
+                for job in rx {
+                    match job {
+                        Job::Block {
+                            index,
+                            samples,
+                            music,
+                        } => {
+                            let b = MicBlock {
+                                index,
+                                samples: &samples,
+                                music,
+                            };
+                            if let Err(e) = rec.write(&b) {
+                                flag.store(true, Relaxed);
+                                return Err(e);
+                            }
+                        }
+                        Job::Reopened => rec.reopened(),
+                    }
+                }
+                Ok(rec)
+            })
+            .map_err(hound::Error::IoError)?;
+        Ok(Self {
+            jobs: Some(jobs),
+            writer: Some(writer),
+            failed,
+        })
+    }
+
+    /// Entrega o bloco sem esperar o disco. `false` = a escrita já falhou antes.
+    pub fn write(&mut self, b: &MicBlock) -> bool {
+        if self.failed.load(std::sync::atomic::Ordering::Relaxed) {
+            return false;
+        }
+        let job = Job::Block {
+            index: b.index,
+            samples: b.samples.to_vec(),
+            music: b.music,
+        };
+        self.jobs.as_ref().is_some_and(|j| j.send(job).is_ok())
+    }
+
+    /// O microfone foi reaberto: a contagem dele recomeça.
+    pub fn reopened(&mut self) {
+        if let Some(j) = &self.jobs {
+            let _ = j.send(Job::Reopened);
+        }
+    }
+
+    /// Espera a escrita terminar e devolve a voz no tempo da música (ver [`Recorder::finish`]).
+    pub fn finish(mut self, frames: usize, scale: f64) -> Result<Take, hound::Error> {
+        self.jobs = None;
+        let rec = self
+            .writer
+            .take()
+            .expect("linha de escrita")
+            .join()
+            .map_err(|_| {
+                hound::Error::IoError(std::io::Error::other("linha de escrita parou"))
+            })??;
+        rec.finish(frames, scale)
+    }
+}
+
+impl Drop for BackgroundRecorder {
+    fn drop(&mut self) {
+        self.jobs = None;
+        if let Some(w) = self.writer.take() {
+            let _ = w.join();
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -169,5 +271,39 @@ mod tests {
         for (at, want) in [(5_000, 0.2), (12_000, 0.4), (24_000, 0.4), (25_000, 0.0)] {
             assert!((take.voice[at] - want).abs() < 1e-3, "{at}");
         }
+    }
+    #[test]
+    fn the_background_writer_gives_the_same_take() {
+        let dir = std::env::temp_dir();
+        let one = dir.join(format!("koq-direct-{}.wav", std::process::id()));
+        let two = dir.join(format!("koq-background-{}.wav", std::process::id()));
+        let mut direct = Recorder::create(&one, 48_000).unwrap();
+        let mut background = BackgroundRecorder::create(&two, 48_000).unwrap();
+        for k in 0..50u32 {
+            let samples: Vec<f32> = (0..480)
+                .map(|i| ((k * 480 + i) as f32 * 0.01).sin() * 0.5)
+                .collect();
+            // Um bloco perdido no meio e o microfone reaberto: os dois caminhos tratam igual.
+            if k == 20 {
+                continue;
+            }
+            if k == 35 {
+                direct.reopened();
+                background.reopened();
+            }
+            let block = MicBlock {
+                index: u64::from(k) * 480,
+                samples: &samples,
+                music: Some((f64::from(k) * 480.0, 1.0)),
+            };
+            direct.write(&block).unwrap();
+            assert!(background.write(&block));
+        }
+        let a = direct.finish(30_000, 1.0).unwrap();
+        let b = background.finish(30_000, 1.0).unwrap();
+        std::fs::remove_file(&one).unwrap();
+        std::fs::remove_file(&two).unwrap();
+        assert_eq!(a.segments, b.segments);
+        assert_eq!(a.voice, b.voice);
     }
 }
