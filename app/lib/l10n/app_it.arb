@@ -505,5 +505,21 @@
   "boardSingers": "{n, plural, =1{1 persona} other{{n} persone}}",
   "keyOnlineSong": "vedi nella classifica online",
   "boardNoSong": "Nessuno ha ancora inviato un punteggio di questa canzone alla classifica online",
-  "boardLoading": "Caricamento della classifica online…"
+  "boardLoading": "Caricamento della classifica online…",
+  "youtubeAccount": "Account YouTube",
+  "youtubeAccountHint": "Per i video con limiti di età. yt-dlp usa l'accesso del browser solo durante il download; il programma non salva né invia nulla.",
+  "youtubeChromiumHint": "Su Windows, Chrome, Edge e simili di solito bloccano la lettura. Se non funziona, usa Firefox o un file di cookie.",
+  "youtubeAccountOff": "Disattivato",
+  "youtubeAccountFile": "File di cookie",
+  "cookiesFile": "File di cookie",
+  "cookiesFileHint": "cookies.txt esportato dal browser con un'estensione (formato Netscape). Nessun file scelto.",
+  "youtubeWarnTitle": "Usare il tuo account YouTube?",
+  "youtubeWarnText": "Per scaricare video con limiti di età, yt-dlp leggerà i cookie di YouTube dal browser scelto (o dal file) per ogni canzone scaricata, ed entrerà come te. Devi aver fatto l'accesso a YouTube in quel browser, con un account maggiorenne.\n\nKara-o-que non salva, non mostra e non invia questi cookie: passano solo a yt-dlp, sul tuo computer. Danno comunque accesso al tuo account: non condividere il file di cookie.\n\nA Google non piacciono i download automatici e, in rari casi, può chiedere una verifica o limitare l'account. Se preferisci, usa un account secondario.",
+  "useAccount": "Usa il mio account",
+  "errAgeRestricted": "Video con limiti di età",
+  "errAgeRestrictedDo": "YouTube consente questo video solo agli account maggiorenni. Attiva “Account YouTube” in {where} e riprova.",
+  "errAgeAccount": "YouTube l'ha rifiutato anche con il tuo account",
+  "errAgeAccountDo": "Controlla di aver fatto l'accesso a YouTube in quel browser, con un account maggiorenne, e riprova. ({detail})",
+  "errCookies": "Non sono riuscito a leggere il tuo account YouTube",
+  "errCookiesDo": "Chiudi il browser e riprova. Chrome ed Edge su Windows di solito lo bloccano: usa Firefox o un file di cookie in {where}. ({detail})"
 }

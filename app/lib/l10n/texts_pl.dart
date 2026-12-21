@@ -1749,4 +1749,62 @@ class TextsPl extends Texts {
 
   @override
   String get boardLoading => 'Wczytywanie rankingu online…';
+
+  @override
+  String get youtubeAccount => 'Konto YouTube';
+
+  @override
+  String get youtubeAccountHint =>
+      'Do filmów z ograniczeniem wiekowym. yt-dlp używa logowania z przeglądarki tylko podczas pobierania; program niczego nie zapisuje ani nie wysyła.';
+
+  @override
+  String get youtubeChromiumHint =>
+      'W Windows Chrome, Edge i podobne zwykle blokują odczyt. Jeśli się nie uda, użyj Firefoksa lub pliku cookies.';
+
+  @override
+  String get youtubeAccountOff => 'Wyłączone';
+
+  @override
+  String get youtubeAccountFile => 'Plik cookies';
+
+  @override
+  String get cookiesFile => 'Plik cookies';
+
+  @override
+  String get cookiesFileHint =>
+      'cookies.txt wyeksportowany z przeglądarki przez rozszerzenie (format Netscape). Nie wybrano pliku.';
+
+  @override
+  String get youtubeWarnTitle => 'Użyć Twojego konta YouTube?';
+
+  @override
+  String get youtubeWarnText =>
+      'Aby pobierać filmy z ograniczeniem wiekowym, yt-dlp przy każdej pobieranej piosence odczyta pliki cookies YouTube z wybranej przeglądarki (lub z pliku) i zaloguje się jako Ty. Musisz być zalogowany do YouTube w tej przeglądarce, na koncie osoby pełnoletniej.\n\nKara-o-que nie zapisuje, nie pokazuje i nie wysyła tych cookies: trafiają tylko do yt-dlp, na Twoim komputerze. Mimo to dają dostęp do Twojego konta: nie udostępniaj pliku cookies.\n\nGoogle nie lubi automatycznego pobierania i w rzadkich przypadkach może poprosić o weryfikację lub ograniczyć konto. Jeśli wolisz, użyj konta pomocniczego.';
+
+  @override
+  String get useAccount => 'Użyj mojego konta';
+
+  @override
+  String get errAgeRestricted => 'Film z ograniczeniem wiekowym';
+
+  @override
+  String errAgeRestrictedDo(String where) {
+    return 'YouTube udostępnia ten film tylko kontom pełnoletnim. Włącz „Konto YouTube” w $where i spróbuj ponownie.';
+  }
+
+  @override
+  String get errAgeAccount => 'YouTube odmówił nawet z Twoim kontem';
+
+  @override
+  String errAgeAccountDo(String detail) {
+    return 'Sprawdź, czy jesteś zalogowany do YouTube w tej przeglądarce, na koncie pełnoletnim, i spróbuj ponownie. ($detail)';
+  }
+
+  @override
+  String get errCookies => 'Nie udało się odczytać Twojego konta YouTube';
+
+  @override
+  String errCookiesDo(String where, String detail) {
+    return 'Zamknij przeglądarkę i spróbuj ponownie. Chrome i Edge w Windows zwykle to blokują: użyj Firefoksa lub pliku cookies w $where. ($detail)';
+  }
 }

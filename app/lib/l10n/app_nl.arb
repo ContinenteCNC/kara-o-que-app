@@ -505,5 +505,21 @@
   "boardSingers": "{n, plural, =1{1 persoon} other{{n} personen}}",
   "keyOnlineSong": "bekijk in de online ranglijst",
   "boardNoSong": "Niemand heeft nog een score voor dit nummer naar de online ranglijst gestuurd",
-  "boardLoading": "Online ranglijst laden…"
+  "boardLoading": "Online ranglijst laden…",
+  "youtubeAccount": "YouTube-account",
+  "youtubeAccountHint": "Voor video's met leeftijdsbeperking. yt-dlp gebruikt de aanmelding van de browser alleen tijdens het downloaden; het programma bewaart en verstuurt niets.",
+  "youtubeChromiumHint": "Op Windows blokkeren Chrome, Edge en vergelijkbare browsers het lezen meestal. Lukt het niet, gebruik dan Firefox of een cookiebestand.",
+  "youtubeAccountOff": "Uit",
+  "youtubeAccountFile": "Cookiebestand",
+  "cookiesFile": "Cookiebestand",
+  "cookiesFileHint": "cookies.txt, met een extensie uit de browser geëxporteerd (Netscape-formaat). Geen bestand gekozen.",
+  "youtubeWarnTitle": "Je YouTube-account gebruiken?",
+  "youtubeWarnText": "Om video's met leeftijdsbeperking te downloaden, leest yt-dlp bij elk gedownload nummer de YouTube-cookies uit de gekozen browser (of het bestand) en meldt zich aan als jou. Je moet in die browser bij YouTube zijn aangemeld, met een meerderjarig account.\n\nKara-o-que bewaart, toont en verstuurt deze cookies niet: ze gaan alleen naar yt-dlp, op je computer. Toch geven ze toegang tot je account: deel het cookiebestand niet.\n\nGoogle houdt niet van automatische downloads en kan in zeldzame gevallen om verificatie vragen of het account beperken. Gebruik desgewenst een tweede account.",
+  "useAccount": "Mijn account gebruiken",
+  "errAgeRestricted": "Video met leeftijdsbeperking",
+  "errAgeRestrictedDo": "YouTube staat deze video alleen toe voor meerderjarige accounts. Zet „YouTube-account” aan in {where} en probeer het opnieuw.",
+  "errAgeAccount": "YouTube weigerde zelfs met je account",
+  "errAgeAccountDo": "Controleer of je in die browser bij YouTube bent aangemeld, met een meerderjarig account, en probeer het opnieuw. ({detail})",
+  "errCookies": "Kon je YouTube-account niet lezen",
+  "errCookiesDo": "Sluit de browser en probeer het opnieuw. Chrome en Edge blokkeren dit op Windows meestal: gebruik Firefox of een cookiebestand in {where}. ({detail})"
 }

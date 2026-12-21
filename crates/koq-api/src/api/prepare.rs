@@ -4,6 +4,7 @@ use super::{AppError, Problem};
 use crate::data::{data, lock};
 use koq_prep::batch::{Batch, State};
 use koq_prep::inbox::{self, Refusal};
+use koq_prep::tools::Cookies;
 use koq_prep::uvr::{Method, Model, Uvr};
 use koq_prep::{PrepError, Step};
 use koq_store::songs;
@@ -48,6 +49,7 @@ struct Where {
     inbox: PathBuf,
     uvr: Option<Uvr>,
     model: Model,
+    cookies: Cookies,
 }
 
 fn place(english: bool) -> Result<Where, AppError> {
@@ -61,7 +63,15 @@ fn place(english: bool) -> Result<Where, AppError> {
             data: d.dir.clone(),
         }),
         model: Model::chosen(&d.config),
+        cookies: cookies(&d.config),
     })
+}
+
+/// A conta do YouTube escolhida em Configurações; o yt-dlp lê os cookies só na hora de baixar.
+pub(crate) fn cookies(c: &koq_store::config::Config) -> Cookies {
+    let how: Option<String> = c.get("youtube", "cookies");
+    let file: Option<String> = c.get("youtube", "cookies_file");
+    Cookies::from_config(how.as_deref(), file.as_deref())
 }
 
 fn issue(r: Refusal) -> InboxIssue {
@@ -112,7 +122,7 @@ pub fn prepare_songs(english: bool) -> Result<u32, AppError> {
         .collect();
     let count = items.len() as u32;
     if count > 0 {
-        *batch = Some(Batch::start(uvr, w.model, w.inbox, items));
+        *batch = Some(Batch::start(uvr, w.model, w.cookies, w.inbox, items));
     }
     Ok(count)
 }
@@ -175,6 +185,15 @@ fn problem(e: PrepError) -> AppError {
         PrepError::Cancelled => Problem::Cancelled.into(),
         PrepError::FolderExists => Problem::FolderExists.into(),
         PrepError::Download(d) => Problem::DownloadFailed.with(d),
+        PrepError::AgeRestricted {
+            account: false,
+            detail,
+        } => Problem::AgeRestricted.with(detail),
+        PrepError::AgeRestricted {
+            account: true,
+            detail,
+        } => Problem::AgeRestrictedAccount.with(detail),
+        PrepError::Cookies(d) => Problem::CookiesFailed.with(d),
         PrepError::Separation(d) => Problem::SeparationFailed.with(d),
         PrepError::NoStems(d) => Problem::NoStems.with(d),
         PrepError::Storage(d) => Problem::Storage.with(d),

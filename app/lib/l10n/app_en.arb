@@ -505,5 +505,21 @@
   "boardSingers": "{n, plural, =1{1 person} other{{n} people}}",
   "keyOnlineSong": "see in the online ranking",
   "boardNoSong": "Nobody has sent a score for this song to the online ranking yet",
-  "boardLoading": "Loading the online ranking…"
+  "boardLoading": "Loading the online ranking…",
+  "youtubeAccount": "YouTube account",
+  "youtubeAccountHint": "For age-restricted videos. yt-dlp uses the browser's login only while downloading; the program stores and sends nothing.",
+  "youtubeChromiumHint": "On Windows, Chrome, Edge and similar browsers usually block this. If it fails, use Firefox or a cookies file.",
+  "youtubeAccountOff": "Off",
+  "youtubeAccountFile": "Cookies file",
+  "cookiesFile": "Cookies file",
+  "cookiesFileHint": "cookies.txt exported from the browser by an extension (Netscape format). No file chosen.",
+  "youtubeWarnTitle": "Use your YouTube account?",
+  "youtubeWarnText": "To download age-restricted videos, yt-dlp will read YouTube's cookies from the chosen browser (or the file) for every song it downloads, and sign in as you. You must be signed in to YouTube in that browser, with an adult account.\n\nKara-o-que does not store, show or send these cookies: they only go to yt-dlp, on your computer. Still, they give access to your account: do not share the cookies file.\n\nGoogle dislikes automated downloads and, in rare cases, may ask for verification or limit the account. If you prefer, use a secondary account.",
+  "useAccount": "Use my account",
+  "errAgeRestricted": "Age-restricted video",
+  "errAgeRestrictedDo": "YouTube only allows this video for adult accounts. Turn on “YouTube account” in {where} and try again.",
+  "errAgeAccount": "YouTube refused even with your account",
+  "errAgeAccountDo": "Check that you are signed in to YouTube in that browser, with an adult account, and try again. ({detail})",
+  "errCookies": "Could not read your YouTube account",
+  "errCookiesDo": "Close the browser and try again. Chrome and Edge on Windows usually block this: use Firefox or a cookies file in {where}. ({detail})"
 }

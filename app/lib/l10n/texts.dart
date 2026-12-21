@@ -3155,6 +3155,102 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Buscando o placar online…'**
   String get boardLoading;
+
+  /// No description provided for @youtubeAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta do YouTube'**
+  String get youtubeAccount;
+
+  /// No description provided for @youtubeAccountHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para vídeos com restrição de idade. O yt-dlp usa o login do navegador só na hora de baixar; o programa não guarda nem envia nada.'**
+  String get youtubeAccountHint;
+
+  /// No description provided for @youtubeChromiumHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'No Windows, Chrome, Edge e parecidos costumam bloquear a leitura. Se falhar, use o Firefox ou um arquivo de cookies.'**
+  String get youtubeChromiumHint;
+
+  /// No description provided for @youtubeAccountOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligada'**
+  String get youtubeAccountOff;
+
+  /// No description provided for @youtubeAccountFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo de cookies'**
+  String get youtubeAccountFile;
+
+  /// No description provided for @cookiesFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo de cookies'**
+  String get cookiesFile;
+
+  /// No description provided for @cookiesFileHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'cookies.txt exportado do navegador por uma extensão (formato Netscape). Nenhum arquivo escolhido.'**
+  String get cookiesFileHint;
+
+  /// No description provided for @youtubeWarnTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar sua conta do YouTube?'**
+  String get youtubeWarnTitle;
+
+  /// No description provided for @youtubeWarnText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para baixar vídeos com restrição de idade, o yt-dlp vai ler os cookies do YouTube do navegador escolhido (ou do arquivo) a cada música baixada, e entrar como você. Você precisa estar logado no YouTube nesse navegador, numa conta de maior de idade.\n\nO Kara-o-que não guarda, não mostra e não envia esses cookies: eles só passam para o yt-dlp, no seu computador. Mesmo assim, eles dão acesso à sua conta: não compartilhe o arquivo de cookies.\n\nO Google não gosta de downloads automáticos e, em casos raros, pode pedir verificação ou limitar a conta. Se preferir, use uma conta secundária.'**
+  String get youtubeWarnText;
+
+  /// No description provided for @useAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar minha conta'**
+  String get useAccount;
+
+  /// No description provided for @errAgeRestricted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vídeo com restrição de idade'**
+  String get errAgeRestricted;
+
+  /// No description provided for @errAgeRestrictedDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O YouTube só libera este vídeo para contas de maior de idade. Ligue “Conta do YouTube” em {where} e tente de novo.'**
+  String errAgeRestrictedDo(String where);
+
+  /// No description provided for @errAgeAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'O YouTube não liberou nem com a sua conta'**
+  String get errAgeAccount;
+
+  /// No description provided for @errAgeAccountDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira se você está logado no YouTube nesse navegador, numa conta de maior de idade, e tente de novo. ({detail})'**
+  String errAgeAccountDo(String detail);
+
+  /// No description provided for @errCookies.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui ler sua conta do YouTube'**
+  String get errCookies;
+
+  /// No description provided for @errCookiesDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Feche o navegador e tente de novo. Chrome e Edge no Windows costumam bloquear: use o Firefox ou um arquivo de cookies em {where}. ({detail})'**
+  String errCookiesDo(String where, String detail);
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

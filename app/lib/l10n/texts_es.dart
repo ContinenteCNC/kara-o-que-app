@@ -1750,4 +1750,62 @@ class TextsEs extends Texts {
 
   @override
   String get boardLoading => 'Cargando la clasificación en línea…';
+
+  @override
+  String get youtubeAccount => 'Cuenta de YouTube';
+
+  @override
+  String get youtubeAccountHint =>
+      'Para vídeos con restricción de edad. yt-dlp usa la sesión del navegador solo al descargar; el programa no guarda ni envía nada.';
+
+  @override
+  String get youtubeChromiumHint =>
+      'En Windows, Chrome, Edge y similares suelen bloquear la lectura. Si falla, usa Firefox o un archivo de cookies.';
+
+  @override
+  String get youtubeAccountOff => 'Desactivada';
+
+  @override
+  String get youtubeAccountFile => 'Archivo de cookies';
+
+  @override
+  String get cookiesFile => 'Archivo de cookies';
+
+  @override
+  String get cookiesFileHint =>
+      'cookies.txt exportado del navegador con una extensión (formato Netscape). Ningún archivo elegido.';
+
+  @override
+  String get youtubeWarnTitle => '¿Usar tu cuenta de YouTube?';
+
+  @override
+  String get youtubeWarnText =>
+      'Para descargar vídeos con restricción de edad, yt-dlp leerá las cookies de YouTube del navegador elegido (o del archivo) en cada canción descargada, y entrará como tú. Debes tener la sesión de YouTube iniciada en ese navegador, con una cuenta de mayor de edad.\n\nKara-o-que no guarda, no muestra ni envía esas cookies: solo pasan a yt-dlp, en tu ordenador. Aun así, dan acceso a tu cuenta: no compartas el archivo de cookies.\n\nA Google no le gustan las descargas automáticas y, en casos raros, puede pedir verificación o limitar la cuenta. Si lo prefieres, usa una cuenta secundaria.';
+
+  @override
+  String get useAccount => 'Usar mi cuenta';
+
+  @override
+  String get errAgeRestricted => 'Vídeo con restricción de edad';
+
+  @override
+  String errAgeRestrictedDo(String where) {
+    return 'YouTube solo permite este vídeo a cuentas de mayores de edad. Activa “Cuenta de YouTube” en $where e inténtalo de nuevo.';
+  }
+
+  @override
+  String get errAgeAccount => 'YouTube no lo permitió ni con tu cuenta';
+
+  @override
+  String errAgeAccountDo(String detail) {
+    return 'Comprueba que tienes la sesión de YouTube iniciada en ese navegador, con una cuenta de mayor de edad, e inténtalo de nuevo. ($detail)';
+  }
+
+  @override
+  String get errCookies => 'No pude leer tu cuenta de YouTube';
+
+  @override
+  String errCookiesDo(String where, String detail) {
+    return 'Cierra el navegador e inténtalo de nuevo. Chrome y Edge en Windows suelen bloquearlo: usa Firefox o un archivo de cookies en $where. ($detail)';
+  }
 }

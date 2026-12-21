@@ -36,6 +36,12 @@ pub enum Problem {
     FolderExists,
     /// O yt-dlp não baixou a música.
     DownloadFailed,
+    /// O vídeo tem restrição de idade e a conta do YouTube está desligada nas configurações.
+    AgeRestricted,
+    /// Restrição de idade mesmo com a conta: sem login no YouTube naquele navegador, ou idade não confirmada.
+    AgeRestrictedAccount,
+    /// O yt-dlp não leu os cookies do navegador ou do arquivo escolhido.
+    CookiesFailed,
     /// O UVR não separou.
     SeparationFailed,
     /// O modelo escolhido não separa a voz do resto.

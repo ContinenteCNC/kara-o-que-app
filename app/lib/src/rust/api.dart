@@ -67,6 +67,15 @@ enum Problem {
   /// O yt-dlp não baixou a música.
   downloadFailed,
 
+  /// O vídeo tem restrição de idade e a conta do YouTube está desligada nas configurações.
+  ageRestricted,
+
+  /// Restrição de idade mesmo com a conta: sem login no YouTube naquele navegador, ou idade não confirmada.
+  ageRestrictedAccount,
+
+  /// O yt-dlp não leu os cookies do navegador ou do arquivo escolhido.
+  cookiesFailed,
+
   /// O UVR não separou.
   separationFailed,
 
