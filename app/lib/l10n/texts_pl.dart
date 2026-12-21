@@ -1899,111 +1899,111 @@ class TextsPl extends Texts {
   }
 
   @override
-  String get createScale => 'Criar escala';
+  String get createScale => 'Utwórz gamę';
 
   @override
-  String get keyCreateScale => 'criar escala';
+  String get keyCreateScale => 'utwórz gamę';
 
   @override
-  String get scaleScreen => 'Escala de treino';
+  String get scaleScreen => 'Gama do ćwiczeń';
 
   @override
   String get scaleIntro =>
-      'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.';
+      'Program gra gamę na fortepianie i dodaje ją do Biblioteki jak piosenkę. Gamy do ćwiczeń zostają tylko w historii, poza rankingiem.';
 
   @override
-  String get scaleKind => 'Escala';
+  String get scaleKind => 'Gama';
 
   @override
-  String get scaleMajor => 'Maior';
+  String get scaleMajor => 'Durowa';
 
   @override
-  String get scaleNaturalMinor => 'Menor natural';
+  String get scaleNaturalMinor => 'Molowa naturalna';
 
   @override
-  String get scaleHarmonicMinor => 'Menor harmônica';
+  String get scaleHarmonicMinor => 'Molowa harmoniczna';
 
   @override
-  String get scaleMelodicMinor => 'Menor melódica';
+  String get scaleMelodicMinor => 'Molowa melodyczna';
 
   @override
   String get scaleMelodicHint =>
-      'Sobe com a 6ª e a 7ª maiores e desce como a menor natural';
+      'W górę z wielką sekstą i septymą, w dół jak molowa naturalna';
 
   @override
-  String get scaleMajorPentatonic => 'Pentatônica maior';
+  String get scaleMajorPentatonic => 'Pentatonika durowa';
 
   @override
-  String get scaleMinorPentatonic => 'Pentatônica menor';
+  String get scaleMinorPentatonic => 'Pentatonika molowa';
 
   @override
-  String get scaleChromatic => 'Cromática';
+  String get scaleChromatic => 'Chromatyczna';
 
   @override
-  String get scaleDorian => 'Modo dórico';
+  String get scaleDorian => 'Skala dorycka';
 
   @override
-  String get scalePhrygian => 'Modo frígio';
+  String get scalePhrygian => 'Skala frygijska';
 
   @override
-  String get scaleLydian => 'Modo lídio';
+  String get scaleLydian => 'Skala lidyjska';
 
   @override
-  String get scaleMixolydian => 'Modo mixolídio';
+  String get scaleMixolydian => 'Skala miksolidyjska';
 
   @override
-  String get scaleLocrian => 'Modo lócrio';
+  String get scaleLocrian => 'Skala lokrycka';
 
   @override
-  String get scaleTonic => 'Tom';
+  String get scaleTonic => 'Tonika';
 
   @override
-  String get scaleTonicHint => 'A nota em que a escala começa e termina';
+  String get scaleTonicHint =>
+      'Dźwięk, od którego gama się zaczyna i na którym kończy';
 
   @override
-  String get scaleOctave => 'Oitava';
+  String get scaleOctave => 'Oktawa';
 
   @override
   String get scaleOctaveHint =>
-      'A 4 é a do dó central do piano. Vozes graves costumam ir bem na 2 e na 3; agudas, na 3 e na 4';
+      '4 to oktawa środkowego C. Niskim głosom zwykle pasują 2 i 3, wysokim 3 i 4';
 
   @override
-  String get scaleSpan => 'Extensão';
+  String get scaleSpan => 'Zakres';
 
   @override
-  String get scaleSpanOne => '1 oitava';
+  String get scaleSpanOne => '1 oktawa';
 
   @override
-  String get scaleSpanTwo => '2 oitavas';
+  String get scaleSpanTwo => '2 oktawy';
 
   @override
-  String get scaleDirection => 'Sentido';
+  String get scaleDirection => 'Kierunek';
 
   @override
-  String get scaleUp => 'Sobe';
+  String get scaleUp => 'W górę';
 
   @override
-  String get scaleDown => 'Desce';
+  String get scaleDown => 'W dół';
 
   @override
-  String get scaleUpDown => 'Sobe e desce';
+  String get scaleUpDown => 'W górę i w dół';
 
   @override
-  String get scaleNoteLength => 'Duração de cada nota';
+  String get scaleNoteLength => 'Długość każdej nuty';
 
   @override
-  String get scaleGap => 'Espaço entre as notas';
+  String get scaleGap => 'Odstęp między nutami';
 
   @override
   String get scaleGapHint =>
-      'Silêncio para respirar ou se preparar para a próxima nota';
+      'Cisza na oddech lub przygotowanie do następnej nuty';
 
   @override
-  String get scaleRepeats => 'Repetições';
+  String get scaleRepeats => 'Powtórzenia';
 
   @override
-  String get scaleRepeatsHint =>
-      'Entre uma repetição e outra há uma pausa de 1,5 s';
+  String get scaleRepeatsHint => 'Między powtórzeniami jest przerwa 1,5 s';
 
   @override
   String scaleSeconds(String s) {
@@ -2011,56 +2011,56 @@ class TextsPl extends Texts {
   }
 
   @override
-  String get scaleNotes => 'Notas';
+  String get scaleNotes => 'Nuty';
 
   @override
   String scaleTotal(String time) {
-    return 'Duração total: $time';
+    return 'Łączny czas: $time';
   }
 
   @override
-  String get scaleCreate => 'Criar e abrir';
+  String get scaleCreate => 'Utwórz i otwórz';
 
   @override
-  String get scaleCreating => 'Criando a escala...';
+  String get scaleCreating => 'Tworzenie gamy...';
 
   @override
-  String get scaleCreated => 'Escala criada na Biblioteca';
+  String get scaleCreated => 'Gama dodana do Biblioteki';
 
   @override
-  String get scaleExisted => 'Essa escala já existia: é ela que vai abrir';
+  String get scaleExisted => 'Ta gama już istniała: otwieram ją';
 
   @override
-  String get scaleFolder => 'Escalas de treino';
+  String get scaleFolder => 'Gamy do ćwiczeń';
 
   @override
-  String get scaleNoteNames => 'Dó,Dó#,Ré,Ré#,Mi,Fá,Fá#,Sol,Sol#,Lá,Lá#,Si';
+  String get scaleNoteNames => 'C,C#,D,D#,E,F,F#,G,G#,A,A#,H';
 
   @override
-  String get stateExercise => 'Escala de treino';
+  String get stateExercise => 'Gama do ćwiczeń';
 
   @override
-  String get filterExercises => 'Escalas';
+  String get filterExercises => 'Gamy';
 
   @override
   String get exerciseOffBoard =>
-      'Escala de treino: fica só no histórico, fora do placar';
+      'Gama do ćwiczeń: tylko w historii, poza rankingiem';
 
   @override
   String scaleTitle(String note, String scale) {
-    return 'Escala $note $scale';
+    return 'Gama $note $scale';
   }
 
   @override
-  String get scaleSound => 'Som';
+  String get scaleSound => 'Dźwięk';
 
   @override
-  String get scaleSoundPiano => 'Piano';
+  String get scaleSoundPiano => 'Fortepian';
 
   @override
-  String get scaleSoundSynth => 'Sintetizado';
+  String get scaleSoundSynth => 'Syntetyczny';
 
   @override
   String get scaleSoundPianoHint =>
-      'Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)';
+      'Nagrany fortepian koncertowy (Salamander Grand Piano, Alexander Holm, licencja CC-BY 3.0)';
 }

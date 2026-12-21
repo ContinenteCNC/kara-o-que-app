@@ -25,6 +25,7 @@ W zwykłych grach karaoke każda nuta to tak albo nie: trafiłeś w ramkę albo 
 - 🎙️ **Nagrywaj swój głos** i odsłuchuj go z podkładem, z pogłosem, korektorem i kompresorem. Eksport do MP3 lub WAV.
 - 🎚️ **Zmień tonację** (od -6 do +6 półtonów) i **tempo** (od 50% do 150%) piosenki, razem lub osobno, żeby ćwiczyć albo dopasować ją do głosu.
 - 🔊 **Ta sama głośność dla każdej piosenki** i **odsłuch głosu na żywo** w głośnikach.
+- 🎹 **Gamy do ćwiczeń**: program tworzy gamy (durową, molowe, pentatoniki, chromatyczną i skale modalne) od dowolnego dźwięku i w dowolnej oktawie, grane na nagranym fortepianie koncertowym, i dodaje je do Biblioteki jak piosenki. Zostają tylko w historii, poza rankingiem.
 - ✂️ **Nowe piosenki**: oddziela głos od podkładu za pomocą [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Wszystko klawiaturą lub myszą**, w 10 językach: portugalskim, angielskim, hiszpańskim, francuskim, niemieckim, włoskim, niderlandzkim, polskim, rosyjskim i ukraińskim.
 
@@ -53,7 +54,7 @@ Program czyta piosenki w formacie **UltraStar Deluxe**: jeden folder na piosenk�
    - **Gotowa**: ma piosenkę, oddzielony głos i podkład.
    - **Bez oddzielonego głosu**: można ją śpiewać, ale bez krzywej oryginalnego głosu i bez ściszania wokalu.
    - **Bez dźwięku** lub **Błąd w .txt**: brakuje pliku audio albo `.txt` ma błąd (komunikat podaje wiersz).
-3. `Ctrl+F` szuka po tytule, wykonawcy lub fragmencie tekstu. Filtry u góry pokazują **Wszystkie**, **Gotowe**, **Duety**, **Nigdy nie śpiewane** i **Z rekordem**.
+3. `Ctrl+F` szuka po tytule, wykonawcy lub fragmencie tekstu. Filtry u góry pokazują **Wszystkie**, **Gotowe**, **Duety**, **Nigdy nie śpiewane**, **Z rekordem** i **Gamy**.
 
 Nie masz jeszcze piosenek? Zobacz krok 10.
 
@@ -184,6 +185,8 @@ Za pierwszym razem prosi o pobranie **yt-dlp** i **Deno** (68 MB, do czytania Yo
 W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model UVR. Domyślny to MB-Roformer-Kim; inne modele instaluje się przez sam UVR. Z kartą graficzną NVIDIA 4-minutowa piosenka zajmuje około półtorej minuty; na samym procesorze znacznie dłużej.
 
 ![Ustawienia > Piosenki i separacja: foldery, UVR i konto YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Gamy do ćwiczeń**: w **Biblioteka > Utwórz gamę** (`Ctrl+E`) wybierasz gamę (durową, molową naturalną, harmoniczną lub melodyczną, pentatonikę durową lub molową, chromatyczną albo skale dorycką, frygijską, lidyjską, miksolidyjską i lokrycką), tonikę, oktawę, zakres (1 lub 2 oktawy), kierunek (w górę, w dół albo w górę i w dół), długość każdej nuty, odstęp między nutami, powtórzenia i dźwięk: **Fortepian** ([Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) Alexandra Holma, CC-BY 3.0, nastrojony przez program w stroju równomiernie temperowanym) lub **Syntetyczny**. Ekran pokazuje nuty i łączny czas. **C** ją tworzy: program zapisuje `.txt` UltraStar i dźwięk w `Gamy do ćwiczeń`, w twoim folderze piosenek, i otwiera gamę do śpiewania. Gama z tymi samymi nutami i czasami nie jest tworzona ponownie: otwiera się istniejąca. Wyniki na gamach zostają tylko w historii, poza rankingiem lokalnym i online.
 
 ### 11. Ustawienia po kolei
 

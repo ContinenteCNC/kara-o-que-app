@@ -261,4 +261,5 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   tabela. Medido na escala de dó3: 15 notas a 0,2 dB (antes, até 8 dB; fá#3 e lá3 eram as baixas).
 - Detector (YIN, 70-1100 Hz) não ouve abaixo de ~D2: escala na oitava 2 com piano deu 8016 contra o próprio `.txt`;
   oitavas 3 e 4 deram 9397 e 9587.
-- Textos novos só em pt e en durante os testes; os 10 idiomas antes de juntar na main (combinado com o dono).
+- Textos novos só em pt e en durante os testes; os 10 idiomas antes de juntar na main (combinado com o dono). Nomes
+  das notas por idioma em `scaleNoteNames` (12, separados por vírgula): entram no título e no nome da pasta.

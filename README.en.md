@@ -54,7 +54,7 @@ The program reads songs in the **UltraStar Deluxe** format: one folder per song,
    - **Ready**: it has the song, the separate vocals and the instrumental.
    - **No separate vocals**: you can sing it, but without the original voice curve and without turning the vocals down.
    - **No audio** or **Error in the .txt**: the audio file is missing or the `.txt` has an error (the message gives the line).
-3. `Ctrl+F` searches by title, artist or a piece of the lyrics. The filters at the top show **All**, **Ready**, **Duets**, **Never sung** and **With a record**.
+3. `Ctrl+F` searches by title, artist or a piece of the lyrics. The filters at the top show **All**, **Ready**, **Duets**, **Never sung**, **With a record** and **Scales**.
 
 No songs yet? See step 10.
 

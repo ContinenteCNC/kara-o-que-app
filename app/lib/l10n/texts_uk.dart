@@ -1899,168 +1899,168 @@ class TextsUk extends Texts {
   }
 
   @override
-  String get createScale => 'Criar escala';
+  String get createScale => 'Створити гаму';
 
   @override
-  String get keyCreateScale => 'criar escala';
+  String get keyCreateScale => 'створити гаму';
 
   @override
-  String get scaleScreen => 'Escala de treino';
+  String get scaleScreen => 'Навчальна гама';
 
   @override
   String get scaleIntro =>
-      'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.';
+      'Програма грає гаму на фортепіано і додає її до Бібліотеки як пісню. Навчальні гами лишаються тільки в історії, поза таблицею.';
 
   @override
-  String get scaleKind => 'Escala';
+  String get scaleKind => 'Гама';
 
   @override
-  String get scaleMajor => 'Maior';
+  String get scaleMajor => 'Мажор';
 
   @override
-  String get scaleNaturalMinor => 'Menor natural';
+  String get scaleNaturalMinor => 'Натуральний мінор';
 
   @override
-  String get scaleHarmonicMinor => 'Menor harmônica';
+  String get scaleHarmonicMinor => 'Гармонічний мінор';
 
   @override
-  String get scaleMelodicMinor => 'Menor melódica';
+  String get scaleMelodicMinor => 'Мелодичний мінор';
 
   @override
   String get scaleMelodicHint =>
-      'Sobe com a 6ª e a 7ª maiores e desce como a menor natural';
+      'Угору з великими 6-м і 7-м ступенями, униз як натуральний мінор';
 
   @override
-  String get scaleMajorPentatonic => 'Pentatônica maior';
+  String get scaleMajorPentatonic => 'Мажорна пентатоніка';
 
   @override
-  String get scaleMinorPentatonic => 'Pentatônica menor';
+  String get scaleMinorPentatonic => 'Мінорна пентатоніка';
 
   @override
-  String get scaleChromatic => 'Cromática';
+  String get scaleChromatic => 'Хроматична';
 
   @override
-  String get scaleDorian => 'Modo dórico';
+  String get scaleDorian => 'Дорійський лад';
 
   @override
-  String get scalePhrygian => 'Modo frígio';
+  String get scalePhrygian => 'Фригійський лад';
 
   @override
-  String get scaleLydian => 'Modo lídio';
+  String get scaleLydian => 'Лідійський лад';
 
   @override
-  String get scaleMixolydian => 'Modo mixolídio';
+  String get scaleMixolydian => 'Міксолідійський лад';
 
   @override
-  String get scaleLocrian => 'Modo lócrio';
+  String get scaleLocrian => 'Локрійський лад';
 
   @override
-  String get scaleTonic => 'Tom';
+  String get scaleTonic => 'Тоніка';
 
   @override
-  String get scaleTonicHint => 'A nota em que a escala começa e termina';
+  String get scaleTonicHint =>
+      'Нота, з якої гама починається і на якій закінчується';
 
   @override
-  String get scaleOctave => 'Oitava';
+  String get scaleOctave => 'Октава';
 
   @override
   String get scaleOctaveHint =>
-      'A 4 é a do dó central do piano. Vozes graves costumam ir bem na 2 e na 3; agudas, na 3 e na 4';
+      '4 — октава ноти до першої октави. Низьким голосам зазвичай зручні 2 і 3, високим 3 і 4';
 
   @override
-  String get scaleSpan => 'Extensão';
+  String get scaleSpan => 'Діапазон';
 
   @override
-  String get scaleSpanOne => '1 oitava';
+  String get scaleSpanOne => '1 октава';
 
   @override
-  String get scaleSpanTwo => '2 oitavas';
+  String get scaleSpanTwo => '2 октави';
 
   @override
-  String get scaleDirection => 'Sentido';
+  String get scaleDirection => 'Напрямок';
 
   @override
-  String get scaleUp => 'Sobe';
+  String get scaleUp => 'Угору';
 
   @override
-  String get scaleDown => 'Desce';
+  String get scaleDown => 'Униз';
 
   @override
-  String get scaleUpDown => 'Sobe e desce';
+  String get scaleUpDown => 'Угору й униз';
 
   @override
-  String get scaleNoteLength => 'Duração de cada nota';
+  String get scaleNoteLength => 'Тривалість кожної ноти';
 
   @override
-  String get scaleGap => 'Espaço entre as notas';
+  String get scaleGap => 'Проміжок між нотами';
 
   @override
   String get scaleGapHint =>
-      'Silêncio para respirar ou se preparar para a próxima nota';
+      'Тиша, щоб вдихнути або підготуватися до наступної ноти';
 
   @override
-  String get scaleRepeats => 'Repetições';
+  String get scaleRepeats => 'Повтори';
 
   @override
-  String get scaleRepeatsHint =>
-      'Entre uma repetição e outra há uma pausa de 1,5 s';
+  String get scaleRepeatsHint => 'Між повторами пауза 1,5 с';
 
   @override
   String scaleSeconds(String s) {
-    return '$s s';
+    return '$s с';
   }
 
   @override
-  String get scaleNotes => 'Notas';
+  String get scaleNotes => 'Ноти';
 
   @override
   String scaleTotal(String time) {
-    return 'Duração total: $time';
+    return 'Загальна тривалість: $time';
   }
 
   @override
-  String get scaleCreate => 'Criar e abrir';
+  String get scaleCreate => 'Створити й відкрити';
 
   @override
-  String get scaleCreating => 'Criando a escala...';
+  String get scaleCreating => 'Створюємо гаму...';
 
   @override
-  String get scaleCreated => 'Escala criada na Biblioteca';
+  String get scaleCreated => 'Гаму додано до Бібліотеки';
 
   @override
-  String get scaleExisted => 'Essa escala já existia: é ela que vai abrir';
+  String get scaleExisted => 'Така гама вже є: відкриваємо її';
 
   @override
-  String get scaleFolder => 'Escalas de treino';
+  String get scaleFolder => 'Навчальні гами';
 
   @override
-  String get scaleNoteNames => 'Dó,Dó#,Ré,Ré#,Mi,Fá,Fá#,Sol,Sol#,Lá,Lá#,Si';
+  String get scaleNoteNames => 'До,До#,Ре,Ре#,Мі,Фа,Фа#,Соль,Соль#,Ля,Ля#,Сі';
 
   @override
-  String get stateExercise => 'Escala de treino';
+  String get stateExercise => 'Навчальна гама';
 
   @override
-  String get filterExercises => 'Escalas';
+  String get filterExercises => 'Гами';
 
   @override
   String get exerciseOffBoard =>
-      'Escala de treino: fica só no histórico, fora do placar';
+      'Навчальна гама: лише в історії, поза таблицею';
 
   @override
   String scaleTitle(String note, String scale) {
-    return 'Escala $note $scale';
+    return 'Гама $note $scale';
   }
 
   @override
-  String get scaleSound => 'Som';
+  String get scaleSound => 'Звук';
 
   @override
-  String get scaleSoundPiano => 'Piano';
+  String get scaleSoundPiano => 'Фортепіано';
 
   @override
-  String get scaleSoundSynth => 'Sintetizado';
+  String get scaleSoundSynth => 'Синтезатор';
 
   @override
   String get scaleSoundPianoHint =>
-      'Piano de cauda gravado (Salamander Grand Piano, de Alexander Holm, licença CC-BY 3.0)';
+      'Записаний рояль (Salamander Grand Piano, Alexander Holm, ліцензія CC-BY 3.0)';
 }

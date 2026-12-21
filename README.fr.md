@@ -25,6 +25,7 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 - 🎙️ **Enregistrez votre voix** et réécoutez-la avec l'instrumental, avec réverbération, égaliseur et compresseur. Export en MP3 ou WAV.
 - 🎚️ **Changez la tonalité** (de -6 à +6 demi-tons) et le **tempo** (de 50 % à 150 %) de la chanson, ensemble ou séparément, pour vous entraîner ou l'adapter à votre voix.
 - 🔊 **Même volume pour toutes les chansons** et **retour de votre voix dans les enceintes**, en direct.
+- 🎹 **Gammes d’entraînement** : le programme crée des gammes (majeure, mineures, pentatoniques, chromatique et modes) dans n’importe quelle tonalité et octave, jouées sur un piano à queue enregistré, et les ajoute à la Bibliothèque comme des chansons. Elles restent seulement dans l’historique, hors classement.
 - ✂️ **Nouvelles chansons** : sépare la voix de l'instrumental avec [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tout au clavier ou à la souris**, en 10 langues : portugais, anglais, espagnol, français, allemand, italien, néerlandais, polonais, russe et ukrainien.
 
@@ -53,7 +54,7 @@ Le programme lit les chansons au format **UltraStar Deluxe** : un dossier par ch
    - **Prête** : elle a la chanson, la voix séparée et l’instrumental.
    - **Sans voix séparée** : on peut la chanter, mais sans la courbe de la voix originale et sans baisser la voix.
    - **Sans audio** ou **Erreur dans le .txt** : le fichier audio manque ou le `.txt` contient une erreur (le message indique la ligne).
-3. `Ctrl+F` cherche par titre, artiste ou un bout des paroles. Les filtres en haut affichent **Toutes**, **Prêtes**, **Duos**, **Jamais chantées** et **Avec record**.
+3. `Ctrl+F` cherche par titre, artiste ou un bout des paroles. Les filtres en haut affichent **Toutes**, **Prêtes**, **Duos**, **Jamais chantées**, **Avec record** et **Gammes**.
 
 Pas encore de chansons ? Voyez l’étape 10.
 
@@ -184,6 +185,8 @@ La première fois, il demande à télécharger **yt-dlp** et **Deno** (68 Mo, po
 Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouvez changer le modèle UVR. Celui par défaut est MB-Roformer-Kim ; les autres modèles s’installent par UVR lui-même. Avec une carte graphique NVIDIA, une chanson de 4 minutes prend environ une minute et demie ; avec le processeur seul, beaucoup plus.
 
 ![Réglages > Chansons et séparation : dossiers, UVR et compte YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Gammes d’entraînement** : dans **Bibliothèque > Créer une gamme** (`Ctrl+E`), choisissez la gamme (majeure, mineure naturelle, harmonique ou mélodique, pentatonique majeure ou mineure, chromatique, ou les modes dorien, phrygien, lydien, mixolydien et locrien), la tonique, l’octave, l’étendue (1 ou 2 octaves), le sens (montante, descendante, ou monte et descend), la durée de chaque note, l’espace entre les notes, les répétitions et le son : **Piano** (le [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) d’Alexander Holm, CC-BY 3.0, accordé par le programme au tempérament égal) ou **Synthétique**. L’écran montre les notes et la durée totale. **C** la crée : le programme écrit le `.txt` UltraStar et l’audio dans `Gammes d’entraînement`, dans votre dossier de chansons, et ouvre la gamme pour chanter. Une gamme avec les mêmes notes et durées n’est pas recréée : celle qui existe s’ouvre. Les scores sur une gamme restent seulement dans l’historique, hors classement local et en ligne.
 
 ### 11. Les réglages, un par un
 

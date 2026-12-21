@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.13.3 (2026-12-21)
+
+- Escalas de treino nos 10 idiomas: a tela, os nomes das escalas e das notas (Dó Ré Mi em espanhol, francês, italiano,
+  russo e ucraniano; C D E nas outras, com H no alemão e no polonês), a pasta e o título de cada escala saem no idioma
+  do programa. Os READMEs nos 10 idiomas explicam as escalas e o filtro novo "Escalas" da Biblioteca.
+- Teste novo: a tela de escala cabe na janela em todos os idiomas, passando pelos nomes de escala mais compridos.
+
 ## 0.13.2 (2026-12-21)
 
 - **Piano das escalas com o mesmo volume em todas as notas**: as gravações do Salamander variam até 8 dB entre
@@ -41,7 +48,7 @@
   online), como no tom ou andamento mudados. A Biblioteca mostra "Escala de treino" e tem o filtro "Escalas"; o
   resultado e a tela "Antes de cantar" avisam.
 - `koq scale PASTA [...]` cria uma escala pela linha de comando.
-- Textos novos em português e inglês; os outros 8 idiomas vêm antes de juntar na main.
+- Textos novos em português e inglês (os outros 8 idiomas vieram na 0.13.3).
 
 ## 0.12.1 (2026-12-21)
 

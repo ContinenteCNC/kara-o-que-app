@@ -25,6 +25,7 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 - 🎙️ **Neem je stem op** en luister terug met de instrumentale versie, met galm, EQ en compressor. Exporteer naar MP3 of WAV.
 - 🎚️ **Verander de toonsoort** (-6 tot +6 halve tonen) en het **tempo** (50% tot 150%) van het nummer, samen of apart, om te oefenen of zodat het bij je stem past.
 - 🔊 **Hetzelfde volume voor elk nummer** en **je stem live meeluisteren** via de luidsprekers.
+- 🎹 **Oefentoonladders**: het programma maakt toonladders (majeur, mineur, pentatonisch, chromatisch en kerktoonladders) in elke toonsoort en elk octaaf, gespeeld op een opgenomen vleugel, en zet ze als nummers in de Bibliotheek. Ze blijven alleen in de geschiedenis, buiten het scorebord.
 - ✂️ **Nieuwe nummers**: scheidt de stem van de instrumentale versie met [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Alles met toetsenbord of muis**, in 10 talen: Portugees, Engels, Spaans, Frans, Duits, Italiaans, Nederlands, Pools, Russisch en Oekraïens.
 
@@ -53,7 +54,7 @@ Het programma leest nummers in het formaat van **UltraStar Deluxe**: één map p
    - **Klaar**: het heeft het nummer, de losse stem en de instrumentale versie.
    - **Zonder losse stem**: je kunt het zingen, maar zonder de curve van de originele stem en zonder de stem zachter te zetten.
    - **Zonder geluid** of **Fout in de .txt**: het audiobestand ontbreekt of de `.txt` bevat een fout (de melding noemt de regel).
-3. `Ctrl+F` zoekt op titel, artiest of een stukje tekst. De filters bovenaan tonen **Alle**, **Klaar**, **Duetten**, **Nooit gezongen** en **Met record**.
+3. `Ctrl+F` zoekt op titel, artiest of een stukje tekst. De filters bovenaan tonen **Alle**, **Klaar**, **Duetten**, **Nooit gezongen**, **Met record** en **Toonladders**.
 
 Nog geen nummers? Zie stap 10.
 
@@ -184,6 +185,8 @@ De eerste keer vraagt het om **yt-dlp** en **Deno** (68 MB, om YouTube te lezen)
 In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-model wisselen. De standaard is MB-Roformer-Kim; andere modellen installeer je via UVR zelf. Met een NVIDIA-videokaart duurt een nummer van 4 minuten ongeveer anderhalve minuut; alleen met de processor veel langer.
 
 ![Instellingen > Nummers en scheiding: mappen, UVR en YouTube-account](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Oefentoonladders**: in **Bibliotheek > Toonladder maken** (`Ctrl+E`) kies je de toonladder (majeur, natuurlijk, harmonisch of melodisch mineur, majeur- of mineur-pentatonisch, chromatisch, of de modi Dorisch, Frygisch, Lydisch, Mixolydisch en Locrisch), de grondtoon, het octaaf, de omvang (1 of 2 octaven), de richting (omhoog, omlaag, of omhoog en omlaag), de duur van elke noot, de ruimte tussen noten, de herhalingen en de klank: **Piano** (de [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) van Alexander Holm, CC-BY 3.0, door het programma gelijkzwevend gestemd) of **Synthetisch**. Het scherm toont de noten en de totale duur. **C** maakt hem: het programma schrijft de UltraStar-`.txt` en de audio naar `Oefentoonladders` in je nummermap en opent de toonladder om te zingen. Een toonladder met dezelfde noten en tijden wordt niet opnieuw gemaakt: de bestaande gaat open. Scores op toonladders blijven alleen in de geschiedenis, buiten het lokale en online scorebord.
 
 ### 11. De instellingen, een voor een
 

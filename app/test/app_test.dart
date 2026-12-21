@@ -1006,6 +1006,29 @@ void main() {
     expect(find.text('Escala criada na Biblioteca'), findsOneWidget);
   });
 
+  testWidgets('a tela de escala cabe em todos os idiomas', (tester) async {
+    for (final (language, _) in languages) {
+      setLanguage(language);
+      await start(tester);
+      await key(tester, LogicalKeyboardKey.enter);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+      await key(tester, LogicalKeyboardKey.keyE);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+      expect(tester.takeException(), isNull, reason: language);
+      // Passa pelos nomes de escala mais compridos (menores e modos).
+      for (var i = 0; i < 11; i++) {
+        await key(tester, LogicalKeyboardKey.arrowRight);
+        expect(tester.takeException(), isNull, reason: language);
+      }
+      for (var i = 0; i < 9; i++) {
+        await key(tester, LogicalKeyboardKey.arrowDown);
+        expect(tester.takeException(), isNull, reason: language);
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+    setLanguage('pt');
+  });
+
   testWidgets('sem o UVR, mostra onde baixar', (tester) async {
     rust.hasUvr = false;
     await start(tester);

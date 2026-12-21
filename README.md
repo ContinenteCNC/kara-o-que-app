@@ -54,7 +54,7 @@ O programa lê músicas no formato do **UltraStar Deluxe**: uma pasta por músic
    - **Pronta**: tem a música, a voz separada e o instrumental.
    - **Sem voz separada**: dá para cantar, mas sem a curva da voz original e sem baixar o vocal.
    - **Sem áudio** ou **Erro no .txt**: falta o arquivo de áudio ou o `.txt` tem um erro (a mensagem diz a linha).
-3. `Ctrl+F` busca por título, artista ou um trecho da letra. Os filtros no alto mostram **Todas**, **Prontas**, **Duetos**, **Nunca cantadas** e **Com recorde**.
+3. `Ctrl+F` busca por título, artista ou um trecho da letra. Os filtros no alto mostram **Todas**, **Prontas**, **Duetos**, **Nunca cantadas**, **Com recorde** e **Escalas**.
 
 Não tem músicas ainda? Veja o passo 10.
 
