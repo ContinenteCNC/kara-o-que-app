@@ -1,7 +1,36 @@
 # Código e bibliotecas de terceiros
 
+O Kara-o-que? é MIT ([LICENSE](LICENSE)). O instalador põe esta lista e os textos das licenças em
+`<pasta do programa>\licencas`.
+
 ## LAME (exportar em MP3)
 
-`mp3lame-encoder` (licença LGPL-3.0) e LAME 3.100 (LGPL-2.0 ou posterior), ligados ao programa. Fontes:
-https://github.com/DoumanAsh/mp3lame-sys e https://lame.sourceforge.io. Ao distribuir o programa, incluir as duas
-licenças e manter possível trocar a biblioteca (o código do Kara-o-que? é público, o que atende a isso).
+`mp3lame-encoder` e `mp3lame-sys` (LGPL-3.0) e LAME 3.100 (LGPL-2.0 ou posterior), ligados ao programa. Fontes:
+https://github.com/DoumanAsh/mp3lame-sys e https://lame.sourceforge.io. Textos: `LGPL-3.0.txt`, `GPL-3.0.txt` (a LGPL-3.0
+se apoia nela) e `LAME-LGPL-2.0.txt`. O código do Kara-o-que? é público, então dá para trocar a biblioteca e recompilar.
+
+## Symphonia (ler MP3, OGG, FLAC, AAC)
+
+`symphonia` e os módulos `symphonia-*` (MPL-2.0), sem alterações. Fonte: https://github.com/pdeljanov/Symphonia.
+Texto: `MPL-2.0.txt`.
+
+## Fontes Inter e Sora
+
+SIL Open Font License 1.1. Textos: `Inter-OFL.md` e `Sora-OFL.md`.
+
+## Demais bibliotecas Rust
+
+Cerca de 160 pacotes do crates.io sob MIT, Apache-2.0, BSD, Zlib, ISC, Unicode-3.0, Unlicense ou CC0 (por exemplo
+`windows-sys`, `rusqlite`/SQLite (domínio público), `hound`, `rustfft`, `ureq`, `serde`, `flutter_rust_bridge`). Os
+certificados raiz de `webpki-root-certs` são CDLA-Permissive-2.0. A lista completa sai de `cargo metadata`.
+
+## Flutter e pacotes Dart
+
+Flutter (BSD-3-Clause) e os pacotes Dart, entre eles `supabase` (MIT). Os avisos de licença de todos eles vão dentro do
+programa, em `data/flutter_assets/NOTICES.Z`, como o Flutter gera.
+
+## Baixados pelo programa, não incluídos
+
+- Ultimate Vocal Remover (MIT), https://github.com/Anjok07/ultimatevocalremovergui, instalado à parte.
+- Modelo MelBandRoformer de Kimberley Jensen (MIT), https://huggingface.co/KimberleyJSN/melbandroformer.
+- yt-dlp (Unlicense), https://github.com/yt-dlp/yt-dlp, e Deno (MIT), https://deno.com.

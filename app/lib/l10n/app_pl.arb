@@ -519,5 +519,21 @@
   "keyUserMenu": "opcje użytkownika",
   "signInWithAccount": "Zaloguj się kontem",
   "userOnline": "Połączony z rankingiem online",
-  "onlineNoLogin": "Niezalogowany na tym komputerze: wyniki czekają w kolejce"
+  "onlineNoLogin": "Niezalogowany na tym komputerze: wyniki czekają w kolejce",
+  "youtubeAccount": "Konto YouTube",
+  "youtubeAccountHint": "Do filmów z ograniczeniem wiekowym. yt-dlp używa logowania z przeglądarki tylko podczas pobierania; program niczego nie zapisuje ani nie wysyła.",
+  "youtubeChromiumHint": "W Windows Chrome, Edge i podobne zwykle blokują odczyt. Jeśli się nie uda, użyj Firefoksa lub pliku cookies.",
+  "youtubeAccountOff": "Wyłączone",
+  "youtubeAccountFile": "Plik cookies",
+  "cookiesFile": "Plik cookies",
+  "cookiesFileHint": "cookies.txt wyeksportowany z przeglądarki przez rozszerzenie (format Netscape). Nie wybrano pliku.",
+  "youtubeWarnTitle": "Użyć Twojego konta YouTube?",
+  "youtubeWarnText": "Aby pobierać filmy z ograniczeniem wiekowym, yt-dlp przy każdej pobieranej piosence odczyta pliki cookies YouTube z wybranej przeglądarki (lub z pliku) i zaloguje się jako Ty. Musisz być zalogowany do YouTube w tej przeglądarce, na koncie osoby pełnoletniej.\n\nKara-o-que nie zapisuje, nie pokazuje i nie wysyła tych cookies: trafiają tylko do yt-dlp, na Twoim komputerze. Mimo to dają dostęp do Twojego konta: nie udostępniaj pliku cookies.\n\nGoogle nie lubi automatycznego pobierania i w rzadkich przypadkach może poprosić o weryfikację lub ograniczyć konto. Jeśli wolisz, użyj konta pomocniczego.",
+  "useAccount": "Użyj mojego konta",
+  "errAgeRestricted": "Film z ograniczeniem wiekowym",
+  "errAgeRestrictedDo": "YouTube udostępnia ten film tylko kontom pełnoletnim. Włącz „Konto YouTube” w {where} i spróbuj ponownie.",
+  "errAgeAccount": "YouTube odmówił nawet z Twoim kontem",
+  "errAgeAccountDo": "Sprawdź, czy jesteś zalogowany do YouTube w tej przeglądarce, na koncie pełnoletnim, i spróbuj ponownie. ({detail})",
+  "errCookies": "Nie udało się odczytać Twojego konta YouTube",
+  "errCookiesDo": "Zamknij przeglądarkę i spróbuj ponownie. Chrome i Edge w Windows zwykle to blokują: użyj Firefoksa lub pliku cookies w {where}. ({detail})"
 }

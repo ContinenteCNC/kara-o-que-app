@@ -454,6 +454,9 @@ void tell(BuildContext context, String text) => ScaffoldMessenger.of(context)
   ..clearSnackBars()
   ..showSnackBar(SnackBar(content: Text(text)));
 
+/// Onde fica a conta do YouTube nas configurações.
+String get songSettings => '${tr.sectionSettings} > ${tr.catSongs}';
+
 /// O que aconteceu e o que fazer.
 (String, String) problemText(Object error) => error is AppError
     ? textOf(error.problem, error.detail)
@@ -484,6 +487,15 @@ void tell(BuildContext context, String text) => ScaffoldMessenger.of(context)
     Problem.uvrMissing => (tr.errNoUvr, tr.errNoUvrDo),
     Problem.folderExists => (tr.errFolderExists, tr.errFolderExistsDo),
     Problem.downloadFailed => (tr.errDownload, tr.errDownloadDo(why)),
+    Problem.ageRestricted => (
+      tr.errAgeRestricted,
+      tr.errAgeRestrictedDo(songSettings),
+    ),
+    Problem.ageRestrictedAccount => (tr.errAgeAccount, tr.errAgeAccountDo(why)),
+    Problem.cookiesFailed => (
+      tr.errCookies,
+      tr.errCookiesDo(songSettings, why),
+    ),
     Problem.separationFailed => (tr.errSeparation, tr.errSeparationDo(why)),
     Problem.noStems => (tr.errNoStems, tr.errNoStemsDo(why)),
     Problem.networkFailed => (tr.errNetwork, tr.errNetworkDo(why)),

@@ -18,6 +18,11 @@ pub struct Finished {
 }
 
 impl Finished {
+    /// As últimas linhas, da mais antiga à mais nova.
+    pub fn lines(&self) -> &[String] {
+        &self.tail
+    }
+
     /// A última linha de erro, senão a última linha.
     pub fn error(&self) -> String {
         let is_error = |l: &&String| l.to_uppercase().starts_with("ERROR");

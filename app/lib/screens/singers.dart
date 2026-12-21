@@ -264,7 +264,7 @@ class _SingersScreenState extends State<SingersScreen> {
                         ? Icons.cloud_done_outlined
                         : Icons.cloud_off_outlined,
                     size: 18,
-                    color: signedIn ? Palco.turquoise : Palco.secondary,
+                    color: signedIn ? Palco.good : Palco.secondary,
                     semanticLabel: signedIn ? tr.userOnline : tr.onlineNoLogin,
                   ),
                 ),

@@ -689,7 +689,83 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     ),
     if (s.uvr != null) _modelRow(),
+    _youtubeRow(s),
+    if (s.youtubeCookies == 'file')
+      ActionRow(
+        tr.cookiesFile,
+        hint: s.cookiesFile ?? tr.cookiesFileHint,
+        action: tr.choose,
+        onPressed: _pickCookies,
+      ),
   ];
+
+  /// Nomes próprios dos navegadores, pelo nome que o yt-dlp usa.
+  static const _browserNames = {
+    'firefox': 'Firefox',
+    'chrome': 'Chrome',
+    'edge': 'Edge',
+    'brave': 'Brave',
+    'opera': 'Opera',
+    'vivaldi': 'Vivaldi',
+    'chromium': 'Chromium',
+  };
+
+  /// A opção que a caixa mostra enquanto a confirmação ou a janela de arquivo estão abertas.
+  ({String? value})? _cookiesShown;
+
+  Widget _youtubeRow(SettingsView s) {
+    final browsers = cookieBrowsers();
+    final value = _cookiesShown?.value ?? s.youtubeCookies;
+    // Os parecidos com o Chrome guardam os cookies cifrados para o próprio navegador.
+    final blocked = value != null && value != 'file' && value != 'firefox';
+    return ChoiceRow<String?>(
+      tr.youtubeAccount,
+      hint: blocked ? tr.youtubeChromiumHint : tr.youtubeAccountHint,
+      hintColor: blocked ? Palco.amber : null,
+      options: [
+        (null, tr.youtubeAccountOff),
+        for (final b in browsers) (b, _browserNames[b] ?? b),
+        ('file', tr.youtubeAccountFile),
+      ],
+      value: value,
+      wrap: false,
+      onChanged: _setCookies,
+    );
+  }
+
+  Future<void> _setCookies(String? v) async {
+    final s = _s!;
+    if (v == s.youtubeCookies) return;
+    // A caixa já mostra a escolha enquanto pergunta; desistir volta à anterior.
+    setState(() => _cookiesShown = (value: v));
+    try {
+      if (s.youtubeCookies == null && v != null) {
+        final yes = await confirm(
+          context,
+          title: tr.youtubeWarnTitle,
+          detail: tr.youtubeWarnText,
+          yes: tr.useAccount,
+        );
+        if (!yes || !mounted) return;
+      }
+      if (v == 'file' && s.cookiesFile == null) {
+        final path = await pickCookiesFile(title: tr.cookiesFile);
+        if (path == null || !mounted) return;
+        await setChoice(which: Choice.cookiesFile, value: path);
+      }
+      await _choice(Choice.youtubeCookies, v);
+    } finally {
+      if (mounted) setState(() => _cookiesShown = null);
+    }
+  }
+
+  Future<void> _pickCookies() async {
+    final path = await pickCookiesFile(
+      title: tr.cookiesFile,
+      from: _s!.cookiesFile,
+    );
+    if (path != null) await _choice(Choice.cookiesFile, path);
+  }
 
   List<Widget> _look(SettingsView s) {
     final language = switch (s.language) {

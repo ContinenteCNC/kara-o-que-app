@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
 import 'package:kara_o_que/online.dart';
+import 'package:kara_o_que/rows.dart';
 import 'package:kara_o_que/screens/settings.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
@@ -119,6 +120,19 @@ class _Rust extends Fake implements RustLibApi {
   String crateApiAppCoreVersion() => '0.0.0';
 
   bool uvrReminder = false;
+
+  @override
+  List<String> crateApiSettingsCookieBrowsers() => [
+    'firefox',
+    'chrome',
+    'edge',
+  ];
+
+  @override
+  Future<String?> crateApiSettingsPickCookiesFile({
+    required String title,
+    String? from,
+  }) async => r'D:\teste\cookies.txt';
 
   @override
   Future<String?> crateApiSettingsPickAudioFile({
@@ -912,6 +926,83 @@ void main() {
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
   }
 
+  // Imagens do tutorial do README (só português), com os dados de mentira dos testes:
+  // KOQ_SHOTS=1 flutter test test/app_test.dart --plain-name "tutorial do README" --update-goldens
+  testWidgets('tutorial do README', (tester) async {
+    final fonts =
+        '${Platform.environment['FLUTTER_ROOT'] ?? r'D:\dev\flutter'}'
+        '/bin/cache/artifacts/material_fonts';
+    final bytes = File('$fonts/materialicons-regular.otf').readAsBytesSync();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    // KOQ_SHOTS_LANG=en faz as imagens dos READMEs nas outras línguas (docs/img/tutorial-en).
+    final lang = Platform.environment['KOQ_SHOTS_LANG'] ?? 'pt';
+    final dir = lang == 'pt' ? 'tutorial' : 'tutorial-$lang';
+    setLanguage(lang);
+    rust.all = [
+      ...rust.all,
+      const Singer(
+        id: 5,
+        name: 'lia_canta',
+        sessions: 4,
+        best: 9120,
+        online: 'lia_canta',
+        account: 'u-1',
+      ),
+    ];
+    Online.instance.accounts.value = const [
+      OnlineAccount('u-1', 'lia_canta', 'demo@example.com'),
+    ];
+    addTearDown(() => Online.instance.accounts.value = const []);
+    await start(tester);
+    tester.view
+      ..physicalSize = const Size(2560, 1520)
+      ..devicePixelRatio = 2;
+    Future<void> settle() async {
+      for (var i = 0; i < 12; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    Future<void> shot(String name) async {
+      await settle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../../docs/img/$dir/$name.png'),
+      );
+    }
+
+    await shot('01-usuarios');
+    await key(tester, LogicalKeyboardKey.enter);
+    await shot('02-escolher-musica');
+    await key(tester, LogicalKeyboardKey.enter);
+    await shot('03-antes-de-cantar');
+    await go(tester, LogicalKeyboardKey.digit2);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.keyN);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await shot('05-adicionar-musicas');
+    await key(tester, LogicalKeyboardKey.escape);
+    await go(tester, LogicalKeyboardKey.digit3);
+    await shot('06-gravacoes');
+    await key(tester, LogicalKeyboardKey.enter);
+    await shot('07-ouvir-gravacao');
+    await key(tester, LogicalKeyboardKey.escape);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await shot('08-placar-recordes');
+    await key(tester, LogicalKeyboardKey.tab);
+    await shot('09-placar-historico');
+    await key(tester, LogicalKeyboardKey.tab);
+    await shot('10-placar-online');
+    await go(tester, LogicalKeyboardKey.digit5);
+    await shot('11-configuracoes-audio');
+    for (var i = 0; i < 5; i++) {
+      await key(tester, LogicalKeyboardKey.arrowDown);
+    }
+    await shot('12-configuracoes-musicas');
+  }, skip: Platform.environment['KOQ_SHOTS'] == null);
+
   testWidgets('o tom lembrado é preparado antes de cantar', (tester) async {
     rust.stage.rememberedTone = 1;
     await start(tester);
@@ -1140,6 +1231,56 @@ void main() {
     expect(rust.asked.last, 'autoUpload true');
   });
 
+  testWidgets('conta do YouTube: avisa antes de ligar', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    await tester.tap(find.text('Músicas e separação'));
+    await tester.pumpAndSettle();
+    expect(find.text('Conta do YouTube'), findsOneWidget);
+    ChoiceRow<String?> row() => tester.widget(
+      find.byWidgetPredicate(
+        (w) => w is ChoiceRow<String?> && w.label == 'Conta do YouTube',
+      ),
+    );
+    expect(row().options.map((o) => o.$2), [
+      'Desligada',
+      'Firefox',
+      'Chrome',
+      'Edge',
+      'Arquivo de cookies',
+    ]);
+    // Não dá a volta: de "Desligada", a seta da esquerda não faz nada.
+    expect(row().wrap, isFalse);
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded).last);
+    await tester.pumpAndSettle();
+    expect(find.text('Usar sua conta do YouTube?'), findsNothing);
+    row().onChanged('firefox');
+    await tester.pumpAndSettle();
+    expect(find.text('Usar sua conta do YouTube?'), findsOneWidget);
+    // Enquanto pergunta, a caixa já mostra a escolha.
+    expect(row().value, 'firefox');
+    // Cancelar é o padrão; a caixa volta a "Desligada".
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked.where((a) => a.startsWith('youtube')), isEmpty);
+    expect(row().value, isNull);
+    row().onChanged('file');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Usar minha conta'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.sublist(rust.asked.length - 2), [
+      'cookiesFile D:\\teste\\cookies.txt',
+      'youtubeCookies file',
+    ]);
+  });
+
+  test('restrição de idade aponta para a configuração', () {
+    final (title, detail) = textOf(Problem.ageRestricted);
+    expect(title, 'Vídeo com restrição de idade');
+    expect(detail, contains('Configurações > Músicas e separação'));
+    final (_, cookies) = textOf(Problem.cookiesFailed, 'DPAPI');
+    expect(cookies, allOf(contains('Firefox'), contains('(DPAPI)')));
+  });
+
   testWidgets('configurações só com o teclado', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit5);
@@ -1228,7 +1369,7 @@ void main() {
       ('940', '8.940', '10.000'),
     );
     expect((clock(222.9), clock(double.nan)), ('3:42', '0:00'));
-    expect((Avatar.initials('bruno'), Avatar.initials('Tio Zé')), ('BR', 'TZ'));
+    expect((Avatar.initials('lia'), Avatar.initials('Tio Zé')), ('LI', 'TZ'));
   });
 
   testWidgets('com o retorno ligado, o Cantar inteiro recebe o clique', (

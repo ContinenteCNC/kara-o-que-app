@@ -6,7 +6,7 @@
 
 Compatible con las canciones de UltraStar Deluxe · Rust + Flutter · Windows · Gratis y de código abierto
 
-[Português](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md)
+[Português](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
 ![Cantando: la curva blanca es la voz, las cajas son las notas](docs/img/cantar-en.png)
 
@@ -32,7 +32,185 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 
 ## Instalar
 
-El instalador para Windows (`Kara-o-que-Setup.exe`, ~14 MB) no pide administrador y ofrece instalar Ultimate Vocal Remover, que separa la voz y cambia el tono. **No incluye canciones**: usa las tuyas. Mientras no haya versión publicada en *Releases*, puedes compilarlo (abajo).
+El instalador para Windows (`Kara-o-que-Setup.exe`, ~15 MB) no pide administrador y ofrece instalar Ultimate Vocal Remover, que separa la voz y cambia el tono. **No incluye canciones**: usa las tuyas. Descarga el instalador más reciente en [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+
+## Tutorial
+
+Un recorrido por todo lo que hace el programa, en el orden en que lo vas a necesitar. Todo funciona con el teclado o con el ratón; cada pantalla muestra sus teclas abajo.
+
+### 1. Instalar y abrir
+
+1. Ejecuta `Kara-o-que-Setup.exe`. Pregunta el idioma, instala en tu carpeta de usuario (sin pedir administrador) y ofrece instalar **Ultimate Vocal Remover (UVR)**. UVR es opcional, pero sin él el programa no cambia el tono ni separa la voz de canciones nuevas. El instalador ya sugiere la versión adecuada para tu tarjeta gráfica.
+2. La pantalla inicial tiene cinco secciones: **Cantar**, **Biblioteca**, **Grabaciones**, **Puntuaciones** y **Ajustes**. `Ctrl+1` a `Ctrl+5` saltan a cada una desde cualquier pantalla. `F11` activa y desactiva la pantalla completa.
+3. Usa auriculares. Con altavoces, el micrófono oye la música y el detector se confunde.
+
+### 2. Añadir tus canciones
+
+El programa lee canciones en el formato de **UltraStar Deluxe**: una carpeta por canción, con el `.txt` (notas y letra) y el audio que indica.
+
+1. En **Ajustes > Canciones y separación > Carpeta de canciones**, elige la carpeta donde están tus canciones. Las subcarpetas también cuentan, y puedes tener varias carpetas.
+2. En la **Biblioteca**, cada canción muestra su estado:
+   - **Lista**: tiene la canción, la voz separada y el instrumental.
+   - **Sin voz separada**: puedes cantarla, pero sin la curva de la voz original y sin bajar la voz.
+   - **Sin audio** o **Error en el .txt**: falta el archivo de audio o el `.txt` tiene un error (el mensaje indica la línea).
+3. `Ctrl+F` busca por título, artista o un fragmento de la letra. Los filtros de arriba muestran **Todas**, **Listas**, **Dúos**, **Nunca cantadas** y **Con récord**.
+
+¿Todavía no tienes canciones? Mira el paso 10.
+
+![Biblioteca: la lista de canciones con el estado de cada una](docs/img/tutorial-en/02-escolher-musica.png)
+
+### 3. Ajustar el audio una vez
+
+En **Ajustes > Audio**:
+
+- **Micrófono** y **Salida de audio**: elige tus dispositivos. Si uno se desconecta con el programa abierto, avisa y vuelve a usarlo cuando lo conectes de nuevo.
+- **Calibrar audio**: apoya un lado del auricular en el micrófono y quédate en silencio 14 segundos. El programa toca sonidos cortos y mide el retardo entre que el sonido sale y vuelve por el micrófono. Así tu curva queda alineada con las notas. Repítelo si cambias de micrófono, auriculares o tarjeta de sonido.
+- **Compensación de retardo**: el retardo medido por la calibración; puedes ajustarlo a mano si la curva todavía parece adelantada o atrasada.
+- **Mismo volumen en todas las canciones**: compensa canciones grabadas más fuertes o más bajas (activado por defecto).
+
+![Ajustes > Audio: micrófono, salida, nivel de la voz, retardo y calibración](docs/img/tutorial-en/11-configuracoes-audio.png)
+
+En **Ajustes > Micrófono y detección**:
+
+- **Sensibilidad del micrófono**: el volumen mínimo que cuenta como voz. Si la curva desaparece cuando cantas bajo, bájala; si aparece con el ruido de la sala, súbela.
+- **Aceptar cualquier octava**: cantar la misma nota una octava más arriba o más abajo también vale (activado por defecto, como en UltraStar). Útil cuando la voz de la canción está en otro registro que la tuya.
+- **Rigor de la detección**: avanzado. Más alto sigue más la voz, con más errores de octava. El valor por defecto es 0,15.
+
+### 4. ¿Quién canta?
+
+Al elegir **Cantar**, la primera pantalla pregunta quién canta. Cada **usuario** tiene sus notas, récords y grabaciones.
+
+- **N** crea un **usuario local**: solo existe en este ordenador, no necesita internet ni email.
+- **E** (*Entrar con una cuenta*) y **C** (*Crear cuenta*) usan una cuenta de la **clasificación en línea**. El usuario toma el nombre de usuario público de la cuenta, y sus notas pueden ir a la clasificación de todos. Varias personas pueden estar, cada una, en su cuenta en el mismo ordenador.
+- Clic derecho en un usuario (o la tecla **Menú**) abre las opciones: **Entrar en una cuenta** (un usuario local pasa a estar en línea y conserva todo su historial), **Salir** y **Renombrar**.
+- En la tarjeta, la nube verde significa cuenta conectada. La nube gris tachada significa que el usuario tiene cuenta, pero nadie ha entrado en ella en este ordenador: las notas esperan en la cola hasta que alguien vuelva a entrar.
+- Para quitar un usuario de la lista, usa **Ajustes > Usuarios**. Sus notas y grabaciones se conservan, y registrar el mismo nombre lo recupera todo.
+
+![¿Quién canta? Usuarios locales y un usuario con cuenta (nube verde)](docs/img/tutorial-en/01-usuarios.png)
+
+### 5. Elegir la canción y prepararse
+
+Después del usuario vienen la canción y la pantalla **Antes de cantar**. `Tab` pasa de un campo a otro y `←` `→` ajustan:
+
+- **Tono**: de -6 a +6 semitonos, para que la canción encaje en tu voz (`+` y `−` también lo cambian). Las notas suben o bajan con él, y la nota vale igual. La primera vez en un tono nuevo, UVR tarda alrededor de un minuto en preparar el audio; después queda guardado. El programa recuerda el tono de cada usuario en cada canción.
+- **Grabar mi voz** (`G`): guarda tu voz, sin la música, para escucharla después. Hay un límite de espacio (en **Ajustes > Grabaciones**); al pasarlo, se borran las grabaciones más antiguas, y el programa avisa antes.
+- **Música** y **Voz original**: el volumen de cada una al empezar. La voz original bajita sirve de guía.
+- **Oír mi voz en el altavoz**: retorno en directo de tu voz por la salida del programa, con los efectos de **Voz y efectos**. Desactívalo si tu micrófono ya tiene retorno propio.
+
+`Enter` empieza. `Esc` vuelve para cambiar la canción.
+
+![Antes de cantar: grabar, retorno, tono y volúmenes](docs/img/tutorial-en/03-antes-de-cantar.png)
+
+### 6. Cantando
+
+- Las **cajas** son las notas de la canción: la altura de la caja es la nota, el largo es la duración. Las cajas **doradas** valen el doble.
+- La **curva blanca** es tu voz, dibujada todo el tiempo. Con **Aciertos en verde** activado, la caja y la curva se ponen verdes donde aciertas.
+- La **aguja de afinación** muestra de -1 a +1 semitono respecto al centro de la nota: por encima del centro estás aguda; por debajo, grave.
+- La **curva de la voz original** (cuando la canción tiene la voz separada) muestra cómo lo hizo el cantante original.
+
+![Cantando: la curva blanca es la voz, las cajas son las notas](docs/img/cantar-en.png)
+
+Teclas durante la canción:
+
+| Tecla | Qué hace |
+| --- | --- |
+| `Espacio` | Pausa y continúa |
+| `←` `→` | Retrocede o avanza una línea |
+| `M`, `V`, `G` | Bajan el volumen de la música, de la voz original o de tu voz en el altavoz (con `Shift`, lo suben) |
+| `C` | Muestra u oculta la curva de la voz original |
+| `P` | Muestra u oculta la aguja de afinación |
+| `L` | Activa o desactiva los aciertos en verde |
+| `D` | Panel de diagnóstico: nivel del micrófono, lo que oye el detector y los ajustes en uso |
+| `Esc` o `R` | Pausa y pregunta: continuar, reiniciar, guardar y salir o salir |
+
+**Cómo se calcula la nota.** Muchas veces por segundo el programa compara tu voz con la nota de ese instante. Aciertas cuando estás a menos de medio semitono del centro de la nota. Cada nota vale por el tiempo que estuviste en ella; las doradas pesan el doble; las notas *freestyle* y *rap* no cuentan. La nota final va de 0 a 10.000 y considera la canción entera: saltar partes o parar antes baja la nota. Si cantaste menos del 80% de las notas, la sesión cuenta como **práctica**.
+
+### 7. Resultado
+
+Al final aparecen la nota, las doradas, la afinación media (lo cerca que estuviste del centro de las notas), la mejor línea y el marcador de esa canción.
+
+- **S** guarda en el marcador. **F** guarda fuera del marcador (queda en el historial, pero no cuenta para récord). **D** descarta.
+- **O** envía a la clasificación en línea (cuando el usuario tiene cuenta).
+- **C** canta de nuevo.
+
+Solo cuentan para récord las canciones enteras, sin saltos y que no son práctica.
+
+![Resultado: nota, doradas, afinación media y marcador de la canción](docs/img/resultado-en.png)
+
+### 8. Puntuaciones
+
+La sección **Puntuaciones** tiene tres pestañas (`Tab` cambia):
+
+- **Récords**: las canciones con el 1.er puesto de este ordenador; `↑` `↓` eligen y aparece el top de la canción. **O** abre la misma canción en la clasificación en línea.
+- **Historial**: todas las sesiones, de la más nueva a la más antigua. `←` `→` filtran por usuario. `Enter` reproduce la grabación de esa sesión. La nube de cada línea muestra el estado en la clasificación en línea: se puede enviar (gris), en cola, enviada (verde) o rechazada; **O** envía la sesión elegida, y en una sesión que no puede ir explica por qué.
+- **En línea**: la clasificación de todos. A la izquierda, la lista general de canciones con cuántas personas las cantaron y quién va 1.º; `←` `→` alternan entre **Todas** y **Solo las mías**. A la derecha, el top 20 de la canción elegida, con los usuarios de este ordenador destacados y su posición aunque estén fuera del top. Cada persona aparece con su mejor resultado.
+
+![Puntuaciones > Récords](docs/img/tutorial-en/08-placar-recordes.png)
+
+![Puntuaciones > Historial: las sesiones y la nube de cada una](docs/img/tutorial-en/09-placar-historico.png)
+
+![Puntuaciones > En línea: la lista general y el top de la canción, con el usuario de este ordenador destacado](docs/img/tutorial-en/10-placar-online.png)
+
+### 9. Escuchar grabaciones
+
+En la sección **Grabaciones** (o con `Enter` en una línea del Historial):
+
+- Reproduce tu voz junto con el instrumental, en el mismo tono en que cantaste, con la curva de tu voz.
+- `G`, `M` y `V` cambian el volumen de tu voz, de la música y de la voz original. `←` `→` saltan de línea. `C` muestra la curva original.
+- `T` activa y desactiva los **efectos** (reverberación, ecualizador, compresión y el volumen extra de la voz). `F` ajusta los efectos. El archivo grabado guarda siempre tu voz original; los efectos solo se aplican al escuchar y al exportar.
+- `E` **exporta**: voz y música o solo la voz, en MP3 o WAV, tal como suena (con los volúmenes y efectos de ese momento).
+- `Supr` borra la grabación, con confirmación. La nota sigue en el historial.
+
+![Grabaciones: las grabaciones de cada usuario](docs/img/tutorial-en/06-gravacoes.png)
+
+![Escuchando una grabación, con las teclas de volumen, efectos y exportar](docs/img/tutorial-en/07-ouvir-gravacao.png)
+
+### 10. Canciones nuevas
+
+En **Biblioteca > Añadir canciones** (`Ctrl+N`):
+
+1. **U** abre [USDB](https://usdb.animux.de/), el sitio con las notas y letras de UltraStar (necesita una cuenta gratuita). Descarga el `.txt` de la canción.
+2. **P** abre la **carpeta de entrada**. Pon el `.txt` allí.
+3. **Enter** prepara: el programa descarga el audio de YouTube indicado en el `.txt` (etiqueta `#VIDEO`), separa la voz del instrumental con UVR y deja la canción lista en tu carpeta de canciones. La barra muestra el progreso y el tiempo que falta.
+
+![Añadir canciones: USDB, carpeta de entrada y preparar](docs/img/tutorial-en/05-adicionar-musicas.png)
+
+La primera vez pide descargar **yt-dlp** y **Deno** (68 MB, para leer YouTube) y el modelo de separación (913 MB), siempre de los sitios oficiales y comprobando cada archivo. Descarga solo canciones que tengas derecho a usar; el audio queda solo en tu ordenador.
+
+**¿Vídeo con restricción de edad?** En **Ajustes > Canciones y separación > Cuenta de YouTube**, elige el navegador donde tienes la sesión de YouTube iniciada (**Firefox** es el más fiable; en Windows, Chrome y Edge suelen bloquear la lectura) o un archivo `cookies.txt` exportado por una extensión. La sesión solo se usa al descargar; el programa no guarda ni envía nada.
+
+En **Ajustes > Canciones y separación > Modelo de separación** puedes cambiar el modelo de UVR. El predeterminado es MB-Roformer-Kim; otros modelos se instalan desde el propio UVR. Con una tarjeta gráfica NVIDIA, una canción de 4 minutos tarda cerca de un minuto y medio; solo con el procesador, mucho más.
+
+![Ajustes > Canciones y separación: carpetas, UVR y cuenta de YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+### 11. Los ajustes, uno por uno
+
+| Categoría | Qué contiene |
+| --- | --- |
+| **Audio** | Micrófono, salida de audio, calibrar audio, mismo volumen en todas las canciones. |
+| **Micrófono y detección** | Sensibilidad, aceptar cualquier octava, rigor de la detección. |
+| **Voz y efectos** | Retorno de la voz en el altavoz y su volumen; reverberación (sala pequeña, escenario o iglesia), ecualizador (graves, medios, agudos), compresión, cortar retumbo grave y el volumen de la voz grabada. Valen para el retorno en directo y para escuchar y exportar grabaciones. |
+| **Volúmenes iniciales** | Los volúmenes de música, voz original y tu voz al empezar a cantar y al escuchar grabaciones; mostrar la curva original y la aguja; aciertos en verde; unir huecos cortos de la curva. |
+| **Grabaciones** | Empezar con la grabación activada, espacio máximo, carpetas de grabaciones y de exportación. |
+| **Canciones y separación** | Carpetas de canciones, UVR y modelo de separación, cuenta de YouTube. |
+| **Apariencia e idioma** | Idioma (10 opciones o el de Windows), pantalla completa, versión. |
+| **Clasificación en línea** | Enviar todas las notas solas (desactivado por defecto) y las cuentas con sesión en este ordenador, con la cola de cada una. |
+| **Usuarios** | La lista de usuarios, para quitar los que ya no usas. |
+
+### 12. Dónde están tus datos
+
+- Notas, usuarios y ajustes: `%APPDATA%\Kara-o-que`. Desinstalar el programa no los borra.
+- Grabaciones y exportaciones: en las carpetas elegidas en **Ajustes > Grabaciones**.
+- Sesión de la clasificación en línea: en el **Administrador de credenciales de Windows**, una entrada por cuenta. La contraseña nunca se guarda, solo el token que renueva la sesión. **Salir** borra la entrada.
+- A la clasificación en línea solo van el nombre de usuario, la canción (artista, título y un código hecho con las notas) y el resumen de la nota. Detalles en [Privacidad](PRIVACY.md#english).
+
+### 13. Cuando algo no va bien
+
+- **La curva no aparece o falla mucho**: revisa el micrófono en **Ajustes > Audio** (hay un medidor de nivel) y baja la **Sensibilidad del micrófono**. El panel `D` muestra en verde cuando el detector oye la voz y en rojo lo que la bloqueó.
+- **La curva va adelantada o atrasada respecto a las notas**: repite **Calibrar audio**.
+- **La curva salta una octava**: deja activado **Aceptar cualquier octava**.
+- **La canción no cambia de tono o no separa la voz**: falta UVR. Instálalo con el instalador del programa o desde la [página de UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **Se desconectó el micrófono o los auriculares**: el programa pausa y avisa. Conéctalos de nuevo y pulsa `Espacio`: la canción vuelve desde el principio de la línea.
 
 ## Compilar en Windows
 

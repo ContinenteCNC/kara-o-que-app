@@ -1040,7 +1040,7 @@ impl Thread {
                 return;
             }
             // O disco fica numa linha própria: nem a interface nem a análise esperam por ele (um HD
-            // que demora segurava a análise: 0,5 s e até 12,8 s no PC do Bruno, 0.11.4).
+            // que demora segurava a análise: 0,5 s e até 12,8 s no PC de teste, 0.11.4).
             let keep = lock(&opened.view).live.feed(&b);
             if keep && let Some(r) = &mut recorder {
                 failed |= !r.write(&b);

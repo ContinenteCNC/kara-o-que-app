@@ -1022,18 +1022,18 @@ mod tests {
         let _ = std::fs::remove_file(&path);
         {
             let db = Db::open(&path).unwrap();
-            let u = db.add_user("Bruno").unwrap();
-            db.add_user("Bruno 2").unwrap();
+            let u = db.add_user("Ana").unwrap();
+            db.add_user("Ana 2").unwrap();
             db.sql
                 .execute(
-                    "UPDATE users SET account = 'u-9', account_name = 'continentecnc' WHERE id = ?1",
+                    "UPDATE users SET account = 'u-9', account_name = 'bia_canta' WHERE id = ?1",
                     [u.id],
                 )
                 .unwrap();
         }
         let db = Db::open(&path).unwrap();
         let names: Vec<String> = db.users().unwrap().into_iter().map(|u| u.name).collect();
-        assert_eq!(names, ["Bruno 2", "continentecnc"]);
+        assert_eq!(names, ["Ana 2", "bia_canta"]);
         drop(db);
         std::fs::remove_file(&path).unwrap();
     }

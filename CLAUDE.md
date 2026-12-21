@@ -1,6 +1,6 @@
 # Kara-o-que? (Rust + Flutter)
 
-Reescrita do karaokê em Python (ContinenteCNC/Kara-oque, na máquina do Bruno em `../karaoke-project`).
+Reescrita do karaokê em Python (ContinenteCNC/Kara-oque, na máquina do dono em `../karaoke-project`).
 Plano aprovado, com etapas e critérios de pronto: https://claude.ai/artifact/23ZJUdsoo5r5J2NJebB5Po
 O Python segue sendo o programa de uso até a etapa 7. As decisões já medidas estão no CLAUDE.md dele.
 
@@ -42,13 +42,13 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - O cpal não avisa underrun da saída no WASAPI. Regra nossa: pediram o buffer inteiro de novo = esvaziou.
 - Retorno ao vivo: correção de até ±0,2% (o plano dizia 0,1%, que só empata com relógios a 1000 ppm).
 - `--loopback` ouve a própria saída: `koq stress --loopback` confere amostra por amostra o que tocou.
-- 30 min na S/PDIF do PC do Bruno com `--loopback`, 8 threads de carga e 21 separações de voz na placa de
+- 30 min na S/PDIF do PC de teste com `--loopback`, 8 threads de carga e 21 separações de voz na placa de
   vídeo: zero falhas, 86,4 milhões de amostras conferidas iguais, retorno estável em 13 ms de folga.
   Maior intervalo entre chamadas 16,2 ms (normal 10).
 - SYNCO G2 PRO -> line-out (2026-12-16): ida e volta 66,6 ms estável; 30 min com 8 threads: no carregador e
   com retorno ao vivo, música 0 falhas mas 5 saltos do mic avisados pelo Windows e 3 faltas no retorno;
   só na bateria, 0 falhas em 3 testes de 30 min (com carga; sem carga; com carga e retorno a 10%, folga
-  sempre em 13 ms). Causa muito provável: o carregador. Testar o SYNCO sempre fora dele. Escuta de 3 min sem estalo nem picote. Bruno: latência fica para depois, o
+  sempre em 13 ms). Causa muito provável: o carregador. Testar o SYNCO sempre fora dele. Escuta de 3 min sem estalo nem picote. Dono: latência fica para depois, o
   SYNCO é só para testes; testes de escuta com Silverchair, não Linkin Park (alto demais).
 - Open Karaoke, simulado com as chamadas tremendo só ±0,2 ms e blocos de 480: ~2000 estalos em 30 min,
   em rajadas, quando as chamadas do mic e da saída coincidem. O nosso: zero. Falta ouvir no PC real.
@@ -116,7 +116,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Tela cheia por Win32 (`koq-platform/window.rs`), sem plugin: plugin do Flutter no Windows exige o Modo Desenvolvedor.
 - Enums e structs privados do Rust com nome igual ao de um da API confundem o gerador da ponte; `Switch` e `on` também
   colidem com o Dart.
-- 0.6.1: curva original, forma de onda em camadas e diagnóstico faltaram na 0.6.0 e o Bruno sentiu falta: antes de dizer
+- 0.6.1: curva original, forma de onda em camadas e diagnóstico faltaram na 0.6.0 e o dono sentiu falta: antes de dizer
   que há paridade, conferir tecla por tecla do 1.x.
 - A caixa da nota tem exatamente a faixa de acerto (2 x tolerância). No 1.x ela tem pouco menos de 1 semitom e o acerto
   (±0,75) passa da borda. Até a 0.8.3 a tolerância era a mesma nos dois; desde a 0.8.4 o novo usa ±0,5.
@@ -137,8 +137,16 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Medido 2026-12-17 (RTX 2060, Miss You Love, 4 min): 137 s com o Kim (40 s carregando o modelo); voz e instrumental
   idênticos byte a byte aos que o 1.x fez. Cancelar no meio: para em menos de 1 s, sem UVR_CLI sobrando.
 - `examples/separate.rs` separa um mp3 de verdade (usar `KOQ_DATA` temporário). Testes do download nunca baixam música:
-  o yt-dlp foi conferido só com `--simulate`. Baixar de verdade fica para o Bruno.
+  o yt-dlp foi conferido só com `--simulate`. Baixar de verdade fica para o dono.
 - ONNX (separar sem o UVR) ficou para depois, como opção (decisão 4 do plano).
+- Conta do YouTube (pedido do dono 2026-12-20, "Poly" do Nirvana tinha restrição de idade): `youtube.cookies` =
+  navegador de `koq_prep::tools::BROWSERS` ou `"file"` (+ `youtube.cookies_file`), padrão desligado. O yt-dlp recebe
+  `--cookies-from-browser` ou `--cookies` só ao baixar; o arquivo vai como CÓPIA na pasta de trabalho (o yt-dlp reescreve
+  o arquivo no fim). O programa nunca guarda nem envia cookies. Aviso ao ligar (Cancelar é o padrão). Falhas lidas da
+  saída do yt-dlp (`tools::why`): restrição de idade (`AgeRestricted`, com ou sem conta) e cookies não lidos
+  (`CookiesFailed`), sem atualizar o yt-dlp e repetir. Chrome/Edge no Windows (127+) cifram os cookies para o próprio
+  navegador (app-bound encryption) e o yt-dlp quase nunca lê: a tela recomenda Firefox ou arquivo. Só testado com
+  mensagens copiadas do yt-dlp, sem baixar de verdade.
 
 ## Instalador (etapa 7): decisões (2026-12-18)
 - `installer\build.ps1` -> `dist\Kara-o-que-Setup.exe` (fora do git). AppId próprio (nunca mudar), outro programa que o
@@ -149,10 +157,10 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   músicas já leva ao site do UVR.
 - Runtime do Visual C++ (msvcp140, vcruntime140, vcruntime140_1) instalado ao lado do .exe pelo CMake
   (InstallRequiredSystemLibraries); o build.ps1 confere.
-- Importação do 1.x REMOVIDA na 0.8.11 (DECIDIDO pelo Bruno 2026-12-18): só ele usou o Python e já importou no PC; no
+- Importação do 1.x REMOVIDA na 0.8.11 (DECIDIDO pelo dono 2026-12-18): só ele usou o Python e já importou no PC; no
   notebook ele só copia as músicas e aceita perder o histórico. As gravações antigas continuam abrindo
   (`recordings.old_dirs`).
-- Tolerância de acerto ±0,5 desde a 0.8.4 (pedido do Bruno, em teste; era ±0,75, valor sem origem registrada). Medido
+- Tolerância de acerto ±0,5 desde a 0.8.4 (pedido do dono, em teste; era ±0,75, valor sem origem registrada). Medido
   nas 4 Miss You Love inteiras: ±0,5 dá ~17% menos nota que ±0,75, e ±1,0 ~10% mais. Placares antigos são de ±0,75.
 
 ## Retorno ao vivo (etapa 8, 0.9.0)
@@ -172,7 +180,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 
 
 ## Placar e ranking online (0.11.0-0.11.1, branch `ranking`)
-- Plano aprovado pelo Bruno em 2026-12-18: (1) hash e resumo no núcleo; (2) placar local por música, offline;
+- Plano aprovado pelo dono em 2026-12-18: (1) hash e resumo no núcleo; (2) placar local por música, offline;
   (3) Supabase em São Paulo, email e senha com nome de usuário público, RLS e validação; (4) login opcional no
   Flutter, cantor local ligado à conta, fila de envio; (5) denunciar, excluir conta (LGPD), página de privacidade;
   (6) GitHub Actions diário para o projeto não pausar. Conta opcional; offline é o padrão; o placar mostra só o
@@ -190,7 +198,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   hash vale pelo arquivo, e `fill_song_hashes` (chamada ao listar a Biblioteca) liga cada uma ao hash que o arquivo tem
   hoje. Sessões salvas pela 0.10 depois disso ficam sem hash até a próxima abertura da Biblioteca.
 - Dificuldade não existe no programa: o placar é só por música.
-- Supabase (etapa 3): projeto `kara-o-que`, região São Paulo, criado pelo Bruno em 2026-12-18 com "expor tabelas
+- Supabase (etapa 3): projeto `kara-o-que`, região São Paulo, criado pelo dono em 2026-12-18 com "expor tabelas
   novas automaticamente" DESLIGADO: toda tabela ou função nova precisa de `grant` explícito. SQL em
   `supabase/migrations/` (aplicado colando no SQL Editor do painel; pode rodar de novo). Testes num Postgres comum:
   `sh supabase/tests/run.sh` (o `supabase_stub.sql` imita auth.users, auth.uid() e os papéis).
@@ -206,7 +214,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   `upload_note` (id no servidor ou o `hint` da recusa). Entra na fila só sessão completa, no placar, sem pulos, com 80% ou
   mais e que passa em `Summary::check`, de cantor com conta. Sem rede ou com limite de envios, a fila espera; recusa do
   servidor tira da fila. Notas de antes de ligar a conta não são enviadas.
-- 0.11.1 (pedido do Bruno): envio ESCOLHIDO por padrão. `Session::can_upload` (completa, no placar, sem pulos, >= 80%,
+- 0.11.1 (pedido do dono): envio ESCOLHIDO por padrão. `Session::can_upload` (completa, no placar, sem pulos, >= 80%,
   conta de hoje, com hash e resumo) + cantor ligado = `UploadStatus::Ready`; "Enviar ao ranking online" (tecla O) no
   resultado e no Placar > Histórico chama `send_session` (confere música e resumo e põe na fila) e depois `flush`.
   `online.auto_send` (Toggle::AutoUpload, padrão false) faz a sessão entrar na fila ao ser salva, como na 0.11.0.
@@ -218,4 +226,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   os tokens no `#` do endereço (fica no navegador; o GitHub não recebe).
 - Imagens do README (`docs/img`): `KOQ_SHOTS=1 flutter test test/app_test.dart --plain-name "imagens do README"
   --update-goldens` em `app/`, com a música sintética dos testes (nenhuma música de verdade). Sem `KOQ_SHOTS` o teste
-  é pulado. READMEs em pt (README.md), en, de, es, fr, it: manter juntos (`README.<lang>.md`).
+  é pulado. Tutorial dos READMEs: mesmo comando com --plain-name "tutorial do
+  README" (`docs/img/tutorial`, pt) e com `KOQ_SHOTS_LANG=en` (`docs/img/tutorial-en`, usado por todas as outras
+  línguas; ~4 MB por língua, por isso não há imagens por língua); dados de demonstração, conferir cada imagem antes de
+  subir. READMEs em pt (README.md), en, de, es, fr, it, nl, pl, ru, uk: manter juntos (`README.<lang>.md`).

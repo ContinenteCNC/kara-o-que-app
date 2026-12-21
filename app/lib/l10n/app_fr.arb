@@ -519,5 +519,21 @@
   "keyUserMenu": "options de l’utilisateur",
   "signInWithAccount": "Se connecter avec un compte",
   "userOnline": "Connecté au classement en ligne",
-  "onlineNoLogin": "Pas connecté sur cet ordinateur : les scores attendent dans la file"
+  "onlineNoLogin": "Pas connecté sur cet ordinateur : les scores attendent dans la file",
+  "youtubeAccount": "Compte YouTube",
+  "youtubeAccountHint": "Pour les vidéos soumises à une limite d'âge. yt-dlp utilise la session du navigateur uniquement pendant le téléchargement ; le programme ne garde ni n'envoie rien.",
+  "youtubeChromiumHint": "Sous Windows, Chrome, Edge et similaires bloquent souvent la lecture. En cas d'échec, utilisez Firefox ou un fichier de cookies.",
+  "youtubeAccountOff": "Désactivé",
+  "youtubeAccountFile": "Fichier de cookies",
+  "cookiesFile": "Fichier de cookies",
+  "cookiesFileHint": "cookies.txt exporté du navigateur par une extension (format Netscape). Aucun fichier choisi.",
+  "youtubeWarnTitle": "Utiliser votre compte YouTube ?",
+  "youtubeWarnText": "Pour télécharger des vidéos soumises à une limite d'âge, yt-dlp lira les cookies YouTube du navigateur choisi (ou du fichier) à chaque chanson téléchargée, et se connectera en votre nom. Vous devez être connecté à YouTube dans ce navigateur, avec un compte majeur.\n\nKara-o-que ne garde, n'affiche ni n'envoie ces cookies : ils sont seulement transmis à yt-dlp, sur votre ordinateur. Ils donnent toutefois accès à votre compte : ne partagez pas le fichier de cookies.\n\nGoogle n'aime pas les téléchargements automatiques et peut, dans de rares cas, demander une vérification ou limiter le compte. Si vous préférez, utilisez un compte secondaire.",
+  "useAccount": "Utiliser mon compte",
+  "errAgeRestricted": "Vidéo soumise à une limite d'âge",
+  "errAgeRestrictedDo": "YouTube réserve cette vidéo aux comptes majeurs. Activez « Compte YouTube » dans {where} et réessayez.",
+  "errAgeAccount": "YouTube a refusé même avec votre compte",
+  "errAgeAccountDo": "Vérifiez que vous êtes connecté à YouTube dans ce navigateur, avec un compte majeur, et réessayez. ({detail})",
+  "errCookies": "Impossible de lire votre compte YouTube",
+  "errCookiesDo": "Fermez le navigateur et réessayez. Chrome et Edge sous Windows bloquent souvent la lecture : utilisez Firefox ou un fichier de cookies dans {where}. ({detail})"
 }

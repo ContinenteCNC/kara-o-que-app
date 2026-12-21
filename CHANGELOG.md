@@ -1,5 +1,25 @@
 # Histórico
 
+## 0.11.8 (2026-12-21)
+
+- Conta do YouTube: ao escolher "Arquivo de cookies", a caixa já mostra essa opção enquanto a janela de escolha do
+  arquivo está aberta (antes continuava no navegador anterior). Cancelar a janela, ou o aviso antes de ligar, volta à
+  opção anterior. As setas dessa caixa param nas pontas ("Desligada" e "Arquivo de cookies") em vez de dar a volta.
+- README com um tutorial completo, ilustrado com imagens de todas as telas (feitas com os dados de demonstração dos
+  testes: nenhum dado pessoal nem música de verdade), em português, inglês, alemão, espanhol, francês, italiano e, novos,
+  holandês, polonês, russo e ucraniano. As outras línguas usam as imagens em inglês.
+- O instalador põe as licenças (do programa e das bibliotecas: LGPL do LAME, MPL do Symphonia, OFL das fontes) em
+  `<pasta do programa>\licencas`. THIRD_PARTY.md completo.
+
+## 0.11.7 (2026-12-21)
+
+- Configurações > Músicas e separação > "Conta do YouTube" (desligada por padrão): usa a conta de um navegador ou um
+  arquivo cookies.txt para baixar vídeos com restrição de idade. Os cookies só vão ao yt-dlp na hora de baixar; o
+  arquivo vai como cópia, apagada no fim. No Windows, Chrome e Edge trancam os cookies: o mais confiável é o Firefox ou
+  o arquivo. Mensagens próprias para vídeo com restrição de idade e para conta que não deu para ler.
+- A nuvem do cartão do usuário usa o mesmo verde da nuvem "enviada" do Histórico quando a conta está conectada, e
+  cinza quando não está.
+
 ## 0.11.6 (2026-12-21)
 
 - **Usuário único**: "cantor" vira "usuário". Sem conta, o usuário é local e funciona como o cantor de antes. Na tela
@@ -122,12 +142,12 @@
 
 ## 0.10.3 (2026-12-18)
 
-- A curva da 0.10.2 vira o padrão (o Bruno preferiu): 120 análises por segundo e a ponta sem os 25 ms de espera.
+- A curva da 0.10.2 vira o padrão (o dono preferiu): 120 análises por segundo e a ponta sem os 25 ms de espera.
 
 ## 0.10.2 (2026-12-18, TESTE)
 
 - Curva mais rápida, para comparar: a altura da voz é calculada 120 vezes por segundo (era 60) e a ponta não fica mais
-  25 ms antes do agora. Medido em silêncio no microfone do Bruno: o ponto mais novo chega 24 ms depois do agora
+  25 ms antes do agora. Medido em silêncio no microfone de teste: o ponto mais novo chega 24 ms depois do agora
   (mediana; era 29) e a ponta oscila em média 5,8 ms de um quadro para o outro (era 2,1, escondido pelo amortecedor).
 
 ## 0.10.1 (2026-12-18)
@@ -166,12 +186,12 @@
 
 ## 0.8.11 (2026-12-18)
 
-- Sai a importação dos dados do Karaokê 1.x (botão em Cantores, `koq import` e o código), a pedido do Bruno: ele já
+- Sai a importação dos dados do Karaokê 1.x (botão em Cantores, `koq import` e o código), a pedido do dono: ele já
   trouxe os dados no PC. As gravações antigas continuam abrindo de onde estão.
 
 ## 0.8.10 (2026-12-18)
 
-- Ponteiro de afinação de -1 a +1 semitom (era ±0,5), a pedido do Bruno: verde dentro da caixa (±0,5, onde a nota conta),
+- Ponteiro de afinação de -1 a +1 semitom (era ±0,5), a pedido do dono: verde dentro da caixa (±0,5, onde a nota conta),
   amarelo até 0,75, vermelho depois; marcas em 0 e ±0,5.
 
 ## 0.8.9 (2026-12-18)
@@ -194,13 +214,13 @@
 ## 0.8.7 (2026-12-18)
 
 - Tela de canto: volta o visual de antes da 0.8.6 (caixas com contorno, curva turquesa com brilho, bolinha, linha do
-  agora tracejada, escala com pelo menos 16 semitons), a pedido do Bruno. Fica só a janela de tempo do Karaokê 1.x
+  agora tracejada, escala com pelo menos 16 semitons), a pedido do dono. Fica só a janela de tempo do Karaokê 1.x
   (agora a 20% da largura, 5 s à frente), que era o que deixava a tela pesada. A curva tem cor fixa de novo (sai a cor
   pela distância da 0.8.5).
 
 ## 0.8.6 (2026-12-18)
 
-- Tela de canto com o desenho do Karaokê 1.x, a pedido do Bruno: uma faixa por semitom (sustenidos mais escuros), caixas
+- Tela de canto com o desenho do Karaokê 1.x, a pedido do dono: uma faixa por semitom (sustenidos mais escuros), caixas
   cheias em azul (douradas em amarelo, livres em cinza, a que soa mais clara), trecho acertado em verde por dentro, curva
   de 5 px (branca fora das notas; nas notas, verde a vermelha pela distância), bolinha branca na ponta, linha do agora
   vermelha, nomes dos semitons em cinza, curva da voz original de 3 px. Mesma janela de tempo: agora a 20% da largura e
@@ -217,7 +237,7 @@
 
 ## 0.8.4 (2026-12-18)
 
-- Tolerância de acerto: ±0,5 semitom (era ±0,75), a pedido do Bruno, para testar. A caixa da nota é desenhada com a
+- Tolerância de acerto: ±0,5 semitom (era ±0,75), a pedido do dono, para testar. A caixa da nota é desenhada com a
   altura da faixa de acerto (1 semitom). Notas antigas foram calculadas com ±0,75.
 - Volume da música de volta na tecla M (cantando e ouvindo gravações).
 - Quando a voz some, a curva segue na mesma altura e apaga em 0,6 s, com a bolinha junto; quando a voz volta, salta
@@ -288,7 +308,7 @@
 
 ## 0.6.1 (2026-12-17)
 
-Do primeiro teste do Bruno, o que o 1.x tinha e faltava aqui:
+Do primeiro teste do dono, o que o 1.x tinha e faltava aqui:
 
 - Curva da voz original no canto e nas gravações (C mostra e esconde; configuração para começar ligada ou não).
 - Forma de onda com duas camadas na mesma escala: música e voz original (na gravação, música e a sua voz), com a

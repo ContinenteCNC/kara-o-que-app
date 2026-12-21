@@ -519,5 +519,21 @@
   "keyUserMenu": "opciones del usuario",
   "signInWithAccount": "Entrar con una cuenta",
   "userOnline": "Conectado a la clasificación en línea",
-  "onlineNoLogin": "Sin sesión en este ordenador: las notas esperan en la cola"
+  "onlineNoLogin": "Sin sesión en este ordenador: las notas esperan en la cola",
+  "youtubeAccount": "Cuenta de YouTube",
+  "youtubeAccountHint": "Para vídeos con restricción de edad. yt-dlp usa la sesión del navegador solo al descargar; el programa no guarda ni envía nada.",
+  "youtubeChromiumHint": "En Windows, Chrome, Edge y similares suelen bloquear la lectura. Si falla, usa Firefox o un archivo de cookies.",
+  "youtubeAccountOff": "Desactivada",
+  "youtubeAccountFile": "Archivo de cookies",
+  "cookiesFile": "Archivo de cookies",
+  "cookiesFileHint": "cookies.txt exportado del navegador con una extensión (formato Netscape). Ningún archivo elegido.",
+  "youtubeWarnTitle": "¿Usar tu cuenta de YouTube?",
+  "youtubeWarnText": "Para descargar vídeos con restricción de edad, yt-dlp leerá las cookies de YouTube del navegador elegido (o del archivo) en cada canción descargada, y entrará como tú. Debes tener la sesión de YouTube iniciada en ese navegador, con una cuenta de mayor de edad.\n\nKara-o-que no guarda, no muestra ni envía esas cookies: solo pasan a yt-dlp, en tu ordenador. Aun así, dan acceso a tu cuenta: no compartas el archivo de cookies.\n\nA Google no le gustan las descargas automáticas y, en casos raros, puede pedir verificación o limitar la cuenta. Si lo prefieres, usa una cuenta secundaria.",
+  "useAccount": "Usar mi cuenta",
+  "errAgeRestricted": "Vídeo con restricción de edad",
+  "errAgeRestrictedDo": "YouTube solo permite este vídeo a cuentas de mayores de edad. Activa “Cuenta de YouTube” en {where} e inténtalo de nuevo.",
+  "errAgeAccount": "YouTube no lo permitió ni con tu cuenta",
+  "errAgeAccountDo": "Comprueba que tienes la sesión de YouTube iniciada en ese navegador, con una cuenta de mayor de edad, e inténtalo de nuevo. ({detail})",
+  "errCookies": "No pude leer tu cuenta de YouTube",
+  "errCookiesDo": "Cierra el navegador e inténtalo de nuevo. Chrome y Edge en Windows suelen bloquearlo: usa Firefox o un archivo de cookies en {where}. ({detail})"
 }

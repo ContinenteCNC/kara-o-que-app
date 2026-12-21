@@ -41,6 +41,17 @@ Future<void> removeSongFolder({required String path}) =>
 Future<String?> pickFolder({required String title, String? from}) =>
     RustLib.instance.api.crateApiSettingsPickFolder(title: title, from: from);
 
+/// Navegadores de onde dá para usar a conta do YouTube, com o nome que o yt-dlp usa.
+List<String> cookieBrowsers() =>
+    RustLib.instance.api.crateApiSettingsCookieBrowsers();
+
+/// Pergunta o arquivo de cookies (`cookies.txt`) numa janela do sistema. `None` = desistiu.
+Future<String?> pickCookiesFile({required String title, String? from}) =>
+    RustLib.instance.api.crateApiSettingsPickCookiesFile(
+      title: title,
+      from: from,
+    );
+
 /// Pergunta um arquivo de áudio numa janela do sistema. `None` = desistiu.
 Future<String?> pickAudioFile({required String title, String? from}) => RustLib
     .instance
@@ -113,7 +124,19 @@ class Calibration {
 }
 
 /// Textos que podem faltar: aí vale o padrão do sistema.
-enum Choice { microphone, output, language, exportFolder, recordingsFolder }
+enum Choice {
+  microphone,
+  output,
+  language,
+  exportFolder,
+  recordingsFolder,
+
+  /// Conta do YouTube para vídeos com restrição de idade: um dos [`cookie_browsers`], `"file"`, ou nada.
+  youtubeCookies,
+
+  /// O `cookies.txt` usado quando [`Choice::YoutubeCookies`] é `"file"`.
+  cookiesFile,
+}
 
 class Devices {
   final List<String> microphones;
@@ -190,6 +213,10 @@ class SettingsView {
   final String exportFolder;
   final String recordingsFolder;
 
+  /// Conta do YouTube: navegador, `"file"` ou `None` (desligada).
+  final String? youtubeCookies;
+  final String? cookiesFile;
+
   /// Espaço usado pelas gravações novas (MB).
   final double usedMb;
   final List<String> songFolders;
@@ -225,6 +252,8 @@ class SettingsView {
     this.language,
     required this.exportFolder,
     required this.recordingsFolder,
+    this.youtubeCookies,
+    this.cookiesFile,
     required this.usedMb,
     required this.songFolders,
     this.uvr,
@@ -259,6 +288,8 @@ class SettingsView {
       language.hashCode ^
       exportFolder.hashCode ^
       recordingsFolder.hashCode ^
+      youtubeCookies.hashCode ^
+      cookiesFile.hashCode ^
       usedMb.hashCode ^
       songFolders.hashCode ^
       uvr.hashCode ^
@@ -295,6 +326,8 @@ class SettingsView {
           language == other.language &&
           exportFolder == other.exportFolder &&
           recordingsFolder == other.recordingsFolder &&
+          youtubeCookies == other.youtubeCookies &&
+          cookiesFile == other.cookiesFile &&
           usedMb == other.usedMb &&
           songFolders == other.songFolders &&
           uvr == other.uvr &&

@@ -1,8 +1,9 @@
 //! Prepara uma lista de músicas numa thread. A interface só lê o estado.
 
 use crate::inbox::{Item, edit_txt};
+use crate::tools::{self, Cookies};
 use crate::uvr::{Model, Uvr};
-use crate::{PrepError, Progress, Report, Step, tools};
+use crate::{PrepError, Progress, Report, Step};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -69,6 +70,7 @@ trait Tools {
 struct Real {
     uvr: Uvr,
     model: Model,
+    cookies: Cookies,
 }
 
 impl Tools for Real {
@@ -88,7 +90,7 @@ impl Tools for Real {
         cancel: &AtomicBool,
     ) -> Result<PathBuf, PrepError> {
         let Uvr { dir, data } = &self.uvr;
-        tools::download(data, dir, video, to, progress, cancel)
+        tools::download(data, dir, video, &self.cookies, to, progress, cancel)
     }
 
     fn separate(
@@ -105,8 +107,19 @@ impl Tools for Real {
 
 impl Batch {
     /// Prepara `items`, que já devem ter vídeo; antes, baixa as ferramentas e o modelo se faltarem.
-    pub fn start(uvr: Uvr, model: Model, inbox: PathBuf, items: Vec<Item>) -> Self {
-        Self::with(Real { uvr, model }, inbox, items).0
+    pub fn start(
+        uvr: Uvr,
+        model: Model,
+        cookies: Cookies,
+        inbox: PathBuf,
+        items: Vec<Item>,
+    ) -> Self {
+        let real = Real {
+            uvr,
+            model,
+            cookies,
+        };
+        Self::with(real, inbox, items).0
     }
 
     fn with(
