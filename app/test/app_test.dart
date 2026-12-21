@@ -153,6 +153,20 @@ class _Rust extends Fake implements RustLibApi {
   Future<List<String>> crateApiOnlineLocalUsernames() async => ['ana_canta'];
 
   @override
+  Future<List<String>> crateApiOnlineLinkedAccounts() async => [
+    for (final s in all) ?s.account,
+  ];
+
+  @override
+  Future<List<SavedLogin>> crateApiOnlineSavedLogins() async => const [];
+
+  @override
+  Future<void> crateApiOnlineSaveToken({
+    required String account,
+    String? token,
+  }) async => asked.add('token $account ${token != null}');
+
+  @override
   Future<int> crateApiOnlinePendingCount({required String account}) async => 0;
 
   @override
@@ -1071,14 +1085,16 @@ void main() {
   testWidgets('placar online sem conta: tudo opcional', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit5);
-    // Antes de Cantores, a última categoria.
+    // Antes de Usuários, a última categoria: o que vale para todos; entrar fica na tela de usuários.
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     expect(find.text('Placar online'), findsWidgets);
-    expect(find.text('Já tenho uma conta'), findsOneWidget);
-    expect(find.text('Criar conta'), findsWidgets);
-    await key(tester, LogicalKeyboardKey.arrowRight);
-    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
+    expect(find.text('Sair'), findsNothing);
+    await go(tester, LogicalKeyboardKey.digit1);
+    expect(find.text('Entrar com uma conta'), findsOneWidget);
+    expect(find.text('Criar conta'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyE);
     expect(find.text('Senha'), findsOneWidget);
     bool hidden() => tester
         .widget<TextField>(find.widgetWithText(TextField, 'Senha'))
@@ -1094,13 +1110,29 @@ void main() {
   });
 
   testWidgets('com conta: enviar sozinho começa desligado', (tester) async {
-    Online.instance.account.value = const OnlineAccount('u-1', 'bia', 'b@x.y');
-    addTearDown(() => Online.instance.account.value = null);
+    rust.all = [
+      ...rust.all,
+      const Singer(
+        id: 5,
+        name: 'bia',
+        sessions: 1,
+        online: 'bia',
+        account: 'u-1',
+      ),
+    ];
+    Online.instance.accounts.value = const [
+      OnlineAccount('u-1', 'bia', 'b@x.y'),
+    ];
+    addTearDown(() => Online.instance.accounts.value = const []);
     await start(tester);
+    // O usuário com conta tem a nuvem no cartão.
+    expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
     await go(tester, LogicalKeyboardKey.digit5);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
-    expect(find.text('Conta: bia'), findsOneWidget);
+    expect(find.text('bia'), findsOneWidget);
+    expect(find.textContaining('b@x.y'), findsOneWidget);
+    expect(find.text('Sair'), findsOneWidget);
     expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
     await tester.tap(find.byType(Switch));
@@ -1177,7 +1209,7 @@ void main() {
     expect(rust.asked, ['tela cheia true', 'fullScreen true']);
   });
 
-  testWidgets('cadastrar um cantor já o escolhe', (tester) async {
+  testWidgets('cadastrar um usuário já o escolhe', (tester) async {
     rust.all = [];
     await start(tester);
     expect(find.text('Trazer meus dados'), findsNothing);
@@ -1186,7 +1218,7 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     await key(tester, LogicalKeyboardKey.enter);
-    expect(find.text('Cantor da vez'), findsOneWidget);
+    expect(find.text('Usuário da vez'), findsOneWidget);
     expect(find.text('Lu'), findsOneWidget);
   });
 

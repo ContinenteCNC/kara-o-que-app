@@ -25,7 +25,7 @@ class TextsNl extends Texts {
   String get sectionSettings => 'Instellingen';
 
   @override
-  String get currentSinger => 'Huidige zanger';
+  String get currentSinger => 'Huidige gebruiker';
 
   @override
   String removedOld(String count) {
@@ -42,7 +42,7 @@ class TextsNl extends Texts {
   String get keyChoose => 'kiezen';
 
   @override
-  String get keySinger => 'zanger';
+  String get keySinger => 'gebruiker';
 
   @override
   String get keyListen => 'luisteren';
@@ -150,13 +150,13 @@ class TextsNl extends Texts {
   String get keyStop => 'stoppen';
 
   @override
-  String get keyChooseSinger => 'zanger kiezen';
+  String get keyChooseSinger => 'gebruiker kiezen';
 
   @override
   String get keyContinue => 'doorgaan';
 
   @override
-  String get keyNewSinger => 'nieuwe zanger';
+  String get keyNewSinger => 'nieuwe gebruiker';
 
   @override
   String get keySections => 'onderdelen';
@@ -213,7 +213,7 @@ class TextsNl extends Texts {
   String get everyone => 'Iedereen';
 
   @override
-  String get noSinger => 'Zonder zanger';
+  String get noSinger => 'Zonder gebruiker';
 
   @override
   String toneShort(String tone) {
@@ -292,7 +292,7 @@ class TextsNl extends Texts {
   String get errName => 'De naam ontbreekt';
 
   @override
-  String get errNameDo => 'Typ een naam voor de zanger.';
+  String get errNameDo => 'Typ een naam voor de gebruiker.';
 
   @override
   String get errNewer => 'Je gegevens komen uit een nieuwere versie';
@@ -353,7 +353,7 @@ class TextsNl extends Texts {
       'Houd de koptelefoon tegen de microfoon, zet het volume hoger en probeer het opnieuw.';
 
   @override
-  String get singer => 'Zanger';
+  String get singer => 'Gebruiker';
 
   @override
   String get yourRecord => 'Jouw record';
@@ -688,7 +688,7 @@ class TextsNl extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Kies een zanger. Scores en opnames worden per zanger bewaard.';
+      'Kies een gebruiker. Scores en opnames worden per gebruiker bewaard. Met een account kunnen de scores ook naar de online ranglijst.';
 
   @override
   String toSing(String title, String artist) {
@@ -716,7 +716,7 @@ class TextsNl extends Texts {
   }
 
   @override
-  String get newSinger => 'Nieuwe zanger';
+  String get newSinger => 'Nieuwe gebruiker';
 
   @override
   String get name => 'Naam';
@@ -794,7 +794,8 @@ class TextsNl extends Texts {
   String get songGain => 'Volume alleen voor dit nummer';
 
   @override
-  String get songGainHint => 'Komt bij het algemene volume, voor deze zanger';
+  String get songGainHint =>
+      'Komt bij het algemene volume, voor deze gebruiker';
 
   @override
   String get reverb => 'Galm';
@@ -927,10 +928,10 @@ class TextsNl extends Texts {
   String get catLook => 'Uiterlijk en taal';
 
   @override
-  String get catSingers => 'Zangers';
+  String get catSingers => 'Gebruikers';
 
   @override
-  String get noSingers => 'Nog geen zangers';
+  String get noSingers => 'Nog geen gebruikers';
 
   @override
   String get microphone => 'Microfoon';
@@ -1561,7 +1562,7 @@ class TextsNl extends Texts {
 
   @override
   String get onlineIntro =>
-      'Optioneel. Met een account kun je de scores van één zanger op deze computer naar de online ranglijst sturen: elke score apart (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Zonder account verandert er niets.';
+      'Optioneel. Elke gebruiker kan inloggen op zijn eigen account in het scherm \"Wie zingt er?\" (E logt in, C maakt een account), en meerdere mensen kunnen elk in hun eigen account op deze computer zitten. Geldige scores gaan naar de online ranglijst wanneer je kiest (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres.';
 
   @override
   String get onlineSignIn => 'Inloggen';
@@ -1697,7 +1698,7 @@ class TextsNl extends Texts {
 
   @override
   String get uploadNoAccount =>
-      'Om hem naar de online ranglijst te sturen: log in bij Instellingen > Online ranglijst en koppel deze zanger';
+      'Om hem naar de online ranglijst te sturen, moet deze gebruiker inloggen op een account (scherm \"Wie zingt er?\", toets E)';
 
   @override
   String get uploadNotEligible =>
@@ -1759,4 +1760,52 @@ class TextsNl extends Texts {
 
   @override
   String get boardLoading => 'Online ranglijst laden…';
+
+  @override
+  String get errNameTaken => 'Die naam is al in gebruik';
+
+  @override
+  String get errNameTakenDo =>
+      'Een andere gebruiker op deze computer heet al zo. Geef die eerst een andere naam (rechtsklik > Hernoemen).';
+
+  @override
+  String linkAsk(String user, String account) {
+    return '$user koppelen aan het account $account?';
+  }
+
+  @override
+  String linkAskDetail(String user, String account) {
+    return 'De scores van $user op deze computer horen dan bij het account $account, en de naam wordt $account. Er gaat niets van de geschiedenis verloren.';
+  }
+
+  @override
+  String get link => 'Koppelen';
+
+  @override
+  String get userSignIn => 'Inloggen op een account';
+
+  @override
+  String get userSignInAgain => 'Opnieuw inloggen op het account';
+
+  @override
+  String get rename => 'Hernoemen';
+
+  @override
+  String get keySignIn => 'inloggen';
+
+  @override
+  String get keySignUp => 'account maken';
+
+  @override
+  String get keyUserMenu => 'gebruikersopties';
+
+  @override
+  String get signInWithAccount => 'Inloggen met een account';
+
+  @override
+  String get userOnline => 'Verbonden met de online ranglijst';
+
+  @override
+  String get onlineNoLogin =>
+      'Niet ingelogd op deze computer: scores wachten in de wachtrij';
 }

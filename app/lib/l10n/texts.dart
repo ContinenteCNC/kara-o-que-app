@@ -143,7 +143,7 @@ abstract class Texts {
   /// No description provided for @currentSinger.
   ///
   /// In pt, this message translates to:
-  /// **'Cantor da vez'**
+  /// **'Usuário da vez'**
   String get currentSinger;
 
   /// No description provided for @removedOld.
@@ -173,7 +173,7 @@ abstract class Texts {
   /// No description provided for @keySinger.
   ///
   /// In pt, this message translates to:
-  /// **'cantor'**
+  /// **'usuário'**
   String get keySinger;
 
   /// No description provided for @keyListen.
@@ -389,7 +389,7 @@ abstract class Texts {
   /// No description provided for @keyChooseSinger.
   ///
   /// In pt, this message translates to:
-  /// **'escolher cantor'**
+  /// **'escolher usuário'**
   String get keyChooseSinger;
 
   /// No description provided for @keyContinue.
@@ -401,7 +401,7 @@ abstract class Texts {
   /// No description provided for @keyNewSinger.
   ///
   /// In pt, this message translates to:
-  /// **'novo cantor'**
+  /// **'novo usuário'**
   String get keyNewSinger;
 
   /// No description provided for @keySections.
@@ -515,7 +515,7 @@ abstract class Texts {
   /// No description provided for @noSinger.
   ///
   /// In pt, this message translates to:
-  /// **'Sem cantor'**
+  /// **'Sem usuário'**
   String get noSinger;
 
   /// No description provided for @toneShort.
@@ -647,7 +647,7 @@ abstract class Texts {
   /// No description provided for @errNameDo.
   ///
   /// In pt, this message translates to:
-  /// **'Digite um nome para o cantor.'**
+  /// **'Digite um nome para o usuário.'**
   String get errNameDo;
 
   /// No description provided for @errNewer.
@@ -749,7 +749,7 @@ abstract class Texts {
   /// No description provided for @singer.
   ///
   /// In pt, this message translates to:
-  /// **'Cantor'**
+  /// **'Usuário'**
   String get singer;
 
   /// No description provided for @yourRecord.
@@ -1337,7 +1337,7 @@ abstract class Texts {
   /// No description provided for @whoSingsHint.
   ///
   /// In pt, this message translates to:
-  /// **'Escolha um cantor. Notas e gravações ficam guardadas por cantor.'**
+  /// **'Escolha um usuário. Notas e gravações ficam guardadas por usuário. Com uma conta, as notas dele também podem ir ao placar online.'**
   String get whoSingsHint;
 
   /// No description provided for @toSing.
@@ -1367,7 +1367,7 @@ abstract class Texts {
   /// No description provided for @newSinger.
   ///
   /// In pt, this message translates to:
-  /// **'Novo cantor'**
+  /// **'Novo usuário'**
   String get newSinger;
 
   /// No description provided for @name.
@@ -1499,7 +1499,7 @@ abstract class Texts {
   /// No description provided for @songGainHint.
   ///
   /// In pt, this message translates to:
-  /// **'Soma com o volume geral, para este cantor'**
+  /// **'Soma com o volume geral, para este usuário'**
   String get songGainHint;
 
   /// No description provided for @reverb.
@@ -1757,13 +1757,13 @@ abstract class Texts {
   /// No description provided for @catSingers.
   ///
   /// In pt, this message translates to:
-  /// **'Cantores'**
+  /// **'Usuários'**
   String get catSingers;
 
   /// No description provided for @noSingers.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum cantor ainda'**
+  /// **'Nenhum usuário ainda'**
   String get noSingers;
 
   /// No description provided for @microphone.
@@ -2835,7 +2835,7 @@ abstract class Texts {
   /// No description provided for @onlineIntro.
   ///
   /// In pt, this message translates to:
-  /// **'Opcional. Com uma conta, você pode mandar as notas de um cantor deste computador para o placar online: escolhendo cada uma (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Sem conta, tudo continua igual.'**
+  /// **'Opcional. Cada usuário pode entrar na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email.'**
   String get onlineIntro;
 
   /// No description provided for @onlineSignIn.
@@ -3057,7 +3057,7 @@ abstract class Texts {
   /// No description provided for @uploadNoAccount.
   ///
   /// In pt, this message translates to:
-  /// **'Para mandar ao placar online, entre numa conta em Configurações > Placar online e ligue este cantor'**
+  /// **'Para mandar ao placar online, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)'**
   String get uploadNoAccount;
 
   /// No description provided for @uploadNotEligible.
@@ -3155,6 +3155,90 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Buscando o placar online…'**
   String get boardLoading;
+
+  /// No description provided for @errNameTaken.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse nome já está em uso'**
+  String get errNameTaken;
+
+  /// No description provided for @errNameTakenDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro usuário deste PC já se chama assim. Troque o nome dele antes (clique direito > Renomear).'**
+  String get errNameTakenDo;
+
+  /// No description provided for @linkAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligar {user} à conta {account}?'**
+  String linkAsk(String user, String account);
+
+  /// No description provided for @linkAskDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas de {user} neste PC passam a ser da conta {account}, e o nome vira {account}. Nada do histórico se perde.'**
+  String linkAskDetail(String user, String account);
+
+  /// No description provided for @link.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligar'**
+  String get link;
+
+  /// No description provided for @userSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar numa conta'**
+  String get userSignIn;
+
+  /// No description provided for @userSignInAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar de novo na conta'**
+  String get userSignInAgain;
+
+  /// No description provided for @rename.
+  ///
+  /// In pt, this message translates to:
+  /// **'Renomear'**
+  String get rename;
+
+  /// No description provided for @keySignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'entrar com conta'**
+  String get keySignIn;
+
+  /// No description provided for @keySignUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'criar conta'**
+  String get keySignUp;
+
+  /// No description provided for @keyUserMenu.
+  ///
+  /// In pt, this message translates to:
+  /// **'opções do usuário'**
+  String get keyUserMenu;
+
+  /// No description provided for @signInWithAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar com uma conta'**
+  String get signInWithAccount;
+
+  /// No description provided for @userOnline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conectado ao placar online'**
+  String get userOnline;
+
+  /// No description provided for @onlineNoLogin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem login neste PC: as notas esperam na fila'**
+  String get onlineNoLogin;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

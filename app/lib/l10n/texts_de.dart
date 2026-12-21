@@ -25,7 +25,7 @@ class TextsDe extends Texts {
   String get sectionSettings => 'Einstellungen';
 
   @override
-  String get currentSinger => 'Aktueller Sänger';
+  String get currentSinger => 'Aktueller Benutzer';
 
   @override
   String removedOld(String count) {
@@ -42,7 +42,7 @@ class TextsDe extends Texts {
   String get keyChoose => 'wählen';
 
   @override
-  String get keySinger => 'Sänger';
+  String get keySinger => 'Benutzer';
 
   @override
   String get keyListen => 'anhören';
@@ -150,13 +150,13 @@ class TextsDe extends Texts {
   String get keyStop => 'stoppen';
 
   @override
-  String get keyChooseSinger => 'Sänger wählen';
+  String get keyChooseSinger => 'Benutzer wählen';
 
   @override
   String get keyContinue => 'weiter';
 
   @override
-  String get keyNewSinger => 'neuer Sänger';
+  String get keyNewSinger => 'neuer Benutzer';
 
   @override
   String get keySections => 'Bereiche';
@@ -213,7 +213,7 @@ class TextsDe extends Texts {
   String get everyone => 'Alle';
 
   @override
-  String get noSinger => 'Ohne Sänger';
+  String get noSinger => 'Ohne Benutzer';
 
   @override
   String toneShort(String tone) {
@@ -291,7 +291,7 @@ class TextsDe extends Texts {
   String get errName => 'Der Name fehlt';
 
   @override
-  String get errNameDo => 'Gib einen Namen für den Sänger ein.';
+  String get errNameDo => 'Gib einen Namen für den Benutzer ein.';
 
   @override
   String get errNewer => 'Deine Daten stammen aus einer neueren Version';
@@ -351,7 +351,7 @@ class TextsDe extends Texts {
       'Halte den Kopfhörer ans Mikrofon, dreh lauter und versuche es erneut.';
 
   @override
-  String get singer => 'Sänger';
+  String get singer => 'Benutzer';
 
   @override
   String get yourRecord => 'Dein Rekord';
@@ -686,7 +686,7 @@ class TextsDe extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Wähle einen Sänger. Punkte und Aufnahmen werden pro Sänger gespeichert.';
+      'Wähle einen Benutzer. Punkte und Aufnahmen werden pro Benutzer gespeichert. Mit einem Konto können seine Punkte auch in die Online-Rangliste.';
 
   @override
   String toSing(String title, String artist) {
@@ -714,7 +714,7 @@ class TextsDe extends Texts {
   }
 
   @override
-  String get newSinger => 'Neuer Sänger';
+  String get newSinger => 'Neuer Benutzer';
 
   @override
   String get name => 'Name';
@@ -793,7 +793,7 @@ class TextsDe extends Texts {
 
   @override
   String get songGainHint =>
-      'Kommt zur allgemeinen Lautstärke hinzu, für diesen Sänger';
+      'Kommt zur allgemeinen Lautstärke hinzu, für diesen Benutzer';
 
   @override
   String get reverb => 'Hall';
@@ -926,10 +926,10 @@ class TextsDe extends Texts {
   String get catLook => 'Aussehen und Sprache';
 
   @override
-  String get catSingers => 'Sänger';
+  String get catSingers => 'Benutzer';
 
   @override
-  String get noSingers => 'Noch keine Sänger';
+  String get noSingers => 'Noch keine Benutzer';
 
   @override
   String get microphone => 'Mikrofon';
@@ -1562,7 +1562,7 @@ class TextsDe extends Texts {
 
   @override
   String get onlineIntro =>
-      'Optional. Mit einem Konto kannst du die Punkte einer Sängerin oder eines Sängers dieses Computers an die Online-Rangliste senden: jede einzeln (im Ergebnis oder im Verlauf) oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Ohne Konto ändert sich nichts.';
+      'Optional. Jeder Benutzer kann sich auf dem Bildschirm „Wer singt?“ in sein Konto einloggen (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Online-Rangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail.';
 
   @override
   String get onlineSignIn => 'Anmelden';
@@ -1698,7 +1698,7 @@ class TextsDe extends Texts {
 
   @override
   String get uploadNoAccount =>
-      'Zum Senden an die Online-Rangliste unter Einstellungen > Online-Rangliste anmelden und diese Person verknüpfen';
+      'Zum Senden an die Online-Rangliste muss sich dieser Benutzer in einem Konto anmelden (Bildschirm „Wer singt?“, Taste E)';
 
   @override
   String get uploadNotEligible =>
@@ -1760,4 +1760,52 @@ class TextsDe extends Texts {
 
   @override
   String get boardLoading => 'Online-Rangliste wird geladen…';
+
+  @override
+  String get errNameTaken => 'Dieser Name ist schon vergeben';
+
+  @override
+  String get errNameTakenDo =>
+      'Ein anderer Benutzer auf diesem PC heißt schon so. Benenne ihn zuerst um (Rechtsklick > Umbenennen).';
+
+  @override
+  String linkAsk(String user, String account) {
+    return '$user mit dem Konto $account verknüpfen?';
+  }
+
+  @override
+  String linkAskDetail(String user, String account) {
+    return 'Die Punkte von $user auf diesem PC gehören dann zum Konto $account, und der Name wird zu $account. Vom Verlauf geht nichts verloren.';
+  }
+
+  @override
+  String get link => 'Verknüpfen';
+
+  @override
+  String get userSignIn => 'In einem Konto anmelden';
+
+  @override
+  String get userSignInAgain => 'Wieder im Konto anmelden';
+
+  @override
+  String get rename => 'Umbenennen';
+
+  @override
+  String get keySignIn => 'anmelden';
+
+  @override
+  String get keySignUp => 'Konto erstellen';
+
+  @override
+  String get keyUserMenu => 'Benutzeroptionen';
+
+  @override
+  String get signInWithAccount => 'Mit einem Konto anmelden';
+
+  @override
+  String get userOnline => 'Mit der Online-Rangliste verbunden';
+
+  @override
+  String get onlineNoLogin =>
+      'Auf diesem PC nicht angemeldet: Punkte warten in der Warteschlange';
 }

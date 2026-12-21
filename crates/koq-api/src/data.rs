@@ -61,6 +61,7 @@ impl From<StoreError> for AppError {
     fn from(e: StoreError) -> Self {
         match e {
             StoreError::EmptyName => Problem::EmptyName.into(),
+            StoreError::NameTaken => Problem::NameTaken.into(),
             StoreError::NewerDatabase => Problem::NewerDatabase.into(),
             e => Problem::Storage.with(format!("{e:?}")),
         }

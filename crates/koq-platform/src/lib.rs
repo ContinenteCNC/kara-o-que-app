@@ -3,6 +3,7 @@
 mod devices;
 mod pipe;
 mod process;
+pub mod secrets;
 mod window;
 
 pub use devices::devices_revision;

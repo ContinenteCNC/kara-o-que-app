@@ -472,6 +472,7 @@ void tell(BuildContext context, String text) => ScaffoldMessenger.of(context)
     Problem.musicMissing => (tr.errMusicMissing, tr.errMusicMissingDo),
     Problem.musicUnreadable => (tr.errMusic, tr.errMusicDo(why)),
     Problem.emptyName => (tr.errName, tr.errNameDo),
+    Problem.nameTaken => (tr.errNameTaken, tr.errNameTakenDo),
     Problem.newerDatabase => (tr.errNewer, tr.errNewerDo),
     Problem.storage => (tr.errStorage, tr.errStorageDo(why)),
     Problem.toneToolMissing => (tr.errTool, tr.errToolDo),

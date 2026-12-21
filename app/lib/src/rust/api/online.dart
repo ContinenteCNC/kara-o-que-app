@@ -8,7 +8,7 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `status_of`
+// These functions are ignored because they are not marked as `pub`: `logins_file`, `status_of`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `eq`, `fmt`
 
 /// Liga o cantor à conta em que se entrou. Daqui em diante as notas dele que valem vão para a fila.
@@ -65,6 +65,10 @@ Future<void> uploadRefused({
   code: code,
 );
 
+/// As contas (id do Supabase) ligadas a algum usuário deste PC.
+Future<List<String>> linkedAccounts() =>
+    RustLib.instance.api.crateApiOnlineLinkedAccounts();
+
 /// Nomes de usuário das contas ligadas aos cantores deste PC: ficam em destaque no placar online.
 Future<List<String>> localUsernames() =>
     RustLib.instance.api.crateApiOnlineLocalUsernames();
@@ -76,9 +80,38 @@ Future<String?> songHash({required String txt}) =>
 /// O login guardado da última vez (JSON da sessão do Supabase), para não pedir a senha a cada abertura.
 Future<String?> savedLogin() => RustLib.instance.api.crateApiOnlineSavedLogin();
 
-/// Guarda o login; `None` apaga (saiu da conta).
+/// Os logins de todas as contas que entraram neste PC.
+Future<List<SavedLogin>> savedLogins() =>
+    RustLib.instance.api.crateApiOnlineSavedLogins();
+
+/// Guarda o token de uma conta (`None` = saiu dela neste PC).
+Future<void> saveToken({required String account, String? token}) => RustLib
+    .instance
+    .api
+    .crateApiOnlineSaveToken(account: account, token: token);
+
+/// Guarda o login antigo (0.11.0 a 0.11.5, uma conta só); `None` apaga.
 Future<void> saveLogin({String? session}) =>
     RustLib.instance.api.crateApiOnlineSaveLogin(session: session);
+
+/// Um login guardado no cofre: a conta e o token que renova a entrada sem pedir a senha.
+class SavedLogin {
+  final String account;
+  final String token;
+
+  const SavedLogin({required this.account, required this.token});
+
+  @override
+  int get hashCode => account.hashCode ^ token.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SavedLogin &&
+          runtimeType == other.runtimeType &&
+          account == other.account &&
+          token == other.token;
+}
 
 /// Uma nota esperando envio, pronta para `submit_score`.
 class Upload {

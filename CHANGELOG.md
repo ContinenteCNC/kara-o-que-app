@@ -1,5 +1,25 @@
 # Histórico
 
+## 0.11.6 (2026-12-21)
+
+- **Usuário único**: "cantor" vira "usuário". Sem conta, o usuário é local e funciona como o cantor de antes. Na tela
+  "Quem vai cantar?", "Entrar com uma conta" (tecla E) e "Criar conta" (tecla C) põem a conta num usuário, e o nome dele
+  passa a ser o nome de usuário público. Várias pessoas podem estar cada uma na sua conta no mesmo PC. Clique direito
+  (ou tecla Menu) num usuário: entrar numa conta, sair da conta, renomear. Quem saiu da conta continua ligado a ela
+  (nuvem cortada no cartão) e as notas esperam na fila até entrar de novo.
+- Os logins ficam no Gerenciador de Credenciais do Windows, um por conta (só o token que renova o login, nunca a
+  senha). O arquivo conta-online.json das versões anteriores é migrado e apagado; o usuário que já estava ligado a uma
+  conta passa a ter o nome dela. Se outro usuário deste PC já tiver esse nome, o programa avisa para renomear antes.
+- Configurações > Placar online: só "Enviar todas as notas sozinho" e a lista das contas, com a fila de cada uma.
+- **Placar > Online** (aba nova, Tab troca): lista "Geral" das músicas do placar online com o 1º lugar, filtro "Só as que
+  tenho" (←/→) e, à direita, o top 20 da música escolhida com os usuários deste PC em destaque e a posição deles mesmo
+  fora do top. Tecla O em Recordes abre a música escolhida na aba Online. Precisa das funções `board` e `places` no
+  servidor (supabase/migrations/20261221090000_board.sql).
+- A nuvem "pode enviar" do Histórico fica cinza (antes azul).
+- Gravação: o WAV é escrito numa linha própria. Antes ele era escrito junto com a análise do microfone, e uma demora do
+  disco (D: é HD; medidas de 0,5 s e 12,8 s no log de travadas) parava a curva e a rolagem da letra enquanto a música
+  seguia.
+
 ## 0.11.5 (2026-12-20)
 
 - Em português o programa fala só em "placar": "Placar online" em Configurações, "Enviar ao placar online",

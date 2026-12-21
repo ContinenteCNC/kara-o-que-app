@@ -25,7 +25,7 @@ class TextsPl extends Texts {
   String get sectionSettings => 'Ustawienia';
 
   @override
-  String get currentSinger => 'Obecny śpiewający';
+  String get currentSinger => 'Obecny użytkownik';
 
   @override
   String removedOld(String count) {
@@ -42,7 +42,7 @@ class TextsPl extends Texts {
   String get keyChoose => 'wybierz';
 
   @override
-  String get keySinger => 'śpiewający';
+  String get keySinger => 'użytkownik';
 
   @override
   String get keyListen => 'słuchaj';
@@ -150,13 +150,13 @@ class TextsPl extends Texts {
   String get keyStop => 'zatrzymaj';
 
   @override
-  String get keyChooseSinger => 'wybierz śpiewającego';
+  String get keyChooseSinger => 'wybierz użytkownika';
 
   @override
   String get keyContinue => 'dalej';
 
   @override
-  String get keyNewSinger => 'nowy śpiewający';
+  String get keyNewSinger => 'nowy użytkownik';
 
   @override
   String get keySections => 'sekcje';
@@ -213,7 +213,7 @@ class TextsPl extends Texts {
   String get everyone => 'Wszyscy';
 
   @override
-  String get noSinger => 'Bez śpiewającego';
+  String get noSinger => 'Bez użytkownika';
 
   @override
   String toneShort(String tone) {
@@ -290,7 +290,7 @@ class TextsPl extends Texts {
   String get errName => 'Brakuje nazwy';
 
   @override
-  String get errNameDo => 'Wpisz nazwę śpiewającego.';
+  String get errNameDo => 'Wpisz nazwę użytkownika.';
 
   @override
   String get errNewer => 'Twoje dane pochodzą z nowszej wersji';
@@ -350,7 +350,7 @@ class TextsPl extends Texts {
       'Przyłóż słuchawkę do mikrofonu, zwiększ głośność i spróbuj ponownie.';
 
   @override
-  String get singer => 'Śpiewający';
+  String get singer => 'Użytkownik';
 
   @override
   String get yourRecord => 'Twój rekord';
@@ -684,7 +684,7 @@ class TextsPl extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Wybierz śpiewającego. Wyniki i nagrania są zapisywane osobno dla każdego.';
+      'Wybierz użytkownika. Wyniki i nagrania są zapisywane osobno dla każdego. Z kontem jego wyniki mogą też trafić do rankingu online.';
 
   @override
   String toSing(String title, String artist) {
@@ -714,7 +714,7 @@ class TextsPl extends Texts {
   }
 
   @override
-  String get newSinger => 'Nowy śpiewający';
+  String get newSinger => 'Nowy użytkownik';
 
   @override
   String get name => 'Nazwa';
@@ -793,7 +793,7 @@ class TextsPl extends Texts {
 
   @override
   String get songGainHint =>
-      'Dodaje się do głośności ogólnej, dla tego śpiewającego';
+      'Dodaje się do głośności ogólnej, dla tego użytkownika';
 
   @override
   String get reverb => 'Pogłos';
@@ -924,10 +924,10 @@ class TextsPl extends Texts {
   String get catLook => 'Wygląd i język';
 
   @override
-  String get catSingers => 'Śpiewający';
+  String get catSingers => 'Użytkownicy';
 
   @override
-  String get noSingers => 'Nie ma jeszcze śpiewających';
+  String get noSingers => 'Nie ma jeszcze użytkowników';
 
   @override
   String get microphone => 'Mikrofon';
@@ -1552,7 +1552,7 @@ class TextsPl extends Texts {
 
   @override
   String get onlineIntro =>
-      'Opcjonalnie. Z kontem możesz wysyłać wyniki jednego śpiewaka z tego komputera do rankingu online: wybierając każdy (na ekranie wyniku lub w Historii) albo wszystkie automatycznie. Widać tam tylko nazwę użytkownika, nigdy e-mail. Bez konta nic się nie zmienia.';
+      'Opcjonalnie. Każdy użytkownik może zalogować się na swoje konto na ekranie „Kto śpiewa?” (E loguje, C tworzy konto), a kilka osób może być na tym komputerze każda na swoim koncie. Ważne wyniki trafiają do rankingu online, gdy je wybierzesz (na ekranie wyniku lub w Historii), albo wszystkie automatycznie. Widać tam tylko nazwę użytkownika, nigdy e-mail.';
 
   @override
   String get onlineSignIn => 'Zaloguj';
@@ -1685,7 +1685,7 @@ class TextsPl extends Texts {
 
   @override
   String get uploadNoAccount =>
-      'Aby wysłać do rankingu online, zaloguj się w Ustawienia > Ranking online i połącz tego śpiewaka';
+      'Aby wysłać do rankingu online, ten użytkownik musi zalogować się na konto (ekran „Kto śpiewa?”, klawisz E)';
 
   @override
   String get uploadNotEligible =>
@@ -1749,4 +1749,52 @@ class TextsPl extends Texts {
 
   @override
   String get boardLoading => 'Wczytywanie rankingu online…';
+
+  @override
+  String get errNameTaken => 'Ta nazwa jest już zajęta';
+
+  @override
+  String get errNameTakenDo =>
+      'Inny użytkownik na tym komputerze ma już tę nazwę. Najpierw zmień jego nazwę (prawy przycisk > Zmień nazwę).';
+
+  @override
+  String linkAsk(String user, String account) {
+    return 'Połączyć $user z kontem $account?';
+  }
+
+  @override
+  String linkAskDetail(String user, String account) {
+    return 'Wyniki $user na tym komputerze przejdą na konto $account, a nazwa zmieni się na $account. Nic z historii nie zginie.';
+  }
+
+  @override
+  String get link => 'Połącz';
+
+  @override
+  String get userSignIn => 'Zaloguj się na konto';
+
+  @override
+  String get userSignInAgain => 'Zaloguj się ponownie';
+
+  @override
+  String get rename => 'Zmień nazwę';
+
+  @override
+  String get keySignIn => 'zaloguj';
+
+  @override
+  String get keySignUp => 'utwórz konto';
+
+  @override
+  String get keyUserMenu => 'opcje użytkownika';
+
+  @override
+  String get signInWithAccount => 'Zaloguj się kontem';
+
+  @override
+  String get userOnline => 'Połączony z rankingiem online';
+
+  @override
+  String get onlineNoLogin =>
+      'Niezalogowany na tym komputerze: wyniki czekają w kolejce';
 }

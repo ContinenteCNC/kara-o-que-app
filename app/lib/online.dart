@@ -121,19 +121,34 @@ const _refusals = {
   'profile',
 };
 
-/// A conta do ranking online e a fila de envio. A conta é opcional: sem ela tudo funciona offline.
+/// Uma conta que entrou neste PC: o cliente do Supabase com o login dela.
+class _Login {
+  _Login(this.db);
+
+  final SupabaseClient db;
+  OnlineAccount? account;
+  StreamSubscription<AuthState>? watch;
+}
+
+/// As contas do placar online e a fila de envio. Conta é opcional: sem ela tudo funciona offline.
+/// Várias pessoas podem entrar, cada uma na sua conta, no mesmo PC: cada conta tem o seu cliente, e o
+/// token que renova o login fica no cofre do Windows (`saveToken`).
 class Online {
   Online._();
 
   static final instance = Online._();
 
-  SupabaseClient? _client;
+  /// Para o que não precisa de login: placar, nome livre, cadastro.
+  SupabaseClient? _anon;
 
-  /// Quem entrou; `null` = sem conta.
-  final account = ValueNotifier<OnlineAccount?>(null);
+  /// Por conta (id do Supabase).
+  final _logins = <String, _Login>{};
 
-  /// Notas esperando envio na conta atual.
-  final pending = ValueNotifier<int>(0);
+  /// Contas com login ativo neste PC.
+  final accounts = ValueNotifier<List<OnlineAccount>>(const []);
+
+  /// Notas esperando envio, por conta (também das contas sem login agora).
+  final pending = ValueNotifier<Map<String, int>>(const {});
 
   bool _flushing = false;
   Timer? _timer;
@@ -144,43 +159,105 @@ class Online {
   @visibleForTesting
   OnlineReader? reader;
 
-  SupabaseClient get _db => _client ??= SupabaseClient(
+  static SupabaseClient _client() => SupabaseClient(
     supabaseUrl,
     supabaseKey,
-    authOptions: const AuthClientOptions(authFlowType: AuthFlowType.implicit),
+    authOptions: const AuthClientOptions(
+      authFlowType: AuthFlowType.implicit,
+      autoRefreshToken: true,
+    ),
   );
 
-  /// Ao abrir o programa: volta ao login guardado e envia o que estiver na fila.
-  Future<void> start() async {
-    if (!available) return;
-    _db.auth.onAuthStateChange.listen((e) {
+  SupabaseClient get _db => _anon ??= _client();
+
+  /// A conta está com login neste PC?
+  bool signedIn(String account) => _logins[account]?.account != null;
+
+  void _publish() {
+    accounts.value = [for (final l in _logins.values) ?l.account]
+      ..sort(
+        (a, b) => a.username.toLowerCase().compareTo(b.username.toLowerCase()),
+      );
+  }
+
+  /// Um cliente novo que guarda no cofre cada token renovado da conta.
+  _Login _watch(SupabaseClient db) {
+    final login = _Login(db);
+    login.watch = db.auth.onAuthStateChange.listen((e) {
       final s = e.session;
+      final id = s?.user.id ?? login.account?.id;
+      if (id == null) return;
       if (e.event == AuthChangeEvent.signedOut) {
-        unawaited(local.saveLogin(session: null));
-      } else if (s != null) {
-        unawaited(local.saveLogin(session: jsonEncode(s.toJson())));
+        unawaited(local.saveToken(account: id, token: null));
+      } else if (s != null && s.refreshToken != null) {
+        unawaited(local.saveToken(account: id, token: s.refreshToken));
       }
     }, onError: (_) {});
-    final saved = await local.savedLogin();
-    if (saved != null) {
-      try {
-        await _db.auth.recoverSession(saved);
-        await _loadProfile();
-      } on AuthException catch (_) {
-        // Login vencido ou revogado: fica sem conta até entrar de novo. Sem rede, tenta depois.
-      } catch (_) {}
-    }
-    _timer ??= Timer.periodic(const Duration(minutes: 5), (_) => flush());
+    return login;
+  }
+
+  /// Ao abrir o programa: volta aos logins guardados e envia o que estiver na fila.
+  Future<void> start() async {
+    if (!available) return;
+    await _migrate();
+    await _resume();
+    _timer ??= Timer.periodic(const Duration(minutes: 5), (_) async {
+      await _resume();
+      await flush();
+    });
     unawaited(flush());
   }
 
-  Future<void> _loadProfile() async {
-    final user = _db.auth.currentUser;
-    if (user == null) {
-      account.value = null;
-      return;
+  /// Até a 0.11.5 havia uma conta só, num arquivo: o login vai para o cofre e o arquivo sai.
+  Future<void> _migrate() async {
+    final saved = await local.savedLogin();
+    if (saved == null) return;
+    final login = _watch(_client());
+    try {
+      final r = await login.db.auth.recoverSession(saved);
+      final token = r.session?.refreshToken;
+      final user = r.session?.user;
+      if (token != null && user != null) {
+        await local.saveToken(account: user.id, token: token);
+      }
+      await local.saveLogin(session: null);
+    } on AuthException catch (_) {
+      // Login vencido: não serve mais.
+      await local.saveLogin(session: null);
+    } catch (_) {
+      // Sem rede: tenta na próxima abertura.
+    } finally {
+      await login.watch?.cancel();
+      await login.db.dispose();
     }
-    final row = await _db
+  }
+
+  /// Entra de novo nas contas guardadas que ainda não entraram (ao abrir e quando a rede volta).
+  Future<void> _resume() async {
+    for (final saved in await local.savedLogins()) {
+      if (signedIn(saved.account)) continue;
+      final login = _logins[saved.account] ??= _watch(_client());
+      try {
+        await login.db.auth.setSession(saved.token);
+        await _loadProfile(login);
+      } on AuthException catch (e) {
+        if (e is! AuthRetryableFetchException) {
+          // Token revogado (saiu em outro lugar ou trocou a senha): precisa entrar de novo.
+          await local.saveToken(account: saved.account, token: null);
+          _logins.remove(saved.account);
+        }
+      } catch (_) {
+        // Sem rede: tenta mais tarde.
+      }
+    }
+    _publish();
+    await refreshPending();
+  }
+
+  Future<OnlineAccount?> _loadProfile(_Login login) async {
+    final user = login.db.auth.currentUser;
+    if (user == null) return null;
+    final row = await login.db
         .from('profiles')
         .select('username')
         .eq('id', user.id)
@@ -189,13 +266,21 @@ class Online {
         row?['username'] as String? ??
         user.userMetadata?['username'] as String? ??
         '';
-    account.value = OnlineAccount(user.id, name, user.email ?? '');
-    await refreshPending();
+    final a = OnlineAccount(user.id, name, user.email ?? '');
+    login.account = a;
+    _logins[a.id] = login;
+    final token = login.db.auth.currentSession?.refreshToken;
+    if (token != null) await local.saveToken(account: a.id, token: token);
+    return a;
   }
 
+  /// Quantas notas esperam envio em cada conta ligada a um usuário deste PC.
   Future<void> refreshPending() async {
-    final a = account.value;
-    pending.value = a == null ? 0 : await local.pendingCount(account: a.id);
+    final counts = <String, int>{};
+    for (final a in await local.linkedAccounts()) {
+      counts[a] = await local.pendingCount(account: a);
+    }
+    pending.value = counts;
   }
 
   /// O nome está livre? Confere no servidor.
@@ -204,9 +289,9 @@ class Online {
     return free == true;
   });
 
-  /// Cria a conta. Devolve `true` se já entrou; `false` = falta confirmar o email.
+  /// Cria a conta. Devolve a conta se já entrou; `null` = falta confirmar o email.
   /// [language] (das telas) escolhe o idioma do email de confirmação.
-  Future<bool> signUp(
+  Future<OnlineAccount?> signUp(
     String email,
     String password,
     String username, {
@@ -218,43 +303,80 @@ class Online {
     if (!await usernameAvailable(username)) {
       throw const OnlineError(OnlineProblem.usernameTaken);
     }
-    final r = await _db.auth.signUp(
+    final login = _watch(_client());
+    final r = await login.db.auth.signUp(
       email: email.trim(),
       password: password,
       emailRedirectTo: confirmedPage,
       // `lang` escolhe o idioma do email de confirmação (supabase/email/confirm-signup.html).
       data: {'username': username, 'lang': language},
     );
-    if (r.session == null) return false;
-    await _loadProfile();
-    return true;
+    if (r.session == null) {
+      await login.watch?.cancel();
+      return null;
+    }
+    final a = await _loadProfile(login);
+    _publish();
+    return a;
   });
 
-  Future<void> signIn(String email, String password) => _guard(() async {
-    await _db.auth.signInWithPassword(email: email.trim(), password: password);
-    await _loadProfile();
-    unawaited(flush());
-  });
+  /// Entra numa conta (outra pessoa pode já estar em outra conta neste PC).
+  Future<OnlineAccount> signIn(String email, String password) =>
+      _guard(() async {
+        final login = _watch(_client());
+        try {
+          await login.db.auth.signInWithPassword(
+            email: email.trim(),
+            password: password,
+          );
+        } catch (_) {
+          await login.watch?.cancel();
+          rethrow;
+        }
+        final old = _logins[login.db.auth.currentUser?.id];
+        final a = await _loadProfile(login);
+        if (a == null) throw const OnlineError(OnlineProblem.other);
+        if (old != null && old != login) {
+          await old.watch?.cancel();
+          await old.db.dispose();
+        }
+        _publish();
+        unawaited(flush());
+        return a;
+      });
 
-  /// Sai da conta neste computador. As notas que esperavam envio ficam esperando.
-  Future<void> signOut() async {
+  /// Sai da conta neste computador. O usuário continua ligado a ela, e as notas que esperavam envio
+  /// ficam esperando até alguém entrar de novo.
+  Future<void> signOut(String account) async {
+    final login = _logins.remove(account);
     try {
-      await _db.auth.signOut(scope: SignOutScope.local);
+      await login?.db.auth.signOut(scope: SignOutScope.local);
     } catch (_) {}
-    await local.saveLogin(session: null);
-    account.value = null;
-    pending.value = 0;
+    await login?.watch?.cancel();
+    await local.saveToken(account: account, token: null);
+    _publish();
   }
 
-  /// Envia a fila. Sem rede, para e tenta de novo mais tarde; a nota recusada sai da fila.
+  /// Envia a fila de cada conta com login. Sem rede, para e tenta de novo mais tarde; a nota recusada
+  /// sai da fila.
   Future<void> flush() async {
-    final a = account.value;
-    if (a == null || _flushing) return;
+    if (_flushing) return;
     _flushing = true;
     try {
-      for (final u in await local.pendingUploads(account: a.id)) {
+      for (final login in [..._logins.values]) {
+        if (login.account case final a?) await _flushOne(login.db, a.id);
+      }
+    } finally {
+      _flushing = false;
+      await refreshPending();
+    }
+  }
+
+  Future<void> _flushOne(SupabaseClient db, String account) async {
+    try {
+      for (final u in await local.pendingUploads(account: account)) {
         try {
-          final id = await _db.rpc(
+          final id = await db.rpc(
             'submit_score',
             params: {
               'song_hash': u.songHash,
@@ -280,14 +402,12 @@ class Online {
       }
     } catch (_) {
       // Sem rede: fica para a próxima.
-    } finally {
-      _flushing = false;
-      await refreshPending();
     }
   }
 
   /// A pessoa escolheu mandar esta sessão: entra na fila e sobe já, se houver internet. Devolve o estado
-  /// depois da tentativa ([UploadStatus.pending] = ficou na fila, sem rede ou com limite de envios).
+  /// depois da tentativa ([UploadStatus.pending] = ficou na fila, sem rede, sem login ou com limite de
+  /// envios).
   Future<UploadStatus> send(int session) async {
     final status = await local.sendSession(session: session);
     if (status != UploadStatus.pending) return status;

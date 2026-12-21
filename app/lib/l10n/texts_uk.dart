@@ -25,7 +25,7 @@ class TextsUk extends Texts {
   String get sectionSettings => 'Налаштування';
 
   @override
-  String get currentSinger => 'Поточний співак';
+  String get currentSinger => 'Поточний користувач';
 
   @override
   String removedOld(String count) {
@@ -42,7 +42,7 @@ class TextsUk extends Texts {
   String get keyChoose => 'вибрати';
 
   @override
-  String get keySinger => 'співак';
+  String get keySinger => 'користувач';
 
   @override
   String get keyListen => 'слухати';
@@ -150,13 +150,13 @@ class TextsUk extends Texts {
   String get keyStop => 'зупинити';
 
   @override
-  String get keyChooseSinger => 'вибрати співака';
+  String get keyChooseSinger => 'вибрати користувача';
 
   @override
   String get keyContinue => 'продовжити';
 
   @override
-  String get keyNewSinger => 'новий співак';
+  String get keyNewSinger => 'новий користувач';
 
   @override
   String get keySections => 'розділи';
@@ -213,7 +213,7 @@ class TextsUk extends Texts {
   String get everyone => 'Усі';
 
   @override
-  String get noSinger => 'Без співака';
+  String get noSinger => 'Без користувача';
 
   @override
   String toneShort(String tone) {
@@ -289,7 +289,7 @@ class TextsUk extends Texts {
   String get errName => 'Немає імені';
 
   @override
-  String get errNameDo => 'Введи ім\'я співака.';
+  String get errNameDo => 'Введіть ім’я користувача.';
 
   @override
   String get errNewer => 'Твої дані з новішої версії';
@@ -349,7 +349,7 @@ class TextsUk extends Texts {
       'Приклади навушник до мікрофона, зроби гучніше і спробуй знову.';
 
   @override
-  String get singer => 'Співак';
+  String get singer => 'Користувач';
 
   @override
   String get yourRecord => 'Твій рекорд';
@@ -685,7 +685,7 @@ class TextsUk extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Вибери співака. Бали й записи зберігаються для кожного співака.';
+      'Виберіть користувача. Бали й записи зберігаються для кожного користувача. З обліковим записом його результати можуть потрапляти й до онлайн-рейтингу.';
 
   @override
   String toSing(String title, String artist) {
@@ -715,7 +715,7 @@ class TextsUk extends Texts {
   }
 
   @override
-  String get newSinger => 'Новий співак';
+  String get newSinger => 'Новий користувач';
 
   @override
   String get name => 'Ім\'я';
@@ -794,7 +794,7 @@ class TextsUk extends Texts {
 
   @override
   String get songGainHint =>
-      'Додається до загальної гучності, для цього співака';
+      'Додається до загальної гучності, для цього користувача';
 
   @override
   String get reverb => 'Реверберація';
@@ -926,10 +926,10 @@ class TextsUk extends Texts {
   String get catLook => 'Вигляд і мова';
 
   @override
-  String get catSingers => 'Співаки';
+  String get catSingers => 'Користувачі';
 
   @override
-  String get noSingers => 'Співаків поки немає';
+  String get noSingers => 'Користувачів поки немає';
 
   @override
   String get microphone => 'Мікрофон';
@@ -1552,7 +1552,7 @@ class TextsUk extends Texts {
 
   @override
   String get onlineIntro =>
-      'Необов\'язково. З обліковим записом можна надсилати результати одного співака з цього комп\'ютера до онлайн-рейтингу: обираючи кожен (на екрані результату чи в Історії) або всі автоматично. Там видно лише ім\'я користувача, ніколи не e-mail. Без облікового запису нічого не змінюється.';
+      'Необов’язково. Кожен користувач може увійти у свій обліковий запис на екрані «Хто співає?» (E — увійти, C — створити), і на цьому комп’ютері кілька людей можуть бути кожна у своєму обліковому записі. Придатні результати потрапляють до онлайн-рейтингу, коли ви обираєте (на екрані результату або в Історії), або всі автоматично. Там видно лише ім’я користувача, ніколи email.';
 
   @override
   String get onlineSignIn => 'Увійти';
@@ -1685,7 +1685,7 @@ class TextsUk extends Texts {
 
   @override
   String get uploadNoAccount =>
-      'Щоб надіслати до онлайн-рейтингу, увійдіть у Налаштування > Онлайн-рейтинг і прив\'яжіть цього співака';
+      'Щоб надіслати до онлайн-рейтингу, цьому користувачеві треба увійти в обліковий запис (екран «Хто співає?», клавіша E)';
 
   @override
   String get uploadNotEligible =>
@@ -1748,4 +1748,52 @@ class TextsUk extends Texts {
 
   @override
   String get boardLoading => 'Завантаження онлайн-рейтингу…';
+
+  @override
+  String get errNameTaken => 'Це ім’я вже зайняте';
+
+  @override
+  String get errNameTakenDo =>
+      'Інший користувач на цьому комп’ютері вже так називається. Спершу перейменуйте його (правий клік > Перейменувати).';
+
+  @override
+  String linkAsk(String user, String account) {
+    return 'Прив’язати $user до облікового запису $account?';
+  }
+
+  @override
+  String linkAskDetail(String user, String account) {
+    return 'Результати $user на цьому комп’ютері перейдуть до облікового запису $account, а ім’я стане $account. Нічого з історії не загубиться.';
+  }
+
+  @override
+  String get link => 'Прив’язати';
+
+  @override
+  String get userSignIn => 'Увійти в обліковий запис';
+
+  @override
+  String get userSignInAgain => 'Знову увійти в обліковий запис';
+
+  @override
+  String get rename => 'Перейменувати';
+
+  @override
+  String get keySignIn => 'увійти';
+
+  @override
+  String get keySignUp => 'створити запис';
+
+  @override
+  String get keyUserMenu => 'параметри користувача';
+
+  @override
+  String get signInWithAccount => 'Увійти з обліковим записом';
+
+  @override
+  String get userOnline => 'Підключено до онлайн-рейтингу';
+
+  @override
+  String get onlineNoLogin =>
+      'Немає входу на цьому комп’ютері: результати чекають у черзі';
 }

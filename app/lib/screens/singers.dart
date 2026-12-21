@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../online.dart';
 import '../src/rust/api/library.dart';
+import 'online.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -33,6 +35,17 @@ class _SingersScreenState extends State<SingersScreen> {
   void initState() {
     super.initState();
     _load();
+    Online.instance.accounts.addListener(_accountsChanged);
+  }
+
+  @override
+  void dispose() {
+    Online.instance.accounts.removeListener(_accountsChanged);
+    super.dispose();
+  }
+
+  void _accountsChanged() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _load({int? select}) async {
@@ -63,6 +76,65 @@ class _SingersScreenState extends State<SingersScreen> {
     if (id != null) await _load(select: id);
   }
 
+  /// Entrar com uma conta (ou criar uma): o usuário dela aparece já escolhido.
+  Future<void> _account({Singer? to, bool create = false}) async {
+    if (!Online.instance.available) return;
+    final id = await signInAndLink(
+      context,
+      to: to,
+      users: _data?.all ?? const [],
+      create: create,
+    );
+    await _load(select: id);
+  }
+
+  Future<void> _rename(Singer s) async {
+    final ok = await showDialog<int>(
+      context: context,
+      builder: (_) => _NewSinger(rename: s),
+    );
+    if (ok != null) await _load(select: s.id);
+  }
+
+  Future<void> _signOut(Singer s) async {
+    if (accountOf(s) case final a?) await Online.instance.signOut(a.id);
+    await _load(select: s.id);
+  }
+
+  /// Menu de um usuário: clique direito, ou a tecla Menu sobre o escolhido.
+  Future<void> _menu(Singer s, [Offset? at]) async {
+    final box = context.findRenderObject() as RenderBox?;
+    final where = at ?? box?.localToGlobal(box.size.center(Offset.zero));
+    if (where == null) return;
+    final online = Online.instance.available;
+    final signedIn = accountOf(s) != null;
+    final choice = await showMenu<String>(
+      context: context,
+      color: Palco.surface,
+      position: RelativeRect.fromLTRB(where.dx, where.dy, where.dx, where.dy),
+      items: [
+        if (online && s.online == null)
+          PopupMenuItem(value: 'in', child: Text(tr.userSignIn)),
+        if (online && s.online != null && !signedIn)
+          PopupMenuItem(value: 'in', child: Text(tr.userSignInAgain)),
+        if (signedIn)
+          PopupMenuItem(value: 'out', child: Text(tr.onlineSignOut)),
+        if (s.online == null)
+          PopupMenuItem(value: 'rename', child: Text(tr.rename)),
+      ],
+    );
+    switch (choice) {
+      case 'in':
+        await _account(to: s);
+      case 'out':
+        await _signOut(s);
+      case 'rename':
+        await _rename(s);
+    }
+  }
+
+  Singer? get _chosen => _data?.all.where((s) => s.id == _selected).firstOrNull;
+
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
@@ -76,12 +148,32 @@ class _SingersScreenState extends State<SingersScreen> {
       bindings: {
         const SingleActivator(LogicalKeyboardKey.keyN, includeRepeats: false):
             _add,
+        if (Online.instance.available) ...{
+          const SingleActivator(LogicalKeyboardKey.keyE, includeRepeats: false):
+              _account,
+          const SingleActivator(
+            LogicalKeyboardKey.keyC,
+            includeRepeats: false,
+          ): () =>
+              _account(create: true),
+        },
+        const SingleActivator(LogicalKeyboardKey.contextMenu): () {
+          if (_chosen case final s?) _menu(s);
+        },
+        const SingleActivator(LogicalKeyboardKey.f10, shift: true): () {
+          if (_chosen case final s?) _menu(s);
+        },
       },
       child: StagePage(
         keys: [
           ('← → ↑ ↓', tr.keyChooseSinger),
           ('Enter', tr.keyContinue),
           ('N', tr.keyNewSinger),
+          if (Online.instance.available) ...[
+            ('E', tr.keySignIn),
+            ('C', tr.keySignUp),
+          ],
+          ('Menu', tr.keyUserMenu),
           ('Ctrl+1–5', tr.keySections),
         ],
         child: Column(
@@ -114,13 +206,23 @@ class _SingersScreenState extends State<SingersScreen> {
                 ],
               ),
             ),
-            Align(
-              alignment: Alignment.centerRight,
-              child: StageButton(
-                song == null ? tr.chooseSong : tr.goOn,
-                primary: true,
-                onPressed: _selected == null ? null : _continue,
-              ),
+            Row(
+              spacing: 12,
+              children: [
+                if (Online.instance.available) ...[
+                  StageButton(tr.signInWithAccount, onPressed: _account),
+                  StageButton(
+                    tr.onlineSignUp,
+                    onPressed: () => _account(create: true),
+                  ),
+                ],
+                const Spacer(),
+                StageButton(
+                  song == null ? tr.chooseSong : tr.goOn,
+                  primary: true,
+                  onPressed: _selected == null ? null : _continue,
+                ),
+              ],
             ),
           ],
         ),
@@ -131,20 +233,42 @@ class _SingersScreenState extends State<SingersScreen> {
   Widget _card(Singer s) {
     final sessions = tr.sessions(s.sessions);
     final best = s.best;
+    final signedIn = accountOf(s) != null;
     return _Tile(
       key: ValueKey(s.id),
       selected: s.id == _selected,
       onSelect: () => setState(() => _selected = s.id),
       onOpen: () => widget.onPick(s),
+      onMenu: (at) => _menu(s, at),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 10,
         children: [
           Avatar(s.name, id: s.id),
-          Text(
-            s.name,
-            style: sora(17, FontWeight.w700, color: Palco.text),
-            overflow: TextOverflow.ellipsis,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 6,
+            children: [
+              Flexible(
+                child: Text(
+                  s.name,
+                  style: sora(17, FontWeight.w700, color: Palco.text),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (s.online != null)
+                Tooltip(
+                  message: signedIn ? tr.userOnline : tr.onlineNoLogin,
+                  child: Icon(
+                    signedIn
+                        ? Icons.cloud_done_outlined
+                        : Icons.cloud_off_outlined,
+                    size: 18,
+                    color: signedIn ? Palco.turquoise : Palco.secondary,
+                    semanticLabel: signedIn ? tr.userOnline : tr.onlineNoLogin,
+                  ),
+                ),
+            ],
           ),
           Text(
             best == null
@@ -196,8 +320,10 @@ class _Tile extends StatefulWidget {
     required this.child,
     this.dashed = false,
     this.autofocus = false,
+    this.onMenu,
   });
 
+  final void Function(Offset at)? onMenu;
   final bool selected;
   final bool dashed;
   final bool autofocus;
@@ -228,6 +354,9 @@ class _TileState extends State<_Tile> {
         ),
       ),
       child: InkWell(
+        onSecondaryTapUp: widget.onMenu == null
+            ? null
+            : (d) => widget.onMenu!(d.globalPosition),
         autofocus: widget.selected || widget.autofocus,
         borderRadius: BorderRadius.circular(20),
         onTap: widget.onOpen,
@@ -242,14 +371,17 @@ class _TileState extends State<_Tile> {
 }
 
 class _NewSinger extends StatefulWidget {
-  const _NewSinger();
+  const _NewSinger({this.rename});
+
+  /// Trocar o nome deste, em vez de cadastrar.
+  final Singer? rename;
 
   @override
   State<_NewSinger> createState() => _NewSingerState();
 }
 
 class _NewSingerState extends State<_NewSinger> {
-  final _name = TextEditingController();
+  late final _name = TextEditingController(text: widget.rename?.name);
   String? _error;
 
   @override
@@ -260,7 +392,13 @@ class _NewSingerState extends State<_NewSinger> {
 
   Future<void> _save() async {
     try {
-      final id = await addSinger(name: _name.text);
+      final old = widget.rename;
+      final id = old == null
+          ? await addSinger(name: _name.text)
+          : await renameSinger(
+              id: old.id,
+              name: _name.text,
+            ).then((_) => old.id);
       if (mounted) Navigator.pop(context, id);
     } catch (e) {
       if (mounted) setState(() => _error = problemText(e).$1);
@@ -270,7 +408,10 @@ class _NewSingerState extends State<_NewSinger> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     backgroundColor: Palco.surface,
-    title: Text(tr.newSinger, style: sora(22, FontWeight.w700)),
+    title: Text(
+      widget.rename == null ? tr.newSinger : tr.rename,
+      style: sora(22, FontWeight.w700),
+    ),
     content: SizedBox(
       width: 380,
       child: TextField(
@@ -283,7 +424,11 @@ class _NewSingerState extends State<_NewSinger> {
     ),
     actions: [
       StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
-      StageButton(tr.register, primary: true, onPressed: _save),
+      StageButton(
+        widget.rename == null ? tr.register : tr.save,
+        primary: true,
+        onPressed: _save,
+      ),
     ],
   );
 }
