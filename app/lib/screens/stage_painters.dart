@@ -39,7 +39,7 @@ class NotesPainter extends CustomPainter {
   /// por cima vem das Configurações (`song.curveGap`, padrão 0).
   static const _jump = 6.0;
 
-  /// Quanto a ponta da curva fica antes do agora (s). Zero desde a 0.10.2, escolhido pelo Bruno: a ponta
+  /// Quanto a ponta da curva fica antes do agora (s). Zero desde a 0.10.2, escolhido pelo dono: a ponta
   /// treme um pouco (os pontos chegam em rajadas), mas responde mais rápido que com os 25 ms da 0.8.9.
   static const _settle = 0.0;
 
@@ -112,7 +112,7 @@ class NotesPainter extends CustomPainter {
         ..drawRRect(
           shape,
           Paint()
-            // Roxo tão opaco quanto o verde do acerto (pedido do Bruno, 0.10.1).
+            // Roxo tão opaco quanto o verde do acerto (pedido do dono, 0.10.1).
             ..color = fill.withValues(
               alpha: switch (n.kind) {
                 NoteKind.normal => .85,
@@ -130,7 +130,7 @@ class NotesPainter extends CustomPainter {
         );
     }
 
-    // Caixa acertada: o mesmo verde nos dois modos (0.10.9, pedido do Bruno).
+    // Caixa acertada: o mesmo verde nos dois modos (0.10.9, pedido do dono).
     final hit = Paint()..color = const Color(0xFF5AEB82);
     for (var i = 0; i + 2 < f.hits.length; i += 3) {
       final n = song.notes[f.hits[i].toInt()];

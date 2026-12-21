@@ -1,6 +1,6 @@
 """Compara o núcleo em Rust (koq) com o karaokê em Python, nas gravações que já existem no PC.
 
-    python scripts/compare_python.py D:/Documentos/GitHub/karaoke-project [--quick]
+    python scripts/compare_python.py ../karaoke-project [--quick]
 
 Só lê as gravações e as músicas; os arquivos temporários saem no fim. Nada daqui vai para o repositório.
 
