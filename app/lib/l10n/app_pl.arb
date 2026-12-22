@@ -214,12 +214,95 @@
   "saveAndLeave": "Zapisz i wyjdź",
   "restart": "Zacznij od nowa",
   "whoSings": "Kto śpiewa?",
-  "whoSingsHint": "Wybierz użytkownika. Wyniki i nagrania są zapisywane osobno dla każdego. Z kontem jego wyniki mogą też trafić do rankingu online.",
+  "whoSingsHint": "Wybierz, kto śpiewa. Każda osoba używa własnego konta, a kilka kont może być jednocześnie zalogowanych na tym komputerze. Aby śpiewać bez konta, wybierz Gościa.",
   "toSing": "Aby zaśpiewać {title}, {artist}.",
   "chooseSong": "Wybierz piosenkę",
   "sessions": "{n, plural, =0{Jeszcze nie śpiewał} =1{1 sesja} few{{n} sesje} many{{n} sesji} other{{n} sesji}}",
   "sessionsAndRecord": "{sessions} · rekord {record}",
   "newSinger": "Nowy użytkownik",
+  "newUserAccount": "Każda osoba śpiewa na własnym koncie: wyniki są przy nim zapisywane i mogą trafić do rankingu online. Widać tam tylko nazwę użytkownika, nigdy e-mail.",
+  "newUserMany": "Inaczej niż w większości programów, tutaj kilka osób może być zalogowanych jednocześnie, każda na swoim koncie. Każda loguje się raz; potem wystarczy przed śpiewaniem wybrać swoją kartę, bez wylogowywania kogokolwiek.",
+  "guest": "Gość",
+  "guestHint": "Bez konta · tylko w historii",
+  "guestOffBoard": "Gość: wynik zostaje tylko w historii, poza każdym rankingiem",
+  "country": "Kraj",
+  "countryHint": "Flaga pojawia się obok twojej nazwy w rankingu online",
+  "countrySearch": "Szukaj kraju",
+  "countryNone": "Bez kraju",
+  "accountTitle": "Konto {name}",
+  "@accountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountHint": "Nazwa użytkownika, e-mail, hasło, kraj lub usunięcie konta",
+  "accountEdit": "Edytuj konto",
+  "accountUsername": "Zmień nazwę użytkownika",
+  "accountUsernameDone": "Teraz jesteś {name} w rankingu online, także przy starych wynikach.",
+  "@accountUsernameDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Zmień e-mail",
+  "accountEmailIntro": "Teraz: {email}. Wyślemy link na nowy e-mail (i drugi na obecny); zmiana obowiązuje dopiero po potwierdzeniu.",
+  "@accountEmailIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNewEmail": "Nowy e-mail",
+  "accountEmailSend": "Wyślij link",
+  "accountEmailSent": "Link wysłany na {email}. Do potwierdzenia konto zostaje przy obecnym e-mailu.",
+  "@accountEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPassword": "Zmień hasło",
+  "accountCurrentPassword": "Obecne hasło",
+  "accountNewPassword": "Nowe hasło",
+  "accountPasswordDone": "Hasło zmienione.",
+  "accountSamePassword": "Nowe hasło jest takie samo jak obecne.",
+  "accountDelete": "Usuń konto",
+  "accountDeleteHint": "Usuwa konto i wszystkie twoje wyniki z rankingu online. Nie da się cofnąć",
+  "accountDeleteGo": "Usuń",
+  "accountDeleteAsk": "Usunąć konto {name}?",
+  "@accountDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteDetail": "Konto, nazwa użytkownika i wszystkie wyniki wysłane do rankingu online zostaną usunięte na zawsze. Na tym komputerze użytkownik zostaje, z historią i nagraniami, ale bez konta.",
+  "accountDeletePassword": "Wpisz hasło, aby potwierdzić.",
+  "accountDeleted": "Konto usunięte. Użytkownik zostaje na tym komputerze, bez konta.",
+  "forgotPassword": "Nie pamiętam hasła",
+  "forgotIntro": "Wpisz e-mail konta. Wyślemy kod, żebyś mógł ustawić nowe hasło od razu tutaj.",
+  "forgotSend": "Wyślij kod",
+  "forgotSent": "Jeśli {email} ma konto, kod zaraz dotrze (sprawdź też spam). Wpisz kod i nowe hasło.",
+  "@forgotSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCode": "Kod z e-maila",
+  "forgotResend": "Wyślij ponownie",
+  "forgotWrongCode": "Zły lub wygasły kod. Sprawdź go albo poproś o nowy.",
+  "forgotDone": "Hasło zmienione. Zaloguj się nowym hasłem.",
+  "support": "Wesprzyj projekt",
+  "supportHint": "Kara-o-que? jest darmowe. Jeśli chcesz pomóc, otworzy się strona Ko-fi w przeglądarce",
   "name": "Nazwa",
   "register": "Dodaj",
   "noRecordings": "Nie ma jeszcze nagrań",
@@ -333,8 +416,9 @@
   "fullScreen": "Pełny ekran",
   "fullScreenHint": "F11 przełącza na każdym ekranie",
   "version": "Wersja",
-  "removeSinger": "Zdjąć {name} z listy?",
+  "removeSinger": "Wylogować i usunąć {name} z listy?",
   "removeSingerDetail": "Wyniki i nagrania zostają. Dodanie tej samej nazwy przywraca wszystko.",
+  "removeAccountDetail": "Wylogowuje konto na tym komputerze i usuwa użytkownika z listy. Wyniki i nagrania zostają i wrócą, gdy znów zalogujesz się na to konto.",
   "deviceOn": "Podłączono: {name}",
   "deviceGone": "Odłączono: {name}",
   "keyOriginalCurve": "oryginalna krzywa",
@@ -438,6 +522,10 @@
   "liveMonitor": "Słysz mój głos w głośniku",
   "liveMonitorHint": "Odsłuch na żywo przez wyjście programu, z ustawieniami Głos i efekty. Wyłącz, jeśli twój mikrofon ma już własny odsłuch",
   "liveMonitorVolume": "Głośność odsłuchu",
+  "listenMic": "Słyszeć mikrofon w słuchawkach",
+  "listenMicHint": "Czysty głos, bez efektów, tylko gdy ten ekran jest otwarty. Używaj słuchawek: w głośnikach głos wraca do mikrofonu i piszczy",
+  "listenWithFx": "Słyszeć mój głos z efektami",
+  "listenWithFxHint": "Śpiewaj i ustawiaj efekty poniżej, słysząc wynik, tylko gdy ten ekran jest otwarty. Używaj słuchawek. Głośność nagranego głosu nie zmienia tego, co tu słyszysz",
   "uvrReminderTitle": "Ultimate Vocal Remover 6 nie został zainstalowany",
   "uvrReminderText": "Jest potrzebny tylko do dodawania piosenek i zmiany tonacji. Pobierz wersję zgodną z twoją kartą graficzną.",
   "uvrReminderOpened": "Otworzyłem stronę w przeglądarce. Wybierz wersję zgodną z twoją kartą graficzną.",
@@ -462,7 +550,7 @@
   "foldOn": "tak",
   "foldOff": "nie",
   "catOnline": "Ranking online",
-  "onlineIntro": "Opcjonalnie. Każdy użytkownik może zalogować się na swoje konto na ekranie „Kto śpiewa?” (E loguje, C tworzy konto), a kilka osób może być na tym komputerze każda na swoim koncie. Ważne wyniki trafiają do rankingu online, gdy je wybierzesz (na ekranie wyniku lub w Historii), albo wszystkie automatycznie. Widać tam tylko nazwę użytkownika, nigdy e-mail.",
+  "onlineIntro": "Każdy użytkownik loguje się na swoje konto na ekranie „Kto śpiewa?” (E loguje, C tworzy konto), a kilka osób może być na tym komputerze każda na swoim koncie. Ważne wyniki trafiają do rankingu online, gdy je wybierzesz (na ekranie wyniku lub w Historii), albo wszystkie automatycznie. Widać tam tylko nazwę użytkownika, nigdy e-mail. Aby edytować konto lub się wylogować, użyj Ustawienia > Użytkownicy.",
   "onlineSignIn": "Zaloguj",
   "onlineSignInHint": "Mam już konto",
   "onlineSignUp": "Utwórz konto",

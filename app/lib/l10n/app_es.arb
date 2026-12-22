@@ -214,12 +214,95 @@
   "saveAndLeave": "Guardar y salir",
   "restart": "Empezar de nuevo",
   "whoSings": "¿Quién canta?",
-  "whoSingsHint": "Elige un usuario. Las puntuaciones y grabaciones se guardan por usuario. Con una cuenta, sus notas también pueden ir a la clasificación en línea.",
+  "whoSingsHint": "Elige quién va a cantar. Cada persona usa su propia cuenta, y varias cuentas pueden seguir conectadas a la vez en este ordenador. Para cantar sin cuenta, elige Invitado.",
   "toSing": "Para cantar {title}, de {artist}.",
   "chooseSong": "Elige una canción",
   "sessions": "{n, plural, =0{Nunca cantó} =1{1 sesión} other{{n} sesiones}}",
   "sessionsAndRecord": "{sessions} · récord {record}",
   "newSinger": "Nuevo usuario",
+  "newUserAccount": "Cada persona canta con su propia cuenta: las puntuaciones se guardan con ella y pueden ir a la clasificación en línea. Allí solo aparece el nombre de usuario, nunca el correo.",
+  "newUserMany": "A diferencia de la mayoría de los programas, aquí varias personas pueden seguir conectadas a la vez, cada una en su cuenta. Cada una entra una vez; después basta con elegir tu tarjeta antes de cantar, sin cerrar la cuenta de nadie.",
+  "guest": "Invitado",
+  "guestHint": "Sin cuenta · solo en el historial",
+  "guestOffBoard": "Invitado: la puntuación queda solo en el historial, fuera de cualquier clasificación",
+  "country": "País",
+  "countryHint": "La bandera aparece junto a tu nombre en la clasificación en línea",
+  "countrySearch": "Buscar país",
+  "countryNone": "Sin país",
+  "accountTitle": "Cuenta {name}",
+  "@accountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountHint": "Nombre de usuario, correo, contraseña, país o eliminar la cuenta",
+  "accountEdit": "Editar cuenta",
+  "accountUsername": "Cambiar el nombre de usuario",
+  "accountUsernameDone": "Ahora eres {name} en la clasificación en línea, también en las puntuaciones antiguas.",
+  "@accountUsernameDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Cambiar el correo",
+  "accountEmailIntro": "Ahora: {email}. Enviamos un enlace al correo nuevo (y otro al actual); el cambio solo vale después de confirmar.",
+  "@accountEmailIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNewEmail": "Correo nuevo",
+  "accountEmailSend": "Enviar el enlace",
+  "accountEmailSent": "Enlace enviado a {email}. Hasta que confirmes, la cuenta sigue con el correo actual.",
+  "@accountEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPassword": "Cambiar la contraseña",
+  "accountCurrentPassword": "Contraseña actual",
+  "accountNewPassword": "Contraseña nueva",
+  "accountPasswordDone": "Contraseña cambiada.",
+  "accountSamePassword": "La contraseña nueva es igual a la actual.",
+  "accountDelete": "Eliminar la cuenta",
+  "accountDeleteHint": "Borra la cuenta y todas tus puntuaciones de la clasificación en línea. No se puede deshacer",
+  "accountDeleteGo": "Eliminar",
+  "accountDeleteAsk": "¿Eliminar la cuenta {name}?",
+  "@accountDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteDetail": "La cuenta, el nombre de usuario y todas las puntuaciones enviadas a la clasificación en línea se borran para siempre. En este ordenador el usuario sigue, con el historial y las grabaciones, pero sin cuenta.",
+  "accountDeletePassword": "Escribe la contraseña para confirmar.",
+  "accountDeleted": "Cuenta eliminada. El usuario sigue en este ordenador, sin cuenta.",
+  "forgotPassword": "Olvidé la contraseña",
+  "forgotIntro": "Escribe el correo de la cuenta. Te enviamos un código para crear una contraseña nueva aquí mismo.",
+  "forgotSend": "Enviar el código",
+  "forgotSent": "Si {email} tiene cuenta, el código llega en un momento (mira también en spam). Escribe el código y la contraseña nueva.",
+  "@forgotSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCode": "Código del correo",
+  "forgotResend": "Enviar de nuevo",
+  "forgotWrongCode": "Código incorrecto o caducado. Revísalo o pide otro.",
+  "forgotDone": "Contraseña cambiada. Entra con la contraseña nueva.",
+  "support": "Apoyar el proyecto",
+  "supportHint": "Kara-o-que? es gratuito. Si quieres ayudar, esto abre la página de Ko-fi en el navegador",
   "name": "Nombre",
   "register": "Añadir",
   "noRecordings": "Todavía no hay grabaciones",
@@ -333,8 +416,9 @@
   "fullScreen": "Pantalla completa",
   "fullScreenHint": "F11 cambia en cualquier pantalla",
   "version": "Versión",
-  "removeSinger": "¿Quitar a {name} de la lista?",
+  "removeSinger": "¿Salir y quitar a {name} de la lista?",
   "removeSingerDetail": "Las puntuaciones y grabaciones se conservan. Añadir el mismo nombre lo trae todo de vuelta.",
+  "removeAccountDetail": "Sale de la cuenta en este PC y quita el usuario de la lista. Las puntuaciones y grabaciones se conservan y vuelven cuando entres de nuevo en esa cuenta.",
   "deviceOn": "Conectado: {name}",
   "deviceGone": "Desconectado: {name}",
   "keyOriginalCurve": "curva original",
@@ -438,6 +522,10 @@
   "liveMonitor": "Oír mi voz en el altavoz",
   "liveMonitorHint": "Retorno en vivo por la salida del programa, con los ajustes de Voz y efectos. Desactívalo si tu micrófono ya tiene retorno propio",
   "liveMonitorVolume": "Volumen del retorno",
+  "listenMic": "Oír el micrófono en los auriculares",
+  "listenMicHint": "Voz limpia, sin efectos, solo mientras esta pantalla esté abierta. Usa auriculares: en los altavoces la voz vuelve al micrófono y se acopla",
+  "listenWithFx": "Oír mi voz con los efectos",
+  "listenWithFxHint": "Canta y ajusta los efectos de abajo oyendo el resultado, solo mientras esta pantalla esté abierta. Usa auriculares. El volumen de la voz grabada no cambia lo que oyes aquí",
   "uvrReminderTitle": "Ultimate Vocal Remover 6 no se instaló",
   "uvrReminderText": "Solo hace falta para añadir canciones y cambiar el tono. Descarga la versión compatible con tu tarjeta gráfica.",
   "uvrReminderOpened": "Abrí la página en el navegador. Elige la versión compatible con tu tarjeta gráfica.",
@@ -462,7 +550,7 @@
   "foldOn": "sí",
   "foldOff": "no",
   "catOnline": "Clasificación en línea",
-  "onlineIntro": "Opcional. Cada usuario puede entrar en su cuenta en la pantalla \"¿Quién canta?\" (E entra, C crea una cuenta), y varias personas pueden estar cada una en su cuenta en este ordenador. Las notas válidas van a la clasificación en línea cuando eliges (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email.",
+  "onlineIntro": "Cada usuario entra en su cuenta en la pantalla \"¿Quién canta?\" (E entra, C crea una cuenta), y varias personas pueden estar cada una en su cuenta en este ordenador. Las notas válidas van a la clasificación en línea cuando eliges (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email. Para editar una cuenta o salir de ella, usa Ajustes > Usuarios.",
   "onlineSignIn": "Entrar",
   "onlineSignInHint": "Ya tengo una cuenta",
   "onlineSignUp": "Crear cuenta",

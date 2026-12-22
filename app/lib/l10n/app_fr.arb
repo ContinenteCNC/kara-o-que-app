@@ -214,12 +214,95 @@
   "saveAndLeave": "Enregistrer et quitter",
   "restart": "Recommencer",
   "whoSings": "Qui chante ?",
-  "whoSingsHint": "Choisissez un utilisateur. Les scores et les enregistrements sont gardés par utilisateur. Avec un compte, ses scores peuvent aussi aller au classement en ligne.",
+  "whoSingsHint": "Choisissez qui va chanter. Chaque personne utilise son propre compte, et plusieurs comptes peuvent rester connectés en même temps sur cet ordinateur. Pour chanter sans compte, choisissez Invité.",
   "toSing": "Pour chanter {title}, de {artist}.",
   "chooseSong": "Choisir une chanson",
   "sessions": "{n, plural, =0{N’a jamais chanté} =1{1 session} other{{n} sessions}}",
   "sessionsAndRecord": "{sessions} · record {record}",
   "newSinger": "Nouvel utilisateur",
+  "newUserAccount": "Chaque personne chante avec son propre compte : les scores y sont gardés et peuvent aller au classement en ligne. Seul le nom d’utilisateur y apparaît, jamais l’email.",
+  "newUserMany": "Contrairement à la plupart des programmes, ici plusieurs personnes peuvent rester connectées en même temps, chacune dans son compte. Chacune se connecte une fois ; ensuite il suffit de choisir sa carte avant de chanter, sans déconnecter personne.",
+  "guest": "Invité",
+  "guestHint": "Sans compte · historique seulement",
+  "guestOffBoard": "Invité : le score reste seulement dans l’historique, hors de tout classement",
+  "country": "Pays",
+  "countryHint": "Le drapeau apparaît à côté de votre nom dans le classement en ligne",
+  "countrySearch": "Chercher un pays",
+  "countryNone": "Aucun pays",
+  "accountTitle": "Compte {name}",
+  "@accountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountHint": "Nom d’utilisateur, email, mot de passe, pays ou supprimer le compte",
+  "accountEdit": "Modifier le compte",
+  "accountUsername": "Changer le nom d’utilisateur",
+  "accountUsernameDone": "Vous êtes maintenant {name} dans le classement en ligne, aussi pour les anciens scores.",
+  "@accountUsernameDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Changer l’email",
+  "accountEmailIntro": "Actuel : {email}. Nous envoyons un lien au nouvel email (et un autre à l’actuel) ; le changement ne vaut qu’après confirmation.",
+  "@accountEmailIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNewEmail": "Nouvel email",
+  "accountEmailSend": "Envoyer le lien",
+  "accountEmailSent": "Lien envoyé à {email}. Tant que vous n’avez pas confirmé, le compte garde l’email actuel.",
+  "@accountEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPassword": "Changer le mot de passe",
+  "accountCurrentPassword": "Mot de passe actuel",
+  "accountNewPassword": "Nouveau mot de passe",
+  "accountPasswordDone": "Mot de passe changé.",
+  "accountSamePassword": "Le nouveau mot de passe est identique à l’actuel.",
+  "accountDelete": "Supprimer le compte",
+  "accountDeleteHint": "Supprime le compte et tous vos scores du classement en ligne. Irréversible",
+  "accountDeleteGo": "Supprimer",
+  "accountDeleteAsk": "Supprimer le compte {name} ?",
+  "@accountDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteDetail": "Le compte, le nom d’utilisateur et tous les scores envoyés au classement en ligne sont supprimés pour toujours. Sur cet ordinateur, l’utilisateur reste, avec l’historique et les enregistrements, mais sans compte.",
+  "accountDeletePassword": "Tapez le mot de passe pour confirmer.",
+  "accountDeleted": "Compte supprimé. L’utilisateur reste sur cet ordinateur, sans compte.",
+  "forgotPassword": "Mot de passe oublié",
+  "forgotIntro": "Tapez l’email du compte. Nous envoyons un code pour créer un nouveau mot de passe ici même.",
+  "forgotSend": "Envoyer le code",
+  "forgotSent": "Si {email} a un compte, le code arrive dans un instant (regardez aussi les spams). Tapez le code et le nouveau mot de passe.",
+  "@forgotSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCode": "Code de l’email",
+  "forgotResend": "Renvoyer",
+  "forgotWrongCode": "Code faux ou expiré. Vérifiez-le ou demandez-en un autre.",
+  "forgotDone": "Mot de passe changé. Connectez-vous avec le nouveau mot de passe.",
+  "support": "Soutenir le projet",
+  "supportHint": "Kara-o-que? est gratuit. Si vous voulez aider, cela ouvre la page Ko-fi dans le navigateur",
   "name": "Nom",
   "register": "Ajouter",
   "noRecordings": "Pas encore d’enregistrements",
@@ -333,8 +416,9 @@
   "fullScreen": "Plein écran",
   "fullScreenHint": "F11 bascule sur n’importe quel écran",
   "version": "Version",
-  "removeSinger": "Retirer {name} de la liste ?",
+  "removeSinger": "Déconnecter et retirer {name} de la liste ?",
   "removeSingerDetail": "Les scores et les enregistrements sont gardés. Ajouter le même nom ramène tout.",
+  "removeAccountDetail": "Déconnecte le compte sur ce PC et retire l’utilisateur de la liste. Les scores et les enregistrements sont gardés et reviennent quand vous vous reconnectez à ce compte.",
   "deviceOn": "Branché : {name}",
   "deviceGone": "Débranché : {name}",
   "keyOriginalCurve": "courbe originale",
@@ -438,6 +522,10 @@
   "liveMonitor": "Entendre ma voix dans l’enceinte",
   "liveMonitorHint": "Retour en direct par la sortie du programme, avec les réglages de Voix et effets. Désactivez-le si votre micro a déjà son propre retour",
   "liveMonitorVolume": "Volume du retour",
+  "listenMic": "Entendre le micro dans le casque",
+  "listenMicHint": "Voix propre, sans effets, seulement tant que cet écran est ouvert. Utilisez un casque : sur les enceintes, la voix revient dans le micro et siffle",
+  "listenWithFx": "Entendre ma voix avec les effets",
+  "listenWithFxHint": "Chantez et réglez les effets ci-dessous en écoutant le résultat, seulement tant que cet écran est ouvert. Utilisez un casque. Le volume de la voix enregistrée ne change pas ce que vous entendez ici",
   "uvrReminderTitle": "Ultimate Vocal Remover 6 n’a pas été installé",
   "uvrReminderText": "Il ne sert qu’à ajouter des chansons et à changer la tonalité. Téléchargez la version adaptée à votre carte graphique.",
   "uvrReminderOpened": "J’ai ouvert la page dans le navigateur. Choisissez la version adaptée à votre carte graphique.",
@@ -462,7 +550,7 @@
   "foldOn": "oui",
   "foldOff": "non",
   "catOnline": "Classement en ligne",
-  "onlineIntro": "Facultatif. Chaque utilisateur peut se connecter à son compte sur l’écran « Qui chante ? » (E se connecte, C crée un compte), et plusieurs personnes peuvent être chacune dans son compte sur cet ordinateur. Les scores valables vont au classement en ligne quand vous choisissez (sur l’écran de résultat ou dans l’Historique) ou tous automatiquement. Seul le nom d’utilisateur y apparaît, jamais l’email.",
+  "onlineIntro": "Chaque utilisateur se connecte à son compte sur l’écran « Qui chante ? » (E se connecte, C crée un compte), et plusieurs personnes peuvent être chacune dans son compte sur cet ordinateur. Les scores valables vont au classement en ligne quand vous choisissez (sur l’écran de résultat ou dans l’Historique) ou tous automatiquement. Seul le nom d’utilisateur y apparaît, jamais l’email. Pour modifier un compte ou s’en déconnecter, utilisez Réglages > Utilisateurs.",
   "onlineSignIn": "Se connecter",
   "onlineSignInHint": "J'ai déjà un compte",
   "onlineSignUp": "Créer un compte",

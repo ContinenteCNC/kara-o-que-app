@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.18.1 (2026-12-22)
+
+Textos novos da 0.15.0 à 0.18.0 nos 10 idiomas (de, es, fr, it, nl, pl, ru, uk, além de pt e en), para o lançamento.
+
 ## 0.18.0 (2026-12-22)
 
 Contas na lista de usuários (pedido do dono). Textos novos só em pt e en por enquanto.

@@ -214,12 +214,95 @@
   "saveAndLeave": "Opslaan en verlaten",
   "restart": "Opnieuw beginnen",
   "whoSings": "Wie zingt er?",
-  "whoSingsHint": "Kies een gebruiker. Scores en opnames worden per gebruiker bewaard. Met een account kunnen de scores ook naar de online ranglijst.",
+  "whoSingsHint": "Kies wie er zingt. Iedereen gebruikt een eigen account, en meerdere accounts kunnen tegelijk ingelogd blijven op deze computer. Om zonder account te zingen, kies Gast.",
   "toSing": "Om {title} van {artist} te zingen.",
   "chooseSong": "Kies een nummer",
   "sessions": "{n, plural, =0{Nooit gezongen} =1{1 sessie} other{{n} sessies}}",
   "sessionsAndRecord": "{sessions} · record {record}",
   "newSinger": "Nieuwe gebruiker",
+  "newUserAccount": "Iedereen zingt met een eigen account: de scores worden daarbij bewaard en kunnen naar de online ranglijst. Daar staat alleen de gebruikersnaam, nooit het e-mailadres.",
+  "newUserMany": "Anders dan in de meeste programma’s kunnen hier meerdere mensen tegelijk ingelogd blijven, ieder in een eigen account. Iedereen logt één keer in; daarna kies je voor het zingen gewoon je kaart, zonder iemand uit te loggen.",
+  "guest": "Gast",
+  "guestHint": "Zonder account · alleen in de geschiedenis",
+  "guestOffBoard": "Gast: de score blijft alleen in de geschiedenis, buiten elke ranglijst",
+  "country": "Land",
+  "countryHint": "De vlag staat naast je naam in de online ranglijst",
+  "countrySearch": "Land zoeken",
+  "countryNone": "Geen land",
+  "accountTitle": "Account {name}",
+  "@accountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountHint": "Gebruikersnaam, e-mail, wachtwoord, land of het account verwijderen",
+  "accountEdit": "Account bewerken",
+  "accountUsername": "Gebruikersnaam wijzigen",
+  "accountUsernameDone": "Je bent nu {name} in de online ranglijst, ook bij oude scores.",
+  "@accountUsernameDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "E-mail wijzigen",
+  "accountEmailIntro": "Nu: {email}. We sturen een link naar het nieuwe e-mailadres (en een naar het huidige); de wijziging geldt pas na bevestiging.",
+  "@accountEmailIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNewEmail": "Nieuw e-mailadres",
+  "accountEmailSend": "Link sturen",
+  "accountEmailSent": "Link gestuurd naar {email}. Tot je bevestigt, blijft het account op het huidige e-mailadres.",
+  "@accountEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPassword": "Wachtwoord wijzigen",
+  "accountCurrentPassword": "Huidig wachtwoord",
+  "accountNewPassword": "Nieuw wachtwoord",
+  "accountPasswordDone": "Wachtwoord gewijzigd.",
+  "accountSamePassword": "Het nieuwe wachtwoord is hetzelfde als het huidige.",
+  "accountDelete": "Account verwijderen",
+  "accountDeleteHint": "Verwijdert het account en al je scores uit de online ranglijst. Kan niet ongedaan worden",
+  "accountDeleteGo": "Verwijderen",
+  "accountDeleteAsk": "Account {name} verwijderen?",
+  "@accountDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteDetail": "Het account, de gebruikersnaam en alle scores die naar de online ranglijst zijn gestuurd, worden voorgoed verwijderd. Op deze computer blijft de gebruiker, met geschiedenis en opnames, maar zonder account.",
+  "accountDeletePassword": "Typ het wachtwoord om te bevestigen.",
+  "accountDeleted": "Account verwijderd. De gebruiker blijft op deze computer, zonder account.",
+  "forgotPassword": "Wachtwoord vergeten",
+  "forgotIntro": "Typ het e-mailadres van het account. We sturen een code zodat je hier meteen een nieuw wachtwoord kunt maken.",
+  "forgotSend": "Code sturen",
+  "forgotSent": "Als {email} een account heeft, komt de code zo binnen (kijk ook bij spam). Typ de code en het nieuwe wachtwoord.",
+  "@forgotSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCode": "Code uit de e-mail",
+  "forgotResend": "Opnieuw sturen",
+  "forgotWrongCode": "Verkeerde of verlopen code. Controleer hem of vraag een nieuwe.",
+  "forgotDone": "Wachtwoord gewijzigd. Log in met het nieuwe wachtwoord.",
+  "support": "Het project steunen",
+  "supportHint": "Kara-o-que? is gratis. Wil je helpen, dan opent dit de Ko-fi-pagina in de browser",
   "name": "Naam",
   "register": "Toevoegen",
   "noRecordings": "Nog geen opnames",
@@ -333,8 +416,9 @@
   "fullScreen": "Volledig scherm",
   "fullScreenHint": "F11 wisselt op elk scherm",
   "version": "Versie",
-  "removeSinger": "{name} uit de lijst halen?",
+  "removeSinger": "{name} uitloggen en uit de lijst halen?",
   "removeSingerDetail": "Scores en opnames blijven bewaard. Dezelfde naam toevoegen brengt alles terug.",
+  "removeAccountDetail": "Logt het account op deze pc uit en haalt de gebruiker uit de lijst. Scores en opnames blijven bewaard en komen terug als je weer op dat account inlogt.",
   "deviceOn": "Aangesloten: {name}",
   "deviceGone": "Losgekoppeld: {name}",
   "keyOriginalCurve": "originele curve",
@@ -438,6 +522,10 @@
   "liveMonitor": "Mijn stem in de luidspreker horen",
   "liveMonitorHint": "Live meeluisteren via de uitgang van het programma, met de instellingen van Stem en effecten. Zet het uit als je microfoon al eigen meeluisteren heeft",
   "liveMonitorVolume": "Volume van het meeluisteren",
+  "listenMic": "Microfoon horen in de koptelefoon",
+  "listenMicHint": "Schone stem, zonder effecten, alleen zolang dit scherm open is. Gebruik een koptelefoon: via luidsprekers gaat de stem terug de microfoon in en gaat het fluiten",
+  "listenWithFx": "Mijn stem met de effecten horen",
+  "listenWithFxHint": "Zing en stel de effecten hieronder in terwijl je het resultaat hoort, alleen zolang dit scherm open is. Gebruik een koptelefoon. Het volume van de opgenomen stem verandert niet wat je hier hoort",
   "uvrReminderTitle": "Ultimate Vocal Remover 6 is niet geïnstalleerd",
   "uvrReminderText": "Het is alleen nodig om nummers toe te voegen en de toonsoort te veranderen. Download de versie voor je videokaart.",
   "uvrReminderOpened": "Ik heb de pagina in de browser geopend. Kies de versie voor je videokaart.",
@@ -462,7 +550,7 @@
   "foldOn": "aan",
   "foldOff": "uit",
   "catOnline": "Online ranglijst",
-  "onlineIntro": "Optioneel. Elke gebruiker kan inloggen op zijn eigen account in het scherm \"Wie zingt er?\" (E logt in, C maakt een account), en meerdere mensen kunnen elk in hun eigen account op deze computer zitten. Geldige scores gaan naar de online ranglijst wanneer je kiest (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres.",
+  "onlineIntro": "Elke gebruiker logt in op zijn eigen account in het scherm \"Wie zingt er?\" (E logt in, C maakt een account), en meerdere mensen kunnen elk in hun eigen account op deze computer zitten. Geldige scores gaan naar de online ranglijst wanneer je kiest (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Om een account te bewerken of uit te loggen, gebruik Instellingen > Gebruikers.",
   "onlineSignIn": "Inloggen",
   "onlineSignInHint": "Ik heb al een account",
   "onlineSignUp": "Account maken",

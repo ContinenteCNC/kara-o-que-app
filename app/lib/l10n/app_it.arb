@@ -214,12 +214,95 @@
   "saveAndLeave": "Salva ed esci",
   "restart": "Ricomincia",
   "whoSings": "Chi canta?",
-  "whoSingsHint": "Scegli un utente. Punteggi e registrazioni sono conservati per utente. Con un account, i suoi punteggi possono andare anche nella classifica online.",
+  "whoSingsHint": "Scegli chi canta. Ogni persona usa il proprio account, e più account possono restare collegati contemporaneamente su questo computer. Per cantare senza account, scegli Ospite.",
   "toSing": "Per cantare {title}, di {artist}.",
   "chooseSong": "Scegli una canzone",
   "sessions": "{n, plural, =0{Non ha mai cantato} =1{1 sessione} other{{n} sessioni}}",
   "sessionsAndRecord": "{sessions} · record {record}",
   "newSinger": "Nuovo utente",
+  "newUserAccount": "Ogni persona canta con il proprio account: i punteggi restano lì e possono andare nella classifica online. Lì appare solo il nome utente, mai l’email.",
+  "newUserMany": "A differenza della maggior parte dei programmi, qui più persone possono restare collegate contemporaneamente, ognuna nel proprio account. Ognuna accede una volta; poi basta scegliere la propria scheda prima di cantare, senza far uscire nessuno.",
+  "guest": "Ospite",
+  "guestHint": "Senza account · solo nella cronologia",
+  "guestOffBoard": "Ospite: il punteggio resta solo nella cronologia, fuori da ogni classifica",
+  "country": "Paese",
+  "countryHint": "La bandiera appare accanto al tuo nome nella classifica online",
+  "countrySearch": "Cerca paese",
+  "countryNone": "Nessun paese",
+  "accountTitle": "Account {name}",
+  "@accountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountHint": "Nome utente, email, password, paese o eliminare l’account",
+  "accountEdit": "Modifica account",
+  "accountUsername": "Cambia nome utente",
+  "accountUsernameDone": "Ora sei {name} nella classifica online, anche nei punteggi vecchi.",
+  "@accountUsernameDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Cambia email",
+  "accountEmailIntro": "Ora: {email}. Mandiamo un link alla nuova email (e un altro a quella attuale); il cambio vale solo dopo la conferma.",
+  "@accountEmailIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNewEmail": "Nuova email",
+  "accountEmailSend": "Manda il link",
+  "accountEmailSent": "Link mandato a {email}. Finché non confermi, l’account resta sull’email attuale.",
+  "@accountEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPassword": "Cambia password",
+  "accountCurrentPassword": "Password attuale",
+  "accountNewPassword": "Nuova password",
+  "accountPasswordDone": "Password cambiata.",
+  "accountSamePassword": "La nuova password è uguale a quella attuale.",
+  "accountDelete": "Elimina l’account",
+  "accountDeleteHint": "Cancella l’account e tutti i tuoi punteggi dalla classifica online. Non si può annullare",
+  "accountDeleteGo": "Elimina",
+  "accountDeleteAsk": "Eliminare l’account {name}?",
+  "@accountDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteDetail": "L’account, il nome utente e tutti i punteggi mandati alla classifica online vengono cancellati per sempre. Su questo computer l’utente resta, con la cronologia e le registrazioni, ma senza account.",
+  "accountDeletePassword": "Scrivi la password per confermare.",
+  "accountDeleted": "Account eliminato. L’utente resta su questo computer, senza account.",
+  "forgotPassword": "Password dimenticata",
+  "forgotIntro": "Scrivi l’email dell’account. Ti mandiamo un codice per creare una nuova password qui.",
+  "forgotSend": "Manda il codice",
+  "forgotSent": "Se {email} ha un account, il codice arriva tra poco (guarda anche nello spam). Scrivi il codice e la nuova password.",
+  "@forgotSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCode": "Codice dell’email",
+  "forgotResend": "Manda di nuovo",
+  "forgotWrongCode": "Codice sbagliato o scaduto. Controllalo o chiedine un altro.",
+  "forgotDone": "Password cambiata. Accedi con la nuova password.",
+  "support": "Sostieni il progetto",
+  "supportHint": "Kara-o-que? è gratuito. Se vuoi aiutare, questo apre la pagina Ko-fi nel browser",
   "name": "Nome",
   "register": "Aggiungi",
   "noRecordings": "Ancora nessuna registrazione",
@@ -333,8 +416,9 @@
   "fullScreen": "Schermo intero",
   "fullScreenHint": "F11 alterna su qualsiasi schermata",
   "version": "Versione",
-  "removeSinger": "Togliere {name} dall’elenco?",
+  "removeSinger": "Uscire e togliere {name} dalla lista?",
   "removeSingerDetail": "Punteggi e registrazioni restano. Aggiungere lo stesso nome riporta tutto.",
+  "removeAccountDetail": "Esce dall’account su questo PC e toglie l’utente dalla lista. Punteggi e registrazioni restano e tornano quando accedi di nuovo a quell’account.",
   "deviceOn": "Collegato: {name}",
   "deviceGone": "Scollegato: {name}",
   "keyOriginalCurve": "curva originale",
@@ -438,6 +522,10 @@
   "liveMonitor": "Sentire la mia voce nella cassa",
   "liveMonitorHint": "Ascolto dal vivo tramite l’uscita del programma, con le impostazioni di Voce ed effetti. Spegnilo se il tuo microfono ha già un ascolto proprio",
   "liveMonitorVolume": "Volume dell’ascolto",
+  "listenMic": "Sentire il microfono nelle cuffie",
+  "listenMicHint": "Voce pulita, senza effetti, solo finché questa schermata è aperta. Usa le cuffie: dalle casse la voce torna nel microfono e fischia",
+  "listenWithFx": "Sentire la mia voce con gli effetti",
+  "listenWithFxHint": "Canta e regola gli effetti qui sotto ascoltando il risultato, solo finché questa schermata è aperta. Usa le cuffie. Il volume della voce registrata non cambia ciò che senti qui",
   "uvrReminderTitle": "Ultimate Vocal Remover 6 non è stato installato",
   "uvrReminderText": "Serve solo per aggiungere canzoni e cambiare tonalità. Scarica la versione adatta alla tua scheda video.",
   "uvrReminderOpened": "Ho aperto la pagina nel browser. Scegli la versione adatta alla tua scheda video.",
@@ -462,7 +550,7 @@
   "foldOn": "sì",
   "foldOff": "no",
   "catOnline": "Classifica online",
-  "onlineIntro": "Facoltativo. Ogni utente può accedere al suo account nella schermata «Chi canta?» (E accede, C crea un account), e più persone possono essere ognuna nel proprio account su questo computer. I punteggi validi vanno nella classifica online quando scegli (nel risultato o nella Cronologia) o tutti automaticamente. Lì appare solo il nome utente, mai l’email.",
+  "onlineIntro": "Ogni utente accede al suo account nella schermata «Chi canta?» (E accede, C crea un account), e più persone possono essere ognuna nel proprio account su questo computer. I punteggi validi vanno nella classifica online quando scegli (nel risultato o nella Cronologia) o tutti automaticamente. Lì appare solo il nome utente, mai l’email. Per modificare un account o uscirne, usa Impostazioni > Utenti.",
   "onlineSignIn": "Accedi",
   "onlineSignInHint": "Ho già un account",
   "onlineSignUp": "Crea account",

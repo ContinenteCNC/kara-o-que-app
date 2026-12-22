@@ -214,12 +214,95 @@
   "saveAndLeave": "Speichern und verlassen",
   "restart": "Neu anfangen",
   "whoSings": "Wer singt?",
-  "whoSingsHint": "Wähle einen Benutzer. Punkte und Aufnahmen werden pro Benutzer gespeichert. Mit einem Konto können seine Punkte auch in die Online-Rangliste.",
+  "whoSingsHint": "Wähle, wer singt. Jede Person nutzt ihr eigenes Konto, und mehrere Konten können auf diesem Computer gleichzeitig angemeldet bleiben. Um ohne Konto zu singen, wähle Gast.",
   "toSing": "Um {title} von {artist} zu singen.",
   "chooseSong": "Wähle ein Lied",
   "sessions": "{n, plural, =0{Noch nie gesungen} =1{1 Sitzung} other{{n} Sitzungen}}",
   "sessionsAndRecord": "{sessions} · Rekord {record}",
   "newSinger": "Neuer Benutzer",
+  "newUserAccount": "Jede Person singt mit ihrem eigenen Konto: Die Punkte werden dort gespeichert und können in die Online-Rangliste gehen. Dort erscheint nur der Benutzername, nie die E-Mail.",
+  "newUserMany": "Anders als in den meisten Programmen können hier mehrere Personen gleichzeitig angemeldet bleiben, jede in ihrem eigenen Konto. Jede meldet sich einmal an; danach wählst du vor dem Singen einfach deine Karte, ohne jemanden abzumelden.",
+  "guest": "Gast",
+  "guestHint": "Ohne Konto · nur im Verlauf",
+  "guestOffBoard": "Gast: Die Punkte bleiben nur im Verlauf, außerhalb jeder Rangliste",
+  "country": "Land",
+  "countryHint": "Die Flagge erscheint neben deinem Namen in der Online-Rangliste",
+  "countrySearch": "Land suchen",
+  "countryNone": "Kein Land",
+  "accountTitle": "Konto {name}",
+  "@accountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountHint": "Benutzername, E-Mail, Passwort, Land oder Konto löschen",
+  "accountEdit": "Konto bearbeiten",
+  "accountUsername": "Benutzernamen ändern",
+  "accountUsernameDone": "Du bist jetzt {name} in der Online-Rangliste, auch bei alten Punkten.",
+  "@accountUsernameDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "E-Mail ändern",
+  "accountEmailIntro": "Jetzt: {email}. Wir schicken einen Link an die neue E-Mail (und einen an die aktuelle); die Änderung gilt erst nach der Bestätigung.",
+  "@accountEmailIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNewEmail": "Neue E-Mail",
+  "accountEmailSend": "Link senden",
+  "accountEmailSent": "Link an {email} gesendet. Bis zur Bestätigung bleibt das Konto bei der aktuellen E-Mail.",
+  "@accountEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPassword": "Passwort ändern",
+  "accountCurrentPassword": "Aktuelles Passwort",
+  "accountNewPassword": "Neues Passwort",
+  "accountPasswordDone": "Passwort geändert.",
+  "accountSamePassword": "Das neue Passwort ist gleich dem aktuellen.",
+  "accountDelete": "Konto löschen",
+  "accountDeleteHint": "Löscht das Konto und alle deine Punkte in der Online-Rangliste. Nicht rückgängig zu machen",
+  "accountDeleteGo": "Löschen",
+  "accountDeleteAsk": "Konto {name} löschen?",
+  "@accountDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteDetail": "Das Konto, der Benutzername und alle an die Online-Rangliste gesendeten Punkte werden für immer gelöscht. Auf diesem Computer bleibt der Benutzer mit Verlauf und Aufnahmen, aber ohne Konto.",
+  "accountDeletePassword": "Gib zur Bestätigung das Passwort ein.",
+  "accountDeleted": "Konto gelöscht. Der Benutzer bleibt auf diesem Computer, ohne Konto.",
+  "forgotPassword": "Passwort vergessen",
+  "forgotIntro": "Gib die E-Mail des Kontos ein. Wir schicken einen Code, damit du hier direkt ein neues Passwort festlegen kannst.",
+  "forgotSend": "Code senden",
+  "forgotSent": "Wenn {email} ein Konto hat, kommt der Code gleich an (sieh auch im Spam nach). Gib den Code und das neue Passwort ein.",
+  "@forgotSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCode": "Code aus der E-Mail",
+  "forgotResend": "Erneut senden",
+  "forgotWrongCode": "Falscher oder abgelaufener Code. Prüfe ihn oder fordere einen neuen an.",
+  "forgotDone": "Passwort geändert. Melde dich mit dem neuen Passwort an.",
+  "support": "Das Projekt unterstützen",
+  "supportHint": "Kara-o-que? ist kostenlos. Wenn du helfen möchtest, öffnet das die Ko-fi-Seite im Browser",
   "name": "Name",
   "register": "Hinzufügen",
   "noRecordings": "Noch keine Aufnahmen",
@@ -333,8 +416,9 @@
   "fullScreen": "Vollbild",
   "fullScreenHint": "F11 schaltet auf jedem Bildschirm um",
   "version": "Version",
-  "removeSinger": "{name} aus der Liste entfernen?",
+  "removeSinger": "{name} abmelden und aus der Liste nehmen?",
   "removeSingerDetail": "Punkte und Aufnahmen bleiben erhalten. Wer denselben Namen hinzufügt, holt alles zurück.",
+  "removeAccountDetail": "Meldet das Konto auf diesem PC ab und nimmt den Benutzer aus der Liste. Punkte und Aufnahmen bleiben erhalten und kommen zurück, wenn du dich wieder in diesem Konto anmeldest.",
   "deviceOn": "Angeschlossen: {name}",
   "deviceGone": "Getrennt: {name}",
   "keyOriginalCurve": "Originalkurve",
@@ -438,6 +522,10 @@
   "liveMonitor": "Meine Stimme im Lautsprecher hören",
   "liveMonitorHint": "Live-Mithören über den Ausgang des Programms, mit den Einstellungen von Stimme und Effekte. Schalte es aus, wenn dein Mikrofon schon eigenes Mithören hat",
   "liveMonitorVolume": "Lautstärke des Mithörens",
+  "listenMic": "Mikrofon im Kopfhörer hören",
+  "listenMicHint": "Saubere Stimme ohne Effekte, nur solange dieser Bildschirm offen ist. Nutze Kopfhörer: über Lautsprecher geht die Stimme zurück ins Mikrofon und pfeift",
+  "listenWithFx": "Meine Stimme mit den Effekten hören",
+  "listenWithFxHint": "Sing und stelle die Effekte unten ein, während du das Ergebnis hörst, nur solange dieser Bildschirm offen ist. Nutze Kopfhörer. Die Lautstärke der aufgenommenen Stimme ändert nicht, was du hier hörst",
   "uvrReminderTitle": "Ultimate Vocal Remover 6 wurde nicht installiert",
   "uvrReminderText": "Er wird nur zum Hinzufügen von Liedern und zum Ändern der Tonart gebraucht. Lade die Version für deine Grafikkarte herunter.",
   "uvrReminderOpened": "Ich habe die Seite im Browser geöffnet. Wähle die Version für deine Grafikkarte.",
@@ -462,7 +550,7 @@
   "foldOn": "an",
   "foldOff": "aus",
   "catOnline": "Online-Rangliste",
-  "onlineIntro": "Optional. Jeder Benutzer kann sich auf dem Bildschirm „Wer singt?“ in sein Konto einloggen (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Online-Rangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail.",
+  "onlineIntro": "Jeder Benutzer meldet sich auf dem Bildschirm „Wer singt?“ in seinem Konto an (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Online-Rangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Um ein Konto zu bearbeiten oder dich abzumelden, nutze Einstellungen > Benutzer.",
   "onlineSignIn": "Anmelden",
   "onlineSignInHint": "Ich habe schon ein Konto",
   "onlineSignUp": "Konto erstellen",

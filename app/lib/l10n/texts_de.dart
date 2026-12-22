@@ -728,7 +728,7 @@ class TextsDe extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Wähle einen Benutzer. Punkte und Aufnahmen werden pro Benutzer gespeichert. Mit einem Konto können seine Punkte auch in die Online-Rangliste.';
+      'Wähle, wer singt. Jede Person nutzt ihr eigenes Konto, und mehrere Konten können auf diesem Computer gleichzeitig angemeldet bleiben. Um ohne Konto zu singen, wähle Gast.';
 
   @override
   String toSing(String title, String artist) {
@@ -760,149 +760,151 @@ class TextsDe extends Texts {
 
   @override
   String get newUserAccount =>
-      'Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar online. Lá aparece só o nome de usuário, nunca o email.';
+      'Jede Person singt mit ihrem eigenen Konto: Die Punkte werden dort gespeichert und können in die Online-Rangliste gehen. Dort erscheint nur der Benutzername, nie die E-Mail.';
 
   @override
   String get newUserMany =>
-      'Diferente da maioria dos programas, aqui várias pessoas podem ficar conectadas ao mesmo tempo, cada uma na sua conta. Cada uma entra uma vez; depois é só escolher o seu cartão antes de cantar, sem sair da conta de ninguém.';
+      'Anders als in den meisten Programmen können hier mehrere Personen gleichzeitig angemeldet bleiben, jede in ihrem eigenen Konto. Jede meldet sich einmal an; danach wählst du vor dem Singen einfach deine Karte, ohne jemanden abzumelden.';
 
   @override
-  String get guest => 'Convidado';
+  String get guest => 'Gast';
 
   @override
-  String get guestHint => 'Sem conta · só no histórico';
+  String get guestHint => 'Ohne Konto · nur im Verlauf';
 
   @override
   String get guestOffBoard =>
-      'Convidado: a nota fica só no histórico, fora de qualquer placar';
+      'Gast: Die Punkte bleiben nur im Verlauf, außerhalb jeder Rangliste';
 
   @override
-  String get country => 'País';
+  String get country => 'Land';
 
   @override
   String get countryHint =>
-      'A bandeira aparece ao lado do seu nome no placar online';
+      'Die Flagge erscheint neben deinem Namen in der Online-Rangliste';
 
   @override
-  String get countrySearch => 'Procurar país';
+  String get countrySearch => 'Land suchen';
 
   @override
-  String get countryNone => 'Sem país';
+  String get countryNone => 'Kein Land';
 
   @override
   String accountTitle(String name) {
-    return 'Conta $name';
+    return 'Konto $name';
   }
 
   @override
   String get accountHint =>
-      'Nome de usuário, email, senha, país ou excluir a conta';
+      'Benutzername, E-Mail, Passwort, Land oder Konto löschen';
 
   @override
-  String get accountEdit => 'Editar conta';
+  String get accountEdit => 'Konto bearbeiten';
 
   @override
-  String get accountUsername => 'Trocar o nome de usuário';
+  String get accountUsername => 'Benutzernamen ändern';
 
   @override
   String accountUsernameDone(String name) {
-    return 'Agora você é $name no placar online, também nas notas antigas.';
+    return 'Du bist jetzt $name in der Online-Rangliste, auch bei alten Punkten.';
   }
 
   @override
-  String get accountEmail => 'Trocar o email';
+  String get accountEmail => 'E-Mail ändern';
 
   @override
   String accountEmailIntro(String email) {
-    return 'Hoje: $email. Mandamos um link para o email novo (e outro para o atual); a troca só vale depois de confirmar.';
+    return 'Jetzt: $email. Wir schicken einen Link an die neue E-Mail (und einen an die aktuelle); die Änderung gilt erst nach der Bestätigung.';
   }
 
   @override
-  String get accountNewEmail => 'Email novo';
+  String get accountNewEmail => 'Neue E-Mail';
 
   @override
-  String get accountEmailSend => 'Mandar o link';
+  String get accountEmailSend => 'Link senden';
 
   @override
   String accountEmailSent(String email) {
-    return 'Link mandado para $email. Até confirmar, a conta continua no email atual.';
+    return 'Link an $email gesendet. Bis zur Bestätigung bleibt das Konto bei der aktuellen E-Mail.';
   }
 
   @override
-  String get accountPassword => 'Trocar a senha';
+  String get accountPassword => 'Passwort ändern';
 
   @override
-  String get accountCurrentPassword => 'Senha atual';
+  String get accountCurrentPassword => 'Aktuelles Passwort';
 
   @override
-  String get accountNewPassword => 'Senha nova';
+  String get accountNewPassword => 'Neues Passwort';
 
   @override
-  String get accountPasswordDone => 'Senha trocada.';
+  String get accountPasswordDone => 'Passwort geändert.';
 
   @override
-  String get accountSamePassword => 'A senha nova é igual à atual.';
+  String get accountSamePassword =>
+      'Das neue Passwort ist gleich dem aktuellen.';
 
   @override
-  String get accountDelete => 'Excluir a conta';
+  String get accountDelete => 'Konto löschen';
 
   @override
   String get accountDeleteHint =>
-      'Apaga a conta e todas as suas notas do placar online. Não tem volta';
+      'Löscht das Konto und alle deine Punkte in der Online-Rangliste. Nicht rückgängig zu machen';
 
   @override
-  String get accountDeleteGo => 'Excluir';
+  String get accountDeleteGo => 'Löschen';
 
   @override
   String accountDeleteAsk(String name) {
-    return 'Excluir a conta $name?';
+    return 'Konto $name löschen?';
   }
 
   @override
   String get accountDeleteDetail =>
-      'A conta, o nome de usuário e todas as notas enviadas ao placar online são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.';
+      'Das Konto, der Benutzername und alle an die Online-Rangliste gesendeten Punkte werden für immer gelöscht. Auf diesem Computer bleibt der Benutzer mit Verlauf und Aufnahmen, aber ohne Konto.';
 
   @override
-  String get accountDeletePassword => 'Digite a senha para confirmar.';
+  String get accountDeletePassword => 'Gib zur Bestätigung das Passwort ein.';
 
   @override
   String get accountDeleted =>
-      'Conta excluída. O usuário continua neste computador, sem conta.';
+      'Konto gelöscht. Der Benutzer bleibt auf diesem Computer, ohne Konto.';
 
   @override
-  String get forgotPassword => 'Esqueci a senha';
+  String get forgotPassword => 'Passwort vergessen';
 
   @override
   String get forgotIntro =>
-      'Digite o email da conta. Mandamos um código para você criar uma senha nova aqui mesmo.';
+      'Gib die E-Mail des Kontos ein. Wir schicken einen Code, damit du hier direkt ein neues Passwort festlegen kannst.';
 
   @override
-  String get forgotSend => 'Mandar o código';
+  String get forgotSend => 'Code senden';
 
   @override
   String forgotSent(String email) {
-    return 'Se $email tiver conta, o código chega em instantes (olhe também o spam). Digite o código e a senha nova.';
+    return 'Wenn $email ein Konto hat, kommt der Code gleich an (sieh auch im Spam nach). Gib den Code und das neue Passwort ein.';
   }
 
   @override
-  String get forgotCode => 'Código do email';
+  String get forgotCode => 'Code aus der E-Mail';
 
   @override
-  String get forgotResend => 'Mandar de novo';
+  String get forgotResend => 'Erneut senden';
 
   @override
   String get forgotWrongCode =>
-      'Código errado ou vencido. Confira ou peça outro.';
+      'Falscher oder abgelaufener Code. Prüfe ihn oder fordere einen neuen an.';
 
   @override
-  String get forgotDone => 'Senha trocada. Entre com a senha nova.';
+  String get forgotDone =>
+      'Passwort geändert. Melde dich mit dem neuen Passwort an.';
 
   @override
-  String get support => 'Apoiar o projeto';
+  String get support => 'Das Projekt unterstützen';
 
   @override
   String get supportHint =>
-      'O Kara-o-que? é gratuito. Se quiser ajudar, abre a página do Ko-fi no navegador';
+      'Kara-o-que? ist kostenlos. Wenn du helfen möchtest, öffnet das die Ko-fi-Seite im Browser';
 
   @override
   String get name => 'Name';
@@ -1283,7 +1285,7 @@ class TextsDe extends Texts {
 
   @override
   String removeSinger(String name) {
-    return '$name aus der Liste entfernen?';
+    return '$name abmelden und aus der Liste nehmen?';
   }
 
   @override
@@ -1292,7 +1294,7 @@ class TextsDe extends Texts {
 
   @override
   String get removeAccountDetail =>
-      'Sai da conta neste PC e o usuário sai da lista. As notas e gravações ficam guardadas e voltam quando você entrar de novo nessa conta.';
+      'Meldet das Konto auf diesem PC ab und nimmt den Benutzer aus der Liste. Punkte und Aufnahmen bleiben erhalten und kommen zurück, wenn du dich wieder in diesem Konto anmeldest.';
 
   @override
   String deviceOn(String name) {
@@ -1661,18 +1663,18 @@ class TextsDe extends Texts {
   String get liveMonitorVolume => 'Lautstärke des Mithörens';
 
   @override
-  String get listenMic => 'Ouvir o microfone no fone';
+  String get listenMic => 'Mikrofon im Kopfhörer hören';
 
   @override
   String get listenMicHint =>
-      'Voz limpa, sem efeitos, só enquanto esta tela estiver aberta. Use fone de ouvido: na caixa de som a voz volta para o microfone e apita';
+      'Saubere Stimme ohne Effekte, nur solange dieser Bildschirm offen ist. Nutze Kopfhörer: über Lautsprecher geht die Stimme zurück ins Mikrofon und pfeift';
 
   @override
-  String get listenWithFx => 'Ouvir minha voz com os efeitos';
+  String get listenWithFx => 'Meine Stimme mit den Effekten hören';
 
   @override
   String get listenWithFxHint =>
-      'Cante e ajuste os efeitos abaixo ouvindo o resultado, só enquanto esta tela estiver aberta. Use fone de ouvido. O volume da voz gravada não muda o que você ouve aqui';
+      'Sing und stelle die Effekte unten ein, während du das Ergebnis hörst, nur solange dieser Bildschirm offen ist. Nutze Kopfhörer. Die Lautstärke der aufgenommenen Stimme ändert nicht, was du hier hörst';
 
   @override
   String get uvrReminderTitle =>
@@ -1768,7 +1770,7 @@ class TextsDe extends Texts {
 
   @override
   String get onlineIntro =>
-      'Optional. Jeder Benutzer kann sich auf dem Bildschirm „Wer singt?“ in sein Konto einloggen (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Online-Rangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail.';
+      'Jeder Benutzer meldet sich auf dem Bildschirm „Wer singt?“ in seinem Konto an (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Online-Rangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Um ein Konto zu bearbeiten oder dich abzumelden, nutze Einstellungen > Benutzer.';
 
   @override
   String get onlineSignIn => 'Anmelden';

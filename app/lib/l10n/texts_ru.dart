@@ -726,7 +726,7 @@ class TextsRu extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Выберите пользователя. Очки и записи хранятся для каждого пользователя. С учётной записью его результаты могут попадать и в онлайн-рейтинг.';
+      'Выберите, кто будет петь. Каждый пользуется своей учётной записью, и на этом компьютере несколько учётных записей могут быть в системе одновременно. Чтобы петь без учётной записи, выберите Гостя.';
 
   @override
   String toSing(String title, String artist) {
@@ -760,149 +760,149 @@ class TextsRu extends Texts {
 
   @override
   String get newUserAccount =>
-      'Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar online. Lá aparece só o nome de usuário, nunca o email.';
+      'Каждый поёт со своей учётной записью: результаты хранятся в ней и могут попасть в онлайн-рейтинг. Там виден только логин, никогда email.';
 
   @override
   String get newUserMany =>
-      'Diferente da maioria dos programas, aqui várias pessoas podem ficar conectadas ao mesmo tempo, cada uma na sua conta. Cada uma entra uma vez; depois é só escolher o seu cartão antes de cantar, sem sair da conta de ninguém.';
+      'В отличие от большинства программ, здесь несколько человек могут оставаться в системе одновременно, каждый в своей учётной записи. Каждый входит один раз; потом перед пением достаточно выбрать свою карточку, никого не выводя из системы.';
 
   @override
-  String get guest => 'Convidado';
+  String get guest => 'Гость';
 
   @override
-  String get guestHint => 'Sem conta · só no histórico';
+  String get guestHint => 'Без учётной записи · только в истории';
 
   @override
   String get guestOffBoard =>
-      'Convidado: a nota fica só no histórico, fora de qualquer placar';
+      'Гость: результат остаётся только в истории, вне любого рейтинга';
 
   @override
-  String get country => 'País';
+  String get country => 'Страна';
 
   @override
   String get countryHint =>
-      'A bandeira aparece ao lado do seu nome no placar online';
+      'Флаг появляется рядом с вашим именем в онлайн-рейтинге';
 
   @override
-  String get countrySearch => 'Procurar país';
+  String get countrySearch => 'Найти страну';
 
   @override
-  String get countryNone => 'Sem país';
+  String get countryNone => 'Без страны';
 
   @override
   String accountTitle(String name) {
-    return 'Conta $name';
+    return 'Учётная запись $name';
   }
 
   @override
   String get accountHint =>
-      'Nome de usuário, email, senha, país ou excluir a conta';
+      'Логин, email, пароль, страна или удаление учётной записи';
 
   @override
-  String get accountEdit => 'Editar conta';
+  String get accountEdit => 'Изменить учётную запись';
 
   @override
-  String get accountUsername => 'Trocar o nome de usuário';
+  String get accountUsername => 'Сменить логин';
 
   @override
   String accountUsernameDone(String name) {
-    return 'Agora você é $name no placar online, também nas notas antigas.';
+    return 'Теперь вы $name в онлайн-рейтинге, и в старых результатах тоже.';
   }
 
   @override
-  String get accountEmail => 'Trocar o email';
+  String get accountEmail => 'Сменить email';
 
   @override
   String accountEmailIntro(String email) {
-    return 'Hoje: $email. Mandamos um link para o email novo (e outro para o atual); a troca só vale depois de confirmar.';
+    return 'Сейчас: $email. Мы отправим ссылку на новый email (и ещё одну на текущий); смена вступит в силу только после подтверждения.';
   }
 
   @override
-  String get accountNewEmail => 'Email novo';
+  String get accountNewEmail => 'Новый email';
 
   @override
-  String get accountEmailSend => 'Mandar o link';
+  String get accountEmailSend => 'Отправить ссылку';
 
   @override
   String accountEmailSent(String email) {
-    return 'Link mandado para $email. Até confirmar, a conta continua no email atual.';
+    return 'Ссылка отправлена на $email. Пока вы не подтвердите, учётная запись остаётся на текущем email.';
   }
 
   @override
-  String get accountPassword => 'Trocar a senha';
+  String get accountPassword => 'Сменить пароль';
 
   @override
-  String get accountCurrentPassword => 'Senha atual';
+  String get accountCurrentPassword => 'Текущий пароль';
 
   @override
-  String get accountNewPassword => 'Senha nova';
+  String get accountNewPassword => 'Новый пароль';
 
   @override
-  String get accountPasswordDone => 'Senha trocada.';
+  String get accountPasswordDone => 'Пароль изменён.';
 
   @override
-  String get accountSamePassword => 'A senha nova é igual à atual.';
+  String get accountSamePassword => 'Новый пароль совпадает с текущим.';
 
   @override
-  String get accountDelete => 'Excluir a conta';
+  String get accountDelete => 'Удалить учётную запись';
 
   @override
   String get accountDeleteHint =>
-      'Apaga a conta e todas as suas notas do placar online. Não tem volta';
+      'Удаляет учётную запись и все ваши результаты из онлайн-рейтинга. Отменить нельзя';
 
   @override
-  String get accountDeleteGo => 'Excluir';
+  String get accountDeleteGo => 'Удалить';
 
   @override
   String accountDeleteAsk(String name) {
-    return 'Excluir a conta $name?';
+    return 'Удалить учётную запись $name?';
   }
 
   @override
   String get accountDeleteDetail =>
-      'A conta, o nome de usuário e todas as notas enviadas ao placar online são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.';
+      'Учётная запись, логин и все результаты, отправленные в онлайн-рейтинг, удаляются навсегда. На этом компьютере пользователь остаётся, с историей и записями, но без учётной записи.';
 
   @override
-  String get accountDeletePassword => 'Digite a senha para confirmar.';
+  String get accountDeletePassword => 'Введите пароль для подтверждения.';
 
   @override
   String get accountDeleted =>
-      'Conta excluída. O usuário continua neste computador, sem conta.';
+      'Учётная запись удалена. Пользователь остаётся на этом компьютере, без учётной записи.';
 
   @override
-  String get forgotPassword => 'Esqueci a senha';
+  String get forgotPassword => 'Забыли пароль';
 
   @override
   String get forgotIntro =>
-      'Digite o email da conta. Mandamos um código para você criar uma senha nova aqui mesmo.';
+      'Введите email учётной записи. Мы отправим код, чтобы вы задали новый пароль прямо здесь.';
 
   @override
-  String get forgotSend => 'Mandar o código';
+  String get forgotSend => 'Отправить код';
 
   @override
   String forgotSent(String email) {
-    return 'Se $email tiver conta, o código chega em instantes (olhe também o spam). Digite o código e a senha nova.';
+    return 'Если у $email есть учётная запись, код придёт через минуту (проверьте и спам). Введите код и новый пароль.';
   }
 
   @override
-  String get forgotCode => 'Código do email';
+  String get forgotCode => 'Код из письма';
 
   @override
-  String get forgotResend => 'Mandar de novo';
+  String get forgotResend => 'Отправить снова';
 
   @override
   String get forgotWrongCode =>
-      'Código errado ou vencido. Confira ou peça outro.';
+      'Неверный или просроченный код. Проверьте его или запросите новый.';
 
   @override
-  String get forgotDone => 'Senha trocada. Entre com a senha nova.';
+  String get forgotDone => 'Пароль изменён. Войдите с новым паролем.';
 
   @override
-  String get support => 'Apoiar o projeto';
+  String get support => 'Поддержать проект';
 
   @override
   String get supportHint =>
-      'O Kara-o-que? é gratuito. Se quiser ajudar, abre a página do Ko-fi no navegador';
+      'Kara-o-que? бесплатна. Если хотите помочь, откроется страница Ko-fi в браузере';
 
   @override
   String get name => 'Имя';
@@ -1276,7 +1276,7 @@ class TextsRu extends Texts {
 
   @override
   String removeSinger(String name) {
-    return 'Убрать $name из списка?';
+    return 'Выйти и убрать $name из списка?';
   }
 
   @override
@@ -1285,7 +1285,7 @@ class TextsRu extends Texts {
 
   @override
   String get removeAccountDetail =>
-      'Sai da conta neste PC e o usuário sai da lista. As notas e gravações ficam guardadas e voltam quando você entrar de novo nessa conta.';
+      'Выходит из учётной записи на этом компьютере и убирает пользователя из списка. Результаты и записи сохраняются и вернутся, когда вы снова войдёте в эту учётную запись.';
 
   @override
   String deviceOn(String name) {
@@ -1650,18 +1650,18 @@ class TextsRu extends Texts {
   String get liveMonitorVolume => 'Громкость мониторинга';
 
   @override
-  String get listenMic => 'Ouvir o microfone no fone';
+  String get listenMic => 'Слышать микрофон в наушниках';
 
   @override
   String get listenMicHint =>
-      'Voz limpa, sem efeitos, só enquanto esta tela estiver aberta. Use fone de ouvido: na caixa de som a voz volta para o microfone e apita';
+      'Чистый голос, без эффектов, только пока открыт этот экран. Используйте наушники: через колонки голос возвращается в микрофон и свистит';
 
   @override
-  String get listenWithFx => 'Ouvir minha voz com os efeitos';
+  String get listenWithFx => 'Слышать свой голос с эффектами';
 
   @override
   String get listenWithFxHint =>
-      'Cante e ajuste os efeitos abaixo ouvindo o resultado, só enquanto esta tela estiver aberta. Use fone de ouvido. O volume da voz gravada não muda o que você ouve aqui';
+      'Пойте и настраивайте эффекты ниже, слыша результат, только пока открыт этот экран. Используйте наушники. Громкость записанного голоса не меняет то, что вы слышите здесь';
 
   @override
   String get uvrReminderTitle => 'Ultimate Vocal Remover 6 не был установлен';
@@ -1756,7 +1756,7 @@ class TextsRu extends Texts {
 
   @override
   String get onlineIntro =>
-      'Необязательно. Каждый пользователь может войти в свою учётную запись на экране «Кто поёт?» (E — войти, C — создать), и на этом компьютере несколько человек могут быть каждый в своей учётной записи. Подходящие результаты попадают в онлайн-рейтинг, когда вы выбираете (на экране результата или в Истории), или все автоматически. Там виден только логин, никогда email.';
+      'Каждый пользователь входит в свою учётную запись на экране «Кто поёт?» (E — войти, C — создать), и на этом компьютере несколько человек могут быть каждый в своей учётной записи. Подходящие результаты попадают в онлайн-рейтинг, когда вы выбираете (на экране результата или в Истории), или все автоматически. Там виден только логин, никогда email. Чтобы изменить учётную запись или выйти из неё, откройте Настройки > Пользователи.';
 
   @override
   String get onlineSignIn => 'Войти';
