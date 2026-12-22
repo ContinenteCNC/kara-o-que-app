@@ -19,7 +19,8 @@ Gravações da sua voz, músicas, histórico, cantores e configurações. Nada d
 ### O que vai para o placar online (só com conta)
 - **Email e senha**: para entrar e para o email de confirmação. O email nunca aparece no placar. A senha é guardada
   pelo Supabase só como hash.
-- **Nome de usuário**: o nome público que você escolhe. É a única coisa sua que aparece no placar.
+- **Nome de usuário**: o nome público que você escolhe. Aparece no placar.
+- **País** (opcional): só para a bandeira ao lado do nome no placar. Sem país, não há bandeira.
 - **Cada nota que você envia**: a nota (0 a 10000), o tom, a data e um resumo da sessão (quanto acertou em cada nota
   da música e quão acima ou abaixo cantou), para o servidor conferir que a nota é possível. A sua voz não vai.
 - **A música**: artista, título e as notas que valem pontos (alturas, tempos, BPM). A letra não vai.
@@ -42,10 +43,10 @@ desses dados é a do próprio USDB. `"usdb": {"enabled": false}` no `config.json
 - Não há anúncios, rastreadores nem venda de dados. Os dados servem só para o placar.
 
 ### Seus direitos (LGPD)
-Você pode pedir para ver, corrigir ou apagar seus dados. Apagar a conta apaga o perfil e todas as notas enviadas.
-Enquanto o botão de apagar a conta não chega ao programa, peça abrindo uma
-[issue no GitHub](https://github.com/ContinenteCNC/kara-o-que-app/issues) (não escreva seu email nela: diga só o
-nome de usuário; a resposta combina o resto).
+No próprio programa (Configurações > Placar online > Editar conta) você troca o nome de usuário, o email, a senha e o
+país, e exclui a conta. Excluir a conta apaga na hora o login, o perfil e todas as notas enviadas. Para qualquer outro
+pedido (ver ou corrigir dados), abra uma [issue no GitHub](https://github.com/ContinenteCNC/kara-o-que-app/issues)
+(não escreva seu email nela: diga só o nome de usuário; a resposta combina o resto).
 
 Responsável: quem mantém o projeto [ContinenteCNC/kara-o-que-app](https://github.com/ContinenteCNC/kara-o-que-app).
 
@@ -60,7 +61,8 @@ Recordings of your voice, songs, history, singers and settings. None of it is se
 ### What goes to the online ranking (account only)
 - **Email and password**: to sign in and for the confirmation email. The email is never shown in the ranking. Supabase
   keeps the password only as a hash.
-- **Username**: the public name you choose. It is the only thing of yours shown on the scoreboard.
+- **Username**: the public name you choose. It is shown on the scoreboard.
+- **Country** (optional): only for the flag next to the name on the scoreboard. No country, no flag.
 - **Each score you send**: the score (0 to 10000), the key, the date and a summary of the session (how much of each
   note you hit and how far above or below you sang), so the server can check the score is possible. Your voice is not
   sent.
@@ -84,9 +86,9 @@ USDB's own privacy terms apply to this data. `"usdb": {"enabled": false}` in `co
 - No ads, no trackers, no selling of data. The data is used only for the ranking.
 
 ### Your rights
-You can ask to see, correct or delete your data. Deleting the account deletes the profile and every score sent. Until
-the delete-account button reaches the program, ask by opening a
-[GitHub issue](https://github.com/ContinenteCNC/kara-o-que-app/issues) (do not write your email there: give only
-your username; the reply arranges the rest).
+In the program itself (Settings > Online ranking > Edit account) you change the username, email, password and country,
+and delete the account. Deleting the account immediately deletes the login, the profile and every score sent. For any
+other request (see or correct data), open a [GitHub issue](https://github.com/ContinenteCNC/kara-o-que-app/issues)
+(do not write your email there: give only your username; the reply arranges the rest).
 
 Controller: the maintainer of [ContinenteCNC/kara-o-que-app](https://github.com/ContinenteCNC/kara-o-que-app).

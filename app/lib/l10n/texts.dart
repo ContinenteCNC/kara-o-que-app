@@ -1484,11 +1484,185 @@ abstract class Texts {
   /// **'Sem país'**
   String get countryNone;
 
-  /// No description provided for @countryOf.
+  /// No description provided for @accountTitle.
   ///
   /// In pt, this message translates to:
-  /// **'País de {name}'**
-  String countryOf(String name);
+  /// **'Conta {name}'**
+  String accountTitle(String name);
+
+  /// No description provided for @accountHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome de usuário, email, senha, país ou excluir a conta'**
+  String get accountHint;
+
+  /// No description provided for @accountEdit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar conta'**
+  String get accountEdit;
+
+  /// No description provided for @accountUsername.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar o nome de usuário'**
+  String get accountUsername;
+
+  /// No description provided for @accountUsernameDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora você é {name} no placar online, também nas notas antigas.'**
+  String accountUsernameDone(String name);
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar o email'**
+  String get accountEmail;
+
+  /// No description provided for @accountEmailIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hoje: {email}. Mandamos um link para o email novo (e outro para o atual); a troca só vale depois de confirmar.'**
+  String accountEmailIntro(String email);
+
+  /// No description provided for @accountNewEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email novo'**
+  String get accountNewEmail;
+
+  /// No description provided for @accountEmailSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mandar o link'**
+  String get accountEmailSend;
+
+  /// No description provided for @accountEmailSent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Link mandado para {email}. Até confirmar, a conta continua no email atual.'**
+  String accountEmailSent(String email);
+
+  /// No description provided for @accountPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar a senha'**
+  String get accountPassword;
+
+  /// No description provided for @accountCurrentPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha atual'**
+  String get accountCurrentPassword;
+
+  /// No description provided for @accountNewPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha nova'**
+  String get accountNewPassword;
+
+  /// No description provided for @accountPasswordDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha trocada.'**
+  String get accountPasswordDone;
+
+  /// No description provided for @accountSamePassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'A senha nova é igual à atual.'**
+  String get accountSamePassword;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir a conta'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apaga a conta e todas as suas notas do placar online. Não tem volta'**
+  String get accountDeleteHint;
+
+  /// No description provided for @accountDeleteGo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get accountDeleteGo;
+
+  /// No description provided for @accountDeleteAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir a conta {name}?'**
+  String accountDeleteAsk(String name);
+
+  /// No description provided for @accountDeleteDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'A conta, o nome de usuário e todas as notas enviadas ao placar online são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.'**
+  String get accountDeleteDetail;
+
+  /// No description provided for @accountDeletePassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite a senha para confirmar.'**
+  String get accountDeletePassword;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta excluída. O usuário continua neste computador, sem conta.'**
+  String get accountDeleted;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esqueci a senha'**
+  String get forgotPassword;
+
+  /// No description provided for @forgotIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite o email da conta. Mandamos um código para você criar uma senha nova aqui mesmo.'**
+  String get forgotIntro;
+
+  /// No description provided for @forgotSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mandar o código'**
+  String get forgotSend;
+
+  /// No description provided for @forgotSent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Se {email} tiver conta, o código chega em instantes (olhe também o spam). Digite o código e a senha nova.'**
+  String forgotSent(String email);
+
+  /// No description provided for @forgotCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código do email'**
+  String get forgotCode;
+
+  /// No description provided for @forgotResend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mandar de novo'**
+  String get forgotResend;
+
+  /// No description provided for @forgotWrongCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código errado ou vencido. Confira ou peça outro.'**
+  String get forgotWrongCode;
+
+  /// No description provided for @forgotDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha trocada. Entre com a senha nova.'**
+  String get forgotDone;
 
   /// No description provided for @support.
   ///

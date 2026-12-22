@@ -39,6 +39,12 @@ enum OnlineProblem {
   emailTaken,
   badEmail,
   tooMany,
+
+  /// Código do email errado ou vencido ("Esqueci a senha").
+  wrongCode,
+
+  /// A senha nova é igual à atual.
+  samePassword,
   other,
 }
 
@@ -357,6 +363,110 @@ class Online {
     _publish();
   });
 
+  // ---------------------------------------------------------------- editar a conta
+
+  /// Confere a senha de [account] num cliente à parte, que já serve para a mudança (um login recente evita
+  /// o pedido de "reautenticar" do Supabase). Devolve o cliente com login; quem chama fecha com [_drop].
+  Future<SupabaseClient> _probe(String account, String password) async {
+    final a = _logins[account]?.account;
+    if (a == null) throw const OnlineError(OnlineProblem.other);
+    final probe = _client();
+    try {
+      await probe.auth.signInWithPassword(email: a.email, password: password);
+    } catch (_) {
+      await probe.dispose();
+      rethrow;
+    }
+    return probe;
+  }
+
+  /// Sai só do cliente à parte (os outros logins da conta continuam) e o libera.
+  Future<void> _drop(SupabaseClient probe) async {
+    try {
+      await probe.auth.signOut(scope: SignOutScope.local);
+    } catch (_) {}
+    await probe.dispose();
+  }
+
+  /// Troca a senha, pedindo a atual.
+  Future<void> changePassword(String account, String current, String fresh) =>
+      _guard(() async {
+        final probe = await _probe(account, current);
+        try {
+          await probe.auth.updateUser(UserAttributes(password: fresh));
+        } finally {
+          await _drop(probe);
+        }
+      });
+
+  /// Pede a troca do email, com a senha. Só vale depois do link no email novo (e no atual, se o Supabase
+  /// pedir os dois); até lá a conta continua no email antigo.
+  Future<void> changeEmail(String account, String password, String email) =>
+      _guard(() async {
+        final probe = await _probe(account, password);
+        try {
+          await probe.auth.updateUser(
+            UserAttributes(email: email.trim()),
+            emailRedirectTo: confirmedPage,
+          );
+        } finally {
+          await _drop(probe);
+        }
+      });
+
+  /// Troca o nome de usuário (o placar passa a mostrar o novo, também nas notas antigas).
+  Future<void> changeUsername(String account, String name) => _guard(() async {
+    final login = _logins[account];
+    final a = login?.account;
+    if (login == null || a == null) {
+      throw const OnlineError(OnlineProblem.other);
+    }
+    if (!usernamePattern.hasMatch(name)) {
+      throw const OnlineError(OnlineProblem.usernameInvalid);
+    }
+    await login.db.rpc('set_username', params: {'name': name});
+    login.account = OnlineAccount(a.id, name, a.email, a.country);
+    _publish();
+  });
+
+  /// Exclui a conta, com a senha: login, perfil e todas as notas do placar online. Depois sai dela neste PC.
+  Future<void> deleteAccount(String account, String password) =>
+      _guard(() async {
+        final probe = await _probe(account, password);
+        try {
+          await probe.rpc('delete_account');
+        } finally {
+          await probe.dispose();
+        }
+        final login = _logins.remove(account);
+        await login?.watch?.cancel();
+        await login?.db.dispose();
+        await local.saveToken(account: account, token: null);
+        _publish();
+      });
+
+  /// "Esqueci a senha": o Supabase manda um código para o email (modelo `supabase/email/reset-password.html`).
+  /// Não diz se o email tem conta.
+  Future<void> sendPasswordCode(String email) => _guard(() async {
+    await _db.auth.resetPasswordForEmail(email.trim());
+  });
+
+  /// Com o código do email, põe a senha nova. Não entra na conta: depois é só entrar com a senha nova.
+  Future<void> resetPassword(String email, String code, String fresh) =>
+      _guard(() async {
+        final probe = _client();
+        try {
+          await probe.auth.verifyOTP(
+            email: email.trim(),
+            token: code.trim(),
+            type: OtpType.recovery,
+          );
+          await probe.auth.updateUser(UserAttributes(password: fresh));
+        } finally {
+          await _drop(probe);
+        }
+      });
+
   /// Entra numa conta (outra pessoa pode já estar em outra conta neste PC).
   Future<OnlineAccount> signIn(String email, String password) =>
       _guard(() async {
@@ -519,7 +629,11 @@ class Online {
     } on AuthException catch (e) {
       throw OnlineError(_authProblem(e), e.message);
     } on PostgrestException catch (e) {
-      throw OnlineError(OnlineProblem.other, e.message);
+      throw OnlineError(switch (e.hint) {
+        'username_taken' => OnlineProblem.usernameTaken,
+        'username_invalid' => OnlineProblem.usernameInvalid,
+        _ => OnlineProblem.other,
+      }, e.message);
     } catch (e) {
       throw OnlineError(OnlineProblem.offline, '$e');
     }
@@ -540,6 +654,10 @@ class Online {
       return OnlineProblem.badEmail;
     }
     if (code.contains('rate_limit')) return OnlineProblem.tooMany;
+    if (code == 'otp_expired' || code == 'otp_invalid') {
+      return OnlineProblem.wrongCode;
+    }
+    if (code == 'same_password') return OnlineProblem.samePassword;
     // O gatilho do perfil falha se o nome foi pego no meio do caminho.
     if (e.message.contains('Database error')) {
       return OnlineProblem.usernameTaken;

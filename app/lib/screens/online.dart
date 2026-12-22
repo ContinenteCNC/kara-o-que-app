@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../country.dart';
+import 'account.dart';
 import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/library.dart';
@@ -24,6 +25,8 @@ String onlineProblemText(Object e) {
     OnlineProblem.emailTaken => tr.onlineEmailTaken,
     OnlineProblem.badEmail => tr.onlineBadEmail,
     OnlineProblem.tooMany => tr.onlineTooMany,
+    OnlineProblem.wrongCode => tr.forgotWrongCode,
+    OnlineProblem.samePassword => tr.accountSamePassword,
     OnlineProblem.other => tr.onlineOther,
   };
 }
@@ -130,17 +133,11 @@ List<Widget> onlineRows(
       ),
       if (accountOf(u) case final a?)
         ActionRow(
-          tr.countryOf(a.username),
-          hint: a.country == null ? tr.countryNone : countryName(a.country!),
-          action: tr.change,
+          tr.accountTitle(a.username),
+          hint: tr.accountHint,
+          action: tr.accountEdit,
           onPressed: () async {
-            final picked = await pickCountry(context, a.country);
-            if (picked == null || picked.code == a.country) return;
-            try {
-              await online.setCountry(a.id, picked.code);
-            } catch (e) {
-              if (context.mounted) tell(context, onlineProblemText(e));
-            }
+            await editAccount(context, u);
             changed();
           },
         ),
@@ -268,6 +265,18 @@ class _SignInState extends State<_SignIn> {
     }
   }
 
+  /// Senha nova pelo código do email; depois é só entrar com ela.
+  Future<void> _forgot() async {
+    final email = await forgotPassword(context, _email.text);
+    if (email == null || !mounted) return;
+    setState(() {
+      _email.text = email;
+      _password.clear();
+      _error = null;
+    });
+    tell(context, tr.forgotDone);
+  }
+
   @override
   Widget build(BuildContext context) => AlertDialog(
     backgroundColor: Palco.surface,
@@ -288,6 +297,16 @@ class _SignInState extends State<_SignIn> {
             controller: _password,
             decoration: fieldDecoration(tr.onlinePassword, error: _error),
             onSubmitted: _go,
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: _forgot,
+              child: Text(
+                tr.forgotPassword,
+                style: inter(13, color: Palco.secondary),
+              ),
+            ),
           ),
         ],
       ),

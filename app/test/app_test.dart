@@ -1875,6 +1875,68 @@ void main() {
     expect(rust.asked.last, 'autoUpload true');
   });
 
+  testWidgets('editar a conta: nome, email, senha, país e excluir', (
+    tester,
+  ) async {
+    rust.all = [
+      ...rust.all,
+      const Singer(
+        id: 5,
+        name: 'bia',
+        sessions: 1,
+        online: 'bia',
+        account: 'u-1',
+        guest: false,
+      ),
+    ];
+    Online.instance.accounts.value = const [
+      OnlineAccount('u-1', 'bia', 'b@x.y', 'BR'),
+    ];
+    addTearDown(() => Online.instance.accounts.value = const []);
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text('Conta bia'), findsOneWidget);
+    await tester.tap(find.text('Editar conta'));
+    await tester.pumpAndSettle();
+    for (final t in ['b@x.y', 'Brasil', 'Excluir a conta']) {
+      expect(find.text(t), findsOneWidget);
+    }
+    // Excluir pergunta antes e depois pede a senha; desistir não apaga nada.
+    await tester.tap(find.text('Excluir').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Excluir a conta bia?'), findsOneWidget);
+    await tester.tap(find.text('Cancelar').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Excluir a conta bia?'), findsNothing);
+    // Senha: a nova precisa de 8 caracteres, conferido antes de ir ao servidor.
+    await tester.tap(find.text(tr.change).at(2));
+    await tester.pumpAndSettle();
+    expect(find.text('Senha atual'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(0), 'velha123');
+    await tester.enterText(find.byType(TextField).at(1), 'curta');
+    await tester.tap(find.text('Salvar'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Senha fraca: use pelo menos 8 caracteres.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('esqueci a senha fica na janela de entrar', (tester) async {
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.keyE);
+    await tester.enterText(find.byType(TextField).first, 'lia@example.com');
+    await tester.tap(find.text('Esqueci a senha'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mandar o código'), findsOneWidget);
+    expect(find.text('lia@example.com'), findsWidgets);
+    await tester.tap(find.text('Cancelar').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Mandar o código'), findsNothing);
+  });
+
   testWidgets('conta do YouTube: avisa antes de ligar', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit5);

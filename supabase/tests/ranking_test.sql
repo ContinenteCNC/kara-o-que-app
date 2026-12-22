@@ -63,6 +63,25 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a
 select count(public.submit_score(:'h', '', :'good'::jsonb)) from generate_series(1, 25);
 reset role;
 select user_id, count(*) from public.scores group by 1;
+\echo '--- nome de usuário: anônimo não troca, nome em uso e inválido (devem falhar), depois Bia vira Bia_2'
+set role anon;
+select public.set_username('Qualquer');
+select public.delete_account();
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false) \g /dev/null
+select public.set_username('zeca_2');
+select public.set_username('a b');
+select public.set_username('bia');
+select public.set_username('Bia_2');
+reset role;
+select username from public.top(:'h');
+\echo '--- Bia exclui a própria conta: perfil e notas somem'
+set role authenticated;
+select public.delete_account();
+reset role;
+select count(*) as perfis_da_bia from public.profiles where id = '00000000-0000-0000-0000-00000000000a';
+select count(*) as notas_da_bia from public.scores where user_id = '00000000-0000-0000-0000-00000000000a';
 \echo '--- apagar a conta leva as notas'
 delete from auth.users where id = '00000000-0000-0000-0000-00000000000b';
 select count(*) from public.scores where user_id = '00000000-0000-0000-0000-00000000000b';

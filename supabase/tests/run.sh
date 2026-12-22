@@ -10,4 +10,5 @@ for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_r
 for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_board.sql 2>/dev/null; done
 for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_original_only.sql 2>/dev/null; done
 for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_country.sql 2>/dev/null; done
+for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_account.sql 2>/dev/null; done
 psql -U postgres -q -d $db -f tests/ranking_test.sql 2>&1 | sed 's/^psql:[^ ]* //'

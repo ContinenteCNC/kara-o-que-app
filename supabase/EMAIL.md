@@ -47,6 +47,17 @@ para conversas.
 
    O texto sai no idioma das telas de quem se cadastrou (o programa manda `lang` no cadastro); sem ele, inglês.
 
+5. **Authentication > Emails > Templates > Reset password** (0.17, "Esqueci a senha" no programa):
+   - Subject: `Kara-o-que?: código para trocar a senha · password code`
+   - Message body: cole [`email/reset-password.html`](email/reset-password.html). Ele manda um **código** de 6 dígitos
+     (`{{ .Token }}`), não um link: a pessoa digita o código e a senha nova no próprio programa.
+6. **Authentication > Emails > Templates > Change email address** (0.17, trocar o email no programa):
+   - Subject: `Kara-o-que?: confirme a troca de email · confirm the email change`
+   - Message body: cole [`email/change-email.html`](email/change-email.html).
+   - Em **Authentication > Providers > Email**, deixe "Secure email change" ligado (padrão): o aviso vai para o email
+     atual e para o novo, e a troca só vale com os dois.
+7. **SQL Editor**: rode `migrations/20261222150000_account.sql` (trocar o nome de usuário e excluir a conta).
+
 ### 3. Conferir
 Crie uma conta pelo programa com um email que **não** seja o da conta do Supabase (de um amigo, ou um segundo email
 seu). O email deve chegar em menos de 1 minuto, no idioma do programa; o link deve abrir a página de privacidade.

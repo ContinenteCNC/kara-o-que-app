@@ -787,9 +787,113 @@ class TextsEn extends Texts {
   String get countryNone => 'No country';
 
   @override
-  String countryOf(String name) {
-    return 'Country of $name';
+  String accountTitle(String name) {
+    return 'Account $name';
   }
+
+  @override
+  String get accountHint =>
+      'Username, email, password, country or delete the account';
+
+  @override
+  String get accountEdit => 'Edit account';
+
+  @override
+  String get accountUsername => 'Change username';
+
+  @override
+  String accountUsernameDone(String name) {
+    return 'You are now $name on the online ranking, also on old scores.';
+  }
+
+  @override
+  String get accountEmail => 'Change email';
+
+  @override
+  String accountEmailIntro(String email) {
+    return 'Now: $email. We send a link to the new email (and another to the current one); the change only takes effect after you confirm.';
+  }
+
+  @override
+  String get accountNewEmail => 'New email';
+
+  @override
+  String get accountEmailSend => 'Send link';
+
+  @override
+  String accountEmailSent(String email) {
+    return 'Link sent to $email. Until you confirm, the account stays on the current email.';
+  }
+
+  @override
+  String get accountPassword => 'Change password';
+
+  @override
+  String get accountCurrentPassword => 'Current password';
+
+  @override
+  String get accountNewPassword => 'New password';
+
+  @override
+  String get accountPasswordDone => 'Password changed.';
+
+  @override
+  String get accountSamePassword =>
+      'The new password is the same as the current one.';
+
+  @override
+  String get accountDelete => 'Delete account';
+
+  @override
+  String get accountDeleteHint =>
+      'Deletes the account and all your scores on the online ranking. Cannot be undone';
+
+  @override
+  String get accountDeleteGo => 'Delete';
+
+  @override
+  String accountDeleteAsk(String name) {
+    return 'Delete the account $name?';
+  }
+
+  @override
+  String get accountDeleteDetail =>
+      'The account, the username and every score sent to the online ranking are deleted forever. On this computer the user stays, with history and recordings, but without an account.';
+
+  @override
+  String get accountDeletePassword => 'Type the password to confirm.';
+
+  @override
+  String get accountDeleted =>
+      'Account deleted. The user stays on this computer, without an account.';
+
+  @override
+  String get forgotPassword => 'Forgot password';
+
+  @override
+  String get forgotIntro =>
+      'Type the account email. We send a code so you can create a new password right here.';
+
+  @override
+  String get forgotSend => 'Send code';
+
+  @override
+  String forgotSent(String email) {
+    return 'If $email has an account, the code arrives in a moment (check spam too). Type the code and the new password.';
+  }
+
+  @override
+  String get forgotCode => 'Code from the email';
+
+  @override
+  String get forgotResend => 'Send again';
+
+  @override
+  String get forgotWrongCode =>
+      'Wrong or expired code. Check it or ask for another.';
+
+  @override
+  String get forgotDone => 'Password changed. Sign in with the new password.';
 
   @override
   String get support => 'Support the project';

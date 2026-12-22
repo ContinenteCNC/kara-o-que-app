@@ -1,0 +1,18 @@
+<!-- Modelo "Change email address" do Supabase (Authentication > Emails > Templates). Com "Secure email change"
+     ligado, vai para o email atual e para o novo, e a troca só vale depois dos dois links. Idioma por
+     user_metadata.lang; sem ele, inglês. Ver supabase/EMAIL.md. -->
+{{ $lang := or .Data.lang "en" }}
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:520px">
+{{ if eq $lang "pt" }}
+  <h2 style="margin:0 0 16px">Confirme a troca de email</h2>
+  <p>Olá, {{ .Data.username }}! Foi pedida a troca do email da sua conta do placar online do Kara-o-que? de {{ .Email }} para {{ .NewEmail }}.</p>
+  <p style="margin:24px 0"><a href="{{ .ConfirmationURL }}" style="background:#7c4dff;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Confirmar a troca</a></p>
+  <p style="color:#666">Se não foi você quem pediu, não clique: o email continua o mesmo. Troque a senha no programa por garantia.</p>
+{{ else }}
+  <h2 style="margin:0 0 16px">Confirm the email change</h2>
+  <p>Hi, {{ .Data.username }}! Someone asked to change the email of your Kara-o-que? online ranking account from {{ .Email }} to {{ .NewEmail }}.</p>
+  <p style="margin:24px 0"><a href="{{ .ConfirmationURL }}" style="background:#7c4dff;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Confirm the change</a></p>
+  <p style="color:#666">If it was not you, do not click: the email stays the same. Change your password in the program to be safe.</p>
+{{ end }}
+  <p style="color:#999;font-size:12px">Kara-o-que? · <a href="https://github.com/ContinenteCNC/kara-o-que-app/blob/main/PRIVACY.md" style="color:#999">Privacidade / Privacy</a></p>
+</div>

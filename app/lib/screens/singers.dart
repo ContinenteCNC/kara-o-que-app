@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../online.dart';
 import '../src/rust/api/library.dart';
+import 'account.dart';
 import 'online.dart';
 import '../texts.dart';
 import '../theme.dart';
@@ -130,15 +131,20 @@ class _SingersScreenState extends State<SingersScreen> {
           PopupMenuItem(value: 'in', child: Text(tr.userSignIn)),
         if (online && s.online != null && !signedIn)
           PopupMenuItem(value: 'in', child: Text(tr.userSignInAgain)),
+        if (signedIn) PopupMenuItem(value: 'edit', child: Text(tr.accountEdit)),
         if (signedIn)
           PopupMenuItem(value: 'out', child: Text(tr.onlineSignOut)),
         if (s.online == null)
           PopupMenuItem(value: 'rename', child: Text(tr.rename)),
       ],
     );
+    if (!mounted) return;
     switch (choice) {
       case 'in':
         await _account(to: s);
+      case 'edit':
+        await editAccount(context, s);
+        await _load(select: s.id);
       case 'out':
         await _signOut(s);
       case 'rename':

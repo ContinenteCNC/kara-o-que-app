@@ -1,5 +1,19 @@
 # Histórico
 
+## 0.17.0 (2026-12-22)
+
+Editar a conta online pelo programa (pedido do dono). Textos novos só em pt e en por enquanto.
+
+- Configurações > Placar online > "Editar conta" (também no menu do usuário em Quem vai cantar?): trocar nome de
+  usuário, email, senha e país, e excluir a conta. Senha, email e excluir pedem a senha atual, conferida num login à
+  parte (que também evita o "reautenticar" do Supabase). O email só troca depois do link no endereço novo (e no atual,
+  com "Secure email change"). Excluir apaga login, perfil e notas online; o usuário fica no PC, sem conta.
+- "Esqueci a senha" na janela de entrar: o Supabase manda um código de 6 dígitos e a senha nova é digitada no próprio
+  programa.
+- Servidor: `supabase/migrations/20261222150000_account.sql` (`set_username`, `delete_account`) e os modelos de email
+  `supabase/email/reset-password.html` (com o código) e `change-email.html`; passos em `supabase/EMAIL.md`.
+- PRIVACY.md: excluir a conta agora é pelo programa; o país entrou na lista do que vai para o placar.
+
 ## 0.16.0 (2026-12-22)
 
 Convidado, bandeiras no placar online e Ko-fi (pedidos do dono). Textos novos só em pt e en por enquanto.

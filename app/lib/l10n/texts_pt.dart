@@ -785,9 +785,112 @@ class TextsPt extends Texts {
   String get countryNone => 'Sem país';
 
   @override
-  String countryOf(String name) {
-    return 'País de $name';
+  String accountTitle(String name) {
+    return 'Conta $name';
   }
+
+  @override
+  String get accountHint =>
+      'Nome de usuário, email, senha, país ou excluir a conta';
+
+  @override
+  String get accountEdit => 'Editar conta';
+
+  @override
+  String get accountUsername => 'Trocar o nome de usuário';
+
+  @override
+  String accountUsernameDone(String name) {
+    return 'Agora você é $name no placar online, também nas notas antigas.';
+  }
+
+  @override
+  String get accountEmail => 'Trocar o email';
+
+  @override
+  String accountEmailIntro(String email) {
+    return 'Hoje: $email. Mandamos um link para o email novo (e outro para o atual); a troca só vale depois de confirmar.';
+  }
+
+  @override
+  String get accountNewEmail => 'Email novo';
+
+  @override
+  String get accountEmailSend => 'Mandar o link';
+
+  @override
+  String accountEmailSent(String email) {
+    return 'Link mandado para $email. Até confirmar, a conta continua no email atual.';
+  }
+
+  @override
+  String get accountPassword => 'Trocar a senha';
+
+  @override
+  String get accountCurrentPassword => 'Senha atual';
+
+  @override
+  String get accountNewPassword => 'Senha nova';
+
+  @override
+  String get accountPasswordDone => 'Senha trocada.';
+
+  @override
+  String get accountSamePassword => 'A senha nova é igual à atual.';
+
+  @override
+  String get accountDelete => 'Excluir a conta';
+
+  @override
+  String get accountDeleteHint =>
+      'Apaga a conta e todas as suas notas do placar online. Não tem volta';
+
+  @override
+  String get accountDeleteGo => 'Excluir';
+
+  @override
+  String accountDeleteAsk(String name) {
+    return 'Excluir a conta $name?';
+  }
+
+  @override
+  String get accountDeleteDetail =>
+      'A conta, o nome de usuário e todas as notas enviadas ao placar online são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.';
+
+  @override
+  String get accountDeletePassword => 'Digite a senha para confirmar.';
+
+  @override
+  String get accountDeleted =>
+      'Conta excluída. O usuário continua neste computador, sem conta.';
+
+  @override
+  String get forgotPassword => 'Esqueci a senha';
+
+  @override
+  String get forgotIntro =>
+      'Digite o email da conta. Mandamos um código para você criar uma senha nova aqui mesmo.';
+
+  @override
+  String get forgotSend => 'Mandar o código';
+
+  @override
+  String forgotSent(String email) {
+    return 'Se $email tiver conta, o código chega em instantes (olhe também o spam). Digite o código e a senha nova.';
+  }
+
+  @override
+  String get forgotCode => 'Código do email';
+
+  @override
+  String get forgotResend => 'Mandar de novo';
+
+  @override
+  String get forgotWrongCode =>
+      'Código errado ou vencido. Confira ou peça outro.';
+
+  @override
+  String get forgotDone => 'Senha trocada. Entre com a senha nova.';
 
   @override
   String get support => 'Apoiar o projeto';

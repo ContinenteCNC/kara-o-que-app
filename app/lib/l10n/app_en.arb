@@ -229,14 +229,78 @@
   "countryHint": "The flag appears next to your name on the online ranking",
   "countrySearch": "Search country",
   "countryNone": "No country",
-  "countryOf": "Country of {name}",
-  "@countryOf": {
+  "accountTitle": "Account {name}",
+  "@accountTitle": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
+  "accountHint": "Username, email, password, country or delete the account",
+  "accountEdit": "Edit account",
+  "accountUsername": "Change username",
+  "accountUsernameDone": "You are now {name} on the online ranking, also on old scores.",
+  "@accountUsernameDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Change email",
+  "accountEmailIntro": "Now: {email}. We send a link to the new email (and another to the current one); the change only takes effect after you confirm.",
+  "@accountEmailIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNewEmail": "New email",
+  "accountEmailSend": "Send link",
+  "accountEmailSent": "Link sent to {email}. Until you confirm, the account stays on the current email.",
+  "@accountEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPassword": "Change password",
+  "accountCurrentPassword": "Current password",
+  "accountNewPassword": "New password",
+  "accountPasswordDone": "Password changed.",
+  "accountSamePassword": "The new password is the same as the current one.",
+  "accountDelete": "Delete account",
+  "accountDeleteHint": "Deletes the account and all your scores on the online ranking. Cannot be undone",
+  "accountDeleteGo": "Delete",
+  "accountDeleteAsk": "Delete the account {name}?",
+  "@accountDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteDetail": "The account, the username and every score sent to the online ranking are deleted forever. On this computer the user stays, with history and recordings, but without an account.",
+  "accountDeletePassword": "Type the password to confirm.",
+  "accountDeleted": "Account deleted. The user stays on this computer, without an account.",
+  "forgotPassword": "Forgot password",
+  "forgotIntro": "Type the account email. We send a code so you can create a new password right here.",
+  "forgotSend": "Send code",
+  "forgotSent": "If {email} has an account, the code arrives in a moment (check spam too). Type the code and the new password.",
+  "@forgotSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCode": "Code from the email",
+  "forgotResend": "Send again",
+  "forgotWrongCode": "Wrong or expired code. Check it or ask for another.",
+  "forgotDone": "Password changed. Sign in with the new password.",
   "support": "Support the project",
   "supportHint": "Kara-o-que? is free. If you want to help, this opens the Ko-fi page in the browser",
   "name": "Name",

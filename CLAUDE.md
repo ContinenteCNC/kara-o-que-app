@@ -284,3 +284,11 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   Bandeira = `Flag` em `app/lib/country.dart` (pacote `country_flags`, imagens; o Windows não tem emoji de bandeira).
   Nomes em `app/lib/countries.dart`, gerado por `scripts/countries.py` (Babel/CLDR) nos 10 idiomas.
 - Não existe tela "Sobre": o Ko-fi (`Site::KoFi`) fica em Configurações > Aparência e idioma, junto da versão.
+
+## Editar a conta (0.17.0, pedido do dono 2026-12-22)
+- `app/lib/screens/account.dart` (`editAccount`, `forgotPassword`) e os métodos de `Online`: `changeUsername` (RPC
+  `set_username`, depois `link_singer` renomeia o usuário local), `changeEmail`/`changePassword`/`deleteAccount` num
+  cliente à parte com `signInWithPassword` (confere a senha e evita o "reautenticar"), `sendPasswordCode` +
+  `resetPassword` (`verifyOTP` tipo recovery com o CÓDIGO do email; o modelo `reset-password.html` usa `{{ .Token }}`,
+  porque o link não teria onde pôr a senha num programa de PC). Excluir: RPC `delete_account` (apaga `auth.users`,
+  cascade) e `unlink_singer`.
