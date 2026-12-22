@@ -1286,6 +1286,10 @@ class TextsUk extends Texts {
       'Бали й записи зберігаються. Додавши те саме ім\'я, все повернеш.';
 
   @override
+  String get removeAccountDetail =>
+      'Sai da conta neste PC e o usuário sai da lista. As notas e gravações ficam guardadas e voltam quando você entrar de novo nessa conta.';
+
+  @override
   String deviceOn(String name) {
     return 'Підключено: $name';
   }

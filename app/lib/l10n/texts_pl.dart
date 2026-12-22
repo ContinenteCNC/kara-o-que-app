@@ -1285,6 +1285,10 @@ class TextsPl extends Texts {
       'Wyniki i nagrania zostają. Dodanie tej samej nazwy przywraca wszystko.';
 
   @override
+  String get removeAccountDetail =>
+      'Sai da conta neste PC e o usuário sai da lista. As notas e gravações ficam guardadas e voltam quando você entrar de novo nessa conta.';
+
+  @override
   String deviceOn(String name) {
     return 'Podłączono: $name';
   }

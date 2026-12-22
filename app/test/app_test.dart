@@ -1865,14 +1865,25 @@ void main() {
     await go(tester, LogicalKeyboardKey.digit5);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
-    expect(find.text('bia'), findsOneWidget);
-    expect(find.textContaining('b@x.y'), findsOneWidget);
-    expect(find.text('Sair'), findsOneWidget);
+    // Editar e sair ficam só em Usuários.
+    expect(find.text('Sair'), findsNothing);
     expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'autoUpload true');
+    await tester.tap(find.text('Usuários'));
+    await tester.pumpAndSettle();
+    expect(find.text('bia'), findsOneWidget);
+    expect(find.textContaining('b@x.y'), findsOneWidget);
+    expect(find.text('Editar conta'), findsOneWidget);
+    // O convidado vem primeiro e não tem botão; cada um dos outros pode sair.
+    final guest = tester.getTopLeft(find.text('Convidado').last).dy;
+    expect(guest < tester.getTopLeft(find.text('bia')).dy, isTrue);
+    expect(
+      find.text('Sair'),
+      findsNWidgets(rust.all.where((s) => !s.guest).length),
+    );
   });
 
   testWidgets('editar a conta: nome, email, senha, país e excluir', (
@@ -1897,7 +1908,8 @@ void main() {
     await go(tester, LogicalKeyboardKey.digit5);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
-    expect(find.text('Conta bia'), findsOneWidget);
+    await tester.tap(find.text('Usuários'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Editar conta'));
     await tester.pumpAndSettle();
     for (final t in ['b@x.y', 'Brasil', 'Excluir a conta']) {
@@ -2014,8 +2026,12 @@ void main() {
     await key(tester, LogicalKeyboardKey.arrowUp);
     expect(find.text('12 sessões'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.arrowRight);
+    // O convidado (primeiro) não sai da lista.
     await key(tester, LogicalKeyboardKey.delete);
-    await tester.tap(find.text('Tirar').last);
+    expect(find.text('Sair e tirar Convidado da lista?'), findsNothing);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.delete);
+    await tester.tap(find.text('Sair').last);
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'tira 1');
     expect(find.text('Ana'), findsNothing);

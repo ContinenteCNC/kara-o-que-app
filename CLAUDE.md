@@ -292,3 +292,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   `resetPassword` (`verifyOTP` tipo recovery com o CÓDIGO do email; o modelo `reset-password.html` usa `{{ .Token }}`,
   porque o link não teria onde pôr a senha num programa de PC). Excluir: RPC `delete_account` (apaga `auth.users`,
   cascade) e `unlink_singer`.
+
+## Usuários e contas (0.18.0, pedido do dono 2026-12-22)
+- "Editar conta" e "Sair" SÓ em Configurações > Usuários (decisão do dono), uma linha por usuário (`ActionsRow`).
+  "Sair" = sai da conta e `remove_singer` (o usuário fica ligado à conta, inativo); `link_account` reativa, e `linkTo`
+  chama `link_singer` também para quem já tinha a conta. Convidado sem botões, sempre primeiro.

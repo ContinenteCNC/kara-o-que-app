@@ -1271,12 +1271,16 @@ class TextsPt extends Texts {
 
   @override
   String removeSinger(String name) {
-    return 'Tirar $name da lista?';
+    return 'Sair e tirar $name da lista?';
   }
 
   @override
   String get removeSingerDetail =>
       'As notas e gravações ficam guardadas. Cadastrar o mesmo nome traz tudo de volta.';
+
+  @override
+  String get removeAccountDetail =>
+      'Sai da conta neste PC e o usuário sai da lista. As notas e gravações ficam guardadas e voltam quando você entrar de novo nessa conta.';
 
   @override
   String deviceOn(String name) {
@@ -1747,7 +1751,7 @@ class TextsPt extends Texts {
 
   @override
   String get onlineIntro =>
-      'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email.';
+      'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.';
 
   @override
   String get onlineSignIn => 'Entrar';

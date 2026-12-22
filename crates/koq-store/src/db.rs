@@ -431,7 +431,7 @@ impl Db {
 
     /// Liga o usuário a uma conta (`None` desliga). Uma conta fica ligada a um só usuário: quem a tinha a
     /// perde. Ao ligar, o nome passa a ser o de usuário da conta; se outro usuário ativo já o usa,
-    /// [`StoreError::NameTaken`] e nada muda.
+    /// [`StoreError::NameTaken`] e nada muda. Quem saiu da lista e entra de novo na conta volta a ela.
     pub fn link_account(&self, user: i64, account: Option<&Account>) -> Result<()> {
         let tx = self.sql.unchecked_transaction()?;
         if let Some(a) = account {
@@ -453,7 +453,8 @@ impl Db {
             )?;
         }
         let n = tx.execute(
-            "UPDATE users SET account = ?2, account_name = ?3 WHERE id = ?1",
+            "UPDATE users SET account = ?2, account_name = ?3, \
+             active = CASE WHEN ?2 IS NULL THEN active ELSE 1 END WHERE id = ?1",
             params![user, account.map(|a| &a.id), account.map(|a| &a.username)],
         )?;
         if n == 0 {
@@ -1166,6 +1167,23 @@ mod tests {
             db.rename_user(b.id, "bia"),
             Err(StoreError::NameTaken)
         ));
+    }
+
+    #[test]
+    fn signing_out_and_back_in_brings_the_user_back() {
+        let db = db();
+        let u = db.add_user("Ana").unwrap();
+        let ana = Account {
+            id: "u-1".into(),
+            username: "Ana".into(),
+        };
+        db.link_account(u.id, Some(&ana)).unwrap();
+        // "Sair": some da lista, mas continua ligado à conta.
+        db.deactivate_user(u.id).unwrap();
+        assert!(db.users().unwrap().is_empty());
+        assert_eq!(db.user_of_account("u-1").unwrap().unwrap().id, u.id);
+        db.link_account(u.id, Some(&ana)).unwrap();
+        assert_eq!(db.users().unwrap()[0].id, u.id);
     }
 
     #[test]

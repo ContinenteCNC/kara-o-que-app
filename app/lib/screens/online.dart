@@ -58,6 +58,15 @@ Future<int?> linkTo(
   final online = Online.instance;
   final holder = await linkedSinger(account: a.id);
   if (holder != null && (to == null || to.id == holder)) {
+    // Quem saiu (e sumiu da lista) volta com a conta.
+    try {
+      await linkSinger(singer: holder, account: a.id, username: a.username);
+    } catch (e) {
+      if (context.mounted) {
+        final (title, detail) = problemText(e);
+        tell(context, '$title $detail');
+      }
+    }
     await online.refreshPending();
     return holder;
   }
@@ -99,7 +108,6 @@ Future<int?> linkTo(
 /// na tela de usuários.
 List<Widget> onlineRows(
   BuildContext context, {
-  required List<Singer> singers,
   required bool autoSend,
   required void Function(bool) onAutoSend,
   required VoidCallback changed,
@@ -107,41 +115,11 @@ List<Widget> onlineRows(
   final online = Online.instance;
   final queue = online.pending.value;
   final total = queue.values.fold(0, (a, b) => a + b);
-  final linked = [
-    for (final u in singers)
-      if (u.online != null) u,
-  ];
   return [
     Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Text(tr.onlineIntro, style: inter(14, color: Palco.secondary)),
     ),
-    for (final u in linked) ...[
-      ActionRow(
-        u.online!,
-        hint: [
-          if (accountOf(u) case final a?) a.email else tr.onlineNoLogin,
-          tr.onlineQueueHint(queue[u.account] ?? 0),
-        ].join(' · '),
-        action: tr.onlineSignOut,
-        onPressed: accountOf(u) == null
-            ? null
-            : () async {
-                await online.signOut(accountOf(u)!.id);
-                changed();
-              },
-      ),
-      if (accountOf(u) case final a?)
-        ActionRow(
-          tr.accountTitle(a.username),
-          hint: tr.accountHint,
-          action: tr.accountEdit,
-          onPressed: () async {
-            await editAccount(context, u);
-            changed();
-          },
-        ),
-    ],
     SwitchRow(
       tr.onlineAutoSend,
       hint: tr.onlineAutoSendHint,

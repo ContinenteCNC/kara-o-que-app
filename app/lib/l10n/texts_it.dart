@@ -1288,6 +1288,10 @@ class TextsIt extends Texts {
       'Punteggi e registrazioni restano. Aggiungere lo stesso nome riporta tutto.';
 
   @override
+  String get removeAccountDetail =>
+      'Sai da conta neste PC e o usuário sai da lista. As notas e gravações ficam guardadas e voltam quando você entrar de novo nessa conta.';
+
+  @override
   String deviceOn(String name) {
     return 'Collegato: $name';
   }

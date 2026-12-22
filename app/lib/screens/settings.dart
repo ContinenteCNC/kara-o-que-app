@@ -12,6 +12,7 @@ import '../src/rust/api/settings.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'account.dart';
 import 'online.dart';
 
 enum _Category {
@@ -307,10 +308,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final yes = await confirm(
       context,
       title: tr.removeSinger(s.name),
-      detail: tr.removeSingerDetail,
-      yes: tr.remove,
+      detail: s.online == null ? tr.removeSingerDetail : tr.removeAccountDetail,
+      yes: tr.onlineSignOut,
     );
     if (!yes) return;
+    if (accountOf(s) case final a?) await Online.instance.signOut(a.id);
     await _do(removeSinger(id: s.id));
     widget.onSingerRemoved(s.id);
   }
@@ -469,7 +471,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _Category.look => _look(s),
     _Category.online => onlineRows(
       context,
-      singers: _singers,
       autoSend: s.autoUpload,
       onAutoSend: (on) => _switch(Toggle.autoUpload, on),
       changed: _load,
@@ -477,15 +478,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _Category.singers => [
       if (_singers.isEmpty) Notice(tr.noSingers),
       for (final p in _singers)
-        ActionRow(
-          p.name,
-          hint: tr.sessions(p.sessions),
-          action: tr.remove,
-          deletes: true,
-          onPressed: () => _removeSinger(p),
-        ),
+        if (p.guest) _singerRow(p),
+      for (final p in _singers)
+        if (!p.guest) _singerRow(p),
     ],
   };
+
+  /// Um usuário por linha. Conta: editar e sair; sem conta: entrar e sair; o convidado não sai.
+  Widget _singerRow(Singer p) {
+    final online = Online.instance.available;
+    final account = accountOf(p);
+    final hint = [
+      if (p.guest) tr.guestHint,
+      if (account != null) account.email,
+      if (p.online != null && account == null) tr.onlineNoLogin,
+      tr.sessions(p.sessions),
+    ].join(' · ');
+    if (p.guest) return ActionsRow(p.name, hint: hint, actions: const []);
+    return ActionsRow(
+      p.name,
+      hint: hint,
+      actions: [
+        if (account != null)
+          (
+            tr.accountEdit,
+            () async {
+              await editAccount(context, p);
+              await _load();
+            },
+            false,
+          )
+        else if (online)
+          (
+            p.online == null ? tr.userSignIn : tr.userSignInAgain,
+            () => _signIn(p),
+            false,
+          ),
+        (tr.onlineSignOut, () => _removeSinger(p), true),
+      ],
+    );
+  }
+
+  Future<void> _signIn(Singer p) async {
+    await signInAndLink(context, to: p, users: _singers);
+    await _load();
+  }
 
   /// Padrão do sistema, os ligados agora e o escolhido, mesmo desligado.
   Widget _device(Choice which, String label, List<String> all, String? chosen) {

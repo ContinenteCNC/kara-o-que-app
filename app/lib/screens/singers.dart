@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../online.dart';
 import '../src/rust/api/library.dart';
-import 'account.dart';
 import 'online.dart';
 import '../texts.dart';
 import '../theme.dart';
@@ -109,11 +108,6 @@ class _SingersScreenState extends State<SingersScreen> {
     if (ok != null) await _load(select: s.id);
   }
 
-  Future<void> _signOut(Singer s) async {
-    if (accountOf(s) case final a?) await Online.instance.signOut(a.id);
-    await _load(select: s.id);
-  }
-
   /// Menu de um usuário: clique direito, ou a tecla Menu sobre o escolhido.
   Future<void> _menu(Singer s, [Offset? at]) async {
     if (s.guest) return;
@@ -131,9 +125,6 @@ class _SingersScreenState extends State<SingersScreen> {
           PopupMenuItem(value: 'in', child: Text(tr.userSignIn)),
         if (online && s.online != null && !signedIn)
           PopupMenuItem(value: 'in', child: Text(tr.userSignInAgain)),
-        if (signedIn) PopupMenuItem(value: 'edit', child: Text(tr.accountEdit)),
-        if (signedIn)
-          PopupMenuItem(value: 'out', child: Text(tr.onlineSignOut)),
         if (s.online == null)
           PopupMenuItem(value: 'rename', child: Text(tr.rename)),
       ],
@@ -142,11 +133,6 @@ class _SingersScreenState extends State<SingersScreen> {
     switch (choice) {
       case 'in':
         await _account(to: s);
-      case 'edit':
-        await editAccount(context, s);
-        await _load(select: s.id);
-      case 'out':
-        await _signOut(s);
       case 'rename':
         await _rename(s);
     }
@@ -220,11 +206,11 @@ class _SingersScreenState extends State<SingersScreen> {
                   mainAxisExtent: 178,
                 ),
                 children: [
-                  // Primeiro as contas; o convidado logo antes do "novo".
-                  for (final s in data.all)
-                    if (!s.guest) _card(s),
+                  // O convidado sempre primeiro; depois os outros, em ordem alfabética.
                   for (final s in data.all)
                     if (s.guest) _card(s),
+                  for (final s in data.all)
+                    if (!s.guest) _card(s),
                   _newCard(autofocus: data.all.isEmpty),
                 ],
               ),

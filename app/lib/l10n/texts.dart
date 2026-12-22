@@ -2357,7 +2357,7 @@ abstract class Texts {
   /// No description provided for @removeSinger.
   ///
   /// In pt, this message translates to:
-  /// **'Tirar {name} da lista?'**
+  /// **'Sair e tirar {name} da lista?'**
   String removeSinger(String name);
 
   /// No description provided for @removeSingerDetail.
@@ -2365,6 +2365,12 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'As notas e gravações ficam guardadas. Cadastrar o mesmo nome traz tudo de volta.'**
   String get removeSingerDetail;
+
+  /// No description provided for @removeAccountDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sai da conta neste PC e o usuário sai da lista. As notas e gravações ficam guardadas e voltam quando você entrar de novo nessa conta.'**
+  String get removeAccountDetail;
 
   /// No description provided for @deviceOn.
   ///
@@ -3165,7 +3171,7 @@ abstract class Texts {
   /// No description provided for @onlineIntro.
   ///
   /// In pt, this message translates to:
-  /// **'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email.'**
+  /// **'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.'**
   String get onlineIntro;
 
   /// No description provided for @onlineSignIn.

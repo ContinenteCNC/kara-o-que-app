@@ -345,6 +345,45 @@ class ActionRow extends StatelessWidget {
   );
 }
 
+/// Uma linha com vários botões. Enter faz o primeiro que não apaga; Delete, o que apaga.
+class ActionsRow extends StatelessWidget {
+  const ActionsRow(this.label, {super.key, this.hint, required this.actions});
+
+  final String label;
+  final String? hint;
+
+  /// (texto, ação, apaga).
+  final List<(String, VoidCallback?, bool)> actions;
+
+  @override
+  Widget build(BuildContext context) => SettingRow(
+    label,
+    hint: hint,
+    onEnter: actions.where((a) => !a.$3).firstOrNull?.$2,
+    onDelete: actions.where((a) => a.$3).firstOrNull?.$2,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 4,
+      children: [
+        for (final (text, onPressed, deletes) in actions)
+          TextButton(
+            onPressed: onPressed,
+            child: Text(
+              text,
+              style: inter(
+                14,
+                weight: FontWeight.w600,
+                color: onPressed == null
+                    ? Palco.dim
+                    : (deletes ? Palco.bad : Palco.coral),
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
 extension VoiceCopy on VoiceSettings {
   VoiceSettings copyWith({
     bool? enabled,

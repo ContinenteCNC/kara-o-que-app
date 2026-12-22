@@ -1,5 +1,17 @@
 # Histórico
 
+## 0.18.0 (2026-12-22)
+
+Contas na lista de usuários (pedido do dono). Textos novos só em pt e en por enquanto.
+
+- Configurações > Usuários: uma linha por usuário. Com conta: "Editar conta" e "Sair"; sem login neste PC ou sem
+  conta: "Entrar de novo na conta"/"Entrar numa conta" e "Sair". Os botões de conta saíram de Placar online e do menu
+  de Quem vai cantar?.
+- "Sair" substitui o "Tirar": sai da conta neste PC e tira o usuário da lista. Notas e gravações ficam; entrar de novo
+  na mesma conta traz o usuário de volta.
+- O Convidado não sai da lista e fica sempre em primeiro, nas Configurações e em Quem vai cantar?; os outros em
+  ordem alfabética.
+
 ## 0.17.0 (2026-12-22)
 
 Editar a conta online pelo programa (pedido do dono). Textos novos só em pt e en por enquanto.

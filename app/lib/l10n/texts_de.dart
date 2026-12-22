@@ -1291,6 +1291,10 @@ class TextsDe extends Texts {
       'Punkte und Aufnahmen bleiben erhalten. Wer denselben Namen hinzufügt, holt alles zurück.';
 
   @override
+  String get removeAccountDetail =>
+      'Sai da conta neste PC e o usuário sai da lista. As notas e gravações ficam guardadas e voltam quando você entrar de novo nessa conta.';
+
+  @override
   String deviceOn(String name) {
     return 'Angeschlossen: $name';
   }

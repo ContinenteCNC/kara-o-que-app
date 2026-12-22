@@ -1274,12 +1274,16 @@ class TextsEn extends Texts {
 
   @override
   String removeSinger(String name) {
-    return 'Remove $name from the list?';
+    return 'Sign out and remove $name from the list?';
   }
 
   @override
   String get removeSingerDetail =>
       'Scores and recordings are kept. Adding the same name brings everything back.';
+
+  @override
+  String get removeAccountDetail =>
+      'Signs out of the account on this PC and removes the user from the list. Scores and recordings are kept and come back when you sign in to that account again.';
 
   @override
   String deviceOn(String name) {
@@ -1750,7 +1754,7 @@ class TextsEn extends Texts {
 
   @override
   String get onlineIntro =>
-      'Each user signs in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the online ranking when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email.';
+      'Each user signs in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the online ranking when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email. To edit an account or sign out of it, use Settings > Users.';
 
   @override
   String get onlineSignIn => 'Sign in';
