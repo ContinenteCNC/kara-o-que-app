@@ -454,7 +454,7 @@ pub struct Calibration {
     pub steady: bool,
 }
 
-/// Microfone aberto sem música: para o medidor de nível e a calibração.
+/// Microfone aberto sem música: para o medidor de nível, a calibração e ouvir a própria voz.
 #[flutter_rust_bridge::frb(opaque)]
 pub struct MicTest(Mic);
 
@@ -466,6 +466,12 @@ impl MicTest {
     #[flutter_rust_bridge::frb(sync)]
     pub fn level_db(&self) -> f64 {
         self.0.level_db()
+    }
+
+    /// Ouvir o microfone no fone (no volume do retorno), com ou sem os efeitos de Voz e efeitos.
+    /// Chamar de novo depois de mudar os efeitos ou o volume do retorno.
+    pub fn listen(&self, on_: bool, effects: bool) {
+        self.0.listen(on_, effects);
     }
 
     /// Toca sons curtos e procura cada um no microfone, que deve estar encostado no fone. Leva 13 s.

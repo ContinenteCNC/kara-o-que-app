@@ -565,9 +565,15 @@ final _original = OriginalVoice(
   coverage: .63,
 );
 
+/// O que as Configurações pediram ao `MicTest.listen`: "ligado efeitos".
+final _listens = <String>[];
+
 class _Mic extends Fake implements MicTest {
   @override
   double levelDb() => -30;
+  @override
+  Future<void> listen({required bool on_, required bool effects}) async =>
+      _listens.add('$on_ $effects');
   @override
   Future<Calibration> calibrate() async =>
       const Calibration(ms: 69.4, heard: 10, played: 10, steady: true);
@@ -1902,7 +1908,14 @@ void main() {
     expect(find.text('desligado'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.arrowDown);
     expect(find.text('Sensibilidade do microfone'), findsOneWidget);
+    expect(find.text('Volume do retorno'), findsNothing);
     await key(tester, LogicalKeyboardKey.arrowRight);
+    // Ouvir o microfone: liga sem efeitos e mostra o volume do retorno.
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    expect(_listens.last, 'true false');
+    expect(find.text('Volume do retorno'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.arrowDown);
     await key(tester, LogicalKeyboardKey.arrowRight);
     await key(tester, LogicalKeyboardKey.arrowDown);
     await key(tester, LogicalKeyboardKey.arrowLeft);
@@ -1965,17 +1978,45 @@ void main() {
     expect(rust.asked, ['tela cheia true', 'fullScreen true']);
   });
 
-  testWidgets('cadastrar um usuário já o escolhe', (tester) async {
+  testWidgets('novo usuário só com conta, explicando várias contas', (
+    tester,
+  ) async {
     rust.all = [];
     await start(tester);
     expect(find.text('Trazer meus dados'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyN);
-    await tester.enterText(find.byType(TextField), 'Lu');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
+    expect(find.textContaining('várias pessoas podem ficar'), findsOneWidget);
+    expect(find.text('Nome'), findsNothing);
+    // Criar conta é o botão escolhido: Enter abre o cadastro.
     await key(tester, LogicalKeyboardKey.enter);
-    expect(find.text('Usuário da vez'), findsOneWidget);
-    expect(find.text('Lu'), findsOneWidget);
+    expect(find.textContaining('várias pessoas podem ficar'), findsNothing);
+    expect(find.text('Senha'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    await key(tester, LogicalKeyboardKey.keyN);
+    await tester.tap(find.text('Entrar com uma conta').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Senha'), findsOneWidget);
+  });
+
+  testWidgets('Voz e efeitos: ouvir com os efeitos até sair da categoria', (
+    tester,
+  ) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    expect(find.text('Ouvir minha voz com os efeitos'), findsOneWidget);
+    expect(find.text('Ouvindo a sua voz'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    expect(_listens.last, 'true true');
+    await key(tester, LogicalKeyboardKey.escape);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(_listens.last, 'false false');
+    // Em Áudio não há mais o medidor.
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text('Ouvindo a sua voz'), findsNothing);
   });
 
   test('números e nomes', () {

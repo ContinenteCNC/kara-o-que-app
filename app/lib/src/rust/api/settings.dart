@@ -9,7 +9,7 @@ import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `curve_gap`, `installer_language`, `key`, `key`, `key`, `read`, `read`, `read`, `shown`, `uvr_pending`, `youtube_parallel`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
 
 Future<SettingsView> settings() =>
     RustLib.instance.api.crateApiSettingsSettings();
@@ -85,6 +85,10 @@ abstract class MicTest implements RustOpaqueInterface {
   Future<void> close();
 
   double levelDb();
+
+  /// Ouvir o microfone no fone (no volume do retorno), com ou sem os efeitos de Voz e efeitos.
+  /// Chamar de novo depois de mudar os efeitos ou o volume do retorno.
+  Future<void> listen({required bool on_, required bool effects});
 
   static Future<MicTest> open() =>
       RustLib.instance.api.crateApiSettingsMicTestOpen();

@@ -85,6 +85,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Object? _micError;
   int _micId = 0;
 
+  /// Ouvindo o microfone no fone, em Microfone e detecção ou em Voz e efeitos. Desliga ao trocar de
+  /// categoria.
+  bool _listening = false;
+
   /// Cantor ligado à conta online, se houver.
 
   @override
@@ -155,7 +159,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final id = ++_micId;
     _closeMic();
     _micError = null;
-    if (_category != _Category.audio && _category != _Category.microphone) {
+    if (_category != _Category.audio &&
+        _category != _Category.microphone &&
+        _category != _Category.voice) {
       return;
     }
     try {
@@ -165,6 +171,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         return mic.dispose();
       }
       setState(() => _mic = mic);
+      _applyListen();
     } catch (e) {
       if (mounted && id == _micId) setState(() => _micError = e);
     }
@@ -181,7 +188,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (reopenMic && mounted) await _openMic();
   }
 
-  void _number(Number which, double value) =>
+  /// Voz no fone como está escolhido: em Voz e efeitos, com os efeitos salvos.
+  void _applyListen() =>
+      _mic?.listen(on_: _listening, effects: _category == _Category.voice);
+
+  void _setListening(bool on) {
+    setState(() => _listening = on);
+    _applyListen();
+  }
+
+  Future<void> _number(Number which, double value) =>
       _do(setNumber(which: which, value: value));
   void _switch(Toggle which, bool on) => _do(setSwitch(which: which, on_: on));
   Future<void> _choice(Choice which, String? value, {bool reopenMic = false}) =>
@@ -192,7 +208,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _select(_Category c) {
     if (c == _category) return;
-    setState(() => _last = _category = c);
+    setState(() {
+      _last = _category = c;
+      _listening = false;
+    });
     _openMic();
     _readModels();
   }
@@ -309,7 +328,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return CallbackShortcuts(
       bindings: {
         on(LogicalKeyboardKey.escape): _escape,
-        if (_mic != null) on(LogicalKeyboardKey.keyC): _calibrate,
+        if (_canCalibrate) on(LogicalKeyboardKey.keyC): _calibrate,
       },
       child: StagePage(
         keys: [
@@ -321,7 +340,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (_category == _Category.songs || _category == _Category.singers)
               ('Delete', tr.keyRemove),
           ],
-          if (_mic != null) ('C', tr.keyCalibrate),
+          if (_canCalibrate) ('C', tr.keyCalibrate),
           ('Esc', _onNav ? tr.keyBack : tr.keyCategories),
         ],
         child: Column(
@@ -429,9 +448,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _Category.audio => _audio(s),
     _Category.microphone => _microphone(s),
     _Category.voice => [
-      ...voiceRows(_voice!, (v) {
+      _MicLevel(_micLevel, gate: s.gateDb, error: _micError),
+      _listenRow(tr.listenWithFx, tr.listenWithFxHint),
+      ...voiceRows(_voice!, (v) async {
         setState(() => _voice = v);
-        _do(saveVoiceSettings(settings: v));
+        await _do(saveVoiceSettings(settings: v));
+        _applyListen();
       }),
       SwitchRow(
         tr.liveMonitor,
@@ -439,16 +461,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         value: s.monitor,
         onChanged: (on) => _switch(Toggle.monitor, on),
       ),
-      if (s.monitor)
-        NumberRow(
-          tr.liveMonitorVolume,
-          value: s.monitorDb,
-          min: -20,
-          max: 20,
-          step: 1,
-          show: (v) => '${signed(v.round())} dB',
-          onChanged: (v) => _number(Number.monitorDb, v),
-        ),
+      if (s.monitor || _listening) _monitorVolume(s),
     ],
     _Category.volumes => _volumes(s),
     _Category.recordings => _recordings(s),
@@ -510,6 +523,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
     onChanged: (v) => _number(Number.delayMs, v),
   );
 
+  bool get _canCalibrate => _mic != null && _category != _Category.voice;
+
+  /// Ouvir o microfone no fone, só enquanto esta categoria estiver aberta.
+  Widget _listenRow(String label, String hint) =>
+      SwitchRow(label, hint: hint, value: _listening, onChanged: _setListening);
+
+  /// O mesmo volume vale para o retorno ao cantar e para ouvir aqui.
+  Widget _monitorVolume(SettingsView s) => NumberRow(
+    tr.liveMonitorVolume,
+    value: s.monitorDb,
+    min: -20,
+    max: 20,
+    step: 1,
+    show: (v) => '${signed(v.round())} dB',
+    onChanged: (v) async {
+      await _number(Number.monitorDb, v);
+      _applyListen();
+    },
+  );
+
   Widget _calibration() => ActionRow(
     tr.calibrate,
     hint: tr.calibrateHint,
@@ -525,7 +558,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       s.microphone,
     ),
     _device(Choice.output, tr.output, _devices!.outputs, s.output),
-    _MicLevel(_micLevel, gate: s.gateDb, error: _micError),
     _delay(s),
     _calibration(),
     SwitchRow(
@@ -538,6 +570,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   List<Widget> _microphone(SettingsView s) => [
     _MicLevel(_micLevel, gate: s.gateDb, error: _micError),
+    _listenRow(tr.listenMic, tr.listenMicHint),
+    if (_listening) _monitorVolume(s),
     NumberRow(
       tr.sensitivity,
       hint: tr.sensitivityHint,

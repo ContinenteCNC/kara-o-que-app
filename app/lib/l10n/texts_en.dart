@@ -725,7 +725,7 @@ class TextsEn extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Choose a user. Scores and recordings are kept per user. With an account, their scores can also go to the online ranking.';
+      'Choose who will sing. Each person uses their own account, and several accounts can stay signed in at the same time on this computer.';
 
   @override
   String toSing(String title, String artist) {
@@ -754,6 +754,14 @@ class TextsEn extends Texts {
 
   @override
   String get newSinger => 'New user';
+
+  @override
+  String get newUserAccount =>
+      'Each person sings with their own account: scores are kept with it and can go to the online ranking. Only the username is shown there, never the email.';
+
+  @override
+  String get newUserMany =>
+      'Unlike most programs, here several people can stay signed in at the same time, each in their own account. Each person signs in once; after that, just pick your card before singing, without signing anyone out.';
 
   @override
   String get name => 'Name';
@@ -1497,6 +1505,20 @@ class TextsEn extends Texts {
   String get liveMonitorVolume => 'Monitoring volume';
 
   @override
+  String get listenMic => 'Hear the microphone in the headphones';
+
+  @override
+  String get listenMicHint =>
+      'Clean voice, no effects, only while this screen is open. Use headphones: through speakers the voice goes back into the microphone and squeals';
+
+  @override
+  String get listenWithFx => 'Hear my voice with the effects';
+
+  @override
+  String get listenWithFxHint =>
+      'Sing and adjust the effects below while hearing the result, only while this screen is open. Use headphones. The recorded voice volume does not change what you hear here';
+
+  @override
   String get uvrReminderTitle => 'Ultimate Vocal Remover 6 was not installed';
 
   @override
@@ -1589,7 +1611,7 @@ class TextsEn extends Texts {
 
   @override
   String get onlineIntro =>
-      'Optional. Each user can sign in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the online ranking when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email.';
+      'Each user signs in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the online ranking when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email.';
 
   @override
   String get onlineSignIn => 'Sign in';

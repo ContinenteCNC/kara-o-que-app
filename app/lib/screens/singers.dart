@@ -68,12 +68,22 @@ class _SingersScreenState extends State<SingersScreen> {
     if (singer != null) widget.onPick(singer);
   }
 
+  /// Novo usuário = entrar numa conta ou criar uma. Só sem o placar online configurado (compilação de
+  /// teste) o usuário pode ser só um nome neste PC.
   Future<void> _add() async {
-    final id = await showDialog<int>(
+    if (!Online.instance.available) {
+      final id = await showDialog<int>(
+        context: context,
+        builder: (_) => const _NewSinger(),
+      );
+      if (id != null) await _load(select: id);
+      return;
+    }
+    final create = await showDialog<bool>(
       context: context,
-      builder: (_) => const _NewSinger(),
+      builder: (_) => const _NewUser(),
     );
-    if (id != null) await _load(select: id);
+    if (create != null && mounted) await _account(create: create);
   }
 
   /// Entrar com uma conta (ou criar uma): o usuário dela aparece já escolhido.
@@ -367,6 +377,59 @@ class _TileState extends State<_Tile> {
         child: Padding(padding: const EdgeInsets.all(14), child: widget.child),
       ),
     ),
+  );
+}
+
+/// Novo usuário: entrar com uma conta ou criar uma, explicando que várias contas ficam conectadas
+/// juntas neste PC (pouco comum em outros programas).
+class _NewUser extends StatelessWidget {
+  const _NewUser();
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    backgroundColor: Palco.surface,
+    title: Text(tr.newSinger, style: sora(22, FontWeight.w700)),
+    content: SizedBox(
+      width: 480,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 14,
+        children: [
+          Text(tr.newUserAccount, style: inter(15)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 10,
+            children: [
+              const Icon(
+                Icons.people_outline_rounded,
+                size: 20,
+                color: Palco.secondary,
+              ),
+              Expanded(
+                child: Text(
+                  tr.newUserMany,
+                  style: inter(14, color: Palco.secondary),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
+    actions: [
+      StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
+      StageButton(
+        tr.signInWithAccount,
+        onPressed: () => Navigator.pop(context, false),
+      ),
+      StageButton(
+        tr.onlineSignUp,
+        primary: true,
+        autofocus: true,
+        onPressed: () => Navigator.pop(context, true),
+      ),
+    ],
   );
 }
 

@@ -1335,12 +1335,19 @@ fn monitor_db() -> f64 {
 
 /// Retorno ao vivo como está salvo: ligado, volume e os efeitos de Voz e efeitos (se ligados).
 fn apply_monitor(m: &MonitorControl, mic_rate: u32) {
-    let on = monitor_on();
-    let gain = 10f64.powf(monitor_db().clamp(MONITOR_DB.0, MONITOR_DB.1) / 20.0) as f32;
-    let fx = voice_settings()
+    m.set_fx(live_fx(mic_rate));
+    m.set(monitor_on(), monitor_gain());
+}
+
+/// Volume do retorno salvo, como fator.
+pub(crate) fn monitor_gain() -> f32 {
+    10f64.powf(monitor_db().clamp(MONITOR_DB.0, MONITOR_DB.1) / 20.0) as f32
+}
+
+/// Os efeitos de Voz e efeitos para o retorno, se estão ligados. Criar fora da thread de áudio.
+pub(crate) fn live_fx(mic_rate: u32) -> Option<Box<LiveFx>> {
+    voice_settings()
         .ok()
         .filter(|v| v.enabled)
-        .map(|v| LiveFx::new(v.chain(), mic_rate, LIVE_TYPICAL));
-    m.set_fx(fx);
-    m.set(on, gain);
+        .map(|v| LiveFx::new(v.chain(), mic_rate, LIVE_TYPICAL))
 }

@@ -759,6 +759,14 @@ class TextsDe extends Texts {
   String get newSinger => 'Neuer Benutzer';
 
   @override
+  String get newUserAccount =>
+      'Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar online. Lá aparece só o nome de usuário, nunca o email.';
+
+  @override
+  String get newUserMany =>
+      'Diferente da maioria dos programas, aqui várias pessoas podem ficar conectadas ao mesmo tempo, cada uma na sua conta. Cada uma entra uma vez; depois é só escolher o seu cartão antes de cantar, sem sair da conta de ninguém.';
+
+  @override
   String get name => 'Name';
 
   @override
@@ -1509,6 +1517,20 @@ class TextsDe extends Texts {
 
   @override
   String get liveMonitorVolume => 'Lautstärke des Mithörens';
+
+  @override
+  String get listenMic => 'Ouvir o microfone no fone';
+
+  @override
+  String get listenMicHint =>
+      'Voz limpa, sem efeitos, só enquanto esta tela estiver aberta. Use fone de ouvido: na caixa de som a voz volta para o microfone e apita';
+
+  @override
+  String get listenWithFx => 'Ouvir minha voz com os efeitos';
+
+  @override
+  String get listenWithFxHint =>
+      'Cante e ajuste os efeitos abaixo ouvindo o resultado, só enquanto esta tela estiver aberta. Use fone de ouvido. O volume da voz gravada não muda o que você ouve aqui';
 
   @override
   String get uvrReminderTitle =>

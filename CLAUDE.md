@@ -266,3 +266,11 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   oitavas 3 e 4 deram 9397 e 9587.
 - Textos novos só em pt e en durante os testes; os 10 idiomas antes de juntar na main (combinado com o dono). Nomes
   das notas por idioma em `scaleNoteNames` (12, separados por vírgula): entram no título e no nome da pasta.
+
+## Ouvir o microfone e conta obrigatória (0.15.0, pedido do dono 2026-12-22)
+- `MicTest.listen(on, effects)`: o `MicTest` das Configurações liga o mesmo retorno do canto (`MonitorControl`, volume
+  `monitor.gain_db`); com `effects`, os de Voz e efeitos (`stage::live_fx`, só se `fx.on`). Ligado só enquanto a
+  categoria (Microfone e detecção, voz limpa; Voz e efeitos, com efeitos) está aberta; nada salvo. A calibração cala o
+  retorno enquanto mede. Áudio não tem mais o medidor.
+- Novo usuário = entrar ou criar conta (`_NewUser` em `singers.dart`). Usuário só com nome apenas sem Supabase
+  configurado (`Online.available` falso); os antigos continuam.

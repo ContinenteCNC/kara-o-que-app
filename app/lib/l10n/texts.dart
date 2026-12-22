@@ -1397,7 +1397,7 @@ abstract class Texts {
   /// No description provided for @whoSingsHint.
   ///
   /// In pt, this message translates to:
-  /// **'Escolha um usuário. Notas e gravações ficam guardadas por usuário. Com uma conta, as notas dele também podem ir ao placar online.'**
+  /// **'Escolha quem vai cantar. Cada pessoa usa a própria conta, e várias contas podem ficar conectadas ao mesmo tempo neste computador.'**
   String get whoSingsHint;
 
   /// No description provided for @toSing.
@@ -1429,6 +1429,18 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Novo usuário'**
   String get newSinger;
+
+  /// No description provided for @newUserAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar online. Lá aparece só o nome de usuário, nunca o email.'**
+  String get newUserAccount;
+
+  /// No description provided for @newUserMany.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diferente da maioria dos programas, aqui várias pessoas podem ficar conectadas ao mesmo tempo, cada uma na sua conta. Cada uma entra uma vez; depois é só escolher o seu cartão antes de cantar, sem sair da conta de ninguém.'**
+  String get newUserMany;
 
   /// No description provided for @name.
   ///
@@ -2738,6 +2750,30 @@ abstract class Texts {
   /// **'Volume do retorno'**
   String get liveMonitorVolume;
 
+  /// No description provided for @listenMic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir o microfone no fone'**
+  String get listenMic;
+
+  /// No description provided for @listenMicHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz limpa, sem efeitos, só enquanto esta tela estiver aberta. Use fone de ouvido: na caixa de som a voz volta para o microfone e apita'**
+  String get listenMicHint;
+
+  /// No description provided for @listenWithFx.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir minha voz com os efeitos'**
+  String get listenWithFx;
+
+  /// No description provided for @listenWithFxHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cante e ajuste os efeitos abaixo ouvindo o resultado, só enquanto esta tela estiver aberta. Use fone de ouvido. O volume da voz gravada não muda o que você ouve aqui'**
+  String get listenWithFxHint;
+
   /// No description provided for @uvrReminderTitle.
   ///
   /// In pt, this message translates to:
@@ -2895,7 +2931,7 @@ abstract class Texts {
   /// No description provided for @onlineIntro.
   ///
   /// In pt, this message translates to:
-  /// **'Opcional. Cada usuário pode entrar na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email.'**
+  /// **'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email.'**
   String get onlineIntro;
 
   /// No description provided for @onlineSignIn.

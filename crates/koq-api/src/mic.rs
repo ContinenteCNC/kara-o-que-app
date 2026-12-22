@@ -1,11 +1,12 @@
-//! Microfone aberto sem música: nível e calibração.
+//! Microfone aberto sem música: nível, calibração e ouvir a própria voz no fone.
 
 use crate::api::settings::Calibration;
 use crate::api::{AppError, Problem};
 use crate::data::lock;
-use crate::stage::{audio_options, open_audio};
+use crate::stage::{audio_options, live_fx, monitor_gain, open_audio};
 use koq_audio::engine::Engine;
 use koq_audio::latency::{MeasureError, measure};
+use koq_audio::monitor::MonitorControl;
 use koq_audio::worker::MicWorker;
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
@@ -21,6 +22,11 @@ type Reply = Sender<Result<Calibration, AppError>>;
 
 pub struct Mic {
     level: Arc<AtomicU64>,
+    /// Retorno pelo fone e a taxa do microfone (para os efeitos).
+    monitor: MonitorControl,
+    mic_rate: u32,
+    /// O que [`Mic::listen`] pediu por último: ligado e com efeitos.
+    listening: Mutex<(bool, bool)>,
     orders: Mutex<Option<Sender<Reply>>>,
     thread: Mutex<Option<JoinHandle<()>>>,
 }
@@ -37,7 +43,8 @@ impl Mic {
                 Ok((e, w, _)) => (e, w),
                 Err(e) => return drop(ready.send(Err(e))),
             };
-            if ready.send(Ok(())).is_err() {
+            let monitor = engine.control.monitor.clone();
+            if ready.send(Ok((monitor, engine.in_rate))).is_err() {
                 return;
             }
             let mut now = -120.0;
@@ -57,9 +64,12 @@ impl Mic {
             }
         });
         let stopped = |_| Err(Problem::AudioDevice.with("a thread do áudio parou"));
-        opened.recv().unwrap_or_else(stopped)?;
+        let (monitor, mic_rate) = opened.recv().unwrap_or_else(stopped)?;
         Ok(Self {
             level,
+            monitor,
+            mic_rate,
+            listening: Mutex::new((false, false)),
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
         })
@@ -69,16 +79,34 @@ impl Mic {
         f64::from_bits(self.level.load(Relaxed))
     }
 
+    /// Liga ou desliga a voz no fone, no volume do retorno salvo; `effects` usa os de Voz e efeitos
+    /// (se estão ligados). Chamar de novo depois de mudar os efeitos ou o volume.
+    pub fn listen(&self, on: bool, effects: bool) {
+        *lock(&self.listening) = (on, effects);
+        self.monitor.set_fx(if on && effects {
+            live_fx(self.mic_rate)
+        } else {
+            None
+        });
+        self.monitor.set(on, monitor_gain());
+    }
+
     pub fn calibrate(&self) -> Result<Calibration, AppError> {
+        // Os bipes voltariam pelo retorno e confundiriam a medida.
+        let (on, effects) = *lock(&self.listening);
+        self.monitor.set(false, 0.0);
         let (reply, answer) = channel();
         if let Some(tx) = &*lock(&self.orders) {
             let _ = tx.send(reply);
         }
         let stopped = |_| Err(Problem::AudioDevice.with("o microfone já foi fechado"));
-        answer.recv().unwrap_or_else(stopped)
+        let result = answer.recv().unwrap_or_else(stopped);
+        self.listen(on, effects);
+        result
     }
 
     pub fn close(&self) {
+        self.monitor.set(false, 0.0);
         lock(&self.orders).take();
         if let Some(t) = lock(&self.thread).take() {
             let _ = t.join();

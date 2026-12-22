@@ -1,5 +1,19 @@
 # Histórico
 
+## 0.15.0 (2026-12-22)
+
+Ouvir o microfone nas configurações e usuário sempre com conta (pedido do dono).
+
+- Configurações > Microfone e detecção: "Ouvir o microfone no fone" (voz limpa) e o volume do retorno. Voz e efeitos
+  ganhou o medidor do microfone e "Ouvir minha voz com os efeitos", para ajustar os efeitos cantando; cada mudança
+  troca os efeitos na hora. Os dois desligam ao trocar de categoria ou sair e não ficam salvos. A calibração cala o
+  retorno enquanto mede. `MicTest.listen` usa o mesmo retorno (`MonitorControl`) do canto, no volume salvo.
+- Configurações > Áudio: sem o medidor do microfone (ficou em Microfone e detecção e em Voz e efeitos).
+- Novo usuário (cartão "+" ou N) = "Criar conta" ou "Entrar com uma conta", com a explicação de que várias contas
+  ficam conectadas juntas neste PC. Usuário só com nome existe apenas em compilação sem placar online; os que já
+  existem continuam.
+- Textos novos só em pt e en por enquanto.
+
 ## 0.14.0 (2026-12-21)
 
 Buscar e baixar músicas do USDB dentro do programa (decisão do dono, por conta e risco dele, enquanto espera a
