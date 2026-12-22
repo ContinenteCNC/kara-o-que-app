@@ -36,6 +36,13 @@ certificados raiz de `webpki-root-certs` são CDLA-Permissive-2.0. A lista compl
 Flutter (BSD-3-Clause) e os pacotes Dart, entre eles `supabase` (MIT). Os avisos de licença de todos eles vão dentro do
 programa, em `data/flutter_assets/NOTICES.Z`, como o Flutter gera.
 
+## Bandeiras e nomes de países (placar online)
+
+Bandeiras do pacote Dart `country_flags` (MIT), desenhadas pelo projeto flag-icons (MIT,
+https://github.com/lipis/flag-icons), mostradas por `jovial_svg` (BSD-3-Clause); os avisos vão no `NOTICES.Z` do
+Flutter. Nomes dos países em `app/lib/countries.dart`, tirados do Unicode CLDR (licença Unicode-3.0,
+https://www.unicode.org/license.txt) por `scripts/countries.py`.
+
 ## Baixados pelo programa, não incluídos
 
 - Ultimate Vocal Remover (MIT), https://github.com/Anjok07/ultimatevocalremovergui, instalado à parte.

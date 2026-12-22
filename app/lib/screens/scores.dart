@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../country.dart';
 import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/library.dart';
@@ -428,10 +429,14 @@ class PlaceRow extends StatelessWidget {
     this.detail = '',
     required this.value,
     this.highlight = false,
+    this.country,
   });
 
   final int place;
   final String name;
+
+  /// Bandeira ao lado do nome (placar online).
+  final String? country;
   final String detail;
   final int value;
   final bool highlight;
@@ -461,10 +466,18 @@ class PlaceRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                name,
-                overflow: TextOverflow.ellipsis,
-                style: inter(14, weight: FontWeight.w600),
+              Row(
+                spacing: 6,
+                children: [
+                  if (country != null) Flag(country),
+                  Flexible(
+                    child: Text(
+                      name,
+                      overflow: TextOverflow.ellipsis,
+                      style: inter(14, weight: FontWeight.w600),
+                    ),
+                  ),
+                ],
               ),
               if (detail.isNotEmpty)
                 Text(detail, style: inter(12, color: Palco.secondary)),

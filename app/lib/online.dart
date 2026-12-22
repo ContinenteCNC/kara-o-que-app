@@ -53,20 +53,32 @@ class OnlineError implements Exception {
 }
 
 class OnlineAccount {
-  const OnlineAccount(this.id, this.username, this.email);
+  const OnlineAccount(this.id, this.username, this.email, [this.country]);
 
   final String id;
   final String username;
   final String email;
+
+  /// País (ISO 3166-1, duas letras), para a bandeira no placar; `null` = não escolheu.
+  final String? country;
 }
 
 class OnlinePlace {
-  const OnlinePlace(this.username, this.points, this.tone, this.sungAt);
+  const OnlinePlace(
+    this.username,
+    this.points,
+    this.tone,
+    this.sungAt, [
+    this.country,
+  ]);
 
   final String username;
   final int points;
   final int tone;
   final DateTime sungAt;
+
+  /// País da conta (bandeira); `null` = sem país, ou servidor ainda sem a coluna.
+  final String? country;
 }
 
 /// Uma música no placar online, na lista "Geral".
@@ -77,18 +89,24 @@ class OnlineSong {
     this.title,
     this.singers,
     this.leader,
-    this.points,
-  );
+    this.points, [
+    this.leaderCountry,
+  ]);
 
   final String hash;
   final String artist;
   final String title;
   final int singers;
 
-  /// 1º lugar: nome e nota.
+  /// 1º lugar: nome, nota e país.
   final String leader;
   final int points;
+  final String? leaderCountry;
 }
+
+/// Código de país válido do servidor, ou `null`.
+String? _country(Object? code) =>
+    code is String && RegExp(r'^[A-Z]{2}$').hasMatch(code) ? code : null;
 
 /// A posição de alguém numa música do placar online.
 class OnlineRank {
@@ -257,16 +275,22 @@ class Online {
   Future<OnlineAccount?> _loadProfile(_Login login) async {
     final user = login.db.auth.currentUser;
     if (user == null) return null;
+    // Todas as colunas: um servidor ainda sem `country` responde do mesmo jeito.
     final row = await login.db
         .from('profiles')
-        .select('username')
+        .select()
         .eq('id', user.id)
         .maybeSingle();
     final name =
         row?['username'] as String? ??
         user.userMetadata?['username'] as String? ??
         '';
-    final a = OnlineAccount(user.id, name, user.email ?? '');
+    final a = OnlineAccount(
+      user.id,
+      name,
+      user.email ?? '',
+      _country(row?['country']),
+    );
     login.account = a;
     _logins[a.id] = login;
     final token = login.db.auth.currentSession?.refreshToken;
@@ -296,6 +320,7 @@ class Online {
     String password,
     String username, {
     String language = 'pt',
+    String? country,
   }) => _guard(() async {
     if (!usernamePattern.hasMatch(username)) {
       throw const OnlineError(OnlineProblem.usernameInvalid);
@@ -309,7 +334,7 @@ class Online {
       password: password,
       emailRedirectTo: confirmedPage,
       // `lang` escolhe o idioma do email de confirmação (supabase/email/confirm-signup.html).
-      data: {'username': username, 'lang': language},
+      data: {'username': username, 'lang': language, 'country': ?country},
     );
     if (r.session == null) {
       await login.watch?.cancel();
@@ -318,6 +343,18 @@ class Online {
     final a = await _loadProfile(login);
     _publish();
     return a;
+  });
+
+  /// Troca o país da conta [account] (com login); `null` tira a bandeira.
+  Future<void> setCountry(String account, String? country) => _guard(() async {
+    final login = _logins[account];
+    final a = login?.account;
+    if (login == null || a == null) {
+      throw const OnlineError(OnlineProblem.other);
+    }
+    await login.db.rpc('set_country', params: {'code': country});
+    login.account = OnlineAccount(a.id, a.username, a.email, country);
+    _publish();
   });
 
   /// Entra numa conta (outra pessoa pode já estar em outra conta neste PC).
@@ -426,6 +463,7 @@ class Online {
           (r['points'] as num).toInt(),
           (r['tone'] as num).toInt(),
           DateTime.parse(r['sung_at'] as String).toLocal(),
+          _country(r['country']),
         ),
     ];
   });
@@ -443,6 +481,7 @@ class Online {
           (r['singers'] as num).toInt(),
           r['leader'] as String,
           (r['points'] as num).toInt(),
+          _country(r['leader_country']),
         ),
     ];
   });
@@ -465,6 +504,7 @@ class Online {
                 (r['points'] as num).toInt(),
                 (r['tone'] as num).toInt(),
                 DateTime.parse(r['sung_at'] as String).toLocal(),
+                _country(r['country']),
               ),
             ),
         ];

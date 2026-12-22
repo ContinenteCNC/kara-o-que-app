@@ -155,6 +155,8 @@ struct Opened {
     hash: String,
     files: Files,
     singer: Option<i64>,
+    /// O cantor é o convidado: só no histórico, nunca em placar.
+    guest: bool,
     /// Troca com o andamento.
     timed: Mutex<Arc<Timed>>,
     original: Original,
@@ -475,6 +477,7 @@ impl Running {
             show_original: o.show_original,
             show_needle: o.show_needle,
             exercise: koq_core::scale::is_exercise(&o.song),
+            guest: o.guest,
             green_hits: Toggle::GreenHits.read(&d.config),
             curve_gap: curve_gap(&d.config),
             monitor,
@@ -587,6 +590,7 @@ impl Running {
             && v.seeks == 0
             && original
             && !exercise
+            && !o.guest
             && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
@@ -638,6 +642,7 @@ impl Running {
             speed,
             changed: !original,
             exercise,
+            guest: o.guest,
             recorded: v.recording,
             previous_best,
             places: places.collect(),
@@ -741,6 +746,7 @@ fn start(
             Toggle::ShowNeedle.read(c),
         )
     };
+    let guest = singer.is_some() && data()?.db.guest_id()? == singer;
     let (mut engine, worker, fallback) = open_audio(chosen)?;
     let rate = engine.out_rate;
     let (music, vocal) = files.playable().ok_or(Problem::MusicMissing)?;
@@ -816,6 +822,7 @@ fn start(
         song,
         files,
         singer,
+        guest,
     });
     let playing = Playing {
         instrumental,
@@ -1222,7 +1229,8 @@ impl Thread {
             calc: CALC,
             completed,
             // Escala de treino: só no histórico, nunca no placar.
-            ranked: ranked && !koq_core::scale::is_exercise(&o.song),
+            // Convidado também (pedido do dono, 0.16).
+            ranked: ranked && !koq_core::scale::is_exercise(&o.song) && !o.guest,
             seeks: i64::from(jumps),
             transpose: i64::from(tone),
             speed: (speed != tone::NORMAL).then_some(i64::from(speed)),

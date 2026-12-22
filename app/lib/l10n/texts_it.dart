@@ -767,6 +767,41 @@ class TextsIt extends Texts {
       'Diferente da maioria dos programas, aqui várias pessoas podem ficar conectadas ao mesmo tempo, cada uma na sua conta. Cada uma entra uma vez; depois é só escolher o seu cartão antes de cantar, sem sair da conta de ninguém.';
 
   @override
+  String get guest => 'Convidado';
+
+  @override
+  String get guestHint => 'Sem conta · só no histórico';
+
+  @override
+  String get guestOffBoard =>
+      'Convidado: a nota fica só no histórico, fora de qualquer placar';
+
+  @override
+  String get country => 'País';
+
+  @override
+  String get countryHint =>
+      'A bandeira aparece ao lado do seu nome no placar online';
+
+  @override
+  String get countrySearch => 'Procurar país';
+
+  @override
+  String get countryNone => 'Sem país';
+
+  @override
+  String countryOf(String name) {
+    return 'País de $name';
+  }
+
+  @override
+  String get support => 'Apoiar o projeto';
+
+  @override
+  String get supportHint =>
+      'O Kara-o-que? é gratuito. Se quiser ajudar, abre a página do Ko-fi no navegador';
+
+  @override
   String get name => 'Nome';
 
   @override

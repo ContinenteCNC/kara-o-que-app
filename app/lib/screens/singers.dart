@@ -50,6 +50,8 @@ class _SingersScreenState extends State<SingersScreen> {
 
   Future<void> _load({int? select}) async {
     try {
+      // O convidado sempre existe, com o nome no idioma das telas.
+      await guestSinger(name: tr.guest);
       final data = await singers();
       if (!mounted) return;
       setState(() {
@@ -113,6 +115,7 @@ class _SingersScreenState extends State<SingersScreen> {
 
   /// Menu de um usuário: clique direito, ou a tecla Menu sobre o escolhido.
   Future<void> _menu(Singer s, [Offset? at]) async {
+    if (s.guest) return;
     final box = context.findRenderObject() as RenderBox?;
     final where = at ?? box?.localToGlobal(box.size.center(Offset.zero));
     if (where == null) return;
@@ -211,7 +214,11 @@ class _SingersScreenState extends State<SingersScreen> {
                   mainAxisExtent: 178,
                 ),
                 children: [
-                  for (final s in data.all) _card(s),
+                  // Primeiro as contas; o convidado logo antes do "novo".
+                  for (final s in data.all)
+                    if (!s.guest) _card(s),
+                  for (final s in data.all)
+                    if (s.guest) _card(s),
                   _newCard(autofocus: data.all.isEmpty),
                 ],
               ),
@@ -219,13 +226,6 @@ class _SingersScreenState extends State<SingersScreen> {
             Row(
               spacing: 12,
               children: [
-                if (Online.instance.available) ...[
-                  StageButton(tr.signInWithAccount, onPressed: _account),
-                  StageButton(
-                    tr.onlineSignUp,
-                    onPressed: () => _account(create: true),
-                  ),
-                ],
                 const Spacer(),
                 StageButton(
                   song == null ? tr.chooseSong : tr.goOn,
@@ -241,6 +241,7 @@ class _SingersScreenState extends State<SingersScreen> {
   }
 
   Widget _card(Singer s) {
+    if (s.guest) return _guestCard(s);
     final sessions = tr.sessions(s.sessions);
     final best = s.best;
     final signedIn = accountOf(s) != null;
@@ -290,6 +291,35 @@ class _SingersScreenState extends State<SingersScreen> {
       ),
     );
   }
+
+  /// O convidado: canta sem conta, só no histórico. Sem menu (não tem conta nem troca de nome).
+  Widget _guestCard(Singer s) => _Tile(
+    key: ValueKey(s.id),
+    selected: s.id == _selected,
+    onSelect: () => setState(() => _selected = s.id),
+    onOpen: () => widget.onPick(s),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: 10,
+      children: [
+        CircleAvatar(
+          radius: 36,
+          backgroundColor: Palco.veil(.08),
+          child: const Icon(
+            Icons.person_outline_rounded,
+            size: 34,
+            color: Palco.secondary,
+          ),
+        ),
+        Text(
+          s.name,
+          style: sora(17, FontWeight.w700, color: Palco.text),
+          overflow: TextOverflow.ellipsis,
+        ),
+        Text(tr.guestHint, style: inter(12, color: Palco.secondary)),
+      ],
+    ),
+  );
 
   Widget _newCard({required bool autofocus}) => _Tile(
     selected: false,

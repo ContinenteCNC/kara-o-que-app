@@ -234,6 +234,7 @@ impl Session {
             show_original,
             show_needle: false,
             exercise: koq_core::scale::is_exercise(&self.song),
+            guest: false,
             green_hits,
             curve_gap,
             monitor: false,

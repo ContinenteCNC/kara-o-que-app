@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../country.dart';
 import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/library.dart';
@@ -58,7 +59,9 @@ Future<int?> linkTo(
     return holder;
   }
   final same = users
-      .where((u) => u.name.toLowerCase() == a.username.toLowerCase())
+      .where(
+        (u) => !u.guest && u.name.toLowerCase() == a.username.toLowerCase(),
+      )
       .firstOrNull;
   final target = to ?? same;
   if (target != null && context.mounted) {
@@ -110,7 +113,7 @@ List<Widget> onlineRows(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Text(tr.onlineIntro, style: inter(14, color: Palco.secondary)),
     ),
-    for (final u in linked)
+    for (final u in linked) ...[
       ActionRow(
         u.online!,
         hint: [
@@ -125,6 +128,23 @@ List<Widget> onlineRows(
                 changed();
               },
       ),
+      if (accountOf(u) case final a?)
+        ActionRow(
+          tr.countryOf(a.username),
+          hint: a.country == null ? tr.countryNone : countryName(a.country!),
+          action: tr.change,
+          onPressed: () async {
+            final picked = await pickCountry(context, a.country);
+            if (picked == null || picked.code == a.country) return;
+            try {
+              await online.setCountry(a.id, picked.code);
+            } catch (e) {
+              if (context.mounted) tell(context, onlineProblemText(e));
+            }
+            changed();
+          },
+        ),
+    ],
     SwitchRow(
       tr.onlineAutoSend,
       hint: tr.onlineAutoSendHint,
@@ -294,6 +314,7 @@ class _SignUpState extends State<_SignUp> {
   final _username = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
+  String? _country = systemCountry();
   String? _error;
   bool _busy = false;
 
@@ -325,6 +346,7 @@ class _SignUpState extends State<_SignUp> {
         _password.text,
         _username.text,
         language: tr.localeName,
+        country: _country,
       );
       if (!mounted) return;
       if (a == null) tell(context, tr.onlineCheckEmail);
@@ -337,6 +359,34 @@ class _SignUpState extends State<_SignUp> {
         });
       }
     }
+  }
+
+  /// País da bandeira no placar: começa no do sistema; clique ou Enter troca.
+  Widget _countryField() {
+    final c = _country;
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () async {
+        final picked = await pickCountry(context, c);
+        if (picked != null && mounted) setState(() => _country = picked.code);
+      },
+      child: InputDecorator(
+        decoration: fieldDecoration(tr.country, hint: tr.countryHint),
+        child: Row(
+          spacing: 10,
+          children: [
+            Flag(c, height: 15),
+            Expanded(
+              child: Text(
+                c == null ? tr.countryNone : countryName(c),
+                style: inter(14),
+              ),
+            ),
+            const Icon(Icons.arrow_drop_down_rounded, color: Palco.secondary),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -358,6 +408,7 @@ class _SignUpState extends State<_SignUp> {
               hint: tr.onlineUsernameRule,
             ),
           ),
+          _countryField(),
           TextField(
             controller: _email,
             keyboardType: TextInputType.emailAddress,

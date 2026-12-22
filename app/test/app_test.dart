@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:country_flags/country_flags.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
@@ -30,8 +31,8 @@ import 'package:material_ui/material_ui.dart';
 class _Rust extends Fake implements RustLibApi {
   final stage = _Stage();
   List<Singer> all = [
-    const Singer(id: 1, name: 'Ana', sessions: 12, best: 8940),
-    const Singer(id: 2, name: 'Tio Zé', sessions: 0),
+    const Singer(id: 1, name: 'Ana', sessions: 12, best: 8940, guest: false),
+    const Singer(id: 2, name: 'Tio Zé', sessions: 0, guest: false),
   ];
   int opened = 0;
 
@@ -427,9 +428,20 @@ class _Rust extends Fake implements RustLibApi {
   Future<Singers> crateApiLibrarySingers() async =>
       Singers(all: all, last: all.firstOrNull?.id);
 
+  /// O convidado: como no Rust, criado na primeira vez e com o nome do idioma.
+  @override
+  Future<int> crateApiLibraryGuestSinger({required String name}) async {
+    all = [
+      for (final s in all)
+        if (!s.guest) s,
+      Singer(id: 9, name: name, sessions: 0, guest: true),
+    ];
+    return 9;
+  }
+
   @override
   Future<int> crateApiLibraryAddSinger({required String name}) async {
-    all = [...all, Singer(id: 3, name: name, sessions: 0)];
+    all = [...all, Singer(id: 3, name: name, sessions: 0, guest: false)];
     return 3;
   }
 
@@ -696,6 +708,7 @@ class _Stage extends Fake implements Stage {
 
   @override
   Future<SongView> view() async => SongView(
+    guest: false,
     artist: 'Banda Aurora',
     title: 'Luz de Neon',
     seconds: 20,
@@ -796,6 +809,7 @@ class _Stage extends Fake implements Stage {
 
   @override
   Future<Outcome> outcome() async => Outcome(
+    guest: false,
     points: 9215,
     precision: .92,
     coverage: 1,
@@ -1535,6 +1549,7 @@ void main() {
         best: 9120,
         online: 'lia_canta',
         account: 'u-1',
+        guest: false,
       ),
     ];
     Online.instance.accounts.value = const [
@@ -1760,6 +1775,9 @@ void main() {
     expect(find.text('2 pessoas'), findsOneWidget);
     expect(find.text('Luz de Neon'), findsWidgets);
     expect(find.text('ze_voz'), findsOneWidget);
+    // A bandeira do país ao lado do nome; quem não escolheu país fica sem.
+    expect(find.byType(CountryFlag), findsWidgets);
+    expect(find.byTooltip('Brasil'), findsWidgets);
     // A conta deste PC fora do top aparece no fim, com a posição.
     expect(find.text('ana_canta'), findsOneWidget);
     expect(find.text('31'), findsOneWidget);
@@ -1804,8 +1822,12 @@ void main() {
     expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
     expect(find.text('Sair'), findsNothing);
     await go(tester, LogicalKeyboardKey.digit1);
-    expect(find.text('Entrar com uma conta'), findsOneWidget);
-    expect(find.text('Criar conta'), findsOneWidget);
+    // Entrar e criar conta ficam no cartão "Novo usuário" (e nas teclas E e C), sem botões no rodapé.
+    expect(find.text('Entrar com uma conta'), findsNothing);
+    expect(find.text('Criar conta'), findsNothing);
+    // O convidado está sempre lá, sem conta e fora do placar.
+    expect(find.text('Convidado'), findsOneWidget);
+    expect(find.text('Sem conta · só no histórico'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyE);
     expect(find.text('Senha'), findsOneWidget);
     bool hidden() => tester
@@ -1830,6 +1852,7 @@ void main() {
         sessions: 1,
         online: 'bia',
         account: 'u-1',
+        guest: false,
       ),
     ];
     Online.instance.accounts.value = const [
@@ -1978,6 +2001,32 @@ void main() {
     expect(rust.asked, ['tela cheia true', 'fullScreen true']);
   });
 
+  testWidgets('Ko-fi discreto em Aparência e idioma', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    for (var i = 0; i < 6; i++) {
+      await key(tester, LogicalKeyboardKey.arrowDown);
+    }
+    expect(find.text('Apoiar o projeto'), findsOneWidget);
+    await tester.tap(find.text('Ko-fi'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'site ${Site.koFi}');
+  });
+
+  testWidgets('cadastro escolhe o país da bandeira', (tester) async {
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.keyC);
+    expect(find.text('País'), findsOneWidget);
+    await tester.tap(find.text('País'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'portu');
+    await tester.pump();
+    await tester.tap(find.text('Portugal'));
+    await tester.pumpAndSettle();
+    expect(find.text('Portugal'), findsOneWidget);
+    expect(find.byTooltip('Portugal'), findsOneWidget);
+  });
+
   testWidgets('novo usuário só com conta, explicando várias contas', (
     tester,
   ) async {
@@ -2014,9 +2063,9 @@ void main() {
     await key(tester, LogicalKeyboardKey.escape);
     await key(tester, LogicalKeyboardKey.arrowUp);
     expect(_listens.last, 'false false');
-    // Em Áudio não há mais o medidor.
+    // Em Áudio o medidor voltou (0.16).
     await key(tester, LogicalKeyboardKey.arrowUp);
-    expect(find.text('Ouvindo a sua voz'), findsNothing);
+    expect(find.text('Ouvindo a sua voz'), findsOneWidget);
   });
 
   test('números e nomes', () {
@@ -2120,13 +2169,13 @@ void main() {
 class _Board implements OnlineReader {
   @override
   Future<List<OnlineSong>> board() async => const [
-    OnlineSong('h-a', 'Banda Aurora', 'Luz de Neon', 2, 'ze_voz', 9120),
+    OnlineSong('h-a', 'Banda Aurora', 'Luz de Neon', 2, 'ze_voz', 9120, 'BR'),
     OnlineSong('h-x', 'Outra Banda', 'Fora da Biblioteca', 1, 'lia', 7000),
   ];
 
   @override
   Future<List<OnlinePlace>> top(String songHash) async => [
-    OnlinePlace('ze_voz', 9120, 0, DateTime(2026, 12, 20, 20, 30)),
+    OnlinePlace('ze_voz', 9120, 0, DateTime(2026, 12, 20, 20, 30), 'BR'),
   ];
 
   @override

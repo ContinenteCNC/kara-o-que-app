@@ -1397,7 +1397,7 @@ abstract class Texts {
   /// No description provided for @whoSingsHint.
   ///
   /// In pt, this message translates to:
-  /// **'Escolha quem vai cantar. Cada pessoa usa a própria conta, e várias contas podem ficar conectadas ao mesmo tempo neste computador.'**
+  /// **'Escolha quem vai cantar. Cada pessoa usa a própria conta, e várias contas podem ficar conectadas ao mesmo tempo neste computador. Para cantar sem conta, escolha o Convidado.'**
   String get whoSingsHint;
 
   /// No description provided for @toSing.
@@ -1441,6 +1441,66 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Diferente da maioria dos programas, aqui várias pessoas podem ficar conectadas ao mesmo tempo, cada uma na sua conta. Cada uma entra uma vez; depois é só escolher o seu cartão antes de cantar, sem sair da conta de ninguém.'**
   String get newUserMany;
+
+  /// No description provided for @guest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Convidado'**
+  String get guest;
+
+  /// No description provided for @guestHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conta · só no histórico'**
+  String get guestHint;
+
+  /// No description provided for @guestOffBoard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Convidado: a nota fica só no histórico, fora de qualquer placar'**
+  String get guestOffBoard;
+
+  /// No description provided for @country.
+  ///
+  /// In pt, this message translates to:
+  /// **'País'**
+  String get country;
+
+  /// No description provided for @countryHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A bandeira aparece ao lado do seu nome no placar online'**
+  String get countryHint;
+
+  /// No description provided for @countrySearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurar país'**
+  String get countrySearch;
+
+  /// No description provided for @countryNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem país'**
+  String get countryNone;
+
+  /// No description provided for @countryOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'País de {name}'**
+  String countryOf(String name);
+
+  /// No description provided for @support.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiar o projeto'**
+  String get support;
+
+  /// No description provided for @supportHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Kara-o-que? é gratuito. Se quiser ajudar, abre a página do Ko-fi no navegador'**
+  String get supportHint;
 
   /// No description provided for @name.
   ///

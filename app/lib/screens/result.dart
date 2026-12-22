@@ -34,8 +34,8 @@ class ResultScreen extends StatelessWidget {
 
   bool get _jumped => outcome.jumps > 0;
 
-  /// Outro tom ou andamento, ou escala de treino: só vai para o histórico, então não há o que escolher.
-  bool get _offBoard => outcome.changed || outcome.exercise;
+  /// Outro tom ou andamento, escala de treino ou convidado: só vai para o histórico, então não há o que escolher.
+  bool get _offBoard => outcome.changed || outcome.exercise || outcome.guest;
 
   /// "Salvar no placar" e "Salvar fora do placar".
   bool get _choose => _jumped && !_offBoard;
@@ -97,6 +97,9 @@ class ResultScreen extends StatelessWidget {
     }
     if (outcome.exercise) {
       return (tr.exerciseOffBoard, Palco.secondary, Icons.piano_rounded);
+    }
+    if (outcome.guest) {
+      return (tr.guestOffBoard, Palco.secondary, Icons.person_outline_rounded);
     }
     if (_offBoard) {
       return (tr.changedOffBoard, Palco.secondary, Icons.speed_rounded);

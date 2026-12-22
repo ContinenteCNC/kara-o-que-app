@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../country.dart';
 import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/online.dart' as local;
@@ -192,17 +193,25 @@ class _OnlineBoardState extends State<OnlineBoard> {
                       ),
                     ),
                     SizedBox(
-                      width: 170,
-                      child: Text(
-                        '${points(s.points)} ${s.leader}',
-                        style: inter(
-                          14,
-                          color: Palco.amber,
-                          weight: _isLocal(s.leader)
-                              ? FontWeight.w700
-                              : FontWeight.w400,
-                        ),
-                        overflow: TextOverflow.ellipsis,
+                      width: 190,
+                      child: Row(
+                        spacing: 6,
+                        children: [
+                          Flag(s.leaderCountry),
+                          Expanded(
+                            child: Text(
+                              '${points(s.points)} ${s.leader}',
+                              style: inter(
+                                14,
+                                color: Palco.amber,
+                                weight: _isLocal(s.leader)
+                                    ? FontWeight.w700
+                                    : FontWeight.w400,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -242,5 +251,6 @@ class _OnlineBoardState extends State<OnlineBoard> {
     ].join(' · '),
     value: p.points,
     highlight: _isLocal(p.username),
+    country: p.country,
   );
 }

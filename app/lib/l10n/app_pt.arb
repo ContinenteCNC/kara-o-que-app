@@ -407,7 +407,7 @@
   "saveAndLeave": "Salvar e sair",
   "restart": "Recomeçar",
   "whoSings": "Quem vai cantar?",
-  "whoSingsHint": "Escolha quem vai cantar. Cada pessoa usa a própria conta, e várias contas podem ficar conectadas ao mesmo tempo neste computador.",
+  "whoSingsHint": "Escolha quem vai cantar. Cada pessoa usa a própria conta, e várias contas podem ficar conectadas ao mesmo tempo neste computador. Para cantar sem conta, escolha o Convidado.",
   "toSing": "Para cantar {title}, de {artist}.",
   "@toSing": {
     "placeholders": {
@@ -442,6 +442,23 @@
   "newSinger": "Novo usuário",
   "newUserAccount": "Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar online. Lá aparece só o nome de usuário, nunca o email.",
   "newUserMany": "Diferente da maioria dos programas, aqui várias pessoas podem ficar conectadas ao mesmo tempo, cada uma na sua conta. Cada uma entra uma vez; depois é só escolher o seu cartão antes de cantar, sem sair da conta de ninguém.",
+  "guest": "Convidado",
+  "guestHint": "Sem conta · só no histórico",
+  "guestOffBoard": "Convidado: a nota fica só no histórico, fora de qualquer placar",
+  "country": "País",
+  "countryHint": "A bandeira aparece ao lado do seu nome no placar online",
+  "countrySearch": "Procurar país",
+  "countryNone": "Sem país",
+  "countryOf": "País de {name}",
+  "@countryOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "support": "Apoiar o projeto",
+  "supportHint": "O Kara-o-que? é gratuito. Se quiser ajudar, abre a página do Ko-fi no navegador",
   "name": "Nome",
   "register": "Cadastrar",
   "noRecordings": "Nenhuma gravação ainda",

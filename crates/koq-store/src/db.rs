@@ -243,8 +243,11 @@ pub struct Record {
 /// rápido fica só no histórico. Vale também para as sessões de antes, que continuam no histórico.
 const ORIGINAL: &str = "s.transpose = 0 AND COALESCE(s.speed, 100) = 100";
 /// O que entra no recorde: completa, no ranking, na conta atual e no tom e andamento originais.
+/// O convidado nunca entra (pedido do dono, 0.16): nem nas sessões antigas dele.
 const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL \
-    AND s.transpose = 0 AND COALESCE(s.speed, 100) = 100";
+    AND s.transpose = 0 AND COALESCE(s.speed, 100) = 100 \
+    AND COALESCE(s.user_id, 0) NOT IN \
+        (SELECT CAST(value AS INTEGER) FROM settings WHERE key = 'guest_user')";
 /// A música `?1` (hash, pode ser NULL) que está no arquivo `?2`. Com hash, vale toda sessão com o mesmo
 /// hash, de qualquer pasta, e as antigas deste arquivo ainda sem hash.
 const SONG: &str = "((?1 IS NOT NULL AND s.song_hash = ?1) \
@@ -564,6 +567,74 @@ impl Db {
         Ok(())
     }
 
+    // ---------------------------------------------------------------- convidado
+
+    /// O cantor fixo "Convidado", para cantar sem conta: fica só no histórico, nunca em placar nenhum
+    /// (ver [`COUNTS`]). O id fica em `settings` (`guest_user`), sem mudar o formato do banco. Criado
+    /// na primeira vez, com `name`; depois só troca para o nome do idioma atual (se não for de outro).
+    pub fn guest(&self, name: &str) -> Result<User> {
+        let name = clean_name(name);
+        if name.is_empty() {
+            return Err(StoreError::EmptyName);
+        }
+        if let Some(id) = self.guest_id()? {
+            self.sql
+                .execute("UPDATE users SET active = 1 WHERE id = ?1", [id])?;
+            match self.rename_user(id, &name) {
+                Ok(u) => return Ok(u),
+                Err(StoreError::NameTaken) => return self.user(id)?.ok_or(StoreError::NotFound),
+                Err(StoreError::NotFound) => {}
+                Err(e) => return Err(e),
+            }
+        }
+        // Um cantor de verdade já com esse nome continua com ele: o convidado ganha um número.
+        let mut chosen = name.clone();
+        for n in 2.. {
+            match self.find_user(&chosen)? {
+                None => break,
+                Some(u) if !u.active => {
+                    self.give_way(u.id, &chosen)?;
+                    break;
+                }
+                Some(_) => chosen = format!("{name} ({n})"),
+            }
+        }
+        self.sql.execute(
+            "INSERT INTO users (name, created_at) VALUES (?1, ?2)",
+            params![chosen, now()],
+        )?;
+        let id = self.sql.last_insert_rowid();
+        self.sql.execute(
+            "INSERT OR REPLACE INTO settings (key, value) VALUES ('guest_user', ?1)",
+            [id.to_string()],
+        )?;
+        self.user(id)?.ok_or(StoreError::NotFound)
+    }
+
+    /// O id do convidado, se já foi criado.
+    pub fn guest_id(&self) -> Result<Option<i64>> {
+        let v: Option<String> = self
+            .sql
+            .query_row(
+                "SELECT value FROM settings WHERE key = 'guest_user'",
+                [],
+                |r| r.get(0),
+            )
+            .optional()?;
+        Ok(v.and_then(|v| v.parse().ok()))
+    }
+
+    fn user(&self, id: i64) -> Result<Option<User>> {
+        Ok(self
+            .sql
+            .query_row(
+                "SELECT id, name, active FROM users WHERE id = ?1",
+                [id],
+                read_user,
+            )
+            .optional()?)
+    }
+
     pub fn last_user(&self) -> Result<Option<User>> {
         Ok(self
             .sql
@@ -864,6 +935,51 @@ mod tests {
         assert_eq!(db.last_user().unwrap(), None);
         let long = db.add_user(&"á".repeat(40)).unwrap();
         assert_eq!(long.name.chars().count(), MAX_NAME);
+    }
+
+    #[test]
+    fn guest_stays_out_of_every_board() {
+        let db = db();
+        let a = db.add_user("Convidado").unwrap();
+        let g = db.guest("Convidado").unwrap();
+        // Um cantor de verdade com o mesmo nome fica com ele.
+        assert_eq!(
+            (g.name.as_str(), db.guest_id().unwrap()),
+            ("Convidado (2)", Some(g.id))
+        );
+        // Depois só troca para o nome do idioma, e volta se foi tirado da lista.
+        db.deactivate_user(g.id).unwrap();
+        let en = db.guest("Guest").unwrap();
+        assert_eq!((en.id, en.name.as_str(), en.active), (g.id, "Guest", true));
+        let song = SongRef {
+            txt: Path::new("C:/Músicas/Teste.txt"),
+            hash: None,
+        };
+        db.add_session(&session(
+            &en,
+            "C:/Músicas/Teste.txt",
+            "2026-12-01T10:00:00",
+            9900,
+        ))
+        .unwrap();
+        db.add_session(&session(
+            &a,
+            "C:/Músicas/Teste.txt",
+            "2026-12-02T10:00:00",
+            5000,
+        ))
+        .unwrap();
+        let top = db.top(song, 5).unwrap();
+        assert_eq!(top.len(), 1);
+        assert_eq!(top[0].user_name, "Convidado");
+        assert_eq!(db.best(en.id, song).unwrap(), None);
+        assert!(
+            db.leaders()
+                .unwrap()
+                .values()
+                .all(|l| l.user_name != "Guest")
+        );
+        assert_eq!(db.history(Some(en.id), None).unwrap().len(), 1);
     }
 
     #[test]

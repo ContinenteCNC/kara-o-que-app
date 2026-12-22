@@ -406,6 +406,9 @@ class Outcome {
 
   /// Escala de treino: a nota fica só no histórico, fora do placar.
   final bool exercise;
+
+  /// Convidado: a nota fica só no histórico, fora do placar.
+  final bool guest;
   final bool recorded;
   final PlatformInt64? previousBest;
   final List<Place> places;
@@ -427,6 +430,7 @@ class Outcome {
     required this.speed,
     required this.changed,
     required this.exercise,
+    required this.guest,
     required this.recorded,
     this.previousBest,
     required this.places,
@@ -450,6 +454,7 @@ class Outcome {
       speed.hashCode ^
       changed.hashCode ^
       exercise.hashCode ^
+      guest.hashCode ^
       recorded.hashCode ^
       previousBest.hashCode ^
       places.hashCode;
@@ -475,6 +480,7 @@ class Outcome {
           speed == other.speed &&
           changed == other.changed &&
           exercise == other.exercise &&
+          guest == other.guest &&
           recorded == other.recorded &&
           previousBest == other.previousBest &&
           places == other.places;
@@ -573,6 +579,9 @@ class SongView {
   /// Escala de treino: a nota fica só no histórico.
   final bool exercise;
 
+  /// Cantando como convidado: a nota fica só no histórico.
+  final bool guest;
+
   /// Acertos em verde ao abrir (tecla L troca): caixa acertada e curva verdes por cima dela.
   final bool greenHits;
 
@@ -638,6 +647,7 @@ class SongView {
     required this.showOriginal,
     required this.showNeedle,
     required this.exercise,
+    required this.guest,
     required this.greenHits,
     required this.curveGap,
     required this.monitor,
@@ -682,6 +692,7 @@ class SongView {
       showOriginal.hashCode ^
       showNeedle.hashCode ^
       exercise.hashCode ^
+      guest.hashCode ^
       greenHits.hashCode ^
       curveGap.hashCode ^
       monitor.hashCode ^
@@ -728,6 +739,7 @@ class SongView {
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
           exercise == other.exercise &&
+          guest == other.guest &&
           greenHits == other.greenHits &&
           curveGap == other.curveGap &&
           monitor == other.monitor &&

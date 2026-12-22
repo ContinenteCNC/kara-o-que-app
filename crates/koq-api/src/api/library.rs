@@ -15,6 +15,8 @@ pub struct Singer {
     pub online: Option<String>,
     /// Id da conta no servidor.
     pub account: Option<String>,
+    /// O convidado fixo: canta sem conta e fica fora de todo placar.
+    pub guest: bool,
 }
 
 pub struct Singers {
@@ -34,6 +36,7 @@ pub fn singers() -> Result<Singers, AppError> {
         }
     }
     let mut accounts = d.db.accounts()?;
+    let guest = d.db.guest_id()?;
     let all = d.db.users()?.into_iter().map(|u| {
         let (sessions, best) = stats.get(&u.id).copied().unwrap_or_default();
         Singer {
@@ -43,6 +46,7 @@ pub fn singers() -> Result<Singers, AppError> {
             best,
             account: accounts.get(&u.id).map(|a| a.id.clone()),
             online: accounts.remove(&u.id).map(|a| a.username),
+            guest: guest == Some(u.id),
         }
     });
     Ok(Singers {
@@ -54,6 +58,11 @@ pub fn singers() -> Result<Singers, AppError> {
 /// Cadastra um cantor; com um nome que já existe, devolve o mesmo.
 pub fn add_singer(name: String) -> Result<i64, AppError> {
     Ok(data()?.db.add_user(&name)?.id)
+}
+
+/// O convidado, criado na primeira vez; `name` é o nome no idioma das telas (troca com ele).
+pub fn guest_singer(name: String) -> Result<i64, AppError> {
+    Ok(data()?.db.guest(&name)?.id)
 }
 
 /// Troca o nome de um usuário. Nome de outro usuário: [`super::Problem::NameTaken`].

@@ -558,6 +558,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       s.microphone,
     ),
     _device(Choice.output, tr.output, _devices!.outputs, s.output),
+    _MicLevel(_micLevel, gate: s.gateDb, error: _micError),
     _delay(s),
     _calibration(),
     SwitchRow(
@@ -844,6 +845,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       SettingRow(
         tr.version,
         child: Text(s.version, style: inter(14, color: Palco.secondary)),
+      ),
+      ActionRow(
+        tr.support,
+        hint: tr.supportHint,
+        action: 'Ko-fi',
+        onPressed: () => openSite(which: Site.koFi),
       ),
     ];
   }

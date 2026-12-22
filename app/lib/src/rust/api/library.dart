@@ -14,6 +14,10 @@ Future<Singers> singers() => RustLib.instance.api.crateApiLibrarySingers();
 Future<PlatformInt64> addSinger({required String name}) =>
     RustLib.instance.api.crateApiLibraryAddSinger(name: name);
 
+/// O convidado, criado na primeira vez; `name` é o nome no idioma das telas (troca com ele).
+Future<PlatformInt64> guestSinger({required String name}) =>
+    RustLib.instance.api.crateApiLibraryGuestSinger(name: name);
+
 /// Troca o nome de um usuário. Nome de outro usuário: [`super::Problem::NameTaken`].
 Future<void> renameSinger({required PlatformInt64 id, required String name}) =>
     RustLib.instance.api.crateApiLibraryRenameSinger(id: id, name: name);
@@ -54,6 +58,9 @@ class Singer {
   /// Id da conta no servidor.
   final String? account;
 
+  /// O convidado fixo: canta sem conta e fica fora de todo placar.
+  final bool guest;
+
   const Singer({
     required this.id,
     required this.name,
@@ -61,6 +68,7 @@ class Singer {
     this.best,
     this.online,
     this.account,
+    required this.guest,
   });
 
   @override
@@ -70,7 +78,8 @@ class Singer {
       sessions.hashCode ^
       best.hashCode ^
       online.hashCode ^
-      account.hashCode;
+      account.hashCode ^
+      guest.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -82,7 +91,8 @@ class Singer {
           sessions == other.sessions &&
           best == other.best &&
           online == other.online &&
-          account == other.account;
+          account == other.account &&
+          guest == other.guest;
 }
 
 class Singers {

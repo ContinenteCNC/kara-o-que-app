@@ -271,6 +271,16 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `MicTest.listen(on, effects)`: o `MicTest` das Configurações liga o mesmo retorno do canto (`MonitorControl`, volume
   `monitor.gain_db`); com `effects`, os de Voz e efeitos (`stage::live_fx`, só se `fx.on`). Ligado só enquanto a
   categoria (Microfone e detecção, voz limpa; Voz e efeitos, com efeitos) está aberta; nada salvo. A calibração cala o
-  retorno enquanto mede. Áudio não tem mais o medidor.
+  retorno enquanto mede. O medidor também fica em Áudio (tirado na 0.15.0, de volta na 0.16.0 a pedido do dono).
 - Novo usuário = entrar ou criar conta (`_NewUser` em `singers.dart`). Usuário só com nome apenas sem Supabase
   configurado (`Online.available` falso); os antigos continuam.
+
+## Convidado, bandeiras e Ko-fi (0.16.0, pedido do dono 2026-12-22)
+- Convidado (DECIDIDO pelo dono): um só, fixo, NUNCA em placar nenhum (local nem online), só histórico. Id em
+  `settings.guest_user` (`Db::guest`, `guest_id`), filtro em `COUNTS`; `Opened.guest` tira do placar no resultado e
+  salva `ranked` falso. Nome = `tr.guest`, trocado a cada abertura da tela de usuários (`guest_singer`).
+- País: `profiles.country` (ISO, duas letras, opcional) no Supabase; `top`, `board` (`leader_country`) e `places`
+  devolvem o país; `set_country` troca. O app lê com `select()` (todas as colunas) para funcionar antes do SQL.
+  Bandeira = `Flag` em `app/lib/country.dart` (pacote `country_flags`, imagens; o Windows não tem emoji de bandeira).
+  Nomes em `app/lib/countries.dart`, gerado por `scripts/countries.py` (Babel/CLDR) nos 10 idiomas.
+- Não existe tela "Sobre": o Ko-fi (`Site::KoFi`) fica em Configurações > Aparência e idioma, junto da versão.

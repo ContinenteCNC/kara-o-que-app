@@ -725,7 +725,7 @@ class TextsEn extends Texts {
 
   @override
   String get whoSingsHint =>
-      'Choose who will sing. Each person uses their own account, and several accounts can stay signed in at the same time on this computer.';
+      'Choose who will sing. Each person uses their own account, and several accounts can stay signed in at the same time on this computer. To sing without an account, choose Guest.';
 
   @override
   String toSing(String title, String artist) {
@@ -762,6 +762,41 @@ class TextsEn extends Texts {
   @override
   String get newUserMany =>
       'Unlike most programs, here several people can stay signed in at the same time, each in their own account. Each person signs in once; after that, just pick your card before singing, without signing anyone out.';
+
+  @override
+  String get guest => 'Guest';
+
+  @override
+  String get guestHint => 'No account · history only';
+
+  @override
+  String get guestOffBoard =>
+      'Guest: the score stays in the history only, off every ranking';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get countryHint =>
+      'The flag appears next to your name on the online ranking';
+
+  @override
+  String get countrySearch => 'Search country';
+
+  @override
+  String get countryNone => 'No country';
+
+  @override
+  String countryOf(String name) {
+    return 'Country of $name';
+  }
+
+  @override
+  String get support => 'Support the project';
+
+  @override
+  String get supportHint =>
+      'Kara-o-que? is free. If you want to help, this opens the Ko-fi page in the browser';
 
   @override
   String get name => 'Name';

@@ -214,7 +214,7 @@
   "saveAndLeave": "Save and leave",
   "restart": "Restart",
   "whoSings": "Who is singing?",
-  "whoSingsHint": "Choose who will sing. Each person uses their own account, and several accounts can stay signed in at the same time on this computer.",
+  "whoSingsHint": "Choose who will sing. Each person uses their own account, and several accounts can stay signed in at the same time on this computer. To sing without an account, choose Guest.",
   "toSing": "To sing {title}, by {artist}.",
   "chooseSong": "Choose a song",
   "sessions": "{n, plural, =0{Never sang} =1{1 session} other{{n} sessions}}",
@@ -222,6 +222,23 @@
   "newSinger": "New user",
   "newUserAccount": "Each person sings with their own account: scores are kept with it and can go to the online ranking. Only the username is shown there, never the email.",
   "newUserMany": "Unlike most programs, here several people can stay signed in at the same time, each in their own account. Each person signs in once; after that, just pick your card before singing, without signing anyone out.",
+  "guest": "Guest",
+  "guestHint": "No account · history only",
+  "guestOffBoard": "Guest: the score stays in the history only, off every ranking",
+  "country": "Country",
+  "countryHint": "The flag appears next to your name on the online ranking",
+  "countrySearch": "Search country",
+  "countryNone": "No country",
+  "countryOf": "Country of {name}",
+  "@countryOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "support": "Support the project",
+  "supportHint": "Kara-o-que? is free. If you want to help, this opens the Ko-fi page in the browser",
   "name": "Name",
   "register": "Add",
   "noRecordings": "No recordings yet",

@@ -1,5 +1,23 @@
 # Histórico
 
+## 0.16.0 (2026-12-22)
+
+Convidado, bandeiras no placar online e Ko-fi (pedidos do dono). Textos novos só em pt e en por enquanto.
+
+- Convidado: um cantor fixo para cantar sem conta (também serve no primeiro uso sem internet). Fica só no histórico e
+  nunca entra em placar nenhum, nem local nem online, nem com as sessões antigas dele (`COUNTS`). O id fica em
+  `settings.guest_user`, sem mudar o formato do banco; o nome segue o idioma das telas. Sem menu (não liga conta nem
+  troca de nome). Antes de cantar e no resultado aparece o aviso.
+- Bandeira do país ao lado do nome no placar online (top da música, posição de quem está fora do top e o 1º lugar na
+  lista Geral). O país é escolhido no cadastro (começa no do sistema) e pode ser trocado em Configurações > Placar
+  online. Bandeiras em imagem (`country_flags`), porque o Windows não desenha bandeiras em emoji; nomes dos países do
+  CLDR nos 10 idiomas. Servidor: `supabase/migrations/20261222120000_country.sql` (coluna `profiles.country`,
+  `set_country`, e `top`/`board`/`places` com o país). Sem aplicar o SQL, tudo funciona sem bandeiras.
+- Configurações > Aparência e idioma: "Apoiar o projeto" abre o Ko-fi no navegador.
+- Configurações > Áudio: o medidor do microfone voltou.
+- Quem vai cantar?: sem os botões "Entrar com uma conta" e "Criar conta" no rodapé (o cartão "Novo usuário" e as teclas
+  E e C fazem o mesmo).
+
 ## 0.15.0 (2026-12-22)
 
 Ouvir o microfone nas configurações e usuário sempre com conta (pedido do dono).

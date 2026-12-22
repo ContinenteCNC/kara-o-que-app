@@ -290,4 +290,7 @@ enum Site {
 
   /// O termo de licença do USDB, que leva ao cadastro no próprio site.
   usdbRegister,
+
+  /// Página de apoio ao projeto no Ko-fi.
+  koFi,
 }

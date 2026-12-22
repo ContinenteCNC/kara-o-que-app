@@ -52,6 +52,8 @@ pub struct SongView {
     pub show_needle: bool,
     /// Escala de treino: a nota fica só no histórico.
     pub exercise: bool,
+    /// Cantando como convidado: a nota fica só no histórico.
+    pub guest: bool,
     /// Acertos em verde ao abrir (tecla L troca): caixa acertada e curva verdes por cima dela.
     pub green_hits: bool,
     /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
@@ -191,6 +193,8 @@ pub struct Outcome {
     pub changed: bool,
     /// Escala de treino: a nota fica só no histórico, fora do placar.
     pub exercise: bool,
+    /// Convidado: a nota fica só no histórico, fora do placar.
+    pub guest: bool,
     pub recorded: bool,
     pub previous_best: Option<i64>,
     pub places: Vec<Place>,

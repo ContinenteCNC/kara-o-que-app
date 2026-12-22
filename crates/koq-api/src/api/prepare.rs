@@ -337,13 +337,19 @@ pub enum Site {
     Uvr,
     /// O termo de licença do USDB, que leva ao cadastro no próprio site.
     UsdbRegister,
+    /// Página de apoio ao projeto no Ko-fi.
+    KoFi,
 }
+
+/// Apoiar o projeto (Configurações > Aparência e idioma).
+pub const KO_FI: &str = "https://ko-fi.com/continentecnc";
 
 pub fn open_site(which: Site) {
     koq_platform::open(match which {
         Site::Usdb => koq_prep::USDB,
         Site::Uvr => koq_prep::uvr::PAGE,
         Site::UsdbRegister => koq_usdb::site::LICENSE_URL,
+        Site::KoFi => KO_FI,
     });
 }
 
