@@ -252,6 +252,10 @@ The installer comes from `installer\build.ps1` (needs [Inno Setup 6](https://jrs
 
 Kara-o-que? is the new version of the [Python karaoke](https://github.com/ContinenteCNC/Kara-oque).
 
+## Support
+
+Kara-o-que? is free and open source, and it will stay that way. If it helped you and you'd like to support its development, you can do so on [Ko-fi](https://ko-fi.com/continentecnc). It's optional: nothing in the app depends on it.
+
 ## License
 
 [MIT](LICENSE). No songs come with the project. Third-party credits in [THIRD_PARTY.md](THIRD_PARTY.md).

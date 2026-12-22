@@ -252,6 +252,10 @@ L'installateur sort de `installer\build.ps1` (nécessite [Inno Setup 6](https://
 
 Kara-o-que? est la nouvelle version du [karaoké en Python](https://github.com/ContinenteCNC/Kara-oque).
 
+## Soutenir
+
+Kara-o-que? est gratuit et open source, et le restera. S'il vous a été utile et que vous souhaitez soutenir son développement, vous pouvez le faire sur [Ko-fi](https://ko-fi.com/continentecnc). C'est facultatif : rien dans le programme n'en dépend.
+
 ## Licence
 
 [MIT](LICENSE). Aucune chanson n'accompagne le projet. Composants tiers dans [THIRD_PARTY.md](THIRD_PARTY.md).

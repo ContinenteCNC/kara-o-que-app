@@ -252,6 +252,10 @@ flutter run -d windows
 
 Kara-o-que? — нова версія [караоке на Python](https://github.com/ContinenteCNC/Kara-oque).
 
+## Підтримати
+
+Kara-o-que? безкоштовний і з відкритим кодом, і таким залишиться. Якщо він вам знадобився і ви хочете підтримати розробку, це можна зробити через [Ko-fi](https://ko-fi.com/continentecnc). Це необов'язково: нічого в програмі від цього не залежить.
+
 ## Ліцензія
 
 [MIT](LICENSE). Пісні до проєкту не входять. Сторонні автори вказані в [THIRD_PARTY.md](THIRD_PARTY.md).
