@@ -10,6 +10,7 @@ import '../src/rust/api/settings.dart' show pickAudioFile;
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'uvr_setup.dart';
 
 class BeforeScreen extends StatefulWidget {
   const BeforeScreen({
@@ -279,6 +280,8 @@ class _BeforeScreenState extends State<BeforeScreen> {
         spacing: 12,
         children: [
           StageButton(tr.changeSong, onPressed: widget.onBack),
+          if (needsUvr(widget.open.error))
+            UvrButton(primary: false, onDone: widget.onRetry),
           StageButton(
             tr.tryAgain,
             primary: true,
@@ -438,6 +441,11 @@ class _BeforeScreenState extends State<BeforeScreen> {
                         onEnter: widget.onSing,
                         onChanged: _setSpeed,
                       ),
+                      // Quem baixar escondendo a janela vê o tom liberado sozinho (home.dart).
+                      if (!view.canChangeTone) ...[
+                        const SizedBox(height: 8),
+                        const UvrButton(primary: false),
+                      ],
                       const SizedBox(height: 20),
                       Text(
                         'VOLUMES',

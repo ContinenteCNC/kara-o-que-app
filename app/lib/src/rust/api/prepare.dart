@@ -8,9 +8,9 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `cookies`, `file_name`, `inbox_folder`, `issue_of`, `issue`, `notice_seen`, `place`, `prepare_only`, `preparing`, `problem`, `start`, `status_now`, `step`
+// These functions are ignored because they are not marked as `pub`: `cookies`, `file_name`, `inbox_folder`, `issue_of`, `issue`, `notice_seen`, `place`, `prepare_only`, `preparing`, `problem`, `start`, `status_now`, `step`, `uvr_installed`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Where`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// `english` escolhe o nome da pasta de entrada, se ela ainda não existir.
 Future<Inbox> inbox({required bool english}) =>
@@ -43,6 +43,28 @@ Future<List<SeparationModel>> separationModels() =>
 
 Future<void> chooseModel({required bool vr, required String name}) =>
     RustLib.instance.api.crateApiPrepareChooseModel(vr: vr, name: name);
+
+/// Qual versão do UVR serve para este computador.
+Future<UvrOffer> uvrOffer() => RustLib.instance.api.crateApiPrepareUvrOffer();
+
+/// Começa a baixar o instalador do UVR; com um já andando, não faz nada.
+Future<void> startUvrSetup({
+  required UvrPackage package,
+  required bool english,
+}) => RustLib.instance.api.crateApiPrepareStartUvrSetup(
+  package: package,
+  english: english,
+);
+
+/// `None` = nada foi pedido desde que o programa abriu, ou o pedido foi cancelado.
+UvrSetupStatus? uvrSetupStatus() =>
+    RustLib.instance.api.crateApiPrepareUvrSetupStatus();
+
+/// Abre a janela do instalador do UVR, se já estiver baixado.
+void openUvrSetup() => RustLib.instance.api.crateApiPrepareOpenUvrSetup();
+
+/// Para o download e apaga o que veio.
+void cancelUvrSetup() => RustLib.instance.api.crateApiPrepareCancelUvrSetup();
 
 class Inbox {
   /// A pasta de entrada.
@@ -293,4 +315,78 @@ enum Site {
 
   /// Página de apoio ao projeto no Ko-fi.
   koFi,
+}
+
+class UvrOffer {
+  /// As placas de vídeo deste computador; vazio = não deu para saber.
+  final List<String> cards;
+  final UvrPackage suggested;
+
+  const UvrOffer({required this.cards, required this.suggested});
+
+  @override
+  int get hashCode => cards.hashCode ^ suggested.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UvrOffer &&
+          runtimeType == other.runtimeType &&
+          cards == other.cards &&
+          suggested == other.suggested;
+}
+
+/// As versões do UVR, uma por família de placa de vídeo.
+enum UvrPackage {
+  /// NVIDIA até a RTX 40, ou sem placa compatível (usa o processador).
+  standard,
+  rtx50,
+
+  /// Radeon RX 7000 e RX 9000.
+  amd,
+
+  /// Radeon RX 400 a RX 6000 e Intel Arc.
+  directMl,
+}
+
+enum UvrSetupState {
+  downloading,
+
+  /// Baixado, esperando `open_uvr_setup`.
+  ready,
+
+  /// A janela do instalador do UVR está aberta.
+  installing,
+  done,
+  failed,
+}
+
+class UvrSetupStatus {
+  final UvrSetupState state;
+
+  /// Do download, de 0 a 1.
+  final double done;
+  final double? secondsLeft;
+  final AppError? error;
+
+  const UvrSetupStatus({
+    required this.state,
+    required this.done,
+    this.secondsLeft,
+    this.error,
+  });
+
+  @override
+  int get hashCode =>
+      state.hashCode ^ done.hashCode ^ secondsLeft.hashCode ^ error.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UvrSetupStatus &&
+          runtimeType == other.runtimeType &&
+          state == other.state &&
+          done == other.done &&
+          secondsLeft == other.secondsLeft &&
+          error == other.error;
 }

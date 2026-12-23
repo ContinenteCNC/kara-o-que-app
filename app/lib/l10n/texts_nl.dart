@@ -1697,17 +1697,6 @@ class TextsNl extends Texts {
       'Ultimate Vocal Remover 6 is niet geïnstalleerd';
 
   @override
-  String get uvrReminderText =>
-      'Het is alleen nodig om nummers toe te voegen en de toonsoort te veranderen. Download de versie voor je videokaart.';
-
-  @override
-  String get uvrReminderOpened =>
-      'Ik heb de pagina in de browser geopend. Kies de versie voor je videokaart.';
-
-  @override
-  String get openDownloads => 'Downloadpagina openen';
-
-  @override
   String get dontRemind => 'Niet meer herinneren';
 
   @override
@@ -2751,4 +2740,76 @@ class TextsNl extends Texts {
   @override
   String get withdrawNone =>
       'Je hebt geen sessie van dit nummer op de wereldranglijst';
+
+  @override
+  String get uvrInstall => 'Instalar o UVR';
+
+  @override
+  String get uvrInstallTitle => 'Instalar o Ultimate Vocal Remover 6';
+
+  @override
+  String get uvrInstallWhy =>
+      'É um programa gratuito, à parte do Kara-o-que, que separa a voz da música e muda o tom.';
+
+  @override
+  String uvrCards(String cards) {
+    return 'Placa de vídeo deste computador: $cards. A versão indicada já está marcada.';
+  }
+
+  @override
+  String get uvrNoCard => 'não identificada';
+
+  @override
+  String get uvrPackStandard =>
+      'NVIDIA GTX 900 até RTX 40, ou sem placa compatível (1,7 GB)';
+
+  @override
+  String get uvrPackRtx50 => 'NVIDIA RTX 50 (1,9 GB)';
+
+  @override
+  String get uvrPackAmd => 'AMD Radeon RX 7000 ou RX 9000 (3 GB)';
+
+  @override
+  String get uvrPackDirectMl =>
+      'AMD Radeon RX 400 até RX 6000, ou Intel Arc (0,3 GB)';
+
+  @override
+  String get uvrDoubt =>
+      'Na dúvida, use a primeira: sem placa compatível ela usa o processador, bem mais devagar. Depois de instalado, o UVR ocupa vários GB.';
+
+  @override
+  String get uvrStart => 'Baixar e instalar';
+
+  @override
+  String get uvrStop => 'Parar o download';
+
+  @override
+  String get uvrHide => 'Esconder';
+
+  @override
+  String get uvrDownloadingHint =>
+      'Você pode esconder esta janela e continuar usando o programa. No fim, o instalador do UVR abre sozinho, mas nunca enquanto alguém canta.';
+
+  @override
+  String get uvrReady => 'Baixado. O instalador do UVR já vai abrir.';
+
+  @override
+  String get uvrInstalling => 'Siga a janela do instalador do UVR.';
+
+  @override
+  String get uvrDone => 'O Ultimate Vocal Remover 6 foi instalado.';
+
+  @override
+  String get uvrLine => 'Instalação do UVR';
+
+  @override
+  String get errUvrUnfinished => 'O UVR não foi instalado';
+
+  @override
+  String get errUvrUnfinishedDo =>
+      'O instalador dele fechou antes do fim. O download ficou guardado: tente de novo.';
+
+  @override
+  String get uvrReminderWhat =>
+      'Ele só é preciso para adicionar músicas e mudar o tom. O programa escolhe a versão certa para a sua placa de vídeo, baixa e abre o instalador.';
 }

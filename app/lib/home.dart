@@ -19,6 +19,7 @@ import 'screens/settings.dart';
 import 'screens/share.dart';
 import 'screens/sing.dart';
 import 'screens/singers.dart';
+import 'screens/uvr_setup.dart';
 import 'src/rust/api/library.dart';
 import 'src/rust/api/online.dart'
     show UploadStatus, autoVoice, setAutoVoice, uploadStatus;
@@ -156,6 +157,7 @@ class _HomeState extends State<Home> {
     _watch = Timer.periodic(const Duration(seconds: 1), (_) {
       _checkDevices();
       _checkPreparing();
+      _checkUvr();
       if (_scanning && ++_scanTick % 3 == 0) {
         usdbQueueScan(english: _english, take: true).ignore();
       }
@@ -223,42 +225,42 @@ class _HomeState extends State<Home> {
 
   /// O instalador não conseguiu instalar o UVR: lembra uma vez a cada abertura, até ele aparecer.
   Future<void> _uvrReminder() async {
-    var opened = false;
+    var install = false;
     final forget = await showDialog<bool>(
       context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setState) => AlertDialog(
-          backgroundColor: Palco.surface,
-          title: Text(tr.uvrReminderTitle, style: sora(22, FontWeight.w700)),
-          content: SizedBox(
-            width: 460,
-            child: Text(
-              opened ? tr.uvrReminderOpened : tr.uvrReminderText,
-              style: inter(15, color: Palco.secondary),
-            ),
+      builder: (context) => AlertDialog(
+        backgroundColor: Palco.surface,
+        title: Text(tr.uvrReminderTitle, style: sora(22, FontWeight.w700)),
+        content: SizedBox(
+          width: 460,
+          child: Text(
+            tr.uvrReminderWhat,
+            style: inter(15, color: Palco.secondary),
           ),
-          actions: [
-            StageButton(
-              tr.dontRemind,
-              onPressed: () => Navigator.pop(context, true),
-            ),
-            StageButton(
-              tr.openDownloads,
-              onPressed: () {
-                openSite(which: Site.uvr);
-                setState(() => opened = true);
-              },
-            ),
-            StageButton(
-              tr.continueAction,
-              primary: true,
-              autofocus: true,
-              onPressed: () => Navigator.pop(context, false),
-            ),
-          ],
         ),
+        actions: [
+          StageButton(
+            tr.dontRemind,
+            onPressed: () => Navigator.pop(context, true),
+          ),
+          StageButton(
+            tr.continueAction,
+            onPressed: () => Navigator.pop(context, false),
+          ),
+          StageButton(
+            tr.uvrInstall,
+            primary: true,
+            autofocus: true,
+            icon: Icons.download_rounded,
+            onPressed: () {
+              install = true;
+              Navigator.pop(context, false);
+            },
+          ),
+        ],
       ),
     );
+    if (install && mounted) await installUvr(context);
     if (forget ?? false) {
       try {
         await forgetUvrReminder();
@@ -279,6 +281,30 @@ class _HomeState extends State<Home> {
       setSwitch(which: Toggle.fullScreen, on_: _fullScreen).catchError((_) {}),
     );
     return true;
+  }
+
+  /// O instalador do UVR, mostrado na barra lateral.
+  UvrSetupStatus? _uvr;
+
+  /// Abre o instalador do UVR quando ele chega e conta como terminou. Cantando, tudo espera.
+  void _checkUvr() {
+    final open = _open;
+    if (!mounted || open != null && (open.singing || open.preparing)) return;
+    final before = _uvr?.state;
+    final now = uvrSetupStatus();
+    if (now == null && _uvr == null) return;
+    if (now?.state == UvrSetupState.ready) openUvrSetup();
+    setState(() => _uvr = now);
+    if (now == null || now.state == before) return;
+    if (now.state == UvrSetupState.done) {
+      uvrInstalled.value++;
+      if (!uvrDialogOpen) _tell(tr.uvrDone);
+      // A música aberta passa a aceitar outro tom.
+      if (open != null && open.outcome == null) unawaited(_load(open));
+    } else if (now.state == UvrSetupState.failed && !uvrDialogOpen) {
+      final (title, detail) = problemText(now.error!);
+      _tell('$title. $detail');
+    }
   }
 
   bool _preparing = false;
@@ -778,6 +804,7 @@ class _HomeState extends State<Home> {
                 singer: _singer,
                 onGo: _go,
                 usdb: _usdb,
+                uvr: _uvr,
               ),
               Expanded(child: _page()),
             ],
@@ -794,12 +821,14 @@ class _Sidebar extends StatelessWidget {
     required this.singer,
     required this.onGo,
     this.usdb,
+    this.uvr,
   });
 
   final Section current;
   final Singer? singer;
   final void Function(Section) onGo;
   final UsdbQueue? usdb;
+  final UvrSetupStatus? uvr;
 
   /// Uma linha sobre a fila do USDB enquanto ela tem o que fazer; `null` = nada a mostrar.
   String? _usdbLine() {
@@ -874,30 +903,13 @@ class _Sidebar extends StatelessWidget {
         for (final (i, section) in Section.values.indexed)
           _item(section, 'Ctrl+${i + 1}'),
         const Spacer(),
-        if (_usdbLine() case final line?)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: Palco.veil(.03),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 2,
-              children: [
-                Text(
-                  tr.usdbQueueTitle,
-                  style: inter(12, color: Palco.secondary),
-                ),
-                Text(
-                  line,
-                  style: inter(13, color: Palco.turquoise),
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+        if (uvrSetupLine(uvr) case final line?)
+          InkWell(
+            canRequestFocus: false,
+            onTap: () => installUvr(context),
+            child: _progress(tr.uvrLine, line),
           ),
+        if (_usdbLine() case final line?) _progress(tr.usdbQueueTitle, line),
         if (singer != null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -951,6 +963,27 @@ class _Sidebar extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _progress(String title, String line) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+    decoration: BoxDecoration(
+      color: Palco.veil(.03),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 2,
+      children: [
+        Text(title, style: inter(12, color: Palco.secondary)),
+        Text(
+          line,
+          style: inter(13, color: Palco.turquoise),
+          maxLines: 4,
+          overflow: TextOverflow.ellipsis,
         ),
       ],
     ),

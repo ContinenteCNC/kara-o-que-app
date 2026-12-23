@@ -12,6 +12,7 @@ import 'package:kara_o_que/online.dart';
 import 'package:kara_o_que/rows.dart';
 import 'package:kara_o_que/screens/scores.dart';
 import 'package:kara_o_que/screens/settings.dart';
+import 'package:kara_o_que/screens/sing.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/exercise.dart';
@@ -90,6 +91,43 @@ class _Rust extends Fake implements RustLibApi {
   /// O preparo de músicas: `null` = nada preparado ainda.
   PrepStatus? prep;
   bool hasUvr = true;
+
+  /// O instalador do UVR, e a versão pedida.
+  UvrSetupStatus? uvrSetup;
+
+  @override
+  UvrSetupStatus? crateApiPrepareUvrSetupStatus() => uvrSetup;
+
+  @override
+  Future<UvrOffer> crateApiPrepareUvrOffer() async => const UvrOffer(
+    cards: ['NVIDIA GeForce RTX 5070'],
+    suggested: UvrPackage.rtx50,
+  );
+
+  @override
+  Future<void> crateApiPrepareStartUvrSetup({
+    required UvrPackage package,
+    required bool english,
+  }) async {
+    asked.add('baixar UVR ${package.name}');
+    uvrSetup = const UvrSetupStatus(
+      state: UvrSetupState.downloading,
+      done: .4,
+      secondsLeft: 300,
+    );
+  }
+
+  @override
+  void crateApiPrepareOpenUvrSetup() {
+    asked.add('abrir UVR');
+    uvrSetup = const UvrSetupStatus(state: UvrSetupState.installing, done: 1);
+  }
+
+  @override
+  void crateApiPrepareCancelUvrSetup() {
+    asked.add('parar UVR');
+    uvrSetup = null;
+  }
 
   @override
   PrepStatus? crateApiPreparePrepStatus() => prep;
@@ -635,7 +673,7 @@ class _Rust extends Fake implements RustLibApi {
     int? singer,
   }) async {
     opened++;
-    return stage;
+    return stage..canChangeTone = hasUvr;
   }
 }
 
@@ -801,6 +839,9 @@ SongCard _song(String txt, String title, Situation s, {int? record}) =>
 class _Stage extends Fake implements Stage {
   final done = <String>[];
   double t = 0;
+
+  /// Falso = sem o UVR.
+  bool canChangeTone = true;
   bool playing = false;
   bool ended = false;
   int jumps = 0;
@@ -851,7 +892,7 @@ class _Stage extends Fake implements Stage {
     golden: 1,
     tone: rememberedTone,
     speed: speed,
-    canChangeTone: true,
+    canChangeTone: canChangeTone,
     wave: Float32List.fromList([.2, .8, 1, .4]),
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
@@ -1654,16 +1695,103 @@ void main() {
     setLanguage('pt');
   });
 
-  testWidgets('sem o UVR, mostra onde baixar', (tester) async {
+  testWidgets('sem o UVR, baixa e instala sem travar o programa', (
+    tester,
+  ) async {
     rust.hasUvr = false;
     await start(tester);
     await key(tester, LogicalKeyboardKey.enter);
     await tester.tap(find.text('Adicionar músicas'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     expect(find.text('Falta o Ultimate Vocal Remover'), findsOneWidget);
+    await tester.tap(find.text('Instalar o UVR'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.textContaining('NVIDIA GeForce RTX 5070'), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await tester.tap(find.text('Página do UVR'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     expect(rust.asked.last, 'site Site.uvr');
+
+    // A versão da placa já vem marcada.
+    await tester.tap(find.text('Baixar e instalar'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.asked.last, 'baixar UVR rtx50');
+    expect(find.text('40% · faltam uns 5 min'), findsWidgets);
+    await tester.tap(find.text('Parar o download'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.asked.last, 'parar UVR');
+    await tester.tap(find.textContaining('NVIDIA GTX 900'));
+    await tester.tap(find.text('Baixar e instalar'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.asked.last, 'baixar UVR standard');
+
+    // Escondida, a janela volta pela barra lateral, e o instalador abre quando chega.
+    await tester.tap(find.text('Esconder'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Instalar o Ultimate Vocal Remover 6'), findsNothing);
+    expect(find.text('Instalação do UVR'), findsOneWidget);
+    rust.uvrSetup = const UvrSetupStatus(state: UvrSetupState.ready, done: 1);
+    await tester.pump(const Duration(seconds: 1));
+    expect(rust.asked.last, 'abrir UVR');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Instalação do UVR'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.text('Parar o download'), findsNothing);
+
+    // A janela do UVR fechou antes do fim: diz o que houve e deixa tentar de novo.
+    rust.uvrSetup = const UvrSetupStatus(
+      state: UvrSetupState.failed,
+      done: 0,
+      error: AppError(problem: Problem.uvrUnfinished),
+    );
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.textContaining('O UVR não foi instalado'), findsOneWidget);
+    expect(find.text('Baixar e instalar'), findsOneWidget);
+
+    rust
+      ..hasUvr = true
+      ..uvrSetup = const UvrSetupStatus(state: UvrSetupState.done, done: 1);
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text('Continuar'));
+    await tester.pump(const Duration(seconds: 1));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.text('Falta o Ultimate Vocal Remover'), findsNothing);
+  });
+
+  testWidgets('sem o UVR, a mudança de tom e as configurações o instalam', (
+    tester,
+  ) async {
+    rust.hasUvr = false;
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.ensureVisible(find.text('Instalar o UVR'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.text('Instalar o UVR'), findsOneWidget);
+    // Escondido o download, o tom é liberado sozinho no fim, sem sair da tela.
+    rust
+      ..hasUvr = true
+      ..uvrSetup = const UvrSetupStatus(state: UvrSetupState.done, done: 1);
+    await tester.pump(const Duration(seconds: 1));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.text('Instalar o UVR'), findsNothing);
+  });
+
+  testWidgets('cantando, o instalador do UVR espera', (tester) async {
+    rust.uvrSetup = const UvrSetupStatus(
+      state: UvrSetupState.downloading,
+      done: .9,
+    );
+    await start(tester);
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.enter);
+    rust.uvrSetup = const UvrSetupStatus(state: UvrSetupState.ready, done: 1);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(SingScreen), findsOneWidget);
+    expect(rust.asked, isNot(contains('abrir UVR')));
   });
 
   Future<void> go(WidgetTester tester, LogicalKeyboardKey digit) async {
@@ -2528,7 +2656,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.escape);
   });
 
-  testWidgets('o aviso do UVR que faltou: abrir a página e não lembrar mais', (
+  testWidgets('o aviso do UVR que faltou: instalar ou não lembrar mais', (
     tester,
   ) async {
     rust.uvrReminder = true;
@@ -2537,9 +2665,15 @@ void main() {
       find.text('O Ultimate Vocal Remover 6 não foi instalado'),
       findsOneWidget,
     );
-    await tester.tap(find.text('Abrir a página de downloads'));
+    await tester.tap(find.text('Instalar o UVR'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Abri a página no navegador'), findsOneWidget);
+    expect(find.text('Baixar e instalar'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(rust.asked, isNot(contains('esquecer o UVR')));
+
+    await tester.pumpWidget(const SizedBox());
+    await start(tester);
     await tester.tap(find.text('Não lembrar mais'));
     await tester.pumpAndSettle();
     expect(rust.asked, contains('esquecer o UVR'));

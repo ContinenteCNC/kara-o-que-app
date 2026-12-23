@@ -16,6 +16,7 @@ import '../widgets.dart';
 import 'account.dart';
 import 'online.dart';
 import 'share.dart' show askAutoVoice;
+import 'uvr_setup.dart';
 
 enum _Category {
   audio(Icons.headphones_outlined),
@@ -104,7 +105,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _openMic();
     Online.instance.accounts.addListener(_onlineChanged);
     unawaited(Online.instance.refreshEmails());
+    uvrInstalled.addListener(_uvrChanged);
     Online.instance.pending.addListener(_onlineChanged);
+  }
+
+  Future<void> _uvrChanged() async {
+    if (!mounted) return;
+    await _load();
+    await _readModels();
   }
 
   void _onlineChanged() {
@@ -123,6 +131,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void dispose() {
     Online.instance.accounts.removeListener(_onlineChanged);
+    uvrInstalled.removeListener(_uvrChanged);
     Online.instance.pending.removeListener(_onlineChanged);
     for (final n in _nav) {
       n.dispose();
@@ -769,19 +778,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
       action: tr.choose,
       onPressed: _addFolder,
     ),
-    SettingRow(
-      'Ultimate Vocal Remover',
-      hint: s.uvr == null ? tr.uvrMissing : s.uvr!,
-      hintColor: s.uvr == null ? Palco.amber : null,
-      child: Text(
-        s.uvr == null ? tr.notInstalled : tr.installed,
-        style: inter(
-          13,
-          weight: FontWeight.w600,
-          color: s.uvr == null ? Palco.amber : Palco.good,
+    if (s.uvr case final uvr?)
+      SettingRow(
+        'Ultimate Vocal Remover',
+        hint: uvr,
+        child: Text(
+          tr.installed,
+          style: inter(13, weight: FontWeight.w600, color: Palco.good),
         ),
+      )
+    else
+      SettingRow(
+        'Ultimate Vocal Remover',
+        hint: '${tr.notInstalled}. ${tr.uvrMissing}',
+        hintColor: Palco.amber,
+        onEnter: () => installUvr(context),
+        child: const UvrButton(),
       ),
-    ),
     if (s.uvr != null) _modelRow(),
     SwitchRow(
       tr.usdbAutoPrepare,

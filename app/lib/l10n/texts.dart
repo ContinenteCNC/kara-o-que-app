@@ -3050,24 +3050,6 @@ abstract class Texts {
   /// **'O Ultimate Vocal Remover 6 não foi instalado'**
   String get uvrReminderTitle;
 
-  /// No description provided for @uvrReminderText.
-  ///
-  /// In pt, this message translates to:
-  /// **'Só é preciso para adicionar músicas e mudar o tom. Baixe a versão compatível com a sua placa de vídeo.'**
-  String get uvrReminderText;
-
-  /// No description provided for @uvrReminderOpened.
-  ///
-  /// In pt, this message translates to:
-  /// **'Abri a página no navegador. Escolha a versão compatível com a sua placa de vídeo.'**
-  String get uvrReminderOpened;
-
-  /// No description provided for @openDownloads.
-  ///
-  /// In pt, this message translates to:
-  /// **'Abrir a página de downloads'**
-  String get openDownloads;
-
   /// No description provided for @dontRemind.
   ///
   /// In pt, this message translates to:
@@ -4871,6 +4853,132 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Você não tem sessão desta música no placar mundial'**
   String get withdrawNone;
+
+  /// No description provided for @uvrInstall.
+  ///
+  /// In pt, this message translates to:
+  /// **'Instalar o UVR'**
+  String get uvrInstall;
+
+  /// No description provided for @uvrInstallTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Instalar o Ultimate Vocal Remover 6'**
+  String get uvrInstallTitle;
+
+  /// No description provided for @uvrInstallWhy.
+  ///
+  /// In pt, this message translates to:
+  /// **'É um programa gratuito, à parte do Kara-o-que, que separa a voz da música e muda o tom.'**
+  String get uvrInstallWhy;
+
+  /// No description provided for @uvrCards.
+  ///
+  /// In pt, this message translates to:
+  /// **'Placa de vídeo deste computador: {cards}. A versão indicada já está marcada.'**
+  String uvrCards(String cards);
+
+  /// No description provided for @uvrNoCard.
+  ///
+  /// In pt, this message translates to:
+  /// **'não identificada'**
+  String get uvrNoCard;
+
+  /// No description provided for @uvrPackStandard.
+  ///
+  /// In pt, this message translates to:
+  /// **'NVIDIA GTX 900 até RTX 40, ou sem placa compatível (1,7 GB)'**
+  String get uvrPackStandard;
+
+  /// No description provided for @uvrPackRtx50.
+  ///
+  /// In pt, this message translates to:
+  /// **'NVIDIA RTX 50 (1,9 GB)'**
+  String get uvrPackRtx50;
+
+  /// No description provided for @uvrPackAmd.
+  ///
+  /// In pt, this message translates to:
+  /// **'AMD Radeon RX 7000 ou RX 9000 (3 GB)'**
+  String get uvrPackAmd;
+
+  /// No description provided for @uvrPackDirectMl.
+  ///
+  /// In pt, this message translates to:
+  /// **'AMD Radeon RX 400 até RX 6000, ou Intel Arc (0,3 GB)'**
+  String get uvrPackDirectMl;
+
+  /// No description provided for @uvrDoubt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na dúvida, use a primeira: sem placa compatível ela usa o processador, bem mais devagar. Depois de instalado, o UVR ocupa vários GB.'**
+  String get uvrDoubt;
+
+  /// No description provided for @uvrStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar e instalar'**
+  String get uvrStart;
+
+  /// No description provided for @uvrStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar o download'**
+  String get uvrStop;
+
+  /// No description provided for @uvrHide.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esconder'**
+  String get uvrHide;
+
+  /// No description provided for @uvrDownloadingHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você pode esconder esta janela e continuar usando o programa. No fim, o instalador do UVR abre sozinho, mas nunca enquanto alguém canta.'**
+  String get uvrDownloadingHint;
+
+  /// No description provided for @uvrReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixado. O instalador do UVR já vai abrir.'**
+  String get uvrReady;
+
+  /// No description provided for @uvrInstalling.
+  ///
+  /// In pt, this message translates to:
+  /// **'Siga a janela do instalador do UVR.'**
+  String get uvrInstalling;
+
+  /// No description provided for @uvrDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Ultimate Vocal Remover 6 foi instalado.'**
+  String get uvrDone;
+
+  /// No description provided for @uvrLine.
+  ///
+  /// In pt, this message translates to:
+  /// **'Instalação do UVR'**
+  String get uvrLine;
+
+  /// No description provided for @errUvrUnfinished.
+  ///
+  /// In pt, this message translates to:
+  /// **'O UVR não foi instalado'**
+  String get errUvrUnfinished;
+
+  /// No description provided for @errUvrUnfinishedDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O instalador dele fechou antes do fim. O download ficou guardado: tente de novo.'**
+  String get errUvrUnfinishedDo;
+
+  /// No description provided for @uvrReminderWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ele só é preciso para adicionar músicas e mudar o tom. O programa escolhe a versão certa para a sua placa de vídeo, baixa e abre o instalador.'**
+  String get uvrReminderWhat;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

@@ -64,6 +64,9 @@ enum Problem {
   /// Sem o Ultimate Vocal Remover, que separa a voz.
   uvrMissing,
 
+  /// O instalador do UVR fechou sem instalar.
+  uvrUnfinished,
+
   /// Já existe uma pasta de música com esse nome.
   folderExists,
 

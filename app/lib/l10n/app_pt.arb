@@ -986,9 +986,6 @@
   "listenWithFx": "Ouvir minha voz com os efeitos",
   "listenWithFxHint": "Cante e ajuste os efeitos abaixo ouvindo o resultado, só enquanto esta tela estiver aberta. Use fone de ouvido. O volume da voz gravada não muda o que você ouve aqui",
   "uvrReminderTitle": "O Ultimate Vocal Remover 6 não foi instalado",
-  "uvrReminderText": "Só é preciso para adicionar músicas e mudar o tom. Baixe a versão compatível com a sua placa de vídeo.",
-  "uvrReminderOpened": "Abri a página no navegador. Escolha a versão compatível com a sua placa de vídeo.",
-  "openDownloads": "Abrir a página de downloads",
   "dontRemind": "Não lembrar mais",
   "keyMonitor": "voz na caixa",
   "monitorName": "Sua voz na caixa",
@@ -1506,5 +1503,33 @@
   "autoVoiceYes": "Autorizar",
   "autoVoiceSettings": "Ajustar o envio automático",
   "withdrawWho": "Tirar qual sessão?",
-  "withdrawNone": "Você não tem sessão desta música no placar mundial"
+  "withdrawNone": "Você não tem sessão desta música no placar mundial",
+  "uvrInstall": "Instalar o UVR",
+  "uvrInstallTitle": "Instalar o Ultimate Vocal Remover 6",
+  "uvrInstallWhy": "É um programa gratuito, à parte do Kara-o-que, que separa a voz da música e muda o tom.",
+  "uvrCards": "Placa de vídeo deste computador: {cards}. A versão indicada já está marcada.",
+  "@uvrCards": {
+    "placeholders": {
+      "cards": {
+        "type": "String"
+      }
+    }
+  },
+  "uvrNoCard": "não identificada",
+  "uvrPackStandard": "NVIDIA GTX 900 até RTX 40, ou sem placa compatível (1,7 GB)",
+  "uvrPackRtx50": "NVIDIA RTX 50 (1,9 GB)",
+  "uvrPackAmd": "AMD Radeon RX 7000 ou RX 9000 (3 GB)",
+  "uvrPackDirectMl": "AMD Radeon RX 400 até RX 6000, ou Intel Arc (0,3 GB)",
+  "uvrDoubt": "Na dúvida, use a primeira: sem placa compatível ela usa o processador, bem mais devagar. Depois de instalado, o UVR ocupa vários GB.",
+  "uvrStart": "Baixar e instalar",
+  "uvrStop": "Parar o download",
+  "uvrHide": "Esconder",
+  "uvrDownloadingHint": "Você pode esconder esta janela e continuar usando o programa. No fim, o instalador do UVR abre sozinho, mas nunca enquanto alguém canta.",
+  "uvrReady": "Baixado. O instalador do UVR já vai abrir.",
+  "uvrInstalling": "Siga a janela do instalador do UVR.",
+  "uvrDone": "O Ultimate Vocal Remover 6 foi instalado.",
+  "uvrLine": "Instalação do UVR",
+  "errUvrUnfinished": "O UVR não foi instalado",
+  "errUvrUnfinishedDo": "O instalador dele fechou antes do fim. O download ficou guardado: tente de novo.",
+  "uvrReminderWhat": "Ele só é preciso para adicionar músicas e mudar o tom. O programa escolhe a versão certa para a sua placa de vídeo, baixa e abre o instalador."
 }

@@ -53,6 +53,22 @@ pub fn file(
     progress: &dyn Fn(f64),
     cancel: &AtomicBool,
 ) -> Result<(), PrepError> {
+    let part = |have: u64, total: Option<u64>| {
+        if let Some(total) = total {
+            progress(have as f64 / total.max(1) as f64);
+        }
+    };
+    file_bytes(url, to, sha256, &part, cancel)
+}
+
+/// O mesmo que [`file`], com o andamento em bytes: os que já vieram e o total, se o site disser.
+pub fn file_bytes(
+    url: &str,
+    to: &Path,
+    sha256: &str,
+    progress: &dyn Fn(u64, Option<u64>),
+    cancel: &AtomicBool,
+) -> Result<(), PrepError> {
     let (mut hash, mut have) = (Sha256::new(), 0);
     if let Ok(mut part) = File::open(to) {
         let mut block = vec![0; 1 << 20];
@@ -106,9 +122,7 @@ pub fn file(
                     hash.update(&part);
                     have += part.len() as u64;
                     heard = Instant::now();
-                    if let Some(total) = total {
-                        progress(have as f64 / total.max(1) as f64);
-                    }
+                    progress(have, total);
                 }
                 Ok(Err(e)) => return Err(PrepError::Network(e.to_string())),
                 Err(RecvTimeoutError::Timeout) if heard.elapsed() < SILENCE => {}
@@ -139,7 +153,7 @@ pub fn find_sha256(text: &str) -> Option<&str> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::testing::Folder;
     use std::io::{BufRead, BufReader};
@@ -147,7 +161,7 @@ mod tests {
     use std::sync::{Arc, Mutex};
 
     /// Um site que sabe continuar de onde parou. Devolve o endereço e os pedidos que recebeu.
-    fn site(data: Vec<u8>) -> (String, Arc<Mutex<Vec<String>>>) {
+    pub fn site(data: Vec<u8>) -> (String, Arc<Mutex<Vec<String>>>) {
         let server = TcpListener::bind("127.0.0.1:0").unwrap();
         let url = format!("http://{}/x", server.local_addr().unwrap());
         let seen = Arc::new(Mutex::new(Vec::new()));

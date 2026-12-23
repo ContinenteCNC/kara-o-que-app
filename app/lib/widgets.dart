@@ -492,6 +492,7 @@ String get songSettings => '${tr.sectionSettings} > ${tr.catSongs}';
     Problem.exportFailed => (tr.errExport, tr.errExportDo(why)),
     Problem.notHeard => (tr.errNotHeard, tr.errNotHeardDo),
     Problem.uvrMissing => (tr.errNoUvr, tr.errNoUvrDo),
+    Problem.uvrUnfinished => (tr.errUvrUnfinished, tr.errUvrUnfinishedDo),
     Problem.folderExists => (tr.errFolderExists, tr.errFolderExistsDo),
     Problem.downloadFailed => (tr.errDownload, tr.errDownloadDo(why)),
     Problem.ageRestricted => (

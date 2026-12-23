@@ -13,6 +13,7 @@ import '../widgets.dart';
 import 'add_songs.dart' show confirmPrepare, issueText, prepRowOf, prepRowText;
 import 'online.dart' show PasswordField, fieldDecoration;
 import 'usdb.dart' show waitText;
+import 'uvr_setup.dart';
 
 /// Como terminou a janela [FetchSong].
 sealed class Fetched {}
@@ -60,6 +61,9 @@ class _FetchSongState extends State<FetchSong> {
   String? _failure;
   bool _again = true;
 
+  /// Falta o UVR: o botão instala em vez de tentar de novo.
+  bool _noUvr = false;
+
   /// O USDB não aceitou o login guardado: pede outra vez.
   bool _login = false;
 
@@ -80,11 +84,13 @@ class _FetchSongState extends State<FetchSong> {
   void _fail(Object e) {
     final (title, detail) = problemText(e);
     _failure = '$title. $detail';
+    _noUvr = needsUvr(e);
   }
 
   Future<void> _start() async {
     setState(() {
       _failure = null;
+      _noUvr = false;
       _asked = false;
     });
     try {
@@ -241,7 +247,9 @@ class _FetchSongState extends State<FetchSong> {
           primary: failure != null && !_again,
           onPressed: () => Navigator.pop(context, FetchedVoiceOnly()),
         ),
-        if (failure != null && _again)
+        if (failure != null && _noUvr)
+          UvrButton(onDone: _start)
+        else if (failure != null && _again)
           StageButton(tr.tryAgain, primary: true, onPressed: _start),
       ],
     );

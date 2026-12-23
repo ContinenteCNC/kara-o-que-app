@@ -10,6 +10,7 @@ import '../src/rust/api/usdb.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'uvr_setup.dart';
 import '../src/rust/api/usdb_queue.dart';
 import 'add_songs.dart' show issueText, prepRowOf, prepRowText;
 import 'online.dart' show PasswordField, fieldDecoration;
@@ -728,6 +729,13 @@ class _UsdbScreenState extends State<UsdbScreen> {
             )
           else if (q.paused && active)
             Text(tr.usdbQueuePaused, style: inter(14, color: Palco.amber)),
+          if (needsUvr(q.blocked))
+            UvrButton(
+              onDone: () async {
+                await usdbQueueResume(english: widget.english);
+                _poll();
+              },
+            ),
           if (prep?.failure case final f? when !(prep?.running ?? true))
             Text(
               _failure(f),

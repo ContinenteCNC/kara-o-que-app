@@ -338,3 +338,14 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Excluir a conta apaga os arquivos ANTES do `delete_account` (o banco não apaga do Storage).
 - Email da conta: `Online.refreshEmails` (ao abrir Usuários e Editar conta, ao voltar ao programa e a cada 10 s por 15 min
   depois de pedir a troca).
+
+## Instalar o UVR pelo programa (0.22.0, pedido do dono 2026-12-23)
+- `koq_prep::setup`: versão pela placa (`Package::suggest`), nomes, tamanhos e SHA-256 IGUAIS aos do `kara-o-que.iss` (o teste
+  `matches_the_installer` compara). UVR novo: trocar nos dois. Placas por DXGI (`koq_platform::graphics_cards`), que vê a placa
+  sem monitor dos notebooks.
+- Baixa em `<dados>/uvr-instalador` ou, se não couber, em `Para baixar/.kara-o-que-uvr`. Falha ou janela do UVR fechada antes do
+  fim guardam o download; "Parar o download" apaga. `startup()` limpa a sobra quando o UVR aparece.
+- Só `_checkUvr` (home.dart) chama `open_uvr_setup`, e nunca cantando. Mensagem nova que dependa do UVR: `UvrButton` ou
+  `installUvr` (`screens/uvr_setup.dart`), com `needsUvr(erro)`; `uvrInstalled` avisa quem está na tela.
+- Testar num PC que já tem o UVR: abrir o programa com `KOQ_NO_UVR=1`. `cargo run --release -p koq-prep --example uvr_setup --
+  PASTA` mostra a placa e a versão, baixa a menor (333 MB), confere e apaga, sem abrir o instalador.

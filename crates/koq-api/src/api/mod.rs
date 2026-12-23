@@ -38,6 +38,8 @@ pub enum Problem {
     NotHeard,
     /// Sem o Ultimate Vocal Remover, que separa a voz.
     UvrMissing,
+    /// O instalador do UVR fechou sem instalar.
+    UvrUnfinished,
     /// Já existe uma pasta de música com esse nome.
     FolderExists,
     /// O yt-dlp não baixou a música.

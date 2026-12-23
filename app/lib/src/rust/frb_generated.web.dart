@@ -161,6 +161,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UsdbSong dco_decode_box_autoadd_usdb_song(dynamic raw);
 
   @protected
+  UvrSetupStatus dco_decode_box_autoadd_uvr_setup_status(dynamic raw);
+
+  @protected
   VoiceSettings dco_decode_box_autoadd_voice_settings(dynamic raw);
 
   @protected
@@ -321,6 +324,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UsdbOrder? dco_decode_opt_box_autoadd_usdb_order(dynamic raw);
+
+  @protected
+  UvrSetupStatus? dco_decode_opt_box_autoadd_uvr_setup_status(dynamic raw);
 
   @protected
   OriginalVoice dco_decode_original_voice(dynamic raw);
@@ -485,6 +491,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt dco_decode_usize(dynamic raw);
 
   @protected
+  UvrOffer dco_decode_uvr_offer(dynamic raw);
+
+  @protected
+  UvrPackage dco_decode_uvr_package(dynamic raw);
+
+  @protected
+  UvrSetupState dco_decode_uvr_setup_state(dynamic raw);
+
+  @protected
+  UvrSetupStatus dco_decode_uvr_setup_status(dynamic raw);
+
+  @protected
   VoiceSettings dco_decode_voice_settings(dynamic raw);
 
   @protected
@@ -606,6 +624,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UsdbSong sse_decode_box_autoadd_usdb_song(SseDeserializer deserializer);
+
+  @protected
+  UvrSetupStatus sse_decode_box_autoadd_uvr_setup_status(
+    SseDeserializer deserializer,
+  );
 
   @protected
   VoiceSettings sse_decode_box_autoadd_voice_settings(
@@ -786,6 +809,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  UvrSetupStatus? sse_decode_opt_box_autoadd_uvr_setup_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   OriginalVoice sse_decode_original_voice(SseDeserializer deserializer);
 
   @protected
@@ -948,6 +976,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt sse_decode_usize(SseDeserializer deserializer);
 
   @protected
+  UvrOffer sse_decode_uvr_offer(SseDeserializer deserializer);
+
+  @protected
+  UvrPackage sse_decode_uvr_package(SseDeserializer deserializer);
+
+  @protected
+  UvrSetupState sse_decode_uvr_setup_state(SseDeserializer deserializer);
+
+  @protected
+  UvrSetupStatus sse_decode_uvr_setup_status(SseDeserializer deserializer);
+
+  @protected
   VoiceSettings sse_decode_voice_settings(SseDeserializer deserializer);
 
   @protected
@@ -1106,6 +1146,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_usdb_song(
     UsdbSong self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_uvr_setup_status(
+    UvrSetupStatus self,
     SseSerializer serializer,
   );
 
@@ -1335,6 +1381,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_uvr_setup_status(
+    UvrSetupStatus? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_original_voice(OriginalVoice self, SseSerializer serializer);
 
   @protected
@@ -1504,6 +1556,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_usize(BigInt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_uvr_offer(UvrOffer self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_uvr_package(UvrPackage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_uvr_setup_state(UvrSetupState self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_uvr_setup_status(
+    UvrSetupStatus self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_voice_settings(VoiceSettings self, SseSerializer serializer);

@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'song_view.dart';
 import 'stage_painters.dart';
+import 'uvr_setup.dart';
 
 /// Ouve uma gravação com a música, os efeitos e a curva.
 class PlaybackScreen extends StatefulWidget {
@@ -374,6 +375,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
         spacing: 12,
         children: [
           StageButton(tr.back, onPressed: widget.onBack),
+          if (needsUvr(error)) UvrButton(primary: false, onDone: _open),
           StageButton(
             tr.tryAgain,
             primary: true,

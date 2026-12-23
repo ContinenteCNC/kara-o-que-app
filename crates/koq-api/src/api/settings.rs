@@ -262,12 +262,17 @@ pub struct Startup {
 
 pub fn startup() -> Result<Startup, AppError> {
     let d = &*data()?;
+    let uvr = koq_platform::uvr_folder(d.config.get("uvr", "dir"));
+    if uvr.is_some() {
+        // O download que ficou no meio e não serve mais.
+        let _ = std::fs::remove_dir_all(d.dir.join(super::prepare::UVR_SETUP_FOLDER));
+    }
     Ok(Startup {
         language: Choice::Language
             .read(&d.config)
             .or_else(|| installer_language(&d.dir)),
         full_screen: Toggle::FullScreen.read(&d.config),
-        uvr_reminder: uvr_pending(&d.dir, koq_platform::uvr_folder(d.config.get("uvr", "dir"))),
+        uvr_reminder: uvr_pending(&d.dir, uvr),
     })
 }
 

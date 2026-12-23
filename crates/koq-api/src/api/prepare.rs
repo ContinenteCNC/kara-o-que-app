@@ -4,6 +4,7 @@ use super::{AppError, Problem};
 use crate::data::{data, lock};
 use koq_prep::batch::{Batch, State};
 use koq_prep::inbox::{self, Refusal};
+use koq_prep::setup::{self, Package, Setup};
 use koq_prep::tools::Cookies;
 use koq_prep::uvr::{Method, Model, Uvr};
 use koq_prep::{PrepError, Step};
@@ -267,6 +268,7 @@ fn problem(e: PrepError) -> AppError {
         PrepError::Network(d) => Problem::NetworkFailed.with(d),
         PrepError::Corrupted(d) => Problem::Corrupted.with(d),
         PrepError::DiskFull(d) => Problem::DiskFull.with(d),
+        PrepError::Unfinished => Problem::UvrUnfinished.into(),
     }
 }
 
@@ -385,4 +387,121 @@ pub fn choose_model(vr: bool, name: String) -> Result<(), AppError> {
     let method = if vr { Method::Vr } else { Method::Mdx };
     let model = Model { method, name };
     Ok(model.choose(&mut data()?.config)?)
+}
+
+/// O instalador do UVR; continua aqui depois do fim, para mostrar o resultado.
+static UVR_SETUP: Mutex<Option<Setup>> = Mutex::new(None);
+
+/// Onde o instalador do UVR é baixado, na pasta de dados.
+pub(crate) const UVR_SETUP_FOLDER: &str = "uvr-instalador";
+
+/// As versões do UVR, uma por família de placa de vídeo.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UvrPackage {
+    /// NVIDIA até a RTX 40, ou sem placa compatível (usa o processador).
+    Standard,
+    Rtx50,
+    /// Radeon RX 7000 e RX 9000.
+    Amd,
+    /// Radeon RX 400 a RX 6000 e Intel Arc.
+    DirectMl,
+}
+
+pub struct UvrOffer {
+    /// As placas de vídeo deste computador; vazio = não deu para saber.
+    pub cards: Vec<String>,
+    pub suggested: UvrPackage,
+}
+
+/// Qual versão do UVR serve para este computador.
+pub fn uvr_offer() -> UvrOffer {
+    let cards = koq_platform::graphics_cards();
+    UvrOffer {
+        suggested: match Package::suggest(&cards) {
+            Package::Standard => UvrPackage::Standard,
+            Package::Rtx50 => UvrPackage::Rtx50,
+            Package::Amd => UvrPackage::Amd,
+            Package::DirectMl => UvrPackage::DirectMl,
+        },
+        cards,
+    }
+}
+
+fn uvr_installed() -> bool {
+    let chosen = data().ok().and_then(|d| d.config.get("uvr", "dir"));
+    koq_platform::uvr_folder(chosen).is_some()
+}
+
+/// Começa a baixar o instalador do UVR; com um já andando, não faz nada.
+pub fn start_uvr_setup(package: UvrPackage, english: bool) -> Result<(), AppError> {
+    let mut now = lock(&UVR_SETUP);
+    if now.as_ref().is_some_and(Setup::running) {
+        return Ok(());
+    }
+    // Se não couber no disco dos dados, vai no das músicas (o nome é dos que o preparo já limpa).
+    let first = data()?.dir.join(UVR_SETUP_FOLDER);
+    let folders = vec![first, inbox_folder(english)?.join(".kara-o-que-uvr")];
+    let package = match package {
+        UvrPackage::Standard => Package::Standard,
+        UvrPackage::Rtx50 => Package::Rtx50,
+        UvrPackage::Amd => Package::Amd,
+        UvrPackage::DirectMl => Package::DirectMl,
+    };
+    *now = Some(Setup::start(package, folders, uvr_installed));
+    Ok(())
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UvrSetupState {
+    Downloading,
+    /// Baixado, esperando `open_uvr_setup`.
+    Ready,
+    /// A janela do instalador do UVR está aberta.
+    Installing,
+    Done,
+    Failed,
+}
+
+pub struct UvrSetupStatus {
+    pub state: UvrSetupState,
+    /// Do download, de 0 a 1.
+    pub done: f64,
+    pub seconds_left: Option<f64>,
+    pub error: Option<AppError>,
+}
+
+/// `None` = nada foi pedido desde que o programa abriu, ou o pedido foi cancelado.
+#[flutter_rust_bridge::frb(sync)]
+pub fn uvr_setup_status() -> Option<UvrSetupStatus> {
+    let now = lock(&UVR_SETUP).as_ref()?.now();
+    let (state, done, seconds_left, error) = match now {
+        setup::State::Downloading { done, left } => (UvrSetupState::Downloading, done, left, None),
+        setup::State::Ready => (UvrSetupState::Ready, 1.0, None, None),
+        setup::State::Installing => (UvrSetupState::Installing, 1.0, None, None),
+        setup::State::Done => (UvrSetupState::Done, 1.0, None, None),
+        setup::State::Failed(PrepError::Cancelled) => return None,
+        setup::State::Failed(e) => (UvrSetupState::Failed, 0.0, None, Some(problem(e))),
+    };
+    Some(UvrSetupStatus {
+        state,
+        done,
+        seconds_left,
+        error,
+    })
+}
+
+/// Abre a janela do instalador do UVR, se já estiver baixado.
+#[flutter_rust_bridge::frb(sync)]
+pub fn open_uvr_setup() {
+    if let Some(s) = &*lock(&UVR_SETUP) {
+        s.open();
+    }
+}
+
+/// Para o download e apaga o que veio.
+#[flutter_rust_bridge::frb(sync)]
+pub fn cancel_uvr_setup() {
+    if let Some(s) = &*lock(&UVR_SETUP) {
+        s.cancel();
+    }
 }

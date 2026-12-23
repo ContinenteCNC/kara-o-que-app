@@ -12,6 +12,7 @@ import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'usdb.dart';
+import 'uvr_setup.dart';
 
 /// Adicionar músicas: o `.txt` do USDB na pasta de entrada, e o programa baixa e separa a voz.
 class AddSongsScreen extends StatefulWidget {
@@ -335,7 +336,7 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
             ],
           ),
         ),
-        StageButton(tr.uvrDownload, onPressed: () => openSite(which: Site.uvr)),
+        UvrButton(onDone: _load),
         StageButton(tr.searchAgainShort, onPressed: _load),
       ],
     ),

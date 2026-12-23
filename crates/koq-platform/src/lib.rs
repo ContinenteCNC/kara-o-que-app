@@ -1,12 +1,16 @@
 //! O que muda por sistema fica aqui, atrás de traits ou de funções com versão para cada um.
 
 mod devices;
+mod graphics;
+mod installer;
 mod pipe;
 mod process;
 pub mod secrets;
 mod window;
 
 pub use devices::devices_revision;
+pub use graphics::graphics_cards;
+pub use installer::run_installer;
 #[cfg(windows)]
 pub use pipe::Pipe;
 pub use process::Tool;
@@ -30,10 +34,14 @@ pub fn promote_audio_thread() -> bool {
 }
 
 /// Pasta do Ultimate Vocal Remover 6: `chosen` (do config.json), a do instalador dele ou a padrão.
+/// Com `KOQ_NO_UVR` no ambiente, finge que não há nenhum: para testar as telas num PC que já o tem.
 #[cfg(windows)]
 pub fn uvr_folder(chosen: Option<PathBuf>) -> Option<PathBuf> {
     use winreg::RegKey;
     use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_64KEY};
+    if std::env::var_os("KOQ_NO_UVR").is_some() {
+        return None;
+    }
     let mut found: Vec<PathBuf> = chosen.into_iter().collect();
     for root in [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE] {
         let path = r"Software\Microsoft\Windows\CurrentVersion\Uninstall";

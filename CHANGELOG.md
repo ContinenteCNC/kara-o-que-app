@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.22.0 (2026-12-23)
+
+- Botão "Instalar o UVR" em todas as mensagens que dizem que ele falta (pedido do dono): aviso ao abrir, Adicionar músicas,
+  fila do USDB, tom e andamento, música que falta para ouvir uma sessão, e Configurações > Músicas. O programa vê a placa
+  de vídeo, marca a versão certa, baixa do site oficial, confere e abre o instalador do UVR. Antes só abria a página.
+- O download continua com a janela escondida (o andamento fica na barra lateral), continua de onde parou se a internet cair,
+  e o instalador do UVR nunca abre enquanto alguém canta. No fim, o tom é liberado sem reabrir nada.
+
 ## 0.20.4 (2026-12-23)
 
 - Gravações (e Histórico): se a música não está mais neste computador, abrir a gravação cria a escala de novo ou baixa a

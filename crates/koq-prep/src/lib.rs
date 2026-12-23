@@ -12,6 +12,7 @@ mod pace;
 #[cfg(windows)]
 mod pickle;
 mod run;
+pub mod setup;
 pub mod tools;
 pub mod uvr;
 
@@ -43,6 +44,8 @@ pub enum PrepError {
     Corrupted(String),
     /// Falta espaço no disco desta pasta.
     DiskFull(String),
+    /// O instalador do UVR fechou sem instalar.
+    Unfinished,
 }
 
 impl From<std::io::Error> for PrepError {

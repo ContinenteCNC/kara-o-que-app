@@ -1682,17 +1682,6 @@ class TextsEn extends Texts {
   String get uvrReminderTitle => 'Ultimate Vocal Remover 6 was not installed';
 
   @override
-  String get uvrReminderText =>
-      'It is only needed to add songs and change the key. Download the version that matches your graphics card.';
-
-  @override
-  String get uvrReminderOpened =>
-      'I opened the page in the browser. Choose the version that matches your graphics card.';
-
-  @override
-  String get openDownloads => 'Open the downloads page';
-
-  @override
   String get dontRemind => 'Don\'t remind me again';
 
   @override
@@ -2728,4 +2717,76 @@ class TextsEn extends Texts {
   @override
   String get withdrawNone =>
       'You have no session of this song in the world ranking';
+
+  @override
+  String get uvrInstall => 'Install UVR';
+
+  @override
+  String get uvrInstallTitle => 'Install Ultimate Vocal Remover 6';
+
+  @override
+  String get uvrInstallWhy =>
+      'It is a free program, separate from Kara-o-que, that splits the voice from the music and changes the key.';
+
+  @override
+  String uvrCards(String cards) {
+    return 'This computer\'s graphics card: $cards. The suggested version is already selected.';
+  }
+
+  @override
+  String get uvrNoCard => 'not identified';
+
+  @override
+  String get uvrPackStandard =>
+      'NVIDIA GTX 900 to RTX 40, or no compatible card (1.7 GB)';
+
+  @override
+  String get uvrPackRtx50 => 'NVIDIA RTX 50 (1.9 GB)';
+
+  @override
+  String get uvrPackAmd => 'AMD Radeon RX 7000 or RX 9000 (3 GB)';
+
+  @override
+  String get uvrPackDirectMl =>
+      'AMD Radeon RX 400 to RX 6000, or Intel Arc (0.3 GB)';
+
+  @override
+  String get uvrDoubt =>
+      'If in doubt, use the first one: without a compatible card it uses the processor, much more slowly. Once installed, UVR takes up several GB.';
+
+  @override
+  String get uvrStart => 'Download and install';
+
+  @override
+  String get uvrStop => 'Stop the download';
+
+  @override
+  String get uvrHide => 'Hide';
+
+  @override
+  String get uvrDownloadingHint =>
+      'You can hide this window and keep using the program. When it finishes, the UVR installer opens by itself, but never while someone is singing.';
+
+  @override
+  String get uvrReady => 'Downloaded. The UVR installer is about to open.';
+
+  @override
+  String get uvrInstalling => 'Follow the UVR installer window.';
+
+  @override
+  String get uvrDone => 'Ultimate Vocal Remover 6 was installed.';
+
+  @override
+  String get uvrLine => 'UVR installation';
+
+  @override
+  String get errUvrUnfinished => 'UVR was not installed';
+
+  @override
+  String get errUvrUnfinishedDo =>
+      'Its installer closed before the end. The download was kept: try again.';
+
+  @override
+  String get uvrReminderWhat =>
+      'It is only needed to add songs and change the key. The program picks the right version for your graphics card, downloads it and opens the installer.';
 }
