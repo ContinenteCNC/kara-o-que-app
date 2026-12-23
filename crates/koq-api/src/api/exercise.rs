@@ -201,7 +201,12 @@ impl ScaleRequest {
 /// escala. O som não vai com a sessão: fica o piano. `None` = não é uma escala do programa.
 #[flutter_rust_bridge::frb(sync)]
 pub fn scale_of_chart(chart: String) -> Option<ScaleRequest> {
-    let e = scale::from_chart(&chart)?;
+    scale_with_sound(&chart, None)
+}
+
+/// `sound` = o valor da marca no `.txt`.
+pub(crate) fn scale_with_sound(chart: &str, sound: Option<&str>) -> Option<ScaleRequest> {
+    let e = scale::from_chart(chart)?;
     let kind = Scale::ALL.iter().position(|s| *s == e.scale)?;
     Some(ScaleRequest {
         kind: KINDS[kind],
@@ -216,7 +221,11 @@ pub fn scale_of_chart(chart: String) -> Option<ScaleRequest> {
         note_ms: e.note_ms,
         gap_ms: e.gap_ms,
         repeats: e.repeats,
-        sound: ScaleSound::Piano,
+        sound: if sound == Some(SynthPiano.name()) {
+            ScaleSound::Synth
+        } else {
+            ScaleSound::Piano
+        },
     })
 }
 

@@ -461,6 +461,22 @@ class _Rust extends Fake implements RustLibApi {
   }
 
   @override
+  Future<Playback> crateApiRecordingsPlaybackOpenLost({
+    required String json,
+    String? txt,
+  }) async {
+    asked.add('ouve $json com $txt');
+    return playback..voiceOnly = txt == null;
+  }
+
+  /// Por gravação: a música que não está mais no lugar.
+  final lost = <String, LostSong>{};
+
+  @override
+  Future<LostSong?> crateApiRecordingsLostSong({required String json}) async =>
+      lost[json];
+
+  @override
   Future<Playback> crateApiRecordingsPlaybackOpenShared({
     required SharedSession shared,
     String? txt,
@@ -1844,6 +1860,58 @@ void main() {
     await tester.pumpAndSettle();
     expect(rust.recordings.length, 2);
     await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('gravação sem a música: traz de volta ou toca só a voz', (
+    tester,
+  ) async {
+    LostSong song({String? txt, ScaleRequest? scale, int? usdb}) => LostSong(
+      artist: 'Banda Aurora',
+      title: 'Canção do Céu',
+      txt: txt,
+      hash: 'h-a',
+      scale: scale,
+      usdb: usdb,
+    );
+    Future<void> open() async {
+      await tester.tap(find.text('Sem a música'));
+      for (var i = 0; i < 12; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    expect(find.text('Não abre'), findsNothing);
+    // Noutro lugar da biblioteca: abre direto.
+    rust.lost['3.json'] = song(txt: 'b.txt');
+    await open();
+    expect(rust.asked.last, 'ouve 3.json com b.txt');
+    await key(tester, LogicalKeyboardKey.escape);
+    // Uma escala: cria de novo.
+    rust.lost['3.json'] = song(scale: await rust.crateApiExerciseLastScale());
+    await open();
+    expect(
+      rust.asked.last,
+      'ouve 3.json com Escala Dó3 Maior - Sobe e desce - 0,8s',
+    );
+    await key(tester, LogicalKeyboardKey.escape);
+    // Com o número do USDB: oferece baixar.
+    rust.lost['3.json'] = song(usdb: 777);
+    await open();
+    expect(find.text('Baixar a música'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    // Sem saber a versão: só a voz.
+    rust.lost['3.json'] = song();
+    await open();
+    expect(find.text('Baixar a música'), findsNothing);
+    await tester.tap(find.text('Ouvir só a voz'));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(rust.asked.last, 'ouve 3.json com null');
+    await key(tester, LogicalKeyboardKey.escape);
   });
 
   testWidgets('diagnóstico e curva da voz original', (tester) async {

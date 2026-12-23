@@ -19,7 +19,7 @@ use koq_core::ultrastar::Song;
 use koq_media::export::Writer;
 use koq_media::loudness;
 use koq_store::curve::SungCurve;
-use koq_store::recordings::{FileMark, FileState, Meta, Recording, safe_name};
+use koq_store::recordings::{self, FileMark, FileState, Meta, Recording, safe_name, start_of};
 use koq_store::songs::Files;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
@@ -119,7 +119,52 @@ impl Session {
         if !music.is_some_and(|f| f.path.is_file()) {
             return Err(Problem::MusicMissing.into());
         }
-        Self::start(m, song, &recording.flac, None)
+        Self::start(m, song, &recording.flac, None, 0.0)
+    }
+
+    /// Uma gravação cuja música saiu do lugar. `txt` = a mesma música neste PC; `None` = só a voz, com as notas se a
+    /// gravação as guardou.
+    pub fn open_lost(json: &Path, txt: Option<&Path>) -> Result<Self, AppError> {
+        let mut r = Recording::open(json)?;
+        if !r.flac.is_file() {
+            return Err(Problem::VoiceMissing.into());
+        }
+        let speed = (r.meta.speed).map_or(koq_media::tone::NORMAL, koq_media::tone::clamp_speed);
+        let recipe = r.meta.recipe.clone();
+        let mut late = 0.0;
+        let mut song = if let Some(txt) = txt {
+            let bytes = std::fs::read(txt).map_err(|_| Problem::BrokenSong)?;
+            let song = Song::parse(&bytes).map_err(|_| Problem::BrokenSong)?;
+            if !r.relink(txt, &song)? {
+                return Err(Problem::MusicMissing.into());
+            }
+            // Outra cópia pode começar noutro ponto (outro `#GAP`).
+            late = recipe.map_or(0.0, |r| start_of(&song) - r.start_s);
+            let own = {
+                let d = data()?;
+                recordings::folder(&d.config, &d.dir)
+            };
+            // Da próxima vez ela já abre sozinha. As do 1.x são só lidas.
+            if late.abs() < 0.001 && json.starts_with(own) {
+                let _ = r.save_meta();
+            }
+            song
+        } else {
+            let m = &mut r.meta;
+            (m.instrumental, m.vocals_original, m.mix) = (None, None, None);
+            recipe
+                .and_then(|r| song_from_chart(&r.chart, r.start_s, &m.artist, &m.title))
+                .unwrap_or(Song {
+                    header: std::collections::BTreeMap::new(),
+                    notes: Vec::new(),
+                    lines: Vec::new(),
+                    warnings: Vec::new(),
+                })
+        };
+        song.transpose(r.meta.transpose.unwrap_or(0));
+        song.retime(speed);
+        let late = late * f64::from(koq_media::tone::NORMAL) / f64::from(speed);
+        Self::start(r.meta, song, &r.flac, None, late)
     }
 
     /// A sessão de outra pessoa, com a curva e a nota originais. `txt` = a mesma música neste PC; `None` = só a voz.
@@ -154,19 +199,21 @@ impl Session {
                 .ok_or(Problem::BrokenSong)?
         };
         // As mesmas notas, mas a cópia daqui pode começar noutro ponto (outro `#GAP`).
-        let first = song.notes.iter().find(|n| n.kind.pitched());
-        let late = first.map_or(0.0, |n| n.start) - curve.start_s;
+        let late = start_of(&song) - curve.start_s;
         curve.points.iter_mut().for_each(|p| p.0 += late);
         let points = curve.points;
-        Self::start(meta, song, &voice, Some(Shared { points, late }))
+        Self::start(meta, song, &voice, Some(points), late)
     }
 
     /// `song` já no tom e no andamento de `meta`. Sem arquivo de música em `meta`, toca só a voz.
+    /// `shared` = a curva medida ao vivo, na sessão de outra pessoa (já no tempo da música daqui). `late` = quanto a voz
+    /// anda (s).
     fn start(
         meta: Meta,
         song: Song,
         voice_file: &Path,
-        shared: Option<Shared>,
+        shared: Option<Vec<(f64, Option<f64>)>>,
+        late: f64,
     ) -> Result<Self, AppError> {
         let m = &meta;
         let tone = m.transpose.unwrap_or(0);
@@ -214,8 +261,8 @@ impl Session {
         let output = output.map_err(audio_problem)?;
         let rate = output.rate;
         let mut sung = tracks::load_voice(voice_file, rate)?;
-        if let Some(s) = &shared {
-            sung = moved(sung, (s.late * f64::from(rate)).round() as i64);
+        sung = moved(sung, (late * f64::from(rate)).round() as i64);
+        if shared.is_some() {
             same_volume(&mut sung, rate);
         }
         let loaded = match music {
@@ -281,7 +328,7 @@ impl Session {
             gain_db,
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
-            sung: shared.map(|s| s.points),
+            sung: shared,
             meta,
         })
     }
@@ -566,12 +613,6 @@ impl Drop for Session {
     fn drop(&mut self) {
         self.close();
     }
-}
-
-/// O que muda na sessão de outra pessoa: a curva dela (já no tempo da música daqui) e quanto a voz anda (s).
-struct Shared {
-    points: Vec<(f64, Option<f64>)>,
-    late: f64,
 }
 
 /// `voice` começando `by` amostras depois (antes, se negativo).

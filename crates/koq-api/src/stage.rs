@@ -1307,6 +1307,10 @@ impl Thread {
         meta.fold_octave = Some(any_octave);
         meta.mic_delay_ms = Some(self.latency_ms.round());
         meta.karaoke_version = Some(koq_core::VERSION.into());
+        meta.recipe = Some(recordings::Recipe::of(
+            &o.song,
+            crate::api::usdb::number_of(&o.txt),
+        ));
         for (key, value) in [
             ("program", "kara-o-que"),
             ("input_device", &o.microphone),

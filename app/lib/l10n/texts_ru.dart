@@ -938,6 +938,17 @@ class TextsRu extends Texts {
   }
 
   @override
+  String get lostSong => 'Sem a música';
+
+  @override
+  String get lostTip =>
+      'A música não está mais neste computador. Abra para trazê-la de volta ou ouvir só a voz.';
+
+  @override
+  String get lostUnknown =>
+      'O programa não sabe de qual versão do USDB esta música veio, então não pode baixá-la. Você pode ouvir só a voz.';
+
+  @override
   String get cantOpen => 'Не открывается';
 
   @override

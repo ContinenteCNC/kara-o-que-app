@@ -35,7 +35,8 @@ pub fn share_files(session: i64) -> Result<ShareFiles, AppError> {
     Ok(ShareFiles {
         voice,
         curve: curve.to_bytes(),
-        usdb: usdb::number_of(&recording.meta.song_txt),
+        usdb: (recording.meta.recipe.as_ref().and_then(|r| r.usdb))
+            .or_else(|| usdb::number_of(&recording.meta.song_txt)),
     })
 }
 

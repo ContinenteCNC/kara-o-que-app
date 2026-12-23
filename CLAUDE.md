@@ -330,6 +330,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Sem a música (0.20.3, pedidos do dono): escala é criada de novo a partir do `chart` (`scale::from_chart`, mesmo hash, som
   de piano); com o número do USDB, `FetchSong` baixa, prepara e abre a sessão (o hash tem de bater); sem o número, só a voz.
   Nunca mandar a pessoa escolher a versão no site.
+- Gravação sem a música (0.20.4): `Meta.recipe` (hash, `chart`, começo, som da escala, número do USDB) no JSON; as de antes
+  ganham em `list_recordings` (nunca as do 1.x). `lost_song` diz o que dá para fazer, `_bring` (share.dart) faz, o mesmo do
+  placar mundial, e `Session::open_lost` abre e grava os caminhos novos.
 - Retirar (`withdraw_score`) só em Placar > Mundial, nas contas com login neste PC (Tirar ou Del), nunca no resultado
   nem no Histórico; enviar pelo resultado volta à Biblioteca (decisões do dono, 0.20.1).
 - Excluir a conta apaga os arquivos ANTES do `delete_account` (o banco não apaga do Storage).

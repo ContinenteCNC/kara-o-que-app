@@ -4,6 +4,7 @@ use crate::config::Config;
 use crate::curve::SungCurve;
 use crate::songs::Files;
 use crate::{Result, StoreError, now, song_key, write_atomic};
+use koq_core::summary::{chart, song_hash};
 use koq_core::ultrastar::Song;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -113,8 +114,48 @@ pub struct Meta {
     pub mic_delay_ms: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub karaoke_version: Option<String>,
+    /// O que basta para ouvir a gravação se a música sair do PC. Desde a 0.20.4.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recipe: Option<Recipe>,
     #[serde(flatten)]
     pub other: Map<String, Value>,
+}
+
+/// As notas da música e de onde ela veio: dá para criar a escala de novo, baixar a mesma versão ou mostrar as notas.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Recipe {
+    /// [`koq_core::summary::song_hash`].
+    pub hash: String,
+    /// [`koq_core::summary::chart`].
+    pub chart: String,
+    /// Começo da primeira nota (s), no andamento original.
+    pub start_s: f64,
+    /// Som da escala de treino ("piano", "synth").
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sound: Option<String>,
+    /// Número da música no USDB.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub usdb: Option<u32>,
+}
+
+impl Recipe {
+    /// `song` no tom e no andamento originais.
+    pub fn of(song: &Song, usdb: Option<u32>) -> Self {
+        Self {
+            hash: song_hash(song),
+            chart: chart(song),
+            start_s: start_of(song),
+            sound: song.tag(koq_core::scale::TAG).map(str::to_owned),
+            usdb,
+        }
+    }
+}
+
+/// Começo da primeira nota que pontua (s).
+pub fn start_of(song: &Song) -> f64 {
+    let first = song.notes.iter().find(|n| n.kind.pitched());
+    first.map_or(0.0, |n| n.start)
 }
 
 /// O que se sabe só depois de cantar.
@@ -257,6 +298,24 @@ impl Recording {
         }
     }
 
+    /// Grava o JSON de novo, com o que mudou em `meta`.
+    pub fn save_meta(&self) -> Result<()> {
+        write_atomic(&self.json, &serde_json::to_vec_pretty(&self.meta)?)
+    }
+
+    /// A música voltou ao PC em `txt`: a gravação passa a usar esses arquivos. `false` = a música não tem áudio.
+    pub fn relink(&mut self, txt: &Path, song: &Song) -> Result<bool> {
+        let files = Files::of(txt, song);
+        let Some((music, vocal)) = files.playable() else {
+            return Ok(false);
+        };
+        self.meta.song_txt = std::path::absolute(txt)?;
+        self.meta.instrumental = Some(FileMark::of(music)?);
+        self.meta.vocals_original = vocal.map(FileMark::of).transpose()?;
+        self.meta.mix = None;
+        Ok(true)
+    }
+
     /// Apaga o FLAC, o JSON e as curvas.
     pub fn delete(&self) -> Result<()> {
         for path in self.files() {
@@ -396,6 +455,36 @@ mod tests {
 
     fn write(bytes: usize) -> impl FnOnce(&Path) -> std::io::Result<()> {
         move |p| std::fs::write(p, vec![0; bytes])
+    }
+
+    #[test]
+    fn a_recording_finds_its_song_again() {
+        let dir = Folder::new("recipe");
+        let d = &dir.path;
+        let text =
+            "#ARTIST:A\n#TITLE:T\n#MP3:a.mp3\n#BPM:300\n#GAP:1500\n: 0 4 2 la\n* 4 4 5 la\nE\n";
+        let song = Song::parse(text.as_bytes()).unwrap();
+        let mut m = meta("2026-12-23T10:00:00", "Ana");
+        m.recipe = Some(Recipe::of(&song, Some(77)));
+        let saved = save(d, m, write(10)).unwrap();
+        assert_eq!(saved.problem(), Some(Problem::SongMissing));
+        let mut r = Recording::open(&saved.json).unwrap();
+        let recipe = r.meta.recipe.clone().unwrap();
+        assert_eq!((recipe.usdb, recipe.start_s), (Some(77), 1.5));
+        assert_eq!(recipe.sound, None);
+        // Voltou, noutra pasta.
+        let folder = d.join("outra");
+        std::fs::create_dir_all(&folder).unwrap();
+        let txt = folder.join("m.txt");
+        std::fs::write(&txt, text).unwrap();
+        assert!(!r.relink(&txt, &song).unwrap());
+        std::fs::write(folder.join("a.mp3"), "x").unwrap();
+        assert!(r.relink(&txt, &song).unwrap());
+        r.save_meta().unwrap();
+        let again = Recording::open(&saved.json).unwrap();
+        assert_eq!(again.problem(), None);
+        assert_eq!(again.meta.recipe, r.meta.recipe);
+        assert_eq!(again.meta.user.as_deref(), Some("Ana"));
     }
 
     #[test]

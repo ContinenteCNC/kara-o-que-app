@@ -934,6 +934,17 @@ class TextsEn extends Texts {
   }
 
   @override
+  String get lostSong => 'Song missing';
+
+  @override
+  String get lostTip =>
+      'The song is no longer on this computer. Open it to bring the song back or to listen to the voice only.';
+
+  @override
+  String get lostUnknown =>
+      'The program does not know which USDB version this song came from, so it cannot download it. You can listen to the voice only.';
+
+  @override
   String get cantOpen => 'Can\'t open';
 
   @override

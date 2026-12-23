@@ -1730,6 +1730,24 @@ abstract class Texts {
   /// **'{time} cantados'**
   String sungFor(String time);
 
+  /// No description provided for @lostSong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem a música'**
+  String get lostSong;
+
+  /// No description provided for @lostTip.
+  ///
+  /// In pt, this message translates to:
+  /// **'A música não está mais neste computador. Abra para trazê-la de volta ou ouvir só a voz.'**
+  String get lostTip;
+
+  /// No description provided for @lostUnknown.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa não sabe de qual versão do USDB esta música veio, então não pode baixá-la. Você pode ouvir só a voz.'**
+  String get lostUnknown;
+
   /// No description provided for @cantOpen.
   ///
   /// In pt, this message translates to:

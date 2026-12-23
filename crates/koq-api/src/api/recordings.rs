@@ -1,12 +1,14 @@
 //! Gravações: lista, ouvir com efeitos, exportar e apagar.
 
-use super::share::SharedSession;
+use super::exercise::{ScaleRequest, scale_with_sound};
+use super::share::{SharedSession, song_with_hash};
 use super::stage::{Frame, OriginalVoice, SongView};
-use super::{AppError, Problem};
+use super::{AppError, Problem, usdb};
 use crate::data::data;
 use crate::playback::Session;
 use crate::tracks;
 use koq_core::fx;
+use koq_core::ultrastar::Song;
 use koq_store::recordings as store;
 use std::path::{Path, PathBuf};
 
@@ -40,13 +42,23 @@ fn problem(p: store::Problem) -> Problem {
 
 /// Todas, da mais nova para a mais antiga, com as do Karaokê 1.x.
 pub fn list_recordings() -> Result<Vec<RecordingCard>, AppError> {
-    let folders = {
+    let (own, old) = {
         let d = data()?;
-        let mut all = store::old_folders(&d.config);
-        all.insert(0, store::folder(&d.config, &d.dir));
-        all
+        (
+            store::folder(&d.config, &d.dir),
+            store::old_folders(&d.config),
+        )
     };
-    let cards = store::list(&folders).into_iter().map(|r| RecordingCard {
+    let mut folders = old;
+    folders.insert(0, own.clone());
+    let mut all = store::list(&folders);
+    for r in &mut all {
+        // As do 1.x são só lidas.
+        if r.meta.recipe.is_none() && r.json.starts_with(&own) {
+            fill_recipe(r);
+        }
+    }
+    let cards = all.into_iter().map(|r| RecordingCard {
         json: r.json.to_string_lossy().into_owned(),
         points: r.meta.points(),
         tone: r.meta.transpose.unwrap_or(0),
@@ -60,6 +72,66 @@ pub fn list_recordings() -> Result<Vec<RecordingCard>, AppError> {
         sung_seconds: r.meta.sung_seconds,
     });
     Ok(cards.collect())
+}
+
+/// Gravação de antes da 0.20.4: guarda as notas enquanto a música está aqui, para o dia em que não estiver.
+fn fill_recipe(r: &mut store::Recording) {
+    let Some(song) = std::fs::read(&r.meta.song_txt)
+        .ok()
+        .and_then(|b| Song::parse(&b).ok())
+    else {
+        return;
+    };
+    let recipe = store::Recipe::of(&song, usdb::number_of(&r.meta.song_txt));
+    // O `.txt` mudou de notas depois da gravação: não é mais a música cantada.
+    let sung = sung_hash(r);
+    if sung.is_none_or(|h| h == recipe.hash) {
+        r.meta.recipe = Some(recipe);
+        let _ = r.save_meta();
+    }
+}
+
+fn sung_hash(r: &store::Recording) -> Option<String> {
+    let json = r.json.to_string_lossy();
+    data().ok()?.db.hash_of_recording(&json).ok()?
+}
+
+/// O que se sabe da música de uma gravação que não está mais onde estava.
+pub struct LostSong {
+    pub artist: String,
+    pub title: String,
+    /// A mesma música (as mesmas notas) noutro lugar da biblioteca.
+    pub txt: Option<String>,
+    /// As notas cantadas; `None` = gravação antiga demais para saber.
+    pub hash: Option<String>,
+    /// É uma escala de treino: dá para criar igual.
+    pub scale: Option<ScaleRequest>,
+    /// Número no USDB: dá para baixar a mesma versão.
+    pub usdb: Option<u32>,
+}
+
+/// `None` = a música está no lugar, é só abrir.
+pub fn lost_song(json: String) -> Result<Option<LostSong>, AppError> {
+    let r = store::Recording::open(Path::new(&json))?;
+    match r.problem() {
+        None => return Ok(None),
+        Some(store::Problem::VoiceMissing) => return Err(Problem::VoiceMissing.into()),
+        Some(_) => {}
+    }
+    let recipe = r.meta.recipe.as_ref();
+    let hash = recipe.map(|r| r.hash.clone()).or_else(|| sung_hash(&r));
+    let txt = match &hash {
+        Some(h) => song_with_hash(h.clone())?,
+        None => None,
+    };
+    Ok(Some(LostSong {
+        txt,
+        scale: recipe.and_then(|r| scale_with_sound(&r.chart, r.sound.as_deref())),
+        usdb: (recipe.and_then(|r| r.usdb)).or_else(|| usdb::number_of(&r.meta.song_txt)),
+        hash,
+        artist: r.meta.artist,
+        title: r.meta.title,
+    }))
 }
 
 /// Apaga os arquivos; a nota continua no histórico.
@@ -184,6 +256,11 @@ pub struct Playback(Session);
 impl Playback {
     pub fn open(json: String) -> Result<Playback, AppError> {
         Session::open(Path::new(&json)).map(Playback)
+    }
+
+    /// A gravação com a música noutro lugar da biblioteca ([`lost_song`]); sem ela, só a voz.
+    pub fn open_lost(json: String, txt: Option<String>) -> Result<Playback, AppError> {
+        Session::open_lost(Path::new(&json), txt.as_deref().map(Path::new)).map(Playback)
     }
 
     /// A sessão de outra pessoa, já baixada ([`super::share::keep_shared`]). `txt` = a música na biblioteca

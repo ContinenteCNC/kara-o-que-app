@@ -128,6 +128,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InboxIssue dco_decode_box_autoadd_inbox_issue(dynamic raw);
 
   @protected
+  LostSong dco_decode_box_autoadd_lost_song(dynamic raw);
+
+  @protected
   OriginalVoice dco_decode_box_autoadd_original_voice(dynamic raw);
 
   @protected
@@ -266,6 +269,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<UsdbSong> dco_decode_list_usdb_song(dynamic raw);
 
   @protected
+  LostSong dco_decode_lost_song(dynamic raw);
+
+  @protected
   NoteKind dco_decode_note_kind(dynamic raw);
 
   @protected
@@ -291,6 +297,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   InboxIssue? dco_decode_opt_box_autoadd_inbox_issue(dynamic raw);
+
+  @protected
+  LostSong? dco_decode_opt_box_autoadd_lost_song(dynamic raw);
 
   @protected
   OriginalVoice? dco_decode_opt_box_autoadd_original_voice(dynamic raw);
@@ -560,6 +569,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InboxIssue sse_decode_box_autoadd_inbox_issue(SseDeserializer deserializer);
 
   @protected
+  LostSong sse_decode_box_autoadd_lost_song(SseDeserializer deserializer);
+
+  @protected
   OriginalVoice sse_decode_box_autoadd_original_voice(
     SseDeserializer deserializer,
   );
@@ -710,6 +722,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<UsdbSong> sse_decode_list_usdb_song(SseDeserializer deserializer);
 
   @protected
+  LostSong sse_decode_lost_song(SseDeserializer deserializer);
+
+  @protected
   NoteKind sse_decode_note_kind(SseDeserializer deserializer);
 
   @protected
@@ -737,6 +752,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InboxIssue? sse_decode_opt_box_autoadd_inbox_issue(
     SseDeserializer deserializer,
   );
+
+  @protected
+  LostSong? sse_decode_opt_box_autoadd_lost_song(SseDeserializer deserializer);
 
   @protected
   OriginalVoice? sse_decode_opt_box_autoadd_original_voice(
@@ -1032,6 +1050,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_lost_song(
+    LostSong self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_original_voice(
     OriginalVoice self,
     SseSerializer serializer,
@@ -1227,6 +1251,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_usdb_song(List<UsdbSong> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_lost_song(LostSong self, SseSerializer serializer);
+
+  @protected
   void sse_encode_note_kind(NoteKind self, SseSerializer serializer);
 
   @protected
@@ -1259,6 +1286,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_inbox_issue(
     InboxIssue? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_lost_song(
+    LostSong? self,
     SseSerializer serializer,
   );
 

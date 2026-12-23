@@ -5,18 +5,23 @@
 
 import '../api.dart';
 import '../frb_generated.dart';
+import 'exercise.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'share.dart';
 import 'stage.dart';
 
-// These functions are ignored because they are not marked as `pub`: `chain`, `export_folder`, `problem`
+// These functions are ignored because they are not marked as `pub`: `chain`, `export_folder`, `fill_recipe`, `problem`, `sung_hash`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
 
 /// Todas, da mais nova para a mais antiga, com as do Karaokê 1.x.
 Future<List<RecordingCard>> listRecordings() =>
     RustLib.instance.api.crateApiRecordingsListRecordings();
+
+/// `None` = a música está no lugar, é só abrir.
+Future<LostSong?> lostSong({required String json}) =>
+    RustLib.instance.api.crateApiRecordingsLostSong(json: json);
 
 /// Apaga os arquivos; a nota continua no histórico.
 Future<void> deleteRecording({required String json}) =>
@@ -59,6 +64,13 @@ abstract class Playback implements RustOpaqueInterface {
   static Future<Playback> open({required String json}) =>
       RustLib.instance.api.crateApiRecordingsPlaybackOpen(json: json);
 
+  /// A gravação com a música noutro lugar da biblioteca ([`lost_song`]); sem ela, só a voz.
+  static Future<Playback> openLost({required String json, String? txt}) =>
+      RustLib.instance.api.crateApiRecordingsPlaybackOpenLost(
+        json: json,
+        txt: txt,
+      );
+
   /// A sessão de outra pessoa, já baixada ([`super::share::keep_shared`]). `txt` = a música na biblioteca
   /// ([`super::share::song_with_hash`]); sem ela, só a voz e a curva.
   static Future<Playback> openShared({
@@ -92,6 +104,54 @@ abstract class Playback implements RustOpaqueInterface {
   });
 
   Future<PlaybackView> view();
+}
+
+/// O que se sabe da música de uma gravação que não está mais onde estava.
+class LostSong {
+  final String artist;
+  final String title;
+
+  /// A mesma música (as mesmas notas) noutro lugar da biblioteca.
+  final String? txt;
+
+  /// As notas cantadas; `None` = gravação antiga demais para saber.
+  final String? hash;
+
+  /// É uma escala de treino: dá para criar igual.
+  final ScaleRequest? scale;
+
+  /// Número no USDB: dá para baixar a mesma versão.
+  final int? usdb;
+
+  const LostSong({
+    required this.artist,
+    required this.title,
+    this.txt,
+    this.hash,
+    this.scale,
+    this.usdb,
+  });
+
+  @override
+  int get hashCode =>
+      artist.hashCode ^
+      title.hashCode ^
+      txt.hashCode ^
+      hash.hashCode ^
+      scale.hashCode ^
+      usdb.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LostSong &&
+          runtimeType == other.runtimeType &&
+          artist == other.artist &&
+          title == other.title &&
+          txt == other.txt &&
+          hash == other.hash &&
+          scale == other.scale &&
+          usdb == other.usdb;
 }
 
 /// O que a tela precisa saber ao abrir uma gravação.

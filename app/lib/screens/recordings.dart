@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../rows.dart';
+import '../src/rust/api.dart';
 import '../src/rust/api/recordings.dart';
 import '../texts.dart';
 import '../theme.dart';
@@ -117,7 +118,8 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
 
   void _open(int i) {
     final r = _shown[i];
-    if (r.problem case final problem?) {
+    // Sem a música ainda há o que fazer (`openRecording`); sem a voz, não.
+    if (r.problem case final problem? when !_songLost(r)) {
       final (title, detail) = textOf(problem);
       tell(context, '$title. $detail');
       return;
@@ -125,6 +127,9 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
     _lastJson = r.json;
     widget.onOpen(r.json);
   }
+
+  bool _songLost(RecordingCard r) =>
+      r.problem == Problem.musicMissing || r.problem == Problem.brokenSong;
 
   Future<void> _delete() async {
     final shown = _shown;
@@ -239,6 +244,14 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
                 width: 130,
                 child: r.problem == null
                     ? Text(tr.sungFor(clock(r.sungSeconds)), style: soft)
+                    : _songLost(r)
+                    ? Tooltip(
+                        message: tr.lostTip,
+                        child: Text(
+                          tr.lostSong,
+                          style: inter(14, color: Palco.amber),
+                        ),
+                      )
                     : Text(tr.cantOpen, style: inter(14, color: Palco.bad)),
               ),
             ],

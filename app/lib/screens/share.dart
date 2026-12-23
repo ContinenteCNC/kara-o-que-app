@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../online.dart';
 import '../rows.dart';
-import '../src/rust/api/exercise.dart' show scaleOfChart;
+import '../src/rust/api/exercise.dart' show ScaleRequest, scaleOfChart;
 import '../src/rust/api/online.dart' show UploadStatus;
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/share.dart';
@@ -87,8 +87,8 @@ Future<bool> askAutoVoice(BuildContext context, String username) => confirm(
 
 enum _Missing { download, voice }
 
-/// Baixa a sessão de uma nota do placar mundial e acha a música na biblioteca. Uma escala que não está aqui é criada de
-/// novo, igual; uma música, baixada e preparada ali mesmo, se a sessão diz qual é a versão do USDB. Ou só a voz. Devolve quem abre a sessão; `null` = não vai tocar agora.
+/// Baixa a sessão de uma nota do placar mundial e acha a música na biblioteca, ou a traz de volta ([_bring]). Devolve
+/// quem abre a sessão; `null` = não vai tocar agora.
 Future<Future<Playback> Function()?> hearShared(
   BuildContext context,
   int score, {
@@ -101,20 +101,19 @@ Future<Future<Playback> Function()?> hearShared(
     if (!context.mounted) return null;
     ScaffoldMessenger.of(context).clearSnackBars();
     if (txt == null) {
-      if (scaleOfChart(chart: heard.session.chart) case final scale?) {
-        tell(context, tr.hearScale);
-        txt = (await writeScale(scale, remember: false)).txt;
-        if (!context.mounted) return null;
-      }
-    }
-    if (txt == null) {
-      final choice = await _askMissing(context, heard);
-      if (choice == null) return null;
-      if (choice == _Missing.download && context.mounted) {
-        final fetched = await _fetch(context, heard, english: english);
-        if (fetched == null) return null;
-        if (fetched is FetchedSong) txt = fetched.txt;
-      }
+      final s = heard.session;
+      final got = await _bring(
+        context,
+        artist: s.artist,
+        title: s.title,
+        hash: heard.songHash,
+        scale: scaleOfChart(chart: s.chart),
+        usdb: heard.usdb,
+        unknown: tr.hearMissingUnknown,
+        english: english,
+      );
+      if (got == null) return null;
+      txt = got.txt;
     }
     return () => Playback.openShared(shared: heard.session, txt: txt);
   } catch (e) {
@@ -123,61 +122,118 @@ Future<Future<Playback> Function()?> hearShared(
   }
 }
 
-Future<_Missing?> _askMissing(BuildContext context, Heard heard) =>
-    showDialog<_Missing>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Palco.surface,
-        title: Text(tr.hearMissing, style: sora(22, FontWeight.w700)),
-        content: SizedBox(
-          width: 460,
-          child: Text(
-            [
-              '${heard.session.title} · ${heard.session.artist}',
-              heard.usdb == null
-                  ? tr.hearMissingUnknown
-                  : tr.hearMissingDownload,
-            ].join('\n\n'),
-            style: inter(15, color: Palco.secondary),
-          ),
-        ),
-        actions: [
-          StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
-          StageButton(
-            tr.hearOnlyVoice,
-            primary: heard.usdb == null,
-            autofocus: heard.usdb == null,
-            onPressed: () => Navigator.pop(context, _Missing.voice),
-          ),
-          if (heard.usdb != null)
-            StageButton(
-              tr.hearDownload,
-              primary: true,
-              autofocus: true,
-              onPressed: () => Navigator.pop(context, _Missing.download),
-            ),
-        ],
-      ),
-    );
-
-/// Baixa e prepara a música com o andamento na tela. `null` = a pessoa fechou (o que já começou continua na fila).
-Future<Fetched?> _fetch(
+/// Abre uma gravação deste PC. Se a música não está mais no lugar, procura as mesmas notas na biblioteca ou a traz de
+/// volta ([_bring]). `null` = não vai tocar agora.
+Future<Future<Playback> Function()?> openRecording(
   BuildContext context,
-  Heard heard, {
+  String json, {
   required bool english,
-}) => showDialog<Fetched>(
-  context: context,
-  // Um clique fora não perde o andamento.
-  barrierDismissible: false,
-  builder: (_) => FetchSong(
-    song: UsdbSong(
-      id: heard.usdb!,
-      artist: heard.session.artist,
-      title: heard.session.title,
-      extra: const [],
-      have: UsdbHave.no,
+}) async {
+  try {
+    final lost = await lostSong(json: json);
+    if (lost == null) return () => Playback.open(json: json);
+    if (!context.mounted) return null;
+    var txt = lost.txt;
+    if (txt == null) {
+      final got = await _bring(
+        context,
+        artist: lost.artist,
+        title: lost.title,
+        hash: lost.hash,
+        scale: lost.scale,
+        usdb: lost.usdb,
+        unknown: tr.lostUnknown,
+        english: english,
+      );
+      if (got == null) return null;
+      txt = got.txt;
+    }
+    return () => Playback.openLost(json: json, txt: txt);
+  } catch (e) {
+    if (context.mounted) tell(context, _why(e));
+    return null;
+  }
+}
+
+/// Uma música que não está neste computador: a escala é criada de novo, igual; a do USDB é baixada e preparada ali mesmo;
+/// das outras ([unknown] explica), só a voz. Devolve o `.txt` (`null` nele = só a voz); `null` = a pessoa desistiu.
+Future<({String? txt})?> _bring(
+  BuildContext context, {
+  required String artist,
+  required String title,
+  required String? hash,
+  required ScaleRequest? scale,
+  required int? usdb,
+  required String unknown,
+  required bool english,
+}) async {
+  if (scale != null) {
+    tell(context, tr.hearScale);
+    return (txt: (await writeScale(scale, remember: false)).txt);
+  }
+  // Sem saber as notas, não daria para conferir se a versão baixada é a mesma.
+  final known = hash != null && usdb != null;
+  final choice = await _askMissing(
+    context,
+    '$title · $artist',
+    known ? tr.hearMissingDownload : unknown,
+    download: known,
+  );
+  if (choice == null || !context.mounted) return null;
+  if (choice == _Missing.voice || !known) return (txt: null);
+  final fetched = await showDialog<Fetched>(
+    context: context,
+    // Um clique fora não perde o andamento.
+    barrierDismissible: false,
+    builder: (_) => FetchSong(
+      song: UsdbSong(
+        id: usdb,
+        artist: artist,
+        title: title,
+        extra: const [],
+        have: UsdbHave.no,
+      ),
+      hash: hash,
+      english: english,
     ),
-    hash: heard.songHash,
-    english: english,
+  );
+  return switch (fetched) {
+    // Fechou: o que já começou continua na fila.
+    null => null,
+    FetchedSong(:final txt) => (txt: txt),
+    FetchedVoiceOnly() => (txt: null),
+  };
+}
+
+Future<_Missing?> _askMissing(
+  BuildContext context,
+  String song,
+  String detail, {
+  required bool download,
+}) => showDialog<_Missing>(
+  context: context,
+  builder: (context) => AlertDialog(
+    backgroundColor: Palco.surface,
+    title: Text(tr.hearMissing, style: sora(22, FontWeight.w700)),
+    content: SizedBox(
+      width: 460,
+      child: Text('$song\n\n$detail', style: inter(15, color: Palco.secondary)),
+    ),
+    actions: [
+      StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
+      StageButton(
+        tr.hearOnlyVoice,
+        primary: !download,
+        autofocus: !download,
+        onPressed: () => Navigator.pop(context, _Missing.voice),
+      ),
+      if (download)
+        StageButton(
+          tr.hearDownload,
+          primary: true,
+          autofocus: true,
+          onPressed: () => Navigator.pop(context, _Missing.download),
+        ),
+    ],
   ),
 );

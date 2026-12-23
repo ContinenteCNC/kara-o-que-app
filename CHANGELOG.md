@@ -2,6 +2,10 @@
 
 ## 0.20.4 (2026-12-23)
 
+- Gravações (e Histórico): se a música não está mais neste computador, abrir a gravação cria a escala de novo ou baixa a
+  mesma versão do USDB, prepara e toca, como no placar mundial; sem saber a versão, toca só a voz (pedido do dono). A
+  lista mostra "Sem a música" no lugar de "Não abre". Para isso, cada gravação passa a guardar as notas e o número do USDB;
+  as antigas ganham esses dados ao abrir Gravações, enquanto a música ainda está no computador.
 - Resultado: ao salvar, a tela muda na hora e o botão "Enviar ao placar mundial" já aparece, em cinza, enquanto a gravação
   é comprimida (pedido do dono). Antes, a tela aparecia sem ele e o botão surgia segundos depois.
 - Fechar o programa logo depois de salvar espera a gravação terminar de ser guardada.

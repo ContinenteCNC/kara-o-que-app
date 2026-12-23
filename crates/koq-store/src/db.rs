@@ -555,6 +555,19 @@ impl Db {
             .optional()?)
     }
 
+    /// O hash da música de uma gravação, pela sessão dela.
+    pub fn hash_of_recording(&self, json: &str) -> Result<Option<String>> {
+        let found: Option<Option<String>> = self
+            .sql
+            .query_row(
+                "SELECT song_hash FROM sessions WHERE recording_json = ?1",
+                [json],
+                |r| r.get(0),
+            )
+            .optional()?;
+        Ok(found.flatten())
+    }
+
     /// Cantores ligados a uma conta do ranking online.
     pub fn linked_users(&self) -> Result<Vec<i64>> {
         let mut q = self

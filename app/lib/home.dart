@@ -491,6 +491,19 @@ class _HomeState extends State<Home> {
     }
   }
 
+  /// Ouve uma gravação deste PC; se falta a música, tenta trazê-la de volta antes.
+  Future<void> _play(String json) async {
+    if (_hearing) return;
+    _hearing = true;
+    final open = await openRecording(context, json, english: _english);
+    _hearing = false;
+    if (open == null || !mounted || _open != null) return;
+    setState(() {
+      _playing = open;
+      _playingShared = false;
+    });
+  }
+
   /// Ouve a sessão de alguém do placar mundial.
   Future<void> _hear(int score) async {
     if (_hearing) return;
@@ -698,10 +711,6 @@ class _HomeState extends State<Home> {
         onBack: () => setState(() => _playing = null),
       );
     }
-    void play(String json) => setState(() {
-      _playing = () => Playback.open(json: json);
-      _playingShared = false;
-    });
     void home() => _go(Section.sing);
     return switch (_section) {
       Section.sing => SingersScreen(
@@ -724,10 +733,14 @@ class _HomeState extends State<Home> {
       ),
       Section.recordings => RecordingsScreen(
         singer: _singer?.name,
-        onOpen: play,
+        onOpen: _play,
         onBack: home,
       ),
-      Section.scores => ScoresScreen(onOpen: play, onHear: _hear, onBack: home),
+      Section.scores => ScoresScreen(
+        onOpen: _play,
+        onHear: _hear,
+        onBack: home,
+      ),
       Section.settings => SettingsScreen(
         onBack: home,
         devicesChanged: _devicesSeen,
