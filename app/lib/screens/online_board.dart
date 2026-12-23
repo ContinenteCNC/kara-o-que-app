@@ -9,6 +9,7 @@ import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'scores.dart' show PlaceRow;
+import 'share.dart' show withdrawOnline;
 
 /// Aba Online do Placar: as músicas do placar online (lista "Geral") e o top de cada uma, com as contas
 /// deste PC em destaque.
@@ -64,7 +65,8 @@ class _OnlineBoardState extends State<OnlineBoard> {
     _load();
   }
 
-  Future<void> _load() async {
+  /// [again]: depois de retirar uma sessão; a música pode ter saído da lista.
+  Future<void> _load({bool again = false}) async {
     setState(() => _error = null);
     try {
       final (board, names) = await (
@@ -77,7 +79,7 @@ class _OnlineBoardState extends State<OnlineBoard> {
         _names = names;
       });
       final focus = widget.focusHash;
-      if (focus != null && !board.any((s) => s.hash == focus)) {
+      if (!again && focus != null && !board.any((s) => s.hash == focus)) {
         tell(context, tr.boardNoSong);
       }
       await _pickRow(_row);
@@ -122,20 +124,21 @@ class _OnlineBoardState extends State<OnlineBoard> {
     _pickRow(_row);
   }
 
-  /// Tecla O: ouve a sessão liberada desta música; com várias, pergunta de quem.
-  Future<void> _hear() async {
-    if (_loadingTop) return;
-    final open = [
-      for (final p in [..._top, for (final r in _outside) r.entry])
-        if (p.shared && p.score != null) p,
-    ];
-    if (open.isEmpty) return tell(context, tr.hearNone);
-    if (open.length == 1) return widget.onHear(open.single.score!);
-    final score = await showDialog<int>(
+  Iterable<OnlinePlace> get _shownPlaces =>
+      _top.followedBy(_outside.map((r) => r.entry));
+
+  /// Uma nota entre várias, perguntando de quem; com uma só, ela mesma.
+  Future<OnlinePlace?> _choose(
+    List<OnlinePlace> places,
+    String title,
+    IconData? icon,
+  ) async {
+    if (places.length == 1) return places.single;
+    return showDialog<OnlinePlace>(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Palco.surface,
-        title: Text(tr.hearWho, style: sora(22, FontWeight.w700)),
+        title: Text(title, style: sora(22, FontWeight.w700)),
         content: SizedBox(
           width: 420,
           child: SingleChildScrollView(
@@ -144,12 +147,12 @@ class _OnlineBoardState extends State<OnlineBoard> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 8,
               children: [
-                for (final (i, p) in open.indexed)
+                for (final (i, p) in places.indexed)
                   StageButton(
                     '${p.username} · ${points(p.points)}',
-                    icon: Icons.headphones_rounded,
+                    icon: icon,
                     autofocus: i == 0,
-                    onPressed: () => Navigator.pop(context, p.score),
+                    onPressed: () => Navigator.pop(context, p),
                   ),
               ],
             ),
@@ -160,7 +163,42 @@ class _OnlineBoardState extends State<OnlineBoard> {
         ],
       ),
     );
-    if (score != null) widget.onHear(score);
+  }
+
+  /// Tecla O: ouve a sessão desta música; com várias, pergunta de quem.
+  Future<void> _hear() async {
+    if (_loadingTop) return;
+    final open = [
+      for (final p in _shownPlaces)
+        if (p.shared && p.score != null) p,
+    ];
+    if (open.isEmpty) return tell(context, tr.hearNone);
+    final place = await _choose(open, tr.hearWho, Icons.headphones_rounded);
+    if (place != null) widget.onHear(place.score!);
+  }
+
+  /// A conta deste PC dona da nota, se é uma que se pode retirar.
+  OnlineAccount? _owner(OnlinePlace p) =>
+      p.score == null ? null : Online.instance.accountNamed(p.username);
+
+  /// Tecla Del: retira a sessão da pessoa nesta música.
+  Future<void> _withdrawMine() async {
+    if (_loadingTop) return;
+    final mine = [
+      for (final p in _shownPlaces)
+        if (_owner(p) != null) p,
+    ];
+    if (mine.isEmpty) return tell(context, tr.withdrawNone);
+    final place = await _choose(mine, tr.withdrawWho, null);
+    if (place != null) await _withdraw(place);
+  }
+
+  Future<void> _withdraw(OnlinePlace p) async {
+    final account = _owner(p);
+    if (account == null || !mounted) return;
+    if (await withdrawOnline(context, account.id, p.score!) && mounted) {
+      await _load(again: true);
+    }
   }
 
   @override
@@ -194,6 +232,8 @@ class _OnlineBoardState extends State<OnlineBoard> {
             _filter(!_mine),
         const SingleActivator(LogicalKeyboardKey.keyO, includeRepeats: false):
             _hear,
+        const SingleActivator(LogicalKeyboardKey.delete, includeRepeats: false):
+            _withdrawMine,
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,5 +344,6 @@ class _OnlineBoardState extends State<OnlineBoard> {
     highlight: _isLocal(p.username),
     country: p.country,
     onHear: p.shared && p.score != null ? () => widget.onHear(p.score!) : null,
+    onWithdraw: _owner(p) == null ? null : () => _withdraw(p),
   );
 }

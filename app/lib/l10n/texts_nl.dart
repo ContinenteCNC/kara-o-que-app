@@ -2591,7 +2591,7 @@ class TextsNl extends Texts {
 
   @override
   String get shareDetail =>
-      'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode retirá-la quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.';
+      'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode tirá-la quando quiser, em Placar > Mundial; quem já ouviu pode ter ficado com uma cópia.';
 
   @override
   String get shareYes => 'Enviar nota e voz';
@@ -2651,23 +2651,23 @@ class TextsNl extends Texts {
   String get hearVoiceOnly => 'Só a voz: a música não está neste computador';
 
   @override
-  String get keyWithdraw => 'retirar do placar mundial';
+  String get keyWithdraw => 'tirar do placar mundial';
 
   @override
-  String get withdrawThis => 'Retirar do placar mundial';
+  String get withdrawThis => 'Tirar do placar mundial';
 
   @override
-  String get withdrawAsk => 'Retirar esta sessão do placar mundial?';
+  String get withdrawAsk => 'Tirar esta sessão do placar mundial?';
 
   @override
   String get withdrawDetail =>
-      'A nota, a voz e a curva saem do placar mundial. Neste computador a sessão continua, e você pode enviá-la de novo.';
+      'A nota, a voz e a curva saem do placar mundial. No computador em que foi cantada a sessão continua, e pode ser enviada de novo.';
 
   @override
-  String get withdrawYes => 'Retirar';
+  String get withdrawYes => 'Tirar';
 
   @override
-  String get withdrawWorking => 'Retirando…';
+  String get withdrawWorking => 'Tirando…';
 
   @override
   String get withdrawDone => 'A sessão saiu do placar mundial';
@@ -2695,11 +2695,18 @@ class TextsNl extends Texts {
 
   @override
   String get autoVoiceDetail =>
-      'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e retirar uma sessão no resultado ou no Histórico.';
+      'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
 
   @override
   String get autoVoiceYes => 'Autorizar';
 
   @override
   String get autoVoiceSettings => 'Ajustar o envio automático';
+
+  @override
+  String get withdrawWho => 'Tirar qual sessão?';
+
+  @override
+  String get withdrawNone =>
+      'Você não tem sessão desta música no placar mundial';
 }

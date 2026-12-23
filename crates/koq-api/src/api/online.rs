@@ -194,26 +194,14 @@ pub fn upload_sent(session: i64, remote: i64, replaced: Vec<i64>) -> Result<(), 
     Ok(d.db.set_upload(session, State::Sent, Some(&note))?)
 }
 
-/// Saiu da fila sem ir, ou a pessoa a retirou do placar mundial: pode ser enviada de novo.
+/// Saiu da fila sem ir: pode ser enviada de novo.
 pub fn upload_cleared(session: i64) -> Result<(), AppError> {
     Ok(data()?.db.clear_upload(session)?)
 }
 
-/// Uma sessão no placar mundial: a conta e o número da nota lá.
-pub struct SentScore {
-    pub account: String,
-    pub score: i64,
-}
-
-/// `None` = não está no placar mundial, ou o cantor saiu da conta.
-pub fn sent_score(session: i64) -> Result<Option<SentScore>, AppError> {
-    let d = data()?;
-    let s = d.db.session(session)?.ok_or(Problem::Storage)?;
-    let account = d.db.account(s.user_id)?;
-    Ok(account.zip(s.remote).map(|(a, score)| SentScore {
-        account: a.id,
-        score,
-    }))
+/// A pessoa retirou do placar mundial a nota de número `remote`. Se a sessão é deste PC, pode ser enviada de novo.
+pub fn score_withdrawn(remote: i64) -> Result<(), AppError> {
+    Ok(data()?.db.clear_remote(&[remote])?)
 }
 
 /// A conta autorizou mandar sozinho toda nota que vale, com a voz? `None` = ainda não respondeu.

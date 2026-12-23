@@ -327,6 +327,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   Release): fecha o `submit_score` da 0.19 e APAGA as notas sem voz.
 - Ouvir: `Online.hear` baixa para `cache/sessoes` (200 MB) e confere sempre se ainda é permitido; `song_with_hash` acha a
   música e `Playback::open_shared` desloca voz e curva se o `#GAP` for outro. Sem a música: só a voz, com o `chart`.
+- Retirar (`withdraw_score`) só em Placar > Mundial, nas contas com login neste PC (Tirar ou Del), nunca no resultado
+  nem no Histórico; enviar pelo resultado volta à Biblioteca (decisões do dono, 0.20.1).
 - Excluir a conta apaga os arquivos ANTES do `delete_account` (o banco não apaga do Storage).
 - Email da conta: `Online.refreshEmails` (ao abrir Usuários e Editar conta, ao voltar ao programa e a cada 10 s por 15 min
   depois de pedir a troca).

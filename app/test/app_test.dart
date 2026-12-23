@@ -1894,11 +1894,32 @@ void main() {
     await tester.tap(find.text('Enviar nota e voz'));
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'envia 7');
-    expect(find.text('Enviar ao placar mundial'), findsNothing);
+    // Deu certo: volta à Biblioteca, com o aviso.
     expect(
       find.text('Na fila do placar mundial: vai quando houver internet'),
-      findsWidgets,
+      findsOneWidget,
     );
+    expect(find.text('Mar de Setembro'), findsOneWidget);
+    expect(find.text('Cantar de novo'), findsNothing);
+  });
+
+  testWidgets('envio recusado: fica no resultado e diz', (tester) async {
+    rust
+      ..afterSend = UploadStatus.refused
+      ..stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await key(tester, LogicalKeyboardKey.keyS);
+    await key(tester, LogicalKeyboardKey.keyO);
+    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cantar de novo'), findsOneWidget);
+    expect(find.text('O placar mundial não aceitou esta nota'), findsWidgets);
   });
 
   testWidgets('placar mundial sem conta: tudo opcional', (tester) async {
@@ -2425,9 +2446,7 @@ void main() {
     expect(find.widgetWithText(TextField, 'Banda Aurora'), findsOneWidget);
   });
 
-  testWidgets('enviar com autorização e retirar a sessão inteira', (
-    tester,
-  ) async {
+  testWidgets('enviar pelo Histórico pede autorização', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.tab);
@@ -2443,27 +2462,51 @@ void main() {
     await tester.pumpAndSettle();
     expect(rust.asked, ['envia 1']);
     expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
-    // A mesma tecla retira, se a pessoa confirmar.
+    // Já enviada: só diz isso. Tirar fica no placar mundial.
     await key(tester, LogicalKeyboardKey.keyO);
-    await key(tester, LogicalKeyboardKey.enter);
-    expect(board.asked, isEmpty);
-    await key(tester, LogicalKeyboardKey.keyO);
-    rust.upload = UploadStatus.ready;
-    await tester.tap(find.text('Retirar'));
-    await tester.pumpAndSettle();
-    expect(board.asked, ['retira 1']);
-    expect(find.text('A sessão saiu do placar mundial'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Tirar'), findsNothing);
     // Sem gravação: explica, sem perguntar.
     rust.upload = UploadStatus.noRecording;
-    await key(tester, LogicalKeyboardKey.tab);
     await tester.pumpWidget(const SizedBox());
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit4);
-    await key(tester, LogicalKeyboardKey.tab);
-    await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(find.textContaining('Sem gravação: a nota só vai'), findsOneWidget);
-    expect(find.text('Enviar esta sessão ao placar mundial?'), findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('tirar do placar mundial só as próprias sessões', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await key(tester, LogicalKeyboardKey.keyO);
+    // Ninguém com login: nada a tirar.
+    expect(find.text('ze_voz'), findsOneWidget);
+    expect(find.text('Tirar'), findsNothing);
+    await key(tester, LogicalKeyboardKey.delete);
+    expect(find.textContaining('Você não tem sessão desta'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    final accounts = Online.instance.accounts;
+    accounts.value = const [OnlineAccount('u-9', 'Lia', 'l@x.y')];
+    addTearDown(() => accounts.value = const []);
+    board.two = true;
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    // Só na linha da Lia, e o Enter cai no "Cancelar".
+    expect(find.text('ze_voz'), findsOneWidget);
+    expect(find.text('Tirar'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.delete);
+    expect(find.text('Tirar esta sessão do placar mundial?'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(board.asked, isEmpty);
+    await tester.tap(find.text('Tirar'));
+    await tester.pumpAndSettle();
+    board.two = false;
+    await tester.tap(find.text('Tirar').last);
+    await tester.pumpAndSettle();
+    expect(board.asked, ['tira u-9 42']);
+    expect(find.text('A sessão saiu do placar mundial'), findsOneWidget);
+    expect(find.text('Tirar'), findsNothing);
   });
 
   /// Do cantor com conta ao resultado, com a sessão salva.
@@ -2508,15 +2551,13 @@ void main() {
     expect(rust.asked.where((a) => a.startsWith('envia')), isEmpty);
   });
 
-  testWidgets('sessão enviada sozinha: avisa, retira e leva à opção', (
-    tester,
-  ) async {
+  testWidgets('sessão enviada sozinha: avisa e leva à opção', (tester) async {
     rust
       ..upload = UploadStatus.sent
       ..stage.saveUpload = UploadStatus.pending;
     await resultOfBia(tester);
     expect(find.text('Enviada ao placar mundial'), findsOneWidget);
-    expect(find.text('Retirar do placar mundial'), findsOneWidget);
+    expect(find.text('Tirar do placar mundial'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyA);
     // Abre direto a opção, uma por conta; ligar pede a autorização e liga a gravação.
     expect(find.text('Enviar sozinho as sessões de bia'), findsOneWidget);
@@ -2615,9 +2656,9 @@ class _Board implements OnlineReader {
   }
 
   @override
-  Future<void> withdraw(int session) async {
+  Future<void> withdraw(String account, int score) async {
     if (failure case final f?) throw OnlineError(f);
-    asked.add('retira $session');
+    asked.add('tira $account $score');
   }
 
   @override

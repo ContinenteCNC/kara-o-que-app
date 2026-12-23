@@ -4599,7 +4599,7 @@ abstract class Texts {
   /// No description provided for @shareDetail.
   ///
   /// In pt, this message translates to:
-  /// **'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode retirá-la quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.'**
+  /// **'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode tirá-la quando quiser, em Placar > Mundial; quem já ouviu pode ter ficado com uma cópia.'**
   String get shareDetail;
 
   /// No description provided for @shareYes.
@@ -4707,37 +4707,37 @@ abstract class Texts {
   /// No description provided for @keyWithdraw.
   ///
   /// In pt, this message translates to:
-  /// **'retirar do placar mundial'**
+  /// **'tirar do placar mundial'**
   String get keyWithdraw;
 
   /// No description provided for @withdrawThis.
   ///
   /// In pt, this message translates to:
-  /// **'Retirar do placar mundial'**
+  /// **'Tirar do placar mundial'**
   String get withdrawThis;
 
   /// No description provided for @withdrawAsk.
   ///
   /// In pt, this message translates to:
-  /// **'Retirar esta sessão do placar mundial?'**
+  /// **'Tirar esta sessão do placar mundial?'**
   String get withdrawAsk;
 
   /// No description provided for @withdrawDetail.
   ///
   /// In pt, this message translates to:
-  /// **'A nota, a voz e a curva saem do placar mundial. Neste computador a sessão continua, e você pode enviá-la de novo.'**
+  /// **'A nota, a voz e a curva saem do placar mundial. No computador em que foi cantada a sessão continua, e pode ser enviada de novo.'**
   String get withdrawDetail;
 
   /// No description provided for @withdrawYes.
   ///
   /// In pt, this message translates to:
-  /// **'Retirar'**
+  /// **'Tirar'**
   String get withdrawYes;
 
   /// No description provided for @withdrawWorking.
   ///
   /// In pt, this message translates to:
-  /// **'Retirando…'**
+  /// **'Tirando…'**
   String get withdrawWorking;
 
   /// No description provided for @withdrawDone.
@@ -4779,7 +4779,7 @@ abstract class Texts {
   /// No description provided for @autoVoiceDetail.
   ///
   /// In pt, this message translates to:
-  /// **'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e retirar uma sessão no resultado ou no Histórico.'**
+  /// **'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.'**
   String get autoVoiceDetail;
 
   /// No description provided for @autoVoiceYes.
@@ -4793,6 +4793,18 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Ajustar o envio automático'**
   String get autoVoiceSettings;
+
+  /// No description provided for @withdrawWho.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar qual sessão?'**
+  String get withdrawWho;
+
+  /// No description provided for @withdrawNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você não tem sessão desta música no placar mundial'**
+  String get withdrawNone;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

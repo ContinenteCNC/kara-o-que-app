@@ -42,7 +42,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -850882773;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1624458022;
 
 // Section: executor
 
@@ -3660,6 +3660,39 @@ fn wire__crate__api__exercise__scale_preview_impl(
         },
     )
 }
+fn wire__crate__api__online__score_withdrawn_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "score_withdrawn",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_remote = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::online::score_withdrawn(api_remote)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__online__send_session_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -3687,39 +3720,6 @@ fn wire__crate__api__online__send_session_impl(
             move |context| {
                 transform_result_sse::<_, crate::api::AppError>((move || {
                     let output_ok = crate::api::online::send_session(api_session)?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__online__sent_score_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "sent_score",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_session = <i64>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, crate::api::AppError>((move || {
-                    let output_ok = crate::api::online::sent_score(api_session)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -5626,17 +5626,6 @@ impl SseDecode for Option<crate::api::Problem> {
     }
 }
 
-impl SseDecode for Option<crate::api::online::SentScore> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<crate::api::online::SentScore>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
 impl SseDecode for Option<u32> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6092,18 +6081,6 @@ impl SseDecode for crate::api::exercise::ScaleSound {
             0 => crate::api::exercise::ScaleSound::Piano,
             1 => crate::api::exercise::ScaleSound::Synth,
             _ => unreachable!("Invalid variant for ScaleSound: {}", inner),
-        };
-    }
-}
-
-impl SseDecode for crate::api::online::SentScore {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_account = <String>::sse_decode(deserializer);
-        let mut var_score = <i64>::sse_decode(deserializer);
-        return crate::api::online::SentScore {
-            account: var_account,
-            score: var_score,
         };
     }
 }
@@ -6885,8 +6862,8 @@ fn pde_ffi_dispatcher_primary_impl(
         ),
         87 => wire__crate__api__online__saved_login_impl(port, ptr, rust_vec_len, data_len),
         88 => wire__crate__api__online__saved_logins_impl(port, ptr, rust_vec_len, data_len),
-        91 => wire__crate__api__online__send_session_impl(port, ptr, rust_vec_len, data_len),
-        92 => wire__crate__api__online__sent_score_impl(port, ptr, rust_vec_len, data_len),
+        91 => wire__crate__api__online__score_withdrawn_impl(port, ptr, rust_vec_len, data_len),
+        92 => wire__crate__api__online__send_session_impl(port, ptr, rust_vec_len, data_len),
         93 => wire__crate__api__prepare__separation_models_impl(port, ptr, rust_vec_len, data_len),
         94 => wire__crate__api__online__set_auto_voice_impl(port, ptr, rust_vec_len, data_len),
         95 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
@@ -7838,24 +7815,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::exercise::ScaleSound>
     for crate::api::exercise::ScaleSound
 {
     fn into_into_dart(self) -> crate::api::exercise::ScaleSound {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::online::SentScore {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.account.into_into_dart().into_dart(),
-            self.score.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::online::SentScore {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::online::SentScore>
-    for crate::api::online::SentScore
-{
-    fn into_into_dart(self) -> crate::api::online::SentScore {
         self
     }
 }
@@ -9142,16 +9101,6 @@ impl SseEncode for Option<crate::api::Problem> {
     }
 }
 
-impl SseEncode for Option<crate::api::online::SentScore> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <crate::api::online::SentScore>::sse_encode(value, serializer);
-        }
-    }
-}
-
 impl SseEncode for Option<u32> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -9518,14 +9467,6 @@ impl SseEncode for crate::api::exercise::ScaleSound {
             },
             serializer,
         );
-    }
-}
-
-impl SseEncode for crate::api::online::SentScore {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.account, serializer);
-        <i64>::sse_encode(self.score, serializer);
     }
 }
 

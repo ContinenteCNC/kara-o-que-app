@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.20.1 (2026-12-23)
+
+Ajustes depois do primeiro teste da 0.20.0 (pedidos do dono).
+
+- Retirar uma sessão do placar mundial agora fica em Placar > Mundial, só nas notas das contas deste computador: "Tirar", em
+  vermelho, ao lado da nota, ou a tecla `Del`. Saiu do resultado e do Histórico, onde se confundia com enviar.
+- Depois de enviar ao placar mundial pelo resultado, o programa volta à Biblioteca com o aviso. Se falhar, fica no
+  resultado e diz o motivo.
+
 ## 0.20.0 (2026-12-23)
 
 A nota vai ao placar mundial junto com a voz, e dá para ouvir a sessão dos outros (pedidos do dono). Textos novos só em pt

@@ -58,13 +58,13 @@ Future<void> uploadSent({
   replaced: replaced,
 );
 
-/// Saiu da fila sem ir, ou a pessoa a retirou do placar mundial: pode ser enviada de novo.
+/// Saiu da fila sem ir: pode ser enviada de novo.
 Future<void> uploadCleared({required PlatformInt64 session}) =>
     RustLib.instance.api.crateApiOnlineUploadCleared(session: session);
 
-/// `None` = não está no placar mundial, ou o cantor saiu da conta.
-Future<SentScore?> sentScore({required PlatformInt64 session}) =>
-    RustLib.instance.api.crateApiOnlineSentScore(session: session);
+/// A pessoa retirou do placar mundial a nota de número `remote`. Se a sessão é deste PC, pode ser enviada de novo.
+Future<void> scoreWithdrawn({required PlatformInt64 remote}) =>
+    RustLib.instance.api.crateApiOnlineScoreWithdrawn(remote: remote);
 
 /// A conta autorizou mandar sozinho toda nota que vale, com a voz? `None` = ainda não respondeu.
 Future<bool?> autoVoice({required String account}) =>
@@ -128,25 +128,6 @@ class SavedLogin {
           runtimeType == other.runtimeType &&
           account == other.account &&
           token == other.token;
-}
-
-/// Uma sessão no placar mundial: a conta e o número da nota lá.
-class SentScore {
-  final String account;
-  final PlatformInt64 score;
-
-  const SentScore({required this.account, required this.score});
-
-  @override
-  int get hashCode => account.hashCode ^ score.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SentScore &&
-          runtimeType == other.runtimeType &&
-          account == other.account &&
-          score == other.score;
 }
 
 /// Uma nota esperando envio, pronta para `submit_session`. A voz vem de [`super::share::share_files`].

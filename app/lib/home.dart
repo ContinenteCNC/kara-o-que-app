@@ -394,10 +394,21 @@ class _HomeState extends State<Home> {
     } catch (_) {}
   }
 
-  /// Enviar ao placar mundial ou retirar de lá, no resultado.
+  bool _sendingOnline = false;
+
+  /// "Enviar ao placar mundial" no resultado. Deu certo (ou ficou na fila, sem internet): volta à Biblioteca (pedido
+  /// do dono). Senão fica no resultado, com o motivo.
   Future<void> _sendOnline(OpenSong open) async {
     final id = open.session;
-    if (id == null || !await changeOnline(context, id, open.upload)) return;
+    if (id == null || _sendingOnline) return;
+    _sendingOnline = true;
+    final after = await sendOnline(context, id, open.upload);
+    _sendingOnline = false;
+    final here = mounted && _open == open && !open.singing;
+    if (after == UploadStatus.sent || after == UploadStatus.pending) {
+      if (here) await _go(Section.library);
+      return;
+    }
     try {
       final status = await uploadStatus(session: id);
       if (mounted) setState(() => open.upload = status);
@@ -421,7 +432,13 @@ class _HomeState extends State<Home> {
       await setAutoVoice(account: account.id, on_: yes);
       if (!yes) return;
       final status = await Online.instance.send(id);
-      if (mounted) setState(() => open.upload = status);
+      if (mounted) {
+        setState(() {
+          open
+            ..upload = status
+            ..autoSent = true;
+        });
+      }
     } catch (e) {
       if (mounted) {
         _tell(e is OnlineError ? onlineProblemText(e) : problemText(e).$1);

@@ -180,7 +180,7 @@ abstract interface class OnlineReader {
   Future<List<OnlinePlace>> top(String songHash);
   Future<List<OnlineRank>> places(String songHash, List<String> names);
   Future<Heard> hear(int score);
-  Future<void> withdraw(int session);
+  Future<void> withdraw(String account, int score);
 }
 
 /// Nome de usuário: 3 a 20 letras sem acento, números, `_`, `.` ou `-` (a mesma regra do banco).
@@ -745,21 +745,25 @@ class Online {
     ].join();
   }
 
-  /// Retira uma sessão do placar mundial, inteira: a nota, a voz e a curva. No PC ela continua, e pode ser
-  /// enviada de novo.
-  Future<void> withdraw(int session) => _guard(() async {
-    if (reader case final r?) return r.withdraw(session);
-    final sent = await local.sentScore(session: session);
-    final login = _logins[sent?.account];
-    if (sent == null || login?.account == null) {
+  /// A conta com login neste PC que tem este nome de usuário, se há.
+  OnlineAccount? accountNamed(String username) => accounts.value
+      .where((a) => a.username.toLowerCase() == username.toLowerCase())
+      .firstOrNull;
+
+  /// Retira do placar mundial a sessão de uma nota da conta [account], inteira: a nota, a voz e a curva. No PC em
+  /// que foi cantada ela continua, e pode ser enviada de novo.
+  Future<void> withdraw(String account, int score) => _guard(() async {
+    if (reader case final r?) return r.withdraw(account, score);
+    final login = _logins[account];
+    if (login?.account == null) {
       throw const OnlineError(OnlineProblem.noLogin);
     }
     final voice = await login!.db.rpc(
       'withdraw_score',
-      params: {'score': sent.score},
+      params: {'score': score},
     );
-    await local.uploadCleared(session: session);
-    if (voice is String) await _erase(login.db, sent.account, [voice]);
+    await local.scoreWithdrawn(remote: score);
+    if (voice is String) await _erase(login.db, account, [voice]);
   });
 
   /// Apaga vozes que ninguém mais ouve. Se falhar, o próximo envio tenta de novo ([_sweep]).

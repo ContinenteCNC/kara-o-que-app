@@ -27,7 +27,7 @@ class ResultScreen extends StatelessWidget {
   final Outcome outcome;
   final void Function(bool ranked) onSave;
 
-  /// Enviar ao placar mundial, ou retirar de lá, depois de salvar.
+  /// Enviar ao placar mundial, depois de salvar.
   final VoidCallback onSendOnline;
 
   /// Abre a opção do envio automático em Configurações.
@@ -51,8 +51,6 @@ class ResultScreen extends StatelessWidget {
       open.autoSent &&
       (open.upload == UploadStatus.sent || open.upload == UploadStatus.pending);
 
-  bool get _canWithdraw => open.saved && open.upload == UploadStatus.sent;
-
   @override
   Widget build(BuildContext context) {
     final saved = open.saved;
@@ -65,7 +63,7 @@ class ResultScreen extends StatelessWidget {
           if (_choose) on(LogicalKeyboardKey.keyF): () => onSave(false),
           on(LogicalKeyboardKey.keyD): onDiscard,
         },
-        if (_canSend || _canWithdraw) on(LogicalKeyboardKey.keyO): onSendOnline,
+        if (_canSend) on(LogicalKeyboardKey.keyO): onSendOnline,
         if (_autoSent) on(LogicalKeyboardKey.keyA): onAutoSettings,
         on(LogicalKeyboardKey.keyC): onAgain,
         on(LogicalKeyboardKey.escape): onLibrary,
@@ -78,7 +76,6 @@ class ResultScreen extends StatelessWidget {
             ('D', tr.keyDiscard),
           ],
           if (_canSend) ('O', tr.keySendOnline),
-          if (_canWithdraw) ('O', tr.keyWithdraw),
           ('C', tr.keySingAgain),
           ('Esc', saved ? tr.keyToLibrary : tr.keySaveAndBack),
         ],
@@ -222,13 +219,6 @@ class ResultScreen extends StatelessWidget {
                   tr.onlineSendThis,
                   letter: 'O',
                   icon: Icons.cloud_upload_outlined,
-                  onPressed: onSendOnline,
-                ),
-              if (_canWithdraw)
-                StageButton(
-                  tr.withdrawThis,
-                  letter: 'O',
-                  icon: Icons.cloud_off_outlined,
                   onPressed: onSendOnline,
                 ),
               StageButton(tr.singAgain, letter: 'C', onPressed: onAgain),

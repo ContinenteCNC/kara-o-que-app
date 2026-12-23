@@ -1446,7 +1446,7 @@
   "usdbSavedNoReveal": "A senha guardada não é mostrada. Apague e digite para trocar.",
   "keyHear": "ouvir a sessão",
   "shareAsk": "Enviar esta sessão ao placar mundial?",
-  "shareDetail": "A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode retirá-la quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.",
+  "shareDetail": "A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode tirá-la quando quiser, em Placar > Mundial; quem já ouviu pode ter ficado com uma cópia.",
   "shareYes": "Enviar nota e voz",
   "shareWorking": "Enviando a nota e a voz…",
   "shareNotBest": "Você já tem no placar mundial uma nota igual ou melhor nesta música",
@@ -1464,12 +1464,12 @@
   "hearOnlyVoice": "Ouvir só a voz",
   "hearDownloading": "Música na fila para baixar. Quando ficar pronta, abra a sessão de novo no placar mundial.",
   "hearVoiceOnly": "Só a voz: a música não está neste computador",
-  "keyWithdraw": "retirar do placar mundial",
-  "withdrawThis": "Retirar do placar mundial",
-  "withdrawAsk": "Retirar esta sessão do placar mundial?",
-  "withdrawDetail": "A nota, a voz e a curva saem do placar mundial. Neste computador a sessão continua, e você pode enviá-la de novo.",
-  "withdrawYes": "Retirar",
-  "withdrawWorking": "Retirando…",
+  "keyWithdraw": "tirar do placar mundial",
+  "withdrawThis": "Tirar do placar mundial",
+  "withdrawAsk": "Tirar esta sessão do placar mundial?",
+  "withdrawDetail": "A nota, a voz e a curva saem do placar mundial. No computador em que foi cantada a sessão continua, e pode ser enviada de novo.",
+  "withdrawYes": "Tirar",
+  "withdrawWorking": "Tirando…",
   "withdrawDone": "A sessão saiu do placar mundial",
   "uploadNoRecording": "Sem gravação: a nota só vai ao placar mundial junto com a voz. Ligue \"Gravar minha voz\" antes de cantar",
   "uploadNoCurve": "Gravada antes da versão 0.20, sem a curva que vai com a voz: não dá para enviá-la",
@@ -1486,7 +1486,9 @@
       "name": {}
     }
   },
-  "autoVoiceDetail": "Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e retirar uma sessão no resultado ou no Histórico.",
+  "autoVoiceDetail": "Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.",
   "autoVoiceYes": "Autorizar",
-  "autoVoiceSettings": "Ajustar o envio automático"
+  "autoVoiceSettings": "Ajustar o envio automático",
+  "withdrawWho": "Tirar qual sessão?",
+  "withdrawNone": "Você não tem sessão desta música no placar mundial"
 }

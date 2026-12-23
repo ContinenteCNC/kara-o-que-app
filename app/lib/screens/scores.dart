@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../country.dart';
+import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/library.dart';
 import '../src/rust/api/online.dart' show UploadStatus;
@@ -137,13 +138,14 @@ class _ScoresScreenState extends State<ScoresScreen> {
     });
   }
 
-  /// Enviar a sessão escolhida ao placar mundial, ou retirá-la de lá.
+  /// Enviar a sessão escolhida ao placar mundial.
   Future<void> _send(SessionCard s) async {
     if (_sending) return;
     _sending = true;
-    final changed = await changeOnline(context, s.id, s.upload);
+    final ready = s.upload == UploadStatus.ready;
+    await sendOnline(context, s.id, s.upload);
     _sending = false;
-    if (changed && mounted) await _load();
+    if (ready && mounted) await _load();
   }
 
   @override
@@ -190,12 +192,13 @@ class _ScoresScreenState extends State<ScoresScreen> {
           if (_view == _View.online) ...[
             ('← →', tr.keyFilter),
             ('O', tr.keyHear),
+            if (Online.instance.accounts.value.isNotEmpty)
+              ('Del', tr.keyWithdraw),
           ],
           if (_history) ...[
             ('← →', tr.keySinger),
             ('Enter', tr.keyListenRecording),
             if (_canSend) ('O', tr.keySendOnline),
-            if (_selected?.upload == UploadStatus.sent) ('O', tr.keyWithdraw),
           ],
           ('Esc', tr.keyBack),
         ],
@@ -445,6 +448,7 @@ class PlaceRow extends StatelessWidget {
     this.highlight = false,
     this.country,
     this.onHear,
+    this.onWithdraw,
   });
 
   final int place;
@@ -458,6 +462,9 @@ class PlaceRow extends StatelessWidget {
 
   /// Ouvir a sessão, se quem cantou deixou.
   final VoidCallback? onHear;
+
+  /// Retirar do placar mundial, nas notas das contas deste PC.
+  final VoidCallback? onWithdraw;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -528,6 +535,22 @@ class PlaceRow extends StatelessWidget {
             color: place == 1 ? Palco.amber : Palco.text,
           ),
         ),
+        if (onWithdraw != null)
+          Tooltip(
+            message: tr.withdrawThis,
+            child: InkWell(
+              canRequestFocus: false,
+              borderRadius: BorderRadius.circular(6),
+              onTap: onWithdraw,
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: Text(
+                  tr.remove,
+                  style: inter(13, weight: FontWeight.w600, color: Palco.bad),
+                ),
+              ),
+            ),
+          ),
       ],
     ),
   );

@@ -788,7 +788,7 @@
   "usdbSavedNoReveal": "The saved password is not shown. Delete it and type to change.",
   "keyHear": "listen to the session",
   "shareAsk": "Send this session to the world ranking?",
-  "shareDetail": "The score goes together with your recorded voice and the curve of what you sang. Anyone with an account will be able to listen. The song is not sent. Without the voice, the score does not go. Only your best session in each song stays in the ranking, and you can withdraw it at any time, in History; people who already listened may have kept a copy.",
+  "shareDetail": "The score goes together with your recorded voice and the curve of what you sang. Anyone with an account will be able to listen. The song is not sent. Without the voice, the score does not go. Only your best session in each song stays in the ranking, and you can remove it at any time, in Scores > World; people who already listened may have kept a copy.",
   "shareYes": "Send score and voice",
   "shareWorking": "Sending the score and the voice…",
   "shareNotBest": "You already have an equal or better score for this song in the world ranking",
@@ -806,12 +806,12 @@
   "hearOnlyVoice": "Voice only",
   "hearDownloading": "Song queued for download. When it is ready, open the session again in the world ranking.",
   "hearVoiceOnly": "Voice only: the song is not on this computer",
-  "keyWithdraw": "withdraw from the world ranking",
-  "withdrawThis": "Withdraw from the world ranking",
-  "withdrawAsk": "Withdraw this session from the world ranking?",
-  "withdrawDetail": "The score, the voice and the curve leave the world ranking. The session stays on this computer, and you can send it again.",
-  "withdrawYes": "Withdraw",
-  "withdrawWorking": "Withdrawing…",
+  "keyWithdraw": "remove from the world ranking",
+  "withdrawThis": "Remove from the world ranking",
+  "withdrawAsk": "Remove this session from the world ranking?",
+  "withdrawDetail": "The score, the voice and the curve leave the world ranking. The session stays on the computer where it was sung, and can be sent again.",
+  "withdrawYes": "Remove",
+  "withdrawWorking": "Removing…",
   "withdrawDone": "The session left the world ranking",
   "uploadNoRecording": "No recording: a score only goes to the world ranking together with the voice. Turn on \"Record my voice\" before singing",
   "uploadNoCurve": "Recorded before version 0.20, without the curve that goes with the voice: it can't be sent",
@@ -828,7 +828,9 @@
       "name": {}
     }
   },
-  "autoVoiceDetail": "Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only the owner of the voice should allow this. You can turn it off in Settings > World ranking and withdraw a session on the result screen or in History.",
+  "autoVoiceDetail": "Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only the owner of the voice should allow this. You can turn it off in Settings > World ranking and remove a session in Scores > World.",
   "autoVoiceYes": "Allow",
-  "autoVoiceSettings": "Automatic sending settings"
+  "autoVoiceSettings": "Automatic sending settings",
+  "withdrawWho": "Remove which session?",
+  "withdrawNone": "You have no session of this song in the world ranking"
 }

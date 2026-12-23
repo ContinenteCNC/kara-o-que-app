@@ -20,39 +20,57 @@ import 'usdb.dart';
 String _why(Object e) =>
     e is OnlineError ? onlineProblemText(e) : problemText(e).$1;
 
-/// Manda uma sessão ao placar mundial, ou retira a que está lá. Pergunta sempre: a nota vai com a voz da pessoa, e
-/// sai com ela. `true` = algo pode ter mudado.
-Future<bool> changeOnline(
+/// Manda uma sessão ao placar mundial. Pergunta sempre: a nota vai com a voz da pessoa. Devolve o estado depois da
+/// tentativa; `null` = desistiu, não dava ou falhou (o motivo já foi mostrado).
+Future<UploadStatus?> sendOnline(
   BuildContext context,
   int session,
   UploadStatus status,
 ) async {
-  final withdraw = status == UploadStatus.sent;
-  if (!withdraw && status != UploadStatus.ready) {
+  if (status != UploadStatus.ready) {
     tell(context, uploadText(status));
-    return false;
+    return null;
   }
   final yes = await confirm(
     context,
-    title: withdraw ? tr.withdrawAsk : tr.shareAsk,
-    detail: withdraw ? tr.withdrawDetail : tr.shareDetail,
-    yes: withdraw ? tr.withdrawYes : tr.shareYes,
+    title: tr.shareAsk,
+    detail: tr.shareDetail,
+    yes: tr.shareYes,
   );
-  if (!yes || !context.mounted) return false;
-  tell(context, withdraw ? tr.withdrawWorking : tr.shareWorking);
+  if (!yes || !context.mounted) return null;
+  tell(context, tr.shareWorking);
   try {
-    final String done;
-    if (withdraw) {
-      await Online.instance.withdraw(session);
-      done = tr.withdrawDone;
-    } else {
-      done = uploadText(await Online.instance.send(session));
-    }
-    if (context.mounted) tell(context, done);
+    final after = await Online.instance.send(session);
+    if (context.mounted) tell(context, uploadText(after));
+    return after;
   } catch (e) {
     if (context.mounted) tell(context, _why(e));
+    return null;
   }
-  return true;
+}
+
+/// Retira do placar mundial a sessão de uma nota da conta [account], se a pessoa confirmar. `true` = saiu.
+Future<bool> withdrawOnline(
+  BuildContext context,
+  String account,
+  int score,
+) async {
+  final yes = await confirm(
+    context,
+    title: tr.withdrawAsk,
+    detail: tr.withdrawDetail,
+    yes: tr.withdrawYes,
+  );
+  if (!yes || !context.mounted) return false;
+  tell(context, tr.withdrawWorking);
+  try {
+    await Online.instance.withdraw(account, score);
+    if (context.mounted) tell(context, tr.withdrawDone);
+    return true;
+  } catch (e) {
+    if (context.mounted) tell(context, _why(e));
+    return false;
+  }
 }
 
 /// A autorização, por conta, para mandar sozinho toda nota que vale, com a voz.

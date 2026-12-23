@@ -143,9 +143,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ScaleRequest dco_decode_box_autoadd_scale_request(dynamic raw);
 
   @protected
-  SentScore dco_decode_box_autoadd_sent_score(dynamic raw);
-
-  @protected
   SharedSession dco_decode_box_autoadd_shared_session(dynamic raw);
 
   @protected
@@ -305,9 +302,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem? dco_decode_opt_box_autoadd_problem(dynamic raw);
 
   @protected
-  SentScore? dco_decode_opt_box_autoadd_sent_score(dynamic raw);
-
-  @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
 
   @protected
@@ -378,9 +372,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ScaleSound dco_decode_scale_sound(dynamic raw);
-
-  @protected
-  SentScore dco_decode_sent_score(dynamic raw);
 
   @protected
   SeparationModel dco_decode_separation_model(dynamic raw);
@@ -579,9 +570,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  SentScore sse_decode_box_autoadd_sent_score(SseDeserializer deserializer);
-
-  @protected
   SharedSession sse_decode_box_autoadd_shared_session(
     SseDeserializer deserializer,
   );
@@ -755,11 +743,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem? sse_decode_opt_box_autoadd_problem(SseDeserializer deserializer);
 
   @protected
-  SentScore? sse_decode_opt_box_autoadd_sent_score(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
@@ -832,9 +815,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ScaleSound sse_decode_scale_sound(SseDeserializer deserializer);
-
-  @protected
-  SentScore sse_decode_sent_score(SseDeserializer deserializer);
 
   @protected
   SeparationModel sse_decode_separation_model(SseDeserializer deserializer);
@@ -1055,12 +1035,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_scale_request(
     ScaleRequest self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_box_autoadd_sent_score(
-    SentScore self,
     SseSerializer serializer,
   );
 
@@ -1287,12 +1261,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_opt_box_autoadd_sent_score(
-    SentScore? self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
@@ -1369,9 +1337,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_scale_sound(ScaleSound self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_sent_score(SentScore self, SseSerializer serializer);
 
   @protected
   void sse_encode_separation_model(

@@ -2569,7 +2569,7 @@ class TextsEn extends Texts {
 
   @override
   String get shareDetail =>
-      'The score goes together with your recorded voice and the curve of what you sang. Anyone with an account will be able to listen. The song is not sent. Without the voice, the score does not go. Only your best session in each song stays in the ranking, and you can withdraw it at any time, in History; people who already listened may have kept a copy.';
+      'The score goes together with your recorded voice and the curve of what you sang. Anyone with an account will be able to listen. The song is not sent. Without the voice, the score does not go. Only your best session in each song stays in the ranking, and you can remove it at any time, in Scores > World; people who already listened may have kept a copy.';
 
   @override
   String get shareYes => 'Send score and voice';
@@ -2630,23 +2630,23 @@ class TextsEn extends Texts {
   String get hearVoiceOnly => 'Voice only: the song is not on this computer';
 
   @override
-  String get keyWithdraw => 'withdraw from the world ranking';
+  String get keyWithdraw => 'remove from the world ranking';
 
   @override
-  String get withdrawThis => 'Withdraw from the world ranking';
+  String get withdrawThis => 'Remove from the world ranking';
 
   @override
-  String get withdrawAsk => 'Withdraw this session from the world ranking?';
+  String get withdrawAsk => 'Remove this session from the world ranking?';
 
   @override
   String get withdrawDetail =>
-      'The score, the voice and the curve leave the world ranking. The session stays on this computer, and you can send it again.';
+      'The score, the voice and the curve leave the world ranking. The session stays on the computer where it was sung, and can be sent again.';
 
   @override
-  String get withdrawYes => 'Withdraw';
+  String get withdrawYes => 'Remove';
 
   @override
-  String get withdrawWorking => 'Withdrawing…';
+  String get withdrawWorking => 'Removing…';
 
   @override
   String get withdrawDone => 'The session left the world ranking';
@@ -2675,11 +2675,18 @@ class TextsEn extends Texts {
 
   @override
   String get autoVoiceDetail =>
-      'Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only the owner of the voice should allow this. You can turn it off in Settings > World ranking and withdraw a session on the result screen or in History.';
+      'Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only the owner of the voice should allow this. You can turn it off in Settings > World ranking and remove a session in Scores > World.';
 
   @override
   String get autoVoiceYes => 'Allow';
 
   @override
   String get autoVoiceSettings => 'Automatic sending settings';
+
+  @override
+  String get withdrawWho => 'Remove which session?';
+
+  @override
+  String get withdrawNone =>
+      'You have no session of this song in the world ranking';
 }

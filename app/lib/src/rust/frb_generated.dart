@@ -81,7 +81,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -850882773;
+  int get rustContentHash => -1624458022;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -376,11 +376,11 @@ abstract class RustLibApi extends BaseApi {
 
   ScalePreview crateApiExerciseScalePreview({required ScaleRequest request});
 
+  Future<void> crateApiOnlineScoreWithdrawn({required PlatformInt64 remote});
+
   Future<UploadStatus> crateApiOnlineSendSession({
     required PlatformInt64 session,
   });
-
-  Future<SentScore?> crateApiOnlineSentScore({required PlatformInt64 session});
 
   Future<List<SeparationModel>> crateApiPrepareSeparationModels();
 
@@ -3223,6 +3223,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "scale_preview", argNames: ["request"]);
 
   @override
+  Future<void> crateApiOnlineScoreWithdrawn({required PlatformInt64 remote}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_i_64(remote, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 91,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiOnlineScoreWithdrawnConstMeta,
+        argValues: [remote],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiOnlineScoreWithdrawnConstMeta =>
+      const TaskConstMeta(debugName: "score_withdrawn", argNames: ["remote"]);
+
+  @override
   Future<UploadStatus> crateApiOnlineSendSession({
     required PlatformInt64 session,
   }) {
@@ -3234,7 +3262,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 91,
+            funcId: 92,
             port: port_,
           );
         },
@@ -3251,34 +3279,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiOnlineSendSessionConstMeta =>
       const TaskConstMeta(debugName: "send_session", argNames: ["session"]);
-
-  @override
-  Future<SentScore?> crateApiOnlineSentScore({required PlatformInt64 session}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_i_64(session, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 92,
-            port: port_,
-          );
-        },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_sent_score,
-          decodeErrorData: sse_decode_app_error,
-        ),
-        constMeta: kCrateApiOnlineSentScoreConstMeta,
-        argValues: [session],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiOnlineSentScoreConstMeta =>
-      const TaskConstMeta(debugName: "sent_score", argNames: ["session"]);
 
   @override
   Future<List<SeparationModel>> crateApiPrepareSeparationModels() {
@@ -4539,12 +4539,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  SentScore dco_decode_box_autoadd_sent_score(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dco_decode_sent_score(raw);
-  }
-
-  @protected
   SharedSession dco_decode_box_autoadd_shared_session(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_shared_session(raw);
@@ -4941,12 +4935,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  SentScore? dco_decode_opt_box_autoadd_sent_score(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw == null ? null : dco_decode_box_autoadd_sent_score(raw);
-  }
-
-  @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_u_32(raw);
@@ -5236,18 +5224,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ScaleSound dco_decode_scale_sound(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return ScaleSound.values[raw as int];
-  }
-
-  @protected
-  SentScore dco_decode_sent_score(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return SentScore(
-      account: dco_decode_String(arr[0]),
-      score: dco_decode_i_64(arr[1]),
-    );
   }
 
   @protected
@@ -5912,12 +5888,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  SentScore sse_decode_box_autoadd_sent_score(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return (sse_decode_sent_score(deserializer));
-  }
-
-  @protected
   SharedSession sse_decode_box_autoadd_shared_session(
     SseDeserializer deserializer,
   ) {
@@ -6496,19 +6466,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  SentScore? sse_decode_opt_box_autoadd_sent_score(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    if (sse_decode_bool(deserializer)) {
-      return (sse_decode_box_autoadd_sent_score(deserializer));
-    } else {
-      return null;
-    }
-  }
-
-  @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -6853,14 +6810,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return ScaleSound.values[inner];
-  }
-
-  @protected
-  SentScore sse_decode_sent_score(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    var var_account = sse_decode_String(deserializer);
-    var var_score = sse_decode_i_64(deserializer);
-    return SentScore(account: var_account, score: var_score);
   }
 
   @protected
@@ -7656,15 +7605,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_sent_score(
-    SentScore self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_sent_score(self, serializer);
-  }
-
-  @protected
   void sse_encode_box_autoadd_shared_session(
     SharedSession self,
     SseSerializer serializer,
@@ -8200,19 +8140,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_sent_score(
-    SentScore? self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    sse_encode_bool(self != null, serializer);
-    if (self != null) {
-      sse_encode_box_autoadd_sent_score(self, serializer);
-    }
-  }
-
-  @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -8445,13 +8372,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_scale_sound(ScaleSound self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
-  }
-
-  @protected
-  void sse_encode_sent_score(SentScore self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.account, serializer);
-    sse_encode_i_64(self.score, serializer);
   }
 
   @protected
