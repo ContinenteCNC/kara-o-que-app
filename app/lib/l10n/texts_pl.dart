@@ -2207,10 +2207,6 @@ class TextsPl extends Texts {
   String get filterExercises => 'Gamy';
 
   @override
-  String get exerciseOffBoard =>
-      'Gama do ćwiczeń: tylko w historii, poza rankingiem';
-
-  @override
   String scaleTitle(String note, String scale) {
     return 'Gama $note $scale';
   }

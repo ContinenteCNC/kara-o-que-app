@@ -4,7 +4,7 @@
 <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:520px">
 {{ if eq $lang "pt" }}
   <h2 style="margin:0 0 16px">Confirme seu email</h2>
-  <p>Olá, {{ .Data.username }}! Clique no botão para confirmar o email da sua conta do placar online do Kara-o-que?.</p>
+  <p>Olá, {{ .Data.username }}! Clique no botão para confirmar o email da sua conta do placar mundial do Kara-o-que?.</p>
   <p style="margin:24px 0"><a href="{{ .ConfirmationURL }}" style="background:#7c4dff;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Confirmar email</a></p>
   <p style="color:#666">Depois, volte ao programa e entre com seu email e senha. Se não foi você quem criou a conta, ignore este email.</p>
 {{ else if eq $lang "es" }}
@@ -49,7 +49,7 @@
   <p style="color:#666">Потім поверніться до програми й увійдіть з e-mail і паролем. Якщо ви не створювали цей обліковий запис, проігноруйте лист.</p>
 {{ else }}
   <h2 style="margin:0 0 16px">Confirm your email</h2>
-  <p>Hi {{ .Data.username }}! Click the button to confirm the email of your Kara-o-que? online ranking account.</p>
+  <p>Hi {{ .Data.username }}! Click the button to confirm the email of your Kara-o-que? world ranking account.</p>
   <p style="margin:24px 0"><a href="{{ .ConfirmationURL }}" style="background:#7c4dff;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Confirm email</a></p>
   <p style="color:#666">Then go back to the program and sign in with your email and password. If you did not create this account, ignore this email.</p>
 {{ end }}

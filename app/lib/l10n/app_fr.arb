@@ -679,7 +679,6 @@
   "scaleNoteNames": "Do,Do#,Ré,Ré#,Mi,Fa,Fa#,Sol,Sol#,La,La#,Si",
   "stateExercise": "Gamme d’entraînement",
   "filterExercises": "Gammes",
-  "exerciseOffBoard": "Gamme d’entraînement : seulement dans l’historique, hors classement",
   "scaleTitle": "Gamme {note} {scale}",
   "scaleSound": "Son",
   "scaleSoundPiano": "Piano",

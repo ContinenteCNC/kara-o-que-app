@@ -404,7 +404,7 @@ class Outcome {
   /// Cantou em outro tom ou andamento: a nota fica só no histórico, fora do placar.
   final bool changed;
 
-  /// Escala de treino: vale no placar local, fica fora do online.
+  /// Escala de treino feita pelo programa.
   final bool exercise;
 
   /// Convidado: a nota fica só no histórico, fora do placar.
@@ -576,7 +576,7 @@ class SongView {
   /// O ponteiro de afinação começa à mostra.
   final bool showNeedle;
 
-  /// Escala de treino: vale no placar local, fica fora do online.
+  /// Escala de treino feita pelo programa.
   final bool exercise;
 
   /// Cantando como convidado: a nota fica só no histórico.

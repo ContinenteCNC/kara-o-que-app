@@ -679,7 +679,6 @@
   "scaleNoteNames": "До,До#,Ре,Ре#,Ми,Фа,Фа#,Соль,Соль#,Ля,Ля#,Си",
   "stateExercise": "Учебная гамма",
   "filterExercises": "Гаммы",
-  "exerciseOffBoard": "Учебная гамма: только в истории, вне таблицы",
   "scaleTitle": "Гамма {note} {scale}",
   "scaleSound": "Звук",
   "scaleSoundPiano": "Фортепиано",

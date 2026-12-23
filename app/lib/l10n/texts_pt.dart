@@ -755,7 +755,7 @@ class TextsPt extends Texts {
 
   @override
   String get newUserAccount =>
-      'Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar online. Lá aparece só o nome de usuário, nunca o email.';
+      'Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar mundial. Lá aparece só o nome de usuário, nunca o email.';
 
   @override
   String get newUserMany =>
@@ -776,7 +776,7 @@ class TextsPt extends Texts {
 
   @override
   String get countryHint =>
-      'A bandeira aparece ao lado do seu nome no placar online';
+      'A bandeira aparece ao lado do seu nome no placar mundial';
 
   @override
   String get countrySearch => 'Procurar país';
@@ -801,7 +801,7 @@ class TextsPt extends Texts {
 
   @override
   String accountUsernameDone(String name) {
-    return 'Agora você é $name no placar online, também nas notas antigas.';
+    return 'Agora você é $name no placar mundial, também nas notas antigas.';
   }
 
   @override
@@ -843,7 +843,7 @@ class TextsPt extends Texts {
 
   @override
   String get accountDeleteHint =>
-      'Apaga a conta e todas as suas notas do placar online. Não tem volta';
+      'Apaga a conta e todas as suas notas do placar mundial. Não tem volta';
 
   @override
   String get accountDeleteGo => 'Excluir';
@@ -855,7 +855,7 @@ class TextsPt extends Texts {
 
   @override
   String get accountDeleteDetail =>
-      'A conta, o nome de usuário e todas as notas enviadas ao placar online são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.';
+      'A conta, o nome de usuário e todas as notas enviadas ao placar mundial são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.';
 
   @override
   String get accountDeletePassword => 'Digite a senha para confirmar.';
@@ -1747,11 +1747,11 @@ class TextsPt extends Texts {
   String get foldOff => 'desligada';
 
   @override
-  String get catOnline => 'Placar online';
+  String get catOnline => 'Placar mundial';
 
   @override
   String get onlineIntro =>
-      'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.';
+      'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar mundial quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.';
 
   @override
   String get onlineSignIn => 'Entrar';
@@ -1778,7 +1778,7 @@ class TextsPt extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'As notas dele que valem recorde podem ir para o placar online';
+      'As notas dele que valem recorde podem ir para o placar mundial';
 
   @override
   String get onlineNobody => 'Nenhum';
@@ -1866,28 +1866,28 @@ class TextsPt extends Texts {
       'Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.';
 
   @override
-  String get onlineSendThis => 'Enviar ao placar online';
+  String get onlineSendThis => 'Enviar ao placar mundial';
 
   @override
-  String get keySendOnline => 'enviar ao placar online';
+  String get keySendOnline => 'enviar ao placar mundial';
 
   @override
   String get uploadPending =>
-      'Na fila do placar online: vai quando houver internet';
+      'Na fila do placar mundial: vai quando houver internet';
 
   @override
-  String get uploadSent => 'Enviada ao placar online';
+  String get uploadSent => 'Enviada ao placar mundial';
 
   @override
-  String get uploadRefused => 'O placar online não aceitou esta nota';
+  String get uploadRefused => 'O placar mundial não aceitou esta nota';
 
   @override
   String get uploadNoAccount =>
-      'Para mandar ao placar online, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)';
+      'Para mandar ao placar mundial, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)';
 
   @override
   String get uploadNotEligible =>
-      'Só vão ao placar online notas completas, sem pulos e que não são treino';
+      'Só vão ao placar mundial notas completas, sem pulos e que não são treino';
 
   @override
   String get showPassword => 'Mostrar a senha';
@@ -1897,13 +1897,13 @@ class TextsPt extends Texts {
 
   @override
   String get uploadNoSummary =>
-      'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la';
+      'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar mundial confere: não dá para enviá-la';
 
   @override
-  String get tabOnline => 'Online';
+  String get tabOnline => 'Mundial';
 
   @override
-  String get keyOnline => 'online';
+  String get keyOnline => 'mundial';
 
   @override
   String get keyFilter => 'filtro';
@@ -1915,14 +1915,14 @@ class TextsPt extends Texts {
   String get boardMine => 'Só as que tenho';
 
   @override
-  String get boardEmpty => 'Ainda não há notas no placar online';
+  String get boardEmpty => 'Ainda não há notas no placar mundial';
 
   @override
   String get boardEmptyDetail =>
       'Cante uma música inteira e envie a nota para ela aparecer aqui.';
 
   @override
-  String get boardMineEmpty => 'Nenhuma das suas músicas está no placar online';
+  String get boardMineEmpty => 'Nenhuma das suas músicas está no placar mundial';
 
   @override
   String boardSingers(int n) {
@@ -1936,14 +1936,14 @@ class TextsPt extends Texts {
   }
 
   @override
-  String get keyOnlineSong => 'ver no placar online';
+  String get keyOnlineSong => 'ver no placar mundial';
 
   @override
   String get boardNoSong =>
-      'Ninguém enviou nota desta música ao placar online ainda';
+      'Ninguém enviou nota desta música ao placar mundial ainda';
 
   @override
-  String get boardLoading => 'Buscando o placar online…';
+  String get boardLoading => 'Buscando o placar mundial…';
 
   @override
   String get errNameTaken => 'Esse nome já está em uso';
@@ -1987,7 +1987,7 @@ class TextsPt extends Texts {
   String get signInWithAccount => 'Entrar com uma conta';
 
   @override
-  String get userOnline => 'Conectado ao placar online';
+  String get userOnline => 'Conectado ao placar mundial';
 
   @override
   String get onlineNoLogin => 'Sem login neste PC: as notas esperam na fila';
@@ -2061,7 +2061,7 @@ class TextsPt extends Texts {
 
   @override
   String get scaleIntro =>
-      'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.';
+      'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. As notas valem nos placares, como as de qualquer música.';
 
   @override
   String get scaleKind => 'Escala';
@@ -2193,10 +2193,6 @@ class TextsPt extends Texts {
 
   @override
   String get filterExercises => 'Escalas';
-
-  @override
-  String get exerciseOffBoard =>
-      'Escala de treino: vale no placar local, fica fora do placar online';
 
   @override
   String scaleTitle(String note, String scale) {
@@ -2343,7 +2339,7 @@ class TextsPt extends Texts {
 
   @override
   String get errUsdbLoginDo =>
-      'Confira o que digitou. A conta é a do site do USDB, não a do placar online.';
+      'Confira o que digitou. A conta é a do site do USDB, não a do placar mundial.';
 
   @override
   String get errUsdbRegister => 'O USDB não aceitou o cadastro';

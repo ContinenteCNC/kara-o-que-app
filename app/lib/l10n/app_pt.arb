@@ -440,13 +440,13 @@
     }
   },
   "newSinger": "Novo usuário",
-  "newUserAccount": "Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar online. Lá aparece só o nome de usuário, nunca o email.",
+  "newUserAccount": "Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar mundial. Lá aparece só o nome de usuário, nunca o email.",
   "newUserMany": "Diferente da maioria dos programas, aqui várias pessoas podem ficar conectadas ao mesmo tempo, cada uma na sua conta. Cada uma entra uma vez; depois é só escolher o seu cartão antes de cantar, sem sair da conta de ninguém.",
   "guest": "Convidado",
   "guestHint": "Sem conta · só no histórico",
   "guestOffBoard": "Convidado: a nota fica só no histórico, fora de qualquer placar",
   "country": "País",
-  "countryHint": "A bandeira aparece ao lado do seu nome no placar online",
+  "countryHint": "A bandeira aparece ao lado do seu nome no placar mundial",
   "countrySearch": "Procurar país",
   "countryNone": "Sem país",
   "accountTitle": "Conta {name}",
@@ -460,7 +460,7 @@
   "accountHint": "Nome de usuário, email, senha, país ou excluir a conta",
   "accountEdit": "Editar conta",
   "accountUsername": "Trocar o nome de usuário",
-  "accountUsernameDone": "Agora você é {name} no placar online, também nas notas antigas.",
+  "accountUsernameDone": "Agora você é {name} no placar mundial, também nas notas antigas.",
   "@accountUsernameDone": {
     "placeholders": {
       "name": {
@@ -493,7 +493,7 @@
   "accountPasswordDone": "Senha trocada.",
   "accountSamePassword": "A senha nova é igual à atual.",
   "accountDelete": "Excluir a conta",
-  "accountDeleteHint": "Apaga a conta e todas as suas notas do placar online. Não tem volta",
+  "accountDeleteHint": "Apaga a conta e todas as suas notas do placar mundial. Não tem volta",
   "accountDeleteGo": "Excluir",
   "accountDeleteAsk": "Excluir a conta {name}?",
   "@accountDeleteAsk": {
@@ -503,7 +503,7 @@
       }
     }
   },
-  "accountDeleteDetail": "A conta, o nome de usuário e todas as notas enviadas ao placar online são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.",
+  "accountDeleteDetail": "A conta, o nome de usuário e todas as notas enviadas ao placar mundial são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.",
   "accountDeletePassword": "Digite a senha para confirmar.",
   "accountDeleted": "Conta excluída. O usuário continua neste computador, sem conta.",
   "forgotPassword": "Esqueci a senha",
@@ -1041,8 +1041,8 @@
       }
     }
   },
-  "catOnline": "Placar online",
-  "onlineIntro": "Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.",
+  "catOnline": "Placar mundial",
+  "onlineIntro": "Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar mundial quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.",
   "onlineSignIn": "Entrar",
   "onlineSignInHint": "Já tenho uma conta",
   "onlineSignUp": "Criar conta",
@@ -1050,7 +1050,7 @@
   "onlineAccount": "Conta: {name}",
   "onlineSignOut": "Sair",
   "onlineSinger": "Cantor desta conta",
-  "onlineSingerHint": "As notas dele que valem recorde podem ir para o placar online",
+  "onlineSingerHint": "As notas dele que valem recorde podem ir para o placar mundial",
   "onlineNobody": "Nenhum",
   "onlineQueue": "Fila de envio",
   "onlineQueueHint": "{n, plural, =0{Nada esperando} =1{1 nota esperando envio} other{{n} notas esperando envio}}",
@@ -1095,27 +1095,27 @@
   },
   "onlineAutoSend": "Enviar todas as notas sozinho",
   "onlineAutoSendHint": "Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.",
-  "onlineSendThis": "Enviar ao placar online",
-  "keySendOnline": "enviar ao placar online",
-  "uploadPending": "Na fila do placar online: vai quando houver internet",
-  "uploadSent": "Enviada ao placar online",
-  "uploadRefused": "O placar online não aceitou esta nota",
-  "uploadNoAccount": "Para mandar ao placar online, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)",
-  "uploadNotEligible": "Só vão ao placar online notas completas, sem pulos e que não são treino",
+  "onlineSendThis": "Enviar ao placar mundial",
+  "keySendOnline": "enviar ao placar mundial",
+  "uploadPending": "Na fila do placar mundial: vai quando houver internet",
+  "uploadSent": "Enviada ao placar mundial",
+  "uploadRefused": "O placar mundial não aceitou esta nota",
+  "uploadNoAccount": "Para mandar ao placar mundial, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)",
+  "uploadNotEligible": "Só vão ao placar mundial notas completas, sem pulos e que não são treino",
   "showPassword": "Mostrar a senha",
   "hidePassword": "Esconder a senha",
-  "uploadNoSummary": "Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la",
-  "tabOnline": "Online",
-  "keyOnline": "online",
+  "uploadNoSummary": "Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar mundial confere: não dá para enviá-la",
+  "tabOnline": "Mundial",
+  "keyOnline": "mundial",
   "keyFilter": "filtro",
   "boardAll": "Todas",
   "boardMine": "Só as que tenho",
-  "boardEmpty": "Ainda não há notas no placar online",
+  "boardEmpty": "Ainda não há notas no placar mundial",
   "boardEmptyDetail": "Cante uma música inteira e envie a nota para ela aparecer aqui.",
-  "boardMineEmpty": "Nenhuma das suas músicas está no placar online",
+  "boardMineEmpty": "Nenhuma das suas músicas está no placar mundial",
   "boardSingers": "{n, plural, =1{1 pessoa} other{{n} pessoas}}",
-  "keyOnlineSong": "ver no placar online",
-  "boardNoSong": "Ninguém enviou nota desta música ao placar online ainda",
+  "keyOnlineSong": "ver no placar mundial",
+  "boardNoSong": "Ninguém enviou nota desta música ao placar mundial ainda",
   "@boardSingers": {
     "placeholders": {
       "n": {
@@ -1123,7 +1123,7 @@
       }
     }
   },
-  "boardLoading": "Buscando o placar online…",
+  "boardLoading": "Buscando o placar mundial…",
   "errNameTaken": "Esse nome já está em uso",
   "errNameTakenDo": "Outro usuário deste PC já se chama assim. Troque o nome dele antes (clique direito > Renomear).",
   "linkAsk": "Ligar {user} à conta {account}?",
@@ -1136,7 +1136,7 @@
   "keySignUp": "criar conta",
   "keyUserMenu": "opções do usuário",
   "signInWithAccount": "Entrar com uma conta",
-  "userOnline": "Conectado ao placar online",
+  "userOnline": "Conectado ao placar mundial",
   "onlineNoLogin": "Sem login neste PC: as notas esperam na fila",
   "@linkAsk": {
     "placeholders": {
@@ -1201,7 +1201,7 @@
   "createScale": "Criar escala",
   "keyCreateScale": "criar escala",
   "scaleScreen": "Escala de treino",
-  "scaleIntro": "O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.",
+  "scaleIntro": "O programa toca a escala com um piano e ela entra na Biblioteca como uma música. As notas valem nos placares, como as de qualquer música.",
   "scaleKind": "Escala",
   "scaleMajor": "Maior",
   "scaleNaturalMinor": "Menor natural",
@@ -1257,7 +1257,6 @@
   "scaleNoteNames": "Dó,Dó#,Ré,Ré#,Mi,Fá,Fá#,Sol,Sol#,Lá,Lá#,Si",
   "stateExercise": "Escala de treino",
   "filterExercises": "Escalas",
-  "exerciseOffBoard": "Escala de treino: vale no placar local, fica fora do placar online",
   "scaleTitle": "Escala {note} {scale}",
   "@scaleTitle": {
     "placeholders": {
@@ -1338,7 +1337,7 @@
   "errUsdbOff": "A busca no USDB está desligada",
   "errUsdbOffDo": "Ela foi desligada no config.json (\"usdb\": \"enabled\").",
   "errUsdbLogin": "Usuário ou senha do USDB errados",
-  "errUsdbLoginDo": "Confira o que digitou. A conta é a do site do USDB, não a do placar online.",
+  "errUsdbLoginDo": "Confira o que digitou. A conta é a do site do USDB, não a do placar mundial.",
   "errUsdbRegister": "O USDB não aceitou o cadastro",
   "errUsdbRegisterDo": "O nome pode estar em uso ou o e-mail pode ser inválido. Tente outro nome, ou cadastre pelo site.",
   "errUsdbSession": "A sessão do USDB caiu",

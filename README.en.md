@@ -21,11 +21,11 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 - 🎶 **Plays your UltraStar songs** (`.txt` + audio) as they are, in subfolders.
 - 〰️ **Continuous pitch curve**, with a tuning needle and "hits in green" to see right away what scored.
 - 🏆 **Score from 0 to 10,000**, golden notes, per-song scoreboard and each user's history.
-- 🌍 **Optional online ranking**: create an account and send the scores you choose to the internet scoreboard. Several people can each be signed in to their own account on the same PC, and the program shows everyone's scoreboard. Only your username shows there. Without an account, everything works offline. [Privacy](PRIVACY.md#english).
+- 🌍 **Optional world ranking**: create an account and send the scores you choose to the internet scoreboard. Several people can each be signed in to their own account on the same PC, and the program shows everyone's scoreboard. Only your username shows there. Without an account, everything works offline. [Privacy](PRIVACY.md#english).
 - 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV.
 - 🎚️ **Change the key** (-6 to +6 semitones) and the **tempo** (50% to 150%) of the song, together or separately, to practice or fit your voice.
 - 🔊 **Same loudness for every song** and **live monitoring of your voice** through the speakers.
-- 🎹 **Practice scales**: the program generates scales (major, minors, pentatonics, chromatic and modes) in any key and octave, played on a recorded grand piano, and adds them to the Library as songs. They stay in the history only, off the ranking.
+- 🎹 **Practice scales**: the program generates scales (major, minors, pentatonics, chromatic and modes) in any key and octave, played on a recorded grand piano, and adds them to the Library as songs. Scores count on the local and world rankings.
 - ✂️ **New songs**: splits the voice from the instrumental with [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Everything by keyboard or mouse**, in 10 languages: Portuguese, English, Spanish, French, German, Italian, Dutch, Polish, Russian and Ukrainian.
 
@@ -82,7 +82,7 @@ In **Settings > Microphone and detection**:
 When you choose **Sing**, the first screen asks who is singing. Each **user** has their own scores, records and recordings.
 
 - **N** creates a **local user**: it only exists on this computer and needs no internet or email.
-- **E** (*Sign in with an account*) and **C** (*Create account*) use an **online ranking** account. The user takes the account's public username, and their scores can go to everyone's scoreboard. Several people can each be signed in to their own account on the same computer.
+- **E** (*Sign in with an account*) and **C** (*Create account*) use a **world ranking** account. The user takes the account's public username, and their scores can go to everyone's scoreboard. Several people can each be signed in to their own account on the same computer.
 - Right-click a user (or press the **Menu** key) for the options: **Sign in to an account** (a local user goes online and keeps all their history), **Sign out** and **Rename**.
 - On the card, a green cloud means the account is connected. A grey, crossed-out cloud means the user has an account but nobody is signed in to it on this computer: scores wait in the queue until someone signs in again.
 - To remove a user from the list, use **Settings > Users**. Their scores and recordings are kept, and adding the same name brings everything back.
@@ -95,7 +95,7 @@ After the user comes the song and the **Before you sing** screen. `Tab` moves be
 
 - **Key**: -6 to +6 semitones, so the song fits your voice (`+` and `−` change it too). The notes move with it. The first time in a new key, UVR takes about a minute to prepare the audio; after that it is kept. The program remembers each user's key for each song.
 - **Tempo**: 50% to 150% of the original, in steps of 5 (`,` and `.` change it too), without changing the key. Key and tempo can change at the same time. Lyrics, notes and score follow the song. As with the key, the first time takes about a minute to prepare.
-- In another key or tempo, the score stays **in the history only**, off the local and online scoreboards: the scoreboard compares everyone singing the original song.
+- In another key or tempo, the score stays **in the history only**, off the local and world rankings: the scoreboard compares everyone singing the original song.
 - **Record my voice** (`G`): keeps your voice, without the music, to listen to later. There is a space limit (in **Settings > Recordings**); past it, the oldest recordings are deleted, and the program warns you first.
 - **Music** and **Original voice**: the volume of each at the start. The original voice, kept low, works as a guide.
 - **Hear my voice on the speaker**: live monitoring of your voice through the program's output, with the **Voice and effects** settings. Turn it off if your microphone already has its own monitoring.
@@ -133,7 +133,7 @@ Keys while singing:
 At the end you see the score, the golden notes, the average tuning (how close you stayed to the center of the notes), the best line and the song's scoreboard.
 
 - **S** saves on the scoreboard. **F** saves off the scoreboard (it stays in the history but doesn't count for records). **D** discards.
-- **O** sends it to the online ranking (when the user has an account).
+- **O** sends it to the world ranking (when the user has an account).
 - **C** sings again.
 
 Only whole songs, with no skips and not practice, count for records.
@@ -144,15 +144,15 @@ Only whole songs, with no skips and not practice, count for records.
 
 The **Scores** section has three tabs (`Tab` switches):
 
-- **Records**: the songs with this computer's 1st place; `↑` `↓` choose and the song's top list appears. **O** opens the same song in the online ranking.
-- **History**: every session, newest first. `←` `→` filter by user. `Enter` plays that session's recording. The cloud on each line shows its state in the online ranking: can be sent (grey), queued, sent (green) or refused; **O** sends the chosen session, and on a session that can't go it explains why.
-- **Online**: everyone's scoreboard. On the left, the overall list of songs with how many people sang them and who is 1st; `←` `→` switch between **All** and **Only mine**. On the right, the top 20 of the chosen song, with this computer's users highlighted and their position even when they are outside the top. Each person shows up with their best result.
+- **Records**: the songs with this computer's 1st place; `↑` `↓` choose and the song's top list appears. **O** opens the same song in the world ranking.
+- **History**: every session, newest first. `←` `→` filter by user. `Enter` plays that session's recording. The cloud on each line shows its state in the world ranking: can be sent (grey), queued, sent (green) or refused; **O** sends the chosen session, and on a session that can't go it explains why.
+- **World**: everyone's scoreboard. On the left, the overall list of songs with how many people sang them and who is 1st; `←` `→` switch between **All** and **Only mine**. On the right, the top 20 of the chosen song, with this computer's users highlighted and their position even when they are outside the top. Each person shows up with their best result.
 
 ![Scores > Records](docs/img/tutorial-en/08-placar-recordes.png)
 
 ![Scores > History: the sessions and the cloud of each one](docs/img/tutorial-en/09-placar-historico.png)
 
-![Scores > Online: the overall list and the song's top, with this computer's user highlighted](docs/img/tutorial-en/10-placar-online.png)
+![Scores > World: the overall list and the song's top, with this computer's user highlighted](docs/img/tutorial-en/10-placar-online.png)
 
 ### 9. Play back recordings
 
@@ -192,7 +192,7 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 
 ![Settings > Songs and separation: folders, UVR and YouTube account](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Practice scales**: in **Library > Create scale** (`Ctrl+E`), choose the scale (major, natural, harmonic or melodic minor, major or minor pentatonic, chromatic, or the Dorian, Phrygian, Lydian, Mixolydian and Locrian modes), the key, the octave, the range (1 or 2 octaves), the direction (up, down, or up and down), the length of each note, the gap between notes, the repetitions and the sound: **Piano** (the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC-BY 3.0, tuned by the program to equal temperament) or **Synthesized**. The screen shows the notes and the total length. **C** creates it: the program writes the UltraStar `.txt` and the audio to `Practice scales` inside your songs folder and opens the scale to sing. A scale with the same notes and timing is not created again: the existing one opens. Scores on a scale stay in the history only, off the local and online rankings.
+**Practice scales**: in **Library > Create scale** (`Ctrl+E`), choose the scale (major, natural, harmonic or melodic minor, major or minor pentatonic, chromatic, or the Dorian, Phrygian, Lydian, Mixolydian and Locrian modes), the key, the octave, the range (1 or 2 octaves), the direction (up, down, or up and down), the length of each note, the gap between notes, the repetitions and the sound: **Piano** (the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC-BY 3.0, tuned by the program to equal temperament) or **Synthesized**. The screen shows the notes and the total length. **C** creates it: the program writes the UltraStar `.txt` and the audio to `Practice scales` inside your songs folder and opens the scale to sing. A scale with the same notes and timing is not created again: the existing one opens. Scores on a scale count on the local ranking and can go to the world one, like any song.
 
 ### 11. Settings, one by one
 
@@ -205,15 +205,15 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 | **Recordings** | Start with recording on, maximum space, recordings and export folders. |
 | **Songs and separation** | Songs folders, UVR and separation model, YouTube account. |
 | **Look and language** | Language (10 options or the Windows one), full screen, version. |
-| **Online ranking** | Send every score automatically (off by default) and the accounts signed in on this computer, with the queue of each. |
+| **World ranking** | Send every score automatically (off by default) and the accounts signed in on this computer, with the queue of each. |
 | **Users** | The list of users, to remove the ones you no longer use. |
 
 ### 12. Where your data lives
 
 - Scores, users and settings: `%APPDATA%\Kara-o-que`. Uninstalling the program doesn't delete them.
 - Recordings and exports: in the folders chosen in **Settings > Recordings**.
-- Online ranking login: in the **Windows Credential Manager**, one entry per account. The password is never stored, only the token that renews the login. **Sign out** deletes the entry.
-- The online ranking only receives the username, the song (artist, title and a code made from the notes) and the score summary. Details in [Privacy](PRIVACY.md#english).
+- World ranking login: in the **Windows Credential Manager**, one entry per account. The password is never stored, only the token that renews the login. **Sign out** deletes the entry.
+- The world ranking only receives the username, the song (artist, title and a code made from the notes) and the score summary. Details in [Privacy](PRIVACY.md#english).
 
 ### 13. When something goes wrong
 
@@ -248,7 +248,7 @@ The installer comes from `installer\build.ps1` (needs [Inno Setup 6](https://jrs
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decoding and loudness, SQLite database and recordings, new songs. |
 | `crates/koq-api` | The only part Flutter sees ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | The Flutter interface. |
-| `supabase/` | The online ranking: database, access rules and the function that checks each score. |
+| `supabase/` | The world ranking: database, access rules and the function that checks each score. |
 
 Kara-o-que? is the new version of the [Python karaoke](https://github.com/ContinenteCNC/Kara-oque).
 

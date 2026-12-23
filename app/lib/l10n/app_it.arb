@@ -679,7 +679,6 @@
   "scaleNoteNames": "Do,Do#,Re,Re#,Mi,Fa,Fa#,Sol,Sol#,La,La#,Si",
   "stateExercise": "Scala di esercizio",
   "filterExercises": "Scale",
-  "exerciseOffBoard": "Scala di esercizio: resta solo nella cronologia, fuori classifica",
   "scaleTitle": "Scala {note} {scale}",
   "scaleSound": "Suono",
   "scaleSoundPiano": "Pianoforte",

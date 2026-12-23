@@ -21,11 +21,11 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 - 🎶 **Toca as suas músicas do UltraStar** (`.txt` + áudio), do jeito que já estão, em subpastas.
 - 〰️ **Curva contínua da voz**, com ponteiro de afinação e "acertos em verde" para ver na hora o que valeu ponto.
 - 🏆 **Nota de 0 a 10.000**, notas douradas, placar por música e histórico de cada usuário.
-- 🌍 **Placar online opcional**: crie uma conta e mande as notas que quiser para o placar online. Várias pessoas podem estar cada uma na sua conta no mesmo PC, e no programa aparece o placar de todo mundo. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. [Privacidade](PRIVACY.md).
+- 🌍 **Placar mundial opcional**: crie uma conta e mande as notas que quiser para o placar mundial. Várias pessoas podem estar cada uma na sua conta no mesmo PC, e no programa aparece o placar de todo mundo. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. [Privacidade](PRIVACY.md).
 - 🎙️ **Grave a sua voz** e ouça depois com o instrumental, com reverb, equalizador e compressor. Exporte em MP3 ou WAV.
 - 🎚️ **Mude o tom** (de -6 a +6 semitons) e o **andamento** (de 50% a 150%) da música, juntos ou separados, para treinar ou caber na sua voz.
 - 🔊 **Mesmo volume em todas as músicas** e **retorno da sua voz na caixa de som**, ao vivo.
-- 🎹 **Escalas de treino**: o programa gera escalas (maior, menores, pentatônicas, cromática e modos) em qualquer tom e oitava, tocadas num piano de cauda gravado, e elas entram na Biblioteca como músicas. Ficam só no histórico, fora do placar.
+- 🎹 **Escalas de treino**: o programa gera escalas (maior, menores, pentatônicas, cromática e modos) em qualquer tom e oitava, tocadas num piano de cauda gravado, e elas entram na Biblioteca como músicas. As notas valem no placar local e no mundial.
 - ✂️ **Músicas novas**: separa a voz do instrumental com o [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tudo pelo teclado ou pelo mouse**, em 10 idiomas: português, inglês, espanhol, francês, alemão, italiano, holandês, polonês, russo e ucraniano.
 
@@ -82,7 +82,7 @@ Em **Configurações > Microfone e detecção**:
 Ao escolher **Cantar**, a primeira tela pergunta quem vai cantar. Cada **usuário** tem as suas notas, recordes e gravações.
 
 - **N** cria um **usuário local**: só existe neste computador, não precisa de internet nem de email.
-- **E** (*Entrar com uma conta*) e **C** (*Criar conta*) usam uma conta do **placar online**. O usuário passa a ter o nome de usuário público da conta, e as notas dele podem ir para o placar de todo mundo. Várias pessoas podem estar, cada uma, na sua conta no mesmo computador.
+- **E** (*Entrar com uma conta*) e **C** (*Criar conta*) usam uma conta do **placar mundial**. O usuário passa a ter o nome de usuário público da conta, e as notas dele podem ir para o placar de todo mundo. Várias pessoas podem estar, cada uma, na sua conta no mesmo computador.
 - Clique direito num usuário (ou a tecla **Menu**) abre as opções: **Entrar numa conta** (um usuário local passa a ser online e mantém todo o histórico), **Sair da conta** e **Renomear**.
 - No cartão, a nuvem verde quer dizer conta conectada. A nuvem cinza cortada quer dizer que o usuário tem conta, mas ninguém entrou nela neste computador: as notas esperam na fila até alguém entrar de novo.
 - Para tirar um usuário da lista, use **Configurações > Usuários**. As notas e gravações dele ficam guardadas, e cadastrar o mesmo nome traz tudo de volta.
@@ -95,7 +95,7 @@ Depois do usuário vem a música e a tela **Antes de cantar**. `Tab` passa de um
 
 - **Tom**: de -6 a +6 semitons, para a música caber na sua voz (`+` e `−` também mudam). As notas sobem ou descem junto. Na primeira vez num tom novo, o UVR leva cerca de um minuto para preparar o áudio; depois fica guardado. O programa lembra o tom de cada usuário em cada música.
 - **Andamento**: de 50% a 150% do original, de 5 em 5 (`,` e `.` também mudam), sem mudar o tom. Dá para mudar tom e andamento ao mesmo tempo. Letra, notas e pontuação acompanham a música. Como no tom, a primeira vez leva cerca de um minuto para preparar.
-- Em outro tom ou andamento, a nota fica **só no histórico**, fora do placar local e do online: o placar compara todo mundo cantando a música original.
+- Em outro tom ou andamento, a nota fica **só no histórico**, fora do placar local e do mundial: o placar compara todo mundo cantando a música original.
 - **Gravar minha voz** (`G`): guarda a sua voz, sem a música, para ouvir depois. Há um limite de espaço (em **Configurações > Gravações**); ao passar dele, as gravações mais antigas são apagadas, e o programa avisa antes.
 - **Música** e **Voz original**: o volume de cada uma ao começar. A voz original baixinha serve de guia.
 - **Ouvir minha voz na caixa**: retorno ao vivo da sua voz pela saída do programa, com os efeitos de **Voz e efeitos**. Desligue se o seu microfone já tem retorno próprio.
@@ -133,7 +133,7 @@ Teclas durante a música:
 No fim aparecem a nota, as douradas, a afinação média (o quanto você ficou perto do centro das notas), a melhor frase e o placar daquela música.
 
 - **S** salva no placar. **F** salva fora do placar (fica no histórico, mas não conta para recorde). **D** descarta.
-- **O** envia ao placar online (quando o usuário tem conta).
+- **O** envia ao placar mundial (quando o usuário tem conta).
 - **C** canta de novo.
 
 Só contam para recorde as músicas inteiras, sem pulos e que não são treino.
@@ -144,15 +144,15 @@ Só contam para recorde as músicas inteiras, sem pulos e que não são treino.
 
 A seção **Placar** tem três abas (`Tab` troca):
 
-- **Recordes**: as músicas com o 1º lugar deste computador; `↑` `↓` escolhem e o top da música aparece. **O** abre a mesma música no placar online.
-- **Histórico**: todas as sessões, da mais nova para a mais antiga. `←` `→` filtram por usuário. `Enter` ouve a gravação daquela sessão. A nuvem de cada linha mostra o estado no placar online: pode enviar (cinza), na fila, enviada (verde) ou recusada; **O** envia a sessão escolhida, e numa sessão que não pode ir explica o porquê.
-- **Online**: o placar de todo mundo. À esquerda, a lista geral das músicas com quantas pessoas cantaram e quem está em 1º; `←` `→` alternam entre **Todas** e **Só as que tenho**. À direita, o top 20 da música escolhida, com os usuários deste computador em destaque e a posição deles mesmo quando estão fora do top. Cada pessoa aparece com o seu melhor resultado.
+- **Recordes**: as músicas com o 1º lugar deste computador; `↑` `↓` escolhem e o top da música aparece. **O** abre a mesma música no placar mundial.
+- **Histórico**: todas as sessões, da mais nova para a mais antiga. `←` `→` filtram por usuário. `Enter` ouve a gravação daquela sessão. A nuvem de cada linha mostra o estado no placar mundial: pode enviar (cinza), na fila, enviada (verde) ou recusada; **O** envia a sessão escolhida, e numa sessão que não pode ir explica o porquê.
+- **Mundial**: o placar de todo mundo. À esquerda, a lista geral das músicas com quantas pessoas cantaram e quem está em 1º; `←` `→` alternam entre **Todas** e **Só as que tenho**. À direita, o top 20 da música escolhida, com os usuários deste computador em destaque e a posição deles mesmo quando estão fora do top. Cada pessoa aparece com o seu melhor resultado.
 
 ![Placar > Recordes](docs/img/tutorial/08-placar-recordes.png)
 
 ![Placar > Histórico: as sessões e a nuvem de cada uma](docs/img/tutorial/09-placar-historico.png)
 
-![Placar > Online: a lista geral e o top da música, com o usuário deste computador em destaque](docs/img/tutorial/10-placar-online.png)
+![Placar > Mundial: a lista geral e o top da música, com o usuário deste computador em destaque](docs/img/tutorial/10-placar-online.png)
 
 ### 9. Ouvir gravações
 
@@ -192,7 +192,7 @@ Em **Configurações > Músicas e separação > Modelo de separação** dá para
 
 ![Configurações > Músicas e separação: pastas, UVR e conta do YouTube](docs/img/tutorial/12-configuracoes-musicas.png)
 
-**Escalas de treino**: em **Biblioteca > Criar escala** (`Ctrl+E`), escolha a escala (maior, menor natural, harmônica ou melódica, pentatônica maior ou menor, cromática, ou os modos dórico, frígio, lídio, mixolídio e lócrio), o tom, a oitava, a extensão (1 ou 2 oitavas), o sentido (sobe, desce, ou sobe e desce), a duração de cada nota, o espaço entre as notas e as repetições e o som: **Piano** (o [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3), de Alexander Holm, CC-BY 3.0, afinado pelo programa no temperamento igual) ou **Sintetizado**. A tela mostra as notas e a duração total. **C** cria: o programa grava o `.txt` do UltraStar e o áudio em `Escalas de treino`, dentro da sua pasta de músicas, e abre a escala para cantar. Uma escala com as mesmas notas e tempos não é criada de novo: abre a que já existe. A nota de uma escala fica só no histórico, fora do placar local e do online.
+**Escalas de treino**: em **Biblioteca > Criar escala** (`Ctrl+E`), escolha a escala (maior, menor natural, harmônica ou melódica, pentatônica maior ou menor, cromática, ou os modos dórico, frígio, lídio, mixolídio e lócrio), o tom, a oitava, a extensão (1 ou 2 oitavas), o sentido (sobe, desce, ou sobe e desce), a duração de cada nota, o espaço entre as notas e as repetições e o som: **Piano** (o [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3), de Alexander Holm, CC-BY 3.0, afinado pelo programa no temperamento igual) ou **Sintetizado**. A tela mostra as notas e a duração total. **C** cria: o programa grava o `.txt` do UltraStar e o áudio em `Escalas de treino`, dentro da sua pasta de músicas, e abre a escala para cantar. Uma escala com as mesmas notas e tempos não é criada de novo: abre a que já existe. A nota de uma escala vale no placar local e pode ir para o mundial, como a de qualquer música.
 
 ### 11. Configurações, uma por uma
 
@@ -205,15 +205,15 @@ Em **Configurações > Músicas e separação > Modelo de separação** dá para
 | **Gravações** | Começar com a gravação ligada, espaço máximo, pasta das gravações e das exportações. |
 | **Músicas e separação** | Pastas de músicas, UVR e modelo de separação, conta do YouTube. |
 | **Aparência e idioma** | Idioma (10 opções ou o do Windows), tela cheia, versão. |
-| **Placar online** | Enviar todas as notas sozinho (desligado por padrão) e as contas com login neste computador, com a fila de cada uma. |
+| **Placar mundial** | Enviar todas as notas sozinho (desligado por padrão) e as contas com login neste computador, com a fila de cada uma. |
 | **Usuários** | A lista dos usuários, para tirar quem não usa mais. |
 
 ### 12. Onde ficam os seus dados
 
 - Notas, usuários e configurações: `%APPDATA%\Kara-o-que`. Desinstalar o programa não apaga.
 - Gravações e exportações: nas pastas escolhidas em **Configurações > Gravações**.
-- Login do placar online: no **Gerenciador de Credenciais do Windows**, uma entrada por conta. A senha nunca é guardada, só o token que renova o login. **Sair da conta** apaga a entrada.
-- No placar online vão só o nome de usuário, a música (artista, título e um código das notas) e o resumo da nota. Detalhes em [Privacidade](PRIVACY.md).
+- Login do placar mundial: no **Gerenciador de Credenciais do Windows**, uma entrada por conta. A senha nunca é guardada, só o token que renova o login. **Sair da conta** apaga a entrada.
+- No placar mundial vão só o nome de usuário, a música (artista, título e um código das notas) e o resumo da nota. Detalhes em [Privacidade](PRIVACY.md).
 
 ### 13. Quando algo não vai bem
 
@@ -248,7 +248,7 @@ O instalador sai de `installer\build.ps1` (precisa do [Inno Setup 6](https://jrs
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decodificação e volume, banco SQLite e gravações, músicas novas. |
 | `crates/koq-api` | A única parte que o Flutter enxerga ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | A interface em Flutter. |
-| `supabase/` | O placar online: banco, regras de acesso e a função que confere cada nota. |
+| `supabase/` | O placar mundial: banco, regras de acesso e a função que confere cada nota. |
 
 O Kara-o-que? é a versão nova do [Karaokê em Python](https://github.com/ContinenteCNC/Kara-oque).
 

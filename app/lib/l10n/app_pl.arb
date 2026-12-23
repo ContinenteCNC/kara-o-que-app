@@ -679,7 +679,6 @@
   "scaleNoteNames": "C,C#,D,D#,E,F,F#,G,G#,A,A#,H",
   "stateExercise": "Gama do ćwiczeń",
   "filterExercises": "Gamy",
-  "exerciseOffBoard": "Gama do ćwiczeń: tylko w historii, poza rankingiem",
   "scaleTitle": "Gama {note} {scale}",
   "scaleSound": "Dźwięk",
   "scaleSoundPiano": "Fortepian",

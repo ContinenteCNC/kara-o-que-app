@@ -679,7 +679,6 @@
   "scaleNoteNames": "Do,Do#,Re,Re#,Mi,Fa,Fa#,Sol,Sol#,La,La#,Si",
   "stateExercise": "Escala de práctica",
   "filterExercises": "Escalas",
-  "exerciseOffBoard": "Escala de práctica: queda solo en el historial, fuera del marcador",
   "scaleTitle": "Escala {note} {scale}",
   "scaleSound": "Sonido",
   "scaleSoundPiano": "Piano",

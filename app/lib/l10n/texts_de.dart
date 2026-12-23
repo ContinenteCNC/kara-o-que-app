@@ -2221,10 +2221,6 @@ class TextsDe extends Texts {
   String get filterExercises => 'Tonleitern';
 
   @override
-  String get exerciseOffBoard =>
-      'Übungstonleiter: nur im Verlauf, außerhalb der Wertung';
-
-  @override
   String scaleTitle(String note, String scale) {
     return 'Tonleiter $note $scale';
   }

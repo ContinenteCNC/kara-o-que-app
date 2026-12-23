@@ -585,7 +585,6 @@ impl Running {
         let completed = o.completed(&v);
         let points = i64::from(score.points);
         // Em outro tom ou andamento a nota fica só no histórico (decisão do dono, 0.12.1).
-        // Escala de treino vale no placar local (0.19); só fica fora do online.
         let counts = completed
             && v.seeks == 0
             && original
@@ -1229,7 +1228,7 @@ impl Thread {
             completed,
             // Convidado: só no histórico, nunca no placar (pedido do dono, 0.16).
             ranked: ranked && !o.guest,
-            // Escala de treino: placar local sim, online nunca (pedido do dono, 0.19).
+            // Escala de treino: vale nos placares como qualquer música (pedido do dono, 0.19.1).
             exercise: koq_core::scale::is_exercise(&o.song),
             seeks: i64::from(jumps),
             transpose: i64::from(tone),

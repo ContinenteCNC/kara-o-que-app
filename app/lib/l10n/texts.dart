@@ -1433,7 +1433,7 @@ abstract class Texts {
   /// No description provided for @newUserAccount.
   ///
   /// In pt, this message translates to:
-  /// **'Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar online. Lá aparece só o nome de usuário, nunca o email.'**
+  /// **'Cada pessoa canta com a própria conta: as notas ficam guardadas com ela e podem ir para o placar mundial. Lá aparece só o nome de usuário, nunca o email.'**
   String get newUserAccount;
 
   /// No description provided for @newUserMany.
@@ -1469,7 +1469,7 @@ abstract class Texts {
   /// No description provided for @countryHint.
   ///
   /// In pt, this message translates to:
-  /// **'A bandeira aparece ao lado do seu nome no placar online'**
+  /// **'A bandeira aparece ao lado do seu nome no placar mundial'**
   String get countryHint;
 
   /// No description provided for @countrySearch.
@@ -1511,7 +1511,7 @@ abstract class Texts {
   /// No description provided for @accountUsernameDone.
   ///
   /// In pt, this message translates to:
-  /// **'Agora você é {name} no placar online, também nas notas antigas.'**
+  /// **'Agora você é {name} no placar mundial, também nas notas antigas.'**
   String accountUsernameDone(String name);
 
   /// No description provided for @accountEmail.
@@ -1583,7 +1583,7 @@ abstract class Texts {
   /// No description provided for @accountDeleteHint.
   ///
   /// In pt, this message translates to:
-  /// **'Apaga a conta e todas as suas notas do placar online. Não tem volta'**
+  /// **'Apaga a conta e todas as suas notas do placar mundial. Não tem volta'**
   String get accountDeleteHint;
 
   /// No description provided for @accountDeleteGo.
@@ -1601,7 +1601,7 @@ abstract class Texts {
   /// No description provided for @accountDeleteDetail.
   ///
   /// In pt, this message translates to:
-  /// **'A conta, o nome de usuário e todas as notas enviadas ao placar online são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.'**
+  /// **'A conta, o nome de usuário e todas as notas enviadas ao placar mundial são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.'**
   String get accountDeleteDetail;
 
   /// No description provided for @accountDeletePassword.
@@ -3165,13 +3165,13 @@ abstract class Texts {
   /// No description provided for @catOnline.
   ///
   /// In pt, this message translates to:
-  /// **'Placar online'**
+  /// **'Placar mundial'**
   String get catOnline;
 
   /// No description provided for @onlineIntro.
   ///
   /// In pt, this message translates to:
-  /// **'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar online quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.'**
+  /// **'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar mundial quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.'**
   String get onlineIntro;
 
   /// No description provided for @onlineSignIn.
@@ -3219,7 +3219,7 @@ abstract class Texts {
   /// No description provided for @onlineSingerHint.
   ///
   /// In pt, this message translates to:
-  /// **'As notas dele que valem recorde podem ir para o placar online'**
+  /// **'As notas dele que valem recorde podem ir para o placar mundial'**
   String get onlineSingerHint;
 
   /// No description provided for @onlineNobody.
@@ -3363,43 +3363,43 @@ abstract class Texts {
   /// No description provided for @onlineSendThis.
   ///
   /// In pt, this message translates to:
-  /// **'Enviar ao placar online'**
+  /// **'Enviar ao placar mundial'**
   String get onlineSendThis;
 
   /// No description provided for @keySendOnline.
   ///
   /// In pt, this message translates to:
-  /// **'enviar ao placar online'**
+  /// **'enviar ao placar mundial'**
   String get keySendOnline;
 
   /// No description provided for @uploadPending.
   ///
   /// In pt, this message translates to:
-  /// **'Na fila do placar online: vai quando houver internet'**
+  /// **'Na fila do placar mundial: vai quando houver internet'**
   String get uploadPending;
 
   /// No description provided for @uploadSent.
   ///
   /// In pt, this message translates to:
-  /// **'Enviada ao placar online'**
+  /// **'Enviada ao placar mundial'**
   String get uploadSent;
 
   /// No description provided for @uploadRefused.
   ///
   /// In pt, this message translates to:
-  /// **'O placar online não aceitou esta nota'**
+  /// **'O placar mundial não aceitou esta nota'**
   String get uploadRefused;
 
   /// No description provided for @uploadNoAccount.
   ///
   /// In pt, this message translates to:
-  /// **'Para mandar ao placar online, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)'**
+  /// **'Para mandar ao placar mundial, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)'**
   String get uploadNoAccount;
 
   /// No description provided for @uploadNotEligible.
   ///
   /// In pt, this message translates to:
-  /// **'Só vão ao placar online notas completas, sem pulos e que não são treino'**
+  /// **'Só vão ao placar mundial notas completas, sem pulos e que não são treino'**
   String get uploadNotEligible;
 
   /// No description provided for @showPassword.
@@ -3417,19 +3417,19 @@ abstract class Texts {
   /// No description provided for @uploadNoSummary.
   ///
   /// In pt, this message translates to:
-  /// **'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar online confere: não dá para enviá-la'**
+  /// **'Esta sessão é de antes da versão 0.11 e não tem o resumo nota por nota que o placar mundial confere: não dá para enviá-la'**
   String get uploadNoSummary;
 
   /// No description provided for @tabOnline.
   ///
   /// In pt, this message translates to:
-  /// **'Online'**
+  /// **'Mundial'**
   String get tabOnline;
 
   /// No description provided for @keyOnline.
   ///
   /// In pt, this message translates to:
-  /// **'online'**
+  /// **'mundial'**
   String get keyOnline;
 
   /// No description provided for @keyFilter.
@@ -3453,7 +3453,7 @@ abstract class Texts {
   /// No description provided for @boardEmpty.
   ///
   /// In pt, this message translates to:
-  /// **'Ainda não há notas no placar online'**
+  /// **'Ainda não há notas no placar mundial'**
   String get boardEmpty;
 
   /// No description provided for @boardEmptyDetail.
@@ -3465,7 +3465,7 @@ abstract class Texts {
   /// No description provided for @boardMineEmpty.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma das suas músicas está no placar online'**
+  /// **'Nenhuma das suas músicas está no placar mundial'**
   String get boardMineEmpty;
 
   /// No description provided for @boardSingers.
@@ -3477,19 +3477,19 @@ abstract class Texts {
   /// No description provided for @keyOnlineSong.
   ///
   /// In pt, this message translates to:
-  /// **'ver no placar online'**
+  /// **'ver no placar mundial'**
   String get keyOnlineSong;
 
   /// No description provided for @boardNoSong.
   ///
   /// In pt, this message translates to:
-  /// **'Ninguém enviou nota desta música ao placar online ainda'**
+  /// **'Ninguém enviou nota desta música ao placar mundial ainda'**
   String get boardNoSong;
 
   /// No description provided for @boardLoading.
   ///
   /// In pt, this message translates to:
-  /// **'Buscando o placar online…'**
+  /// **'Buscando o placar mundial…'**
   String get boardLoading;
 
   /// No description provided for @errNameTaken.
@@ -3567,7 +3567,7 @@ abstract class Texts {
   /// No description provided for @userOnline.
   ///
   /// In pt, this message translates to:
-  /// **'Conectado ao placar online'**
+  /// **'Conectado ao placar mundial'**
   String get userOnline;
 
   /// No description provided for @onlineNoLogin.
@@ -3693,7 +3693,7 @@ abstract class Texts {
   /// No description provided for @scaleIntro.
   ///
   /// In pt, this message translates to:
-  /// **'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. Escalas de treino ficam só no histórico, fora do placar.'**
+  /// **'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. As notas valem nos placares, como as de qualquer música.'**
   String get scaleIntro;
 
   /// No description provided for @scaleKind.
@@ -3941,12 +3941,6 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Escalas'**
   String get filterExercises;
-
-  /// No description provided for @exerciseOffBoard.
-  ///
-  /// In pt, this message translates to:
-  /// **'Escala de treino: vale no placar local, fica fora do placar online'**
-  String get exerciseOffBoard;
 
   /// No description provided for @scaleTitle.
   ///
@@ -4203,7 +4197,7 @@ abstract class Texts {
   /// No description provided for @errUsdbLoginDo.
   ///
   /// In pt, this message translates to:
-  /// **'Confira o que digitou. A conta é a do site do USDB, não a do placar online.'**
+  /// **'Confira o que digitou. A conta é a do site do USDB, não a do placar mundial.'**
   String get errUsdbLoginDo;
 
   /// No description provided for @errUsdbRegister.

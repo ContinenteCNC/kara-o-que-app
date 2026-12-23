@@ -853,7 +853,7 @@ class _Stage extends Fake implements Stage {
   void setVolumes({required double music, required double vocal}) =>
       done.add('volumes $music $vocal');
 
-  /// Como a sessão fica no placar online ao salvar.
+  /// Como a sessão fica no placar mundial ao salvar.
   UploadStatus saveUpload = UploadStatus.notEligible;
 
   @override
@@ -1756,21 +1756,21 @@ void main() {
     expect(rust.asked, ['ouve 1.json']);
     await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Incompleta'), findsOneWidget);
-    // A sessão da Ana pode ir ao placar online: O envia (a primeira linha está escolhida).
+    // A sessão da Ana pode ir ao placar mundial: O envia (a primeira linha está escolhida).
     expect(find.byIcon(Icons.cloud_upload_outlined), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(rust.asked.last, 'envia 1');
     expect(
-      find.text('Na fila do placar online: vai quando houver internet'),
+      find.text('Na fila do placar mundial: vai quando houver internet'),
       findsOneWidget,
     );
     await key(tester, LogicalKeyboardKey.tab);
   });
 
-  testWidgets('aba Online do placar: geral, filtro e top', (tester) async {
+  testWidgets('aba Mundial do placar: geral, filtro e top', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit4);
-    // Recordes: O abre o placar online da música escolhida (Luz de Neon).
+    // Recordes: O abre o placar mundial da música escolhida (Luz de Neon).
     await key(tester, LogicalKeyboardKey.keyO);
     expect(find.text('2 pessoas'), findsOneWidget);
     expect(find.text('Luz de Neon'), findsWidgets);
@@ -1791,7 +1791,7 @@ void main() {
     expect(find.text('Recordes'), findsWidgets);
   });
 
-  testWidgets('enviar a nota ao placar online pelo resultado', (tester) async {
+  testWidgets('enviar a nota ao placar mundial pelo resultado', (tester) async {
     rust.stage.saveUpload = UploadStatus.ready;
     await sing(tester);
     rust.stage
@@ -1800,25 +1800,25 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Enviar ao placar online'), findsNothing);
+    expect(find.text('Enviar ao placar mundial'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyS);
-    expect(find.text('Enviar ao placar online'), findsOneWidget);
+    expect(find.text('Enviar ao placar mundial'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(rust.asked.last, 'envia 7');
-    expect(find.text('Enviar ao placar online'), findsNothing);
+    expect(find.text('Enviar ao placar mundial'), findsNothing);
     expect(
-      find.text('Na fila do placar online: vai quando houver internet'),
+      find.text('Na fila do placar mundial: vai quando houver internet'),
       findsOneWidget,
     );
   });
 
-  testWidgets('placar online sem conta: tudo opcional', (tester) async {
+  testWidgets('placar mundial sem conta: tudo opcional', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit5);
     // Antes de Usuários, a última categoria: o que vale para todos; entrar fica na tela de usuários.
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
-    expect(find.text('Placar online'), findsWidgets);
+    expect(find.text('Placar mundial'), findsWidgets);
     expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
     expect(find.text('Sair'), findsNothing);
     await go(tester, LogicalKeyboardKey.digit1);
@@ -2243,7 +2243,7 @@ void main() {
   });
 }
 
-/// O placar online sem servidor.
+/// O placar mundial sem servidor.
 class _Board implements OnlineReader {
   @override
   Future<List<OnlineSong>> board() async => const [

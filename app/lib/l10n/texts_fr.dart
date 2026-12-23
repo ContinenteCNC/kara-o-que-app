@@ -2217,10 +2217,6 @@ class TextsFr extends Texts {
   String get filterExercises => 'Gammes';
 
   @override
-  String get exerciseOffBoard =>
-      'Gamme d’entraînement : seulement dans l’historique, hors classement';
-
-  @override
   String scaleTitle(String note, String scale) {
     return 'Gamme $note $scale';
   }

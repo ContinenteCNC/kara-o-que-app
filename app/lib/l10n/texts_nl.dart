@@ -2221,10 +2221,6 @@ class TextsNl extends Texts {
   String get filterExercises => 'Toonladders';
 
   @override
-  String get exerciseOffBoard =>
-      'Oefentoonladder: alleen in de geschiedenis, buiten het scorebord';
-
-  @override
   String scaleTitle(String note, String scale) {
     return 'Toonladder $note $scale';
   }

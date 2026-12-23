@@ -2207,10 +2207,6 @@ class TextsUk extends Texts {
   String get filterExercises => 'Гами';
 
   @override
-  String get exerciseOffBoard =>
-      'Навчальна гама: лише в історії, поза таблицею';
-
-  @override
   String scaleTitle(String note, String scale) {
     return 'Гама $note $scale';
   }

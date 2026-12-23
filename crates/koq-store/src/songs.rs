@@ -77,7 +77,7 @@ pub struct Entry {
     pub hash: Option<String>,
     /// Artista, título e letra sem acentos nem maiúsculas, para a busca.
     pub key: String,
-    /// Escala de treino ([`koq_core::scale::is_exercise`]): fica fora do placar online.
+    /// Escala de treino ([`koq_core::scale::is_exercise`]).
     pub exercise: bool,
 }
 

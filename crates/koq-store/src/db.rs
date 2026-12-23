@@ -93,7 +93,7 @@ const SPEED: &str = "
 ALTER TABLE sessions ADD COLUMN speed INTEGER;
 ";
 
-/// Escala de treino, desde a 0.19: vale no placar local, nunca no online (pedido do dono). Sem valor =
+/// Escala de treino, desde a 0.19: vale nos placares como qualquer música (pedido do dono). Sem valor =
 /// sessão de antes, ainda não conferida (ver [`Db::mark_exercises`]).
 const EXERCISE: &str = "
 ALTER TABLE sessions ADD COLUMN exercise INTEGER;
@@ -177,7 +177,7 @@ pub struct Session {
     /// JSON de [`crate::summary::to_json`].
     pub summary: Option<String>,
     pub upload: Option<Upload>,
-    /// Escala de treino ([`koq_core::scale::is_exercise`]): placar local sim, online nunca.
+    /// Escala de treino ([`koq_core::scale::is_exercise`]); vale nos placares.
     pub exercise: bool,
 }
 
@@ -194,14 +194,13 @@ impl Session {
     }
 
     /// Valeria para o ranking online: a conta de hoje, completa, no placar, sem pulos, no tom e andamento
-    /// originais, não é treino nem escala de treino. Sem
+    /// originais e não é treino. Sem
     /// o resumo (sessões de antes da 0.11), mesmo assim não dá para enviar.
     pub fn counts_online(&self) -> bool {
         self.calc == CALC
             && self.score.is_some()
             && self.completed
             && self.ranked
-            && !self.exercise
             && self.seeks == 0
             && self.transpose == 0
             && self.speed.is_none_or(|s| s == 100)
@@ -518,7 +517,6 @@ impl Db {
         let mut q = self.sql.prepare(&format!(
             "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
              WHERE s.upload = 'pending' AND u.account = ?1 AND {ORIGINAL} \
-             AND COALESCE(s.exercise, 0) = 0 \
              ORDER BY s.started_at, s.id"
         ))?;
         let rows = q.query_map([account], Session::read)?;
@@ -799,7 +797,7 @@ impl Db {
     }
 
     /// Sessões de antes da 0.19 nas escalas de treino `songs` (arquivo e hash, se houver): ficam marcadas
-    /// como escala e, até ali salvas sempre fora do placar, voltam ao placar local quando não tiveram
+    /// como escala e, até ali salvas sempre fora do placar, voltam ao placar quando não tiveram
     /// pulos (o que a tela de resultado teria salvo). Devolve quantas mudaram.
     pub fn mark_exercises<'a>(
         &self,
@@ -935,8 +933,7 @@ mod tests {
             ..session(&user, "x/T.txt", "2026-12-01T10:00:00", 5000)
         };
         assert!(good.can_upload());
-        let changes: [fn(&mut Session); 11] = [
-            |s| s.exercise = true,
+        let changes: [fn(&mut Session); 10] = [
             |s| s.transpose = 2,
             |s| s.speed = Some(80),
             |s| s.calc = 1,
@@ -956,7 +953,7 @@ mod tests {
     }
 
     #[test]
-    fn exercises_count_on_the_local_board() {
+    fn exercises_count_like_songs() {
         let db = db();
         let a = db.add_user("A").unwrap();
         let b = db.add_user("B").unwrap();
@@ -964,7 +961,7 @@ mod tests {
             txt: Path::new(txt),
             hash: None,
         };
-        // Nova (0.19): marcada como escala, vale no placar local.
+        // Nova (0.19): marcada como escala, vale no placar.
         let new = Session {
             calc: CALC,
             exercise: true,
@@ -1006,7 +1003,7 @@ mod tests {
         assert_eq!(names(&db), ["B", "A"]);
         let read = |id| db.session(id).unwrap().unwrap();
         assert!(read(clean).exercise && read(clean).ranked);
-        assert!(!read(clean).counts_online());
+        assert!(read(clean).counts_online() && !read(jumped).counts_online());
         assert!(read(jumped).exercise && !read(jumped).ranked);
         assert!(!read(other).exercise && !read(other).ranked);
         // Só uma vez: a escolha de depois não é desfeita.
@@ -1195,13 +1192,13 @@ mod tests {
         let first = db.add_session(&s).unwrap();
         s.started_at = "2026-12-02T10:00:00".into();
         let second = db.add_session(&s).unwrap();
-        // Escala de treino nunca vai, mesmo marcada para envio (0.19).
+        // Escala de treino vai como qualquer música (0.19.1).
         let scale = Session {
             exercise: true,
             started_at: "2026-11-29T10:00:00".into(),
             ..s.clone()
         };
-        db.add_session(&scale).unwrap();
+        let scale = db.add_session(&scale).unwrap();
         // Em outro tom, mesmo já na fila, não sai mais (0.12.1).
         let toned = Session {
             transpose: 2,
@@ -1213,9 +1210,9 @@ mod tests {
             let all = db.pending_uploads("u-1").unwrap();
             all.into_iter().map(|s| s.id).collect()
         };
-        assert_eq!(ids(&db), [first, second]);
+        assert_eq!(ids(&db), [scale, first, second]);
         db.set_upload(first, Upload::Sent, Some("17")).unwrap();
-        assert_eq!(ids(&db), [second]);
+        assert_eq!(ids(&db), [scale, second]);
         assert_eq!(
             db.history(None, None).unwrap()[1].upload,
             Some(Upload::Sent)

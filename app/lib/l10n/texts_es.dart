@@ -2209,10 +2209,6 @@ class TextsEs extends Texts {
   String get filterExercises => 'Escalas';
 
   @override
-  String get exerciseOffBoard =>
-      'Escala de práctica: queda solo en el historial, fuera del marcador';
-
-  @override
   String scaleTitle(String note, String scale) {
     return 'Escala $note $scale';
   }

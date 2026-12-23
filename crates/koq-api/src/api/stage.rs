@@ -50,7 +50,7 @@ pub struct SongView {
     pub show_original: bool,
     /// O ponteiro de afinação começa à mostra.
     pub show_needle: bool,
-    /// Escala de treino: vale no placar local, fica fora do online.
+    /// Escala de treino feita pelo programa.
     pub exercise: bool,
     /// Cantando como convidado: a nota fica só no histórico.
     pub guest: bool,
@@ -191,7 +191,7 @@ pub struct Outcome {
     pub speed: u32,
     /// Cantou em outro tom ou andamento: a nota fica só no histórico, fora do placar.
     pub changed: bool,
-    /// Escala de treino: vale no placar local, fica fora do online.
+    /// Escala de treino feita pelo programa.
     pub exercise: bool,
     /// Convidado: a nota fica só no histórico, fora do placar.
     pub guest: bool,

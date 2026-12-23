@@ -679,7 +679,6 @@
   "scaleNoteNames": "C,C#,D,D#,E,F,F#,G,G#,A,A#,H",
   "stateExercise": "Übungstonleiter",
   "filterExercises": "Tonleitern",
-  "exerciseOffBoard": "Übungstonleiter: nur im Verlauf, außerhalb der Wertung",
   "scaleTitle": "Tonleiter {note} {scale}",
   "scaleSound": "Klang",
   "scaleSoundPiano": "Klavier",

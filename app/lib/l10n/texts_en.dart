@@ -757,7 +757,7 @@ class TextsEn extends Texts {
 
   @override
   String get newUserAccount =>
-      'Each person sings with their own account: scores are kept with it and can go to the online ranking. Only the username is shown there, never the email.';
+      'Each person sings with their own account: scores are kept with it and can go to the world ranking. Only the username is shown there, never the email.';
 
   @override
   String get newUserMany =>
@@ -778,7 +778,7 @@ class TextsEn extends Texts {
 
   @override
   String get countryHint =>
-      'The flag appears next to your name on the online ranking';
+      'The flag appears next to your name on the world ranking';
 
   @override
   String get countrySearch => 'Search country';
@@ -803,7 +803,7 @@ class TextsEn extends Texts {
 
   @override
   String accountUsernameDone(String name) {
-    return 'You are now $name on the online ranking, also on old scores.';
+    return 'You are now $name on the world ranking, also on old scores.';
   }
 
   @override
@@ -846,7 +846,7 @@ class TextsEn extends Texts {
 
   @override
   String get accountDeleteHint =>
-      'Deletes the account and all your scores on the online ranking. Cannot be undone';
+      'Deletes the account and all your scores on the world ranking. Cannot be undone';
 
   @override
   String get accountDeleteGo => 'Delete';
@@ -858,7 +858,7 @@ class TextsEn extends Texts {
 
   @override
   String get accountDeleteDetail =>
-      'The account, the username and every score sent to the online ranking are deleted forever. On this computer the user stays, with history and recordings, but without an account.';
+      'The account, the username and every score sent to the world ranking are deleted forever. On this computer the user stays, with history and recordings, but without an account.';
 
   @override
   String get accountDeletePassword => 'Type the password to confirm.';
@@ -1750,11 +1750,11 @@ class TextsEn extends Texts {
   String get foldOff => 'off';
 
   @override
-  String get catOnline => 'Online ranking';
+  String get catOnline => 'World ranking';
 
   @override
   String get onlineIntro =>
-      'Each user signs in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the online ranking when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email. To edit an account or sign out of it, use Settings > Users.';
+      'Each user signs in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the world ranking when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email. To edit an account or sign out of it, use Settings > Users.';
 
   @override
   String get onlineSignIn => 'Sign in';
@@ -1781,7 +1781,7 @@ class TextsEn extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Their record-eligible scores can go to the online ranking';
+      'Their record-eligible scores can go to the world ranking';
 
   @override
   String get onlineNobody => 'None';
@@ -1870,28 +1870,28 @@ class TextsEn extends Texts {
       'Off: only the scores you pick go, on the result screen or in History. On: every new record-eligible score goes by itself.';
 
   @override
-  String get onlineSendThis => 'Send to the online ranking';
+  String get onlineSendThis => 'Send to the world ranking';
 
   @override
-  String get keySendOnline => 'send to online ranking';
+  String get keySendOnline => 'send to world ranking';
 
   @override
   String get uploadPending =>
-      'Queued for the online ranking: it goes when there is internet';
+      'Queued for the world ranking: it goes when there is internet';
 
   @override
-  String get uploadSent => 'Sent to the online ranking';
+  String get uploadSent => 'Sent to the world ranking';
 
   @override
-  String get uploadRefused => 'The online ranking did not accept this score';
+  String get uploadRefused => 'The world ranking did not accept this score';
 
   @override
   String get uploadNoAccount =>
-      'To send it to the online ranking, this user needs to sign in to an account (\"Who is singing?\" screen, key E)';
+      'To send it to the world ranking, this user needs to sign in to an account (\"Who is singing?\" screen, key E)';
 
   @override
   String get uploadNotEligible =>
-      'Only complete scores, with no skips and not practice, go to the online ranking';
+      'Only complete scores, with no skips and not practice, go to the world ranking';
 
   @override
   String get showPassword => 'Show password';
@@ -1901,13 +1901,13 @@ class TextsEn extends Texts {
 
   @override
   String get uploadNoSummary =>
-      'This session is from before version 0.11 and lacks the note-by-note summary the online ranking checks: it cannot be sent';
+      'This session is from before version 0.11 and lacks the note-by-note summary the world ranking checks: it cannot be sent';
 
   @override
-  String get tabOnline => 'Online';
+  String get tabOnline => 'World';
 
   @override
-  String get keyOnline => 'online';
+  String get keyOnline => 'world';
 
   @override
   String get keyFilter => 'filter';
@@ -1919,14 +1919,14 @@ class TextsEn extends Texts {
   String get boardMine => 'Only mine';
 
   @override
-  String get boardEmpty => 'No scores in the online ranking yet';
+  String get boardEmpty => 'No scores in the world ranking yet';
 
   @override
   String get boardEmptyDetail =>
       'Sing a whole song and send the score to see it here.';
 
   @override
-  String get boardMineEmpty => 'None of your songs is in the online ranking';
+  String get boardMineEmpty => 'None of your songs is in the world ranking';
 
   @override
   String boardSingers(int n) {
@@ -1940,14 +1940,14 @@ class TextsEn extends Texts {
   }
 
   @override
-  String get keyOnlineSong => 'see in the online ranking';
+  String get keyOnlineSong => 'see in the world ranking';
 
   @override
   String get boardNoSong =>
-      'Nobody has sent a score for this song to the online ranking yet';
+      'Nobody has sent a score for this song to the world ranking yet';
 
   @override
-  String get boardLoading => 'Loading the online ranking…';
+  String get boardLoading => 'Loading the world ranking…';
 
   @override
   String get errNameTaken => 'That name is already taken';
@@ -1991,7 +1991,7 @@ class TextsEn extends Texts {
   String get signInWithAccount => 'Sign in with an account';
 
   @override
-  String get userOnline => 'Connected to the online ranking';
+  String get userOnline => 'Connected to the world ranking';
 
   @override
   String get onlineNoLogin =>
@@ -2066,7 +2066,7 @@ class TextsEn extends Texts {
 
   @override
   String get scaleIntro =>
-      'The program plays the scale on a piano and adds it to the Library as a song. Practice scales stay in the history only, off the ranking.';
+      'The program plays the scale on a piano and adds it to the Library as a song. Scores count on the rankings, like any song.';
 
   @override
   String get scaleKind => 'Scale';
@@ -2197,10 +2197,6 @@ class TextsEn extends Texts {
 
   @override
   String get filterExercises => 'Scales';
-
-  @override
-  String get exerciseOffBoard =>
-      'Practice scale: counts on the local ranking, stays off the online ranking';
 
   @override
   String scaleTitle(String note, String scale) {
@@ -2346,7 +2342,7 @@ class TextsEn extends Texts {
 
   @override
   String get errUsdbLoginDo =>
-      'Check what you typed. This is your USDB website account, not the online scoreboard one.';
+      'Check what you typed. This is your USDB website account, not the world ranking one.';
 
   @override
   String get errUsdbRegister => 'USDB did not accept the registration';

@@ -309,10 +309,10 @@ class _BeforeScreenState extends State<BeforeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(tr.step3, style: sora(22, FontWeight.w700)),
-                if (view.exercise || view.guest) ...[
+                if (view.guest) ...[
                   const SizedBox(height: 6),
                   Text(
-                    view.exercise ? tr.exerciseOffBoard : tr.guestOffBoard,
+                    tr.guestOffBoard,
                     style: inter(13, color: Palco.secondary),
                   ),
                 ],

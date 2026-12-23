@@ -4,7 +4,7 @@
 
 use std::fmt::Write;
 
-/// Chave do cabeçalho que marca um exercício: fica só no histórico, fora do placar. O valor é o som
+/// Chave do cabeçalho que marca um exercício (vale nos placares como qualquer música). O valor é o som
 /// ("piano", "synth").
 pub const TAG: &str = "KOQ-EXERCISE";
 /// Um beat do `.txt` dura 15/BPM s: com 600, 25 ms. Durações e espaços andam de 25 em 25 ms.
@@ -236,7 +236,7 @@ impl Exercise {
     }
 }
 
-/// O `.txt` é um exercício feito aqui: a nota fica só no histórico.
+/// O `.txt` é um exercício feito aqui.
 pub fn is_exercise(song: &crate::ultrastar::Song) -> bool {
     song.tag(TAG).is_some()
 }

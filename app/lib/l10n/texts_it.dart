@@ -2212,10 +2212,6 @@ class TextsIt extends Texts {
   String get filterExercises => 'Scale';
 
   @override
-  String get exerciseOffBoard =>
-      'Scala di esercizio: resta solo nella cronologia, fuori classifica';
-
-  @override
   String scaleTitle(String note, String scale) {
     return 'Scala $note $scale';
   }

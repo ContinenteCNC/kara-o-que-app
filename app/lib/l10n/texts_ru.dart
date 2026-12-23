@@ -2205,9 +2205,6 @@ class TextsRu extends Texts {
   String get filterExercises => 'Гаммы';
 
   @override
-  String get exerciseOffBoard => 'Учебная гамма: только в истории, вне таблицы';
-
-  @override
   String scaleTitle(String note, String scale) {
     return 'Гамма $note $scale';
   }

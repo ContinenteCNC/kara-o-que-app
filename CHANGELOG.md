@@ -1,5 +1,16 @@
 # Histórico
 
+## 0.19.1 (2026-12-23)
+
+Escalas de treino também no placar online, que passa a se chamar Placar mundial (pedidos do dono). Textos novos só em pt
+e en por enquanto.
+
+- A nota de uma escala pode ser enviada ao placar mundial com as mesmas regras de qualquer música, inclusive pelo envio
+  automático, se ligado. Escalas com as mesmas notas e tempos dividem o mesmo placar, em qualquer idioma ou som.
+- "Placar online" virou "Placar mundial" (em inglês, "World ranking") nas telas, nos avisos, nos emails da conta, no README
+  e na página de privacidade.
+- Saiu o aviso de que a escala ficava fora do placar.
+
 ## 0.19.0 (2026-12-23)
 
 Escalas de treino no placar local (pedido do dono). Textos novos só em pt e en por enquanto.

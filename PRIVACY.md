@@ -1,22 +1,22 @@
 # Privacidade · Privacy
 
 > **Chegou aqui pelo link do email?** Seu email está confirmado. Volte ao Kara-o-que? e entre com seu email e senha
-> em Configurações > Placar online.
+> em Configurações > Placar mundial.
 >
 > **Came here from the email link?** Your email is confirmed. Go back to Kara-o-que? and sign in with your email and
-> password under Settings > Online ranking.
+> password under Settings > World ranking.
 
 [Português](#português) · [English](#english)
 
 ## Português
 
-O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só o **placar online** e o **USDB**, ambos
+O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só o **placar mundial** e o **USDB**, ambos
 opcionais, mandam dados para fora. Sem conta, nada sai do seu computador.
 
 ### O que fica só no seu computador
 Gravações da sua voz, músicas, histórico, cantores e configurações. Nada disso é enviado, nem com conta.
 
-### O que vai para o placar online (só com conta)
+### O que vai para o placar mundial (só com conta)
 - **Email e senha**: para entrar e para o email de confirmação. O email nunca aparece no placar. A senha é guardada
   pelo Supabase só como hash.
 - **Nome de usuário**: o nome público que você escolhe. Aparece no placar.
@@ -26,7 +26,7 @@ Gravações da sua voz, músicas, histórico, cantores e configurações. Nada d
 - **A música**: artista, título e as notas que valem pontos (alturas, tempos, BPM). A letra não vai.
 - **Versão do programa** e o idioma das telas (este só para escolher o idioma do email de confirmação).
 
-Por padrão uma nota só vai quando você escolhe ("Enviar ao placar online", no resultado ou no Histórico). Se você
+Por padrão uma nota só vai quando você escolhe ("Enviar ao placar mundial", no resultado ou no Histórico). Se você
 ligar "Enviar todas as notas sozinho", toda nota nova que vale recorde vai sem perguntar.
 
 ### USDB (só se você usar "Buscar no USDB")
@@ -43,7 +43,7 @@ desses dados é a do próprio USDB. `"usdb": {"enabled": false}` no `config.json
 - Não há anúncios, rastreadores nem venda de dados. Os dados servem só para o placar.
 
 ### Seus direitos (LGPD)
-No próprio programa (Configurações > Placar online > Editar conta) você troca o nome de usuário, o email, a senha e o
+No próprio programa (Configurações > Placar mundial > Editar conta) você troca o nome de usuário, o email, a senha e o
 país, e exclui a conta. Excluir a conta apaga na hora o login, o perfil e todas as notas enviadas. Para qualquer outro
 pedido (ver ou corrigir dados), abra uma [issue no GitHub](https://github.com/ContinenteCNC/kara-o-que-app/issues)
 (não escreva seu email nela: diga só o nome de usuário; a resposta combina o resto).
@@ -52,13 +52,13 @@ Responsável: quem mantém o projeto [ContinenteCNC/kara-o-que-app](https://gith
 
 ## English
 
-Kara-o-que? runs entirely on your computer, with no account and no internet. Only the **online ranking** and **USDB**,
+Kara-o-que? runs entirely on your computer, with no account and no internet. Only the **world ranking** and **USDB**,
 both optional, send data out. Without an account, nothing leaves your computer.
 
 ### What stays on your computer
 Recordings of your voice, songs, history, singers and settings. None of it is sent, not even with an account.
 
-### What goes to the online ranking (account only)
+### What goes to the world ranking (account only)
 - **Email and password**: to sign in and for the confirmation email. The email is never shown in the ranking. Supabase
   keeps the password only as a hash.
 - **Username**: the public name you choose. It is shown on the scoreboard.
@@ -69,7 +69,7 @@ Recordings of your voice, songs, history, singers and settings. None of it is se
 - **The song**: artist, title and the notes that score (pitches, timing, BPM). The lyrics are not sent.
 - **Program version** and the screen language (the latter only to pick the language of the confirmation email).
 
-By default a score only goes when you choose it ("Send to the online ranking", on the result screen or in History). If
+By default a score only goes when you choose it ("Send to the world ranking", on the result screen or in History). If
 you turn on "Send every score automatically", every new record-eligible score goes without asking.
 
 ### USDB (only if you use "Search USDB")
@@ -86,7 +86,7 @@ USDB's own privacy terms apply to this data. `"usdb": {"enabled": false}` in `co
 - No ads, no trackers, no selling of data. The data is used only for the ranking.
 
 ### Your rights
-In the program itself (Settings > Online ranking > Edit account) you change the username, email, password and country,
+In the program itself (Settings > World ranking > Edit account) you change the username, email, password and country,
 and delete the account. Deleting the account immediately deletes the login, the profile and every score sent. For any
 other request (see or correct data), open a [GitHub issue](https://github.com/ContinenteCNC/kara-o-que-app/issues)
 (do not write your email there: give only your username; the reply arranges the rest).

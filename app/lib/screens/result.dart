@@ -34,8 +34,7 @@ class ResultScreen extends StatelessWidget {
 
   bool get _jumped => outcome.jumps > 0;
 
-  /// Outro tom ou andamento ou convidado: só vai para o histórico, então não há o que escolher. A escala de
-  /// treino vale no placar local (0.19); só não vai para o online.
+  /// Outro tom ou andamento ou convidado: só vai para o histórico, então não há o que escolher.
   bool get _offBoard => outcome.changed || outcome.guest;
 
   /// "Salvar no placar" e "Salvar fora do placar".
