@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.19.3 (2026-12-23)
+
+Ícone do Ko-fi ao lado da versão (pedido do dono).
+
+- No rodapé da barra lateral, ao lado do número da versão, um ícone pequeno de xícara, sem texto, abre a página do Ko-fi
+  no navegador. Fica sempre à vista; o botão em Configurações > Aparência e idioma continua.
+
 ## 0.19.2 (2026-12-23)
 
 Músicas já baixadas do USDB marcadas na busca (pedido do dono). Textos novos só em pt e en por enquanto.

@@ -758,12 +758,35 @@ class _Sidebar extends StatelessWidget {
               ],
             ),
           ),
-        // Versão sempre à vista, para saber o que está instalado.
+        // Versão sempre à vista, para saber o que está instalado; ao lado, o Ko-fi, só o ícone (pedido do dono).
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
-          child: Text(
-            'v${coreVersion()}',
-            style: inter(12, color: Palco.secondary),
+          child: Row(
+            spacing: 8,
+            children: [
+              Text(
+                'v${coreVersion()}',
+                style: inter(12, color: Palco.secondary),
+              ),
+              Tooltip(
+                message: tr.support,
+                child: InkWell(
+                  key: const ValueKey('ko-fi'),
+                  // Fora da navegação pelo teclado: discreto, só para o mouse.
+                  canRequestFocus: false,
+                  borderRadius: BorderRadius.circular(6),
+                  onTap: () => openSite(which: Site.koFi),
+                  child: const Padding(
+                    padding: EdgeInsets.all(2),
+                    child: Icon(
+                      Icons.coffee_rounded,
+                      size: 15,
+                      color: Palco.secondary,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ],

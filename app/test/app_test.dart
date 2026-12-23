@@ -2126,6 +2126,14 @@ void main() {
     expect(rust.asked.last, 'site ${Site.koFi}');
   });
 
+  testWidgets('Ko-fi só com o ícone ao lado da versão', (tester) async {
+    await start(tester);
+    expect(find.byTooltip('Apoiar o projeto'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('ko-fi')));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'site ${Site.koFi}');
+  });
+
   testWidgets('cadastro escolhe o país da bandeira', (tester) async {
     await start(tester);
     await key(tester, LogicalKeyboardKey.keyC);

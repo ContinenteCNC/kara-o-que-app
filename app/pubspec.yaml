@@ -1,7 +1,7 @@
 name: kara_o_que
 description: "Karaokê com curva de afinação contínua."
 publish_to: 'none'
-version: 0.19.2
+version: 0.19.3
 
 environment:
   sdk: ^3.14.3
