@@ -3945,7 +3945,7 @@ abstract class Texts {
   /// No description provided for @exerciseOffBoard.
   ///
   /// In pt, this message translates to:
-  /// **'Escala de treino: fica só no histórico, fora do placar'**
+  /// **'Escala de treino: vale no placar local, fica fora do placar online'**
   String get exerciseOffBoard;
 
   /// No description provided for @scaleTitle.

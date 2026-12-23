@@ -75,7 +75,7 @@ pub enum Situation {
     Ready,
     /// Só a música completa: a voz original não pode ser desligada.
     NoSplit,
-    /// Escala de treino feita pelo programa: canta, mas fica fora do placar.
+    /// Escala de treino feita pelo programa: vale no placar local, fica fora do online.
     Exercise,
     NoAudio,
     Broken,
@@ -116,7 +116,13 @@ pub fn list_songs() -> Result<Library, AppError> {
     let hashed = found
         .iter()
         .filter_map(|s| Some((&*s.txt, s.hash.as_deref()?)));
-    let filled = data()?.db.fill_song_hashes(hashed)?;
+    let mut filled = data()?.db.fill_song_hashes(hashed)?;
+    // Escalas de treino cantadas antes da 0.19 voltam ao placar local.
+    let exercises = found
+        .iter()
+        .filter(|s| s.exercise)
+        .map(|s| (&*s.txt, s.hash.as_deref()));
+    filled += data()?.db.mark_exercises(exercises)?;
     let leaders = if filled > 0 {
         data()?.db.leaders()?
     } else {

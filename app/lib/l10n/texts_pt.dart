@@ -2196,7 +2196,7 @@ class TextsPt extends Texts {
 
   @override
   String get exerciseOffBoard =>
-      'Escala de treino: fica só no histórico, fora do placar';
+      'Escala de treino: vale no placar local, fica fora do placar online';
 
   @override
   String scaleTitle(String note, String scale) {

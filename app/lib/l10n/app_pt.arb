@@ -1257,7 +1257,7 @@
   "scaleNoteNames": "Dó,Dó#,Ré,Ré#,Mi,Fá,Fá#,Sol,Sol#,Lá,Lá#,Si",
   "stateExercise": "Escala de treino",
   "filterExercises": "Escalas",
-  "exerciseOffBoard": "Escala de treino: fica só no histórico, fora do placar",
+  "exerciseOffBoard": "Escala de treino: vale no placar local, fica fora do placar online",
   "scaleTitle": "Escala {note} {scale}",
   "@scaleTitle": {
     "placeholders": {

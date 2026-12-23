@@ -1,5 +1,15 @@
 # Histórico
 
+## 0.19.0 (2026-12-23)
+
+Escalas de treino no placar local (pedido do dono). Textos novos só em pt e en por enquanto.
+
+- A nota de uma escala de treino agora entra no placar local, como a de qualquer música (no tom e andamento
+  originais, sem pulos, fora o Convidado). Continua fora do placar online: nunca é enviada.
+- Escalas cantadas antes desta versão voltam ao placar local na primeira vez que a Biblioteca abre (as que não
+  tiveram pulos).
+- Coluna nova `sessions.exercise` no banco (o banco continua na versão 1 e abre nas versões anteriores).
+
 ## 0.18.1 (2026-12-22)
 
 Textos novos da 0.15.0 à 0.18.0 nos 10 idiomas (de, es, fr, it, nl, pl, ru, uk, além de pt e en), para o lançamento.

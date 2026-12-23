@@ -93,6 +93,12 @@ const SPEED: &str = "
 ALTER TABLE sessions ADD COLUMN speed INTEGER;
 ";
 
+/// Escala de treino, desde a 0.19: vale no placar local, nunca no online (pedido do dono). Sem valor =
+/// sessão de antes, ainda não conferida (ver [`Db::mark_exercises`]).
+const EXERCISE: &str = "
+ALTER TABLE sessions ADD COLUMN exercise INTEGER;
+";
+
 /// Onde a sessão está na fila do ranking online. Sem valor = não vai.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Upload {
@@ -171,6 +177,8 @@ pub struct Session {
     /// JSON de [`crate::summary::to_json`].
     pub summary: Option<String>,
     pub upload: Option<Upload>,
+    /// Escala de treino ([`koq_core::scale::is_exercise`]): placar local sim, online nunca.
+    pub exercise: bool,
 }
 
 impl Session {
@@ -186,13 +194,14 @@ impl Session {
     }
 
     /// Valeria para o ranking online: a conta de hoje, completa, no placar, sem pulos, no tom e andamento
-    /// originais e não é treino. Sem
+    /// originais, não é treino nem escala de treino. Sem
     /// o resumo (sessões de antes da 0.11), mesmo assim não dá para enviar.
     pub fn counts_online(&self) -> bool {
         self.calc == CALC
             && self.score.is_some()
             && self.completed
             && self.ranked
+            && !self.exercise
             && self.seeks == 0
             && self.transpose == 0
             && self.speed.is_none_or(|s| s == 100)
@@ -225,6 +234,7 @@ impl Session {
             song_hash: r.get("song_hash")?,
             summary: r.get("summary")?,
             upload: Upload::read(r.get("upload")?),
+            exercise: r.get::<_, Option<bool>>("exercise")?.unwrap_or(false),
         })
     }
 }
@@ -297,6 +307,9 @@ impl Db {
         }
         if !sql.column_exists(None, "sessions", "speed")? {
             sql.execute_batch(&format!("BEGIN; {SPEED} COMMIT;"))?;
+        }
+        if !sql.column_exists(None, "sessions", "exercise")? {
+            sql.execute_batch(&format!("BEGIN; {EXERCISE} COMMIT;"))?;
         }
         let db = Self { sql };
         db.unify_names()?;
@@ -505,6 +518,7 @@ impl Db {
         let mut q = self.sql.prepare(&format!(
             "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
              WHERE s.upload = 'pending' AND u.account = ?1 AND {ORIGINAL} \
+             AND COALESCE(s.exercise, 0) = 0 \
              ORDER BY s.started_at, s.id"
         ))?;
         let rows = q.query_map([account], Session::read)?;
@@ -704,9 +718,10 @@ impl Db {
         self.sql.execute(
             "INSERT INTO sessions (user_id, song_txt, artist, title, started_at, finished_at, \
              score_pct, score, ranked, completed, seeks, recording_flac, recording_json, \
-             karaoke_version, precision, coverage, calc, transpose, song_hash, summary, upload, speed) \
+             karaoke_version, precision, coverage, calc, transpose, song_hash, summary, upload, speed, \
+             exercise) \
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, \
-             ?19, ?20, ?21, ?22)",
+             ?19, ?20, ?21, ?22, ?23)",
             params![
                 s.user_id,
                 song_key(Path::new(&s.song_txt))?,
@@ -730,6 +745,7 @@ impl Db {
                 s.summary,
                 s.upload.map(Upload::code),
                 s.speed.filter(|s| *s != 100),
+                s.exercise,
             ],
         )?;
         Ok(self.sql.last_insert_rowid())
@@ -773,6 +789,28 @@ impl Db {
         {
             let mut q = tx.prepare(
                 "UPDATE sessions SET song_hash = ?1 WHERE song_txt = ?2 AND song_hash IS NULL",
+            )?;
+            for (txt, hash) in songs {
+                n += q.execute(params![hash, song_key(txt)?])?;
+            }
+        }
+        tx.commit()?;
+        Ok(n)
+    }
+
+    /// Sessões de antes da 0.19 nas escalas de treino `songs` (arquivo e hash, se houver): ficam marcadas
+    /// como escala e, até ali salvas sempre fora do placar, voltam ao placar local quando não tiveram
+    /// pulos (o que a tela de resultado teria salvo). Devolve quantas mudaram.
+    pub fn mark_exercises<'a>(
+        &self,
+        songs: impl IntoIterator<Item = (&'a Path, Option<&'a str>)>,
+    ) -> Result<usize> {
+        let tx = self.sql.unchecked_transaction()?;
+        let mut n = 0;
+        {
+            let mut q = tx.prepare(
+                "UPDATE sessions SET exercise = 1, ranked = (seeks = 0) \
+                 WHERE exercise IS NULL AND (song_txt = ?2 OR (?1 IS NOT NULL AND song_hash = ?1))",
             )?;
             for (txt, hash) in songs {
                 n += q.execute(params![hash, song_key(txt)?])?;
@@ -897,7 +935,8 @@ mod tests {
             ..session(&user, "x/T.txt", "2026-12-01T10:00:00", 5000)
         };
         assert!(good.can_upload());
-        let changes: [fn(&mut Session); 10] = [
+        let changes: [fn(&mut Session); 11] = [
+            |s| s.exercise = true,
             |s| s.transpose = 2,
             |s| s.speed = Some(80),
             |s| s.calc = 1,
@@ -914,6 +953,68 @@ mod tests {
             change(&mut s);
             assert!(!s.can_upload());
         }
+    }
+
+    #[test]
+    fn exercises_count_on_the_local_board() {
+        let db = db();
+        let a = db.add_user("A").unwrap();
+        let b = db.add_user("B").unwrap();
+        let song = |txt| SongRef {
+            txt: Path::new(txt),
+            hash: None,
+        };
+        // Nova (0.19): marcada como escala, vale no placar local.
+        let new = Session {
+            calc: CALC,
+            exercise: true,
+            ..session(&a, "e/Escala.txt", "2026-12-23T10:00:00", 7000)
+        };
+        let id = db.add_session(&new).unwrap();
+        assert!(db.session(id).unwrap().unwrap().exercise);
+        // Antigas (antes da 0.19): salvas fora do placar, sem a marca.
+        let old = |at: &str, seeks| Session {
+            calc: CALC,
+            ranked: false,
+            seeks,
+            ..session(&b, "e/Escala.txt", at, 8000)
+        };
+        let clean = db.add_session(&old("2026-12-22T10:00:00", 0)).unwrap();
+        let jumped = db.add_session(&old("2026-12-22T11:00:00", 2)).unwrap();
+        let other = db.add_session(&old("2026-12-22T12:00:00", 0)).unwrap();
+        db.sql
+            .execute(
+                "UPDATE sessions SET song_txt = 'm/Musica.txt' WHERE id = ?1",
+                [other],
+            )
+            .unwrap();
+        db.sql
+            .execute(
+                "UPDATE sessions SET exercise = NULL WHERE id IN (?1, ?2, ?3)",
+                [clean, jumped, other],
+            )
+            .unwrap();
+        let names = |db: &Db| -> Vec<String> {
+            let top = db.top(song("e/Escala.txt"), 6).unwrap();
+            top.into_iter().map(|r| r.user_name).collect()
+        };
+        assert_eq!(names(&db), ["A"]);
+        let marked = db
+            .mark_exercises([(Path::new("e/Escala.txt"), None)])
+            .unwrap();
+        assert_eq!(marked, 2);
+        assert_eq!(names(&db), ["B", "A"]);
+        let read = |id| db.session(id).unwrap().unwrap();
+        assert!(read(clean).exercise && read(clean).ranked);
+        assert!(!read(clean).counts_online());
+        assert!(read(jumped).exercise && !read(jumped).ranked);
+        assert!(!read(other).exercise && !read(other).ranked);
+        // Só uma vez: a escolha de depois não é desfeita.
+        assert_eq!(
+            db.mark_exercises([(Path::new("e/Escala.txt"), None)])
+                .unwrap(),
+            0
+        );
     }
 
     #[test]
@@ -1094,6 +1195,13 @@ mod tests {
         let first = db.add_session(&s).unwrap();
         s.started_at = "2026-12-02T10:00:00".into();
         let second = db.add_session(&s).unwrap();
+        // Escala de treino nunca vai, mesmo marcada para envio (0.19).
+        let scale = Session {
+            exercise: true,
+            started_at: "2026-11-29T10:00:00".into(),
+            ..s.clone()
+        };
+        db.add_session(&scale).unwrap();
         // Em outro tom, mesmo já na fila, não sai mais (0.12.1).
         let toned = Session {
             transpose: 2,

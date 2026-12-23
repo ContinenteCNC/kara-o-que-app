@@ -679,7 +679,7 @@
   "scaleNoteNames": "C,C#,D,D#,E,F,F#,G,G#,A,A#,B",
   "stateExercise": "Practice scale",
   "filterExercises": "Scales",
-  "exerciseOffBoard": "Practice scale: stays in the history only, off the ranking",
+  "exerciseOffBoard": "Practice scale: counts on the local ranking, stays off the online ranking",
   "scaleTitle": "Scale {note} {scale}",
   "scaleSound": "Sound",
   "scaleSoundPiano": "Piano",

@@ -2200,7 +2200,7 @@ class TextsEn extends Texts {
 
   @override
   String get exerciseOffBoard =>
-      'Practice scale: stays in the history only, off the ranking';
+      'Practice scale: counts on the local ranking, stays off the online ranking';
 
   @override
   String scaleTitle(String note, String scale) {

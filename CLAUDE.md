@@ -253,8 +253,11 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `koq_core::scale` (escalas, tempos, `.txt`), `koq_media::instrument` (`Instrument`; por enquanto só `SynthPiano`),
   `koq_media::exercise::create` (pasta, FLAC mono 48 kHz, não repete um exercício com o mesmo hash), API em
   `koq-api/src/api/exercise.rs`, tela `app/lib/screens/scale.dart`. `koq scale PASTA` faz o mesmo pela linha de comando.
-- `#BPM:600` (beat de 25 ms), `#GAP:2000`, `#KOQ-EXERCISE:scale` marca o exercício: `Session.ranked` sai falso ao salvar
-  e o resultado não entra no placar (`Outcome.exercise`, `SongView.exercise`, `Situation::Exercise`).
+- `#BPM:600` (beat de 25 ms), `#GAP:2000`, `#KOQ-EXERCISE:scale` marca o exercício (`Outcome.exercise`,
+  `SongView.exercise`, `Situation::Exercise`). DECIDIDO pelo dono (0.19.0, 2026-12-23): vale no placar LOCAL, nunca no
+  online. `sessions.exercise` (1 = escala; NULL = sessão de antes da 0.19) entra em `counts_online` e `pending_uploads`;
+  `Db::mark_exercises` (ao listar a Biblioteca) marca as antigas e as devolve ao placar quando não tiveram pulos (até a
+  0.18 elas eram salvas sempre com `ranked` falso).
 - Medido: o áudio sintetizado como "voz" contra o próprio `.txt` dá 9429 (`koq score --delay 0 --latency 0`).
 - 0.13.1: `SampledPiano` (padrão) = Salamander Grand V3 (CC-BY 3.0), 29 notas de C1 a C8 em `crates/koq-media/piano`
   (2,1 MB, embutidas com `include_bytes!`; exceção no `.gitignore`), feitas por `examples/piano_samples.rs`. Afinação
