@@ -1079,6 +1079,13 @@ class TextsNl extends Texts {
   String get fileVideo => 'vídeo';
 
   @override
+  String get videoFps => 'Quadros por segundo';
+
+  @override
+  String get videoFpsHint =>
+      '30: arquivo menor e pronto mais cedo; 60: movimento mais suave';
+
+  @override
   String get videoHint =>
       'A curva, a letra e a nota, com os volumes e efeitos de agora. Leva alguns minutos.';
 

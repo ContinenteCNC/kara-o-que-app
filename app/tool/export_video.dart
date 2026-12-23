@@ -1,7 +1,7 @@
 // Exporta o vídeo de uma gravação sem passar pelas telas, para medir o tempo:
 //
 // KOQ_DATA=PASTA flutter run --release -d windows -t tool/export_video.dart --dart-define=JSON=GRAVACAO.json
-//   [--dart-define=HEIGHT=720]
+//   [--dart-define=HEIGHT=720] [--dart-define=FPS=30]
 //
 // O resultado vai para `export-video.txt` em KOQ_DATA; o vídeo, para a pasta das exportações do config.json de lá.
 import 'dart:async';
@@ -17,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 
 const _json = String.fromEnvironment('JSON');
 const _height = int.fromEnvironment('HEIGHT', defaultValue: 1080);
+const _fps = int.fromEnvironment('FPS', defaultValue: 60);
 
 Future<void> main() async {
   await RustLib.init();
@@ -55,7 +56,7 @@ Future<String> _export(void Function(double) progress) async {
   final video = await playback.exportVideo(
     width: _height * 16 ~/ 9,
     height: _height,
-    fps: 60,
+    fps: _fps,
     suffix: tr.fileVideo,
   );
   final (sound, frames) = (clock.elapsedMilliseconds, video.frames());
@@ -65,7 +66,7 @@ Future<String> _export(void Function(double) progress) async {
     video,
     original: original,
     height: _height,
-    fps: 60,
+    fps: _fps,
     progress: progress,
     cancelled: () => false,
   );

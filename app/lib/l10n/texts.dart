@@ -1982,6 +1982,18 @@ abstract class Texts {
   /// **'vídeo'**
   String get fileVideo;
 
+  /// No description provided for @videoFps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadros por segundo'**
+  String get videoFps;
+
+  /// No description provided for @videoFpsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'30: arquivo menor e pronto mais cedo; 60: movimento mais suave'**
+  String get videoFpsHint;
+
   /// No description provided for @videoHint.
   ///
   /// In pt, this message translates to:

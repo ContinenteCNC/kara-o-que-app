@@ -354,6 +354,8 @@
   "exportHint": "Comes out as it is playing, with the current volumes and effects.",
   "video": "Video",
   "fileVideo": "video",
+  "videoFps": "Frames per second",
+  "videoFpsHint": "30: smaller file, ready sooner; 60: smoother motion",
   "videoHint": "The curve, lyrics and score, with the current volumes and effects. Takes a few minutes.",
   "errVideoTool": "Exporting video needs UVR",
   "errVideoToolDo": "The program that makes the MP4 comes with Ultimate Vocal Remover. Install UVR 6 on this computer.",

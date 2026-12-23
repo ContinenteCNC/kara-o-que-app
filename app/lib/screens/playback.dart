@@ -537,13 +537,12 @@ class ExportDialog extends StatefulWidget {
 enum _What { video, voiceAndMusic, voiceOnly }
 
 class _ExportDialogState extends State<ExportDialog> {
-  static const _fps = 60;
-
   /// Quanto da barra é do som do vídeo, que fica pronto antes das imagens.
   static const _sound = .03;
 
   _What _what = _What.voiceAndMusic;
   int _height = 1080;
+  int _fps = 60;
   bool _cancelled = false;
 
   /// Desde que as imagens começaram.
@@ -711,14 +710,21 @@ class _ExportDialogState extends State<ExportDialog> {
           value: _what,
           onChanged: (v) => setState(() => _what = v),
         ),
-        if (_what == _What.video)
+        if (_what == _What.video) ...[
           ChoiceRow(
             tr.exportFormat,
             options: const [(1080, 'MP4 1920 x 1080'), (720, 'MP4 1280 x 720')],
             value: _height,
             onChanged: (v) => setState(() => _height = v),
-          )
-        else
+          ),
+          ChoiceRow(
+            tr.videoFps,
+            hint: tr.videoFpsHint,
+            options: const [(60, '60'), (30, '30')],
+            value: _fps,
+            onChanged: (v) => setState(() => _fps = v),
+          ),
+        ] else
           ChoiceRow(
             tr.exportFormat,
             options: const [(true, 'MP3 320 kbps'), (false, 'WAV 16 bits')],

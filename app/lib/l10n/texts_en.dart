@@ -1070,6 +1070,13 @@ class TextsEn extends Texts {
   String get fileVideo => 'video';
 
   @override
+  String get videoFps => 'Frames per second';
+
+  @override
+  String get videoFpsHint =>
+      '30: smaller file, ready sooner; 60: smoother motion';
+
+  @override
   String get videoHint =>
       'The curve, lyrics and score, with the current volumes and effects. Takes a few minutes.';
 

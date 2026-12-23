@@ -2,8 +2,8 @@
 
 ## 0.21.0 (2026-12-23)
 
-- Gravações: `E` agora também exporta um **vídeo** MP4 (1920 x 1080 ou 1280 x 720, 60 quadros por segundo) com a curva, a
-  letra, a nota subindo e o som, com os volumes e efeitos do momento (pedido do dono). É montado depois de cantar, a partir
+- Gravações: `E` agora também exporta um **vídeo** MP4 (1920 x 1080 ou 1280 x 720, a 60 ou 30 quadros por
+  segundo) com a curva, a letra, a nota subindo e o som, com os volumes e efeitos do momento (pedido do dono). É montado depois de cantar, a partir
   do que foi gravado: sem as pausas, e dá para refazer com outros ajustes. Quem parou no meio ou pulou o começo recebe só
   o trecho cantado. Precisa do UVR instalado, que traz o ffmpeg.
 

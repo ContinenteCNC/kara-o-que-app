@@ -1922,7 +1922,9 @@ void main() {
     await tester.pump();
     expect(find.text('Vídeo'), findsOneWidget);
     expect(find.text('MP4 1920 x 1080'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.chevron_left_rounded).last);
+    // Linhas: o quê, formato, quadros por segundo.
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded).at(1));
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded).at(2));
     await tester.pump();
     // As imagens de verdade precisam do relógio de verdade.
     await tester.runAsync(() async {
@@ -1935,7 +1937,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pump(const Duration(milliseconds: 200));
-    expect(rust.playback.done.last, 'vídeo 1280 720 60 vídeo');
+    expect(rust.playback.done.last, 'vídeo 1280 720 30 vídeo');
     final video = rust.playback.video!;
     expect(video.images.length, 6);
     expect(video.cancelled, isFalse);
