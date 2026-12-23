@@ -2582,6 +2582,11 @@ class TextsEn extends Texts {
       'You already have an equal or better score for this song in the world ranking';
 
   @override
+  String shareBetter(Object points) {
+    return 'You already have $points points for this song in the world ranking. Only a higher score gets in.';
+  }
+
+  @override
   String get shareFull =>
       'The world ranking has no space left. The session stays in the queue and tries again later.';
 

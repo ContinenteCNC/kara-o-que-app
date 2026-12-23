@@ -38,6 +38,10 @@ Future<UploadStatus> uploadStatus({required PlatformInt64 session}) =>
 Future<UploadStatus> sendSession({required PlatformInt64 session}) =>
     RustLib.instance.api.crateApiOnlineSendSession(session: session);
 
+/// Das sessões pedidas, as de quem tem conta e com a música conhecida.
+Future<List<ShareTarget>> shareTargets({required Int64List sessions}) =>
+    RustLib.instance.api.crateApiOnlineShareTargets(sessions: sessions);
+
 /// A fila da conta, da mais antiga para a mais nova. Se a música sumiu ou mudou de notas, a sessão sai
 /// da fila como recusada ("missing" ou "changed").
 Future<List<Upload>> pendingUploads({required String account}) =>
@@ -128,6 +132,44 @@ class SavedLogin {
           runtimeType == other.runtimeType &&
           account == other.account &&
           token == other.token;
+}
+
+/// Uma sessão que pode ser enviada, para comparar com a nota que a pessoa já tem no placar mundial.
+class ShareTarget {
+  final PlatformInt64 session;
+  final String account;
+
+  /// Nome de usuário da conta, como se conhecia neste PC.
+  final String username;
+  final String songHash;
+  final PlatformInt64 points;
+
+  const ShareTarget({
+    required this.session,
+    required this.account,
+    required this.username,
+    required this.songHash,
+    required this.points,
+  });
+
+  @override
+  int get hashCode =>
+      session.hashCode ^
+      account.hashCode ^
+      username.hashCode ^
+      songHash.hashCode ^
+      points.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ShareTarget &&
+          runtimeType == other.runtimeType &&
+          session == other.session &&
+          account == other.account &&
+          username == other.username &&
+          songHash == other.songHash &&
+          points == other.points;
 }
 
 /// Uma nota esperando envio, pronta para `submit_session`. A voz vem de [`super::share::share_files`].

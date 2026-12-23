@@ -55,6 +55,9 @@ class _ScoresScreenState extends State<ScoresScreen> {
 
   List<SongCard> _songs = const [];
   List<SessionCard>? _sessions;
+
+  /// Sessões que não entrariam no placar mundial: a pessoa já tem lá esta nota, igual ou maior, na música.
+  Map<int, int> _better = const {};
   List<TopPlace> _top = const [];
   Set<String> _localHashes = const {};
   Object? _error;
@@ -88,9 +91,22 @@ class _ScoresScreenState extends State<ScoresScreen> {
         if (_session >= _shown.length) _session = 0;
       });
       await _loadTop();
+      await _loadBetter();
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
+  }
+
+  /// Só com o Histórico aberto: pergunta ao servidor pelas músicas das sessões que podem ser enviadas.
+  Future<void> _loadBetter() async {
+    final ready = [
+      if (_history)
+        for (final s in _sessions ?? const <SessionCard>[])
+          if (s.upload == UploadStatus.ready) s.id,
+    ];
+    if (ready.isEmpty) return;
+    final better = await Online.instance.better(ready);
+    if (mounted) setState(() => _better = better);
   }
 
   Future<void> _loadTop() async {
@@ -124,7 +140,9 @@ class _ScoresScreenState extends State<ScoresScreen> {
   SessionCard? get _selected =>
       _history ? _shown.elementAtOrNull(_session) : null;
 
-  bool get _canSend => _selected?.upload == UploadStatus.ready;
+  bool get _canSend =>
+      _selected?.upload == UploadStatus.ready &&
+      !_better.containsKey(_selected?.id);
 
   bool _sending = false;
 
@@ -143,7 +161,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
     if (_sending) return;
     _sending = true;
     final ready = s.upload == UploadStatus.ready;
-    await sendOnline(context, s.id, s.upload);
+    await sendOnline(context, s.id, s.upload, better: _better[s.id]);
     _sending = false;
     if (ready && mounted) await _load();
   }
@@ -158,10 +176,15 @@ class _ScoresScreenState extends State<ScoresScreen> {
     if (sessions == null) return const Glow(child: SizedBox.expand());
     SingleActivator on(LogicalKeyboardKey key) =>
         SingleActivator(key, includeRepeats: false);
-    void show(_View v) => setState(() {
-      _view = v;
-      _focusHash = null;
-    });
+    void show(_View v) {
+      setState(() {
+        _view = v;
+        _focusHash = null;
+      });
+      // Uma sessão pode ter saído do placar mundial na outra aba.
+      if (_history) _load();
+    }
+
     void toggle() =>
         show(_View.values[(_view.index + 1) % _View.values.length]);
     return CallbackShortcuts(
@@ -394,7 +417,12 @@ class _ScoresScreenState extends State<ScoresScreen> {
 /// Ícone do ranking online numa linha do histórico; o de "pode enviar" envia com um clique.
 extension on _ScoresScreenState {
   Widget? _uploadIcon(SessionCard s) {
+    final better = s.upload == UploadStatus.ready ? _better[s.id] : null;
     final (icon, color) = switch (s.upload) {
+      UploadStatus.ready when better != null => (
+        Icons.cloud_upload_outlined,
+        Palco.veil(.25),
+      ),
       UploadStatus.ready => (Icons.cloud_upload_outlined, Palco.secondary),
       UploadStatus.pending => (Icons.cloud_queue_rounded, Palco.secondary),
       UploadStatus.sent => (Icons.cloud_done_outlined, Palco.good),
@@ -407,14 +435,12 @@ extension on _ScoresScreenState {
       _ => (null, null),
     };
     if (icon == null) return null;
+    final text = better == null
+        ? uploadText(s.upload)
+        : tr.shareBetter(points(better));
     final shown = Tooltip(
-      message: uploadText(s.upload),
-      child: Icon(
-        icon,
-        size: 20,
-        color: color,
-        semanticLabel: uploadText(s.upload),
-      ),
+      message: text,
+      child: Icon(icon, size: 20, color: color, semanticLabel: text),
     );
     if (s.upload != UploadStatus.ready) return shown;
     return MouseRegion(

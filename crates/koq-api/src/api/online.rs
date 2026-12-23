@@ -128,6 +128,37 @@ pub fn send_session(session: i64) -> Result<UploadStatus, AppError> {
     })
 }
 
+/// Uma sessão que pode ser enviada, para comparar com a nota que a pessoa já tem no placar mundial.
+pub struct ShareTarget {
+    pub session: i64,
+    pub account: String,
+    /// Nome de usuário da conta, como se conhecia neste PC.
+    pub username: String,
+    pub song_hash: String,
+    pub points: i64,
+}
+
+/// Das sessões pedidas, as de quem tem conta e com a música conhecida.
+pub fn share_targets(sessions: Vec<i64>) -> Result<Vec<ShareTarget>, AppError> {
+    let d = data()?;
+    let accounts = d.db.accounts()?;
+    let mut out = Vec::new();
+    for id in sessions {
+        let Some(s) = d.db.session(id)? else { continue };
+        let account = s.user_id.and_then(|u| accounts.get(&u));
+        if let (Some(a), Some(song_hash), Some(points)) = (account, s.song_hash, s.score) {
+            out.push(ShareTarget {
+                session: id,
+                account: a.id.clone(),
+                username: a.username.clone(),
+                song_hash,
+                points,
+            });
+        }
+    }
+    Ok(out)
+}
+
 /// Uma nota esperando envio, pronta para `submit_session`. A voz vem de [`super::share::share_files`].
 pub struct Upload {
     pub session: i64,

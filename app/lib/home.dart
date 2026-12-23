@@ -88,6 +88,9 @@ class OpenSong {
   int? session;
   UploadStatus upload = UploadStatus.notEligible;
 
+  /// A nota igual ou maior que a pessoa já tem no placar mundial nesta música: esta não entraria.
+  int? better;
+
   /// Foi para o placar mundial sozinha (envio automático).
   bool autoSent = false;
 }
@@ -382,6 +385,16 @@ class _HomeState extends State<Home> {
       if (mounted) _tell('$title. $detail');
     }
     if (mounted) setState(() {});
+    unawaited(_checkBetter(open));
+  }
+
+  /// O botão de enviar fica cinza se a pessoa já tem nota igual ou maior no placar mundial.
+  Future<void> _checkBetter(OpenSong open) async {
+    final id = open.session;
+    if (id == null || open.upload != UploadStatus.ready) return;
+    final better = (await Online.instance.better([id]))[id];
+    // Pode ter começado a cantar de novo enquanto o servidor respondia.
+    if (mounted && open.session == id) setState(() => open.better = better);
   }
 
   Future<void> _refreshUpload(OpenSong open) async {
@@ -391,6 +404,7 @@ class _HomeState extends State<Home> {
     try {
       final status = await uploadStatus(session: id);
       if (mounted) setState(() => open.upload = status);
+      await _checkBetter(open);
     } catch (_) {}
   }
 
@@ -402,7 +416,12 @@ class _HomeState extends State<Home> {
     final id = open.session;
     if (id == null || _sendingOnline) return;
     _sendingOnline = true;
-    final after = await sendOnline(context, id, open.upload);
+    final after = await sendOnline(
+      context,
+      id,
+      open.upload,
+      better: open.better,
+    );
     _sendingOnline = false;
     final here = mounted && _open == open && !open.singing;
     if (after == UploadStatus.sent || after == UploadStatus.pending) {
@@ -412,6 +431,7 @@ class _HomeState extends State<Home> {
     try {
       final status = await uploadStatus(session: id);
       if (mounted) setState(() => open.upload = status);
+      await _checkBetter(open);
     } catch (_) {}
   }
 
@@ -553,6 +573,7 @@ class _HomeState extends State<Home> {
         ..saved = false
         ..session = null
         ..upload = UploadStatus.notEligible
+        ..better = null
         ..autoSent = false;
     });
   }

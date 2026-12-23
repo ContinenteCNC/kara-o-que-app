@@ -1450,6 +1450,12 @@
   "shareYes": "Enviar nota e voz",
   "shareWorking": "Enviando a nota e a voz…",
   "shareNotBest": "Você já tem no placar mundial uma nota igual ou melhor nesta música",
+  "shareBetter": "Você já tem {points} pontos nesta música no placar mundial. Só entra uma nota maior.",
+  "@shareBetter": {
+    "placeholders": {
+      "points": {}
+    }
+  },
   "shareFull": "Acabou o espaço do placar mundial. A sessão fica na fila e tenta de novo depois.",
   "hearThis": "Ouvir esta sessão",
   "hearNoLogin": "Entre numa conta para usar isto (Configurações > Usuários)",

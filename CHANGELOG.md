@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.20.2 (2026-12-23)
+
+- Quem já tem no placar mundial uma nota igual ou maior na música vê o botão de enviar em cinza, no resultado e no Histórico
+  (pedido do dono). Ao clicar, ou com a tecla `O`, o programa mostra a nota que já está lá. Sem internet, o botão fica normal.
+- O Histórico se atualiza depois de tirar uma sessão em Placar > Mundial.
+
 ## 0.20.1 (2026-12-23)
 
 Ajustes depois do primeiro teste da 0.20.0 (pedidos do dono).

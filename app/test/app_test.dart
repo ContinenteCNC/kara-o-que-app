@@ -1,9 +1,11 @@
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:typed_data';
+import 'dart:typed_data' hide Int64List;
 
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
+    show Int64List;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
 import 'package:kara_o_que/online.dart';
@@ -45,6 +47,24 @@ class _Rust extends Fake implements RustLibApi {
   /// Como a sessão está no placar mundial, e a música da sessão aberta, se há.
   UploadStatus upload = UploadStatus.ready;
   UploadStatus afterSend = UploadStatus.pending;
+
+  /// A nota da sessão que se compara com a do placar mundial; `null` = sem conta.
+  int? target;
+
+  @override
+  Future<List<ShareTarget>> crateApiOnlineShareTargets({
+    required Int64List sessions,
+  }) async => [
+    if (target case final points?)
+      for (final id in sessions)
+        ShareTarget(
+          session: id.toInt(),
+          account: 'u-1',
+          username: 'Ana',
+          songHash: 'h-a',
+          points: points,
+        ),
+  ];
   final auto = <String, bool>{};
   bool oldAuto = false;
   String? songOfHash = 'a';
@@ -1903,6 +1923,54 @@ void main() {
     expect(find.text('Cantar de novo'), findsNothing);
   });
 
+  testWidgets('nota maior no placar mundial: o botão cinza explica', (
+    tester,
+  ) async {
+    const better =
+        'Você já tem 5.012 pontos nesta música no placar mundial. Só entra uma nota maior.';
+    final board = _Board()..voice = true;
+    Online.instance.reader = board;
+    addTearDown(() => Online.instance.reader = null);
+    rust
+      ..target = 5012
+      ..stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await key(tester, LogicalKeyboardKey.keyS);
+    StageButton send() => tester.widget(
+      find.widgetWithText(StageButton, 'Enviar ao placar mundial'),
+    );
+    expect(send().dimmed, isTrue);
+    expect(find.text(better), findsNothing);
+    await tester.tap(find.text('Enviar ao placar mundial'));
+    await tester.pumpAndSettle();
+    expect(find.text(better), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    // No Histórico, o mesmo.
+    await tester.pumpWidget(const SizedBox());
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await key(tester, LogicalKeyboardKey.tab);
+    await key(tester, LogicalKeyboardKey.tab);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(find.text(better), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(rust.asked, isNot(contains(startsWith('envia'))));
+    // Uma nota maior que a de lá, ou a de lá sem a voz: envia como sempre.
+    final online = Online.instance;
+    rust.target = 5013;
+    expect(await online.better([1]), isEmpty);
+    rust.target = 10;
+    expect(await online.better([1]), {1: 5012});
+    board.voice = false;
+    expect(await online.better([1]), isEmpty);
+  });
+
   testWidgets('envio recusado: fica no resultado e diz', (tester) async {
     rust
       ..afterSend = UploadStatus.refused
@@ -2631,6 +2699,9 @@ class _Board implements OnlineReader {
   /// Duas pessoas deixaram ouvir a mesma música.
   bool two = false;
 
+  /// As notas de [places] têm a voz.
+  bool voice = false;
+
   /// Número da música no USDB que veio com a sessão.
   int? usdb;
   OnlineProblem? failure;
@@ -2665,6 +2736,9 @@ class _Board implements OnlineReader {
   Future<List<OnlineRank>> places(String songHash, List<String> names) async =>
       [
         for (final n in names)
-          OnlineRank(31, OnlinePlace(n, 5012, 0, DateTime(2026, 12, 20))),
+          OnlineRank(
+            31,
+            OnlinePlace(n, 5012, 0, DateTime(2026, 12, 20), null, 50, voice),
+          ),
       ];
 }

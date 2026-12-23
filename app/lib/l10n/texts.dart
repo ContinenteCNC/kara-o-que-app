@@ -4620,6 +4620,12 @@ abstract class Texts {
   /// **'Você já tem no placar mundial uma nota igual ou melhor nesta música'**
   String get shareNotBest;
 
+  /// No description provided for @shareBetter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você já tem {points} pontos nesta música no placar mundial. Só entra uma nota maior.'**
+  String shareBetter(Object points);
+
   /// No description provided for @shareFull.
   ///
   /// In pt, this message translates to:

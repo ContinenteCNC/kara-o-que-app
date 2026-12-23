@@ -726,6 +726,53 @@ class Online {
     return after;
   }
 
+  /// Das [sessions], as que não entrariam no placar mundial porque a pessoa já tem lá uma nota igual ou maior na
+  /// música, com essa nota. Sem internet, a sessão fica de fora: quem decide é o servidor, no envio.
+  Future<Map<int, int>> better(Iterable<int> sessions) async {
+    final songs = <String, List<local.ShareTarget>>{};
+    try {
+      for (final t in await local.shareTargets(
+        sessions: bridge.Int64List.fromList([...sessions]),
+      )) {
+        songs.putIfAbsent(t.songHash, () => []).add(t);
+      }
+    } catch (_) {
+      return const {};
+    }
+    final found = <int, int>{};
+    Future<void> look(String hash, List<local.ShareTarget> all) async {
+      String name(local.ShareTarget t) =>
+          (_logins[t.account]?.account?.username ?? t.username).toLowerCase();
+      try {
+        final ranks = await places(hash, {...all.map(name)}.toList());
+        for (final OnlineRank(:entry) in ranks) {
+          // Nota de antes da 0.20, sem a voz: não impede o envio.
+          if (!entry.shared) continue;
+          for (final t in all) {
+            if (name(t) == entry.username.toLowerCase() &&
+                entry.points >= t.points) {
+              found[t.session] = entry.points;
+            }
+          }
+        }
+      } catch (_) {
+        // Sem rede: o botão fica normal.
+      }
+    }
+
+    // Poucos pedidos de cada vez.
+    final left = songs.entries.iterator;
+    Future<void> work() async {
+      while (left.moveNext()) {
+        final MapEntry(:key, :value) = left.current;
+        await look(key, value);
+      }
+    }
+
+    await Future.wait([for (var i = 0; i < 6; i++) work()]);
+    return found;
+  }
+
   // ---------------------------------------------------------------- ouvir as sessões
 
   static StorageFileApi _files(SupabaseClient db) => db.storage.from('sessoes');

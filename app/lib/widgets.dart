@@ -165,10 +165,14 @@ class StageButton extends StatefulWidget {
     this.letter,
     this.primary = false,
     this.autofocus = false,
+    this.dimmed = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
+
+  /// Cinza como um botão desligado, mas responde: quem insiste fica sabendo o motivo.
+  final bool dimmed;
   final IconData? icon;
 
   /// Letra do atalho, sublinhada no rótulo.
@@ -187,7 +191,7 @@ class _StageButtonState extends State<StageButton> {
   Widget build(BuildContext context) {
     final color = widget.primary ? Palco.background : Palco.text;
     return Opacity(
-      opacity: widget.onPressed == null ? .45 : 1,
+      opacity: widget.onPressed == null || widget.dimmed ? .45 : 1,
       child: FocusRing(
         on: _focused,
         radius: 14,

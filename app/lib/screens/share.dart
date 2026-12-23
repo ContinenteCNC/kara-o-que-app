@@ -21,14 +21,20 @@ String _why(Object e) =>
     e is OnlineError ? onlineProblemText(e) : problemText(e).$1;
 
 /// Manda uma sessão ao placar mundial. Pergunta sempre: a nota vai com a voz da pessoa. Devolve o estado depois da
-/// tentativa; `null` = desistiu, não dava ou falhou (o motivo já foi mostrado).
+/// tentativa; `null` = desistiu, não dava ou falhou (o motivo já foi mostrado). [better] = a nota igual ou maior que a
+/// pessoa já tem lá nesta música: só diz isso.
 Future<UploadStatus?> sendOnline(
   BuildContext context,
   int session,
-  UploadStatus status,
-) async {
+  UploadStatus status, {
+  int? better,
+}) async {
   if (status != UploadStatus.ready) {
     tell(context, uploadText(status));
+    return null;
+  }
+  if (better != null) {
+    tell(context, tr.shareBetter(points(better)));
     return null;
   }
   final yes = await confirm(

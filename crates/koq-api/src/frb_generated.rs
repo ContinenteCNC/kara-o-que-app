@@ -42,7 +42,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1624458022;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 231225062;
 
 // Section: executor
 
@@ -3994,6 +3994,39 @@ fn wire__crate__api__share__share_files_impl(
         },
     )
 }
+fn wire__crate__api__online__share_targets_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "share_targets",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_sessions = <Vec<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::online::share_targets(api_sessions)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__library__singers_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -5391,6 +5424,18 @@ impl SseDecode for Vec<crate::api::scores::SessionCard> {
     }
 }
 
+impl SseDecode for Vec<crate::api::online::ShareTarget> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::online::ShareTarget>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::library::Singer> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6227,6 +6272,24 @@ impl SseDecode for crate::api::share::ShareFiles {
     }
 }
 
+impl SseDecode for crate::api::online::ShareTarget {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_session = <i64>::sse_decode(deserializer);
+        let mut var_account = <String>::sse_decode(deserializer);
+        let mut var_username = <String>::sse_decode(deserializer);
+        let mut var_songHash = <String>::sse_decode(deserializer);
+        let mut var_points = <i64>::sse_decode(deserializer);
+        return crate::api::online::ShareTarget {
+            session: var_session,
+            account: var_account,
+            username: var_username,
+            song_hash: var_songHash,
+            points: var_points,
+        };
+    }
+}
+
 impl SseDecode for crate::api::share::SharedSession {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6872,38 +6935,39 @@ fn pde_ffi_dispatcher_primary_impl(
         98 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
         99 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
         100 => wire__crate__api__share__share_files_impl(port, ptr, rust_vec_len, data_len),
-        101 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
-        102 => wire__crate__api__online__song_hash_impl(port, ptr, rust_vec_len, data_len),
-        103 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
-        104 => wire__crate__api__share__song_with_hash_impl(port, ptr, rust_vec_len, data_len),
-        105 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
-        107 => wire__crate__api__online__unlink_singer_impl(port, ptr, rust_vec_len, data_len),
-        108 => wire__crate__api__online__upload_cleared_impl(port, ptr, rust_vec_len, data_len),
-        109 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
-        110 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
-        111 => wire__crate__api__online__upload_status_impl(port, ptr, rust_vec_len, data_len),
-        112 => wire__crate__api__usdb__usdb_download_impl(port, ptr, rust_vec_len, data_len),
-        113 => wire__crate__api__usdb_queue__usdb_enqueue_impl(port, ptr, rust_vec_len, data_len),
-        114 => wire__crate__api__usdb__usdb_login_impl(port, ptr, rust_vec_len, data_len),
-        115 => wire__crate__api__usdb__usdb_login_saved_impl(port, ptr, rust_vec_len, data_len),
-        116 => wire__crate__api__usdb__usdb_logout_impl(port, ptr, rust_vec_len, data_len),
-        119 => wire__crate__api__usdb_queue__usdb_queue_new_count_impl(
+        101 => wire__crate__api__online__share_targets_impl(port, ptr, rust_vec_len, data_len),
+        102 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
+        103 => wire__crate__api__online__song_hash_impl(port, ptr, rust_vec_len, data_len),
+        104 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
+        105 => wire__crate__api__share__song_with_hash_impl(port, ptr, rust_vec_len, data_len),
+        106 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
+        108 => wire__crate__api__online__unlink_singer_impl(port, ptr, rust_vec_len, data_len),
+        109 => wire__crate__api__online__upload_cleared_impl(port, ptr, rust_vec_len, data_len),
+        110 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
+        111 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
+        112 => wire__crate__api__online__upload_status_impl(port, ptr, rust_vec_len, data_len),
+        113 => wire__crate__api__usdb__usdb_download_impl(port, ptr, rust_vec_len, data_len),
+        114 => wire__crate__api__usdb_queue__usdb_enqueue_impl(port, ptr, rust_vec_len, data_len),
+        115 => wire__crate__api__usdb__usdb_login_impl(port, ptr, rust_vec_len, data_len),
+        116 => wire__crate__api__usdb__usdb_login_saved_impl(port, ptr, rust_vec_len, data_len),
+        117 => wire__crate__api__usdb__usdb_logout_impl(port, ptr, rust_vec_len, data_len),
+        120 => wire__crate__api__usdb_queue__usdb_queue_new_count_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        121 => {
+        122 => {
             wire__crate__api__usdb_queue__usdb_queue_resume_impl(port, ptr, rust_vec_len, data_len)
         }
-        122 => {
+        123 => {
             wire__crate__api__usdb_queue__usdb_queue_scan_impl(port, ptr, rust_vec_len, data_len)
         }
-        123 => wire__crate__api__usdb__usdb_register_impl(port, ptr, rust_vec_len, data_len),
-        124 => wire__crate__api__usdb__usdb_search_impl(port, ptr, rust_vec_len, data_len),
-        125 => wire__crate__api__usdb__usdb_state_impl(port, ptr, rust_vec_len, data_len),
-        126 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
-        127 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
+        124 => wire__crate__api__usdb__usdb_register_impl(port, ptr, rust_vec_len, data_len),
+        125 => wire__crate__api__usdb__usdb_search_impl(port, ptr, rust_vec_len, data_len),
+        126 => wire__crate__api__usdb__usdb_state_impl(port, ptr, rust_vec_len, data_len),
+        127 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
+        128 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -6943,10 +7007,10 @@ fn pde_ffi_dispatcher_sync_impl(
         83 => wire__crate__api__recordings__reveal_file_impl(ptr, rust_vec_len, data_len),
         89 => wire__crate__api__exercise__scale_limits_impl(ptr, rust_vec_len, data_len),
         90 => wire__crate__api__exercise__scale_preview_impl(ptr, rust_vec_len, data_len),
-        106 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
-        117 => wire__crate__api__usdb_queue__usdb_queue_impl(ptr, rust_vec_len, data_len),
-        118 => wire__crate__api__usdb_queue__usdb_queue_clear_impl(ptr, rust_vec_len, data_len),
-        120 => wire__crate__api__usdb_queue__usdb_queue_pause_impl(ptr, rust_vec_len, data_len),
+        107 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
+        118 => wire__crate__api__usdb_queue__usdb_queue_impl(ptr, rust_vec_len, data_len),
+        119 => wire__crate__api__usdb_queue__usdb_queue_clear_impl(ptr, rust_vec_len, data_len),
+        121 => wire__crate__api__usdb_queue__usdb_queue_pause_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -7947,6 +8011,30 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::share::ShareFiles>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::online::ShareTarget {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.session.into_into_dart().into_dart(),
+            self.account.into_into_dart().into_dart(),
+            self.username.into_into_dart().into_dart(),
+            self.song_hash.into_into_dart().into_dart(),
+            self.points.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::online::ShareTarget
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::online::ShareTarget>
+    for crate::api::online::ShareTarget
+{
+    fn into_into_dart(self) -> crate::api::online::ShareTarget {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::share::SharedSession {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -8887,6 +8975,16 @@ impl SseEncode for Vec<crate::api::scores::SessionCard> {
     }
 }
 
+impl SseEncode for Vec<crate::api::online::ShareTarget> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::online::ShareTarget>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::library::Singer> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -9546,6 +9644,17 @@ impl SseEncode for crate::api::share::ShareFiles {
         <Vec<u8>>::sse_encode(self.voice, serializer);
         <Vec<u8>>::sse_encode(self.curve, serializer);
         <Option<u32>>::sse_encode(self.usdb, serializer);
+    }
+}
+
+impl SseEncode for crate::api::online::ShareTarget {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.session, serializer);
+        <String>::sse_encode(self.account, serializer);
+        <String>::sse_encode(self.username, serializer);
+        <String>::sse_encode(self.song_hash, serializer);
+        <i64>::sse_encode(self.points, serializer);
     }
 }
 

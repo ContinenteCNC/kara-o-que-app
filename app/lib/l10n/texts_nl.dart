@@ -2604,6 +2604,11 @@ class TextsNl extends Texts {
       'Você já tem no placar mundial uma nota igual ou melhor nesta música';
 
   @override
+  String shareBetter(Object points) {
+    return 'Você já tem $points pontos nesta música no placar mundial. Só entra uma nota maior.';
+  }
+
+  @override
   String get shareFull =>
       'Acabou o espaço do placar mundial. A sessão fica na fila e tenta de novo depois.';
 
