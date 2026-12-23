@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../src/rust/api/recordings.dart';
@@ -174,6 +175,9 @@ class VideoRenderer {
 /// Quantas imagens ficam a caminho ao mesmo tempo: a placa de vídeo demora a devolver cada uma.
 const _ahead = 4;
 
+/// De quantas em quantas imagens a janela minimizada é obrigada a desenhar.
+const _breathe = 30;
+
 /// Desenha e entrega todas as imagens de `video`, e devolve o caminho do arquivo. `progress` recebe de 0 a 1;
 /// `cancelled` é perguntado a cada imagem, e aí a resposta é `null`.
 Future<String?> renderVideo(
@@ -205,6 +209,11 @@ Future<String?> renderVideo(
       if (cancelled()) {
         await video.cancel();
         return null;
+      }
+      // Minimizada, a janela não desenha, e a memória das imagens já entregues só é liberada quando ela desenha.
+      final scheduler = SchedulerBinding.instance;
+      if (i % _breathe == 0 && !scheduler.framesEnabled) {
+        scheduler.scheduleForcedFrame();
       }
       if (i < total) coming.add(renderer.shoot(at(i))..ignore());
       if (coming.length < _ahead && i < total) continue;
