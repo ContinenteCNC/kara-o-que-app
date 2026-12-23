@@ -1314,6 +1314,9 @@
     }
   },
   "usdbDownloadedMark": "baixada",
+  "usdbHave": "já baixada",
+  "usdbSameName": "Mesmo nome na biblioteca",
+  "usdbSameNameTip": "Você já tem uma música com este artista e título, mas não dá para saber se é esta mesma versão do USDB. Se for outra, o download avisa que a pasta já existe.",
   "usdbDemo": "Modo de demonstração: um USDB de mentira, nada sai deste PC.",
   "usdbLicenseTitle": "Termo de licença do USDB",
   "usdbLicenseText": "Ao criar a conta, você aceita o termo de licença do USDB: o site guarda e confere os seus dados, e oferece só os arquivos .txt (nunca áudio nem vídeo). Leia o termo completo no site antes de aceitar.",

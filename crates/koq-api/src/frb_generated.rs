@@ -31,7 +31,7 @@ use crate::api::recordings::*;
 use crate::api::settings::*;
 use crate::api::stage::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
 use flutter_rust_bridge::{Handler, IntoIntoDart};
 
 // Section: boilerplate
@@ -6148,6 +6148,19 @@ impl SseDecode for crate::api::online::UploadStatus {
     }
 }
 
+impl SseDecode for crate::api::usdb::UsdbHave {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::usdb::UsdbHave::No,
+            1 => crate::api::usdb::UsdbHave::Yes,
+            2 => crate::api::usdb::UsdbHave::SameName,
+            _ => unreachable!("Invalid variant for UsdbHave: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::usdb_queue::UsdbItem {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6291,11 +6304,13 @@ impl SseDecode for crate::api::usdb::UsdbSong {
         let mut var_artist = <String>::sse_decode(deserializer);
         let mut var_title = <String>::sse_decode(deserializer);
         let mut var_extra = <Vec<String>>::sse_decode(deserializer);
+        let mut var_have = <crate::api::usdb::UsdbHave>::sse_decode(deserializer);
         return crate::api::usdb::UsdbSong {
             id: var_id,
             artist: var_artist,
             title: var_title,
             extra: var_extra,
+            have: var_have,
         };
     }
 }
@@ -7773,6 +7788,23 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::online::UploadStatus>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::usdb::UsdbHave {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::No => 0.into_dart(),
+            Self::Yes => 1.into_dart(),
+            Self::SameName => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::usdb::UsdbHave {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::usdb::UsdbHave> for crate::api::usdb::UsdbHave {
+    fn into_into_dart(self) -> crate::api::usdb::UsdbHave {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::usdb_queue::UsdbItem {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -7950,6 +7982,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::usdb::UsdbSong {
             self.artist.into_into_dart().into_dart(),
             self.title.into_into_dart().into_dart(),
             self.extra.into_into_dart().into_dart(),
+            self.have.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -9244,6 +9277,23 @@ impl SseEncode for crate::api::online::UploadStatus {
     }
 }
 
+impl SseEncode for crate::api::usdb::UsdbHave {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::usdb::UsdbHave::No => 0,
+                crate::api::usdb::UsdbHave::Yes => 1,
+                crate::api::usdb::UsdbHave::SameName => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::usdb_queue::UsdbItem {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -9373,6 +9423,7 @@ impl SseEncode for crate::api::usdb::UsdbSong {
         <String>::sse_encode(self.artist, serializer);
         <String>::sse_encode(self.title, serializer);
         <Vec<String>>::sse_encode(self.extra, serializer);
+        <crate::api::usdb::UsdbHave>::sse_encode(self.have, serializer);
     }
 }
 
@@ -9424,7 +9475,7 @@ mod io {
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
     };
-    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
     // Section: boilerplate
@@ -9493,7 +9544,7 @@ mod web {
     };
     use flutter_rust_bridge::for_generated::wasm_bindgen;
     use flutter_rust_bridge::for_generated::wasm_bindgen::prelude::*;
-    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
     // Section: boilerplate

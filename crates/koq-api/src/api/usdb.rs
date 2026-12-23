@@ -43,6 +43,96 @@ pub struct UsdbSong {
     pub title: String,
     /// Outras colunas da lista do site (idioma, edição...), na ordem da página.
     pub extra: Vec<String>,
+    /// Se a pessoa já tem esta música (preenchido pela busca; ao pôr na fila, o Rust confere de novo).
+    pub have: UsdbHave,
+}
+
+/// Se a música da busca já está neste PC.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UsdbHave {
+    No,
+    /// Baixada pelo programa (mesmo número no USDB) e ainda na pasta de entrada ou na biblioteca: não baixa de novo.
+    Yes,
+    /// Sem registro deste número, mas há uma música com o mesmo "Artista - Título" (baixada antes da 0.19.2, ou
+    /// outra versão). Só um aviso: pode ser outra música com o mesmo nome.
+    SameName,
+}
+
+/// Os números do USDB já baixados e o nome do `.txt` de cada um (sem extensão), em `<dados>/usdb-baixadas.json`.
+const HAVE_FILE: &str = "usdb-baixadas.json";
+
+fn have_list() -> serde_json::Map<String, serde_json::Value> {
+    let Ok(dir) = data().map(|d| d.dir.clone()) else {
+        return serde_json::Map::new();
+    };
+    std::fs::read_to_string(dir.join(HAVE_FILE))
+        .ok()
+        .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
+        .and_then(|v| v.as_object().cloned())
+        .unwrap_or_default()
+}
+
+/// Guarda que a música `id` foi baixada com o nome `name` ("Artista - Título").
+pub(crate) fn remember_download(id: u32, name: &str) {
+    if id == 0 || name.is_empty() {
+        return;
+    }
+    let mut list = have_list();
+    list.insert(id.to_string(), serde_json::Value::from(name));
+    let Ok(dir) = data().map(|d| d.dir.clone()) else {
+        return;
+    };
+    let _ = std::fs::write(
+        dir.join(HAVE_FILE),
+        serde_json::Value::Object(list).to_string(),
+    );
+}
+
+/// Onde uma música baixada pode estar: a pasta de entrada (`.txt`) e as pastas de músicas (pasta com o nome).
+struct Places {
+    inbox: std::path::PathBuf,
+    songs: Vec<std::path::PathBuf>,
+}
+
+impl Places {
+    fn now() -> Option<Self> {
+        let inbox = super::prepare::inbox_folder(false).ok()?;
+        let songs = koq_store::songs::folders(&data().ok()?.config);
+        Some(Self { inbox, songs })
+    }
+
+    fn has(&self, name: &str) -> bool {
+        self.inbox.join(format!("{name}.txt")).is_file()
+            || self.songs.iter().any(|d| d.join(name).is_dir())
+    }
+}
+
+fn have_of(
+    list: &serde_json::Map<String, serde_json::Value>,
+    places: Option<&Places>,
+    id: u32,
+    artist: &str,
+    title: &str,
+) -> UsdbHave {
+    let Some(places) = places else {
+        return UsdbHave::No;
+    };
+    let recorded = list.get(&id.to_string()).and_then(|v| v.as_str());
+    // Apagada da biblioteca depois de baixar: pode baixar de novo.
+    if recorded.is_some_and(|name| places.has(name)) {
+        return UsdbHave::Yes;
+    }
+    let name = koq_usdb::save::safe_name(&format!("{artist} - {title}"));
+    if places.has(&name) {
+        UsdbHave::SameName
+    } else {
+        UsdbHave::No
+    }
+}
+
+/// `true` = esta música (pelo número do USDB) já foi baixada e continua no PC.
+pub(crate) fn already_have(id: u32) -> bool {
+    have_of(&have_list(), Places::now().as_ref(), id, "", "") == UsdbHave::Yes
 }
 
 fn mode() -> Result<UsdbMode, AppError> {
@@ -297,9 +387,12 @@ pub fn usdb_search(query: UsdbQuery) -> Result<Vec<UsdbSong>, AppError> {
         }
         Ok(hits)
     })?;
+    let list = have_list();
+    let places = Places::now();
     Ok(hits
         .into_iter()
         .map(|h| UsdbSong {
+            have: have_of(&list, places.as_ref(), h.id, &h.artist, &h.title),
             id: h.id,
             artist: h.artist,
             title: h.title,
@@ -349,8 +442,44 @@ pub(crate) fn download_with(
         }
     };
     let file = koq_usdb::save_flat(&inbox, &song).map_err(problem)?;
+    if let Some(name) = file.file_stem() {
+        remember_download(id, &name.to_string_lossy());
+    }
     Ok(file
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Places, UsdbHave, have_of};
+
+    #[test]
+    fn have_by_number_and_hint_by_name() {
+        let root = std::env::temp_dir().join(format!("koq-usdb-have-{}", std::process::id()));
+        let songs = root.join("Músicas");
+        let inbox = songs.join("Para baixar");
+        std::fs::create_dir_all(songs.join("A - B")).unwrap();
+        std::fs::create_dir_all(&inbox).unwrap();
+        std::fs::write(inbox.join("C - D.txt"), "").unwrap();
+        let places = Places {
+            inbox,
+            songs: vec![songs],
+        };
+        let list: serde_json::Map<_, _> =
+            serde_json::from_str(r#"{"1": "A - B", "2": "C - D", "3": "Apagada - X"}"#).unwrap();
+        let have = |id, a, t| have_of(&list, Some(&places), id, a, t);
+        // Mesmo número, na biblioteca ou ainda na pasta de entrada.
+        assert_eq!(have(1, "A", "B"), UsdbHave::Yes);
+        assert_eq!(have(2, "outro", "nome"), UsdbHave::Yes);
+        // Apagada do PC: pode baixar de novo.
+        assert_eq!(have(3, "Apagada", "X"), UsdbHave::No);
+        // Outro número com o mesmo nome: só o aviso.
+        assert_eq!(have(9, "A", "B"), UsdbHave::SameName);
+        assert_eq!(have(9, "C", "D"), UsdbHave::SameName);
+        assert_eq!(have(9, "E", "F"), UsdbHave::No);
+        assert_eq!(have_of(&list, None, 1, "A", "B"), UsdbHave::No);
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 }

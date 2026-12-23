@@ -136,6 +136,10 @@ impl Queue {
             if (id == 0 && file.is_none()) || self.items.iter().any(known) {
                 continue;
             }
+            // Baixada por uma versão que ainda não guardava os números (antes da 0.19.2).
+            if let Some(f) = &file {
+                usdb::remember_download(id, f.strip_suffix(".txt").unwrap_or(f));
+            }
             self.items.push(UsdbItem {
                 id,
                 artist: i["artist"].as_str().unwrap_or_default().to_owned(),
@@ -463,8 +467,17 @@ fn downloaded(id: u32, english: bool, result: Result<String, AppError>, auto: bo
     q.save();
 }
 
-/// Põe uma música do USDB na fila. Escolher de novo uma que falhou no preparo tenta de novo.
+/// Põe uma música do USDB na fila. Escolher de novo uma que falhou no preparo tenta de novo. Uma que já foi baixada
+/// (mesmo número no USDB) e continua no PC não entra.
 pub fn usdb_enqueue(song: UsdbSong, english: bool) {
+    let queued = {
+        let mut q = lock(&QUEUE);
+        q.load();
+        q.items.iter().any(|i| i.id == song.id)
+    };
+    if !queued && usdb::already_have(song.id) {
+        return;
+    }
     let generation = prepare::status_now().map_or(0, |(g, _)| g);
     let mut q = lock(&QUEUE);
     q.load();

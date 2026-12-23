@@ -8,8 +8,9 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `download_with`, `keep_html`, `keep_page`, `mode`, `problem`, `saved`, `site`, `with_client`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
+// These functions are ignored because they are not marked as `pub`: `already_have`, `download_with`, `has`, `have_list`, `have_of`, `keep_html`, `keep_page`, `mode`, `now`, `problem`, `remember_download`, `saved`, `site`, `with_client`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Places`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
 
 Future<UsdbState> usdbState() => RustLib.instance.api.crateApiUsdbUsdbState();
 
@@ -56,6 +57,18 @@ Future<List<UsdbSong>> usdbSearch({required UsdbQuery query}) =>
 /// Baixa o `.txt` de uma música para a pasta de entrada. Devolve o nome do arquivo. Nunca sobrescreve.
 Future<String> usdbDownload({required int id, required bool english}) =>
     RustLib.instance.api.crateApiUsdbUsdbDownload(id: id, english: english);
+
+/// Se a música da busca já está neste PC.
+enum UsdbHave {
+  no,
+
+  /// Baixada pelo programa (mesmo número no USDB) e ainda na pasta de entrada ou na biblioteca: não baixa de novo.
+  yes,
+
+  /// Sem registro deste número, mas há uma música com o mesmo "Artista - Título" (baixada antes da 0.19.2, ou
+  /// outra versão). Só um aviso: pode ser outra música com o mesmo nome.
+  sameName,
+}
 
 enum UsdbMode { off, demo, online }
 
@@ -168,16 +181,24 @@ class UsdbSong {
   /// Outras colunas da lista do site (idioma, edição...), na ordem da página.
   final List<String> extra;
 
+  /// Se a pessoa já tem esta música (preenchido pela busca; ao pôr na fila, o Rust confere de novo).
+  final UsdbHave have;
+
   const UsdbSong({
     required this.id,
     required this.artist,
     required this.title,
     required this.extra,
+    required this.have,
   });
 
   @override
   int get hashCode =>
-      id.hashCode ^ artist.hashCode ^ title.hashCode ^ extra.hashCode;
+      id.hashCode ^
+      artist.hashCode ^
+      title.hashCode ^
+      extra.hashCode ^
+      have.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -187,7 +208,8 @@ class UsdbSong {
           id == other.id &&
           artist == other.artist &&
           title == other.title &&
-          extra == other.extra;
+          extra == other.extra &&
+          have == other.have;
 }
 
 class UsdbState {

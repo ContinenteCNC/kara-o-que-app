@@ -2296,6 +2296,16 @@ class TextsPl extends Texts {
   String get usdbDownloadedMark => 'pobrana';
 
   @override
+  String get usdbHave => 'já baixada';
+
+  @override
+  String get usdbSameName => 'Mesmo nome na biblioteca';
+
+  @override
+  String get usdbSameNameTip =>
+      'Você já tem uma música com este artista e título, mas não dá para saber se é esta mesma versão do USDB. Se for outra, o download avisa que a pasta já existe.';
+
+  @override
   String get usdbDemo =>
       'Tryb demonstracyjny: udawane USDB, nic nie wychodzi z tego komputera.';
 

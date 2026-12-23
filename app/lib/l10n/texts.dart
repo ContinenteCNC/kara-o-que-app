@@ -4098,6 +4098,24 @@ abstract class Texts {
   /// **'baixada'**
   String get usdbDownloadedMark;
 
+  /// No description provided for @usdbHave.
+  ///
+  /// In pt, this message translates to:
+  /// **'já baixada'**
+  String get usdbHave;
+
+  /// No description provided for @usdbSameName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mesmo nome na biblioteca'**
+  String get usdbSameName;
+
+  /// No description provided for @usdbSameNameTip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você já tem uma música com este artista e título, mas não dá para saber se é esta mesma versão do USDB. Se for outra, o download avisa que a pasta já existe.'**
+  String get usdbSameNameTip;
+
   /// No description provided for @usdbDemo.
   ///
   /// In pt, this message translates to:

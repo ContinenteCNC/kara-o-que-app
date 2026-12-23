@@ -273,6 +273,7 @@ class _UsdbScreenState extends State<UsdbScreen> {
   /// A música entra na fila do USDB: o `.txt` baixa um por vez e, com o preparo automático, segue para o preparo.
   Future<void> _download(UsdbSong s) async {
     if (_item(s.id) case final i? when i.state != UsdbItemState.failed) return;
+    if (_item(s.id) == null && s.have == UsdbHave.yes) return;
     if (_auto && !_confirmed && widget.confirm != null) {
       try {
         final box = await inbox(english: widget.english);
@@ -811,27 +812,53 @@ class _UsdbScreenState extends State<UsdbScreen> {
 
   Widget _hit(UsdbSong s) {
     final item = _item(s.id);
-    final done = item != null && item.state != UsdbItemState.failed;
+    final queued = item != null && item.state != UsdbItemState.failed;
+    // Já baixada (mesmo número no USDB) e ainda no PC: não baixa de novo. Na fila, vale o que a fila diz.
+    final have = item == null && s.have == UsdbHave.yes;
+    final sameName = item == null && s.have == UsdbHave.sameName;
     return ListTile(
-      onTap: done || _busy != null ? null : () => _download(s),
+      onTap: queued || have || _busy != null ? null : () => _download(s),
       title: Text(s.title, style: inter(16, weight: FontWeight.w700)),
       subtitle: Text(
         [s.artist, ...s.extra.where((e) => e.isNotEmpty)].join(' · '),
         style: inter(13, color: Palco.secondary),
       ),
-      trailing: done
+      trailing: queued || have
           ? Row(
               mainAxisSize: MainAxisSize.min,
               spacing: 6,
               children: [
-                const Icon(Icons.check_rounded, color: Palco.good, size: 18),
+                Icon(
+                  have ? Icons.library_music_rounded : Icons.check_rounded,
+                  color: Palco.good,
+                  size: 18,
+                ),
                 Text(
-                  item.state == UsdbItemState.ready
+                  have
+                      ? tr.usdbHave
+                      : item!.state == UsdbItemState.ready
                       ? tr.usdbSingReady
                       : tr.usdbDownloadedMark,
                   style: inter(13, color: Palco.good),
                 ),
               ],
+            )
+          : sameName
+          ? Tooltip(
+              message: tr.usdbSameNameTip,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 6,
+                children: [
+                  const Icon(
+                    Icons.info_outline_rounded,
+                    color: Palco.amber,
+                    size: 18,
+                  ),
+                  Text(tr.usdbSameName, style: inter(13, color: Palco.amber)),
+                  const Icon(Icons.download_rounded, color: Palco.secondary),
+                ],
+              ),
             )
           : const Icon(Icons.download_rounded, color: Palco.secondary),
     );

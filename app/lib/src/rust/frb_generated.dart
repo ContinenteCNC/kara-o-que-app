@@ -5131,6 +5131,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  UsdbHave dco_decode_usdb_have(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return UsdbHave.values[raw as int];
+  }
+
+  @protected
   UsdbItem dco_decode_usdb_item(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -5212,13 +5218,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   UsdbSong dco_decode_usdb_song(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return UsdbSong(
       id: dco_decode_u_32(arr[0]),
       artist: dco_decode_String(arr[1]),
       title: dco_decode_String(arr[2]),
       extra: dco_decode_list_String(arr[3]),
+      have: dco_decode_usdb_have(arr[4]),
     );
   }
 
@@ -6731,6 +6738,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  UsdbHave sse_decode_usdb_have(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return UsdbHave.values[inner];
+  }
+
+  @protected
   UsdbItem sse_decode_usdb_item(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_id = sse_decode_u_32(deserializer);
@@ -6834,11 +6848,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_artist = sse_decode_String(deserializer);
     var var_title = sse_decode_String(deserializer);
     var var_extra = sse_decode_list_String(deserializer);
+    var var_have = sse_decode_usdb_have(deserializer);
     return UsdbSong(
       id: var_id,
       artist: var_artist,
       title: var_title,
       extra: var_extra,
+      have: var_have,
     );
   }
 
@@ -8063,6 +8079,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_usdb_have(UsdbHave self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_usdb_item(UsdbItem self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_32(self.id, serializer);
@@ -8138,6 +8160,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.artist, serializer);
     sse_encode_String(self.title, serializer);
     sse_encode_list_String(self.extra, serializer);
+    sse_encode_usdb_have(self.have, serializer);
   }
 
   @protected

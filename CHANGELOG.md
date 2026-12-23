@@ -1,5 +1,15 @@
 # Histórico
 
+## 0.19.2 (2026-12-23)
+
+Músicas já baixadas do USDB marcadas na busca (pedido do dono). Textos novos só em pt e en por enquanto.
+
+- O programa guarda o número de cada música baixada do USDB (`usdb-baixadas.json` na pasta de dados). Na busca, a música
+  com o mesmo número que ainda está na pasta de entrada ou na biblioteca aparece como "já baixada" e não baixa de novo.
+  Se foi apagada do PC, pode baixar outra vez.
+- Músicas baixadas antes desta versão não têm o número guardado: quando há uma com o mesmo artista e título, a busca só
+  avisa ("Mesmo nome na biblioteca"), sem impedir, porque pode ser outra versão.
+
 ## 0.19.1 (2026-12-23)
 
 Escalas de treino também no placar online, que passa a se chamar Placar mundial (pedidos do dono). Textos novos só em pt

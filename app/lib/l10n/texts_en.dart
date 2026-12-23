@@ -2288,6 +2288,16 @@ class TextsEn extends Texts {
   String get usdbDownloadedMark => 'downloaded';
 
   @override
+  String get usdbHave => 'already downloaded';
+
+  @override
+  String get usdbSameName => 'Same name in library';
+
+  @override
+  String get usdbSameNameTip =>
+      'You already have a song with this artist and title, but there is no way to tell if it is this same USDB version. If it is a different one, the download will say the folder already exists.';
+
+  @override
   String get usdbDemo => 'Demo mode: a pretend USDB, nothing leaves this PC.';
 
   @override

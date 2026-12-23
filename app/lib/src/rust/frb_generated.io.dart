@@ -410,6 +410,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UploadStatus dco_decode_upload_status(dynamic raw);
 
   @protected
+  UsdbHave dco_decode_usdb_have(dynamic raw);
+
+  @protected
   UsdbItem dco_decode_usdb_item(dynamic raw);
 
   @protected
@@ -825,6 +828,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UploadStatus sse_decode_upload_status(SseDeserializer deserializer);
+
+  @protected
+  UsdbHave sse_decode_usdb_have(SseDeserializer deserializer);
 
   @protected
   UsdbItem sse_decode_usdb_item(SseDeserializer deserializer);
@@ -1320,6 +1326,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_upload_status(UploadStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usdb_have(UsdbHave self, SseSerializer serializer);
 
   @protected
   void sse_encode_usdb_item(UsdbItem self, SseSerializer serializer);

@@ -217,8 +217,27 @@ class _Rust extends Fake implements RustLibApi {
     );
     if (usdbHits case final hits?) return hits;
     return const [
-      UsdbSong(id: 9001, artist: 'Banda', title: 'Canção Um', extra: ['PT']),
-      UsdbSong(id: 9002, artist: 'Banda', title: 'Canção Dois', extra: []),
+      UsdbSong(
+        id: 9001,
+        artist: 'Banda',
+        title: 'Canção Um',
+        extra: ['PT'],
+        have: UsdbHave.no,
+      ),
+      UsdbSong(
+        id: 9002,
+        artist: 'Banda',
+        title: 'Canção Dois',
+        extra: [],
+        have: UsdbHave.sameName,
+      ),
+      UsdbSong(
+        id: 9003,
+        artist: 'Banda',
+        title: 'Canção Três',
+        extra: [],
+        have: UsdbHave.yes,
+      ),
     ];
   }
 
@@ -1043,24 +1062,28 @@ void main() {
           artist: 'Banda Aurora',
           title: 'Luz de Neon',
           extra: ['Portuguese', '3 ★'],
+          have: UsdbHave.no,
         ),
         UsdbSong(
           id: 2,
           artist: 'Banda Aurora',
           title: 'Luz de Neon (Acústico)',
           extra: ['Portuguese'],
+          have: UsdbHave.no,
         ),
         UsdbSong(
           id: 3,
           artist: 'Banda Aurora',
           title: 'Noite de Verão',
           extra: ['Portuguese'],
+          have: UsdbHave.no,
         ),
         UsdbSong(
           id: 4,
           artist: 'Neon Kids',
           title: 'Neon Lights',
           extra: ['English', '5 ★'],
+          have: UsdbHave.no,
         ),
       ];
       await key(tester, LogicalKeyboardKey.enter);
@@ -1269,7 +1292,13 @@ void main() {
     await tester.tap(find.text('Buscar').first);
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'usdb buscar banda||p0');
-    expect(find.text('2 músicas encontradas'), findsOneWidget);
+    expect(find.text('3 músicas encontradas'), findsOneWidget);
+    // Já baixada (mesmo número): marcada e sem download. Mesmo nome: só o aviso.
+    expect(find.text('já baixada'), findsOneWidget);
+    expect(find.text('Mesmo nome na biblioteca'), findsOneWidget);
+    await tester.tap(find.text('Canção Três'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'usdb buscar banda||p0');
     // A busca completa, com os campos do site, e as páginas.
     await tester.tap(find.text('Mais opções de busca'));
     await tester.pumpAndSettle();
@@ -1277,7 +1306,13 @@ void main() {
     await tester.tap(find.text('Só com notas douradas'));
     rust.usdbHits = [
       for (var i = 0; i < 100; i++)
-        UsdbSong(id: 100 + i, artist: 'Banda', title: 'Faixa $i', extra: []),
+        UsdbSong(
+          id: 100 + i,
+          artist: 'Banda',
+          title: 'Faixa $i',
+          extra: [],
+          have: UsdbHave.no,
+        ),
     ];
     await tester.tap(find.text('Buscar').first);
     await tester.pumpAndSettle();
