@@ -304,3 +304,10 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 ## Placar mundial (0.19.1, pedido do dono 2026-12-23)
 - O placar online se chama "Placar mundial" (en "World ranking") em todo texto visível. No código, nas chaves dos textos
   e nas seções antigas deste arquivo continua `online`.
+
+## USDB já baixadas, Ko-fi e abas do Placar (0.19.2-0.19.4, pedidos do dono 2026-12-23)
+- "Já baixada" vale pelo NÚMERO da música no USDB, nunca pelo nome: `<dados>/usdb-baixadas.json` (número -> nome do `.txt`,
+  gravado em `download_with`) e o arquivo ou a pasta ainda no PC (`have_of` em `api/usdb.rs`). `usdb_enqueue` confere de
+  novo. Baixadas antes da 0.19.2 não têm número: mesmo artista e título = `UsdbHave::SameName`, só um aviso.
+- Ko-fi: só o ícone, ao lado da versão na barra lateral (`home.dart`), além do link em Configurações.
+- Abas do Placar: Histórico, Local, Mundial (`_View`, na ordem das abas); abre em Local. No código, Local é `records`.
