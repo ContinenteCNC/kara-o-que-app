@@ -420,13 +420,13 @@ extension on _ScoresScreenState {
     final better = s.upload == UploadStatus.ready ? _better[s.id] : null;
     final (icon, color) = switch (s.upload) {
       UploadStatus.ready when better != null => (
-        Icons.cloud_upload_outlined,
-        Palco.veil(.25),
+        Icons.cloud_off_outlined,
+        Palco.secondary,
       ),
       UploadStatus.ready => (Icons.cloud_upload_outlined, Palco.secondary),
       UploadStatus.pending => (Icons.cloud_queue_rounded, Palco.secondary),
       UploadStatus.sent => (Icons.cloud_done_outlined, Palco.good),
-      UploadStatus.refused => (Icons.cloud_off_outlined, Palco.secondary),
+      UploadStatus.refused => (Icons.error_outline_rounded, Palco.secondary),
       // Valeria, mas falta a conta, a gravação ou o resumo: um ícone apagado, que explica ao passar o mouse.
       UploadStatus.noAccount ||
       UploadStatus.noRecording ||

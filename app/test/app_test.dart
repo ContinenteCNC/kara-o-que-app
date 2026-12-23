@@ -1951,12 +1951,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(better), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
-    // No Histórico, o mesmo.
+    // No Histórico, a nuvem cortada, com a mesma explicação.
     await tester.pumpWidget(const SizedBox());
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.tab);
+    expect(find.byIcon(Icons.cloud_off_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.cloud_upload_outlined), findsNothing);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(find.text(better), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
