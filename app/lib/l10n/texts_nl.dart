@@ -602,6 +602,13 @@ class TextsNl extends Texts {
   String get singAgain => 'Opnieuw zingen';
 
   @override
+  String get saving => 'Salvando…';
+
+  @override
+  String get savingWait =>
+      'Ainda salvando a sessão. Tente de novo em instantes.';
+
+  @override
   String get savedBoth => 'Score en opname opgeslagen.';
 
   @override

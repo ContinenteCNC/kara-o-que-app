@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.20.4 (2026-12-23)
+
+- Resultado: ao salvar, a tela muda na hora e o botão "Enviar ao placar mundial" já aparece, em cinza, enquanto a gravação
+  é comprimida (pedido do dono). Antes, a tela aparecia sem ele e o botão surgia segundos depois.
+- Fechar o programa logo depois de salvar espera a gravação terminar de ser guardada.
+- Apertar S duas vezes enquanto a sessão era salva podia esconder o botão de enviar.
+
 ## 0.20.3 (2026-12-23)
 
 - Ouvir em Placar > Mundial a sessão de uma escala que não está neste computador: o programa cria a mesma escala na

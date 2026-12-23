@@ -600,6 +600,13 @@ class TextsIt extends Texts {
   String get singAgain => 'Canta di nuovo';
 
   @override
+  String get saving => 'Salvando…';
+
+  @override
+  String get savingWait =>
+      'Ainda salvando a sessão. Tente de novo em instantes.';
+
+  @override
   String get savedBoth => 'Punteggio e registrazione salvati.';
 
   @override

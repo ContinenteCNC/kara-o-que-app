@@ -597,6 +597,13 @@ class TextsPt extends Texts {
   String get singAgain => 'Cantar de novo';
 
   @override
+  String get saving => 'Salvando…';
+
+  @override
+  String get savingWait =>
+      'Ainda salvando a sessão. Tente de novo em instantes.';
+
+  @override
   String get savedBoth => 'Nota e gravação salvas.';
 
   @override

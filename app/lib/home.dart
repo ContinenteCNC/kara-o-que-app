@@ -84,6 +84,12 @@ class OpenSong {
   Outcome? outcome;
   bool saved = false;
 
+  /// Guardando a nota e a gravação (comprimir leva alguns segundos).
+  bool saving = false;
+
+  /// Esta sessão deve poder ir ao placar mundial: o botão de enviar já aparece, em cinza, enquanto ela é salva.
+  bool maySend = false;
+
   /// A sessão guardada e o pé em que ela está no ranking online.
   int? session;
   UploadStatus upload = UploadStatus.notEligible;
@@ -139,6 +145,8 @@ class _HomeState extends State<Home> {
           stopPreparing();
         }
         await _leaveResult();
+        // Fechar no meio perderia a gravação que ainda está sendo comprimida.
+        await _saved;
         return AppExitResponse.exit;
       },
     );
@@ -367,10 +375,24 @@ class _HomeState extends State<Home> {
     }
   }
 
+  /// Termina quando a última sessão estiver guardada.
+  Future<void> _saved = Future.value();
+
   Future<void> _save(OpenSong open, {required bool ranked}) async {
-    open.saved = true;
+    if (open.saved) return;
+    final outcome = open.outcome;
+    // A tela muda já, com tudo no lugar: antes, o botão de enviar aparecia depois (pedido do dono, 0.20.4).
+    setState(() {
+      open
+        ..saved = true
+        ..saving = true;
+    });
     try {
-      final saved = await open.stage!.save(ranked: ranked);
+      final job = open.stage!.save(ranked: ranked);
+      _saved = job.then((_) {}, onError: (_) {});
+      final saved = await job;
+      // Já está cantando de novo: o que chegou é da sessão anterior.
+      if (!identical(open.outcome, outcome)) return;
       open
         ..session = saved.session
         ..upload = saved.upload
@@ -383,8 +405,10 @@ class _HomeState extends State<Home> {
     } catch (e) {
       final (title, detail) = problemText(e);
       if (mounted) _tell('$title. $detail');
+    } finally {
+      if (identical(open.outcome, outcome)) open.saving = false;
+      if (mounted) setState(() {});
     }
-    if (mounted) setState(() {});
     unawaited(_checkBetter(open));
   }
 
@@ -413,6 +437,7 @@ class _HomeState extends State<Home> {
   /// "Enviar ao placar mundial" no resultado. Deu certo (ou ficou na fila, sem internet): volta à Biblioteca (pedido
   /// do dono). Senão fica no resultado, com o motivo.
   Future<void> _sendOnline(OpenSong open) async {
+    if (open.saving) return _tell(tr.savingWait);
     final id = open.session;
     if (id == null || _sendingOnline) return;
     _sendingOnline = true;
@@ -571,11 +596,33 @@ class _HomeState extends State<Home> {
         ..singing = true
         ..outcome = null
         ..saved = false
+        ..saving = false
+        ..maySend = false
         ..session = null
         ..upload = UploadStatus.notEligible
         ..better = null
         ..autoSent = false;
     });
+  }
+
+  /// As mesmas condições do Rust (`Session::counts_online`), antes de salvar. Com o envio automático não há botão.
+  Future<bool> _maySend(OpenSong open, Outcome o) async {
+    final account = open.singer.account;
+    if (!Online.instance.available ||
+        account == null ||
+        !o.completed ||
+        !o.recorded ||
+        o.jumps > 0 ||
+        o.practice ||
+        o.changed ||
+        o.guest) {
+      return false;
+    }
+    try {
+      return await autoVoice(account: account) != true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> _finished(SingEnd end) async {
@@ -585,7 +632,14 @@ class _HomeState extends State<Home> {
         try {
           open.stage!.pause();
           final outcome = await open.stage!.outcome();
-          if (mounted) setState(() => open.outcome = outcome);
+          final maySend = await _maySend(open, outcome);
+          if (mounted) {
+            setState(() {
+              open
+                ..outcome = outcome
+                ..maySend = maySend;
+            });
+          }
         } catch (e) {
           if (mounted) _tell(problemText(e).$1);
         }

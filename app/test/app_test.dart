@@ -932,7 +932,7 @@ class _Stage extends Fake implements Stage {
     bestLinePrecision: .98,
     cents: 18,
     seconds: 20,
-    recorded: false,
+    recorded: recorded,
     previousBest: 8940,
     places: const [Place(name: 'Ana', tone: 0, points: 9215, now: true)],
   );
@@ -962,9 +962,15 @@ class _Stage extends Fake implements Stage {
   /// Como a sessão fica no placar mundial ao salvar.
   UploadStatus saveUpload = UploadStatus.notEligible;
 
+  bool recorded = false;
+
+  /// Quanto demora para salvar.
+  Duration saveTime = Duration.zero;
+
   @override
   Future<Saved> save({required bool ranked}) async {
     done.add('save $ranked');
+    if (saveTime > Duration.zero) await Future<void>.delayed(saveTime);
     return Saved(removed: 0, session: 7, upload: saveUpload);
   }
 
@@ -1953,6 +1959,51 @@ void main() {
     );
     expect(find.text('Mar de Setembro'), findsOneWidget);
     expect(find.text('Cantar de novo'), findsNothing);
+  });
+
+  testWidgets('salvando: o botão de enviar já está lá, em cinza', (
+    tester,
+  ) async {
+    rust.all = [
+      const Singer(
+        id: 1,
+        name: 'Ana',
+        sessions: 12,
+        best: 8940,
+        guest: false,
+        account: 'u-1',
+      ),
+      ...rust.all.skip(1),
+    ];
+    rust.stage
+      ..saveUpload = UploadStatus.ready
+      ..recorded = true
+      ..saveTime = const Duration(seconds: 2);
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    final button = find.widgetWithText(StageButton, 'Enviar ao placar mundial');
+    bool dimmed() => tester.widget<StageButton>(button).dimmed;
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
+    await tester.pump(const Duration(milliseconds: 100));
+    // Na hora, no lugar definitivo.
+    expect(find.text('Salvando…'), findsOneWidget);
+    expect(dimmed(), isTrue);
+    final at = tester.getRect(button);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyO);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.textContaining('Ainda salvando'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump();
+    expect(dimmed(), isFalse);
+    expect(tester.getRect(button), at);
+    expect(find.text('Salvando…'), findsNothing);
+    expect(rust.stage.done.where((d) => d.startsWith('save')), ['save true']);
   });
 
   testWidgets('nota maior no placar mundial: o botão cinza explica', (

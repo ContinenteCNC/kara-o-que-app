@@ -175,6 +175,8 @@
   "saveOff": "Save off the scoreboard",
   "discard": "Discard",
   "singAgain": "Sing again",
+  "saving": "Saving…",
+  "savingWait": "Still saving the session. Try again in a moment.",
   "savedBoth": "Score and recording saved.",
   "savedScore": "Score saved.",
   "saveBothHint": "Saving keeps the score and the recording of your voice.",

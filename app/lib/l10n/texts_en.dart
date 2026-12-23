@@ -597,6 +597,12 @@ class TextsEn extends Texts {
   String get singAgain => 'Sing again';
 
   @override
+  String get saving => 'Saving…';
+
+  @override
+  String get savingWait => 'Still saving the session. Try again in a moment.';
+
+  @override
   String get savedBoth => 'Score and recording saved.';
 
   @override

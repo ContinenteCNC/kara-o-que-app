@@ -598,6 +598,13 @@ class TextsRu extends Texts {
   String get singAgain => 'Спеть снова';
 
   @override
+  String get saving => 'Salvando…';
+
+  @override
+  String get savingWait =>
+      'Ainda salvando a sessão. Tente de novo em instantes.';
+
+  @override
   String get savedBoth => 'Очки и запись сохранены.';
 
   @override

@@ -1160,6 +1160,18 @@ abstract class Texts {
   /// **'Cantar de novo'**
   String get singAgain;
 
+  /// No description provided for @saving.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvando…'**
+  String get saving;
+
+  /// No description provided for @savingWait.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda salvando a sessão. Tente de novo em instantes.'**
+  String get savingWait;
+
   /// No description provided for @savedBoth.
   ///
   /// In pt, this message translates to:

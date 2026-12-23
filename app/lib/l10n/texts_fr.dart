@@ -602,6 +602,13 @@ class TextsFr extends Texts {
   String get singAgain => 'Rechanter';
 
   @override
+  String get saving => 'Salvando…';
+
+  @override
+  String get savingWait =>
+      'Ainda salvando a sessão. Tente de novo em instantes.';
+
+  @override
   String get savedBoth => 'Score et enregistrement sauvegardés.';
 
   @override

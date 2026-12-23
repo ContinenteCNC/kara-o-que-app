@@ -600,6 +600,13 @@ class TextsUk extends Texts {
   String get singAgain => 'Заспівати знову';
 
   @override
+  String get saving => 'Salvando…';
+
+  @override
+  String get savingWait =>
+      'Ainda salvando a sessão. Tente de novo em instantes.';
+
+  @override
   String get savedBoth => 'Бали й запис збережено.';
 
   @override

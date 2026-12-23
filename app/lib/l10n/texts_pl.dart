@@ -600,6 +600,13 @@ class TextsPl extends Texts {
   String get singAgain => 'Zaśpiewaj ponownie';
 
   @override
+  String get saving => 'Salvando…';
+
+  @override
+  String get savingWait =>
+      'Ainda salvando a sessão. Tente de novo em instantes.';
+
+  @override
   String get savedBoth => 'Wynik i nagranie zapisane.';
 
   @override
