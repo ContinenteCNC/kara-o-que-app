@@ -59,7 +59,7 @@ abstract class Playback implements RustOpaqueInterface {
     required String suffix,
   });
 
-  /// Começa um vídeo do que foi cantado, com o som que se ouve agora: mistura o som ([`busy_progress`]) e espera as
+  /// Começa um vídeo da música inteira, com o som que se ouve agora: mistura o som ([`busy_progress`]) e espera as
   /// imagens, na ordem, de `width` x `height`.
   Future<VideoExport> exportVideo({
     required int width,
@@ -135,9 +135,6 @@ abstract class VideoExport implements RustOpaqueInterface {
 
   /// Quantas imagens ele espera.
   int frames();
-
-  /// Ponto da música da primeira imagem (s).
-  double start();
 }
 
 /// O que se sabe da música de uma gravação que não está mais onde estava.

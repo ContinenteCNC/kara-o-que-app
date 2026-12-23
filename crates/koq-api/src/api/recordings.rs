@@ -328,7 +328,7 @@ impl Playback {
         Ok(path.to_string_lossy().into_owned())
     }
 
-    /// Começa um vídeo do que foi cantado, com o som que se ouve agora: mistura o som ([`busy_progress`]) e espera as
+    /// Começa um vídeo da música inteira, com o som que se ouve agora: mistura o som ([`busy_progress`]) e espera as
     /// imagens, na ordem, de `width` x `height`.
     pub fn export_video(
         &self,
@@ -361,12 +361,6 @@ impl VideoExport {
     #[flutter_rust_bridge::frb(sync)]
     pub fn frames(&self) -> u32 {
         self.0.frames
-    }
-
-    /// Ponto da música da primeira imagem (s).
-    #[flutter_rust_bridge::frb(sync)]
-    pub fn start(&self) -> f64 {
-        self.0.start_s
     }
 
     /// A próxima imagem, em RGBA. Volta quando houver lugar para outra.

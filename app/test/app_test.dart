@@ -817,8 +817,6 @@ class _Video extends Fake implements VideoExport {
   @override
   int frames() => 6;
   @override
-  double start() => 2;
-  @override
   Future<void> add({required List<int> rgba}) async {
     expect(rgba.length, bytes);
     images.add(rgba);

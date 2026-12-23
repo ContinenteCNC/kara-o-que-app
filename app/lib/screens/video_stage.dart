@@ -186,9 +186,9 @@ Future<String?> renderVideo(
   required void Function(double) progress,
   required bool Function() cancelled,
 }) async {
-  final (start, total) = (video.start(), video.frames());
+  final total = video.frames();
   Frame at(int i) => playback.videoScene(
-    t: start + i / fps,
+    t: i / fps,
     before: NotesPainter.before,
     after: NotesPainter.after,
   );

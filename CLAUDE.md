@@ -346,6 +346,6 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - DECIDIDO pelo dono: usar o ffmpeg do UVR e supor o UVR instalado; sem ele, `Problem::VideoToolMissing`.
 - O ffmpeg do UVR 6.0.2 NÃO tem libx264. Medido no PC do dono (i7-4790, RTX 2060): `h264_mf` ok; `h264_nvenc` exige driver
   610+; `libopenh264` ok, mais lento. `ENCODERS` testa cada um e usa o primeiro que funciona.
-- Trecho: `part_of`, do primeiro ao último instante gravado (`segments`), só se faltar mais de 5 s no começo ou notas no
-  fim. A nota que sobe é a recontada, na proporção da salva (`running_points`).
+- DECIDIDO pelo dono: a música sai inteira, com as partes puladas e o resto de quem parou no meio.
+- A nota que sobe é a recontada, na proporção da salva (`running_points`).
 - Medir sem as telas: `app/tool/export_video.dart`.
