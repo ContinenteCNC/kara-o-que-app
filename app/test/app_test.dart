@@ -1946,6 +1946,7 @@ void main() {
       find.widgetWithText(StageButton, 'Enviar ao placar mundial'),
     );
     expect(send().dimmed, isTrue);
+    expect(find.byTooltip(better), findsOneWidget);
     expect(find.text(better), findsNothing);
     await tester.tap(find.text('Enviar ao placar mundial'));
     await tester.pumpAndSettle();

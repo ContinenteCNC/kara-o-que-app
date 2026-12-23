@@ -215,12 +215,18 @@ class ResultScreen extends StatelessWidget {
                 StageButton(tr.discard, letter: 'D', onPressed: onDiscard),
               ],
               if (_canSend)
-                StageButton(
-                  tr.onlineSendThis,
-                  letter: 'O',
-                  icon: Icons.cloud_upload_outlined,
-                  dimmed: open.better != null,
-                  onPressed: onSendOnline,
+                Tooltip(
+                  message: switch (open.better) {
+                    final better? => tr.shareBetter(points(better)),
+                    null => '',
+                  },
+                  child: StageButton(
+                    tr.onlineSendThis,
+                    letter: 'O',
+                    icon: Icons.cloud_upload_outlined,
+                    dimmed: open.better != null,
+                    onPressed: onSendOnline,
+                  ),
                 ),
               StageButton(tr.singAgain, letter: 'C', onPressed: onAgain),
             ],
