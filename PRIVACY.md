@@ -14,7 +14,8 @@ O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só 
 opcionais, mandam dados para fora. Sem conta, nada sai do seu computador.
 
 ### O que fica só no seu computador
-Gravações da sua voz, músicas, histórico, cantores e configurações. Nada disso é enviado, nem com conta.
+Gravações da sua voz, músicas, histórico, cantores e configurações. Nada disso é enviado, nem com conta, a não ser a voz
+das sessões que você escolher deixar outros ouvirem (abaixo).
 
 ### O que vai para o placar mundial (só com conta)
 - **Email e senha**: para entrar e para o email de confirmação. O email nunca aparece no placar. A senha é guardada
@@ -22,8 +23,12 @@ Gravações da sua voz, músicas, histórico, cantores e configurações. Nada d
 - **Nome de usuário**: o nome público que você escolhe. Aparece no placar.
 - **País** (opcional): só para a bandeira ao lado do nome no placar. Sem país, não há bandeira.
 - **Cada nota que você envia**: a nota (0 a 10000), o tom, a data e um resumo da sessão (quanto acertou em cada nota
-  da música e quão acima ou abaixo cantou), para o servidor conferir que a nota é possível. A sua voz não vai.
+  da música e quão acima ou abaixo cantou), para o servidor conferir que a nota é possível. A sua voz não vai junto.
 - **A música**: artista, título e as notas que valem pontos (alturas, tempos, BPM). A letra não vai.
+- **A sua voz, só nas sessões em que você escolher "Deixar outros ouvirem"**: a gravação comprimida, a curva do que você
+  cantou e, se a música veio do USDB pelo programa, o número dela lá. O programa pergunta em cada sessão; o envio
+  automático de notas não inclui a voz. Qualquer pessoa com conta pode ouvir. Você pode parar de deixar no Histórico: os
+  arquivos saem do servidor na hora, mas quem já ouviu pode ter ficado com uma cópia.
 - **Versão do programa** e o idioma das telas (este só para escolher o idioma do email de confirmação).
 
 Por padrão uma nota só vai quando você escolhe ("Enviar ao placar mundial", no resultado ou no Histórico). Se você
@@ -44,7 +49,7 @@ desses dados é a do próprio USDB. `"usdb": {"enabled": false}` no `config.json
 
 ### Seus direitos (LGPD)
 No próprio programa (Configurações > Placar mundial > Editar conta) você troca o nome de usuário, o email, a senha e o
-país, e exclui a conta. Excluir a conta apaga na hora o login, o perfil e todas as notas enviadas. Para qualquer outro
+país, e exclui a conta. Excluir a conta apaga na hora o login, o perfil, todas as notas e todas as vozes enviadas. Para qualquer outro
 pedido (ver ou corrigir dados), abra uma [issue no GitHub](https://github.com/ContinenteCNC/kara-o-que-app/issues)
 (não escreva seu email nela: diga só o nome de usuário; a resposta combina o resto).
 
@@ -56,7 +61,8 @@ Kara-o-que? runs entirely on your computer, with no account and no internet. Onl
 both optional, send data out. Without an account, nothing leaves your computer.
 
 ### What stays on your computer
-Recordings of your voice, songs, history, singers and settings. None of it is sent, not even with an account.
+Recordings of your voice, songs, history, singers and settings. None of it is sent, not even with an account, except the
+voice of the sessions you choose to let others listen to (below).
 
 ### What goes to the world ranking (account only)
 - **Email and password**: to sign in and for the confirmation email. The email is never shown in the ranking. Supabase
@@ -65,8 +71,12 @@ Recordings of your voice, songs, history, singers and settings. None of it is se
 - **Country** (optional): only for the flag next to the name on the scoreboard. No country, no flag.
 - **Each score you send**: the score (0 to 10000), the key, the date and a summary of the session (how much of each
   note you hit and how far above or below you sang), so the server can check the score is possible. Your voice is not
-  sent.
+  sent with it.
 - **The song**: artist, title and the notes that score (pitches, timing, BPM). The lyrics are not sent.
+- **Your voice, only in the sessions where you choose "Let others listen"**: the compressed recording, the curve of what
+  you sang and, if the song came from USDB through the program, its number there. The program asks for each session;
+  sending scores automatically does not include the voice. Anyone with an account can listen. You can stop in History:
+  the files leave the server right away, but people who already listened may have kept a copy.
 - **Program version** and the screen language (the latter only to pick the language of the confirmation email).
 
 By default a score only goes when you choose it ("Send to the world ranking", on the result screen or in History). If
@@ -87,7 +97,7 @@ USDB's own privacy terms apply to this data. `"usdb": {"enabled": false}` in `co
 
 ### Your rights
 In the program itself (Settings > World ranking > Edit account) you change the username, email, password and country,
-and delete the account. Deleting the account immediately deletes the login, the profile and every score sent. For any
+and delete the account. Deleting the account immediately deletes the login, the profile, every score and every voice sent. For any
 other request (see or correct data), open a [GitHub issue](https://github.com/ContinenteCNC/kara-o-que-app/issues)
 (do not write your email there: give only your username; the reply arranges the rest).
 

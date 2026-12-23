@@ -1601,7 +1601,7 @@ abstract class Texts {
   /// No description provided for @accountDeleteDetail.
   ///
   /// In pt, this message translates to:
-  /// **'A conta, o nome de usuário e todas as notas enviadas ao placar mundial são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.'**
+  /// **'A conta, o nome de usuário e todas as notas e vozes enviadas ao placar mundial são apagados para sempre. Neste computador o usuário continua, com o histórico e as gravações, mas sem conta.'**
   String get accountDeleteDetail;
 
   /// No description provided for @accountDeletePassword.
@@ -4583,6 +4583,192 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'A senha guardada não é mostrada. Apague e digite para trocar.'**
   String get usdbSavedNoReveal;
+
+  /// No description provided for @keyShare.
+  ///
+  /// In pt, this message translates to:
+  /// **'deixar outros ouvirem'**
+  String get keyShare;
+
+  /// No description provided for @keyUnshare.
+  ///
+  /// In pt, this message translates to:
+  /// **'parar de deixar ouvir'**
+  String get keyUnshare;
+
+  /// No description provided for @keyHear.
+  ///
+  /// In pt, this message translates to:
+  /// **'ouvir a sessão'**
+  String get keyHear;
+
+  /// No description provided for @shareThis.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deixar outros ouvirem'**
+  String get shareThis;
+
+  /// No description provided for @shareShared.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outros podem ouvir esta sessão pelo placar mundial'**
+  String get shareShared;
+
+  /// No description provided for @shareAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deixar outros ouvirem esta sessão?'**
+  String get shareAsk;
+
+  /// No description provided for @shareDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua voz gravada e a curva do que você cantou vão para o placar mundial, junto da nota. Quem tiver uma conta poderá ouvir. A música não é enviada. Você pode parar de deixar quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.'**
+  String get shareDetail;
+
+  /// No description provided for @shareYes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deixar ouvir'**
+  String get shareYes;
+
+  /// No description provided for @shareWorking.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviando a sua voz…'**
+  String get shareWorking;
+
+  /// No description provided for @unshareAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar de deixar ouvir esta sessão?'**
+  String get unshareAsk;
+
+  /// No description provided for @unshareDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'A voz e a curva saem do servidor. A nota continua no placar mundial.'**
+  String get unshareDetail;
+
+  /// No description provided for @unshareYes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar de deixar'**
+  String get unshareYes;
+
+  /// No description provided for @unshareWorking.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirando do servidor…'**
+  String get unshareWorking;
+
+  /// No description provided for @unshareDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ninguém mais pode ouvir esta sessão'**
+  String get unshareDone;
+
+  /// No description provided for @shareNo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só sessões gravadas e que valem para o placar mundial podem ser ouvidas por outros'**
+  String get shareNo;
+
+  /// No description provided for @shareNoCurve.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta sessão é de antes da versão 0.20 e não tem a curva guardada: não dá para deixar ouvir'**
+  String get shareNoCurve;
+
+  /// No description provided for @shareNotBest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só a sua melhor nota em cada música, a que aparece no placar mundial, pode ser ouvida'**
+  String get shareNotBest;
+
+  /// No description provided for @shareFull.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acabou o espaço para sessões no servidor. Tente outro dia.'**
+  String get shareFull;
+
+  /// No description provided for @hearThis.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir esta sessão'**
+  String get hearThis;
+
+  /// No description provided for @hearNoLogin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre numa conta para usar isto (Configurações > Usuários)'**
+  String get hearNoLogin;
+
+  /// No description provided for @hearGone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quem cantou não deixa mais ouvir esta sessão'**
+  String get hearGone;
+
+  /// No description provided for @hearNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ninguém deixou ouvir uma sessão desta música ainda'**
+  String get hearNone;
+
+  /// No description provided for @hearWho.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir quem?'**
+  String get hearWho;
+
+  /// No description provided for @hearLoading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando a sessão…'**
+  String get hearLoading;
+
+  /// No description provided for @hearMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você não tem esta música'**
+  String get hearMissing;
+
+  /// No description provided for @hearMissingDownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa pode baixá-la do USDB e do YouTube e prepará-la. Quando ficar pronta, abra a sessão de novo. Ou ouça agora só a voz, com a curva.'**
+  String get hearMissingDownload;
+
+  /// No description provided for @hearMissingSearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procure-a no USDB. Pode haver mais de uma versão, e a curva só encaixa na mesma que a pessoa cantou. Ou ouça agora só a voz, com a curva.'**
+  String get hearMissingSearch;
+
+  /// No description provided for @hearDownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar a música'**
+  String get hearDownload;
+
+  /// No description provided for @hearOnlyVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir só a voz'**
+  String get hearOnlyVoice;
+
+  /// No description provided for @hearDownloading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música na fila para baixar. Quando ficar pronta, abra a sessão de novo no placar mundial.'**
+  String get hearDownloading;
+
+  /// No description provided for @hearVoiceOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só a voz: a música não está neste computador'**
+  String get hearVoiceOnly;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

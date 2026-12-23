@@ -16,9 +16,18 @@ import 'stage_painters.dart';
 
 /// Ouve uma gravação com a música, os efeitos e a curva.
 class PlaybackScreen extends StatefulWidget {
-  const PlaybackScreen({super.key, required this.json, required this.onBack});
+  const PlaybackScreen({
+    super.key,
+    required this.open,
+    this.shared = false,
+    required this.onBack,
+  });
 
-  final String json;
+  /// Abre a gravação deste PC ou a sessão de outra pessoa.
+  final Future<Playback> Function() open;
+
+  /// Sessão de outra pessoa: não se exporta, e os ajustes da voz valem só enquanto ela toca.
+  final bool shared;
   final VoidCallback onBack;
 
   @override
@@ -80,7 +89,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
     _opening = true;
     setState(() => _error = null);
     try {
-      final playback = await Playback.open(json: widget.json);
+      final playback = await widget.open();
       final view = await playback.view();
       if (!mounted) return _close(playback);
       _close(_playback);
@@ -169,6 +178,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
   void _setVoice(VoiceSettings v) {
     setState(() => _voice = v);
     _playback!.setVoice(settings: v, songGain: _songGain);
+    if (widget.shared) return;
     // O arquivo só é gravado quando o dedo para.
     _saving?.cancel();
     _saving = Timer(const Duration(milliseconds: 600), _saveVoice);
@@ -194,7 +204,9 @@ class _PlaybackScreenState extends State<PlaybackScreen>
   void _setSongGain(int db) {
     setState(() => _songGain = db.clamp(-_maxSongGain, _maxSongGain).toInt());
     _setVoice(_voice.copyWith(enabled: true));
-    unawaited(_playback!.saveSongGain(songGain: _songGain));
+    if (!widget.shared) {
+      unawaited(_playback!.saveSongGain(songGain: _songGain));
+    }
     _show(tr.songGainNow(signed(_songGain)));
   }
 
@@ -229,12 +241,15 @@ class _PlaybackScreenState extends State<PlaybackScreen>
       ),
       LogicalKeyboardKey.keyF => (_togglePanel, false),
       LogicalKeyboardKey.keyT => (_effects, false),
-      LogicalKeyboardKey.keyE => (() => unawaited(_export()), false),
+      LogicalKeyboardKey.keyE when !widget.shared => (
+        () => unawaited(_export()),
+        false,
+      ),
       LogicalKeyboardKey.keyG => (
         () => _volume(tr.yourVoice, voice: volumeStep(_voiceVolume)),
         false,
       ),
-      LogicalKeyboardKey.keyM => (
+      LogicalKeyboardKey.keyM when !_view.voiceOnly => (
         () => _volume(tr.music, music: volumeStep(_music)),
         false,
       ),
@@ -328,14 +343,14 @@ class _PlaybackScreenState extends State<PlaybackScreen>
                   (tr.space, tr.keyPause),
                   ('← →', tr.keyLine),
                   ('G', tr.keyYourVoice),
-                  ('M', tr.keyMusic),
+                  if (!_view.voiceOnly) ('M', tr.keyMusic),
                   if (_view.song.hasVocal) ...[
                     ('V', tr.keyOriginal),
                     ('C', tr.keyOriginalCurve),
                   ],
                   ('T', tr.keyEffects),
                   ('F', tr.keyAdjust),
-                  ('E', tr.keyExport),
+                  if (!widget.shared) ('E', tr.keyExport),
                   ('Esc', tr.keyBack),
                 ]),
               ),
@@ -453,6 +468,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
           spacing: 6,
           children: [
             if (_lostAt != null) _warning(tr.outputLost),
+            if (_view.voiceOnly) _warning(tr.hearVoiceOnly),
             if (_view.musicChanged) _warning(tr.musicChanged),
             if (_view.song.fallback) _warning(tr.deviceFallback),
           ],

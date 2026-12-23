@@ -88,6 +88,24 @@ pub(crate) fn remember_download(id: u32, name: &str) {
     );
 }
 
+/// O número no USDB da música deste `.txt`, se o programa a baixou de lá: a pasta (ou o arquivo) tem o nome guardado.
+pub(crate) fn number_of(txt: &std::path::Path) -> Option<u32> {
+    number_in(&have_list(), txt)
+}
+
+fn number_in(
+    list: &serde_json::Map<String, serde_json::Value>,
+    txt: &std::path::Path,
+) -> Option<u32> {
+    let folder = txt.parent()?.file_name()?.to_string_lossy().to_lowercase();
+    let mut found = list
+        .iter()
+        .filter(|(_, name)| name.as_str().is_some_and(|n| n.to_lowercase() == folder));
+    let id = found.next()?.0.parse().ok()?;
+    // Dois números com o mesmo nome: não dá para saber qual é.
+    found.next().is_none().then_some(id)
+}
+
 /// Onde uma música baixada pode estar: a pasta de entrada (`.txt`) e as pastas de músicas (pasta com o nome).
 struct Places {
     inbox: std::path::PathBuf,
@@ -453,7 +471,7 @@ pub(crate) fn download_with(
 
 #[cfg(test)]
 mod tests {
-    use super::{Places, UsdbHave, have_of};
+    use super::{Places, UsdbHave, have_of, number_in};
 
     #[test]
     fn have_by_number_and_hint_by_name() {
@@ -480,6 +498,10 @@ mod tests {
         assert_eq!(have(9, "C", "D"), UsdbHave::SameName);
         assert_eq!(have(9, "E", "F"), UsdbHave::No);
         assert_eq!(have_of(&list, None, 1, "A", "B"), UsdbHave::No);
+        let number = |txt: &str| number_in(&list, &root.join(txt));
+        // O caminho no JSON da gravação pode estar em minúsculas.
+        assert_eq!(number("músicas/a - b/a - b.txt"), Some(1));
+        assert_eq!(number("Músicas/Outra/x.txt"), None);
         std::fs::remove_dir_all(&root).unwrap();
     }
 }

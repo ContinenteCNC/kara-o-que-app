@@ -858,7 +858,7 @@ class TextsEn extends Texts {
 
   @override
   String get accountDeleteDetail =>
-      'The account, the username and every score sent to the world ranking are deleted forever. On this computer the user stays, with history and recordings, but without an account.';
+      'The account, the username and every score and voice sent to the world ranking are deleted forever. On this computer the user stays, with history and recordings, but without an account.';
 
   @override
   String get accountDeletePassword => 'Type the password to confirm.';
@@ -2560,4 +2560,109 @@ class TextsEn extends Texts {
   @override
   String get usdbSavedNoReveal =>
       'The saved password is not shown. Delete it and type to change.';
+
+  @override
+  String get keyShare => 'let others listen';
+
+  @override
+  String get keyUnshare => 'stop letting others listen';
+
+  @override
+  String get keyHear => 'listen to the session';
+
+  @override
+  String get shareThis => 'Let others listen';
+
+  @override
+  String get shareShared =>
+      'Others can listen to this session from the world ranking';
+
+  @override
+  String get shareAsk => 'Let others listen to this session?';
+
+  @override
+  String get shareDetail =>
+      'Your recorded voice and the curve of what you sang go to the world ranking, along with the score. Anyone with an account will be able to listen. The song is not sent. You can stop at any time, in History; people who already listened may have kept a copy.';
+
+  @override
+  String get shareYes => 'Let them listen';
+
+  @override
+  String get shareWorking => 'Sending your voice…';
+
+  @override
+  String get unshareAsk => 'Stop letting others listen to this session?';
+
+  @override
+  String get unshareDetail =>
+      'The voice and the curve are removed from the server. The score stays in the world ranking.';
+
+  @override
+  String get unshareYes => 'Stop';
+
+  @override
+  String get unshareWorking => 'Removing from the server…';
+
+  @override
+  String get unshareDone => 'Nobody can listen to this session any more';
+
+  @override
+  String get shareNo =>
+      'Only recorded sessions that count for the world ranking can be heard by others';
+
+  @override
+  String get shareNoCurve =>
+      'This session is from before version 0.20 and has no saved curve: it can\'t be shared';
+
+  @override
+  String get shareNotBest =>
+      'Only your best score in each song, the one shown in the world ranking, can be heard';
+
+  @override
+  String get shareFull =>
+      'The server has no space left for sessions. Try another day.';
+
+  @override
+  String get hearThis => 'Listen to this session';
+
+  @override
+  String get hearNoLogin =>
+      'Sign in to an account to use this (Settings > Users)';
+
+  @override
+  String get hearGone =>
+      'The singer no longer lets others listen to this session';
+
+  @override
+  String get hearNone => 'Nobody has shared a session of this song yet';
+
+  @override
+  String get hearWho => 'Listen to whom?';
+
+  @override
+  String get hearLoading => 'Downloading the session…';
+
+  @override
+  String get hearMissing => 'You don\'t have this song';
+
+  @override
+  String get hearMissingDownload =>
+      'The program can download it from USDB and YouTube and prepare it. When it is ready, open the session again. Or listen now to the voice only, with the curve.';
+
+  @override
+  String get hearMissingSearch =>
+      'Look for it on USDB. There may be more than one version, and the curve only fits the one the person sang. Or listen now to the voice only, with the curve.';
+
+  @override
+  String get hearDownload => 'Download the song';
+
+  @override
+  String get hearOnlyVoice => 'Voice only';
+
+  @override
+  String get hearDownloading =>
+      'Song queued for download. When it is ready, open the session again in the world ranking.';
+
+  @override
+  String get hearVoiceOnly => 'Voice only: the song is not on this computer';
 }

@@ -311,3 +311,17 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   novo. Baixadas antes da 0.19.2 não têm número: mesmo artista e título = `UsdbHave::SameName`, só um aviso.
 - Ko-fi: só o ícone, ao lado da versão na barra lateral (`home.dart`), além do link em Configurações.
 - Abas do Placar: Histórico, Local, Mundial (`_View`, na ordem das abas); abre em Local. No código, Local é `records`.
+
+## Ouvir sessões pelo placar mundial (0.20.0, pedido do dono 2026-12-23)
+- Vão só a voz (MP3 mono VBR V5, com o tag do LAME: abre alinhado amostra a amostra; medido 2,25 MB em 240 s) e a curva
+  (`.curva`, `koq_store::curve`, gravada ao lado do FLAC em toda gravação desde a 0.20). Nunca a música nem o `.txt`. Nada
+  é recalculado ao ouvir. Permissão por sessão, sempre com pergunta (`screens/share.dart`), nunca pelo envio automático.
+- SQL `20261223200000_shared_sessions.sql`: bucket privado `sessoes` (`<conta>/<nota>.mp3|.curva`), só a melhor nota de cada
+  pessoa por música, total de 900 MB (`sessions_limit`), ouvir pede login. `top` e `places` ganham `score_id` e `shared`;
+  o app funciona com o SQL antigo (só não mostra os fones).
+- Quem bate a própria nota precisa liberar de novo: a antiga some do placar e sai do servidor quando a nova é liberada.
+- Ouvir: `Online.hear` baixa para `cache/sessoes` (200 MB) e confere sempre se ainda é permitido; `song_with_hash` acha a
+  música e `Playback::open_shared` desloca voz e curva se o `#GAP` for outro. Sem a música: só a voz, com o `chart`.
+- Excluir a conta apaga os arquivos ANTES do `delete_account` (o banco não apaga do Storage).
+- Email da conta: `Online.refreshEmails` (ao abrir Usuários e Editar conta, ao voltar ao programa e a cada 10 s por 15 min
+  depois de pedir a troca).

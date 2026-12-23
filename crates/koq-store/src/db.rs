@@ -99,6 +99,11 @@ const EXERCISE: &str = "
 ALTER TABLE sessions ADD COLUMN exercise INTEGER;
 ";
 
+/// A pessoa deixou outros ouvirem a sessão pelo placar mundial (1), desde a 0.20.
+const SHARED: &str = "
+ALTER TABLE sessions ADD COLUMN shared INTEGER;
+";
+
 /// Onde a sessão está na fila do ranking online. Sem valor = não vai.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Upload {
@@ -177,6 +182,10 @@ pub struct Session {
     /// JSON de [`crate::summary::to_json`].
     pub summary: Option<String>,
     pub upload: Option<Upload>,
+    /// Número da nota no servidor, se foi enviada.
+    pub remote: Option<i64>,
+    /// Outros podem ouvir esta sessão pelo placar mundial.
+    pub shared: bool,
     /// Escala de treino ([`koq_core::scale::is_exercise`]); vale nos placares.
     pub exercise: bool,
 }
@@ -233,6 +242,13 @@ impl Session {
             song_hash: r.get("song_hash")?,
             summary: r.get("summary")?,
             upload: Upload::read(r.get("upload")?),
+            remote: match Upload::read(r.get("upload")?) {
+                Some(Upload::Sent) => r
+                    .get::<_, Option<String>>("upload_note")?
+                    .and_then(|n| n.parse().ok()),
+                _ => None,
+            },
+            shared: r.get::<_, Option<bool>>("shared")?.unwrap_or(false),
             exercise: r.get::<_, Option<bool>>("exercise")?.unwrap_or(false),
         })
     }
@@ -309,6 +325,9 @@ impl Db {
         }
         if !sql.column_exists(None, "sessions", "exercise")? {
             sql.execute_batch(&format!("BEGIN; {EXERCISE} COMMIT;"))?;
+        }
+        if !sql.column_exists(None, "sessions", "shared")? {
+            sql.execute_batch(&format!("BEGIN; {SHARED} COMMIT;"))?;
         }
         let db = Self { sql };
         db.unify_names()?;
@@ -577,6 +596,26 @@ impl Db {
             "UPDATE sessions SET upload = ?2, upload_note = ?3 WHERE id = ?1",
             params![session, state.code(), note],
         )?;
+        Ok(())
+    }
+
+    /// Outros podem (ou não podem mais) ouvir a sessão pelo placar mundial.
+    pub fn set_shared(&self, session: i64, shared: bool) -> Result<()> {
+        self.sql.execute(
+            "UPDATE sessions SET shared = ?2 WHERE id = ?1",
+            params![session, shared],
+        )?;
+        Ok(())
+    }
+
+    /// O servidor tirou estas notas (números de lá): outra sessão tomou o lugar delas.
+    pub fn unshare_remote(&self, remote: &[i64]) -> Result<()> {
+        for id in remote {
+            self.sql.execute(
+                "UPDATE sessions SET shared = 0 WHERE upload = 'sent' AND upload_note = ?1",
+                [id.to_string()],
+            )?;
+        }
         Ok(())
     }
 

@@ -21,7 +21,16 @@ String waitText(int? seconds) =>
 /// Buscar no USDB e baixar o `.txt` para a pasta de entrada, como uma pessoa faria no site: uma busca quando ela
 /// pede, um download por música escolhida. O Rust espera no mínimo 1 s entre pedidos.
 class UsdbScreen extends StatefulWidget {
-  const UsdbScreen({super.key, required this.english, this.confirm});
+  const UsdbScreen({
+    super.key,
+    required this.english,
+    this.confirm,
+    this.artist = '',
+    this.title = '',
+  });
+
+  /// Já escritos na busca: a música que falta para ouvir a sessão de alguém.
+  final String artist, title;
 
   /// Nome da pasta de entrada ("To download"), como na tela de adicionar músicas.
   final bool english;
@@ -46,8 +55,8 @@ class _UsdbScreenState extends State<UsdbScreen> {
   bool _remember = true;
   String? _loginError;
 
-  final _artist = TextEditingController();
-  final _title = TextEditingController();
+  late final _artist = TextEditingController(text: widget.artist);
+  late final _title = TextEditingController(text: widget.title);
 
   /// Os outros campos do formulário de busca do site.
   final _edition = TextEditingController();

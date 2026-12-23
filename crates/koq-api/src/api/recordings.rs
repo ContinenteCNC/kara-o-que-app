@@ -1,5 +1,6 @@
 //! Gravações: lista, ouvir com efeitos, exportar e apagar.
 
+use super::share::SharedSession;
 use super::stage::{Frame, OriginalVoice, SongView};
 use super::{AppError, Problem};
 use crate::data::data;
@@ -172,6 +173,8 @@ pub struct PlaybackView {
     pub voice_volume: f64,
     /// O arquivo da música mudou depois da gravação: a voz pode estar fora do lugar.
     pub music_changed: bool,
+    /// Sem a música neste PC: toca só a voz, com as notas sem letra (sessão de outra pessoa).
+    pub voice_only: bool,
 }
 
 /// Uma gravação aberta, com a saída de som ligada.
@@ -181,6 +184,12 @@ pub struct Playback(Session);
 impl Playback {
     pub fn open(json: String) -> Result<Playback, AppError> {
         Session::open(Path::new(&json)).map(Playback)
+    }
+
+    /// A sessão de outra pessoa, já baixada ([`super::share::keep_shared`]). `txt` = a música na biblioteca
+    /// ([`super::share::song_with_hash`]); sem ela, só a voz e a curva.
+    pub fn open_shared(shared: SharedSession, txt: Option<String>) -> Result<Playback, AppError> {
+        Session::open_shared(&shared, txt.as_deref().map(Path::new)).map(Playback)
     }
 
     pub fn view(&self) -> Result<PlaybackView, AppError> {

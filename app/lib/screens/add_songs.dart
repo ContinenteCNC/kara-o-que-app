@@ -170,7 +170,7 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
   Future<void> _prepare() async {
     final inbox = _inbox;
     if (inbox == null || _running || _ready == 0) return;
-    if (!await _confirm(inbox)) return;
+    if (!await confirmPrepare(context, inbox)) return;
     try {
       await prepareSongs(english: _english);
     } catch (e) {
@@ -179,49 +179,14 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
     _poll();
   }
 
-  /// O aviso de direitos (uma vez) e o que a primeira vez baixa. `false` = a pessoa desistiu.
-  Future<bool> _confirm(Inbox inbox) async {
-    if (!inbox.noticeSeen) {
-      final yes = await _ask(tr.noticeTitle, tr.noticeText);
-      if (!yes) return false;
-      await acceptNotice();
-    }
-    final first = [
-      if (inbox.toolsMissing) tr.firstTimeTools,
-      if (inbox.modelMissing) tr.firstTimeModel,
-    ];
-    if (first.isEmpty) return true;
-    return _ask(tr.firstTimeTitle, tr.firstTimeText(first.join('\n')));
-  }
-
-  Future<bool> _ask(String title, String text) async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          backgroundColor: Palco.surface,
-          title: Text(title, style: sora(22, FontWeight.w700)),
-          content: SizedBox(
-            width: 460,
-            child: Text(text, style: inter(15, color: Palco.secondary)),
-          ),
-          actions: [
-            StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
-            StageButton(
-              tr.continueAction,
-              primary: true,
-              autofocus: true,
-              onPressed: () => Navigator.pop(context, true),
-            ),
-          ],
-        ),
-      ) ??
-      false;
-
   /// Busca no USDB dentro do programa; na volta, lê a pasta de entrada de novo.
   Future<void> _usdb() async {
     final prepare = await Navigator.of(context).push(
       MaterialPageRoute<bool>(
-        builder: (_) => UsdbScreen(english: _english, confirm: _confirm),
+        builder: (_) => UsdbScreen(
+          english: _english,
+          confirm: (b) => confirmPrepare(context, b),
+        ),
       ),
     );
     if (!mounted) return;
@@ -546,3 +511,42 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
     );
   }
 }
+
+/// O aviso de direitos (uma vez) e o que a primeira vez baixa. `false` = a pessoa desistiu.
+Future<bool> confirmPrepare(BuildContext context, Inbox inbox) async {
+  if (!inbox.noticeSeen) {
+    final yes = await _ask(context, tr.noticeTitle, tr.noticeText);
+    if (!yes) return false;
+    await acceptNotice();
+  }
+  if (!context.mounted) return false;
+  final first = [
+    if (inbox.toolsMissing) tr.firstTimeTools,
+    if (inbox.modelMissing) tr.firstTimeModel,
+  ];
+  if (first.isEmpty) return true;
+  return _ask(context, tr.firstTimeTitle, tr.firstTimeText(first.join('\n')));
+}
+
+Future<bool> _ask(BuildContext context, String title, String text) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: Palco.surface,
+        title: Text(title, style: sora(22, FontWeight.w700)),
+        content: SizedBox(
+          width: 460,
+          child: Text(text, style: inter(15, color: Palco.secondary)),
+        ),
+        actions: [
+          StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
+          StageButton(
+            tr.continueAction,
+            primary: true,
+            autofocus: true,
+            onPressed: () => Navigator.pop(context, true),
+          ),
+        ],
+      ),
+    ) ??
+    false;

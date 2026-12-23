@@ -1,6 +1,7 @@
 //! Dados do usuário: banco SQLite, `config.json` e gravações.
 
 pub mod config;
+pub mod curve;
 pub mod db;
 pub mod recordings;
 pub mod songs;

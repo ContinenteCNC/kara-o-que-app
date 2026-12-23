@@ -6,6 +6,7 @@ pub mod prepare;
 pub mod recordings;
 pub mod scores;
 pub mod settings;
+pub mod share;
 pub mod stage;
 pub mod usdb;
 pub mod usdb_queue;

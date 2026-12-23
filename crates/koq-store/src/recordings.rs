@@ -1,6 +1,7 @@
 //! Gravações: um FLAC com a voz já alinhada e um JSON ao lado, no formato do Karaokê 1.x.
 
 use crate::config::Config;
+use crate::curve::SungCurve;
 use crate::songs::Files;
 use crate::{Result, StoreError, now, song_key, write_atomic};
 use koq_core::ultrastar::Song;
@@ -217,10 +218,29 @@ impl Recording {
         Ok(r)
     }
 
-    fn files(&self) -> [PathBuf; 3] {
-        let mut curve = self.flac.clone().into_os_string();
-        curve.push(".pitch.npz");
-        [self.flac.clone(), self.json.clone(), curve.into()]
+    fn files(&self) -> [PathBuf; 4] {
+        let mut old_curve = self.flac.clone().into_os_string();
+        old_curve.push(".pitch.npz");
+        [
+            self.flac.clone(),
+            self.json.clone(),
+            old_curve.into(),
+            self.curve_file(),
+        ]
+    }
+
+    /// A curva medida ao vivo, desde a 0.20.
+    pub fn curve_file(&self) -> PathBuf {
+        self.flac.with_extension("curva")
+    }
+
+    pub fn save_curve(&self, curve: &SungCurve) -> Result<()> {
+        Ok(std::fs::write(self.curve_file(), curve.to_bytes())?)
+    }
+
+    /// `None` = gravação de antes da 0.20, ou o arquivo está estragado.
+    pub fn curve(&self) -> Option<SungCurve> {
+        SungCurve::from_bytes(&std::fs::read(self.curve_file()).ok()?)
     }
 
     pub fn problem(&self) -> Option<Problem> {
@@ -237,7 +257,7 @@ impl Recording {
         }
     }
 
-    /// Apaga o FLAC, o JSON e o cache da curva.
+    /// Apaga o FLAC, o JSON e as curvas.
     pub fn delete(&self) -> Result<()> {
         for path in self.files() {
             match std::fs::remove_file(path) {
@@ -403,7 +423,16 @@ mod tests {
         let out = plan_cleanup(d, 3.0, 1_000_000);
         assert_eq!(out.len(), 1);
         assert_eq!(out[0].meta.started_at, "2026-12-01T10:00:00");
+        // A curva cantada anda com a gravação.
+        assert_eq!(out[0].curve(), None);
+        let curve = SungCurve {
+            points: vec![(1.0, Some(2.0))],
+            ..SungCurve::default()
+        };
+        out[0].save_curve(&curve).unwrap();
+        assert_eq!(out[0].curve(), Some(curve));
         out[0].delete().unwrap();
+        assert!(!out[0].curve_file().exists());
         assert_eq!(list(&[d]).len(), 2);
         assert!(d.join("outro.json").exists());
     }

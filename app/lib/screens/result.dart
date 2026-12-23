@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../home.dart';
 import '../online.dart';
 import '../src/rust/api/online.dart' show UploadStatus;
+import '../src/rust/api/share.dart' show ShareStatus;
 import '../src/rust/api/stage.dart';
 import '../texts.dart';
 import '../theme.dart';
@@ -17,6 +18,7 @@ class ResultScreen extends StatelessWidget {
     required this.outcome,
     required this.onSave,
     required this.onSendOnline,
+    required this.onShare,
     required this.onDiscard,
     required this.onAgain,
     required this.onLibrary,
@@ -28,6 +30,9 @@ class ResultScreen extends StatelessWidget {
 
   /// "Enviar ao ranking online", depois de salvar.
   final VoidCallback onSendOnline;
+
+  /// "Deixar outros ouvirem" pelo placar mundial.
+  final VoidCallback onShare;
   final VoidCallback onDiscard;
   final VoidCallback onAgain;
   final VoidCallback onLibrary;
@@ -42,6 +47,8 @@ class ResultScreen extends StatelessWidget {
 
   bool get _canSend => open.saved && open.upload == UploadStatus.ready;
 
+  bool get _canShare => open.saved && open.share == ShareStatus.ready;
+
   @override
   Widget build(BuildContext context) {
     final saved = open.saved;
@@ -55,6 +62,7 @@ class ResultScreen extends StatelessWidget {
           on(LogicalKeyboardKey.keyD): onDiscard,
         },
         if (_canSend) on(LogicalKeyboardKey.keyO): onSendOnline,
+        if (_canShare) on(LogicalKeyboardKey.keyL): onShare,
         on(LogicalKeyboardKey.keyC): onAgain,
         on(LogicalKeyboardKey.escape): onLibrary,
       },
@@ -66,6 +74,7 @@ class ResultScreen extends StatelessWidget {
             ('D', tr.keyDiscard),
           ],
           if (_canSend) ('O', tr.keySendOnline),
+          if (_canShare) ('L', tr.keyShare),
           ('C', tr.keySingAgain),
           ('Esc', saved ? tr.keyToLibrary : tr.keySaveAndBack),
         ],
@@ -211,6 +220,13 @@ class ResultScreen extends StatelessWidget {
                   icon: Icons.cloud_upload_outlined,
                   onPressed: onSendOnline,
                 ),
+              if (_canShare)
+                StageButton(
+                  tr.shareThis,
+                  letter: 'L',
+                  icon: Icons.headphones_outlined,
+                  onPressed: onShare,
+                ),
               StageButton(tr.singAgain, letter: 'C', onPressed: onAgain),
             ],
           ),
@@ -234,7 +250,10 @@ class ResultScreen extends StatelessWidget {
   /// Onde a nota está no ranking online, depois de salva.
   (String, Color)? _onlineLine() => switch (open.upload) {
     UploadStatus.pending => (tr.uploadPending, Palco.secondary),
-    UploadStatus.sent => (tr.uploadSent, Palco.good),
+    UploadStatus.sent => (
+      open.share == ShareStatus.shared ? tr.shareShared : tr.uploadSent,
+      Palco.good,
+    ),
     UploadStatus.refused => (tr.uploadRefused, Palco.secondary),
     UploadStatus.noSummary => (tr.uploadNoSummary, Palco.secondary),
     UploadStatus.noAccount when Online.instance.available => (

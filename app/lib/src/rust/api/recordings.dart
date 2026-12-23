@@ -8,10 +8,11 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'share.dart';
 import 'stage.dart';
 
 // These functions are ignored because they are not marked as `pub`: `chain`, `export_folder`, `problem`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
 
 /// Todas, da mais nova para a mais antiga, com as do Karaokê 1.x.
 Future<List<RecordingCard>> listRecordings() =>
@@ -58,6 +59,16 @@ abstract class Playback implements RustOpaqueInterface {
   static Future<Playback> open({required String json}) =>
       RustLib.instance.api.crateApiRecordingsPlaybackOpen(json: json);
 
+  /// A sessão de outra pessoa, já baixada ([`super::share::keep_shared`]). `txt` = a música na biblioteca
+  /// ([`super::share::song_with_hash`]); sem ela, só a voz e a curva.
+  static Future<Playback> openShared({
+    required SharedSession shared,
+    String? txt,
+  }) => RustLib.instance.api.crateApiRecordingsPlaybackOpenShared(
+    shared: shared,
+    txt: txt,
+  );
+
   /// Curva da voz original, como em `Stage::original`.
   Future<OriginalVoice?> original();
 
@@ -98,6 +109,9 @@ class PlaybackView {
   /// O arquivo da música mudou depois da gravação: a voz pode estar fora do lugar.
   final bool musicChanged;
 
+  /// Sem a música neste PC: toca só a voz, com as notas sem letra (sessão de outra pessoa).
+  final bool voiceOnly;
+
   const PlaybackView({
     required this.song,
     this.singer,
@@ -107,6 +121,7 @@ class PlaybackView {
     required this.songGain,
     required this.voiceVolume,
     required this.musicChanged,
+    required this.voiceOnly,
   });
 
   @override
@@ -118,7 +133,8 @@ class PlaybackView {
       voice.hashCode ^
       songGain.hashCode ^
       voiceVolume.hashCode ^
-      musicChanged.hashCode;
+      musicChanged.hashCode ^
+      voiceOnly.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -132,7 +148,8 @@ class PlaybackView {
           voice == other.voice &&
           songGain == other.songGain &&
           voiceVolume == other.voiceVolume &&
-          musicChanged == other.musicChanged;
+          musicChanged == other.musicChanged &&
+          voiceOnly == other.voiceOnly;
 }
 
 class RecordingCard {

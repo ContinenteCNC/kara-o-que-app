@@ -2,19 +2,25 @@
 
 use crate::api::recordings::{PlaybackView, VoiceSettings, export_folder, voice_settings};
 use crate::api::settings::{Toggle, curve_gap};
+use crate::api::share::{SharedSession, heard_files};
 use crate::api::stage::{Frame, OriginalVoice, SongView};
 use crate::api::{AppError, Problem};
 use crate::data::{data, lock};
 use crate::original::Original;
 use crate::stage::{line_scores, sheet, waves};
-use crate::tracks::{self, Job};
+use crate::tracks::{self, Job, Loaded};
 use koq_audio::engine::AudioError;
+use koq_audio::output::Track;
 use koq_audio::playback::{BLOCK, Levels, Mixer, Output, Player, Playing, Tracks};
 use koq_core::pitch::{self, Yin};
 use koq_core::score::Scorer;
+use koq_core::summary::song_from_chart;
 use koq_core::ultrastar::Song;
 use koq_media::export::Writer;
-use koq_store::recordings::{FileState, Recording, safe_name};
+use koq_media::loudness;
+use koq_store::curve::SungCurve;
+use koq_store::recordings::{FileMark, FileState, Meta, Recording, safe_name};
+use koq_store::songs::Files;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -59,7 +65,9 @@ struct Chosen {
 }
 
 pub struct Session {
-    recording: Recording,
+    meta: Meta,
+    /// A curva medida ao vivo, na sessão de outra pessoa. `None` = analisa a gravação.
+    sung: Option<Vec<(f64, Option<f64>)>>,
     /// Já no tom e no andamento em que foi cantada.
     song: Song,
     tone: i32,
@@ -95,28 +103,87 @@ fn total_gain(voice: &VoiceSettings, song_gain: i32) -> f32 {
 impl Session {
     pub fn open(json: &Path) -> Result<Self, AppError> {
         let recording = Recording::open(json)?;
-        let m = &recording.meta;
+        let m = recording.meta;
         if !recording.flac.is_file() {
             return Err(Problem::VoiceMissing.into());
         }
         let bytes = std::fs::read(&m.song_txt).map_err(|_| Problem::BrokenSong)?;
         let mut song = Song::parse(&bytes).map_err(|_| Problem::BrokenSong)?;
-        let music = m.instrumental.as_ref().or(m.mix.as_ref());
-        let music = music.filter(|f| f.path.is_file());
-        let music = &music.ok_or(Problem::MusicMissing)?.path;
-        let vocal = m.vocals_original.as_ref().map(|v| &*v.path);
-        let vocal = vocal.filter(|p| p.is_file());
         let tone = m.transpose.unwrap_or(0);
         let speed = m
             .speed
             .map_or(koq_media::tone::NORMAL, koq_media::tone::clamp_speed);
         song.transpose(tone);
         song.retime(speed);
+        let music = m.instrumental.as_ref().or(m.mix.as_ref());
+        if !music.is_some_and(|f| f.path.is_file()) {
+            return Err(Problem::MusicMissing.into());
+        }
+        Self::start(m, song, &recording.flac, None)
+    }
 
-        let voice = voice_settings()?;
+    /// A sessão de outra pessoa, com a curva e a nota originais. `txt` = a mesma música neste PC; `None` = só a voz.
+    pub fn open_shared(shared: &SharedSession, txt: Option<&Path>) -> Result<Self, AppError> {
+        let [voice, curve] = heard_files(shared.score)?;
+        let curve = std::fs::read(curve).map_err(|_| Problem::VoiceMissing)?;
+        let mut curve = SungCurve::from_bytes(&curve).ok_or(Problem::VoiceMissing)?;
+        if !voice.is_file() {
+            return Err(Problem::VoiceMissing.into());
+        }
+        let mut meta = Meta {
+            user: Some(shared.username.clone()),
+            started_at: shared.sung_at.clone(),
+            score: Some(shared.points),
+            fold_octave: Some(curve.any_octave),
+            artist: shared.artist.clone(),
+            title: shared.title.clone(),
+            ..Meta::default()
+        };
+        let song = if let Some(txt) = txt {
+            let bytes = std::fs::read(txt).map_err(|_| Problem::BrokenSong)?;
+            let song = Song::parse(&bytes).map_err(|_| Problem::BrokenSong)?;
+            let files = Files::of(txt, &song);
+            let (music, vocal) = files.playable().ok_or(Problem::MusicMissing)?;
+            meta.song_txt = txt.to_owned();
+            meta.instrumental = Some(FileMark::of(music)?);
+            meta.vocals_original = vocal.map(FileMark::of).transpose()?;
+            song
+        } else {
+            let (artist, title) = (&shared.artist, &shared.title);
+            song_from_chart(&shared.chart, curve.start_s, artist, title)
+                .ok_or(Problem::BrokenSong)?
+        };
+        // As mesmas notas, mas a cópia daqui pode começar noutro ponto (outro `#GAP`).
+        let first = song.notes.iter().find(|n| n.kind.pitched());
+        let late = first.map_or(0.0, |n| n.start) - curve.start_s;
+        curve.points.iter_mut().for_each(|p| p.0 += late);
+        let points = curve.points;
+        Self::start(meta, song, &voice, Some(Shared { points, late }))
+    }
+
+    /// `song` já no tom e no andamento de `meta`. Sem arquivo de música em `meta`, toca só a voz.
+    fn start(
+        meta: Meta,
+        song: Song,
+        voice_file: &Path,
+        shared: Option<Shared>,
+    ) -> Result<Self, AppError> {
+        let m = &meta;
+        let tone = m.transpose.unwrap_or(0);
+        let speed = m
+            .speed
+            .map_or(koq_media::tone::NORMAL, koq_media::tone::clamp_speed);
+        let music = m.instrumental.as_ref().or(m.mix.as_ref());
+        let music = music.map(|f| &*f.path);
+        let vocal = m.vocals_original.as_ref().map(|v| &*v.path);
+        let vocal = vocal.filter(|p| p.is_file());
+
+        let mut voice = voice_settings()?;
+        // Os ajustes salvos são para a voz de quem usa este PC.
+        voice.enabled &= shared.is_none();
         let (wanted, singer, song_gain, volumes) = {
             let d = data()?;
-            let name = m.user.as_deref();
+            let name = m.user.as_deref().filter(|_| shared.is_none());
             let user = name.map(|n| d.db.find_user(n)).transpose()?.flatten();
             let singer = user.map(|u| u.id);
             let volume = |key, default: f64| {
@@ -129,7 +196,11 @@ impl Session {
                 volume("review_vocal", 0.0),
             ];
             let wanted: Option<String> = d.config.get("audio", "output");
-            let song_gain = d.db.song_gain(singer, &m.song_txt)? as i32;
+            let song_gain = if shared.is_none() {
+                d.db.song_gain(singer, &m.song_txt)? as i32
+            } else {
+                0
+            };
             (wanted, singer, song_gain, volumes)
         };
         let mut fallback = false;
@@ -142,10 +213,24 @@ impl Session {
         };
         let output = output.map_err(audio_problem)?;
         let rate = output.rate;
-        let loaded = tracks::load_song(music, vocal, tone, speed, rate)?;
+        let mut sung = tracks::load_voice(voice_file, rate)?;
+        if let Some(s) = &shared {
+            sung = moved(sung, (s.late * f64::from(rate)).round() as i64);
+            same_volume(&mut sung, rate);
+        }
+        let loaded = match music {
+            Some(music) => tracks::load_song(music, vocal, tone, speed, rate)?,
+            None => Loaded {
+                music: Arc::new(Track {
+                    samples: vec![0.0; 2 * sung.len()],
+                }),
+                vocal: None,
+                gain_db: 0.0,
+            },
+        };
         let gain_db = loaded.gain_db;
         let tracks = Tracks {
-            voice: Arc::new(tracks::load_voice(&recording.flac, rate)?),
+            voice: Arc::new(sung),
             music: loaded.music,
             vocal: loaded.vocal,
         };
@@ -196,12 +281,13 @@ impl Session {
             gain_db,
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
-            recording,
+            sung: shared.map(|s| s.points),
+            meta,
         })
     }
 
     pub fn view(&self) -> Result<PlaybackView, AppError> {
-        let m = &self.recording.meta;
+        let m = &self.meta;
         let (notes, lines) = sheet(&self.song, 0);
         let (low, high) = self.song.range().unwrap_or((0, 12));
         let (show_original, green_hits, curve_gap) = {
@@ -269,6 +355,7 @@ impl Session {
             song_gain: self.song_gain,
             voice_volume: choice.levels.voice.into(),
             music_changed: music.is_some_and(|f| f.check() == FileState::Changed),
+            voice_only: music.is_none(),
         })
     }
 
@@ -305,12 +392,15 @@ impl Session {
     }
 
     pub fn save_song_gain(&self, db: i32) -> Result<(), AppError> {
-        let txt = &self.recording.meta.song_txt;
+        if self.sung.is_some() {
+            return Ok(());
+        }
+        let txt = &self.meta.song_txt;
         Ok(data()?.db.set_song_gain(self.singer, txt, i64::from(db))?)
     }
 
     pub fn original(&self) -> Option<OriginalVoice> {
-        let m = &self.recording.meta;
+        let m = &self.meta;
         let vocal = &m.vocals_original.as_ref()?.path;
         let any_octave = m.fold_octave.unwrap_or(true);
         self.original.voice(
@@ -328,7 +418,7 @@ impl Session {
     }
 
     fn curve(&self) -> Analysis {
-        let m = &self.recording.meta;
+        let m = &self.meta;
         let default = koq_audio::live::Settings::default();
         let (gate, threshold) = data().map_or((None, None), |d| {
             (d.config.get("mic", "gate_db"), d.config.get("mic", "yin"))
@@ -339,6 +429,9 @@ impl Session {
         let late = m.mic_delay_ms.unwrap_or(m.latency_applied_ms) - m.latency_applied_ms;
         let rate = f64::from(self.rate);
         let mut scorer = Scorer::new(&self.song, m.fold_octave.unwrap_or(true));
+        if let Some(points) = &self.sung {
+            return replay(&self.song, scorer, points);
+        }
         let mut yin = Yin::new(self.rate, pitch::WINDOW);
         let mut window = vec![0.0; pitch::WINDOW];
         let voice = &self.tracks.voice;
@@ -358,15 +451,7 @@ impl Session {
             let f = scorer.frame(t, hz);
             curve.push((t as f32, f.pitch.map_or(f32::NAN, |p| p as f32)));
         }
-        let hits = scorer.hits().flat_map(|(note, parts)| {
-            let part = move |p: &(f64, f64)| [note as f32, p.0 as f32, p.1 as f32];
-            parts.iter().map(part)
-        });
-        Analysis {
-            lines: line_scores(&self.song, &scorer),
-            hits: hits.collect(),
-            curve,
-        }
+        analysis(&self.song, &scorer, curve)
     }
 
     pub fn frame(&self, before: f64, after: f64) -> Frame {
@@ -409,6 +494,10 @@ impl Session {
 
     /// A mistura que se ouve, do começo ao fim. O que foi pedido e está mudo entra em 100%.
     pub fn export(&self, with_music: bool, mp3: bool, suffix: &str) -> Result<PathBuf, AppError> {
+        // A pessoa deixou ouvir, não copiar.
+        if self.sung.is_some() {
+            return Err(Problem::ExportFailed.into());
+        }
         let job = Job::start();
         let wrong = |e: String| Problem::ExportFailed.with(e);
         let folder = export_folder()?;
@@ -457,7 +546,7 @@ impl Session {
     }
 
     fn file_name(&self, suffix: &str) -> String {
-        let m = &self.recording.meta;
+        let m = &self.meta;
         let when = m.started_at.replace('T', " ").replace(':', "-");
         let parts = [&*m.artist, &m.title, m.user.as_deref().unwrap_or(""), &when];
         let parts = parts.into_iter().filter(|p| !p.is_empty());
@@ -477,6 +566,53 @@ impl Drop for Session {
     fn drop(&mut self) {
         self.close();
     }
+}
+
+/// O que muda na sessão de outra pessoa: a curva dela (já no tempo da música daqui) e quanto a voz anda (s).
+struct Shared {
+    points: Vec<(f64, Option<f64>)>,
+    late: f64,
+}
+
+/// `voice` começando `by` amostras depois (antes, se negativo).
+fn moved(mut voice: Vec<f32>, by: i64) -> Vec<f32> {
+    let n = usize::try_from(by.unsigned_abs()).unwrap_or(usize::MAX);
+    if by >= 0 {
+        voice.splice(0..0, std::iter::repeat_n(0.0, n));
+    } else {
+        voice.drain(..n.min(voice.len()));
+    }
+    voice
+}
+
+/// Cada pessoa grava num volume: a voz dos outros toca no mesmo volume percebido das músicas.
+fn same_volume(voice: &mut [f32], rate: u32) {
+    let stereo: Vec<f32> = voice.iter().flat_map(|v| [*v, *v]).collect();
+    let db = loudness::gain_db(loudness::measure(&stereo, rate));
+    let gain = 10f64.powf(db / 20.0) as f32;
+    voice.iter_mut().for_each(|v| *v *= gain);
+}
+
+fn analysis(song: &Song, scorer: &Scorer, curve: Vec<(f32, f32)>) -> Analysis {
+    let hits = scorer.hits().flat_map(|(note, parts)| {
+        let part = move |p: &(f64, f64)| [note as f32, p.0 as f32, p.1 as f32];
+        parts.iter().map(part)
+    });
+    Analysis {
+        lines: line_scores(song, scorer),
+        hits: hits.collect(),
+        curve,
+    }
+}
+
+/// A curva medida ao vivo, como está; os trechos acertados saem dela, com a mesma conta de quando foi cantada.
+fn replay(song: &Song, mut scorer: Scorer, points: &[(f64, Option<f64>)]) -> Analysis {
+    let mut curve = Vec::with_capacity(points.len());
+    for (t, pitch) in points {
+        scorer.frame(*t, pitch.map(pitch::hz));
+        curve.push((*t as f32, pitch.map_or(f32::NAN, |p| p as f32)));
+    }
+    analysis(song, &scorer, curve)
 }
 
 /// Nunca grava por cima de uma exportação anterior.
@@ -524,5 +660,65 @@ fn run(mut player: Player, output: &Playing, inbox: &Receiver<Order>, heard: &Mu
             ended: player.ended(),
             lost,
         };
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A curva que chega de outra pessoa (arredondada) dá os mesmos trechos acertados de quando foi cantada, também
+    /// numa cópia da música que começa noutro ponto.
+    #[test]
+    fn a_shared_curve_shows_the_same_hits() {
+        let text = |gap: u32| format!("#BPM:15\n#GAP:{gap}\n: 0 1 0 a\n* 1 1 4 b\n: 2 1 7 c\n");
+        let sung = Song::parse(text(500).as_bytes()).unwrap();
+        let mut live = Scorer::new(&sung, true);
+        let mut points = Vec::new();
+        for i in 0..240 {
+            let t = f64::from(i) / 60.0;
+            // Na segunda nota erra a primeira metade; no meio da terceira, para de cantar.
+            let p = match t {
+                t if t < 1.5 => Some(-12.2),
+                t if t < 2.0 => Some(2.9),
+                t if t < 2.5 => Some(4.3),
+                t if t < 3.0 => Some(7.0),
+                _ => None,
+            };
+            points.push((t, live.frame(t, p.map(pitch::hz)).pitch));
+        }
+        let sent = SungCurve {
+            start_s: 0.5,
+            any_octave: true,
+            points,
+        };
+        let got = SungCurve::from_bytes(&sent.to_bytes()).unwrap();
+        let here = Song::parse(text(1750).as_bytes()).unwrap();
+        let late = here.notes[0].start - got.start_s;
+        let points: Vec<_> = got.points.iter().map(|p| (p.0 + late, p.1)).collect();
+        let a = replay(&here, Scorer::new(&here, true), &points);
+        let want: Vec<[f32; 3]> = analysis(&sung, &live, Vec::new()).hits;
+        assert_eq!(a.hits.len(), want.len());
+        assert!(want.len() >= 3, "{want:?}");
+        for (h, w) in a.hits.iter().zip(&want) {
+            assert_eq!(h[0], w[0]);
+            assert!((h[1] - 1.25 - w[1]).abs() < 0.001 && (h[2] - 1.25 - w[2]).abs() < 0.001);
+        }
+        assert_eq!(a.curve.len(), 240);
+        assert!((a.curve[0].0 - 1.25).abs() < 1e-6 && a.curve[239].1.is_nan());
+    }
+
+    #[test]
+    fn the_voice_moves_with_the_song() {
+        assert_eq!(moved(vec![1.0, 2.0, 3.0], 2), [0.0, 0.0, 1.0, 2.0, 3.0]);
+        assert_eq!(moved(vec![1.0, 2.0, 3.0], -2), [3.0]);
+        assert_eq!(moved(vec![1.0], -9), [0.0; 0]);
+        let mut quiet: Vec<f32> = (0..96_000)
+            .map(|i| 0.02 * (i as f32 * 0.13).sin())
+            .collect();
+        same_volume(&mut quiet, 48_000);
+        let top = quiet.iter().fold(0.0f32, |m, v| m.max(*v));
+        // Sobe no máximo 10 dB.
+        assert!((top - 0.0632).abs() < 0.001, "{top}");
     }
 }

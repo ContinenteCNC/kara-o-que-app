@@ -15,11 +15,14 @@ import 'screens/recordings.dart';
 import 'screens/result.dart';
 import 'screens/scores.dart';
 import 'screens/settings.dart';
+import 'screens/share.dart';
 import 'screens/sing.dart';
 import 'screens/singers.dart';
 import 'src/rust/api/library.dart';
 import 'src/rust/api/online.dart' show UploadStatus, uploadStatus;
 import 'src/rust/api/prepare.dart';
+import 'src/rust/api/recordings.dart' show Playback;
+import 'src/rust/api/share.dart' show ShareStatus, shareStatus;
 import 'src/rust/api/app.dart';
 import 'src/rust/api/settings.dart';
 import 'src/rust/api/stage.dart';
@@ -83,6 +86,7 @@ class OpenSong {
   /// A sessão guardada e o pé em que ela está no ranking online.
   int? session;
   UploadStatus upload = UploadStatus.notEligible;
+  ShareStatus share = ShareStatus.no;
 }
 
 class Home extends StatefulWidget {
@@ -100,8 +104,10 @@ class _HomeState extends State<Home> {
   SongCard? _waiting;
   OpenSong? _open;
 
-  /// Gravação aberta (o `.json` dela).
-  String? _playing;
+  /// Gravação aberta: a deste PC (o `.json` dela) ou a sessão de outra pessoa.
+  Future<Playback> Function()? _playing;
+  bool _playingShared = false;
+  bool _hearing = false;
   final _focus = FocusScopeNode();
   late final AppLifecycleListener _lifecycle;
   late final Timer _watch;
@@ -113,6 +119,8 @@ class _HomeState extends State<Home> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
+      // De volta do navegador: os links da troca de email podem ter sido clicados.
+      onResume: () => unawaited(Online.instance.refreshEmails()),
       onExitRequested: () async {
         if (prepStatus()?.running ?? false) {
           final close = await confirm(
@@ -360,6 +368,9 @@ class _HomeState extends State<Home> {
       open
         ..session = saved.session
         ..upload = saved.upload;
+      if (saved.session case final id?) {
+        open.share = await shareStatus(session: id);
+      }
       if (saved.removed > 0 && mounted) {
         _tell(tr.removedOld('${saved.removed}'));
       }
@@ -394,6 +405,38 @@ class _HomeState extends State<Home> {
       final (title, detail) = problemText(e);
       if (mounted) _tell('$title. $detail');
     }
+  }
+
+  /// "Deixar outros ouvirem" no resultado.
+  Future<void> _shareSession(OpenSong open) async {
+    final id = open.session;
+    if (id == null || !await changeShare(context, id, open.share)) return;
+    try {
+      final (share, upload) = await (
+        shareStatus(session: id),
+        uploadStatus(session: id),
+      ).wait;
+      if (mounted) {
+        setState(() {
+          open
+            ..share = share
+            ..upload = upload;
+        });
+      }
+    } catch (_) {}
+  }
+
+  /// Ouve a sessão de alguém do placar mundial.
+  Future<void> _hear(int score) async {
+    if (_hearing) return;
+    _hearing = true;
+    final open = await hearShared(context, score, english: _english);
+    _hearing = false;
+    if (open == null || !mounted || _open != null) return;
+    setState(() {
+      _playing = open;
+      _playingShared = true;
+    });
   }
 
   Future<void> _pick(SongCard card) async {
@@ -489,7 +532,8 @@ class _HomeState extends State<Home> {
         ..outcome = null
         ..saved = false
         ..session = null
-        ..upload = UploadStatus.notEligible;
+        ..upload = UploadStatus.notEligible
+        ..share = ShareStatus.no;
     });
   }
 
@@ -526,6 +570,7 @@ class _HomeState extends State<Home> {
           outcome: outcome,
           onSave: (ranked) => _save(open, ranked: ranked),
           onSendOnline: () => _sendOnline(open),
+          onShare: () => _shareSession(open),
           onDiscard: () async {
             open.saved = true;
             await open.stage!.discard();
@@ -545,13 +590,17 @@ class _HomeState extends State<Home> {
         onBack: () => _go(Section.library),
       );
     }
-    if (_playing case final json?) {
+    if (_playing case final open?) {
       return PlaybackScreen(
-        json: json,
+        open: open,
+        shared: _playingShared,
         onBack: () => setState(() => _playing = null),
       );
     }
-    void play(String json) => setState(() => _playing = json);
+    void play(String json) => setState(() {
+      _playing = () => Playback.open(json: json);
+      _playingShared = false;
+    });
     void home() => _go(Section.sing);
     return switch (_section) {
       Section.sing => SingersScreen(
@@ -577,7 +626,7 @@ class _HomeState extends State<Home> {
         onOpen: play,
         onBack: home,
       ),
-      Section.scores => ScoresScreen(onOpen: play, onBack: home),
+      Section.scores => ScoresScreen(onOpen: play, onHear: _hear, onBack: home),
       Section.settings => SettingsScreen(
         onBack: home,
         devicesChanged: _devicesSeen,

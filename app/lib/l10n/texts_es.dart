@@ -2571,4 +2571,108 @@ class TextsEs extends Texts {
   @override
   String get usdbSavedNoReveal =>
       'La contraseña guardada no se muestra. Bórrala y escribe otra para cambiarla.';
+
+  @override
+  String get keyShare => 'deixar outros ouvirem';
+
+  @override
+  String get keyUnshare => 'parar de deixar ouvir';
+
+  @override
+  String get keyHear => 'ouvir a sessão';
+
+  @override
+  String get shareThis => 'Deixar outros ouvirem';
+
+  @override
+  String get shareShared =>
+      'Outros podem ouvir esta sessão pelo placar mundial';
+
+  @override
+  String get shareAsk => 'Deixar outros ouvirem esta sessão?';
+
+  @override
+  String get shareDetail =>
+      'Sua voz gravada e a curva do que você cantou vão para o placar mundial, junto da nota. Quem tiver uma conta poderá ouvir. A música não é enviada. Você pode parar de deixar quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.';
+
+  @override
+  String get shareYes => 'Deixar ouvir';
+
+  @override
+  String get shareWorking => 'Enviando a sua voz…';
+
+  @override
+  String get unshareAsk => 'Parar de deixar ouvir esta sessão?';
+
+  @override
+  String get unshareDetail =>
+      'A voz e a curva saem do servidor. A nota continua no placar mundial.';
+
+  @override
+  String get unshareYes => 'Parar de deixar';
+
+  @override
+  String get unshareWorking => 'Tirando do servidor…';
+
+  @override
+  String get unshareDone => 'Ninguém mais pode ouvir esta sessão';
+
+  @override
+  String get shareNo =>
+      'Só sessões gravadas e que valem para o placar mundial podem ser ouvidas por outros';
+
+  @override
+  String get shareNoCurve =>
+      'Esta sessão é de antes da versão 0.20 e não tem a curva guardada: não dá para deixar ouvir';
+
+  @override
+  String get shareNotBest =>
+      'Só a sua melhor nota em cada música, a que aparece no placar mundial, pode ser ouvida';
+
+  @override
+  String get shareFull =>
+      'Acabou o espaço para sessões no servidor. Tente outro dia.';
+
+  @override
+  String get hearThis => 'Ouvir esta sessão';
+
+  @override
+  String get hearNoLogin =>
+      'Entre numa conta para usar isto (Configurações > Usuários)';
+
+  @override
+  String get hearGone => 'Quem cantou não deixa mais ouvir esta sessão';
+
+  @override
+  String get hearNone => 'Ninguém deixou ouvir uma sessão desta música ainda';
+
+  @override
+  String get hearWho => 'Ouvir quem?';
+
+  @override
+  String get hearLoading => 'Baixando a sessão…';
+
+  @override
+  String get hearMissing => 'Você não tem esta música';
+
+  @override
+  String get hearMissingDownload =>
+      'O programa pode baixá-la do USDB e do YouTube e prepará-la. Quando ficar pronta, abra a sessão de novo. Ou ouça agora só a voz, com a curva.';
+
+  @override
+  String get hearMissingSearch =>
+      'Procure-a no USDB. Pode haver mais de uma versão, e a curva só encaixa na mesma que a pessoa cantou. Ou ouça agora só a voz, com a curva.';
+
+  @override
+  String get hearDownload => 'Baixar a música';
+
+  @override
+  String get hearOnlyVoice => 'Ouvir só a voz';
+
+  @override
+  String get hearDownloading =>
+      'Música na fila para baixar. Quando ficar pronta, abra a sessão de novo no placar mundial.';
+
+  @override
+  String get hearVoiceOnly => 'Só a voz: a música não está neste computador';
 }

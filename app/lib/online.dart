@@ -2,10 +2,15 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
+    as bridge
+    show Int64List;
 import 'package:supabase/supabase.dart';
 
 import 'src/rust/api/online.dart' as local;
 import 'src/rust/api/online.dart' show UploadStatus;
+import 'src/rust/api.dart' show AppError;
+import 'src/rust/api/share.dart' as sharing;
 
 /// Projeto do ranking no Supabase. O endereço e a chave publicável são públicos por natureza (vão dentro
 /// do app); quem protege os dados são as regras do banco. Um build pode trocar com --dart-define.
@@ -45,6 +50,18 @@ enum OnlineProblem {
 
   /// A senha nova é igual à atual.
   samePassword,
+
+  /// Ouvir sessões: precisa entrar numa conta.
+  noLogin,
+
+  /// Só a melhor nota da pessoa na música pode ser ouvida.
+  notBest,
+
+  /// Acabou o espaço das sessões no servidor.
+  full,
+
+  /// Quem cantou tirou a sessão.
+  gone,
   other,
 }
 
@@ -76,6 +93,8 @@ class OnlinePlace {
     this.tone,
     this.sungAt, [
     this.country,
+    this.score,
+    this.shared = false,
   ]);
 
   final String username;
@@ -85,6 +104,35 @@ class OnlinePlace {
 
   /// País da conta (bandeira); `null` = sem país, ou servidor ainda sem a coluna.
   final String? country;
+
+  /// Número da nota no servidor; `null` = servidor ainda sem as sessões compartilhadas.
+  final int? score;
+
+  /// Quem cantou deixou outros ouvirem.
+  final bool shared;
+
+  static OnlinePlace of(Map<String, dynamic> r) => OnlinePlace(
+    r['username'] as String,
+    (r['points'] as num).toInt(),
+    (r['tone'] as num).toInt(),
+    DateTime.parse(r['sung_at'] as String).toLocal(),
+    _country(r['country']),
+    (r['score_id'] as num?)?.toInt(),
+    r['shared'] == true,
+  );
+}
+
+/// A sessão de outra pessoa, já baixada e pronta para tocar.
+class Heard {
+  const Heard(this.session, this.songHash, [this.usdb]);
+
+  final sharing.SharedSession session;
+
+  /// Para achar a música na biblioteca.
+  final String songHash;
+
+  /// Número da música no USDB, se quem cantou a baixou de lá.
+  final int? usdb;
 }
 
 /// Uma música no placar online, na lista "Geral".
@@ -127,6 +175,9 @@ abstract interface class OnlineReader {
   Future<List<OnlineSong>> board();
   Future<List<OnlinePlace>> top(String songHash);
   Future<List<OnlineRank>> places(String songHash, List<String> names);
+  Future<Heard> hear(int score);
+  Future<void> share(int session);
+  Future<void> unshare(int session);
 }
 
 /// Nome de usuário: 3 a 20 letras sem acento, números, `_`, `.` ou `-` (a mesma regra do banco).
@@ -176,6 +227,7 @@ class Online {
 
   bool _flushing = false;
   Timer? _timer;
+  Timer? _emailTimer;
 
   bool get available => supabaseUrl.isNotEmpty && supabaseKey.isNotEmpty;
 
@@ -227,6 +279,7 @@ class Online {
     await _resume();
     _timer ??= Timer.periodic(const Duration(minutes: 5), (_) async {
       await _resume();
+      await refreshEmails();
       await flush();
     });
     unawaited(flush());
@@ -304,6 +357,34 @@ class Online {
     return a;
   }
 
+  /// Lê do servidor o email de cada conta: a troca só vale depois dos links, clicados fora do programa.
+  Future<void> refreshEmails() async {
+    var changed = false;
+    for (final login in [..._logins.values]) {
+      try {
+        final email = (await login.db.auth.getUser()).user?.email;
+        final a = login.account;
+        if (a == null || email == null || email == a.email) continue;
+        login.account = OnlineAccount(a.id, a.username, email, a.country);
+        changed = true;
+      } catch (_) {
+        // Sem rede: fica o email que se conhecia.
+      }
+    }
+    if (changed) _publish();
+  }
+
+  /// Depois de pedir a troca do email: confere a cada 10 s, por até 15 min, se os links já foram clicados.
+  void _waitEmail(String account) {
+    final before = _logins[account]?.account?.email;
+    var left = 90;
+    _emailTimer?.cancel();
+    _emailTimer = Timer.periodic(const Duration(seconds: 10), (t) async {
+      await refreshEmails();
+      if (--left <= 0 || _logins[account]?.account?.email != before) t.cancel();
+    });
+  }
+
   /// Quantas notas esperam envio em cada conta ligada a um usuário deste PC.
   Future<void> refreshPending() async {
     final counts = <String, int>{};
@@ -368,6 +449,8 @@ class Online {
   /// Confere a senha de [account] num cliente à parte, que já serve para a mudança (um login recente evita
   /// o pedido de "reautenticar" do Supabase). Devolve o cliente com login; quem chama fecha com [_drop].
   Future<SupabaseClient> _probe(String account, String password) async {
+    // O email pode ter mudado pelos links desde que se entrou.
+    await refreshEmails();
     final a = _logins[account]?.account;
     if (a == null) throw const OnlineError(OnlineProblem.other);
     final probe = _client();
@@ -412,6 +495,7 @@ class Online {
         } finally {
           await _drop(probe);
         }
+        _waitEmail(account);
       });
 
   /// Troca o nome de usuário (o placar passa a mostrar o novo, também nas notas antigas).
@@ -434,6 +518,7 @@ class Online {
       _guard(() async {
         final probe = await _probe(account, password);
         try {
+          await _deleteSessions(probe, account);
           await probe.rpc('delete_account');
         } finally {
           await probe.dispose();
@@ -562,19 +647,147 @@ class Online {
     return local.uploadStatus(session: session);
   }
 
+  // ---------------------------------------------------------------- ouvir as sessões
+
+  static StorageFileApi _files(SupabaseClient db) => db.storage.from('sessoes');
+
+  /// Voz e curva de uma nota, no servidor.
+  static List<String> _paths(String owner, int score) => [
+    '$owner/$score.mp3',
+    '$owner/$score.curva',
+  ];
+
+  /// O login da conta e o número da nota de uma sessão deste PC.
+  Future<(SupabaseClient, sharing.ShareTarget)> _target(int session) async {
+    final target = await sharing.shareTarget(session: session);
+    final login = _logins[target?.account];
+    if (target == null || login?.account == null) {
+      throw const OnlineError(OnlineProblem.noLogin);
+    }
+    return (login!.db, target);
+  }
+
+  /// Deixa outros ouvirem esta sessão: manda a voz comprimida e a curva, nunca a música. A nota vai antes, se
+  /// ainda não foi.
+  Future<void> share(int session) => _guard(() async {
+    if (reader case final r?) return r.share(session);
+    var status = await local.uploadStatus(session: session);
+    if (status == UploadStatus.ready || status == UploadStatus.pending) {
+      status = await send(session);
+    }
+    if (status == UploadStatus.pending) {
+      throw const OnlineError(OnlineProblem.offline);
+    }
+    if (status != UploadStatus.sent) {
+      throw const OnlineError(OnlineProblem.other);
+    }
+    final (db, target) = await _target(session);
+    await db.rpc('share_check', params: {'score': target.score});
+    final files = await sharing.shareFiles(session: session);
+    final store = _files(db);
+    final paths = _paths(target.account, target.score);
+    // Sobras de um envio interrompido.
+    await store.remove(paths);
+    await store.uploadBinary(
+      paths[0],
+      files.voice,
+      fileOptions: const FileOptions(contentType: 'audio/mpeg'),
+    );
+    await store.uploadBinary(
+      paths[1],
+      files.curve,
+      fileOptions: const FileOptions(contentType: 'application/octet-stream'),
+    );
+    final rows = await db.rpc(
+      'share_session',
+      params: {'score': target.score, 'usdb': files.usdb},
+    );
+    final replaced = [for (final id in rows as List) (id as num).toInt()];
+    await sharing.shareDone(
+      session: session,
+      replaced: bridge.Int64List.fromList(replaced),
+    );
+    if (replaced.isEmpty) return;
+    try {
+      await store.remove([
+        for (final id in replaced) ..._paths(target.account, id),
+      ]);
+    } catch (_) {
+      // Ninguém mais as ouve; só ocupam espaço.
+    }
+  });
+
+  /// Ninguém mais ouve esta sessão, e os arquivos dela saem do servidor.
+  Future<void> unshare(int session) => _guard(() async {
+    if (reader case final r?) return r.unshare(session);
+    final (db, target) = await _target(session);
+    await db.rpc('unshare_session', params: {'score': target.score});
+    await _files(db).remove(_paths(target.account, target.score));
+    await sharing.shareUndone(session: session);
+  });
+
+  /// Baixa a sessão de uma nota do placar (ou usa a cópia que já está aqui, se ainda é permitida).
+  Future<Heard> hear(int score) => _guard(() async {
+    if (reader case final r?) return r.hear(score);
+    final login = _logins.values.where((l) => l.account != null).firstOrNull;
+    if (login == null) throw const OnlineError(OnlineProblem.noLogin);
+    final rows = await login.db.rpc('shared_session', params: {'score': score});
+    final r = (rows as List).firstOrNull as Map<String, dynamic>?;
+    if (r == null) {
+      await sharing.forgetShared(score: score);
+      throw const OnlineError(OnlineProblem.gone);
+    }
+    if (!await sharing.hasShared(score: score)) {
+      final paths = _paths(r['owner'] as String, score);
+      final store = _files(login.db);
+      final (voice, curve) = await (
+        store.download(paths[0]),
+        store.download(paths[1]),
+      ).wait;
+      await sharing.keepShared(score: score, voice: voice, curve: curve);
+    }
+    final at = DateTime.parse(r['sung_at'] as String).toLocal();
+    return Heard(
+      sharing.SharedSession(
+        score: score,
+        username: r['username'] as String,
+        points: (r['points'] as num).toInt(),
+        sungAt: at.toIso8601String().substring(0, 19),
+        artist: (r['artist'] as String?) ?? '',
+        title: (r['title'] as String?) ?? '',
+        chart: r['chart'] as String,
+      ),
+      r['song_hash'] as String,
+      (r['usdb_id'] as num?)?.toInt(),
+    );
+  });
+
+  /// Antes de excluir a conta: as vozes dela saem do servidor (o banco não apaga arquivos).
+  Future<void> _deleteSessions(SupabaseClient db, String account) async {
+    final store = _files(db);
+    while (true) {
+      final List<FileObject> found;
+      try {
+        found = await store.list(path: account);
+      } on StorageException catch (e) {
+        // Servidor ainda sem as sessões: não há o que apagar.
+        if (e.message.toLowerCase().contains('bucket not found')) return;
+        rethrow;
+      }
+      if (found.isEmpty) return;
+      final gone = await store.remove([
+        for (final f in found) '$account/${f.name}',
+      ]);
+      if (gone.isEmpty) throw const OnlineError(OnlineProblem.other);
+    }
+  }
+
   /// O melhor de cada pessoa numa música, do servidor.
   Future<List<OnlinePlace>> top(String songHash) => _guard(() async {
     if (reader case final r?) return r.top(songHash);
     final rows = await _db.rpc('top', params: {'song_hash': songHash, 'n': 20});
     return [
-      for (final r in rows as List)
-        OnlinePlace(
-          r['username'] as String,
-          (r['points'] as num).toInt(),
-          (r['tone'] as num).toInt(),
-          DateTime.parse(r['sung_at'] as String).toLocal(),
-          _country(r['country']),
-        ),
+      for (final r in rows as List) OnlinePlace.of(r as Map<String, dynamic>),
     ];
   });
 
@@ -609,13 +822,7 @@ class Online {
           for (final r in rows as List)
             OnlineRank(
               (r['place'] as num).toInt(),
-              OnlinePlace(
-                r['username'] as String,
-                (r['points'] as num).toInt(),
-                (r['tone'] as num).toInt(),
-                DateTime.parse(r['sung_at'] as String).toLocal(),
-                _country(r['country']),
-              ),
+              OnlinePlace.of(r as Map<String, dynamic>),
             ),
         ];
       });
@@ -626,12 +833,19 @@ class Online {
       return await f();
     } on OnlineError {
       rethrow;
+    } on AppError {
+      rethrow;
+    } on StorageException catch (e) {
+      throw OnlineError(OnlineProblem.other, e.message);
     } on AuthException catch (e) {
       throw OnlineError(_authProblem(e), e.message);
     } on PostgrestException catch (e) {
       throw OnlineError(switch (e.hint) {
         'username_taken' => OnlineProblem.usernameTaken,
         'username_invalid' => OnlineProblem.usernameInvalid,
+        'login' => OnlineProblem.noLogin,
+        'not_best' => OnlineProblem.notBest,
+        'full' => OnlineProblem.full,
         _ => OnlineProblem.other,
       }, e.message);
     } catch (e) {

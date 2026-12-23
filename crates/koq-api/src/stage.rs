@@ -22,6 +22,7 @@ use koq_core::score::Scorer;
 use koq_core::summary::Summary;
 use koq_core::ultrastar::{Kind, Song, SongError};
 use koq_media::tone;
+use koq_store::curve::SungCurve;
 use koq_store::db::{CALC, PRACTICE_COVERAGE, Record, Session, SongRef, Upload};
 use koq_store::recordings::{self, Meta, Sung};
 use koq_store::songs::Files;
@@ -1317,6 +1318,22 @@ impl Thread {
             koq_media::flac::write_mono(p, &take.voice, rate)
                 .map_err(|e| std::io::Error::other(format!("{e:?}")))
         })?;
+        // A curva medida agora, para outros ouvirem a sessão sem analisar a voz de novo. Sem ela, a gravação vale.
+        let first = o
+            .timed()
+            .song
+            .notes
+            .iter()
+            .find(|n| n.kind.pitched())
+            .map_or(0.0, |n| n.start);
+        let curve = SungCurve {
+            start_s: first,
+            any_octave,
+            points: (lock(&o.view).live.points(f64::MIN, f64::MAX))
+                .map(|p| (p.t, p.pitch))
+                .collect(),
+        };
+        let _ = saved.save_curve(&curve);
         s.recording_flac = Some(saved.flac.to_string_lossy().into_owned());
         s.recording_json = Some(saved.json.to_string_lossy().into_owned());
         // Só depois de salvar a nova, que já conta no espaço usado.

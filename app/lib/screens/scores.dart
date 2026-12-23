@@ -7,20 +7,37 @@ import '../rows.dart';
 import '../src/rust/api/library.dart';
 import '../src/rust/api/online.dart' show UploadStatus;
 import '../src/rust/api/scores.dart';
+import '../src/rust/api/share.dart' show ShareStatus;
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'online_board.dart';
 import 'recordings.dart';
+import 'share.dart';
 
 class ScoresScreen extends StatefulWidget {
-  const ScoresScreen({super.key, required this.onOpen, required this.onBack});
+  const ScoresScreen({
+    super.key,
+    required this.onOpen,
+    required this.onHear,
+    required this.onBack,
+  });
 
   final void Function(String json) onOpen;
+
+  /// Ouvir a sessão de uma nota do placar mundial (o número dela no servidor).
+  final void Function(int score) onHear;
   final VoidCallback onBack;
 
   @override
   State<ScoresScreen> createState() => _ScoresScreenState();
+
+  /// Os testes começam sempre em Local.
+  @visibleForTesting
+  static void forgetView() {
+    _ScoresScreenState._view = _View.records;
+    _ScoresScreenState._focusHash = null;
+  }
 }
 
 /// As abas do Placar.
@@ -136,6 +153,15 @@ class _ScoresScreenState extends State<ScoresScreen> {
     await _load();
   }
 
+  /// Deixar outros ouvirem a sessão escolhida, ou parar de deixar.
+  Future<void> _share(SessionCard s) async {
+    if (_sending) return;
+    _sending = true;
+    final changed = await changeShare(context, s.id, s.share);
+    _sending = false;
+    if (changed) await _load();
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_error case final error?) {
@@ -168,6 +194,10 @@ class _ScoresScreenState extends State<ScoresScreen> {
           // Não dá para enviar: diz o porquê.
           tell(context, uploadText(s.upload));
         },
+        if (_history)
+          on(LogicalKeyboardKey.keyL): () {
+            if (_selected case final s?) _share(s);
+          },
         on(LogicalKeyboardKey.escape): widget.onBack,
       },
       child: StagePage(
@@ -183,11 +213,16 @@ class _ScoresScreenState extends State<ScoresScreen> {
           ('↑ ↓', tr.keyChoose),
           if (_view == _View.records && _songs.isNotEmpty)
             ('O', tr.keyOnlineSong),
-          if (_view == _View.online) ('← →', tr.keyFilter),
+          if (_view == _View.online) ...[
+            ('← →', tr.keyFilter),
+            ('O', tr.keyHear),
+          ],
           if (_history) ...[
             ('← →', tr.keySinger),
             ('Enter', tr.keyListenRecording),
             if (_canSend) ('O', tr.keySendOnline),
+            if (_selected?.share == ShareStatus.ready) ('L', tr.keyShare),
+            if (_selected?.share == ShareStatus.shared) ('L', tr.keyUnshare),
           ],
           ('Esc', tr.keyBack),
         ],
@@ -228,6 +263,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
                   key: ValueKey(_focusHash),
                   localHashes: _localHashes,
                   focusHash: _focusHash,
+                  onHear: widget.onHear,
                 ),
               },
             ),
@@ -360,6 +396,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
                 ),
               ),
               SizedBox(width: 26, child: _uploadIcon(s)),
+              SizedBox(width: 22, child: _shareIcon(s)),
               SizedBox(
                 width: 22,
                 child: s.recording == null
@@ -408,6 +445,31 @@ extension on _ScoresScreenState {
       child: GestureDetector(onTap: () => _send(s), child: shown),
     );
   }
+
+  /// Fones: verde = outros podem ouvir; cinza = a pessoa pode deixar. O clique troca.
+  Widget? _shareIcon(SessionCard s) {
+    final (text, color) = switch (s.share) {
+      ShareStatus.ready => (tr.shareThis, Palco.secondary),
+      ShareStatus.shared => (tr.shareShared, Palco.good),
+      _ => (null, null),
+    };
+    if (text == null) return null;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () => _share(s),
+        child: Tooltip(
+          message: text,
+          child: Icon(
+            Icons.headphones_outlined,
+            size: 20,
+            color: color,
+            semanticLabel: text,
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Frase do estado de uma sessão no ranking online.
@@ -431,6 +493,7 @@ class PlaceRow extends StatelessWidget {
     required this.value,
     this.highlight = false,
     this.country,
+    this.onHear,
   });
 
   final int place;
@@ -441,6 +504,9 @@ class PlaceRow extends StatelessWidget {
   final String detail;
   final int value;
   final bool highlight;
+
+  /// Ouvir a sessão, se quem cantou deixou.
+  final VoidCallback? onHear;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -485,6 +551,24 @@ class PlaceRow extends StatelessWidget {
             ],
           ),
         ),
+        if (onHear != null)
+          Tooltip(
+            message: tr.hearThis,
+            child: InkWell(
+              canRequestFocus: false,
+              borderRadius: BorderRadius.circular(6),
+              onTap: onHear,
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: Icon(
+                  Icons.headphones_rounded,
+                  size: 20,
+                  color: Palco.turquoise,
+                  semanticLabel: tr.hearThis,
+                ),
+              ),
+            ),
+          ),
         Text(
           points(value),
           style: inter(

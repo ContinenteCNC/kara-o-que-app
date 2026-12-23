@@ -13,13 +13,21 @@ import 'scores.dart' show PlaceRow;
 /// Aba Online do Placar: as músicas do placar online (lista "Geral") e o top de cada uma, com as contas
 /// deste PC em destaque.
 class OnlineBoard extends StatefulWidget {
-  const OnlineBoard({super.key, required this.localHashes, this.focusHash});
+  const OnlineBoard({
+    super.key,
+    required this.localHashes,
+    this.focusHash,
+    required this.onHear,
+  });
 
   /// Hashes das músicas da biblioteca, para o filtro "Só as que tenho".
   final Set<String> localHashes;
 
   /// Música a mostrar ao abrir (tecla O nos Recordes).
   final String? focusHash;
+
+  /// Ouvir a sessão de uma nota (o número dela no servidor).
+  final void Function(int score) onHear;
 
   @override
   State<OnlineBoard> createState() => _OnlineBoardState();
@@ -114,6 +122,47 @@ class _OnlineBoardState extends State<OnlineBoard> {
     _pickRow(_row);
   }
 
+  /// Tecla O: ouve a sessão liberada desta música; com várias, pergunta de quem.
+  Future<void> _hear() async {
+    if (_loadingTop) return;
+    final open = [
+      for (final p in [..._top, for (final r in _outside) r.entry])
+        if (p.shared && p.score != null) p,
+    ];
+    if (open.isEmpty) return tell(context, tr.hearNone);
+    if (open.length == 1) return widget.onHear(open.single.score!);
+    final score = await showDialog<int>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: Palco.surface,
+        title: Text(tr.hearWho, style: sora(22, FontWeight.w700)),
+        content: SizedBox(
+          width: 420,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                for (final (i, p) in open.indexed)
+                  StageButton(
+                    '${p.username} · ${points(p.points)}',
+                    icon: Icons.headphones_rounded,
+                    autofocus: i == 0,
+                    onPressed: () => Navigator.pop(context, p.score),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
+        ],
+      ),
+    );
+    if (score != null) widget.onHear(score);
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
@@ -143,6 +192,8 @@ class _OnlineBoardState extends State<OnlineBoard> {
             _filter(!_mine),
         const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
             _filter(!_mine),
+        const SingleActivator(LogicalKeyboardKey.keyO, includeRepeats: false):
+            _hear,
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,5 +303,6 @@ class _OnlineBoardState extends State<OnlineBoard> {
     value: p.points,
     highlight: _isLocal(p.username),
     country: p.country,
+    onHear: p.shared && p.score != null ? () => widget.onHear(p.score!) : null,
   );
 }

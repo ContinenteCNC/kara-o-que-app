@@ -40,6 +40,50 @@ pub fn chart(song: &Song) -> String {
     out
 }
 
+/// Uma música sem letra feita do texto de [`chart`], com a primeira nota em `start_s`: para mostrar a sessão de outra
+/// pessoa a quem não tem a música. Uma pausa de [`PAUSE_S`] ou mais vira quebra de frase. `None` = texto inválido.
+pub fn song_from_chart(chart: &str, start_s: f64, artist: &str, title: &str) -> Option<Song> {
+    let mut lines = chart.lines();
+    if lines.next()? != format!("koq-song {HASH_VERSION}") {
+        return None;
+    }
+    let bpm: f64 = lines.next()?.strip_prefix("bpm ")?.parse().ok()?;
+    if !(bpm > 0.0 && bpm.is_finite() && start_s.is_finite()) {
+        return None;
+    }
+    let one_line = |t: &str| t.replace(['\r', '\n'], " ");
+    let mut text = format!(
+        "#ARTIST:{}\n#TITLE:{}\n#BPM:{bpm}\n#GAP:{}\n",
+        one_line(artist),
+        one_line(title),
+        start_s * 1000.0
+    );
+    let pause = (PAUSE_S * bpm / 15.0).ceil() as i64;
+    let mut end: Option<i64> = None;
+    for line in lines {
+        let (kind, rest) = line.split_once(' ')?;
+        let numbers: Vec<i64> = rest
+            .split(' ')
+            .map(|n| n.parse().ok())
+            .collect::<Option<_>>()?;
+        let [beat, beats, pitch] = numbers[..] else {
+            return None;
+        };
+        if let Some(e) = end
+            && beat - e >= pause
+        {
+            text += &format!("- {e}\n");
+        }
+        let mark = if kind == "G" { '*' } else { ':' };
+        text += &format!("{mark} {beat} {beats} {pitch} ~\n");
+        end = Some(beat.checked_add(beats)?);
+    }
+    Song::parse(text.as_bytes()).ok()
+}
+
+/// Silêncio que separa duas frases em [`song_from_chart`] (s).
+const PAUSE_S: f64 = 0.8;
+
 /// SHA-256 de [`chart`], em hexadecimal (64 letras).
 pub fn song_hash(song: &Song) -> String {
     sha256::hex(chart(song).as_bytes())
@@ -199,6 +243,27 @@ mod tests {
             song_hash(&song(SONG)),
             sha256::hex(b"koq-song 1\nbpm 15\nN 0 1 0\nG 1 1 4\nN 2 1 7\n")
         );
+    }
+
+    #[test]
+    fn a_song_comes_back_from_its_chart() {
+        let a = song("#BPM:300,5\n#GAP:1500\n: 8 4 0 a\n* 12 4 -4 b\n: 60 1 7 c\n");
+        let start = a.notes[0].start;
+        let b = song_from_chart(&chart(&a), start, "Eu", "Uma\nduas").unwrap();
+        assert_eq!(song_hash(&a), song_hash(&b));
+        assert_eq!(b.lines.len(), 2);
+        assert_eq!(b.tag("TITLE"), Some("Uma duas"));
+        for (x, y) in a.notes.iter().zip(&b.notes) {
+            assert!((x.start - y.start).abs() < 1e-9 && (x.end - y.end).abs() < 1e-9);
+        }
+        for bad in [
+            "",
+            "koq-song 2\nbpm 1\n",
+            "koq-song 1\nbpm 0\n",
+            "koq-song 1\nbpm 9\nN 0 x 1\n",
+        ] {
+            assert!(song_from_chart(bad, 0.0, "", "").is_none(), "{bad}");
+        }
     }
 
     /// Canta as notas certas, meio semitom acima na última, de `from` a `to` segundos.

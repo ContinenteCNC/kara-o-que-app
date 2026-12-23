@@ -19,6 +19,11 @@ pub fn semitones(hz: f64) -> f64 {
     69.0 + 12.0 * (hz / 440.0).log2() - 60.0
 }
 
+/// Frequência de uma altura: o contrário de [`semitones`].
+pub fn hz(semitones: f64) -> f64 {
+    440.0 * ((semitones - 9.0) / 12.0).exp2()
+}
+
 pub fn rms(x: &[f64]) -> f64 {
     (x.iter().map(|v| v * v).sum::<f64>() / x.len().max(1) as f64).sqrt()
 }

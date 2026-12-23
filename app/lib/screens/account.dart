@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../country.dart';
@@ -25,6 +27,22 @@ class _Account extends StatefulWidget {
 
 class _AccountState extends State<_Account> {
   OnlineAccount? get _a => accountOf(widget.user);
+
+  @override
+  void initState() {
+    super.initState();
+    // O email novo aparece aqui assim que os links são confirmados.
+    Online.instance.accounts.addListener(_changed);
+    unawaited(Online.instance.refreshEmails());
+  }
+
+  @override
+  void dispose() {
+    Online.instance.accounts.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() => setState(() {});
 
   Future<void> _country(OnlineAccount a) async {
     final picked = await pickCountry(context, a.country);

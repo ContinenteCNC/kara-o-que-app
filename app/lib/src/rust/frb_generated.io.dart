@@ -12,6 +12,7 @@ import 'api/prepare.dart';
 import 'api/recordings.dart';
 import 'api/scores.dart';
 import 'api/settings.dart';
+import 'api/share.dart';
 import 'api/stage.dart';
 import 'api/usdb.dart';
 import 'api/usdb_queue.dart';
@@ -137,6 +138,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ScaleRequest dco_decode_box_autoadd_scale_request(dynamic raw);
 
   @protected
+  ShareTarget dco_decode_box_autoadd_share_target(dynamic raw);
+
+  @protected
+  SharedSession dco_decode_box_autoadd_shared_session(dynamic raw);
+
+  @protected
   int dco_decode_box_autoadd_u_32(dynamic raw);
 
   @protected
@@ -215,6 +222,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Int32List dco_decode_list_prim_i_32_strict(dynamic raw);
 
   @protected
+  Int64List dco_decode_list_prim_i_64_strict(dynamic raw);
+
+  @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
@@ -282,6 +295,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Problem? dco_decode_opt_box_autoadd_problem(dynamic raw);
+
+  @protected
+  ShareTarget? dco_decode_opt_box_autoadd_share_target(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
@@ -363,6 +379,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SettingsView dco_decode_settings_view(dynamic raw);
+
+  @protected
+  ShareFiles dco_decode_share_files(dynamic raw);
+
+  @protected
+  ShareStatus dco_decode_share_status(dynamic raw);
+
+  @protected
+  ShareTarget dco_decode_share_target(dynamic raw);
+
+  @protected
+  SharedSession dco_decode_shared_session(dynamic raw);
 
   @protected
   Singer dco_decode_singer(dynamic raw);
@@ -543,6 +571,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  ShareTarget sse_decode_box_autoadd_share_target(SseDeserializer deserializer);
+
+  @protected
+  SharedSession sse_decode_box_autoadd_shared_session(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
@@ -623,6 +659,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Int32List sse_decode_list_prim_i_32_strict(SseDeserializer deserializer);
 
   @protected
+  Int64List sse_decode_list_prim_i_64_strict(SseDeserializer deserializer);
+
+  @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
@@ -700,6 +742,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Problem? sse_decode_opt_box_autoadd_problem(SseDeserializer deserializer);
+
+  @protected
+  ShareTarget? sse_decode_opt_box_autoadd_share_target(
+    SseDeserializer deserializer,
+  );
 
   @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
@@ -783,6 +830,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SettingsView sse_decode_settings_view(SseDeserializer deserializer);
+
+  @protected
+  ShareFiles sse_decode_share_files(SseDeserializer deserializer);
+
+  @protected
+  ShareStatus sse_decode_share_status(SseDeserializer deserializer);
+
+  @protected
+  ShareTarget sse_decode_share_target(SseDeserializer deserializer);
+
+  @protected
+  SharedSession sse_decode_shared_session(SseDeserializer deserializer);
 
   @protected
   Singer sse_decode_singer(SseDeserializer deserializer);
@@ -989,6 +1048,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_share_target(
+    ShareTarget self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_shared_session(
+    SharedSession self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
 
   @protected
@@ -1086,6 +1157,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     Int32List self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_list_prim_i_64_strict(
+    Int64List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_strict(
@@ -1193,6 +1273,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_share_target(
+    ShareTarget? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
@@ -1281,6 +1367,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_settings_view(SettingsView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_share_files(ShareFiles self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_share_status(ShareStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_share_target(ShareTarget self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_shared_session(SharedSession self, SseSerializer serializer);
 
   @protected
   void sse_encode_singer(Singer self, SseSerializer serializer);

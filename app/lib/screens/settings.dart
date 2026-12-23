@@ -98,6 +98,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _load();
     _openMic();
     Online.instance.accounts.addListener(_onlineChanged);
+    unawaited(Online.instance.refreshEmails());
     Online.instance.pending.addListener(_onlineChanged);
   }
 

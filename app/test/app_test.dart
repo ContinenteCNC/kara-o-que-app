@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
 import 'package:kara_o_que/online.dart';
 import 'package:kara_o_que/rows.dart';
+import 'package:kara_o_que/screens/scores.dart';
 import 'package:kara_o_que/screens/settings.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/src/rust/api.dart';
@@ -18,6 +19,7 @@ import 'package:kara_o_que/src/rust/api/prepare.dart';
 import 'package:kara_o_que/src/rust/api/recordings.dart';
 import 'package:kara_o_que/src/rust/api/scores.dart';
 import 'package:kara_o_que/src/rust/api/settings.dart';
+import 'package:kara_o_que/src/rust/api/share.dart';
 import 'package:kara_o_que/src/rust/api/stage.dart';
 import 'package:kara_o_que/src/rust/api/usdb.dart';
 import 'package:kara_o_que/src/rust/api/usdb_queue.dart';
@@ -39,6 +41,10 @@ class _Rust extends Fake implements RustLibApi {
   /// O que foi pedido, na ordem.
   final asked = <String>[];
   final playback = _Playback();
+
+  /// Sessões que outros podem ouvir, e a música da sessão aberta, se há.
+  ShareStatus share = ShareStatus.ready;
+  String? songOfHash = 'a';
   BigInt revision = BigInt.zero;
   List<String> microphones = ['Microfone USB'];
   VoiceSettings voice = const VoiceSettings(
@@ -421,6 +427,23 @@ class _Rust extends Fake implements RustLibApi {
   }
 
   @override
+  Future<Playback> crateApiRecordingsPlaybackOpenShared({
+    required SharedSession shared,
+    String? txt,
+  }) async {
+    asked.add('ouve ${shared.username} $txt');
+    return playback..voiceOnly = txt == null;
+  }
+
+  @override
+  Future<String?> crateApiShareSongWithHash({required String hash}) async =>
+      songOfHash;
+
+  @override
+  Future<ShareStatus> crateApiShareShareStatus({required int session}) async =>
+      share;
+
+  @override
   double? crateApiRecordingsBusyProgress() => .4;
 
   @override
@@ -428,7 +451,13 @@ class _Rust extends Fake implements RustLibApi {
 
   @override
   Future<List<SessionCard>> crateApiScoresListSessions() async => [
-    _session('Ana', 8940, recording: '1.json', upload: UploadStatus.ready),
+    _session(
+      'Ana',
+      8940,
+      recording: '1.json',
+      upload: UploadStatus.ready,
+      share: share,
+    ),
     _session(null, 2100, id: 2, completed: false),
   ];
 
@@ -565,8 +594,10 @@ SessionCard _session(
   String? recording,
   bool completed = true,
   UploadStatus upload = UploadStatus.notEligible,
+  ShareStatus share = ShareStatus.no,
 }) => SessionCard(
   id: id,
+  share: share,
   upload: upload,
   singer: singer,
   artist: 'Banda Aurora',
@@ -617,6 +648,7 @@ class _Mic extends Fake implements MicTest {
 class _Playback extends Fake implements Playback {
   final done = <String>[];
   final _stage = _Stage();
+  bool voiceOnly = false;
 
   @override
   Future<PlaybackView> view() async => PlaybackView(
@@ -638,6 +670,7 @@ class _Playback extends Fake implements Playback {
     songGain: 0,
     voiceVolume: 1,
     musicChanged: false,
+    voiceOnly: voiceOnly,
   );
 
   @override
@@ -657,7 +690,8 @@ class _Playback extends Fake implements Playback {
   void setVoice({required VoiceSettings settings, required int songGain}) =>
       done.add('${settings.enabled} ${settings.gain} $songGain');
   @override
-  Future<void> saveSongGain({required int songGain}) async {}
+  Future<void> saveSongGain({required int songGain}) async =>
+      done.add('guarda o ganho');
   @override
   void setVolumes({
     required double voice,
@@ -906,6 +940,7 @@ class _Stage extends Fake implements Stage {
 
 void main() {
   late _Rust rust;
+  late _Board board;
 
   // Sem as fontes de verdade, cada letra vira um quadrado largo e nada cabe.
   setUpAll(() async {
@@ -920,9 +955,10 @@ void main() {
   setUp(() {
     setLanguage('pt');
     SettingsScreen.forgetCategory();
+    ScoresScreen.forgetView();
     rust = _Rust();
     RustLib.initMock(api: rust);
-    Online.instance.reader = _Board();
+    Online.instance.reader = board = _Board();
   });
   tearDown(RustLib.dispose);
 
@@ -2297,6 +2333,175 @@ void main() {
     rust.stage.voice = null;
     await key(tester, LogicalKeyboardKey.escape);
   });
+
+  testWidgets('ouvir a sessão de outra pessoa pelo placar mundial', (
+    tester,
+  ) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(find.byTooltip('Ouvir esta sessão'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(board.asked, ['ouve 41']);
+    expect(rust.asked, ['ouve ze_voz a']);
+    // Não se exporta a voz dos outros, e os ajustes daqui não mudam os da pessoa que ouve.
+    await key(tester, LogicalKeyboardKey.keyE);
+    expect(find.text('Exportar'), findsNothing);
+    expect(find.text('exportar'), findsNothing);
+    await key(tester, LogicalKeyboardKey.numpadAdd);
+    await key(tester, LogicalKeyboardKey.pageUp);
+    expect(rust.playback.done, contains('true 4 0'));
+    expect(rust.playback.done, isNot(contains('guarda o ganho')));
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(rust.voice.gain, 3);
+    // Volta na mesma música do placar. O clique nos fones faz o mesmo.
+    expect(find.text('ze_voz'), findsOneWidget);
+    await tester.tap(find.byTooltip('Ouvir esta sessão'));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(board.asked.length, 2);
+    await key(tester, LogicalKeyboardKey.escape);
+    // Quem cantou tirou a sessão.
+    board.failure = OnlineProblem.gone;
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(
+      find.text('Quem cantou não deixa mais ouvir esta sessão'),
+      findsOneWidget,
+    );
+    // Música sem sessão liberada.
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(
+      find.text('Ninguém deixou ouvir uma sessão desta música ainda'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('ouvir uma sessão sem ter a música', (tester) async {
+    rust
+      ..songOfHash = null
+      ..usdbSaved = 'fulano';
+    board
+      ..two = true
+      ..usdb = 777;
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await key(tester, LogicalKeyboardKey.keyO);
+    // Duas pessoas: pergunta de quem.
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(find.text('Ouvir quem?'), findsOneWidget);
+    await tester.tap(find.textContaining('lia ·'));
+    await tester.pumpAndSettle();
+    expect(board.asked, ['ouve 42']);
+    expect(find.text('Você não tem esta música'), findsOneWidget);
+    // Baixar: com o número e o login guardado, a música entra na fila sozinha.
+    await tester.tap(find.text('Baixar a música'));
+    await tester.pumpAndSettle();
+    expect(rust.asked, ['usdb entrar guardada', 'usdb fila 777']);
+    // Só a voz.
+    await tester.tap(find.byTooltip('Ouvir esta sessão').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ouvir só a voz'));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(rust.asked.last, 'ouve ze_voz null');
+    expect(
+      find.text('Só a voz: a música não está neste computador'),
+      findsOneWidget,
+    );
+    await key(tester, LogicalKeyboardKey.escape);
+    // Sem o número: a busca do USDB abre com a música escrita.
+    board.usdb = null;
+    await tester.tap(find.byTooltip('Ouvir esta sessão').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Buscar no USDB'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Luz de Neon'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Banda Aurora'), findsOneWidget);
+  });
+
+  testWidgets('deixar outros ouvirem, e parar de deixar', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await key(tester, LogicalKeyboardKey.tab);
+    await key(tester, LogicalKeyboardKey.tab);
+    expect(find.byIcon(Icons.headphones_outlined), findsOneWidget);
+    // O Enter cai no "Cancelar": a voz só vai se a pessoa escolher.
+    await key(tester, LogicalKeyboardKey.keyL);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(board.asked, isEmpty);
+    await key(tester, LogicalKeyboardKey.keyL);
+    rust.share = ShareStatus.shared;
+    await tester.tap(find.text('Deixar ouvir'));
+    await tester.pumpAndSettle();
+    expect(board.asked, ['deixa 1']);
+    await key(tester, LogicalKeyboardKey.keyL);
+    rust.share = ShareStatus.ready;
+    await tester.tap(find.text('Parar de deixar'));
+    await tester.pumpAndSettle();
+    expect(board.asked, ['deixa 1', 'tira 1']);
+    // A recusa do servidor é explicada.
+    board.failure = OnlineProblem.notBest;
+    await key(tester, LogicalKeyboardKey.keyL);
+    await tester.tap(find.text('Deixar ouvir'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Só a sua melhor nota'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.tab);
+  });
+
+  testWidgets('deixar outros ouvirem pelo resultado', (tester) async {
+    rust.stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await key(tester, LogicalKeyboardKey.keyL);
+    expect(find.text('Deixar outros ouvirem esta sessão?'), findsNothing);
+    await key(tester, LogicalKeyboardKey.keyS);
+    await key(tester, LogicalKeyboardKey.keyL);
+    expect(find.text('Deixar outros ouvirem esta sessão?'), findsOneWidget);
+    rust.share = ShareStatus.shared;
+    await tester.tap(find.text('Deixar ouvir'));
+    await tester.pumpAndSettle();
+    expect(board.asked, ['deixa 7']);
+    expect(find.text('Deixar outros ouvirem'), findsNothing);
+    await key(tester, LogicalKeyboardKey.escape);
+  });
+
+  testWidgets('o email novo aparece sem reiniciar', (tester) async {
+    rust.all = [
+      const Singer(
+        id: 5,
+        name: 'bia',
+        sessions: 1,
+        online: 'bia',
+        account: 'u-1',
+        guest: false,
+      ),
+    ];
+    final accounts = Online.instance.accounts;
+    accounts.value = const [OnlineAccount('u-1', 'bia', 'velho@x.y')];
+    addTearDown(() => accounts.value = const []);
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    await tester.tap(find.text('Usuários'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Editar conta'));
+    await tester.pumpAndSettle();
+    expect(find.text('velho@x.y'), findsOneWidget);
+    accounts.value = const [OnlineAccount('u-1', 'bia', 'novo@x.y')];
+    await tester.pumpAndSettle();
+    expect(find.text('novo@x.y'), findsOneWidget);
+    expect(find.textContaining('novo@x.y ·'), findsOneWidget);
+    expect(find.textContaining('velho@x.y'), findsNothing);
+  });
 }
 
 /// O placar mundial sem servidor.
@@ -2309,8 +2514,54 @@ class _Board implements OnlineReader {
 
   @override
   Future<List<OnlinePlace>> top(String songHash) async => [
-    OnlinePlace('ze_voz', 9120, 0, DateTime(2026, 12, 20, 20, 30), 'BR'),
+    OnlinePlace(
+      'ze_voz',
+      9120,
+      0,
+      DateTime(2026, 12, 20, 20, 30),
+      'BR',
+      41,
+      songHash == 'h-a',
+    ),
+    if (two)
+      OnlinePlace('lia', 8000, 0, DateTime(2026, 12, 20), null, 42, true),
   ];
+
+  /// Duas pessoas deixaram ouvir a mesma música.
+  bool two = false;
+
+  /// Número da música no USDB que veio com a sessão.
+  int? usdb;
+  OnlineProblem? failure;
+  final asked = <String>[];
+
+  @override
+  Future<Heard> hear(int score) async {
+    if (failure case final f?) throw OnlineError(f);
+    asked.add('ouve $score');
+    return Heard(
+      SharedSession(
+        score: score,
+        username: 'ze_voz',
+        points: 9120,
+        sungAt: '2026-12-20T20:30:00',
+        artist: 'Banda Aurora',
+        title: 'Luz de Neon',
+        chart: '',
+      ),
+      'h-a',
+      usdb,
+    );
+  }
+
+  @override
+  Future<void> share(int session) async {
+    if (failure case final f?) throw OnlineError(f);
+    asked.add('deixa $session');
+  }
+
+  @override
+  Future<void> unshare(int session) async => asked.add('tira $session');
 
   @override
   Future<List<OnlineRank>> places(String songHash, List<String> names) async =>

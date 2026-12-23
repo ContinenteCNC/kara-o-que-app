@@ -1,5 +1,22 @@
 # Histórico
 
+## 0.20.0 (2026-12-23)
+
+Ouvir a sessão de outra pessoa pelo placar mundial (pedido do dono). Textos novos só em pt e en por enquanto. Precisa do
+SQL `supabase/migrations/20261223200000_shared_sessions.sql`.
+
+- **Deixar outros ouvirem** (tecla `L`, no resultado e no Placar > Histórico): manda ao servidor a voz comprimida (cerca
+  de 2,3 MB em 4 minutos) e a curva do que foi cantado. Nunca a música nem o `.txt`. Sempre pergunta, sessão por sessão,
+  inclusive com o envio automático de notas ligado. A mesma tecla no Histórico para de deixar e apaga do servidor.
+- Só a melhor nota da pessoa em cada música, a que aparece no placar, pode ser ouvida. Só gravações feitas a partir desta
+  versão, que guarda a curva ao lado da gravação.
+- **Ouvir** (fones ao lado da nota, ou tecla `O`, em Placar > Mundial): baixa a voz e toca com a música deste computador.
+  A nota e a curva são as originais, sem recalcular. Precisa de uma conta. Sem a música, o programa oferece baixá-la do
+  USDB ou tocar só a voz. A voz de outra pessoa não pode ser exportada.
+- Excluir a conta apaga também as vozes enviadas.
+- O email novo da conta aparece em Configurações > Usuários e em Editar conta assim que os links são confirmados, sem
+  reiniciar o programa.
+
 ## 0.19.4 (2026-12-23)
 
 Abas do Placar reorganizadas e textos nos 10 idiomas (pedidos do dono).

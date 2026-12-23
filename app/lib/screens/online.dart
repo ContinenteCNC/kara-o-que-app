@@ -27,6 +27,10 @@ String onlineProblemText(Object e) {
     OnlineProblem.tooMany => tr.onlineTooMany,
     OnlineProblem.wrongCode => tr.forgotWrongCode,
     OnlineProblem.samePassword => tr.accountSamePassword,
+    OnlineProblem.noLogin => tr.hearNoLogin,
+    OnlineProblem.notBest => tr.shareNotBest,
+    OnlineProblem.full => tr.shareFull,
+    OnlineProblem.gone => tr.hearGone,
     OnlineProblem.other => tr.onlineOther,
   };
 }
