@@ -563,10 +563,9 @@ impl Session {
             let (counted, saved) = (at(a.points.len()).unwrap_or(0), self.meta.points());
             running_points(now, counted, saved)
         });
-        Frame {
-            points,
-            ..self.frame_at(t, before, after)
-        }
+        let mut frame = self.frame_at(t, before, after);
+        until_now(&self.song, t, &mut frame.hits, &mut frame.lines);
+        Frame { points, ..frame }
     }
 
     /// Como se ouve agora. O que foi pedido e está mudo entra em 100%.
@@ -681,6 +680,21 @@ impl Session {
 impl Drop for Session {
     fn drop(&mut self) {
         self.close();
+    }
+}
+
+/// Só o que já foi cantado: ao ouvir, os acertos aparecem também nas notas que ainda vêm.
+fn until_now(song: &Song, t: f64, hits: &mut Vec<f32>, lines: &mut [f32]) {
+    let now = t as f32;
+    let all = hits.as_chunks::<3>().0.iter();
+    *hits = all
+        .filter(|h| h[1] < now)
+        .flat_map(|h| [h[0], h[1], h[2].min(now)])
+        .collect();
+    for (line, precision) in song.lines.iter().zip(lines) {
+        if song.notes[line.end - 1].end > t {
+            *precision = f32::NAN;
+        }
     }
 }
 
@@ -833,6 +847,23 @@ fn run(mut player: Player, output: &Playing, inbox: &Receiver<Order>, heard: &Mu
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_video_does_not_show_what_was_not_sung_yet() {
+        // Duas frases: a primeira acaba em 1 s, a segunda em 3 s.
+        let text = b"#BPM:15\n: 0 1 0 a\n- 1\n: 2 1 7 c\n";
+        let song = Song::parse(text).unwrap();
+        let hits = vec![0.0, 0.0, 0.9, 1.0, 2.1, 2.9];
+        let seen = |t| {
+            let (mut hits, mut lines) = (hits.clone(), [0.9, 0.8]);
+            until_now(&song, t, &mut hits, &mut lines);
+            (hits, lines.map(f32::is_nan))
+        };
+        assert_eq!(seen(0.5), (vec![0.0, 0.0, 0.5], [true, true]));
+        assert_eq!(seen(1.5), (vec![0.0, 0.0, 0.9], [false, true]));
+        assert_eq!(seen(2.5).0, [0.0, 0.0, 0.9, 1.0, 2.1, 2.5]);
+        assert_eq!(seen(4.0), (hits.clone(), [false, false]));
+    }
 
     #[test]
     fn the_points_in_a_video_end_at_the_saved_score() {

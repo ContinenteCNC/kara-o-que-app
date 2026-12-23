@@ -88,16 +88,21 @@ impl VideoWriter {
             // Sem dizer a matriz, o ffmpeg usa a da TV antiga e as cores mudam um pouco.
             .args([
                 "-vf",
-                "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,\
+                 setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
             ])
-            .args(["-colorspace", "bt709", "-color_primaries", "bt709"])
-            .args(["-color_trc", "bt709", "-color_range", "tv"])
             .args(["-c:v", encoder])
             .args(if options.is_empty() {
                 vec!["-b:v", &rate]
             } else {
                 options.to_vec()
             })
+            // Nem todo codificador (o do Windows, por exemplo) escreve no vídeo que cores são estas.
+            .args([
+                "-bsf:v",
+                "h264_metadata=colour_primaries=1:transfer_characteristics=1:\
+                 matrix_coefficients=1:video_full_range_flag=0",
+            ])
             // Um quadro inteiro a cada 2 s: dá para avançar no vídeo sem esperar.
             .args(["-g", &(2 * fps).to_string()])
             .args(["-c:a", "aac", "-b:a", "256k"])
@@ -218,6 +223,9 @@ mod tests {
             .stdout;
         assert_eq!(gray.len(), 120);
         assert!(gray[59] < 40 && gray[60] > 200, "{} {}", gray[59], gray[60]);
+        let about = Command::new(ffmpeg).arg("-i").arg(&out).output().unwrap();
+        let about = String::from_utf8_lossy(&about.stderr).into_owned();
+        assert!(about.contains("yuv420p(tv, bt709"), "{about}");
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
