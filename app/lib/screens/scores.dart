@@ -545,7 +545,7 @@ class PlaceRow extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(4),
                 child: Icon(
-                  Icons.headphones_rounded,
+                  Icons.play_arrow_rounded,
                   size: 20,
                   color: Palco.turquoise,
                   semanticLabel: tr.hearThis,

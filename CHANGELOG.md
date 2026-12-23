@@ -4,6 +4,7 @@
 
 - Quem já tem no placar mundial uma nota igual ou maior na música vê o botão de enviar em cinza, no resultado e no Histórico
   (pedido do dono). Ao clicar, ou com a tecla `O`, o programa mostra a nota que já está lá. Sem internet, o botão fica normal.
+- O ícone de ouvir uma sessão em Placar > Mundial agora é um triângulo de play, no lugar dos fones (pedido do dono).
 - O Histórico se atualiza depois de tirar uma sessão em Placar > Mundial.
 
 ## 0.20.1 (2026-12-23)

@@ -173,7 +173,7 @@ class _OnlineBoardState extends State<OnlineBoard> {
         if (p.shared && p.score != null) p,
     ];
     if (open.isEmpty) return tell(context, tr.hearNone);
-    final place = await _choose(open, tr.hearWho, Icons.headphones_rounded);
+    final place = await _choose(open, tr.hearWho, Icons.play_arrow_rounded);
     if (place != null) widget.onHear(place.score!);
   }
 
