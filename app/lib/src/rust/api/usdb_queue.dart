@@ -13,7 +13,7 @@ import 'usdb.dart';
 
 // These functions are ignored because they are not marked as `pub`: `auto`, `download_one`, `downloaded`, `generation`, `load`, `new_files`, `next`, `save`, `set_generation`, `spawn`, `stops_queue`, `sync`, `view`, `work`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Job`, `Queue`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `eq`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `eq`, `fmt`, `fmt`
 
 /// Põe uma música do USDB na fila. Escolher de novo uma que falhou no preparo tenta de novo.
 Future<void> usdbEnqueue({required UsdbSong song, required bool english}) =>
