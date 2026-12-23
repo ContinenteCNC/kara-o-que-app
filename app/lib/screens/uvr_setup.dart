@@ -18,6 +18,7 @@ bool needsUvr(Object? error) =>
     switch (error.problem) {
       Problem.uvrMissing ||
       Problem.uvrUnfinished ||
+      Problem.videoToolMissing ||
       Problem.toneToolMissing => true,
       _ => false,
     };

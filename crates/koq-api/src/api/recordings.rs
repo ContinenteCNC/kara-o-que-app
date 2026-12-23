@@ -5,10 +5,11 @@ use super::share::{SharedSession, song_with_hash};
 use super::stage::{Frame, OriginalVoice, SongView};
 use super::{AppError, Problem, usdb};
 use crate::data::data;
-use crate::playback::Session;
+use crate::playback::{self, Session};
 use crate::tracks;
 use koq_core::fx;
 use koq_core::ultrastar::Song;
+use koq_media::video::Shape;
 use koq_store::recordings as store;
 use std::path::{Path, PathBuf};
 
@@ -327,8 +328,54 @@ impl Playback {
         Ok(path.to_string_lossy().into_owned())
     }
 
+    /// Começa um vídeo da música inteira, com o som que se ouve agora: mistura o som ([`busy_progress`]) e espera as
+    /// imagens, na ordem, de `width` x `height`.
+    pub fn export_video(
+        &self,
+        width: u32,
+        height: u32,
+        fps: u32,
+        suffix: String,
+    ) -> Result<VideoExport, AppError> {
+        let shape = Shape { width, height, fps };
+        self.0.video(shape, &suffix).map(VideoExport)
+    }
+
+    /// O que o vídeo mostra em `t` (s), com a nota até ali.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn video_scene(&self, t: f64, before: f64, after: f64) -> Frame {
+        self.0.scene(t, before, after)
+    }
+
     pub fn close(&self) {
         self.0.close();
+    }
+}
+
+/// Um vídeo sendo montado.
+#[flutter_rust_bridge::frb(opaque)]
+pub struct VideoExport(playback::VideoExport);
+
+impl VideoExport {
+    /// Quantas imagens ele espera.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn frames(&self) -> u32 {
+        self.0.frames
+    }
+
+    /// A próxima imagem, em RGBA. Volta quando houver lugar para outra.
+    pub fn add(&self, rgba: Vec<u8>) -> Result<(), AppError> {
+        self.0.frame(&rgba)
+    }
+
+    /// Termina o arquivo e devolve o caminho.
+    pub fn finish(&self) -> Result<String, AppError> {
+        Ok(self.0.finish()?.to_string_lossy().into_owned())
+    }
+
+    /// Para e apaga o que já tinha sido feito.
+    pub fn cancel(&self) {
+        self.0.cancel();
     }
 }
 

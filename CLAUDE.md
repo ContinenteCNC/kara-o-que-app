@@ -349,3 +349,14 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   `installUvr` (`screens/uvr_setup.dart`), com `needsUvr(erro)`; `uvrInstalled` avisa quem está na tela.
 - Testar num PC que já tem o UVR: abrir o programa com `KOQ_NO_UVR=1`. `cargo run --release -p koq-prep --example uvr_setup --
   PASTA` mostra a placa e a versão, baixa a menor (333 MB), confere e apaga, sem abrir o instalador.
+
+## Vídeo da sessão (0.21.0, pedido do dono 2026-12-23)
+- Montado depois de cantar, nunca filmado: `VideoStage` (`app/lib/screens/video_stage.dart`) é desenhado fora da tela
+  por `VideoRenderer` (árvore de widgets própria, 1280x720 ampliado), quadro a quadro, com `Playback::video_scene(t)`. Os
+  quadros RGBA vão para o `VideoExport` (Rust), que os passa ao `ffmpeg.exe` do UVR por um pipe (`koq_media::video`).
+- DECIDIDO pelo dono: usar o ffmpeg do UVR e supor o UVR instalado; sem ele, `Problem::VideoToolMissing`.
+- O ffmpeg do UVR 6.0.2 NÃO tem libx264. Medido no PC do dono (i7-4790, RTX 2060): `h264_mf` ok; `h264_nvenc` exige driver
+  610+; `libopenh264` ok, mais lento. `ENCODERS` testa cada um e usa o primeiro que funciona.
+- DECIDIDO pelo dono: a música sai inteira, com as partes puladas e o resto de quem parou no meio.
+- A nota que sobe é a recontada, na proporção da salva (`running_points`).
+- Medir sem as telas: `app/tool/export_video.dart`.

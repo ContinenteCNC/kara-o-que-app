@@ -815,8 +815,60 @@ class _Playback extends Fake implements Playback {
     return 'pasta/arquivo.wav';
   }
 
+  /// O vídeo que está sendo exportado.
+  _Video? video;
+
+  bool noVideoTool = false;
+
+  @override
+  Future<VideoExport> exportVideo({
+    required int width,
+    required int height,
+    required int fps,
+    required String suffix,
+  }) async {
+    done.add('vídeo $width $height $fps $suffix');
+    if (noVideoTool) {
+      throw const AppError(problem: Problem.videoToolMissing);
+    }
+    return video = _Video(width * height * 4);
+  }
+
+  @override
+  Frame videoScene({
+    required double t,
+    required double before,
+    required double after,
+  }) {
+    _stage.t = t;
+    return _stage.frame(before: before, after: after);
+  }
+
   @override
   Future<void> close() async => done.add('close');
+  @override
+  void dispose() {}
+}
+
+class _Video extends Fake implements VideoExport {
+  _Video(this.bytes);
+
+  final int bytes;
+  final images = <List<int>>[];
+  bool cancelled = false;
+
+  @override
+  int frames() => 6;
+  @override
+  Future<void> add({required List<int> rgba}) async {
+    expect(rgba.length, bytes);
+    images.add(rgba);
+  }
+
+  @override
+  Future<String> finish() async => 'pasta/arquivo.mp4';
+  @override
+  Future<void> cancel() async => cancelled = true;
   @override
   void dispose() {}
 }
@@ -1987,6 +2039,74 @@ void main() {
     await tester.tap(find.text('Apagar'));
     await tester.pumpAndSettle();
     expect(rust.recordings.length, 2);
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('exportar vídeo sem o UVR: a mensagem instala', (tester) async {
+    rust.playback.noVideoTool = true;
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.keyE);
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded).first);
+    await tester.pump();
+    await tester.tap(find.widgetWithText(StageButton, 'Exportar'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(
+      find.textContaining('Para exportar vídeo é preciso'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Instalar o UVR'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(tester.takeException(), isNull);
+    // Instalado, o vídeo começa sozinho.
+    rust.playback.done.clear();
+    rust.uvrSetup = const UvrSetupStatus(state: UvrSetupState.done, done: 1);
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text('Continuar'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.playback.done, contains('vídeo 1920 1080 60 vídeo'));
+  });
+
+  testWidgets('exportar vídeo: todas as imagens, na ordem, até o fim', (
+    tester,
+  ) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.keyE);
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded).first);
+    await tester.pump();
+    expect(find.text('Vídeo'), findsOneWidget);
+    expect(find.text('MP4 1920 x 1080'), findsOneWidget);
+    // Linhas: o quê, formato, quadros por segundo.
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded).at(1));
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded).at(2));
+    await tester.pump();
+    // As imagens de verdade precisam do relógio de verdade.
+    await tester.runAsync(() async {
+      await tester.tap(find.widgetWithText(StageButton, 'Exportar'));
+      final limit = DateTime.now().add(const Duration(seconds: 30));
+      while (rust.playback.video?.images.length != 6 &&
+          DateTime.now().isBefore(limit)) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(rust.playback.done.last, 'vídeo 1280 720 30 vídeo');
+    final video = rust.playback.video!;
+    expect(video.images.length, 6);
+    expect(video.cancelled, isFalse);
+    expect(find.text('pasta/arquivo.mp4'), findsOneWidget);
+    // As caixas andam: uma imagem não é igual à outra.
+    expect(video.images.first, isNot(equals(video.images.last)));
+    // KOQ_VIDEO_SHOT=ARQUIVO guarda a primeira imagem, em RGBA de 1280 x 720.
+    if (Platform.environment['KOQ_VIDEO_SHOT'] case final path?) {
+      File(path).writeAsBytesSync(video.images.first);
+    }
+    await key(tester, LogicalKeyboardKey.escape);
+    await key(tester, LogicalKeyboardKey.escape);
     await tester.pump(const Duration(seconds: 2));
   });
 

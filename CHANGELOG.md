@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.23.0 (2026-12-23)
+
+- Junta a 0.21.0 (exportar vídeo) e a 0.22.0 (instalar o UVR). Exportar vídeo sem o UVR agora também mostra o botão
+  "Instalar o UVR", e no fim da instalação o vídeo começa a ser exportado ali mesmo.
+
 ## 0.22.0 (2026-12-23)
 
 - Botão "Instalar o UVR" em todas as mensagens que dizem que ele falta (pedido do dono): aviso ao abrir, Adicionar músicas,
@@ -7,6 +12,13 @@
   de vídeo, marca a versão certa, baixa do site oficial, confere e abre o instalador do UVR. Antes só abria a página.
 - O download continua com a janela escondida (o andamento fica na barra lateral), continua de onde parou se a internet cair,
   e o instalador do UVR nunca abre enquanto alguém canta. No fim, o tom é liberado sem reabrir nada.
+
+## 0.21.0 (2026-12-23)
+
+- Gravações: `E` agora também exporta um **vídeo** MP4 (1920 x 1080 ou 1280 x 720, a 60 ou 30 quadros por segundo) com a
+  curva, a letra, a nota subindo e o som, com os volumes e efeitos do momento (pedido do dono). É montado depois de
+  cantar, a partir do que foi gravado: sem as pausas, e dá para refazer com outros ajustes. A música sai inteira, também
+  nas partes puladas. Precisa do UVR instalado, que traz o ffmpeg.
 
 ## 0.20.4 (2026-12-23)
 

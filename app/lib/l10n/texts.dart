@@ -1970,6 +1970,54 @@ abstract class Texts {
   /// **'Sai como está tocando, com os volumes e efeitos de agora.'**
   String get exportHint;
 
+  /// No description provided for @video.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vídeo'**
+  String get video;
+
+  /// No description provided for @fileVideo.
+  ///
+  /// In pt, this message translates to:
+  /// **'vídeo'**
+  String get fileVideo;
+
+  /// No description provided for @videoFps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadros por segundo'**
+  String get videoFps;
+
+  /// No description provided for @videoFpsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'30: arquivo menor e pronto mais cedo; 60: movimento mais suave'**
+  String get videoFpsHint;
+
+  /// No description provided for @videoHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A curva, a letra e a nota, com os volumes e efeitos de agora. Leva alguns minutos.'**
+  String get videoHint;
+
+  /// No description provided for @errVideoTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para exportar vídeo é preciso o UVR'**
+  String get errVideoTool;
+
+  /// No description provided for @errVideoToolDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa que faz o MP4 vem com o Ultimate Vocal Remover. Instale o UVR 6 neste computador.'**
+  String get errVideoToolDo;
+
+  /// No description provided for @timeLeft.
+  ///
+  /// In pt, this message translates to:
+  /// **'faltam {time}'**
+  String timeLeft(String time);
+
   /// No description provided for @showInFolder.
   ///
   /// In pt, this message translates to:

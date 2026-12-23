@@ -12,6 +12,7 @@ workspace = true
 
 [dependencies]
 koq-core.workspace = true
+koq-platform.workspace = true
 flacenc = { version = "0.5.1", default-features = false }
 rubato = "5.1.1"
 symphonia = { version = "0.6.1", features = ["mp3", "isomp4", "aac"] }

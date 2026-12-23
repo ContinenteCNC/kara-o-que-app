@@ -59,6 +59,15 @@ abstract class Playback implements RustOpaqueInterface {
     required String suffix,
   });
 
+  /// Começa um vídeo da música inteira, com o som que se ouve agora: mistura o som ([`busy_progress`]) e espera as
+  /// imagens, na ordem, de `width` x `height`.
+  Future<VideoExport> exportVideo({
+    required int width,
+    required int height,
+    required int fps,
+    required String suffix,
+  });
+
   Frame frame({required double before, required double after});
 
   static Future<Playback> open({required String json}) =>
@@ -103,7 +112,29 @@ abstract class Playback implements RustOpaqueInterface {
     required double vocal,
   });
 
+  /// O que o vídeo mostra em `t` (s), com a nota até ali.
+  Frame videoScene({
+    required double t,
+    required double before,
+    required double after,
+  });
+
   Future<PlaybackView> view();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<VideoExport>>
+abstract class VideoExport implements RustOpaqueInterface {
+  /// A próxima imagem, em RGBA. Volta quando houver lugar para outra.
+  Future<void> add({required List<int> rgba});
+
+  /// Para e apaga o que já tinha sido feito.
+  Future<void> cancel();
+
+  /// Termina o arquivo e devolve o caminho.
+  Future<String> finish();
+
+  /// Quantas imagens ele espera.
+  int frames();
 }
 
 /// O que se sabe da música de uma gravação que não está mais onde estava.

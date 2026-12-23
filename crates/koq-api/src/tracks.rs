@@ -74,6 +74,20 @@ fn rubberband(uvr: Option<PathBuf>) -> Option<PathBuf> {
     exe.is_file().then_some(exe)
 }
 
+/// O programa que faz o vídeo; vem com o UVR.
+#[cfg(windows)]
+pub fn ffmpeg() -> Option<PathBuf> {
+    let exe = koq_platform::uvr_folder(cache().ok()?.1)?.join("ffmpeg.exe");
+    exe.is_file().then_some(exe)
+}
+
+/// Fora do Windows não há UVR: vale o do sistema.
+#[cfg(not(windows))]
+#[allow(clippy::unnecessary_wraps)]
+pub fn ffmpeg() -> Option<PathBuf> {
+    Some("ffmpeg".into())
+}
+
 /// Dá para mudar o tom e o andamento neste computador.
 pub fn can_change_tone() -> bool {
     cache().is_ok_and(|c| rubberband(c.1).is_some())

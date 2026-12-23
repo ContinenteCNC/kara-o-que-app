@@ -490,6 +490,7 @@ String get songSettings => '${tr.sectionSettings} > ${tr.catSongs}';
     Problem.cancelled => (tr.errCancelled, tr.errCancelledDo),
     Problem.voiceMissing => (tr.errVoice, tr.errVoiceDo),
     Problem.exportFailed => (tr.errExport, tr.errExportDo(why)),
+    Problem.videoToolMissing => (tr.errVideoTool, tr.errVideoToolDo),
     Problem.notHeard => (tr.errNotHeard, tr.errNotHeardDo),
     Problem.uvrMissing => (tr.errNoUvr, tr.errNoUvrDo),
     Problem.uvrUnfinished => (tr.errUvrUnfinished, tr.errUvrUnfinishedDo),
