@@ -52,6 +52,34 @@ List<String> noteNames() => tr.scaleNoteNames.split(',');
 String noteName(int pitch) =>
     '${noteNames()[pitch % 12]}${(pitch / 12).floor() + 4}';
 
+/// "Escala Dó3 Maior - Sobe e desce - 0,8s": vira o título da música e o nome da pasta. Começa com
+/// "Escala" para as escalas ficarem juntas na lista.
+String _title(ScaleRequest r) {
+  final parts = [
+    tr.scaleTitle('${noteNames()[r.tonic]}${r.octave}', r.kind.label),
+    if (r.octaves == 2) tr.scaleSpanTwo,
+    r.direction.label,
+    '${_seconds(r.noteMs)}s',
+  ];
+  return parts.join(' - ');
+}
+
+String _seconds(int ms) {
+  final s = (ms / 1000).toStringAsFixed(ms % 100 == 0 ? 1 : 2);
+  return tr.localeName == 'en' ? s : s.replaceAll('.', ',');
+}
+
+/// Grava a escala na pasta de músicas, com os textos no idioma atual. [remember] = a tela de escalas volta com ela.
+Future<ScaleCreated> writeScale(ScaleRequest r, {required bool remember}) =>
+    createScale(
+      request: r,
+      folder: tr.scaleFolder,
+      title: _title(r),
+      artist: tr.scaleFolder,
+      noteNames: noteNames(),
+      remember: remember,
+    );
+
 class _ScaleScreenState extends State<ScaleScreen> {
   late ScaleRequest _r;
   final _limits = scaleLimits();
@@ -100,34 +128,11 @@ class _ScaleScreenState extends State<ScaleScreen> {
     );
   });
 
-  /// "Escala Dó3 Maior - Sobe e desce - 0,8s": vira o título da música e o nome da pasta. Começa com
-  /// "Escala" para as escalas ficarem juntas na lista.
-  String _title() {
-    final parts = [
-      tr.scaleTitle('${noteNames()[_r.tonic]}${_r.octave}', _r.kind.label),
-      if (_r.octaves == 2) tr.scaleSpanTwo,
-      _r.direction.label,
-      '${_seconds(_r.noteMs)}s',
-    ];
-    return parts.join(' - ');
-  }
-
-  String _seconds(int ms) {
-    final s = (ms / 1000).toStringAsFixed(ms % 100 == 0 ? 1 : 2);
-    return tr.localeName == 'en' ? s : s.replaceAll('.', ',');
-  }
-
   Future<void> _create() async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final created = await createScale(
-        request: _r,
-        folder: tr.scaleFolder,
-        title: _title(),
-        artist: tr.scaleFolder,
-        noteNames: noteNames(),
-      );
+      final created = await writeScale(_r, remember: true);
       if (!mounted) return;
       tell(context, created.existed ? tr.scaleExisted : tr.scaleCreated);
       widget.onDone(created.txt);
@@ -295,7 +300,7 @@ class _ScaleScreenState extends State<ScaleScreen> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(_title(), style: sora(20, FontWeight.w700)),
+        Text(_title(_r), style: sora(20, FontWeight.w700)),
         const SizedBox(height: 4),
         Text(
           tr.scaleTotal(clock(preview.seconds)),

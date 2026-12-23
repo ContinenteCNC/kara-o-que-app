@@ -2621,15 +2621,18 @@ class TextsEs extends Texts {
   String get hearLoading => 'Baixando a sessão…';
 
   @override
+  String get hearScale => 'Criando esta escala na sua biblioteca…';
+
+  @override
   String get hearMissing => 'Você não tem esta música';
 
   @override
   String get hearMissingDownload =>
-      'O programa pode baixá-la do USDB e do YouTube e prepará-la. Quando ficar pronta, abra a sessão de novo. Ou ouça agora só a voz, com a curva.';
+      'O programa pode baixá-la do USDB e do YouTube e separar a voz agora. A sessão abre sozinha no fim. Ou ouça já só a voz, com a curva.';
 
   @override
-  String get hearMissingSearch =>
-      'Procure-a no USDB. Pode haver mais de uma versão, e a curva só encaixa na mesma que a pessoa cantou. Ou ouça agora só a voz, com a curva.';
+  String get hearMissingUnknown =>
+      'Esta sessão não diz qual versão da música no USDB foi cantada, então o programa não pode baixá-la. Você pode ouvir só a voz, com a curva.';
 
   @override
   String get hearDownload => 'Baixar a música';
@@ -2638,8 +2641,22 @@ class TextsEs extends Texts {
   String get hearOnlyVoice => 'Ouvir só a voz';
 
   @override
-  String get hearDownloading =>
-      'Música na fila para baixar. Quando ficar pronta, abra a sessão de novo no placar mundial.';
+  String get fetchTitle => 'Preparando a música';
+
+  @override
+  String get fetchHint =>
+      'A sessão abre sozinha quando a música ficar pronta. Se você fechar, ela continua sendo preparada e vai para a Biblioteca.';
+
+  @override
+  String get fetchOther =>
+      'A música que está neste computador não é a mesma versão que a pessoa cantou, ou está sem o áudio. Você pode ouvir só a voz.';
+
+  @override
+  String get fetchLogin => 'Entre no USDB para baixar a música';
+
+  @override
+  String get fetchLoginHint =>
+      'A música é baixada com a sua conta do USDB. A senha fica guardada no cofre do Windows.';
 
   @override
   String get hearVoiceOnly => 'Só a voz: a música não está neste computador';

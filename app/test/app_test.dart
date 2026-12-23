@@ -157,11 +157,18 @@ class _Rust extends Fake implements RustLibApi {
   final scans = <bool>[];
 
   @override
-  Future<void> crateApiUsdbQueueUsdbEnqueue({
+  Future<bool> crateApiUsdbQueueUsdbEnqueue({
     required UsdbSong song,
     required bool english,
+    required bool prepare,
   }) async {
-    asked.add('usdb fila ${song.id}');
+    asked.add('usdb fila ${song.id}${prepare ? ' para ouvir' : ''}');
+    if (prepare) {
+      usdbItems
+        ..clear()
+        ..addAll(fetching);
+      return fetching.isNotEmpty;
+    }
     usdbItems.add(
       UsdbItem(
         id: song.id,
@@ -171,7 +178,11 @@ class _Rust extends Fake implements RustLibApi {
         state: usdbAuto ? UsdbItemState.waitingPrep : UsdbItemState.downloaded,
       ),
     );
+    return true;
   }
+
+  /// A fila depois de pedir a música de uma sessão; vazia = já está no PC.
+  List<UsdbItem> fetching = const [];
 
   @override
   UsdbQueue crateApiUsdbQueueUsdbQueue() =>
@@ -539,6 +550,25 @@ class _Rust extends Fake implements RustLibApi {
     stepMs: 25,
   );
 
+  /// A sessão ouvida é de uma escala.
+  bool heardScale = false;
+
+  @override
+  ScaleRequest? crateApiExerciseScaleOfChart({required String chart}) =>
+      heardScale
+      ? const ScaleRequest(
+          kind: ScaleKind.major,
+          tonic: 0,
+          octave: 3,
+          octaves: 1,
+          direction: ScaleDirection.upDown,
+          noteMs: 800,
+          gapMs: 200,
+          repeats: 3,
+          sound: ScaleSound.piano,
+        )
+      : null;
+
   @override
   Future<ScaleRequest> crateApiExerciseLastScale() async => const ScaleRequest(
     kind: ScaleKind.major,
@@ -571,7 +601,9 @@ class _Rust extends Fake implements RustLibApi {
     required String title,
     required String artist,
     required List<String> noteNames,
+    required bool remember,
   }) async {
+    if (!remember) asked.add('sem lembrar');
     asked.add('escala $folder | $title | ${noteNames.length}');
     final existed = scales.contains(title);
     if (!existed) scales.add(title);
@@ -2473,6 +2505,29 @@ void main() {
     );
   });
 
+  testWidgets('ouvir uma escala que não está aqui: cria e toca', (
+    tester,
+  ) async {
+    rust
+      ..songOfHash = null
+      ..heardScale = true;
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await key(tester, LogicalKeyboardKey.keyO);
+    await tester.tap(find.byTooltip('Ouvir esta sessão').first);
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    const title = 'Escala Dó3 Maior - Sobe e desce - 0,8s';
+    expect(rust.asked, [
+      'sem lembrar',
+      'escala Escalas de treino | $title | 12',
+      'ouve ze_voz $title',
+    ]);
+    expect(find.text('Você não tem esta música'), findsNothing);
+    await key(tester, LogicalKeyboardKey.escape);
+  });
+
   testWidgets('ouvir uma sessão sem ter a música', (tester) async {
     rust
       ..songOfHash = null
@@ -2490,13 +2545,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(board.asked, ['ouve 42']);
     expect(find.text('Você não tem esta música'), findsOneWidget);
-    // Baixar: com o número e o login guardado, a música entra na fila sozinha.
-    await tester.tap(find.text('Baixar a música'));
-    await tester.pumpAndSettle();
-    expect(rust.asked, ['usdb entrar guardada', 'usdb fila 777']);
     // Só a voz.
-    await tester.tap(find.byTooltip('Ouvir esta sessão').first);
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Ouvir só a voz'));
     for (var i = 0; i < 12; i++) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -2507,14 +2556,98 @@ void main() {
       findsOneWidget,
     );
     await key(tester, LogicalKeyboardKey.escape);
-    // Sem o número: a busca do USDB abre com a música escrita.
+    // Sem o número da versão, não há como baixar a certa.
     board.usdb = null;
     await tester.tap(find.byTooltip('Ouvir esta sessão').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Buscar no USDB'));
-    await tester.pumpAndSettle();
-    expect(find.widgetWithText(TextField, 'Luz de Neon'), findsOneWidget);
-    expect(find.widgetWithText(TextField, 'Banda Aurora'), findsOneWidget);
+    expect(find.textContaining('não diz qual versão'), findsOneWidget);
+    expect(find.text('Baixar a música'), findsNothing);
+    expect(find.text('Buscar no USDB'), findsNothing);
+  });
+
+  testWidgets('ouvir uma sessão: baixa a música ali mesmo e abre', (
+    tester,
+  ) async {
+    UsdbItem item(UsdbItemState state, {AppError? error}) => UsdbItem(
+      id: 777,
+      artist: 'Banda Aurora',
+      title: 'Luz de Neon',
+      file: 'a.txt',
+      state: state,
+      error: error,
+      wait: 9,
+    );
+    Future<void> pump() async {
+      for (var i = 0; i < 14; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    rust
+      ..songOfHash = null
+      ..fetching = [item(UsdbItemState.downloading)];
+    board.usdb = 777;
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await key(tester, LogicalKeyboardKey.keyO);
+    Future<void> download() async {
+      await tester.tap(find.byTooltip('Ouvir esta sessão').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Baixar a música'));
+      await pump();
+    }
+
+    // Sem login no USDB: pede ali mesmo e continua.
+    await download();
+    expect(find.text('Entre no USDB para baixar a música'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'fulano');
+    await tester.enterText(find.byType(TextField).last, 'senha');
+    await tester.tap(find.text('Entrar').last);
+    await pump();
+    // A primeira vez: o aviso de direitos e o que falta baixar.
+    while (find.text('Continuar').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Continuar').last);
+      await pump();
+    }
+    expect(rust.asked, contains('usdb fila 777 para ouvir'));
+    expect(find.text('Aguardando o site (9 s)'), findsOneWidget);
+    // Falhou: diz o motivo e deixa tentar de novo.
+    rust.usdbItems[0] = item(
+      UsdbItemState.failed,
+      error: const AppError(problem: Problem.downloadFailed),
+    );
+    await pump();
+    expect(find.text('Aguardando o site (9 s)'), findsNothing);
+    await tester.tap(find.text('Tentar de novo'));
+    await pump();
+    while (find.text('Continuar').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Continuar').last);
+      await pump();
+    }
+    expect(find.text('Aguardando o site (9 s)'), findsOneWidget);
+    // Pronta, com as mesmas notas: a sessão abre sozinha.
+    rust
+      ..songOfHash = 'a'
+      ..usdbItems[0] = item(UsdbItemState.ready);
+    await pump();
+    expect(find.text('Preparando a música'), findsNothing);
+    expect(rust.asked.last, 'ouve ze_voz a');
+    await key(tester, LogicalKeyboardKey.escape);
+    // Já está no PC, mas com outras notas: só a voz.
+    rust
+      ..songOfHash = null
+      ..fetching = const [];
+    await download();
+    while (find.text('Continuar').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Continuar').last);
+      await pump();
+    }
+    expect(find.textContaining('não é a mesma versão'), findsOneWidget);
+    expect(find.text('Tentar de novo'), findsNothing);
+    await tester.tap(find.text('Ouvir só a voz'));
+    await pump();
+    expect(rust.asked.last, 'ouve ze_voz null');
+    await key(tester, LogicalKeyboardKey.escape);
   });
 
   testWidgets('enviar pelo Histórico pede autorização', (tester) async {

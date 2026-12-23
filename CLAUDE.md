@@ -327,6 +327,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   Release): fecha o `submit_score` da 0.19 e APAGA as notas sem voz.
 - Ouvir: `Online.hear` baixa para `cache/sessoes` (200 MB) e confere sempre se ainda é permitido; `song_with_hash` acha a
   música e `Playback::open_shared` desloca voz e curva se o `#GAP` for outro. Sem a música: só a voz, com o `chart`.
+- Sem a música (0.20.3, pedidos do dono): escala é criada de novo a partir do `chart` (`scale::from_chart`, mesmo hash, som
+  de piano); com o número do USDB, `FetchSong` baixa, prepara e abre a sessão (o hash tem de bater); sem o número, só a voz.
+  Nunca mandar a pessoa escolher a versão no site.
 - Retirar (`withdraw_score`) só em Placar > Mundial, nas contas com login neste PC (Tirar ou Del), nunca no resultado
   nem no Histórico; enviar pelo resultado volta à Biblioteca (decisões do dono, 0.20.1).
 - Excluir a conta apaga os arquivos ANTES do `delete_account` (o banco não apaga do Storage).

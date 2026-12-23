@@ -303,6 +303,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem? dco_decode_opt_box_autoadd_problem(dynamic raw);
 
   @protected
+  ScaleRequest? dco_decode_opt_box_autoadd_scale_request(dynamic raw);
+
+  @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
 
   @protected
@@ -748,6 +751,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Problem? sse_decode_opt_box_autoadd_problem(SseDeserializer deserializer);
+
+  @protected
+  ScaleRequest? sse_decode_opt_box_autoadd_scale_request(
+    SseDeserializer deserializer,
+  );
 
   @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
@@ -1273,6 +1281,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_problem(
     Problem? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_scale_request(
+    ScaleRequest? self,
     SseSerializer serializer,
   );
 

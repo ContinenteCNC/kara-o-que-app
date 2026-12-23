@@ -17,23 +17,31 @@ ScaleLimits scaleLimits() => RustLib.instance.api.crateApiExerciseScaleLimits();
 Future<ScaleRequest> lastScale() =>
     RustLib.instance.api.crateApiExerciseLastScale();
 
+/// A escala com exatamente estas notas ([`koq_core::summary::chart`]), para quem ouve a sessão de outra pessoa sem ter a
+/// escala. O som não vai com a sessão: fica o piano. `None` = não é uma escala do programa.
+ScaleRequest? scaleOfChart({required String chart}) =>
+    RustLib.instance.api.crateApiExerciseScaleOfChart(chart: chart);
+
 ScalePreview scalePreview({required ScaleRequest request}) =>
     RustLib.instance.api.crateApiExerciseScalePreview(request: request);
 
 /// Grava a escala em `<primeira pasta de músicas>/<folder>/<title>/` e devolve o `.txt`. Os textos vêm da
-/// interface, no idioma da pessoa; `note_names` são as 12 notas a partir do dó.
+/// interface, no idioma da pessoa; `note_names` são as 12 notas a partir do dó. `remember` = abrir a tela de escalas com
+/// estes ajustes da próxima vez.
 Future<ScaleCreated> createScale({
   required ScaleRequest request,
   required String folder,
   required String title,
   required String artist,
   required List<String> noteNames,
+  required bool remember,
 }) => RustLib.instance.api.crateApiExerciseCreateScale(
   request: request,
   folder: folder,
   title: title,
   artist: artist,
   noteNames: noteNames,
+  remember: remember,
 );
 
 class ScaleCreated {

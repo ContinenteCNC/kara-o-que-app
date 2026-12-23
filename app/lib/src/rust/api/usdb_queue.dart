@@ -11,17 +11,22 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'prepare.dart';
 import 'usdb.dart';
 
-// These functions are ignored because they are not marked as `pub`: `auto`, `download_one`, `downloaded`, `generation`, `load`, `new_files`, `next`, `save`, `set_generation`, `spawn`, `stops_queue`, `sync`, `view`, `work`
+// These functions are ignored because they are not marked as `pub`: `auto`, `download_one`, `downloaded`, `generation`, `load`, `new_files`, `next`, `request`, `save`, `set_generation`, `spawn`, `stops_queue`, `sync`, `view`, `work`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Job`, `Queue`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `eq`, `fmt`, `fmt`
 
-/// Põe uma música do USDB na fila. Escolher de novo uma que falhou no preparo tenta de novo. Uma que já foi baixada
-/// (mesmo número no USDB) e continua no PC não entra.
-Future<void> usdbEnqueue({required UsdbSong song, required bool english}) =>
-    RustLib.instance.api.crateApiUsdbQueueUsdbEnqueue(
-      song: song,
-      english: english,
-    );
+/// Põe uma música do USDB na fila. Escolher de novo uma que falhou tenta de novo; uma que ficou pronta e foi apagada do
+/// PC baixa outra vez. `prepare` = preparar mesmo com o preparo automático desligado (falta para ouvir a sessão de
+/// alguém). `false` = não entrou: a música (mesmo número no USDB) já está no PC.
+Future<bool> usdbEnqueue({
+  required UsdbSong song,
+  required bool english,
+  required bool prepare,
+}) => RustLib.instance.api.crateApiUsdbQueueUsdbEnqueue(
+  song: song,
+  english: english,
+  prepare: prepare,
+);
 
 /// A fila agora (para a tela; também lê o resultado do preparo).
 UsdbQueue usdbQueue() => RustLib.instance.api.crateApiUsdbQueueUsdbQueue();

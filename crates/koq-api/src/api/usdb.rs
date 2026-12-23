@@ -148,9 +148,29 @@ fn have_of(
     }
 }
 
-/// `true` = esta música (pelo número do USDB) já foi baixada e continua no PC.
-pub(crate) fn already_have(id: u32) -> bool {
-    have_of(&have_list(), Places::now().as_ref(), id, "", "") == UsdbHave::Yes
+/// Onde está uma música já baixada do USDB.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) enum Here {
+    /// Só o `.txt` (este nome de arquivo), na pasta de entrada.
+    Inbox(String),
+    /// Na biblioteca.
+    Library,
+}
+
+/// Esta música (pelo número do USDB) já foi baixada e continua no PC?
+pub(crate) fn where_is(id: u32) -> Option<Here> {
+    let list = have_list();
+    let name = list.get(&id.to_string())?.as_str()?;
+    let places = Places::now()?;
+    if places.songs.iter().any(|d| d.join(name).is_dir()) {
+        return Some(Here::Library);
+    }
+    let file = format!("{name}.txt");
+    places
+        .inbox
+        .join(&file)
+        .is_file()
+        .then_some(Here::Inbox(file))
 }
 
 fn mode() -> Result<UsdbMode, AppError> {

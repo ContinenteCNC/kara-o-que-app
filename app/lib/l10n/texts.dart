@@ -4668,6 +4668,12 @@ abstract class Texts {
   /// **'Baixando a sessão…'**
   String get hearLoading;
 
+  /// No description provided for @hearScale.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criando esta escala na sua biblioteca…'**
+  String get hearScale;
+
   /// No description provided for @hearMissing.
   ///
   /// In pt, this message translates to:
@@ -4677,14 +4683,14 @@ abstract class Texts {
   /// No description provided for @hearMissingDownload.
   ///
   /// In pt, this message translates to:
-  /// **'O programa pode baixá-la do USDB e do YouTube e prepará-la. Quando ficar pronta, abra a sessão de novo. Ou ouça agora só a voz, com a curva.'**
+  /// **'O programa pode baixá-la do USDB e do YouTube e separar a voz agora. A sessão abre sozinha no fim. Ou ouça já só a voz, com a curva.'**
   String get hearMissingDownload;
 
-  /// No description provided for @hearMissingSearch.
+  /// No description provided for @hearMissingUnknown.
   ///
   /// In pt, this message translates to:
-  /// **'Procure-a no USDB. Pode haver mais de uma versão, e a curva só encaixa na mesma que a pessoa cantou. Ou ouça agora só a voz, com a curva.'**
-  String get hearMissingSearch;
+  /// **'Esta sessão não diz qual versão da música no USDB foi cantada, então o programa não pode baixá-la. Você pode ouvir só a voz, com a curva.'**
+  String get hearMissingUnknown;
 
   /// No description provided for @hearDownload.
   ///
@@ -4698,11 +4704,35 @@ abstract class Texts {
   /// **'Ouvir só a voz'**
   String get hearOnlyVoice;
 
-  /// No description provided for @hearDownloading.
+  /// No description provided for @fetchTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Música na fila para baixar. Quando ficar pronta, abra a sessão de novo no placar mundial.'**
-  String get hearDownloading;
+  /// **'Preparando a música'**
+  String get fetchTitle;
+
+  /// No description provided for @fetchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A sessão abre sozinha quando a música ficar pronta. Se você fechar, ela continua sendo preparada e vai para a Biblioteca.'**
+  String get fetchHint;
+
+  /// No description provided for @fetchOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'A música que está neste computador não é a mesma versão que a pessoa cantou, ou está sem o áudio. Você pode ouvir só a voz.'**
+  String get fetchOther;
+
+  /// No description provided for @fetchLogin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre no USDB para baixar a música'**
+  String get fetchLogin;
+
+  /// No description provided for @fetchLoginHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A música é baixada com a sua conta do USDB. A senha fica guardada no cofre do Windows.'**
+  String get fetchLoginHint;
 
   /// No description provided for @hearVoiceOnly.
   ///

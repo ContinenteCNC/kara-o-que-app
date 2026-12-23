@@ -2611,15 +2611,18 @@ class TextsEn extends Texts {
   String get hearLoading => 'Downloading the session…';
 
   @override
+  String get hearScale => 'Creating this scale in your library…';
+
+  @override
   String get hearMissing => 'You don\'t have this song';
 
   @override
   String get hearMissingDownload =>
-      'The program can download it from USDB and YouTube and prepare it. When it is ready, open the session again. Or listen now to the voice only, with the curve.';
+      'The program can download it from USDB and YouTube and separate the voice now. The session opens by itself at the end. Or listen now to the voice only, with the curve.';
 
   @override
-  String get hearMissingSearch =>
-      'Look for it on USDB. There may be more than one version, and the curve only fits the one the person sang. Or listen now to the voice only, with the curve.';
+  String get hearMissingUnknown =>
+      'This session does not say which USDB version of the song was sung, so the program cannot download it. You can listen to the voice only, with the curve.';
 
   @override
   String get hearDownload => 'Download the song';
@@ -2628,8 +2631,22 @@ class TextsEn extends Texts {
   String get hearOnlyVoice => 'Voice only';
 
   @override
-  String get hearDownloading =>
-      'Song queued for download. When it is ready, open the session again in the world ranking.';
+  String get fetchTitle => 'Preparing the song';
+
+  @override
+  String get fetchHint =>
+      'The session opens by itself when the song is ready. If you close this, the song keeps being prepared and goes to your Library.';
+
+  @override
+  String get fetchOther =>
+      'The song on this computer is not the same version the person sang, or its audio is missing. You can listen to the voice only.';
+
+  @override
+  String get fetchLogin => 'Sign in to USDB to download the song';
+
+  @override
+  String get fetchLoginHint =>
+      'The song is downloaded with your USDB account. The password is kept in the Windows vault.';
 
   @override
   String get hearVoiceOnly => 'Voice only: the song is not on this computer';

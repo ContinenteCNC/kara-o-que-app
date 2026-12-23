@@ -1,5 +1,17 @@
 # Histórico
 
+## 0.20.3 (2026-12-23)
+
+- Ouvir em Placar > Mundial a sessão de uma escala que não está neste computador: o programa cria a mesma escala na
+  Biblioteca, com o som de piano, e toca (pergunta do dono). Antes oferecia procurá-la no USDB, onde ela nunca estaria.
+  Vale também para as escalas já enviadas e não precisa de SQL novo: as notas que já vão com a sessão bastam.
+- Ouvir a sessão de uma música que não está neste computador: ela é baixada do USDB e do YouTube e preparada na própria
+  janela, com o andamento, e a sessão abre no fim (pedido do dono). Sem login no USDB, pede ali mesmo. Fechar não para o
+  preparo. A versão baixada só serve se tiver as mesmas notas da que foi cantada.
+- Se a sessão não diz a versão do USDB (música baixada antes da 0.19.2 ou posta à mão), o programa oferece só a voz. A
+  busca manual saiu: o site tem várias versões, e era fácil escolher a errada.
+- Uma música do USDB que ficou pronta e foi apagada pode ser baixada de novo sem reiniciar o programa.
+
 ## 0.20.2 (2026-12-23)
 
 - Quem já tem no placar mundial uma nota igual ou maior na música vê o botão de enviar em cinza no resultado e uma

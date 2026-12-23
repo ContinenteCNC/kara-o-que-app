@@ -197,6 +197,29 @@ impl ScaleRequest {
     }
 }
 
+/// A escala com exatamente estas notas ([`koq_core::summary::chart`]), para quem ouve a sessão de outra pessoa sem ter a
+/// escala. O som não vai com a sessão: fica o piano. `None` = não é uma escala do programa.
+#[flutter_rust_bridge::frb(sync)]
+pub fn scale_of_chart(chart: String) -> Option<ScaleRequest> {
+    let e = scale::from_chart(&chart)?;
+    let kind = Scale::ALL.iter().position(|s| *s == e.scale)?;
+    Some(ScaleRequest {
+        kind: KINDS[kind],
+        tonic: e.tonic,
+        octave: e.octave,
+        octaves: e.octaves,
+        direction: match e.direction {
+            Direction::Up => ScaleDirection::Up,
+            Direction::Down => ScaleDirection::Down,
+            Direction::UpDown => ScaleDirection::UpDown,
+        },
+        note_ms: e.note_ms,
+        gap_ms: e.gap_ms,
+        repeats: e.repeats,
+        sound: ScaleSound::Piano,
+    })
+}
+
 #[flutter_rust_bridge::frb(sync)]
 pub fn scale_preview(request: ScaleRequest) -> ScalePreview {
     let e = request.exercise();
@@ -215,17 +238,21 @@ pub struct ScaleCreated {
 }
 
 /// Grava a escala em `<primeira pasta de músicas>/<folder>/<title>/` e devolve o `.txt`. Os textos vêm da
-/// interface, no idioma da pessoa; `note_names` são as 12 notas a partir do dó.
+/// interface, no idioma da pessoa; `note_names` são as 12 notas a partir do dó. `remember` = abrir a tela de escalas com
+/// estes ajustes da próxima vez.
 pub fn create_scale(
     request: ScaleRequest,
     folder: String,
     title: String,
     artist: String,
     note_names: Vec<String>,
+    remember: bool,
 ) -> Result<ScaleCreated, AppError> {
     let root = {
         let mut d = data()?;
-        d.config.set("exercise", "last", request.numbers())?;
+        if remember {
+            d.config.set("exercise", "last", request.numbers())?;
+        }
         songs::folders(&d.config).swap_remove(0)
     };
     let names = Names {

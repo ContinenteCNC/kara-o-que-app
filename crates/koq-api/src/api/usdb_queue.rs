@@ -14,7 +14,7 @@
 //! mandar continuar. Uma música que falha (vídeo com restrição de idade, sem link do YouTube) não trava as outras.
 
 use super::prepare::{self, InboxIssue, PrepState};
-use super::usdb::{self, UsdbSong};
+use super::usdb::{self, Here, UsdbSong};
 use super::{AppError, Problem};
 use crate::data::{data, lock};
 use std::sync::Mutex;
@@ -66,6 +66,8 @@ struct Queue {
     generations: Vec<(String, u32)>,
     /// `.txt` que falharam e saíram da lista: não entram de novo sozinhos.
     failed: Vec<String>,
+    /// Pedidas para ouvir uma sessão: preparam mesmo com o preparo automático desligado. Só nesta abertura.
+    forced: Vec<u32>,
     /// `.txt` que a pessoa preferiu não preparar agora (a pergunta ao abrir): só nesta abertura.
     skip: Vec<String>,
     paused: bool,
@@ -87,6 +89,7 @@ static QUEUE: Mutex<Queue> = Mutex::new(Queue {
     items: Vec::new(),
     generations: Vec::new(),
     failed: Vec::new(),
+    forced: Vec::new(),
     skip: Vec::new(),
     paused: false,
     blocked: None,
@@ -197,6 +200,68 @@ impl Queue {
             let text = serde_json::json!({ "items": left, "failed": failed }).to_string();
             let _ = std::fs::write(path, text);
         }
+    }
+
+    /// A música pedida entra na fila, ou volta a ela. `here` = onde ela já está no PC. `false` = não há o que fazer.
+    fn request(
+        &mut self,
+        song: UsdbSong,
+        here: Option<Here>,
+        prepare: bool,
+        generation: u32,
+    ) -> bool {
+        use UsdbItemState::{Downloaded, Failed, Ready, Waiting, WaitingPrep};
+        // Terminou, mas a pessoa apagou do PC: começa do zero.
+        if here.is_none() {
+            let id = song.id;
+            self.items
+                .retain(|i| i.id != id || !matches!(i.state, Downloaded | Failed | Ready));
+        }
+        if prepare && !self.forced.contains(&song.id) {
+            self.forced.push(song.id);
+        }
+        let mut file = None;
+        if let Some(item) = self.items.iter_mut().find(|i| i.id == song.id) {
+            match item.state {
+                Ready => return false,
+                Failed => {}
+                Downloaded if prepare => {}
+                _ => return true,
+            }
+            item.error = None;
+            item.issue = None;
+            item.state = if item.file.is_some() {
+                WaitingPrep
+            } else {
+                Waiting
+            };
+            file.clone_from(&item.file);
+        } else {
+            match here {
+                Some(Here::Inbox(f)) if prepare => file = Some(f),
+                Some(_) => return false,
+                None => {}
+            }
+            // O mesmo `.txt` pode já estar na fila, achado na pasta de entrada.
+            if file.is_some() {
+                self.items.retain(|i| i.file != file || i.id != 0);
+            }
+            self.items.push(UsdbItem {
+                id: song.id,
+                artist: song.artist,
+                title: song.title,
+                state: if file.is_some() { WaitingPrep } else { Waiting },
+                file: file.clone(),
+                error: None,
+                issue: None,
+                wait: None,
+            });
+        }
+        if let Some(file) = file {
+            self.failed.retain(|f| *f != file);
+            self.set_generation(file, generation);
+        }
+        true
     }
 
     fn generation(&self, file: &str) -> u32 {
@@ -323,11 +388,11 @@ fn next(q: &mut Queue, auto: bool, notice: bool) -> Job {
     let files: Vec<String> = q
         .items
         .iter()
-        .filter(|i| i.state == UsdbItemState::WaitingPrep)
+        .filter(|i| i.state == UsdbItemState::WaitingPrep && (auto || q.forced.contains(&i.id)))
         .filter_map(|i| i.file.clone())
         .collect();
     match () {
-        _ if files.is_empty() || !auto || !notice => {
+        _ if files.is_empty() || !notice => {
             if preparing {
                 Job::Wait
             } else {
@@ -435,6 +500,7 @@ fn downloaded(id: u32, english: bool, result: Result<String, AppError>, auto: bo
         .and_then(|f| prepare::issue_of(english, f));
     let mut q = lock(&QUEUE);
     q.active = q.active.saturating_sub(1);
+    let auto = auto || q.forced.contains(&id);
     let stop = result.as_ref().err().filter(|e| stops_queue(e)).cloned();
     if let Ok(file) = &result {
         q.set_generation(file.clone(), generation);
@@ -467,54 +533,24 @@ fn downloaded(id: u32, english: bool, result: Result<String, AppError>, auto: bo
     q.save();
 }
 
-/// Põe uma música do USDB na fila. Escolher de novo uma que falhou no preparo tenta de novo. Uma que já foi baixada
-/// (mesmo número no USDB) e continua no PC não entra.
-pub fn usdb_enqueue(song: UsdbSong, english: bool) {
-    let queued = {
-        let mut q = lock(&QUEUE);
-        q.load();
-        q.items.iter().any(|i| i.id == song.id)
-    };
-    if !queued && usdb::already_have(song.id) {
-        return;
-    }
+/// Põe uma música do USDB na fila. Escolher de novo uma que falhou tenta de novo; uma que ficou pronta e foi apagada do
+/// PC baixa outra vez. `prepare` = preparar mesmo com o preparo automático desligado (falta para ouvir a sessão de
+/// alguém). `false` = não entrou: a música (mesmo número no USDB) já está no PC.
+pub fn usdb_enqueue(song: UsdbSong, english: bool, prepare: bool) -> bool {
+    let here = usdb::where_is(song.id);
     let generation = prepare::status_now().map_or(0, |(g, _)| g);
     let mut q = lock(&QUEUE);
     q.load();
-    q.english = english;
-    let mut retry = None;
-    match q.items.iter_mut().find(|i| i.id == song.id) {
-        Some(item) if item.state == UsdbItemState::Failed => {
-            item.error = None;
-            item.issue = None;
-            retry.clone_from(&item.file);
-            item.state = if item.file.is_some() {
-                UsdbItemState::WaitingPrep
-            } else {
-                UsdbItemState::Waiting
-            };
-        }
-        Some(_) => {}
-        None => q.items.push(UsdbItem {
-            id: song.id,
-            artist: song.artist,
-            title: song.title,
-            file: None,
-            state: UsdbItemState::Waiting,
-            error: None,
-            issue: None,
-            wait: None,
-        }),
+    let fits = q.request(song, here, prepare, generation);
+    if fits {
+        q.english = english;
+        q.paused = false;
+        q.blocked = None;
+        q.save();
+        drop(q);
+        spawn();
     }
-    if let Some(file) = retry {
-        q.failed.retain(|f| *f != file);
-        q.set_generation(file, generation);
-    }
-    q.paused = false;
-    q.blocked = None;
-    q.save();
-    drop(q);
-    spawn();
+    fits
 }
 
 /// A fila agora (para a tela; também lê o resultado do preparo).
@@ -685,6 +721,7 @@ mod tests {
                 .collect(),
             generations: Vec::new(),
             failed: Vec::new(),
+            forced: Vec::new(),
             skip: Vec::new(),
             paused: false,
             blocked: None,
@@ -725,6 +762,46 @@ mod tests {
             Job::Prepare { files, .. } => assert_eq!(files, ["2.txt"]),
             _ => panic!("devia juntar ao preparo em andamento"),
         }
+    }
+
+    fn song(id: u32) -> UsdbSong {
+        UsdbSong {
+            id,
+            artist: "A".into(),
+            title: "T".into(),
+            extra: Vec::new(),
+            have: usdb::UsdbHave::No,
+        }
+    }
+
+    #[test]
+    fn a_song_asked_for_a_session_is_always_prepared() {
+        use UsdbItemState::*;
+        let inbox = || Some(Here::Inbox("A - T.txt".into()));
+        // Preparo automático desligado: só a pedida é preparada.
+        let mut q = queue(&[WaitingPrep]);
+        assert!(q.request(song(5), inbox(), true, 3));
+        assert_eq!(q.items[1].state, WaitingPrep);
+        assert_eq!(q.generation("A - T.txt"), 3);
+        match next(&mut q, false, true) {
+            Job::Prepare { files, .. } => assert_eq!(files, ["A - T.txt"]),
+            _ => panic!("devia preparar"),
+        }
+        // Já baixada, esperando o botão Preparar.
+        let mut q = queue(&[Downloaded]);
+        assert!(q.request(song(0), inbox(), true, 0));
+        assert_eq!(q.items[0].state, WaitingPrep);
+        // Pronta nesta abertura: continua no PC, ou foi apagada e baixa de novo.
+        let mut q = queue(&[Ready]);
+        assert!(!q.request(song(0), Some(Here::Library), true, 0));
+        assert!(q.request(song(0), None, true, 0));
+        assert_eq!((q.items.len(), q.items[0].state), (1, Waiting));
+        assert_eq!(q.items[0].file, None);
+        // Pela busca, a que já está no PC não entra.
+        let mut q = queue(&[]);
+        assert!(!q.request(song(5), inbox(), false, 0));
+        assert!(!q.request(song(5), Some(Here::Library), false, 0));
+        assert!(q.request(song(5), None, false, 0));
     }
 
     #[test]

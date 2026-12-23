@@ -2,20 +2,18 @@ import 'package:material_ui/material_ui.dart';
 
 import '../online.dart';
 import '../rows.dart';
+import '../src/rust/api/exercise.dart' show scaleOfChart;
 import '../src/rust/api/online.dart' show UploadStatus;
-import '../src/rust/api/prepare.dart';
 import '../src/rust/api/recordings.dart';
-import '../src/rust/api/settings.dart';
 import '../src/rust/api/share.dart';
 import '../src/rust/api/usdb.dart';
-import '../src/rust/api/usdb_queue.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'add_songs.dart' show confirmPrepare;
+import 'fetch_song.dart';
 import 'online.dart' show onlineProblemText;
+import 'scale.dart' show writeScale;
 import 'scores.dart' show uploadText;
-import 'usdb.dart';
 
 String _why(Object e) =>
     e is OnlineError ? onlineProblemText(e) : problemText(e).$1;
@@ -89,8 +87,8 @@ Future<bool> askAutoVoice(BuildContext context, String username) => confirm(
 
 enum _Missing { download, voice }
 
-/// Baixa a sessão de uma nota do placar mundial e acha a música na biblioteca. Sem a música, oferece baixá-la ou
-/// ouvir só a voz. Devolve quem abre a sessão; `null` = não vai tocar agora.
+/// Baixa a sessão de uma nota do placar mundial e acha a música na biblioteca. Uma escala que não está aqui é criada de
+/// novo, igual; uma música, baixada e preparada ali mesmo, se a sessão diz qual é a versão do USDB. Ou só a voz. Devolve quem abre a sessão; `null` = não vai tocar agora.
 Future<Future<Playback> Function()?> hearShared(
   BuildContext context,
   int score, {
@@ -99,15 +97,24 @@ Future<Future<Playback> Function()?> hearShared(
   try {
     tell(context, tr.hearLoading);
     final heard = await Online.instance.hear(score);
-    final txt = await songWithHash(hash: heard.songHash);
+    var txt = await songWithHash(hash: heard.songHash);
     if (!context.mounted) return null;
     ScaffoldMessenger.of(context).clearSnackBars();
     if (txt == null) {
-      final choice = await _askMissing(context, heard);
-      if (choice == _Missing.download && context.mounted) {
-        await _download(context, heard, english: english);
+      if (scaleOfChart(chart: heard.session.chart) case final scale?) {
+        tell(context, tr.hearScale);
+        txt = (await writeScale(scale, remember: false)).txt;
+        if (!context.mounted) return null;
       }
-      if (choice != _Missing.voice) return null;
+    }
+    if (txt == null) {
+      final choice = await _askMissing(context, heard);
+      if (choice == null) return null;
+      if (choice == _Missing.download && context.mounted) {
+        final fetched = await _fetch(context, heard, english: english);
+        if (fetched == null) return null;
+        if (fetched is FetchedSong) txt = fetched.txt;
+      }
     }
     return () => Playback.openShared(shared: heard.session, txt: txt);
   } catch (e) {
@@ -128,7 +135,7 @@ Future<_Missing?> _askMissing(BuildContext context, Heard heard) =>
             [
               '${heard.session.title} · ${heard.session.artist}',
               heard.usdb == null
-                  ? tr.hearMissingSearch
+                  ? tr.hearMissingUnknown
                   : tr.hearMissingDownload,
             ].join('\n\n'),
             style: inter(15, color: Palco.secondary),
@@ -138,62 +145,39 @@ Future<_Missing?> _askMissing(BuildContext context, Heard heard) =>
           StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
           StageButton(
             tr.hearOnlyVoice,
+            primary: heard.usdb == null,
+            autofocus: heard.usdb == null,
             onPressed: () => Navigator.pop(context, _Missing.voice),
           ),
-          StageButton(
-            heard.usdb == null ? tr.usdbSearch : tr.hearDownload,
-            primary: true,
-            autofocus: true,
-            onPressed: () => Navigator.pop(context, _Missing.download),
-          ),
+          if (heard.usdb != null)
+            StageButton(
+              tr.hearDownload,
+              primary: true,
+              autofocus: true,
+              onPressed: () => Navigator.pop(context, _Missing.download),
+            ),
         ],
       ),
     );
 
-/// Com o número da música e o login do USDB, baixa e prepara sozinho. Sem um dos dois, abre a busca já escrita.
-Future<void> _download(
+/// Baixa e prepara a música com o andamento na tela. `null` = a pessoa fechou (o que já começou continua na fila).
+Future<Fetched?> _fetch(
   BuildContext context,
   Heard heard, {
   required bool english,
-}) async {
-  final s = heard.session;
-  if (heard.usdb case final id? when await _signedIn()) {
-    if ((await settings()).usdbAutoPrepare) {
-      final box = await inbox(english: english);
-      if (box.toolsMissing || box.modelMissing || !box.noticeSeen) {
-        if (!context.mounted || !await confirmPrepare(context, box)) return;
-      }
-    }
-    await usdbEnqueue(
-      song: UsdbSong(
-        id: id,
-        artist: s.artist,
-        title: s.title,
-        extra: const [],
-        have: UsdbHave.no,
-      ),
-      english: english,
-    );
-    if (context.mounted) tell(context, tr.hearDownloading);
-    return;
-  }
-  if (!context.mounted) return;
-  await Navigator.of(context).push(
-    MaterialPageRoute<bool>(
-      builder: (_) => UsdbScreen(
-        english: english,
-        confirm: (box) => confirmPrepare(context, box),
-        artist: s.artist,
-        title: s.title,
-      ),
+}) => showDialog<Fetched>(
+  context: context,
+  // Um clique fora não perde o andamento.
+  barrierDismissible: false,
+  builder: (_) => FetchSong(
+    song: UsdbSong(
+      id: heard.usdb!,
+      artist: heard.session.artist,
+      title: heard.session.title,
+      extra: const [],
+      have: UsdbHave.no,
     ),
-  );
-}
-
-Future<bool> _signedIn() async {
-  try {
-    return (await usdbState()).user != null || await usdbLoginSaved();
-  } catch (_) {
-    return false;
-  }
-}
+    hash: heard.songHash,
+    english: english,
+  ),
+);

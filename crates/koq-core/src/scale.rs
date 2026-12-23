@@ -236,6 +236,53 @@ impl Exercise {
     }
 }
 
+/// O exercício que dá exatamente as notas de um texto de [`crate::summary::chart`], se alguma escala dá: quem ouve a
+/// sessão de outra pessoa pode criá-la de novo, com o mesmo hash. Duas escalas podem ter as mesmas notas (a menor melódica
+/// e a natural, descendo); vale a primeira.
+pub fn from_chart(chart: &str) -> Option<Exercise> {
+    let song = crate::summary::song_from_chart(chart, 0.0, "", "")?;
+    let [first, second, ..] = &song.notes[..] else {
+        return None;
+    };
+    let ms = |beats: i64| u32::try_from(beats).ok()?.checked_mul(BEAT_MS);
+    let note_ms = ms(first.beats)?;
+    let gap_ms = ms(second.beat - first.beat - first.beats)?;
+    let root = song.notes.iter().map(|n| n.pitch).min()?;
+    for scale in Scale::ALL {
+        for direction in [Direction::Up, Direction::Down, Direction::UpDown] {
+            for octaves in [1, 2] {
+                let one = Exercise {
+                    scale,
+                    tonic: root.rem_euclid(12),
+                    octave: root.div_euclid(12) + 4,
+                    octaves,
+                    direction,
+                    note_ms,
+                    gap_ms,
+                    repeats: 1,
+                };
+                let notes: usize = one.runs().iter().map(Vec::len).sum();
+                if !song.notes.len().is_multiple_of(notes) {
+                    continue;
+                }
+                let e = Exercise {
+                    repeats: u32::try_from(song.notes.len() / notes).ok()?,
+                    ..one
+                };
+                // Fora dos limites do gerador, não foi feito aqui.
+                if e != e.clamped() {
+                    continue;
+                }
+                let made = crate::ultrastar::Song::parse(e.txt("", "", "", &[], "").as_bytes());
+                if made.is_ok_and(|s| crate::summary::chart(&s) == chart) {
+                    return Some(e);
+                }
+            }
+        }
+    }
+    None
+}
+
 /// O `.txt` é um exercício feito aqui.
 pub fn is_exercise(song: &crate::ultrastar::Song) -> bool {
     song.tag(TAG).is_some()
@@ -311,6 +358,42 @@ mod tests {
             assert_eq!((p[0], *p.last().unwrap()), (24, 0));
             assert_eq!(p.len(), scale.steps(false).len() * 2 + 1);
         }
+    }
+
+    #[test]
+    fn the_notes_alone_give_the_scale_back() {
+        let chart = |e: &Exercise| {
+            let txt = e.txt("t", "a", "a.flac", &[], "piano");
+            crate::summary::chart(&Song::parse(txt.as_bytes()).unwrap())
+        };
+        for scale in Scale::ALL {
+            for direction in [Direction::Up, Direction::Down, Direction::UpDown] {
+                for (octaves, tonic, octave, gap_ms, repeats) in
+                    [(1, 0, 3, 200, 3), (2, 11, 1, 0, 1), (2, 1, 6, 2_000, 20)]
+                {
+                    let e = Exercise {
+                        scale,
+                        tonic,
+                        octave,
+                        octaves,
+                        direction,
+                        note_ms: 825,
+                        gap_ms,
+                        repeats,
+                    };
+                    let found = from_chart(&chart(&e)).unwrap();
+                    assert_eq!(chart(&found), chart(&e), "{e:?}");
+                    let same = (found.tonic, found.octave, found.octaves, found.repeats);
+                    assert_eq!(same, (tonic, octave, octaves, repeats));
+                }
+            }
+        }
+        // Uma nota trocada, outro BPM ou uma música: não é escala.
+        let good = chart(&ex(Scale::Major, Direction::Up));
+        assert!(from_chart(&good.replace("20 12\n", "20 13\n")).is_none());
+        assert!(from_chart(&good.replace("bpm 600", "bpm 300")).is_none());
+        assert!(from_chart("koq-song 1\nbpm 600\nN 0 4 0\n").is_none());
+        assert!(from_chart("").is_none());
     }
 
     #[test]
