@@ -116,6 +116,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError dco_decode_box_autoadd_app_error(dynamic raw);
 
   @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw);
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
 
   @protected
@@ -140,7 +143,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ScaleRequest dco_decode_box_autoadd_scale_request(dynamic raw);
 
   @protected
-  ShareTarget dco_decode_box_autoadd_share_target(dynamic raw);
+  SentScore dco_decode_box_autoadd_sent_score(dynamic raw);
 
   @protected
   SharedSession dco_decode_box_autoadd_shared_session(dynamic raw);
@@ -278,6 +281,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError? dco_decode_opt_box_autoadd_app_error(dynamic raw);
 
   @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
 
   @protected
@@ -299,7 +305,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem? dco_decode_opt_box_autoadd_problem(dynamic raw);
 
   @protected
-  ShareTarget? dco_decode_opt_box_autoadd_share_target(dynamic raw);
+  SentScore? dco_decode_opt_box_autoadd_sent_score(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
@@ -374,6 +380,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ScaleSound dco_decode_scale_sound(dynamic raw);
 
   @protected
+  SentScore dco_decode_sent_score(dynamic raw);
+
+  @protected
   SeparationModel dco_decode_separation_model(dynamic raw);
 
   @protected
@@ -384,12 +393,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShareFiles dco_decode_share_files(dynamic raw);
-
-  @protected
-  ShareStatus dco_decode_share_status(dynamic raw);
-
-  @protected
-  ShareTarget dco_decode_share_target(dynamic raw);
 
   @protected
   SharedSession dco_decode_shared_session(dynamic raw);
@@ -545,6 +548,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError sse_decode_box_autoadd_app_error(SseDeserializer deserializer);
 
   @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
@@ -573,7 +579,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  ShareTarget sse_decode_box_autoadd_share_target(SseDeserializer deserializer);
+  SentScore sse_decode_box_autoadd_sent_score(SseDeserializer deserializer);
 
   @protected
   SharedSession sse_decode_box_autoadd_shared_session(
@@ -719,6 +725,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError? sse_decode_opt_box_autoadd_app_error(SseDeserializer deserializer);
 
   @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
@@ -746,7 +755,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Problem? sse_decode_opt_box_autoadd_problem(SseDeserializer deserializer);
 
   @protected
-  ShareTarget? sse_decode_opt_box_autoadd_share_target(
+  SentScore? sse_decode_opt_box_autoadd_sent_score(
     SseDeserializer deserializer,
   );
 
@@ -825,6 +834,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ScaleSound sse_decode_scale_sound(SseDeserializer deserializer);
 
   @protected
+  SentScore sse_decode_sent_score(SseDeserializer deserializer);
+
+  @protected
   SeparationModel sse_decode_separation_model(SseDeserializer deserializer);
 
   @protected
@@ -835,12 +847,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShareFiles sse_decode_share_files(SseDeserializer deserializer);
-
-  @protected
-  ShareStatus sse_decode_share_status(SseDeserializer deserializer);
-
-  @protected
-  ShareTarget sse_decode_share_target(SseDeserializer deserializer);
 
   @protected
   SharedSession sse_decode_shared_session(SseDeserializer deserializer);
@@ -1008,6 +1014,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
 
   @protected
@@ -1050,8 +1059,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_box_autoadd_share_target(
-    ShareTarget self,
+  void sse_encode_box_autoadd_sent_score(
+    SentScore self,
     SseSerializer serializer,
   );
 
@@ -1236,6 +1245,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
 
   @protected
@@ -1275,8 +1287,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_opt_box_autoadd_share_target(
-    ShareTarget? self,
+  void sse_encode_opt_box_autoadd_sent_score(
+    SentScore? self,
     SseSerializer serializer,
   );
 
@@ -1359,6 +1371,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_scale_sound(ScaleSound self, SseSerializer serializer);
 
   @protected
+  void sse_encode_sent_score(SentScore self, SseSerializer serializer);
+
+  @protected
   void sse_encode_separation_model(
     SeparationModel self,
     SseSerializer serializer,
@@ -1372,12 +1387,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_share_files(ShareFiles self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_share_status(ShareStatus self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_share_target(ShareTarget self, SseSerializer serializer);
 
   @protected
   void sse_encode_shared_session(SharedSession self, SseSerializer serializer);

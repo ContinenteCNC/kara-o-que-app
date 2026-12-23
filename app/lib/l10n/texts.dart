@@ -3171,7 +3171,7 @@ abstract class Texts {
   /// No description provided for @onlineIntro.
   ///
   /// In pt, this message translates to:
-  /// **'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar mundial quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.'**
+  /// **'Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar mundial, sempre com a voz gravada, quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email, e quem tem conta pode ouvir. Para editar uma conta ou sair dela, use Configurações > Usuários.'**
   String get onlineIntro;
 
   /// No description provided for @onlineSignIn.
@@ -3357,7 +3357,7 @@ abstract class Texts {
   /// No description provided for @onlineAutoSendHint.
   ///
   /// In pt, this message translates to:
-  /// **'Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.'**
+  /// **'Desligado: só vão as sessões que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha, com a voz.'**
   String get onlineAutoSendHint;
 
   /// No description provided for @onlineSendThis.
@@ -4584,112 +4584,46 @@ abstract class Texts {
   /// **'A senha guardada não é mostrada. Apague e digite para trocar.'**
   String get usdbSavedNoReveal;
 
-  /// No description provided for @keyShare.
-  ///
-  /// In pt, this message translates to:
-  /// **'deixar outros ouvirem'**
-  String get keyShare;
-
-  /// No description provided for @keyUnshare.
-  ///
-  /// In pt, this message translates to:
-  /// **'parar de deixar ouvir'**
-  String get keyUnshare;
-
   /// No description provided for @keyHear.
   ///
   /// In pt, this message translates to:
   /// **'ouvir a sessão'**
   String get keyHear;
 
-  /// No description provided for @shareThis.
-  ///
-  /// In pt, this message translates to:
-  /// **'Deixar outros ouvirem'**
-  String get shareThis;
-
-  /// No description provided for @shareShared.
-  ///
-  /// In pt, this message translates to:
-  /// **'Outros podem ouvir esta sessão pelo placar mundial'**
-  String get shareShared;
-
   /// No description provided for @shareAsk.
   ///
   /// In pt, this message translates to:
-  /// **'Deixar outros ouvirem esta sessão?'**
+  /// **'Enviar esta sessão ao placar mundial?'**
   String get shareAsk;
 
   /// No description provided for @shareDetail.
   ///
   /// In pt, this message translates to:
-  /// **'Sua voz gravada e a curva do que você cantou vão para o placar mundial, junto da nota. Quem tiver uma conta poderá ouvir. A música não é enviada. Você pode parar de deixar quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.'**
+  /// **'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode retirá-la quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.'**
   String get shareDetail;
 
   /// No description provided for @shareYes.
   ///
   /// In pt, this message translates to:
-  /// **'Deixar ouvir'**
+  /// **'Enviar nota e voz'**
   String get shareYes;
 
   /// No description provided for @shareWorking.
   ///
   /// In pt, this message translates to:
-  /// **'Enviando a sua voz…'**
+  /// **'Enviando a nota e a voz…'**
   String get shareWorking;
-
-  /// No description provided for @unshareAsk.
-  ///
-  /// In pt, this message translates to:
-  /// **'Parar de deixar ouvir esta sessão?'**
-  String get unshareAsk;
-
-  /// No description provided for @unshareDetail.
-  ///
-  /// In pt, this message translates to:
-  /// **'A voz e a curva saem do servidor. A nota continua no placar mundial.'**
-  String get unshareDetail;
-
-  /// No description provided for @unshareYes.
-  ///
-  /// In pt, this message translates to:
-  /// **'Parar de deixar'**
-  String get unshareYes;
-
-  /// No description provided for @unshareWorking.
-  ///
-  /// In pt, this message translates to:
-  /// **'Tirando do servidor…'**
-  String get unshareWorking;
-
-  /// No description provided for @unshareDone.
-  ///
-  /// In pt, this message translates to:
-  /// **'Ninguém mais pode ouvir esta sessão'**
-  String get unshareDone;
-
-  /// No description provided for @shareNo.
-  ///
-  /// In pt, this message translates to:
-  /// **'Só sessões gravadas e que valem para o placar mundial podem ser ouvidas por outros'**
-  String get shareNo;
-
-  /// No description provided for @shareNoCurve.
-  ///
-  /// In pt, this message translates to:
-  /// **'Esta sessão é de antes da versão 0.20 e não tem a curva guardada: não dá para deixar ouvir'**
-  String get shareNoCurve;
 
   /// No description provided for @shareNotBest.
   ///
   /// In pt, this message translates to:
-  /// **'Só a sua melhor nota em cada música, a que aparece no placar mundial, pode ser ouvida'**
+  /// **'Você já tem no placar mundial uma nota igual ou melhor nesta música'**
   String get shareNotBest;
 
   /// No description provided for @shareFull.
   ///
   /// In pt, this message translates to:
-  /// **'Acabou o espaço para sessões no servidor. Tente outro dia.'**
+  /// **'Acabou o espaço do placar mundial. A sessão fica na fila e tenta de novo depois.'**
   String get shareFull;
 
   /// No description provided for @hearThis.
@@ -4769,6 +4703,96 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Só a voz: a música não está neste computador'**
   String get hearVoiceOnly;
+
+  /// No description provided for @keyWithdraw.
+  ///
+  /// In pt, this message translates to:
+  /// **'retirar do placar mundial'**
+  String get keyWithdraw;
+
+  /// No description provided for @withdrawThis.
+  ///
+  /// In pt, this message translates to:
+  /// **'Retirar do placar mundial'**
+  String get withdrawThis;
+
+  /// No description provided for @withdrawAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Retirar esta sessão do placar mundial?'**
+  String get withdrawAsk;
+
+  /// No description provided for @withdrawDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'A nota, a voz e a curva saem do placar mundial. Neste computador a sessão continua, e você pode enviá-la de novo.'**
+  String get withdrawDetail;
+
+  /// No description provided for @withdrawYes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Retirar'**
+  String get withdrawYes;
+
+  /// No description provided for @withdrawWorking.
+  ///
+  /// In pt, this message translates to:
+  /// **'Retirando…'**
+  String get withdrawWorking;
+
+  /// No description provided for @withdrawDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'A sessão saiu do placar mundial'**
+  String get withdrawDone;
+
+  /// No description provided for @uploadNoRecording.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem gravação: a nota só vai ao placar mundial junto com a voz. Ligue \"Gravar minha voz\" antes de cantar'**
+  String get uploadNoRecording;
+
+  /// No description provided for @uploadNoCurve.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gravada antes da versão 0.20, sem a curva que vai com a voz: não dá para enviá-la'**
+  String get uploadNoCurve;
+
+  /// No description provided for @recordNeeded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem gravar, a nota não pode ir ao placar mundial'**
+  String get recordNeeded;
+
+  /// No description provided for @onlineAutoSendOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar sozinho as sessões de {name}'**
+  String onlineAutoSendOf(Object name);
+
+  /// No description provided for @autoVoiceAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar sozinho as sessões de {name}, com a voz?'**
+  String autoVoiceAsk(Object name);
+
+  /// No description provided for @autoVoiceDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e retirar uma sessão no resultado ou no Histórico.'**
+  String get autoVoiceDetail;
+
+  /// No description provided for @autoVoiceYes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Autorizar'**
+  String get autoVoiceYes;
+
+  /// No description provided for @autoVoiceSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajustar o envio automático'**
+  String get autoVoiceSettings;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

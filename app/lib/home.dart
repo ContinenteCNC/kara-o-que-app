@@ -10,6 +10,7 @@ import 'screens/add_songs.dart' show prepRowOf, prepRowText;
 import 'screens/before.dart';
 import 'screens/usdb.dart' show waitText;
 import 'screens/library.dart';
+import 'screens/online.dart' show accountOf, onlineProblemText;
 import 'screens/playback.dart';
 import 'screens/recordings.dart';
 import 'screens/result.dart';
@@ -19,10 +20,10 @@ import 'screens/share.dart';
 import 'screens/sing.dart';
 import 'screens/singers.dart';
 import 'src/rust/api/library.dart';
-import 'src/rust/api/online.dart' show UploadStatus, uploadStatus;
+import 'src/rust/api/online.dart'
+    show UploadStatus, autoVoice, setAutoVoice, uploadStatus;
 import 'src/rust/api/prepare.dart';
 import 'src/rust/api/recordings.dart' show Playback;
-import 'src/rust/api/share.dart' show ShareStatus, shareStatus;
 import 'src/rust/api/app.dart';
 import 'src/rust/api/settings.dart';
 import 'src/rust/api/stage.dart';
@@ -86,7 +87,9 @@ class OpenSong {
   /// A sessão guardada e o pé em que ela está no ranking online.
   int? session;
   UploadStatus upload = UploadStatus.notEligible;
-  ShareStatus share = ShareStatus.no;
+
+  /// Foi para o placar mundial sozinha (envio automático).
+  bool autoSent = false;
 }
 
 class Home extends StatefulWidget {
@@ -367,10 +370,8 @@ class _HomeState extends State<Home> {
       final saved = await open.stage!.save(ranked: ranked);
       open
         ..session = saved.session
-        ..upload = saved.upload;
-      if (saved.session case final id?) {
-        open.share = await shareStatus(session: id);
-      }
+        ..upload = saved.upload
+        ..autoSent = saved.upload == UploadStatus.pending;
       if (saved.removed > 0 && mounted) {
         _tell(tr.removedOld('${saved.removed}'));
       }
@@ -393,37 +394,39 @@ class _HomeState extends State<Home> {
     } catch (_) {}
   }
 
-  /// "Enviar ao ranking online" no resultado.
+  /// Enviar ao placar mundial ou retirar de lá, no resultado.
   Future<void> _sendOnline(OpenSong open) async {
     final id = open.session;
-    if (id == null || open.upload != UploadStatus.ready) return;
-    setState(() => open.upload = UploadStatus.pending);
+    if (id == null || !await changeOnline(context, id, open.upload)) return;
     try {
+      final status = await uploadStatus(session: id);
+      if (mounted) setState(() => open.upload = status);
+    } catch (_) {}
+  }
+
+  /// Quem tinha o envio automático ligado antes de ele levar a voz: pergunta uma vez, por conta.
+  Future<void> _askAuto(OpenSong open) async {
+    final account = accountOf(open.singer);
+    final id = open.session;
+    if (id == null || account == null || open.upload != UploadStatus.ready) {
+      return;
+    }
+    try {
+      if (!(await settings()).autoUpload ||
+          await autoVoice(account: account.id) != null ||
+          !mounted) {
+        return;
+      }
+      final yes = await askAutoVoice(context, account.username);
+      await setAutoVoice(account: account.id, on_: yes);
+      if (!yes) return;
       final status = await Online.instance.send(id);
       if (mounted) setState(() => open.upload = status);
     } catch (e) {
-      final (title, detail) = problemText(e);
-      if (mounted) _tell('$title. $detail');
-    }
-  }
-
-  /// "Deixar outros ouvirem" no resultado.
-  Future<void> _shareSession(OpenSong open) async {
-    final id = open.session;
-    if (id == null || !await changeShare(context, id, open.share)) return;
-    try {
-      final (share, upload) = await (
-        shareStatus(session: id),
-        uploadStatus(session: id),
-      ).wait;
       if (mounted) {
-        setState(() {
-          open
-            ..share = share
-            ..upload = upload;
-        });
+        _tell(e is OnlineError ? onlineProblemText(e) : problemText(e).$1);
       }
-    } catch (_) {}
+    }
   }
 
   /// Ouve a sessão de alguém do placar mundial.
@@ -533,7 +536,7 @@ class _HomeState extends State<Home> {
         ..saved = false
         ..session = null
         ..upload = UploadStatus.notEligible
-        ..share = ShareStatus.no;
+        ..autoSent = false;
     });
   }
 
@@ -568,9 +571,15 @@ class _HomeState extends State<Home> {
         return ResultScreen(
           open: open,
           outcome: outcome,
-          onSave: (ranked) => _save(open, ranked: ranked),
+          onSave: (ranked) async {
+            await _save(open, ranked: ranked);
+            await _askAuto(open);
+          },
           onSendOnline: () => _sendOnline(open),
-          onShare: () => _shareSession(open),
+          onAutoSettings: () {
+            SettingsScreen.startAtOnline();
+            _go(Section.settings);
+          },
           onDiscard: () async {
             open.saved = true;
             await open.stage!.discard();

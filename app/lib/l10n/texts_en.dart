@@ -1754,7 +1754,7 @@ class TextsEn extends Texts {
 
   @override
   String get onlineIntro =>
-      'Each user signs in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the world ranking when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email. To edit an account or sign out of it, use Settings > Users.';
+      'Each user signs in to their own account on the \"Who is singing?\" screen (E signs in, C creates an account), and several people can each be in their own account on this PC. Eligible scores go to the world ranking, always with the recorded voice, when you choose (on the result screen or in History) or all automatically. Only the username is shown there, never the email, and anyone with an account can listen. To edit an account or sign out of it, use Settings > Users.';
 
   @override
   String get onlineSignIn => 'Sign in';
@@ -1867,7 +1867,7 @@ class TextsEn extends Texts {
 
   @override
   String get onlineAutoSendHint =>
-      'Off: only the scores you pick go, on the result screen or in History. On: every new record-eligible score goes by itself.';
+      'Off: only the sessions you pick go, on the result screen or in History. On: every new record-eligible score goes by itself, with the voice.';
 
   @override
   String get onlineSendThis => 'Send to the world ranking';
@@ -2562,65 +2562,28 @@ class TextsEn extends Texts {
       'The saved password is not shown. Delete it and type to change.';
 
   @override
-  String get keyShare => 'let others listen';
-
-  @override
-  String get keyUnshare => 'stop letting others listen';
-
-  @override
   String get keyHear => 'listen to the session';
 
   @override
-  String get shareThis => 'Let others listen';
-
-  @override
-  String get shareShared =>
-      'Others can listen to this session from the world ranking';
-
-  @override
-  String get shareAsk => 'Let others listen to this session?';
+  String get shareAsk => 'Send this session to the world ranking?';
 
   @override
   String get shareDetail =>
-      'Your recorded voice and the curve of what you sang go to the world ranking, along with the score. Anyone with an account will be able to listen. The song is not sent. You can stop at any time, in History; people who already listened may have kept a copy.';
+      'The score goes together with your recorded voice and the curve of what you sang. Anyone with an account will be able to listen. The song is not sent. Without the voice, the score does not go. Only your best session in each song stays in the ranking, and you can withdraw it at any time, in History; people who already listened may have kept a copy.';
 
   @override
-  String get shareYes => 'Let them listen';
+  String get shareYes => 'Send score and voice';
 
   @override
-  String get shareWorking => 'Sending your voice…';
-
-  @override
-  String get unshareAsk => 'Stop letting others listen to this session?';
-
-  @override
-  String get unshareDetail =>
-      'The voice and the curve are removed from the server. The score stays in the world ranking.';
-
-  @override
-  String get unshareYes => 'Stop';
-
-  @override
-  String get unshareWorking => 'Removing from the server…';
-
-  @override
-  String get unshareDone => 'Nobody can listen to this session any more';
-
-  @override
-  String get shareNo =>
-      'Only recorded sessions that count for the world ranking can be heard by others';
-
-  @override
-  String get shareNoCurve =>
-      'This session is from before version 0.20 and has no saved curve: it can\'t be shared';
+  String get shareWorking => 'Sending the score and the voice…';
 
   @override
   String get shareNotBest =>
-      'Only your best score in each song, the one shown in the world ranking, can be heard';
+      'You already have an equal or better score for this song in the world ranking';
 
   @override
   String get shareFull =>
-      'The server has no space left for sessions. Try another day.';
+      'The world ranking has no space left. The session stays in the queue and tries again later.';
 
   @override
   String get hearThis => 'Listen to this session';
@@ -2665,4 +2628,58 @@ class TextsEn extends Texts {
 
   @override
   String get hearVoiceOnly => 'Voice only: the song is not on this computer';
+
+  @override
+  String get keyWithdraw => 'withdraw from the world ranking';
+
+  @override
+  String get withdrawThis => 'Withdraw from the world ranking';
+
+  @override
+  String get withdrawAsk => 'Withdraw this session from the world ranking?';
+
+  @override
+  String get withdrawDetail =>
+      'The score, the voice and the curve leave the world ranking. The session stays on this computer, and you can send it again.';
+
+  @override
+  String get withdrawYes => 'Withdraw';
+
+  @override
+  String get withdrawWorking => 'Withdrawing…';
+
+  @override
+  String get withdrawDone => 'The session left the world ranking';
+
+  @override
+  String get uploadNoRecording =>
+      'No recording: a score only goes to the world ranking together with the voice. Turn on \"Record my voice\" before singing';
+
+  @override
+  String get uploadNoCurve =>
+      'Recorded before version 0.20, without the curve that goes with the voice: it can\'t be sent';
+
+  @override
+  String get recordNeeded =>
+      'Without a recording, the score can\'t go to the world ranking';
+
+  @override
+  String onlineAutoSendOf(Object name) {
+    return 'Send $name\'s sessions automatically';
+  }
+
+  @override
+  String autoVoiceAsk(Object name) {
+    return 'Send $name\'s sessions automatically, with the voice?';
+  }
+
+  @override
+  String get autoVoiceDetail =>
+      'Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only the owner of the voice should allow this. You can turn it off in Settings > World ranking and withdraw a session on the result screen or in History.';
+
+  @override
+  String get autoVoiceYes => 'Allow';
+
+  @override
+  String get autoVoiceSettings => 'Automatic sending settings';
 }

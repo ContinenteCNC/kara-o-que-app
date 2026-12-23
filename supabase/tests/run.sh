@@ -14,3 +14,6 @@ for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_a
 for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_shared_sessions.sql 2>/dev/null; done
 psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f tests/shared_test.sql
 psql -U postgres -q -d $db -f tests/ranking_test.sql 2>&1 | sed 's/^psql:[^ ]* //'
+# Por último: apaga as notas sem voz e fecha o envio antigo.
+for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_voice_required.sql; done
+psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f tests/voice_required_test.sql

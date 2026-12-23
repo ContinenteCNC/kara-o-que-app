@@ -1,68 +1,14 @@
 //! Ouvir a sessão de outra pessoa pelo placar mundial. A rede fica no Flutter (`online.dart`); aqui, o que se manda, o
 //! que se guarda e achar a música.
 //!
-//! De quem cantou vão só a voz comprimida e a curva medida ao vivo, e só se a pessoa deixar, sessão por sessão. Nunca a
-//! música nem o `.txt`. Quem ouve vê a nota e a curva originais: nada é recalculado.
+//! A nota só vai ao placar mundial com a voz comprimida e a curva medida ao vivo, e com autorização (pedido do dono).
+//! Nunca a música nem o `.txt`. Quem ouve vê a nota e a curva originais: nada é recalculado.
 
-use super::online::{UploadStatus, status_of};
 use super::{AppError, Problem, usdb};
 use crate::data::data;
-use koq_store::db::Session;
 use koq_store::recordings::Recording;
 use koq_store::songs;
 use std::path::{Path, PathBuf};
-
-/// Se outros podem ouvir uma sessão pelo placar mundial.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ShareStatus {
-    /// Não vale para o placar mundial, ou não foi gravada.
-    No,
-    /// Gravada antes da 0.20: falta a curva cantada.
-    NoCurve,
-    /// Falta a pessoa deixar.
-    Ready,
-    Shared,
-}
-
-pub(crate) fn share_of(s: &Session, linked: &[i64]) -> ShareStatus {
-    let upload = status_of(s, linked);
-    if s.shared && upload == UploadStatus::Sent {
-        return ShareStatus::Shared;
-    }
-    let online = matches!(
-        upload,
-        UploadStatus::Ready | UploadStatus::Pending | UploadStatus::Sent
-    );
-    let recording = s.recording_json.as_deref().map(Path::new);
-    match recording.filter(|j| online && j.is_file()) {
-        None => ShareStatus::No,
-        Some(json) if json.with_extension("curva").is_file() => ShareStatus::Ready,
-        Some(_) => ShareStatus::NoCurve,
-    }
-}
-
-pub fn share_status(session: i64) -> Result<ShareStatus, AppError> {
-    let d = data()?;
-    let s = d.db.session(session)?.ok_or(Problem::Storage)?;
-    Ok(share_of(&s, &d.db.linked_users()?))
-}
-
-/// A nota de uma sessão no servidor e a conta dela.
-pub struct ShareTarget {
-    pub account: String,
-    pub score: i64,
-}
-
-/// `None` = a sessão ainda não chegou ao placar mundial, ou o cantor saiu da conta.
-pub fn share_target(session: i64) -> Result<Option<ShareTarget>, AppError> {
-    let d = data()?;
-    let s = d.db.session(session)?.ok_or(Problem::Storage)?;
-    let account = d.db.account(s.user_id)?;
-    Ok(account.zip(s.remote).map(|(a, score)| ShareTarget {
-        account: a.id,
-        score,
-    }))
-}
 
 /// O que vai para o servidor.
 pub struct ShareFiles {
@@ -91,17 +37,6 @@ pub fn share_files(session: i64) -> Result<ShareFiles, AppError> {
         curve: curve.to_bytes(),
         usdb: usdb::number_of(&recording.meta.song_txt),
     })
-}
-
-/// O servidor liberou a sessão; `replaced` = as notas que deixaram de ser ouvidas por causa dela.
-pub fn share_done(session: i64, replaced: Vec<i64>) -> Result<(), AppError> {
-    let d = data()?;
-    d.db.unshare_remote(&replaced)?;
-    Ok(d.db.set_shared(session, true)?)
-}
-
-pub fn share_undone(session: i64) -> Result<(), AppError> {
-    Ok(data()?.db.set_shared(session, false)?)
 }
 
 // ---------------------------------------------------------------- ouvir
@@ -186,7 +121,7 @@ fn trim(dir: &Path, limit: u64) {
     }
 }
 
-/// A pessoa tirou a sessão do placar: a cópia daqui também sai.
+/// A pessoa retirou a sessão do placar: a cópia daqui também sai.
 pub fn forget_shared(score: i64) -> Result<(), AppError> {
     for f in heard_files(score)? {
         let _ = std::fs::remove_file(f);
@@ -197,50 +132,6 @@ pub fn forget_shared(score: i64) -> Result<(), AppError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use koq_store::db::{CALC, Upload};
-
-    #[test]
-    fn only_a_recorded_session_that_counts_can_be_shared() {
-        let dir = std::env::temp_dir().join(format!("koq-share-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let json = dir.join("a.json");
-        std::fs::write(&json, "{}").unwrap();
-        let s = Session {
-            user_id: Some(1),
-            calc: CALC,
-            score: Some(5000),
-            coverage: Some(1.0),
-            completed: true,
-            ranked: true,
-            song_hash: Some("h".into()),
-            summary: Some("{}".into()),
-            recording_json: Some(json.to_string_lossy().into_owned()),
-            ..Session::default()
-        };
-        assert_eq!(share_of(&s, &[1]), ShareStatus::NoCurve);
-        std::fs::write(dir.join("a.curva"), "").unwrap();
-        assert_eq!(share_of(&s, &[1]), ShareStatus::Ready);
-        // Sem conta, com pulos ou sem gravação, não.
-        assert_eq!(share_of(&s, &[]), ShareStatus::No);
-        let jumped = Session {
-            seeks: 1,
-            ..s.clone()
-        };
-        assert_eq!(share_of(&jumped, &[1]), ShareStatus::No);
-        let silent = Session {
-            recording_json: None,
-            ..s.clone()
-        };
-        assert_eq!(share_of(&silent, &[1]), ShareStatus::No);
-        // Liberada continua liberada mesmo que a gravação saia do PC.
-        let shared = Session {
-            upload: Some(Upload::Sent),
-            shared: true,
-            ..silent
-        };
-        assert_eq!(share_of(&shared, &[1]), ShareStatus::Shared);
-        std::fs::remove_dir_all(&dir).unwrap();
-    }
 
     #[test]
     fn the_oldest_heard_sessions_make_room() {

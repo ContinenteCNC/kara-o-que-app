@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../rows.dart';
 import '../online.dart';
 import '../src/rust/api/library.dart';
+import '../src/rust/api/online.dart' show autoVoice, setAutoVoice;
 import '../src/rust/api/prepare.dart';
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/settings.dart';
@@ -14,6 +15,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'account.dart';
 import 'online.dart';
+import 'share.dart' show askAutoVoice;
 
 enum _Category {
   audio(Icons.headphones_outlined),
@@ -63,6 +65,9 @@ class SettingsScreen extends StatefulWidget {
   /// Os testes começam sempre na primeira categoria.
   @visibleForTesting
   static void forgetCategory() => _SettingsScreenState._last = _Category.audio;
+
+  /// A próxima abertura mostra Placar mundial (link do aviso de envio automático).
+  static void startAtOnline() => _SettingsScreenState._last = _Category.online;
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
@@ -129,6 +134,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _load() async {
     try {
+      final accounts = Online.instance.accounts.value;
+      final auto = {
+        for (final a in accounts) a.id: await autoVoice(account: a.id) ?? false,
+      };
       final (s, devs, people, voice) = await (
         settings(),
         devices(),
@@ -141,6 +150,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _devices = devs;
         _singers = people.all;
         _voice = voice;
+        _auto = auto;
       });
       _readModels();
     } catch (e) {
@@ -472,8 +482,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _Category.look => _look(s),
     _Category.online => onlineRows(
       context,
-      autoSend: s.autoUpload,
-      onAutoSend: (on) => _switch(Toggle.autoUpload, on),
+      auto: _auto,
+      onAuto: _setAuto,
       changed: _load,
     ),
     _Category.singers => [
@@ -484,6 +494,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (!p.guest) _singerRow(p),
     ],
   };
+
+  /// Contas que autorizaram o envio automático, com a voz.
+  Map<String, bool> _auto = const {};
+
+  Future<void> _setAuto(OnlineAccount a, bool on) async {
+    if (on && !await askAutoVoice(context, a.username)) return;
+    await _do(setAutoVoice(account: a.id, on_: on));
+    // Sem gravação a nota não vai.
+    if (on) await _do(setSwitch(which: Toggle.record, on_: true));
+    await _load();
+  }
 
   /// Um usuário por linha. Conta: editar e sair; sem conta: entrar e sair; o convidado não sai.
   Widget _singerRow(Singer p) {

@@ -2,12 +2,10 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../country.dart';
-import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/library.dart';
 import '../src/rust/api/online.dart' show UploadStatus;
 import '../src/rust/api/scores.dart';
-import '../src/rust/api/share.dart' show ShareStatus;
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -139,27 +137,13 @@ class _ScoresScreenState extends State<ScoresScreen> {
     });
   }
 
-  /// "Enviar ao ranking online" da sessão escolhida.
+  /// Enviar a sessão escolhida ao placar mundial, ou retirá-la de lá.
   Future<void> _send(SessionCard s) async {
-    if (_sending || s.upload != UploadStatus.ready) return;
-    setState(() => _sending = true);
-    try {
-      final status = await Online.instance.send(s.id);
-      if (mounted) tell(context, uploadText(status));
-    } catch (e) {
-      if (mounted) tell(context, problemText(e).$1);
-    }
-    _sending = false;
-    await _load();
-  }
-
-  /// Deixar outros ouvirem a sessão escolhida, ou parar de deixar.
-  Future<void> _share(SessionCard s) async {
     if (_sending) return;
     _sending = true;
-    final changed = await changeShare(context, s.id, s.share);
+    final changed = await changeOnline(context, s.id, s.upload);
     _sending = false;
-    if (changed) await _load();
+    if (changed && mounted) await _load();
   }
 
   @override
@@ -185,19 +169,9 @@ class _ScoresScreenState extends State<ScoresScreen> {
         on(LogicalKeyboardKey.arrowRight): () => _turn(1),
         on(LogicalKeyboardKey.keyO): () {
           if (_view == _View.records) return _seeOnline();
-          final s = _selected;
-          if (s == null) return;
-          if (_canSend) {
-            _send(s);
-            return;
-          }
-          // Não dá para enviar: diz o porquê.
-          tell(context, uploadText(s.upload));
+          // Se não der para enviar, diz o porquê.
+          if (_selected case final s?) _send(s);
         },
-        if (_history)
-          on(LogicalKeyboardKey.keyL): () {
-            if (_selected case final s?) _share(s);
-          },
         on(LogicalKeyboardKey.escape): widget.onBack,
       },
       child: StagePage(
@@ -221,8 +195,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
             ('← →', tr.keySinger),
             ('Enter', tr.keyListenRecording),
             if (_canSend) ('O', tr.keySendOnline),
-            if (_selected?.share == ShareStatus.ready) ('L', tr.keyShare),
-            if (_selected?.share == ShareStatus.shared) ('L', tr.keyUnshare),
+            if (_selected?.upload == UploadStatus.sent) ('O', tr.keyWithdraw),
           ],
           ('Esc', tr.keyBack),
         ],
@@ -396,7 +369,6 @@ class _ScoresScreenState extends State<ScoresScreen> {
                 ),
               ),
               SizedBox(width: 26, child: _uploadIcon(s)),
-              SizedBox(width: 22, child: _shareIcon(s)),
               SizedBox(
                 width: 22,
                 child: s.recording == null
@@ -424,8 +396,10 @@ extension on _ScoresScreenState {
       UploadStatus.pending => (Icons.cloud_queue_rounded, Palco.secondary),
       UploadStatus.sent => (Icons.cloud_done_outlined, Palco.good),
       UploadStatus.refused => (Icons.cloud_off_outlined, Palco.secondary),
-      // Valeria, mas falta a conta ou o resumo: um ícone apagado, que explica ao passar o mouse.
+      // Valeria, mas falta a conta, a gravação ou o resumo: um ícone apagado, que explica ao passar o mouse.
       UploadStatus.noAccount ||
+      UploadStatus.noRecording ||
+      UploadStatus.noCurve ||
       UploadStatus.noSummary => (Icons.cloud_outlined, Palco.veil(.25)),
       _ => (null, null),
     };
@@ -445,31 +419,6 @@ extension on _ScoresScreenState {
       child: GestureDetector(onTap: () => _send(s), child: shown),
     );
   }
-
-  /// Fones: verde = outros podem ouvir; cinza = a pessoa pode deixar. O clique troca.
-  Widget? _shareIcon(SessionCard s) {
-    final (text, color) = switch (s.share) {
-      ShareStatus.ready => (tr.shareThis, Palco.secondary),
-      ShareStatus.shared => (tr.shareShared, Palco.good),
-      _ => (null, null),
-    };
-    if (text == null) return null;
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: () => _share(s),
-        child: Tooltip(
-          message: text,
-          child: Icon(
-            Icons.headphones_outlined,
-            size: 20,
-            color: color,
-            semanticLabel: text,
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// Frase do estado de uma sessão no ranking online.
@@ -480,6 +429,8 @@ String uploadText(UploadStatus s) => switch (s) {
   UploadStatus.refused => tr.uploadRefused,
   UploadStatus.noAccount => tr.uploadNoAccount,
   UploadStatus.noSummary => tr.uploadNoSummary,
+  UploadStatus.noRecording => tr.uploadNoRecording,
+  UploadStatus.noCurve => tr.uploadNoCurve,
   UploadStatus.notEligible => tr.uploadNotEligible,
 };
 

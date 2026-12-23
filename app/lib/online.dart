@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
@@ -54,13 +55,16 @@ enum OnlineProblem {
   /// Ouvir sessões: precisa entrar numa conta.
   noLogin,
 
-  /// Só a melhor nota da pessoa na música pode ser ouvida.
+  /// A pessoa já tem no placar uma nota igual ou melhor na música.
   notBest,
+
+  /// A gravação da sessão não abre.
+  noVoice,
 
   /// Acabou o espaço das sessões no servidor.
   full,
 
-  /// Quem cantou tirou a sessão.
+  /// Quem cantou retirou a sessão.
   gone,
   other,
 }
@@ -108,7 +112,7 @@ class OnlinePlace {
   /// Número da nota no servidor; `null` = servidor ainda sem as sessões compartilhadas.
   final int? score;
 
-  /// Quem cantou deixou outros ouvirem.
+  /// Tem a voz de quem cantou: dá para ouvir.
   final bool shared;
 
   static OnlinePlace of(Map<String, dynamic> r) => OnlinePlace(
@@ -176,14 +180,13 @@ abstract interface class OnlineReader {
   Future<List<OnlinePlace>> top(String songHash);
   Future<List<OnlineRank>> places(String songHash, List<String> names);
   Future<Heard> hear(int score);
-  Future<void> share(int session);
-  Future<void> unshare(int session);
+  Future<void> withdraw(int session);
 }
 
 /// Nome de usuário: 3 a 20 letras sem acento, números, `_`, `.` ou `-` (a mesma regra do banco).
 final usernamePattern = RegExp(r'^[A-Za-z0-9_.-]{3,20}$');
 
-/// Códigos de recusa da função `submit_score` (o `hint` do erro): a nota não vai mais.
+/// Códigos de recusa da função `submit_session` (o `hint` do erro): a nota não vai mais.
 const _refusals = {
   'chart',
   'version',
@@ -225,7 +228,12 @@ class Online {
   /// Notas esperando envio, por conta (também das contas sem login agora).
   final pending = ValueNotifier<Map<String, int>>(const {});
 
-  bool _flushing = false;
+  /// O envio em andamento.
+  Future<void>? _sending;
+
+  /// Por que o servidor não aceitou cada sessão na última tentativa.
+  final _why = <int, OnlineProblem>{};
+
   Timer? _timer;
   Timer? _emailTimer;
 
@@ -590,46 +598,56 @@ class Online {
   }
 
   /// Envia a fila de cada conta com login. Sem rede, para e tenta de novo mais tarde; a nota recusada
-  /// sai da fila.
+  /// sai da fila. Um pedido durante outro envio espera a vez: a fila pode ter crescido.
   Future<void> flush() async {
-    if (_flushing) return;
-    _flushing = true;
+    while (_sending != null) {
+      await _sending;
+    }
+    final sending = _sending = _flushAll();
+    try {
+      await sending;
+    } finally {
+      _sending = null;
+    }
+  }
+
+  Future<void> _flushAll() async {
     try {
       for (final login in [..._logins.values]) {
         if (login.account case final a?) await _flushOne(login.db, a.id);
       }
     } finally {
-      _flushing = false;
       await refreshPending();
     }
   }
 
   Future<void> _flushOne(SupabaseClient db, String account) async {
     try {
-      for (final u in await local.pendingUploads(account: account)) {
+      final queue = await local.pendingUploads(account: account);
+      if (queue.isEmpty) return;
+      await _sweep(db, account);
+      for (final u in queue) {
+        _why.remove(u.session);
         try {
-          final id = await db.rpc(
-            'submit_score',
-            params: {
-              'song_hash': u.songHash,
-              'chart': u.chart,
-              'summary': jsonDecode(u.summary),
-              'artist': u.artist,
-              'title': u.title,
-              'program': u.program,
-            },
-          );
-          await local.uploadSent(
-            session: u.session,
-            remote: (id as num).toInt(),
-          );
+          await _submit(db, account, u);
         } on PostgrestException catch (e) {
+          final problem = _rpcProblem(e);
+          _why[u.session] = problem;
           if (_refusals.contains(e.hint)) {
             await local.uploadRefused(session: u.session, code: e.hint!);
+          } else if (problem == OnlineProblem.notBest) {
+            await local.uploadCleared(session: u.session);
           } else {
-            // Login vencido, limite de envios ou erro do servidor: tenta depois.
+            // Login vencido, limite de envios, sem espaço ou erro do servidor: tenta depois.
             break;
           }
+        } on StorageException catch (_) {
+          _why[u.session] = OnlineProblem.other;
+          break;
+        } on AppError catch (_) {
+          // A gravação sumiu ou não abre: não há voz para mandar.
+          _why[u.session] = OnlineProblem.noVoice;
+          await local.uploadCleared(session: u.session);
         }
       }
     } catch (_) {
@@ -637,94 +655,141 @@ class Online {
     }
   }
 
-  /// A pessoa escolheu mandar esta sessão: entra na fila e sobe já, se houver internet. Devolve o estado
-  /// depois da tentativa ([UploadStatus.pending] = ficou na fila, sem rede, sem login ou com limite de
-  /// envios).
+  /// Manda uma sessão: a voz e a curva primeiro, e a nota só com elas lá.
+  Future<void> _submit(
+    SupabaseClient db,
+    String account,
+    local.Upload u,
+  ) async {
+    await db.rpc(
+      'session_check',
+      params: {'song_hash': u.songHash, 'points': u.points},
+    );
+    final files = await sharing.shareFiles(session: u.session);
+    final voice = _newVoice();
+    final paths = _paths(account, voice);
+    final store = _files(db);
+    try {
+      await store.uploadBinary(
+        paths[0],
+        files.voice,
+        fileOptions: const FileOptions(contentType: 'audio/mpeg'),
+      );
+      await store.uploadBinary(
+        paths[1],
+        files.curve,
+        fileOptions: const FileOptions(contentType: 'application/octet-stream'),
+      );
+      final rows = await db.rpc(
+        'submit_session',
+        params: {
+          'song_hash': u.songHash,
+          'chart': u.chart,
+          'summary': jsonDecode(u.summary),
+          'voice': voice,
+          'artist': u.artist,
+          'title': u.title,
+          'program': u.program,
+          'usdb': files.usdb,
+        },
+      );
+      final r = (rows as List).single as Map<String, dynamic>;
+      await local.uploadSent(
+        session: u.session,
+        remote: (r['score_id'] as num).toInt(),
+        replaced: bridge.Int64List.fromList([
+          for (final id in r['replaced'] as List) (id as num).toInt(),
+        ]),
+      );
+      await _erase(db, account, [
+        for (final v in r['voices'] as List) v as String,
+      ]);
+    } on PostgrestException {
+      // A nota não entrou: a voz não fica lá.
+      await _erase(db, account, [voice]);
+      rethrow;
+    }
+  }
+
+  /// A pessoa autorizou mandar esta sessão, a nota com a voz: entra na fila e sobe já, se houver internet.
+  /// Devolve o estado depois da tentativa ([UploadStatus.pending] = ficou na fila, sem rede ou sem login);
+  /// se o servidor explicou por que não, falha com o motivo.
   Future<UploadStatus> send(int session) async {
     final status = await local.sendSession(session: session);
     if (status != UploadStatus.pending) return status;
     await flush();
-    return local.uploadStatus(session: session);
+    final after = await local.uploadStatus(session: session);
+    if (_why.remove(session) case final why?
+        when after != UploadStatus.refused) {
+      throw OnlineError(why);
+    }
+    return after;
   }
 
   // ---------------------------------------------------------------- ouvir as sessões
 
   static StorageFileApi _files(SupabaseClient db) => db.storage.from('sessoes');
 
-  /// Voz e curva de uma nota, no servidor.
-  static List<String> _paths(String owner, int score) => [
-    '$owner/$score.mp3',
-    '$owner/$score.curva',
+  /// Voz e curva de uma sessão, no servidor.
+  static List<String> _paths(String owner, String voice) => [
+    '$owner/$voice.mp3',
+    '$owner/$voice.curva',
   ];
 
-  /// O login da conta e o número da nota de uma sessão deste PC.
-  Future<(SupabaseClient, sharing.ShareTarget)> _target(int session) async {
-    final target = await sharing.shareTarget(session: session);
-    final login = _logins[target?.account];
-    if (target == null || login?.account == null) {
-      throw const OnlineError(OnlineProblem.noLogin);
-    }
-    return (login!.db, target);
+  /// Um código sorteado para os arquivos de uma sessão.
+  static String _newVoice() {
+    final random = Random.secure();
+    return [
+      for (var i = 0; i < 16; i++)
+        random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+    ].join();
   }
 
-  /// Deixa outros ouvirem esta sessão: manda a voz comprimida e a curva, nunca a música. A nota vai antes, se
-  /// ainda não foi.
-  Future<void> share(int session) => _guard(() async {
-    if (reader case final r?) return r.share(session);
-    var status = await local.uploadStatus(session: session);
-    if (status == UploadStatus.ready || status == UploadStatus.pending) {
-      status = await send(session);
+  /// Retira uma sessão do placar mundial, inteira: a nota, a voz e a curva. No PC ela continua, e pode ser
+  /// enviada de novo.
+  Future<void> withdraw(int session) => _guard(() async {
+    if (reader case final r?) return r.withdraw(session);
+    final sent = await local.sentScore(session: session);
+    final login = _logins[sent?.account];
+    if (sent == null || login?.account == null) {
+      throw const OnlineError(OnlineProblem.noLogin);
     }
-    if (status == UploadStatus.pending) {
-      throw const OnlineError(OnlineProblem.offline);
-    }
-    if (status != UploadStatus.sent) {
-      throw const OnlineError(OnlineProblem.other);
-    }
-    final (db, target) = await _target(session);
-    await db.rpc('share_check', params: {'score': target.score});
-    final files = await sharing.shareFiles(session: session);
-    final store = _files(db);
-    final paths = _paths(target.account, target.score);
-    // Sobras de um envio interrompido.
-    await store.remove(paths);
-    await store.uploadBinary(
-      paths[0],
-      files.voice,
-      fileOptions: const FileOptions(contentType: 'audio/mpeg'),
+    final voice = await login!.db.rpc(
+      'withdraw_score',
+      params: {'score': sent.score},
     );
-    await store.uploadBinary(
-      paths[1],
-      files.curve,
-      fileOptions: const FileOptions(contentType: 'application/octet-stream'),
-    );
-    final rows = await db.rpc(
-      'share_session',
-      params: {'score': target.score, 'usdb': files.usdb},
-    );
-    final replaced = [for (final id in rows as List) (id as num).toInt()];
-    await sharing.shareDone(
-      session: session,
-      replaced: bridge.Int64List.fromList(replaced),
-    );
-    if (replaced.isEmpty) return;
-    try {
-      await store.remove([
-        for (final id in replaced) ..._paths(target.account, id),
-      ]);
-    } catch (_) {
-      // Ninguém mais as ouve; só ocupam espaço.
-    }
+    await local.uploadCleared(session: session);
+    if (voice is String) await _erase(login.db, sent.account, [voice]);
   });
 
-  /// Ninguém mais ouve esta sessão, e os arquivos dela saem do servidor.
-  Future<void> unshare(int session) => _guard(() async {
-    if (reader case final r?) return r.unshare(session);
-    final (db, target) = await _target(session);
-    await db.rpc('unshare_session', params: {'score': target.score});
-    await _files(db).remove(_paths(target.account, target.score));
-    await sharing.shareUndone(session: session);
-  });
+  /// Apaga vozes que ninguém mais ouve. Se falhar, o próximo envio tenta de novo ([_sweep]).
+  Future<void> _erase(
+    SupabaseClient db,
+    String account,
+    List<String> voices,
+  ) async {
+    if (voices.isEmpty) return;
+    try {
+      await _files(db).remove([for (final v in voices) ..._paths(account, v)]);
+    } catch (_) {}
+  }
+
+  /// Sobras de envios interrompidos há mais de uma hora.
+  Future<void> _sweep(SupabaseClient db, String account) async {
+    final used = {
+      for (final v in await db.rpc('my_voices') as List) v as String,
+    };
+    final old = DateTime.now().toUtc().subtract(const Duration(hours: 1));
+    final found = await _files(db)
+        .list(path: account, searchOptions: const SearchOptions(limit: 1000));
+    final left = [
+      for (final f in found)
+        if (!used.contains(f.name.split('.').first) &&
+            (DateTime.tryParse(f.createdAt ?? '')?.isBefore(old) ?? false))
+          '$account/${f.name}',
+    ];
+    if (left.isNotEmpty) await _files(db).remove(left);
+  }
 
   /// Baixa a sessão de uma nota do placar (ou usa a cópia que já está aqui, se ainda é permitida).
   Future<Heard> hear(int score) => _guard(() async {
@@ -738,7 +803,7 @@ class Online {
       throw const OnlineError(OnlineProblem.gone);
     }
     if (!await sharing.hasShared(score: score)) {
-      final paths = _paths(r['owner'] as String, score);
+      final paths = _paths(r['owner'] as String, r['voice'] as String);
       final store = _files(login.db);
       final (voice, curve) = await (
         store.download(paths[0]),
@@ -840,18 +905,21 @@ class Online {
     } on AuthException catch (e) {
       throw OnlineError(_authProblem(e), e.message);
     } on PostgrestException catch (e) {
-      throw OnlineError(switch (e.hint) {
-        'username_taken' => OnlineProblem.usernameTaken,
-        'username_invalid' => OnlineProblem.usernameInvalid,
-        'login' => OnlineProblem.noLogin,
-        'not_best' => OnlineProblem.notBest,
-        'full' => OnlineProblem.full,
-        _ => OnlineProblem.other,
-      }, e.message);
+      throw OnlineError(_rpcProblem(e), e.message);
     } catch (e) {
       throw OnlineError(OnlineProblem.offline, '$e');
     }
   }
+
+  static OnlineProblem _rpcProblem(PostgrestException e) => switch (e.hint) {
+    'username_taken' => OnlineProblem.usernameTaken,
+    'username_invalid' => OnlineProblem.usernameInvalid,
+    'login' => OnlineProblem.noLogin,
+    'not_best' => OnlineProblem.notBest,
+    'full' => OnlineProblem.full,
+    'rate' => OnlineProblem.tooMany,
+    _ => OnlineProblem.other,
+  };
 
   static OnlineProblem _authProblem(AuthException e) {
     final code = e.code ?? '';

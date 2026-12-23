@@ -42,8 +42,11 @@ class _Rust extends Fake implements RustLibApi {
   final asked = <String>[];
   final playback = _Playback();
 
-  /// Sessões que outros podem ouvir, e a música da sessão aberta, se há.
-  ShareStatus share = ShareStatus.ready;
+  /// Como a sessão está no placar mundial, e a música da sessão aberta, se há.
+  UploadStatus upload = UploadStatus.ready;
+  UploadStatus afterSend = UploadStatus.pending;
+  final auto = <String, bool>{};
+  bool oldAuto = false;
   String? songOfHash = 'a';
   BigInt revision = BigInt.zero;
   List<String> microphones = ['Microfone USB'];
@@ -304,7 +307,7 @@ class _Rust extends Fake implements RustLibApi {
   @override
   Future<UploadStatus> crateApiOnlineSendSession({required int session}) async {
     asked.add('envia $session');
-    return UploadStatus.pending;
+    return upload = afterSend;
   }
 
   @override
@@ -333,7 +336,7 @@ class _Rust extends Fake implements RustLibApi {
   @override
   Future<UploadStatus> crateApiOnlineUploadStatus({
     required int session,
-  }) async => UploadStatus.pending;
+  }) async => upload;
 
   @override
   Future<SettingsView> crateApiSettingsSettings() async => SettingsView(
@@ -342,7 +345,7 @@ class _Rust extends Fake implements RustLibApi {
     threshold: .15,
     delayMs: 67,
     calibratedAt: '2026-12-17T21:30:00',
-    autoUpload: false,
+    autoUpload: oldAuto,
     maxMb: 2000,
     singMusic: 1,
     singVocal: 0,
@@ -440,8 +443,14 @@ class _Rust extends Fake implements RustLibApi {
       songOfHash;
 
   @override
-  Future<ShareStatus> crateApiShareShareStatus({required int session}) async =>
-      share;
+  Future<bool?> crateApiOnlineAutoVoice({required String account}) async =>
+      auto[account];
+
+  @override
+  Future<void> crateApiOnlineSetAutoVoice({
+    required String account,
+    required bool on_,
+  }) async => auto[account] = on_;
 
   @override
   double? crateApiRecordingsBusyProgress() => .4;
@@ -451,13 +460,7 @@ class _Rust extends Fake implements RustLibApi {
 
   @override
   Future<List<SessionCard>> crateApiScoresListSessions() async => [
-    _session(
-      'Ana',
-      8940,
-      recording: '1.json',
-      upload: UploadStatus.ready,
-      share: share,
-    ),
+    _session('Ana', 8940, recording: '1.json', upload: upload),
     _session(null, 2100, id: 2, completed: false),
   ];
 
@@ -594,10 +597,8 @@ SessionCard _session(
   String? recording,
   bool completed = true,
   UploadStatus upload = UploadStatus.notEligible,
-  ShareStatus share = ShareStatus.no,
 }) => SessionCard(
   id: id,
-  share: share,
   upload: upload,
   singer: singer,
   artist: 'Banda Aurora',
@@ -1841,6 +1842,8 @@ void main() {
     // A sessão da Ana pode ir ao placar mundial: O envia (a primeira linha está escolhida).
     expect(find.byIcon(Icons.cloud_upload_outlined), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
+    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.pumpAndSettle();
     expect(rust.asked.last, 'envia 1');
     expect(
       find.text('Na fila do placar mundial: vai quando houver internet'),
@@ -1888,11 +1891,13 @@ void main() {
     await key(tester, LogicalKeyboardKey.keyS);
     expect(find.text('Enviar ao placar mundial'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
+    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.pumpAndSettle();
     expect(rust.asked.last, 'envia 7');
     expect(find.text('Enviar ao placar mundial'), findsNothing);
     expect(
       find.text('Na fila do placar mundial: vai quando houver internet'),
-      findsOneWidget,
+      findsWidgets,
     );
   });
 
@@ -1903,7 +1908,8 @@ void main() {
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     expect(find.text('Placar mundial'), findsWidgets);
-    expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
+    // Sem conta não há o que enviar sozinho.
+    expect(find.byType(Switch), findsNothing);
     expect(find.text('Sair'), findsNothing);
     await go(tester, LogicalKeyboardKey.digit1);
     // Entrar e criar conta ficam no cartão "Novo usuário" (e nas teclas E e C), sem botões no rodapé.
@@ -1951,11 +1957,8 @@ void main() {
     await key(tester, LogicalKeyboardKey.arrowUp);
     // Editar e sair ficam só em Usuários.
     expect(find.text('Sair'), findsNothing);
-    expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
+    expect(find.text('Enviar sozinho as sessões de bia'), findsOneWidget);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
-    await tester.tap(find.byType(Switch));
-    await tester.pumpAndSettle();
-    expect(rust.asked.last, 'autoUpload true');
     await tester.tap(find.text('Usuários'));
     await tester.pumpAndSettle();
     expect(find.text('bia'), findsOneWidget);
@@ -2422,37 +2425,62 @@ void main() {
     expect(find.widgetWithText(TextField, 'Banda Aurora'), findsOneWidget);
   });
 
-  testWidgets('deixar outros ouvirem, e parar de deixar', (tester) async {
+  testWidgets('enviar com autorização e retirar a sessão inteira', (
+    tester,
+  ) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.tab);
-    expect(find.byIcon(Icons.headphones_outlined), findsOneWidget);
-    // O Enter cai no "Cancelar": a voz só vai se a pessoa escolher.
-    await key(tester, LogicalKeyboardKey.keyL);
+    // O Enter cai no "Cancelar": sem autorizar, não vai nada.
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(find.text('Enviar esta sessão ao placar mundial?'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked, isEmpty);
+    rust.afterSend = UploadStatus.sent;
+    await key(tester, LogicalKeyboardKey.keyO);
+    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.pumpAndSettle();
+    expect(rust.asked, ['envia 1']);
+    expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
+    // A mesma tecla retira, se a pessoa confirmar.
+    await key(tester, LogicalKeyboardKey.keyO);
     await key(tester, LogicalKeyboardKey.enter);
     expect(board.asked, isEmpty);
-    await key(tester, LogicalKeyboardKey.keyL);
-    rust.share = ShareStatus.shared;
-    await tester.tap(find.text('Deixar ouvir'));
+    await key(tester, LogicalKeyboardKey.keyO);
+    rust.upload = UploadStatus.ready;
+    await tester.tap(find.text('Retirar'));
     await tester.pumpAndSettle();
-    expect(board.asked, ['deixa 1']);
-    await key(tester, LogicalKeyboardKey.keyL);
-    rust.share = ShareStatus.ready;
-    await tester.tap(find.text('Parar de deixar'));
-    await tester.pumpAndSettle();
-    expect(board.asked, ['deixa 1', 'tira 1']);
-    // A recusa do servidor é explicada.
-    board.failure = OnlineProblem.notBest;
-    await key(tester, LogicalKeyboardKey.keyL);
-    await tester.tap(find.text('Deixar ouvir'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Só a sua melhor nota'), findsOneWidget);
+    expect(board.asked, ['retira 1']);
+    expect(find.text('A sessão saiu do placar mundial'), findsOneWidget);
+    // Sem gravação: explica, sem perguntar.
+    rust.upload = UploadStatus.noRecording;
     await key(tester, LogicalKeyboardKey.tab);
+    await tester.pumpWidget(const SizedBox());
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit4);
+    await key(tester, LogicalKeyboardKey.tab);
+    await key(tester, LogicalKeyboardKey.tab);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(find.textContaining('Sem gravação: a nota só vai'), findsOneWidget);
+    expect(find.text('Enviar esta sessão ao placar mundial?'), findsNothing);
   });
 
-  testWidgets('deixar outros ouvirem pelo resultado', (tester) async {
-    rust.stage.saveUpload = UploadStatus.ready;
+  /// Do cantor com conta ao resultado, com a sessão salva.
+  Future<void> resultOfBia(WidgetTester tester) async {
+    rust.all = [
+      const Singer(
+        id: 5,
+        name: 'bia',
+        sessions: 1,
+        online: 'bia',
+        account: 'u-1',
+        guest: false,
+      ),
+    ];
+    final accounts = Online.instance.accounts;
+    accounts.value = const [OnlineAccount('u-1', 'bia', 'b@x.y')];
+    addTearDown(() => accounts.value = const []);
     await sing(tester);
     rust.stage
       ..t = 20
@@ -2460,17 +2488,49 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    await key(tester, LogicalKeyboardKey.keyL);
-    expect(find.text('Deixar outros ouvirem esta sessão?'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyS);
-    await key(tester, LogicalKeyboardKey.keyL);
-    expect(find.text('Deixar outros ouvirem esta sessão?'), findsOneWidget);
-    rust.share = ShareStatus.shared;
-    await tester.tap(find.text('Deixar ouvir'));
+  }
+
+  testWidgets('envio automático de antes da voz: pergunta uma vez por conta', (
+    tester,
+  ) async {
+    rust
+      ..oldAuto = true
+      ..stage.saveUpload = UploadStatus.ready;
+    await resultOfBia(tester);
+    expect(
+      find.text('Enviar sozinho as sessões de bia, com a voz?'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Cancelar'));
     await tester.pumpAndSettle();
-    expect(board.asked, ['deixa 7']);
-    expect(find.text('Deixar outros ouvirem'), findsNothing);
-    await key(tester, LogicalKeyboardKey.escape);
+    expect(rust.auto, {'u-1': false});
+    expect(rust.asked.where((a) => a.startsWith('envia')), isEmpty);
+  });
+
+  testWidgets('sessão enviada sozinha: avisa, retira e leva à opção', (
+    tester,
+  ) async {
+    rust
+      ..upload = UploadStatus.sent
+      ..stage.saveUpload = UploadStatus.pending;
+    await resultOfBia(tester);
+    expect(find.text('Enviada ao placar mundial'), findsOneWidget);
+    expect(find.text('Retirar do placar mundial'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyA);
+    // Abre direto a opção, uma por conta; ligar pede a autorização e liga a gravação.
+    expect(find.text('Enviar sozinho as sessões de bia'), findsOneWidget);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.auto, isEmpty);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Autorizar'));
+    await tester.pumpAndSettle();
+    expect(rust.auto, {'u-1': true});
+    expect(rust.asked.last, 'record true');
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
   });
 
   testWidgets('o email novo aparece sem reiniciar', (tester) async {
@@ -2555,13 +2615,10 @@ class _Board implements OnlineReader {
   }
 
   @override
-  Future<void> share(int session) async {
+  Future<void> withdraw(int session) async {
     if (failure case final f?) throw OnlineError(f);
-    asked.add('deixa $session');
+    asked.add('retira $session');
   }
-
-  @override
-  Future<void> unshare(int session) async => asked.add('tira $session');
 
   @override
   Future<List<OnlineRank>> places(String songHash, List<String> names) async =>

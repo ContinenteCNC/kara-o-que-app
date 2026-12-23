@@ -2576,65 +2576,28 @@ class TextsIt extends Texts {
       'La password salvata non viene mostrata. Cancellala e digitane un\'altra per cambiarla.';
 
   @override
-  String get keyShare => 'deixar outros ouvirem';
-
-  @override
-  String get keyUnshare => 'parar de deixar ouvir';
-
-  @override
   String get keyHear => 'ouvir a sessão';
 
   @override
-  String get shareThis => 'Deixar outros ouvirem';
-
-  @override
-  String get shareShared =>
-      'Outros podem ouvir esta sessão pelo placar mundial';
-
-  @override
-  String get shareAsk => 'Deixar outros ouvirem esta sessão?';
+  String get shareAsk => 'Enviar esta sessão ao placar mundial?';
 
   @override
   String get shareDetail =>
-      'Sua voz gravada e a curva do que você cantou vão para o placar mundial, junto da nota. Quem tiver uma conta poderá ouvir. A música não é enviada. Você pode parar de deixar quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.';
+      'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode retirá-la quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.';
 
   @override
-  String get shareYes => 'Deixar ouvir';
+  String get shareYes => 'Enviar nota e voz';
 
   @override
-  String get shareWorking => 'Enviando a sua voz…';
-
-  @override
-  String get unshareAsk => 'Parar de deixar ouvir esta sessão?';
-
-  @override
-  String get unshareDetail =>
-      'A voz e a curva saem do servidor. A nota continua no placar mundial.';
-
-  @override
-  String get unshareYes => 'Parar de deixar';
-
-  @override
-  String get unshareWorking => 'Tirando do servidor…';
-
-  @override
-  String get unshareDone => 'Ninguém mais pode ouvir esta sessão';
-
-  @override
-  String get shareNo =>
-      'Só sessões gravadas e que valem para o placar mundial podem ser ouvidas por outros';
-
-  @override
-  String get shareNoCurve =>
-      'Esta sessão é de antes da versão 0.20 e não tem a curva guardada: não dá para deixar ouvir';
+  String get shareWorking => 'Enviando a nota e a voz…';
 
   @override
   String get shareNotBest =>
-      'Só a sua melhor nota em cada música, a que aparece no placar mundial, pode ser ouvida';
+      'Você já tem no placar mundial uma nota igual ou melhor nesta música';
 
   @override
   String get shareFull =>
-      'Acabou o espaço para sessões no servidor. Tente outro dia.';
+      'Acabou o espaço do placar mundial. A sessão fica na fila e tenta de novo depois.';
 
   @override
   String get hearThis => 'Ouvir esta sessão';
@@ -2678,4 +2641,57 @@ class TextsIt extends Texts {
 
   @override
   String get hearVoiceOnly => 'Só a voz: a música não está neste computador';
+
+  @override
+  String get keyWithdraw => 'retirar do placar mundial';
+
+  @override
+  String get withdrawThis => 'Retirar do placar mundial';
+
+  @override
+  String get withdrawAsk => 'Retirar esta sessão do placar mundial?';
+
+  @override
+  String get withdrawDetail =>
+      'A nota, a voz e a curva saem do placar mundial. Neste computador a sessão continua, e você pode enviá-la de novo.';
+
+  @override
+  String get withdrawYes => 'Retirar';
+
+  @override
+  String get withdrawWorking => 'Retirando…';
+
+  @override
+  String get withdrawDone => 'A sessão saiu do placar mundial';
+
+  @override
+  String get uploadNoRecording =>
+      'Sem gravação: a nota só vai ao placar mundial junto com a voz. Ligue \"Gravar minha voz\" antes de cantar';
+
+  @override
+  String get uploadNoCurve =>
+      'Gravada antes da versão 0.20, sem a curva que vai com a voz: não dá para enviá-la';
+
+  @override
+  String get recordNeeded => 'Sem gravar, a nota não pode ir ao placar mundial';
+
+  @override
+  String onlineAutoSendOf(Object name) {
+    return 'Enviar sozinho as sessões de $name';
+  }
+
+  @override
+  String autoVoiceAsk(Object name) {
+    return 'Enviar sozinho as sessões de $name, com a voz?';
+  }
+
+  @override
+  String get autoVoiceDetail =>
+      'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e retirar uma sessão no resultado ou no Histórico.';
+
+  @override
+  String get autoVoiceYes => 'Autorizar';
+
+  @override
+  String get autoVoiceSettings => 'Ajustar o envio automático';
 }

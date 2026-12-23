@@ -1042,7 +1042,7 @@
     }
   },
   "catOnline": "Placar mundial",
-  "onlineIntro": "Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar mundial quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email. Para editar uma conta ou sair dela, use Configurações > Usuários.",
+  "onlineIntro": "Cada usuário entra na sua conta, na tela \"Quem vai cantar?\" (E entra, C cria uma conta), e várias pessoas podem estar cada uma na sua conta neste PC. As notas que valem vão ao placar mundial, sempre com a voz gravada, quando você escolhe (no resultado ou no Histórico) ou todas sozinhas. Lá aparece só o nome de usuário, nunca o email, e quem tem conta pode ouvir. Para editar uma conta ou sair dela, use Configurações > Usuários.",
   "onlineSignIn": "Entrar",
   "onlineSignInHint": "Já tenho uma conta",
   "onlineSignUp": "Criar conta",
@@ -1094,7 +1094,7 @@
     }
   },
   "onlineAutoSend": "Enviar todas as notas sozinho",
-  "onlineAutoSendHint": "Desligado: só vão as notas que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha.",
+  "onlineAutoSendHint": "Desligado: só vão as sessões que você escolher, no resultado ou no Histórico. Ligado: toda nota nova que vale recorde vai sozinha, com a voz.",
   "onlineSendThis": "Enviar ao placar mundial",
   "keySendOnline": "enviar ao placar mundial",
   "uploadPending": "Na fila do placar mundial: vai quando houver internet",
@@ -1444,24 +1444,13 @@
   "usdbSavedPassword": "Senha guardada no Gerenciador de Credenciais do Windows.",
   "usdbForgetSaved": "Esquecer senha guardada",
   "usdbSavedNoReveal": "A senha guardada não é mostrada. Apague e digite para trocar.",
-  "keyShare": "deixar outros ouvirem",
-  "keyUnshare": "parar de deixar ouvir",
   "keyHear": "ouvir a sessão",
-  "shareThis": "Deixar outros ouvirem",
-  "shareShared": "Outros podem ouvir esta sessão pelo placar mundial",
-  "shareAsk": "Deixar outros ouvirem esta sessão?",
-  "shareDetail": "Sua voz gravada e a curva do que você cantou vão para o placar mundial, junto da nota. Quem tiver uma conta poderá ouvir. A música não é enviada. Você pode parar de deixar quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.",
-  "shareYes": "Deixar ouvir",
-  "shareWorking": "Enviando a sua voz…",
-  "unshareAsk": "Parar de deixar ouvir esta sessão?",
-  "unshareDetail": "A voz e a curva saem do servidor. A nota continua no placar mundial.",
-  "unshareYes": "Parar de deixar",
-  "unshareWorking": "Tirando do servidor…",
-  "unshareDone": "Ninguém mais pode ouvir esta sessão",
-  "shareNo": "Só sessões gravadas e que valem para o placar mundial podem ser ouvidas por outros",
-  "shareNoCurve": "Esta sessão é de antes da versão 0.20 e não tem a curva guardada: não dá para deixar ouvir",
-  "shareNotBest": "Só a sua melhor nota em cada música, a que aparece no placar mundial, pode ser ouvida",
-  "shareFull": "Acabou o espaço para sessões no servidor. Tente outro dia.",
+  "shareAsk": "Enviar esta sessão ao placar mundial?",
+  "shareDetail": "A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode retirá-la quando quiser, no Histórico; quem já ouviu pode ter ficado com uma cópia.",
+  "shareYes": "Enviar nota e voz",
+  "shareWorking": "Enviando a nota e a voz…",
+  "shareNotBest": "Você já tem no placar mundial uma nota igual ou melhor nesta música",
+  "shareFull": "Acabou o espaço do placar mundial. A sessão fica na fila e tenta de novo depois.",
   "hearThis": "Ouvir esta sessão",
   "hearNoLogin": "Entre numa conta para usar isto (Configurações > Usuários)",
   "hearGone": "Quem cantou não deixa mais ouvir esta sessão",
@@ -1474,5 +1463,30 @@
   "hearDownload": "Baixar a música",
   "hearOnlyVoice": "Ouvir só a voz",
   "hearDownloading": "Música na fila para baixar. Quando ficar pronta, abra a sessão de novo no placar mundial.",
-  "hearVoiceOnly": "Só a voz: a música não está neste computador"
+  "hearVoiceOnly": "Só a voz: a música não está neste computador",
+  "keyWithdraw": "retirar do placar mundial",
+  "withdrawThis": "Retirar do placar mundial",
+  "withdrawAsk": "Retirar esta sessão do placar mundial?",
+  "withdrawDetail": "A nota, a voz e a curva saem do placar mundial. Neste computador a sessão continua, e você pode enviá-la de novo.",
+  "withdrawYes": "Retirar",
+  "withdrawWorking": "Retirando…",
+  "withdrawDone": "A sessão saiu do placar mundial",
+  "uploadNoRecording": "Sem gravação: a nota só vai ao placar mundial junto com a voz. Ligue \"Gravar minha voz\" antes de cantar",
+  "uploadNoCurve": "Gravada antes da versão 0.20, sem a curva que vai com a voz: não dá para enviá-la",
+  "recordNeeded": "Sem gravar, a nota não pode ir ao placar mundial",
+  "onlineAutoSendOf": "Enviar sozinho as sessões de {name}",
+  "@onlineAutoSendOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceAsk": "Enviar sozinho as sessões de {name}, com a voz?",
+  "@autoVoiceAsk": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceDetail": "Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e retirar uma sessão no resultado ou no Histórico.",
+  "autoVoiceYes": "Autorizar",
+  "autoVoiceSettings": "Ajustar o envio automático"
 }

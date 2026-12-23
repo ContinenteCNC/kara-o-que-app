@@ -357,6 +357,9 @@ class _BeforeScreenState extends State<BeforeScreen> {
                                             ),
                                             '$delete',
                                           )
+                                        : !open.record &&
+                                              open.singer.account != null
+                                        ? tr.recordNeeded
                                         : tr.recordHint,
                                     style: inter(
                                       12,

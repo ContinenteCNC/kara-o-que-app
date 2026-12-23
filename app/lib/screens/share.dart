@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../online.dart';
 import '../rows.dart';
+import '../src/rust/api/online.dart' show UploadStatus;
 import '../src/rust/api/prepare.dart';
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/settings.dart';
@@ -13,40 +14,54 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'add_songs.dart' show confirmPrepare;
 import 'online.dart' show onlineProblemText;
+import 'scores.dart' show uploadText;
 import 'usdb.dart';
 
 String _why(Object e) =>
     e is OnlineError ? onlineProblemText(e) : problemText(e).$1;
 
-/// Deixa outros ouvirem a sessão pelo placar mundial, ou para de deixar. Pergunta sempre: é a voz da pessoa.
-/// `true` = algo mudou.
-Future<bool> changeShare(
+/// Manda uma sessão ao placar mundial, ou retira a que está lá. Pergunta sempre: a nota vai com a voz da pessoa, e
+/// sai com ela. `true` = algo pode ter mudado.
+Future<bool> changeOnline(
   BuildContext context,
   int session,
-  ShareStatus status,
+  UploadStatus status,
 ) async {
-  if (status == ShareStatus.no || status == ShareStatus.noCurve) {
-    tell(context, status == ShareStatus.no ? tr.shareNo : tr.shareNoCurve);
+  final withdraw = status == UploadStatus.sent;
+  if (!withdraw && status != UploadStatus.ready) {
+    tell(context, uploadText(status));
     return false;
   }
-  final stop = status == ShareStatus.shared;
   final yes = await confirm(
     context,
-    title: stop ? tr.unshareAsk : tr.shareAsk,
-    detail: stop ? tr.unshareDetail : tr.shareDetail,
-    yes: stop ? tr.unshareYes : tr.shareYes,
+    title: withdraw ? tr.withdrawAsk : tr.shareAsk,
+    detail: withdraw ? tr.withdrawDetail : tr.shareDetail,
+    yes: withdraw ? tr.withdrawYes : tr.shareYes,
   );
   if (!yes || !context.mounted) return false;
-  tell(context, stop ? tr.unshareWorking : tr.shareWorking);
+  tell(context, withdraw ? tr.withdrawWorking : tr.shareWorking);
   try {
-    final online = Online.instance;
-    await (stop ? online.unshare(session) : online.share(session));
-    if (context.mounted) tell(context, stop ? tr.unshareDone : tr.shareShared);
+    final String done;
+    if (withdraw) {
+      await Online.instance.withdraw(session);
+      done = tr.withdrawDone;
+    } else {
+      done = uploadText(await Online.instance.send(session));
+    }
+    if (context.mounted) tell(context, done);
   } catch (e) {
     if (context.mounted) tell(context, _why(e));
   }
   return true;
 }
+
+/// A autorização, por conta, para mandar sozinho toda nota que vale, com a voz.
+Future<bool> askAutoVoice(BuildContext context, String username) => confirm(
+  context,
+  title: tr.autoVoiceAsk(username),
+  detail: tr.autoVoiceDetail,
+  yes: tr.autoVoiceYes,
+);
 
 enum _Missing { download, voice }
 

@@ -401,7 +401,8 @@ enum Toggle {
   /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
   greenHits,
 
-  /// Toda sessão que vale vai sozinha para o ranking online (padrão: só as escolhidas).
+  /// Envio automático de antes da 0.20, que não levava a voz: quem o tinha ligado é perguntado uma vez, por conta
+  /// ([`super::online::auto_voice`]).
   autoUpload,
 
   /// Música baixada do USDB já é preparada (áudio do YouTube e separação da voz), sem clicar em Preparar.

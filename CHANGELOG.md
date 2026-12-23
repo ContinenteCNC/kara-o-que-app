@@ -2,14 +2,19 @@
 
 ## 0.20.0 (2026-12-23)
 
-Ouvir a sessão de outra pessoa pelo placar mundial (pedido do dono). Textos novos só em pt e en por enquanto. Precisa do
-SQL `supabase/migrations/20261223200000_shared_sessions.sql`.
+A nota vai ao placar mundial junto com a voz, e dá para ouvir a sessão dos outros (pedidos do dono). Textos novos só em pt
+e en por enquanto. Precisa do SQL `supabase/migrations/20261223200000_shared_sessions.sql`; o
+`20261223210000_voice_required.sql` é para a hora do Release.
 
-- **Deixar outros ouvirem** (tecla `L`, no resultado e no Placar > Histórico): manda ao servidor a voz comprimida (cerca
-  de 2,3 MB em 4 minutos) e a curva do que foi cantado. Nunca a música nem o `.txt`. Sempre pergunta, sessão por sessão,
-  inclusive com o envio automático de notas ligado. A mesma tecla no Histórico para de deixar e apaga do servidor.
-- Só a melhor nota da pessoa em cada música, a que aparece no placar, pode ser ouvida. Só gravações feitas a partir desta
-  versão, que guarda a curva ao lado da gravação.
+- **Enviar ao placar mundial** agora manda a nota, a voz comprimida (cerca de 2,3 MB em 4 minutos) e a curva do que foi
+  cantado, e pergunta antes. Sem autorizar a voz, a nota não vai. Nunca vão a música nem o `.txt`.
+- Só vai sessão gravada nesta versão ou mais nova (a curva é guardada ao lado da gravação). Quem tem conta e está com a
+  gravação desligada vê o aviso antes de cantar.
+- **Envio automático**: a autorização é por conta, dada uma vez, ao ligar. Quem já o tinha ligado é perguntado uma vez. No
+  resultado, o aviso de que a sessão foi enviada tem um link para essa opção.
+- **Retirar do placar mundial** (no resultado e no Histórico, tecla `O`): sai a sessão inteira, nota, voz e curva. No
+  computador ela continua.
+- Fica no servidor só a melhor sessão de cada pessoa em cada música.
 - **Ouvir** (fones ao lado da nota, ou tecla `O`, em Placar > Mundial): baixa a voz e toca com a música deste computador.
   A nota e a curva são as originais, sem recalcular. Precisa de uma conta. Sem a música, o programa oferece baixá-la do
   USDB ou tocar só a voz. A voz de outra pessoa não pode ser exportada.

@@ -1,8 +1,9 @@
 //! Ranking online: conta ligada a um cantor e fila de envio. A rede e o login ficam no Flutter
 //! (pacote `supabase`, Dart puro); aqui só o que é do banco local.
 //!
-//! Por padrão nada vai sozinho: a pessoa escolhe a sessão ("Enviar ao ranking online", no resultado e no
-//! histórico). Com `online.auto_send` ligado, toda sessão que vale entra na fila ao ser salva.
+//! A nota só vai com a voz de quem cantou, e com autorização (pedido do dono, 0.20). Por padrão nada vai sozinho: a
+//! pessoa escolhe a sessão ("Enviar ao placar mundial", no resultado e no histórico). Quem autoriza o envio automático
+//! na sua conta tem toda sessão que vale na fila ao ser salva.
 
 use super::{AppError, Problem};
 use crate::data::data;
@@ -34,6 +35,10 @@ pub enum UploadStatus {
     NotEligible,
     /// Completa e sem pulos, mas de antes da 0.11: falta o resumo nota por nota que o servidor confere.
     NoSummary,
+    /// Valeria, mas não foi gravada, ou a gravação foi apagada: a nota só vai com a voz.
+    NoRecording,
+    /// Gravada antes da 0.20: falta a curva cantada, que vai junto.
+    NoCurve,
     /// Valeria, mas o cantor não está ligado a uma conta.
     NoAccount,
     /// Pode ser enviada: falta a pessoa escolher.
@@ -47,14 +52,31 @@ pub enum UploadStatus {
 
 pub(crate) fn status_of(s: &Session, linked: &[i64]) -> UploadStatus {
     match s.upload {
-        Some(State::Pending) => UploadStatus::Pending,
-        Some(State::Sent) => UploadStatus::Sent,
-        Some(State::Refused) => UploadStatus::Refused,
-        None if !s.counts_online() || s.user_id.is_none() => UploadStatus::NotEligible,
-        None if !s.can_upload() => UploadStatus::NoSummary,
-        None if s.user_id.is_some_and(|u| linked.contains(&u)) => UploadStatus::Ready,
-        None => UploadStatus::NoAccount,
+        // Sem `shared`, é de antes da 0.20: foi (ou ia) sem a voz e não vale mais.
+        Some(State::Sent) if s.shared => return UploadStatus::Sent,
+        Some(State::Refused) => return UploadStatus::Refused,
+        _ => {}
     }
+    if !s.counts_online() || s.user_id.is_none() {
+        return UploadStatus::NotEligible;
+    }
+    if !s.can_upload() {
+        return UploadStatus::NoSummary;
+    }
+    let recording = s.recording_json.as_deref().map(Path::new);
+    let Some(json) = recording.filter(|j| j.is_file()) else {
+        return UploadStatus::NoRecording;
+    };
+    if !json.with_extension("curva").is_file() {
+        return UploadStatus::NoCurve;
+    }
+    if !s.user_id.is_some_and(|u| linked.contains(&u)) {
+        return UploadStatus::NoAccount;
+    }
+    if s.upload == Some(State::Pending) && s.shared {
+        return UploadStatus::Pending;
+    }
+    UploadStatus::Ready
 }
 
 /// O estado de uma sessão.
@@ -66,7 +88,7 @@ pub fn upload_status(session: i64) -> Result<UploadStatus, AppError> {
     Ok(status_of(&s, &d.db.linked_users()?))
 }
 
-/// Põe a sessão na fila (a pessoa escolheu enviar). O Flutter chama `flush` logo depois. Se a música
+/// Põe a sessão na fila (a pessoa autorizou mandar a nota com a voz). O Flutter chama `flush` logo depois. Se a música
 /// mudou ou não confere com o resumo, a sessão fica como recusada e não vai.
 pub fn send_session(session: i64) -> Result<UploadStatus, AppError> {
     let s = {
@@ -100,15 +122,16 @@ pub fn send_session(session: i64) -> Result<UploadStatus, AppError> {
             UploadStatus::Refused
         }
         None => {
-            d.db.set_upload(session, State::Pending, None)?;
+            d.db.queue_upload(session)?;
             UploadStatus::Pending
         }
     })
 }
 
-/// Uma nota esperando envio, pronta para `submit_score`.
+/// Uma nota esperando envio, pronta para `submit_session`. A voz vem de [`super::share::share_files`].
 pub struct Upload {
     pub session: i64,
+    pub points: i64,
     pub song_hash: String,
     /// Texto das notas de onde sai o hash; o servidor guarda no primeiro envio da música.
     pub chart: String,
@@ -146,6 +169,7 @@ pub fn pending_uploads(account: String) -> Result<Vec<Upload>, AppError> {
         }
         out.push(Upload {
             session: s.id,
+            points: s.score.unwrap_or_default(),
             chart: koq_core::summary::chart(&song.expect("conferida acima")),
             song_hash: hash,
             summary,
@@ -162,10 +186,43 @@ pub fn pending_count(account: String) -> Result<u32, AppError> {
     Ok(data()?.db.pending_uploads(&account)?.len() as u32)
 }
 
-/// O servidor aceitou; `remote` é o número da nota lá.
-pub fn upload_sent(session: i64, remote: i64) -> Result<(), AppError> {
+/// O servidor aceitou; `remote` é o número da nota lá, e `replaced`, as notas da mesma pessoa que saíram.
+pub fn upload_sent(session: i64, remote: i64, replaced: Vec<i64>) -> Result<(), AppError> {
+    let d = data()?;
+    d.db.clear_remote(&replaced)?;
     let note = remote.to_string();
-    Ok(data()?.db.set_upload(session, State::Sent, Some(&note))?)
+    Ok(d.db.set_upload(session, State::Sent, Some(&note))?)
+}
+
+/// Saiu da fila sem ir, ou a pessoa a retirou do placar mundial: pode ser enviada de novo.
+pub fn upload_cleared(session: i64) -> Result<(), AppError> {
+    Ok(data()?.db.clear_upload(session)?)
+}
+
+/// Uma sessão no placar mundial: a conta e o número da nota lá.
+pub struct SentScore {
+    pub account: String,
+    pub score: i64,
+}
+
+/// `None` = não está no placar mundial, ou o cantor saiu da conta.
+pub fn sent_score(session: i64) -> Result<Option<SentScore>, AppError> {
+    let d = data()?;
+    let s = d.db.session(session)?.ok_or(Problem::Storage)?;
+    let account = d.db.account(s.user_id)?;
+    Ok(account.zip(s.remote).map(|(a, score)| SentScore {
+        account: a.id,
+        score,
+    }))
+}
+
+/// A conta autorizou mandar sozinho toda nota que vale, com a voz? `None` = ainda não respondeu.
+pub fn auto_voice(account: String) -> Result<Option<bool>, AppError> {
+    Ok(data()?.db.auto_voice(&account)?)
+}
+
+pub fn set_auto_voice(account: String, on: bool) -> Result<(), AppError> {
+    Ok(data()?.db.set_auto_voice(&account, on)?)
 }
 
 /// O servidor recusou de vez (`code` = o `hint` do erro). Falta de rede NÃO chama isto: a nota fica na fila.
@@ -279,6 +336,10 @@ mod tests {
 
     #[test]
     fn the_status_says_why_a_session_cannot_go() {
+        let dir = std::env::temp_dir().join(format!("koq-status-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let json = dir.join("a.json");
+        std::fs::write(&json, "{}").unwrap();
         let full = Session {
             user_id: Some(1),
             calc: CALC,
@@ -288,9 +349,31 @@ mod tests {
             ranked: true,
             song_hash: Some("h".into()),
             summary: Some("{}".into()),
+            recording_json: Some(json.to_string_lossy().into_owned()),
             ..Session::default()
         };
+        assert_eq!(status_of(&full, &[1]), UploadStatus::NoCurve);
+        std::fs::write(dir.join("a.curva"), "").unwrap();
         assert_eq!(status_of(&full, &[1]), UploadStatus::Ready);
+        let silent = Session {
+            recording_json: None,
+            ..full.clone()
+        };
+        assert_eq!(status_of(&silent, &[1]), UploadStatus::NoRecording);
+        // Na fila ou no placar desde antes da 0.20, sem a voz: falta autorizar.
+        for upload in [State::Pending, State::Sent] {
+            let before = Session {
+                upload: Some(upload),
+                ..full.clone()
+            };
+            assert_eq!(status_of(&before, &[1]), UploadStatus::Ready);
+        }
+        let queued = Session {
+            upload: Some(State::Pending),
+            shared: true,
+            ..full.clone()
+        };
+        assert_eq!(status_of(&queued, &[1]), UploadStatus::Pending);
         assert_eq!(status_of(&full, &[2]), UploadStatus::NoAccount);
         let old = Session {
             summary: None,
@@ -309,8 +392,12 @@ mod tests {
         assert_eq!(status_of(&nobody, &[1]), UploadStatus::NotEligible);
         let sent = Session {
             upload: Some(State::Sent),
-            ..old
+            shared: true,
+            // Continua no placar mesmo que a gravação saia do PC.
+            recording_json: None,
+            ..full
         };
         assert_eq!(status_of(&sent, &[1]), UploadStatus::Sent);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

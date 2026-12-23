@@ -85,7 +85,8 @@ pub enum Toggle {
     Monitor,
     /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
     GreenHits,
-    /// Toda sessão que vale vai sozinha para o ranking online (padrão: só as escolhidas).
+    /// Envio automático de antes da 0.20, que não levava a voz: quem o tinha ligado é perguntado uma vez, por conta
+    /// ([`super::online::auto_voice`]).
     AutoUpload,
     /// Música baixada do USDB já é preparada (áudio do YouTube e separação da voz), sem clicar em Preparar.
     UsdbAutoPrepare,

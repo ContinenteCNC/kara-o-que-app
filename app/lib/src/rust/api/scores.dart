@@ -9,8 +9,6 @@ import 'online.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-import 'share.dart';
-
 /// Todas as sessões, da mais nova para a mais antiga.
 Future<List<SessionCard>> listSessions() =>
     RustLib.instance.api.crateApiScoresListSessions();
@@ -24,9 +22,6 @@ class SessionCard {
 
   /// Ranking online.
   final UploadStatus upload;
-
-  /// Se outros podem ouvi-la pelo placar mundial.
-  final ShareStatus share;
   final String? singer;
   final String artist;
   final String title;
@@ -58,7 +53,6 @@ class SessionCard {
   const SessionCard({
     required this.id,
     required this.upload,
-    required this.share,
     this.singer,
     required this.artist,
     required this.title,
@@ -78,7 +72,6 @@ class SessionCard {
   int get hashCode =>
       id.hashCode ^
       upload.hashCode ^
-      share.hashCode ^
       singer.hashCode ^
       artist.hashCode ^
       title.hashCode ^
@@ -100,7 +93,6 @@ class SessionCard {
           runtimeType == other.runtimeType &&
           id == other.id &&
           upload == other.upload &&
-          share == other.share &&
           singer == other.singer &&
           artist == other.artist &&
           title == other.title &&

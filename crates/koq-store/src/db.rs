@@ -99,7 +99,7 @@ const EXERCISE: &str = "
 ALTER TABLE sessions ADD COLUMN exercise INTEGER;
 ";
 
-/// A pessoa deixou outros ouvirem a sessão pelo placar mundial (1), desde a 0.20.
+/// A pessoa autorizou mandar a voz junto da nota (1), desde a 0.20. Sem isto, a nota não vai ao placar mundial.
 const SHARED: &str = "
 ALTER TABLE sessions ADD COLUMN shared INTEGER;
 ";
@@ -535,7 +535,7 @@ impl Db {
         // Uma sessão em outro tom que já estava na fila (antes da 0.12.1) não sai mais.
         let mut q = self.sql.prepare(&format!(
             "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
-             WHERE s.upload = 'pending' AND u.account = ?1 AND {ORIGINAL} \
+             WHERE s.upload = 'pending' AND s.shared = 1 AND u.account = ?1 AND {ORIGINAL} \
              ORDER BY s.started_at, s.id"
         ))?;
         let rows = q.query_map([account], Session::read)?;
@@ -599,23 +599,54 @@ impl Db {
         Ok(())
     }
 
-    /// Outros podem (ou não podem mais) ouvir a sessão pelo placar mundial.
-    pub fn set_shared(&self, session: i64, shared: bool) -> Result<()> {
+    /// A pessoa autorizou mandar a nota com a voz (`shared`): entra na fila.
+    pub fn queue_upload(&self, session: i64) -> Result<()> {
         self.sql.execute(
-            "UPDATE sessions SET shared = ?2 WHERE id = ?1",
-            params![session, shared],
+            "UPDATE sessions SET upload = 'pending', upload_note = NULL, shared = 1 WHERE id = ?1",
+            [session],
         )?;
         Ok(())
     }
 
-    /// O servidor tirou estas notas (números de lá): outra sessão tomou o lugar delas.
-    pub fn unshare_remote(&self, remote: &[i64]) -> Result<()> {
+    /// Não está mais na fila nem no placar mundial: pode ser enviada de novo.
+    pub fn clear_upload(&self, session: i64) -> Result<()> {
+        self.sql.execute(
+            "UPDATE sessions SET upload = NULL, upload_note = NULL, shared = 0 WHERE id = ?1",
+            [session],
+        )?;
+        Ok(())
+    }
+
+    /// O servidor tirou estas notas (números de lá): um recorde novo tomou o lugar delas.
+    pub fn clear_remote(&self, remote: &[i64]) -> Result<()> {
         for id in remote {
             self.sql.execute(
-                "UPDATE sessions SET shared = 0 WHERE upload = 'sent' AND upload_note = ?1",
+                "UPDATE sessions SET upload = NULL, upload_note = NULL, shared = 0 \
+                 WHERE upload = 'sent' AND upload_note = ?1",
                 [id.to_string()],
             )?;
         }
+        Ok(())
+    }
+
+    /// A conta autorizou mandar sozinho as notas com a voz? `None` = ainda não respondeu.
+    pub fn auto_voice(&self, account: &str) -> Result<Option<bool>> {
+        let value: Option<String> = self
+            .sql
+            .query_row(
+                "SELECT value FROM settings WHERE key = ?1",
+                [format!("auto_voice:{account}")],
+                |r| r.get(0),
+            )
+            .optional()?;
+        Ok(value.map(|v| v == "1"))
+    }
+
+    pub fn set_auto_voice(&self, account: &str, on: bool) -> Result<()> {
+        self.sql.execute(
+            "INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)",
+            params![format!("auto_voice:{account}"), if on { "1" } else { "0" }],
+        )?;
         Ok(())
     }
 
@@ -756,9 +787,9 @@ impl Db {
             "INSERT INTO sessions (user_id, song_txt, artist, title, started_at, finished_at, \
              score_pct, score, ranked, completed, seeks, recording_flac, recording_json, \
              karaoke_version, precision, coverage, calc, transpose, song_hash, summary, upload, speed, \
-             exercise) \
+             exercise, shared) \
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, \
-             ?19, ?20, ?21, ?22, ?23)",
+             ?19, ?20, ?21, ?22, ?23, ?24)",
             params![
                 s.user_id,
                 song_key(Path::new(&s.song_txt))?,
@@ -783,6 +814,7 @@ impl Db {
                 s.upload.map(Upload::code),
                 s.speed.filter(|s| *s != 100),
                 s.exercise,
+                s.shared,
             ],
         )?;
         Ok(self.sql.last_insert_rowid())
@@ -1227,7 +1259,7 @@ mod tests {
         assert_eq!(db.accounts().unwrap()[&a.id], bia);
         assert_eq!(db.account(None).unwrap(), None);
         let mut s = session(&a, "x/T.txt", "2026-12-01T10:00:00", 5000);
-        s.upload = Some(Upload::Pending);
+        (s.upload, s.shared) = (Some(Upload::Pending), true);
         let first = db.add_session(&s).unwrap();
         s.started_at = "2026-12-02T10:00:00".into();
         let second = db.add_session(&s).unwrap();
@@ -1249,6 +1281,17 @@ mod tests {
             let all = db.pending_uploads("u-1").unwrap();
             all.into_iter().map(|s| s.id).collect()
         };
+        // Na fila desde antes da 0.20, sem autorização para a voz: não sai.
+        let silent = Session {
+            shared: false,
+            started_at: "2026-11-28T10:00:00".into(),
+            ..s.clone()
+        };
+        let silent = db.add_session(&silent).unwrap();
+        assert_eq!(ids(&db), [scale, first, second]);
+        db.queue_upload(silent).unwrap();
+        assert_eq!(ids(&db), [silent, scale, first, second]);
+        db.clear_upload(silent).unwrap();
         assert_eq!(ids(&db), [scale, first, second]);
         db.set_upload(first, Upload::Sent, Some("17")).unwrap();
         assert_eq!(ids(&db), [scale, second]);
@@ -1270,6 +1313,14 @@ mod tests {
             db.session(first).unwrap().unwrap().upload,
             Some(Upload::Sent)
         );
+        // Um recorde novo tirou a nota 17 do servidor.
+        db.clear_remote(&[17]).unwrap();
+        let cleared = db.session(first).unwrap().unwrap();
+        assert!(cleared.upload.is_none() && !cleared.shared);
+        assert_eq!(db.auto_voice("u-1").unwrap(), None);
+        db.set_auto_voice("u-1", true).unwrap();
+        assert_eq!(db.auto_voice("u-1").unwrap(), Some(true));
+        assert_eq!(db.auto_voice("u-2").unwrap(), None);
         assert!(db.session(999).unwrap().is_none());
         db.link_account(b.id, None).unwrap();
         assert_eq!(db.user_of_account("u-1").unwrap(), None);

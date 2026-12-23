@@ -2,7 +2,6 @@
 
 use super::AppError;
 use super::online::{UploadStatus, status_of};
-use super::share::{ShareStatus, share_of};
 use crate::data::data;
 use koq_store::db::CALC;
 use std::path::Path;
@@ -11,8 +10,6 @@ pub struct SessionCard {
     pub id: i64,
     /// Ranking online.
     pub upload: UploadStatus,
-    /// Se outros podem ouvi-la pelo placar mundial.
-    pub share: ShareStatus,
     pub singer: Option<String>,
     pub artist: String,
     pub title: String,
@@ -44,7 +41,6 @@ pub fn list_sessions() -> Result<Vec<SessionCard>, AppError> {
     let cards = sessions.into_iter().map(|s| SessionCard {
         id: s.id,
         upload: status_of(&s, &linked),
-        share: share_of(&s, &linked),
         practice: s.is_practice(),
         old_count: s.calc != CALC,
         recording_deleted: s.recording_deleted_at.is_some(),

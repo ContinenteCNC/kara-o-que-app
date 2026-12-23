@@ -312,14 +312,19 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Ko-fi: só o ícone, ao lado da versão na barra lateral (`home.dart`), além do link em Configurações.
 - Abas do Placar: Histórico, Local, Mundial (`_View`, na ordem das abas); abre em Local. No código, Local é `records`.
 
-## Ouvir sessões pelo placar mundial (0.20.0, pedido do dono 2026-12-23)
-- Vão só a voz (MP3 mono VBR V5, com o tag do LAME: abre alinhado amostra a amostra; medido 2,25 MB em 240 s) e a curva
-  (`.curva`, `koq_store::curve`, gravada ao lado do FLAC em toda gravação desde a 0.20). Nunca a música nem o `.txt`. Nada
-  é recalculado ao ouvir. Permissão por sessão, sempre com pergunta (`screens/share.dart`), nunca pelo envio automático.
-- SQL `20261223200000_shared_sessions.sql`: bucket privado `sessoes` (`<conta>/<nota>.mp3|.curva`), só a melhor nota de cada
-  pessoa por música, total de 900 MB (`sessions_limit`), ouvir pede login. `top` e `places` ganham `score_id` e `shared`;
-  o app funciona com o SQL antigo (só não mostra os fones).
-- Quem bate a própria nota precisa liberar de novo: a antiga some do placar e sai do servidor quando a nova é liberada.
+## Nota com a voz e ouvir sessões pelo placar mundial (0.20.0, pedidos do dono 2026-12-23)
+- DECIDIDO pelo dono: a nota só vai ao placar mundial com a voz, com autorização (sem ela não vai nenhuma das duas), e
+  retirar tira a sessão inteira, nunca só a voz. As notas sem voz são apagadas no Release (começar do zero).
+- Vão a voz (MP3 mono VBR V5, com o tag do LAME: abre alinhado amostra a amostra; medido 2,25 MB em 240 s) e a curva
+  (`.curva`, `koq_store::curve`, ao lado do FLAC em toda gravação desde a 0.20). Nunca a música nem o `.txt`. Nada é
+  recalculado ao ouvir.
+- `sessions.shared` = a pessoa autorizou a voz. `sent` ou `pending` sem `shared` é de antes da 0.20 e volta a `Ready`,
+  `NoCurve` ou `NoRecording`. Envio automático por conta: `settings` `auto_voice:<conta>` (sem valor = ainda não
+  perguntado); `online.auto_send` só diz quem o tinha antes da 0.20.
+- SQL `20261223200000_shared_sessions.sql`: bucket privado `sessoes` (`<conta>/<código>.mp3|.curva`). `submit_session`
+  exige os dois arquivos e apaga as outras notas da pessoa na música; `withdraw_score`; `session_check` antes de enviar;
+  total de 900 MB (`sessions_limit`, ~400 sessões de 4 min); ouvir pede login. `20261223210000_voice_required.sql` (só no
+  Release): fecha o `submit_score` da 0.19 e APAGA as notas sem voz.
 - Ouvir: `Online.hear` baixa para `cache/sessoes` (200 MB) e confere sempre se ainda é permitido; `song_with_hash` acha a
   música e `Playback::open_shared` desloca voz e curva se o `#GAP` for outro. Sem a música: só a voz, com o `chart`.
 - Excluir a conta apaga os arquivos ANTES do `delete_account` (o banco não apaga do Storage).

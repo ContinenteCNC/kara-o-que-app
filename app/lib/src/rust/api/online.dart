@@ -33,7 +33,7 @@ Future<PlatformInt64?> linkedSinger({required String account}) =>
 Future<UploadStatus> uploadStatus({required PlatformInt64 session}) =>
     RustLib.instance.api.crateApiOnlineUploadStatus(session: session);
 
-/// Põe a sessão na fila (a pessoa escolheu enviar). O Flutter chama `flush` logo depois. Se a música
+/// Põe a sessão na fila (a pessoa autorizou mandar a nota com a voz). O Flutter chama `flush` logo depois. Se a música
 /// mudou ou não confere com o resumo, a sessão fica como recusada e não vai.
 Future<UploadStatus> sendSession({required PlatformInt64 session}) =>
     RustLib.instance.api.crateApiOnlineSendSession(session: session);
@@ -47,14 +47,31 @@ Future<List<Upload>> pendingUploads({required String account}) =>
 Future<int> pendingCount({required String account}) =>
     RustLib.instance.api.crateApiOnlinePendingCount(account: account);
 
-/// O servidor aceitou; `remote` é o número da nota lá.
+/// O servidor aceitou; `remote` é o número da nota lá, e `replaced`, as notas da mesma pessoa que saíram.
 Future<void> uploadSent({
   required PlatformInt64 session,
   required PlatformInt64 remote,
+  required Int64List replaced,
 }) => RustLib.instance.api.crateApiOnlineUploadSent(
   session: session,
   remote: remote,
+  replaced: replaced,
 );
+
+/// Saiu da fila sem ir, ou a pessoa a retirou do placar mundial: pode ser enviada de novo.
+Future<void> uploadCleared({required PlatformInt64 session}) =>
+    RustLib.instance.api.crateApiOnlineUploadCleared(session: session);
+
+/// `None` = não está no placar mundial, ou o cantor saiu da conta.
+Future<SentScore?> sentScore({required PlatformInt64 session}) =>
+    RustLib.instance.api.crateApiOnlineSentScore(session: session);
+
+/// A conta autorizou mandar sozinho toda nota que vale, com a voz? `None` = ainda não respondeu.
+Future<bool?> autoVoice({required String account}) =>
+    RustLib.instance.api.crateApiOnlineAutoVoice(account: account);
+
+Future<void> setAutoVoice({required String account, required bool on_}) =>
+    RustLib.instance.api.crateApiOnlineSetAutoVoice(account: account, on_: on_);
 
 /// O servidor recusou de vez (`code` = o `hint` do erro). Falta de rede NÃO chama isto: a nota fica na fila.
 Future<void> uploadRefused({
@@ -113,9 +130,29 @@ class SavedLogin {
           token == other.token;
 }
 
-/// Uma nota esperando envio, pronta para `submit_score`.
+/// Uma sessão no placar mundial: a conta e o número da nota lá.
+class SentScore {
+  final String account;
+  final PlatformInt64 score;
+
+  const SentScore({required this.account, required this.score});
+
+  @override
+  int get hashCode => account.hashCode ^ score.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SentScore &&
+          runtimeType == other.runtimeType &&
+          account == other.account &&
+          score == other.score;
+}
+
+/// Uma nota esperando envio, pronta para `submit_session`. A voz vem de [`super::share::share_files`].
 class Upload {
   final PlatformInt64 session;
+  final PlatformInt64 points;
   final String songHash;
 
   /// Texto das notas de onde sai o hash; o servidor guarda no primeiro envio da música.
@@ -129,6 +166,7 @@ class Upload {
 
   const Upload({
     required this.session,
+    required this.points,
     required this.songHash,
     required this.chart,
     required this.summary,
@@ -140,6 +178,7 @@ class Upload {
   @override
   int get hashCode =>
       session.hashCode ^
+      points.hashCode ^
       songHash.hashCode ^
       chart.hashCode ^
       summary.hashCode ^
@@ -153,6 +192,7 @@ class Upload {
       other is Upload &&
           runtimeType == other.runtimeType &&
           session == other.session &&
+          points == other.points &&
           songHash == other.songHash &&
           chart == other.chart &&
           summary == other.summary &&
@@ -168,6 +208,12 @@ enum UploadStatus {
 
   /// Completa e sem pulos, mas de antes da 0.11: falta o resumo nota por nota que o servidor confere.
   noSummary,
+
+  /// Valeria, mas não foi gravada, ou a gravação foi apagada: a nota só vai com a voz.
+  noRecording,
+
+  /// Gravada antes da 0.20: falta a curva cantada, que vai junto.
+  noCurve,
 
   /// Valeria, mas o cantor não está ligado a uma conta.
   noAccount,

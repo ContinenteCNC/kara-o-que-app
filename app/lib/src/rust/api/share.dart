@@ -8,31 +8,11 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `heard_files`, `heard_folder`, `share_of`, `trim`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `eq`, `fmt`
-
-Future<ShareStatus> shareStatus({required PlatformInt64 session}) =>
-    RustLib.instance.api.crateApiShareShareStatus(session: session);
-
-/// `None` = a sessão ainda não chegou ao placar mundial, ou o cantor saiu da conta.
-Future<ShareTarget?> shareTarget({required PlatformInt64 session}) =>
-    RustLib.instance.api.crateApiShareShareTarget(session: session);
+// These functions are ignored because they are not marked as `pub`: `heard_files`, `heard_folder`, `trim`
 
 /// Comprime a voz (cerca de 1 s) e junta a curva.
 Future<ShareFiles> shareFiles({required PlatformInt64 session}) =>
     RustLib.instance.api.crateApiShareShareFiles(session: session);
-
-/// O servidor liberou a sessão; `replaced` = as notas que deixaram de ser ouvidas por causa dela.
-Future<void> shareDone({
-  required PlatformInt64 session,
-  required Int64List replaced,
-}) => RustLib.instance.api.crateApiShareShareDone(
-  session: session,
-  replaced: replaced,
-);
-
-Future<void> shareUndone({required PlatformInt64 session}) =>
-    RustLib.instance.api.crateApiShareShareUndone(session: session);
 
 /// O `.txt` da biblioteca com estas notas e com áudio, se há um.
 Future<String?> songWithHash({required String hash}) =>
@@ -53,7 +33,7 @@ Future<void> keepShared({
   curve: curve,
 );
 
-/// A pessoa tirou a sessão do placar: a cópia daqui também sai.
+/// A pessoa retirou a sessão do placar: a cópia daqui também sai.
 Future<void> forgetShared({required PlatformInt64 score}) =>
     RustLib.instance.api.crateApiShareForgetShared(score: score);
 
@@ -79,38 +59,6 @@ class ShareFiles {
           voice == other.voice &&
           curve == other.curve &&
           usdb == other.usdb;
-}
-
-/// Se outros podem ouvir uma sessão pelo placar mundial.
-enum ShareStatus {
-  /// Não vale para o placar mundial, ou não foi gravada.
-  no,
-
-  /// Gravada antes da 0.20: falta a curva cantada.
-  noCurve,
-
-  /// Falta a pessoa deixar.
-  ready,
-  shared,
-}
-
-/// A nota de uma sessão no servidor e a conta dela.
-class ShareTarget {
-  final String account;
-  final PlatformInt64 score;
-
-  const ShareTarget({required this.account, required this.score});
-
-  @override
-  int get hashCode => account.hashCode ^ score.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ShareTarget &&
-          runtimeType == other.runtimeType &&
-          account == other.account &&
-          score == other.score;
 }
 
 /// Uma sessão liberada, como o servidor a descreve.

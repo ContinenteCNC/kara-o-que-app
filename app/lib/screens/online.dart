@@ -29,6 +29,7 @@ String onlineProblemText(Object e) {
     OnlineProblem.samePassword => tr.accountSamePassword,
     OnlineProblem.noLogin => tr.hearNoLogin,
     OnlineProblem.notBest => tr.shareNotBest,
+    OnlineProblem.noVoice => tr.errVoice,
     OnlineProblem.full => tr.shareFull,
     OnlineProblem.gone => tr.hearGone,
     OnlineProblem.other => tr.onlineOther,
@@ -112,8 +113,8 @@ Future<int?> linkTo(
 /// na tela de usuários.
 List<Widget> onlineRows(
   BuildContext context, {
-  required bool autoSend,
-  required void Function(bool) onAutoSend,
+  required Map<String, bool> auto,
+  required void Function(OnlineAccount account, bool on) onAuto,
   required VoidCallback changed,
 }) {
   final online = Online.instance;
@@ -124,13 +125,15 @@ List<Widget> onlineRows(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Text(tr.onlineIntro, style: inter(14, color: Palco.secondary)),
     ),
-    SwitchRow(
-      tr.onlineAutoSend,
-      hint: tr.onlineAutoSendHint,
-      value: autoSend,
-      onChanged: onAutoSend,
-      autofocus: true,
-    ),
+    // Cada pessoa autoriza a própria voz.
+    for (final (i, a) in online.accounts.value.indexed)
+      SwitchRow(
+        tr.onlineAutoSendOf(a.username),
+        hint: tr.onlineAutoSendHint,
+        value: auto[a.id] ?? false,
+        onChanged: (on) => onAuto(a, on),
+        autofocus: i == 0,
+      ),
     ActionRow(
       tr.onlineQueue,
       hint: tr.onlineQueueHint(total),
