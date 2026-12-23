@@ -21,7 +21,7 @@ Nei karaoke di sempre ogni nota diventa un sì o un no: hai preso il riquadro o 
 - 🎶 **Suona le tue canzoni UltraStar** (`.txt` + audio) così come sono, anche in sottocartelle.
 - 〰️ **Curva continua della voce**, con lancetta dell'intonazione e "centri in verde" per vedere subito cosa ha fatto punti.
 - 🏆 **Punteggio da 0 a 10.000**, note d'oro, classifica per canzone e cronologia di ogni cantante.
-- 🌍 **Classifica mondiale facoltativa**: crea un account e invia i punteggi che vuoi alla classifica su internet. Lì compare solo il tuo nome utente. Senza account tutto funziona offline. [Privacy](PRIVACY.md#english).
+- 🌍 **Classifica mondiale facoltativa**: crea un account e invia i punteggi che vuoi alla classifica su internet. Lì compare solo il tuo nome utente. Senza account tutto funziona offline. Ogni punteggio va con la tua voce registrata, con la tua autorizzazione, e chi ha un account può ascoltare le sessioni degli altri. [Privacy](PRIVACY.md#english).
 - 🎙️ **Registra la tua voce** e riascoltala con la base, con riverbero, equalizzatore e compressore. Esporta in MP3 o WAV.
 - 🎚️ **Cambia tonalità** (da -6 a +6 semitoni) e **tempo** (dal 50% al 150%) della canzone, insieme o separatamente, per esercitarti o adattarla alla tua voce.
 - 🔊 **Stesso volume per tutte le canzoni** e **la tua voce nelle casse**, dal vivo.
@@ -133,7 +133,7 @@ Tasti durante la canzone:
 Alla fine compaiono il punteggio, le note d'oro, l'intonazione media (quanto sei rimasto vicino al centro delle note), la riga migliore e la classifica della canzone.
 
 - **S** salva in classifica. **F** salva fuori classifica (resta nella cronologia ma non conta per i record). **D** scarta.
-- **O** invia alla classifica mondiale (quando l'utente ha un account).
+- **O** invia alla classifica mondiale (quando l'utente ha un account). Il punteggio va insieme alla tua voce registrata e alla curva di ciò che hai cantato, e il programma chiede prima; senza la voce, il punteggio non va. Se lì hai già un punteggio uguale o più alto, il pulsante è grigio.
 - **C** canta di nuovo.
 
 Contano per i record solo le canzoni intere, senza salti e che non sono allenamento.
@@ -146,7 +146,7 @@ La sezione **Punteggi** ha tre schede (`Tab` cambia):
 
 - **Cronologia**: tutte le sessioni, dalla più recente. `←` `→` filtrano per utente. `Invio` ascolta la registrazione della sessione. La nuvola di ogni riga mostra lo stato nella classifica mondiale: si può inviare (grigia), in coda, inviata (verde) o rifiutata; **O** invia la sessione scelta e, per una sessione che non può partire, spiega perché.
 - **Locale**: le canzoni con il 1° posto di questo computer; `↑` `↓` scelgono e compare la top della canzone. **O** apre la stessa canzone nella classifica mondiale.
-- **Mondiale**: la classifica di tutti. A sinistra, l'elenco generale delle canzoni con quante persone le hanno cantate e chi è 1°; `←` `→` passano da **Tutte** a **Solo le mie**. A destra, la top 20 della canzone scelta, con gli utenti di questo computer evidenziati e la loro posizione anche fuori dalla top. Ogni persona compare con il suo risultato migliore.
+- **Mondiale**: la classifica di tutti. A sinistra, l'elenco generale delle canzoni con quante persone le hanno cantate e chi è 1°; `←` `→` passano da **Tutte** a **Solo le mie**. A destra, la top 20 della canzone scelta, con gli utenti di questo computer evidenziati e la loro posizione anche fuori dalla top. Ogni persona compare con il suo risultato migliore. Il triangolo accanto a un punteggio (o **O**) suona quella sessione con la canzone del tuo computer; serve un account. Se la canzone non è sul computer, il programma crea la scala, scarica la stessa versione di USDB o suona solo la voce. **Togli** (o `Canc`), sui punteggi degli account di questo computer, leva dalla classifica mondiale l'intera sessione: punteggio, voce e curva.
 
 ![Punteggi > Cronologia: le sessioni e la nuvola di ciascuna](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -163,6 +163,7 @@ Nella sezione **Registrazioni** (o con `Invio` su una riga della Cronologia):
 - `T` attiva e disattiva gli **effetti** (riverbero, equalizzatore, compressione e il volume extra della voce). `F` regola gli effetti. Il file registrato tiene sempre la tua voce originale; gli effetti valgono solo all'ascolto e all'esportazione.
 - `E` **esporta**: voce e musica o solo voce, in MP3 o WAV, così come suona (con i volumi e gli effetti del momento).
 - `Canc` cancella la registrazione, dopo conferma. Il punteggio resta nella cronologia.
+- **Manca la canzone**: la canzone non è più sul computer. All'apertura, il programma crea di nuovo la scala o propone di scaricare la stessa versione di USDB; se non conosce la versione, suona solo la voce.
 
 ![Registrazioni: le registrazioni di ogni utente](docs/img/tutorial-en/06-gravacoes.png)
 
@@ -213,7 +214,7 @@ In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambia
 - Punteggi, utenti e impostazioni: `%APPDATA%\Kara-o-que`. Disinstallare il programma non li cancella.
 - Registrazioni ed esportazioni: nelle cartelle scelte in **Impostazioni > Registrazioni**.
 - Accesso alla classifica mondiale: nella **Gestione credenziali di Windows**, una voce per account. La password non viene mai salvata, solo il token che rinnova l'accesso. **Esci** cancella la voce.
-- Alla classifica mondiale vanno solo il nome utente, la canzone (artista, titolo e un codice ricavato dalle note) e il riepilogo del punteggio. Dettagli in [Privacy](PRIVACY.md#english).
+- Alla classifica mondiale vanno solo il nome utente, il paese (se ne scegli uno), la canzone (artista, titolo, le note che danno punti e il numero USDB, se c'è), il riepilogo del punteggio e la tua voce con la curva di ciò che hai cantato, solo con la tua autorizzazione. La musica e il testo non vengono mai inviati. Dettagli in [Privacy](PRIVACY.md#english).
 
 ### 13. Quando qualcosa non va
 

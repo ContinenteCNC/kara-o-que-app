@@ -21,7 +21,7 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 - 🎶 **Speelt je UltraStar-nummers** (`.txt` + audio) zoals ze zijn, in submappen.
 - 〰️ **Doorlopende toonhoogtecurve**, met een stemnaald en "treffers in groen" om meteen te zien wat telde.
 - 🏆 **Score van 0 tot 10.000**, gouden noten, scorebord per nummer en de geschiedenis van elke gebruiker.
-- 🌍 **Optionele wereldranglijst**: maak een account en stuur de scores die je kiest naar het scorebord op internet. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde pc. Alleen je gebruikersnaam is daar te zien. Zonder account werkt alles offline. [Privacy](PRIVACY.md#english).
+- 🌍 **Optionele wereldranglijst**: maak een account en stuur de scores die je kiest naar het scorebord op internet. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde pc. Alleen je gebruikersnaam is daar te zien. Zonder account werkt alles offline. Elke score gaat met je opgenomen stem, met jouw toestemming, en iedereen met een account kan naar sessies van anderen luisteren. [Privacy](PRIVACY.md#english).
 - 🎙️ **Neem je stem op** en luister terug met de instrumentale versie, met galm, EQ en compressor. Exporteer naar MP3 of WAV.
 - 🎚️ **Verander de toonsoort** (-6 tot +6 halve tonen) en het **tempo** (50% tot 150%) van het nummer, samen of apart, om te oefenen of zodat het bij je stem past.
 - 🔊 **Hetzelfde volume voor elk nummer** en **je stem live meeluisteren** via de luidsprekers.
@@ -133,7 +133,7 @@ Toetsen tijdens het nummer:
 Aan het eind zie je de score, de gouden noten, de gemiddelde zuiverheid (hoe dicht je bij het midden van de noten bleef), de beste regel en het scorebord van het nummer.
 
 - **S** slaat op in het scorebord. **F** slaat op buiten het scorebord (blijft in de geschiedenis, maar telt niet voor records). **D** gooit weg.
-- **O** stuurt naar de wereldranglijst (als de gebruiker een account heeft).
+- **O** stuurt naar de wereldranglijst (als de gebruiker een account heeft). De score gaat samen met je opgenomen stem en de curve van wat je zong, en het programma vraagt het eerst; zonder de stem gaat de score niet. Heb je daar al een gelijke of hogere score, dan is de knop grijs.
 - **C** zingt opnieuw.
 
 Alleen hele nummers, zonder overslaan en geen oefening, tellen voor records.
@@ -146,7 +146,7 @@ Het onderdeel **Scores** heeft drie tabbladen (`Tab` wisselt):
 
 - **Geschiedenis**: alle sessies, de nieuwste eerst. `←` `→` filteren op gebruiker. `Enter` speelt de opname van die sessie. De wolk op elke regel toont de status in de wereldranglijst: kan verstuurd worden (grijs), in de wachtrij, verstuurd (groen) of geweigerd; **O** verstuurt de gekozen sessie en legt bij een sessie die niet kan uit waarom.
 - **Lokaal**: de nummers met de 1e plaats van deze computer; `↑` `↓` kiezen en de top van het nummer verschijnt. **O** opent hetzelfde nummer in de wereldranglijst.
-- **Wereld**: het scorebord van iedereen. Links de algemene lijst van nummers met hoeveel mensen ze zongen en wie 1e is; `←` `→` wisselen tussen **Alle** en **Alleen de mijne**. Rechts de top 20 van het gekozen nummer, met de gebruikers van deze computer gemarkeerd en hun plaats, ook buiten de top. Iedereen staat er met zijn beste resultaat.
+- **Wereld**: het scorebord van iedereen. Links de algemene lijst van nummers met hoeveel mensen ze zongen en wie 1e is; `←` `→` wisselen tussen **Alle** en **Alleen de mijne**. Rechts de top 20 van het gekozen nummer, met de gebruikers van deze computer gemarkeerd en hun plaats, ook buiten de top. Iedereen staat er met zijn beste resultaat. Het driehoekje naast een score (of **O**) speelt die sessie met het nummer op jouw computer; daarvoor heb je een account nodig. Staat het nummer niet op de computer, dan maakt het programma de toonladder, downloadt het dezelfde USDB-versie of speelt het alleen de stem. **Weghalen** (of `Del`), bij scores van de accounts op deze computer, haalt de hele sessie van de wereldranglijst: score, stem en curve.
 
 ![Scores > Geschiedenis: de sessies en de wolk van elk](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -163,6 +163,7 @@ In het onderdeel **Opnames** (of met `Enter` op een regel van de Geschiedenis):
 - `T` zet de **effecten** aan en uit (galm, equalizer, compressie en het extra stemvolume). `F` stelt de effecten in. Het opgenomen bestand bewaart altijd je originele stem; effecten gelden alleen bij het luisteren en exporteren.
 - `E` **exporteert**: stem en muziek of alleen stem, als MP3 of WAV, zoals het nu klinkt (met de huidige volumes en effecten).
 - `Delete` wist de opname, na bevestiging. De score blijft in de geschiedenis.
+- **Nummer ontbreekt**: het nummer staat niet meer op de computer. Bij het openen maakt het programma de toonladder opnieuw of biedt het aan dezelfde USDB-versie te downloaden; kent het de versie niet, dan speelt het alleen de stem.
 
 ![Opnames: de opnames van elke gebruiker](docs/img/tutorial-en/06-gravacoes.png)
 
@@ -213,7 +214,7 @@ In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-mode
 - Scores, gebruikers en instellingen: `%APPDATA%\Kara-o-que`. De-installeren wist ze niet.
 - Opnames en exports: in de mappen gekozen in **Instellingen > Opnames**.
 - Login van de wereldranglijst: in **Windows Referentiebeheer**, één item per account. Het wachtwoord wordt nooit bewaard, alleen het token dat de login vernieuwt. **Uitloggen** wist het item.
-- De wereldranglijst krijgt alleen de gebruikersnaam, het nummer (artiest, titel en een code uit de noten) en de samenvatting van de score. Details in [Privacy](PRIVACY.md#english).
+- De wereldranglijst krijgt alleen de gebruikersnaam, het land (als je er een kiest), het nummer (artiest, titel, de noten die punten geven en het USDB-nummer, als dat er is), de samenvatting van de score en je stem met de curve van wat je zong, alleen met jouw toestemming. De muziek en de tekst worden nooit verstuurd. Details in [Privacy](PRIVACY.md#english).
 
 ### 13. Als iets niet goed gaat
 

@@ -21,7 +21,7 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 - 🎶 **Spielt deine UltraStar-Songs** (`.txt` + Audio) so, wie sie sind, auch in Unterordnern.
 - 〰️ **Durchgehende Tonhöhenkurve**, mit Stimmnadel und "Treffer in Grün", um sofort zu sehen, was gezählt hat.
 - 🏆 **Punkte von 0 bis 10.000**, goldene Noten, Bestenliste pro Song und Verlauf jeder Person.
-- 🌍 **Optionale Weltrangliste**: Konto anlegen und die Ergebnisse, die du willst, an die Internet-Bestenliste senden. Dort steht nur dein Benutzername. Ohne Konto läuft alles offline. [Datenschutz](PRIVACY.md#english).
+- 🌍 **Optionale Weltrangliste**: Konto anlegen und die Ergebnisse, die du willst, an die Internet-Bestenliste senden. Dort steht nur dein Benutzername. Ohne Konto läuft alles offline. Jedes Ergebnis geht mit deiner aufgenommenen Stimme, mit deiner Erlaubnis, und wer ein Konto hat, kann die Sitzungen anderer anhören. [Datenschutz](PRIVACY.md#english).
 - 🎙️ **Nimm deine Stimme auf** und hör sie später mit dem Instrumental, mit Hall, Equalizer und Kompressor. Export als MP3 oder WAV.
 - 🎚️ **Tonart** (-6 bis +6 Halbtöne) und **Tempo** (50 % bis 150 %) des Liedes ändern, zusammen oder einzeln, zum Üben oder passend zu deiner Stimme.
 - 🔊 **Gleiche Lautstärke für alle Songs** und **deine Stimme live über die Lautsprecher**.
@@ -133,7 +133,7 @@ Tasten während des Lieds:
 Am Ende siehst du Punkte, goldene Noten, die durchschnittliche Intonation (wie nah du an der Mitte der Noten warst), die beste Zeile und die Bestenliste des Lieds.
 
 - **S** speichert in der Wertung. **F** speichert außerhalb der Wertung (bleibt im Verlauf, zählt aber nicht für Rekorde). **D** verwirft.
-- **O** sendet an die Weltrangliste (wenn der Benutzer ein Konto hat).
+- **O** sendet an die Weltrangliste (wenn der Benutzer ein Konto hat). Die Punkte gehen zusammen mit deiner aufgenommenen Stimme und der Kurve deines Gesangs, und das Programm fragt vorher; ohne die Stimme gehen die Punkte nicht. Hast du dort schon gleich viele oder mehr Punkte, ist der Knopf grau.
 - **C** singt nochmal.
 
 Für Rekorde zählen nur ganze Lieder, ohne Sprünge und keine Übung.
@@ -146,7 +146,7 @@ Der Bereich **Punkte** hat drei Reiter (`Tab` wechselt):
 
 - **Verlauf**: alle Sitzungen, die neueste zuerst. `←` `→` filtern nach Benutzer. `Enter` spielt die Aufnahme der Sitzung. Die Wolke jeder Zeile zeigt den Stand in der Weltrangliste: kann gesendet werden (grau), in der Warteschlange, gesendet (grün) oder abgelehnt; **O** sendet die gewählte Sitzung und erklärt bei einer Sitzung, die nicht gehen kann, warum.
 - **Lokal**: die Lieder mit dem 1. Platz dieses Computers; `↑` `↓` wählen, und die Bestenliste des Lieds erscheint. **O** öffnet dasselbe Lied in der Weltrangliste.
-- **Welt**: die Rangliste aller. Links die Gesamtliste der Lieder mit der Zahl der Sänger und dem Ersten; `←` `→` wechseln zwischen **Alle** und **Nur meine**. Rechts die Top 20 des gewählten Lieds, mit den Benutzern dieses Computers hervorgehoben und ihrer Platzierung auch außerhalb der Top. Jede Person erscheint mit ihrem besten Ergebnis.
+- **Welt**: die Rangliste aller. Links die Gesamtliste der Lieder mit der Zahl der Sänger und dem Ersten; `←` `→` wechseln zwischen **Alle** und **Nur meine**. Rechts die Top 20 des gewählten Lieds, mit den Benutzern dieses Computers hervorgehoben und ihrer Platzierung auch außerhalb der Top. Jede Person erscheint mit ihrem besten Ergebnis. Das Dreieck neben einem Ergebnis (oder **O**) spielt diese Sitzung mit dem Lied auf deinem Computer; dafür brauchst du ein Konto. Fehlt das Lied, erstellt das Programm die Tonleiter, lädt dieselbe USDB-Version herunter oder spielt nur die Stimme. **Entfernen** (oder `Entf`) bei den Ergebnissen der Konten dieses Computers nimmt die ganze Sitzung aus der Weltrangliste: Punkte, Stimme und Kurve.
 
 ![Punkte > Verlauf: die Sitzungen und die Wolke jeder einzelnen](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -163,6 +163,7 @@ Im Bereich **Aufnahmen** (oder mit `Enter` auf einer Zeile im Verlauf):
 - `T` schaltet die **Effekte** an und aus (Hall, Equalizer, Kompression und die zusätzliche Stimmlautstärke). `F` stellt die Effekte ein. Die Aufnahmedatei behält immer deine Originalstimme; Effekte wirken nur beim Anhören und Exportieren.
 - `E` **exportiert**: Stimme und Musik oder nur Stimme, als MP3 oder WAV, so wie es gerade klingt (mit den aktuellen Lautstärken und Effekten).
 - `Entf` löscht die Aufnahme nach Bestätigung. Die Punkte bleiben im Verlauf.
+- **Lied fehlt**: Das Lied ist nicht mehr auf dem Computer. Beim Öffnen erstellt das Programm die Tonleiter neu oder bietet an, dieselbe USDB-Version herunterzuladen; kennt es die Version nicht, spielt es nur die Stimme.
 
 ![Aufnahmen: die Aufnahmen jedes Benutzers](docs/img/tutorial-en/06-gravacoes.png)
 
@@ -213,7 +214,7 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 - Punkte, Benutzer und Einstellungen: `%APPDATA%\Kara-o-que`. Deinstallieren löscht sie nicht.
 - Aufnahmen und Exporte: in den Ordnern aus **Einstellungen > Aufnahmen**.
 - Anmeldung zur Weltrangliste: in der **Windows-Anmeldeinformationsverwaltung**, ein Eintrag pro Konto. Das Passwort wird nie gespeichert, nur das Token, das die Anmeldung erneuert. **Abmelden** löscht den Eintrag.
-- Die Weltrangliste erhält nur den Benutzernamen, das Lied (Interpret, Titel und einen aus den Noten gebildeten Code) und die Zusammenfassung der Punkte. Details unter [Datenschutz](PRIVACY.md#english).
+- Die Weltrangliste erhält nur den Benutzernamen, das Land (wenn du eines wählst), das Lied (Interpret, Titel, die Noten, die Punkte geben, und die USDB-Nummer, falls vorhanden), die Zusammenfassung der Punkte und deine Stimme mit der Kurve deines Gesangs, nur mit deiner Erlaubnis. Musik und Text werden nie gesendet. Details unter [Datenschutz](PRIVACY.md#english).
 
 ### 13. Wenn etwas nicht klappt
 

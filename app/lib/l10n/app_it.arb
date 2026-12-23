@@ -175,6 +175,8 @@
   "saveOff": "Salva fuori classifica",
   "discard": "Scarta",
   "singAgain": "Canta di nuovo",
+  "saving": "Salvataggio…",
+  "savingWait": "La sessione si sta ancora salvando. Riprova tra un momento.",
   "savedBoth": "Punteggio e registrazione salvati.",
   "savedScore": "Punteggio salvato.",
   "saveBothHint": "Salvare conserva il punteggio e la registrazione della tua voce.",
@@ -283,7 +285,7 @@
       }
     }
   },
-  "accountDeleteDetail": "L’account, il nome utente e tutti i punteggi mandati alla classifica mondiale vengono cancellati per sempre. Su questo computer l’utente resta, con la cronologia e le registrazioni, ma senza account.",
+  "accountDeleteDetail": "L’account, il nome utente e tutti i punteggi e le voci mandati alla classifica mondiale vengono cancellati per sempre. Su questo computer l’utente resta, con la cronologia e le registrazioni, ma senza account.",
   "accountDeletePassword": "Scrivi la password per confermare.",
   "accountDeleted": "Account eliminato. L’utente resta su questo computer, senza account.",
   "forgotPassword": "Password dimenticata",
@@ -310,6 +312,9 @@
   "deleteRecording": "Cancellare la registrazione?",
   "deleteRecordingDetail": "{title}, {when}. Il file sparisce per sempre; il punteggio resta nella cronologia.",
   "sungFor": "{time} cantati",
+  "lostSong": "Manca la canzone",
+  "lostTip": "La canzone non è più su questo computer. Apri la registrazione per recuperarla o per ascoltare solo la voce.",
+  "lostUnknown": "Il programma non sa da quale versione di USDB viene questa canzone, quindi non può scaricarla. Puoi ascoltare solo la voce.",
   "cantOpen": "Impossibile aprire",
   "openingRecording": "Apertura della registrazione…",
   "escGoesBack": "Esc torna all’elenco",
@@ -550,7 +555,7 @@
   "foldOn": "sì",
   "foldOff": "no",
   "catOnline": "Classifica mondiale",
-  "onlineIntro": "Ogni utente accede al suo account nella schermata «Chi canta?» (E accede, C crea un account), e più persone possono essere ognuna nel proprio account su questo computer. I punteggi validi vanno nella classifica mondiale quando scegli (nel risultato o nella Cronologia) o tutti automaticamente. Lì appare solo il nome utente, mai l’email. Per modificare un account o uscirne, usa Impostazioni > Utenti.",
+  "onlineIntro": "Ogni utente accede al suo account nella schermata «Chi canta?» (E accede, C crea un account), e più persone possono essere ognuna nel proprio account su questo computer. I punteggi validi vanno nella classifica mondiale, sempre con la voce registrata, quando scegli (nel risultato o nella Cronologia) o tutti automaticamente. Lì appare solo il nome utente, mai l’email, e chi ha un account può ascoltare. Per modificare un account o uscirne, usa Impostazioni > Utenti.",
   "onlineSignIn": "Accedi",
   "onlineSignInHint": "Ho già un account",
   "onlineSignUp": "Crea account",
@@ -581,7 +586,7 @@
   "onlineTooMany": "Troppi tentativi. Aspetta qualche minuto.",
   "onlineOther": "La classifica non l'ha accettato ora. Riprova più tardi.",
   "onlineAutoSend": "Invia tutti i punteggi automaticamente",
-  "onlineAutoSendHint": "Spento: vanno solo i punteggi che scegli, nel risultato o nella Cronologia. Acceso: ogni nuovo punteggio valido parte da solo.",
+  "onlineAutoSendHint": "Spento: vanno solo le sessioni che scegli, nel risultato o nella Cronologia. Acceso: ogni nuovo punteggio valido parte da solo, con la voce.",
   "onlineSendThis": "Invia alla classifica mondiale",
   "keySendOnline": "invia alla classifica",
   "uploadPending": "In coda per la classifica mondiale: parte quando c'è internet",
@@ -785,5 +790,63 @@
   "usdbPage": "Pagina {n}",
   "usdbSavedPassword": "Password salvata in Gestione credenziali di Windows.",
   "usdbForgetSaved": "Dimentica la password salvata",
-  "usdbSavedNoReveal": "La password salvata non viene mostrata. Cancellala e digitane un'altra per cambiarla."
+  "usdbSavedNoReveal": "La password salvata non viene mostrata. Cancellala e digitane un'altra per cambiarla.",
+  "keyHear": "ascoltare la sessione",
+  "shareAsk": "Inviare questa sessione alla classifica mondiale?",
+  "shareDetail": "Il punteggio va insieme alla tua voce registrata e alla curva di ciò che hai cantato. Chi ha un account potrà ascoltarla. La canzone non viene inviata. Senza la voce, il punteggio non va. In classifica resta solo la tua sessione migliore per ogni canzone, e puoi toglierla quando vuoi in Punteggi > Mondiale; chi l’ha già ascoltata può averne tenuto una copia.",
+  "shareYes": "Invia punteggio e voce",
+  "shareWorking": "Invio del punteggio e della voce…",
+  "shareNotBest": "Hai già nella classifica mondiale un punteggio uguale o migliore per questa canzone",
+  "shareBetter": "Hai già {points} punti per questa canzone nella classifica mondiale. Entra solo un punteggio più alto.",
+  "@shareBetter": {
+    "placeholders": {
+      "points": {}
+    }
+  },
+  "shareFull": "La classifica mondiale non ha più spazio. La sessione resta in coda e verrà ritentata più tardi.",
+  "hearThis": "Ascolta questa sessione",
+  "hearNoLogin": "Accedi a un account per usare questa funzione (Impostazioni > Utenti)",
+  "hearGone": "Questa sessione non è più condivisa",
+  "hearNone": "Nessuno ha ancora condiviso una sessione di questa canzone",
+  "hearWho": "Chi ascoltare?",
+  "hearLoading": "Scaricamento della sessione…",
+  "hearScale": "Creazione di questa scala nella tua libreria…",
+  "hearMissing": "Non hai questa canzone",
+  "hearMissingDownload": "Il programma può scaricarla ora da USDB e YouTube e separare la voce. Alla fine la sessione si apre da sola. Oppure ascolta subito solo la voce, con la curva.",
+  "hearMissingUnknown": "Questa sessione non dice quale versione di USDB è stata cantata, quindi il programma non può scaricarla. Puoi ascoltare solo la voce, con la curva.",
+  "hearDownload": "Scarica la canzone",
+  "hearOnlyVoice": "Ascolta solo la voce",
+  "fetchTitle": "Preparazione della canzone",
+  "fetchHint": "La sessione si apre da sola quando la canzone è pronta. Se chiudi, la preparazione continua e la canzone va nella Libreria.",
+  "fetchOther": "La canzone su questo computer non è la versione che è stata cantata, oppure manca l’audio. Puoi ascoltare solo la voce.",
+  "fetchLogin": "Accedi a USDB per scaricare la canzone",
+  "fetchLoginHint": "La canzone viene scaricata con il tuo account USDB. La password resta nella cassaforte di Windows.",
+  "hearVoiceOnly": "Solo la voce: la canzone non è su questo computer",
+  "keyWithdraw": "togliere dalla classifica mondiale",
+  "withdrawThis": "Togli dalla classifica mondiale",
+  "withdrawAsk": "Togliere questa sessione dalla classifica mondiale?",
+  "withdrawDetail": "Il punteggio, la voce e la curva escono dalla classifica mondiale. Sul computer dove è stata cantata la sessione resta, e può essere inviata di nuovo.",
+  "withdrawYes": "Togli",
+  "withdrawWorking": "Rimozione…",
+  "withdrawDone": "La sessione è uscita dalla classifica mondiale",
+  "uploadNoRecording": "Senza registrazione: il punteggio va alla classifica mondiale solo insieme alla voce. Attiva «Registra la mia voce» prima di cantare",
+  "uploadNoCurve": "Registrata prima della versione 0.20, senza la curva che accompagna la voce: non si può inviare",
+  "recordNeeded": "Senza registrare, il punteggio non può andare alla classifica mondiale",
+  "onlineAutoSendOf": "Invia da sole le sessioni di {name}",
+  "@onlineAutoSendOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceAsk": "Inviare da sole le sessioni di {name}, con la voce?",
+  "@autoVoiceAsk": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceDetail": "Ogni nuovo punteggio valido va alla classifica mondiale insieme alla voce registrata, senza chiedere di nuovo. Chi ha un account potrà ascoltarla. Deve autorizzarlo solo la persona a cui appartiene la voce. Puoi spegnerlo in Impostazioni > Classifica mondiale e togliere una sessione in Punteggi > Mondiale.",
+  "autoVoiceYes": "Autorizza",
+  "autoVoiceSettings": "Regola l’invio automatico",
+  "withdrawWho": "Quale sessione togliere?",
+  "withdrawNone": "Non hai sessioni di questa canzone nella classifica mondiale"
 }

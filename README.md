@@ -21,7 +21,7 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 - 🎶 **Toca as suas músicas do UltraStar** (`.txt` + áudio), do jeito que já estão, em subpastas.
 - 〰️ **Curva contínua da voz**, com ponteiro de afinação e "acertos em verde" para ver na hora o que valeu ponto.
 - 🏆 **Nota de 0 a 10.000**, notas douradas, placar por música e histórico de cada usuário.
-- 🌍 **Placar mundial opcional**: crie uma conta e mande as notas que quiser para o placar mundial. Várias pessoas podem estar cada uma na sua conta no mesmo PC, e no programa aparece o placar de todo mundo. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. [Privacidade](PRIVACY.md).
+- 🌍 **Placar mundial opcional**: crie uma conta e mande as notas que quiser para o placar mundial. Várias pessoas podem estar cada uma na sua conta no mesmo PC, e no programa aparece o placar de todo mundo. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. Cada nota vai com a sua voz gravada, com a sua autorização, e quem tem conta pode ouvir as sessões dos outros. [Privacidade](PRIVACY.md).
 - 🎙️ **Grave a sua voz** e ouça depois com o instrumental, com reverb, equalizador e compressor. Exporte em MP3 ou WAV.
 - 🎚️ **Mude o tom** (de -6 a +6 semitons) e o **andamento** (de 50% a 150%) da música, juntos ou separados, para treinar ou caber na sua voz.
 - 🔊 **Mesmo volume em todas as músicas** e **retorno da sua voz na caixa de som**, ao vivo.
@@ -133,7 +133,7 @@ Teclas durante a música:
 No fim aparecem a nota, as douradas, a afinação média (o quanto você ficou perto do centro das notas), a melhor frase e o placar daquela música.
 
 - **S** salva no placar. **F** salva fora do placar (fica no histórico, mas não conta para recorde). **D** descarta.
-- **O** envia ao placar mundial (quando o usuário tem conta).
+- **O** envia ao placar mundial (quando o usuário tem conta). A nota vai junto com a sua voz gravada e a curva do que você cantou, e o programa pergunta antes; sem a voz, a nota não vai. Se você já tem lá uma nota igual ou maior, o botão fica cinza.
 - **C** canta de novo.
 
 Só contam para recorde as músicas inteiras, sem pulos e que não são treino.
@@ -146,7 +146,7 @@ A seção **Placar** tem três abas (`Tab` troca):
 
 - **Histórico**: todas as sessões, da mais nova para a mais antiga. `←` `→` filtram por usuário. `Enter` ouve a gravação daquela sessão. A nuvem de cada linha mostra o estado no placar mundial: pode enviar (cinza), na fila, enviada (verde) ou recusada; **O** envia a sessão escolhida, e numa sessão que não pode ir explica o porquê.
 - **Local**: as músicas com o 1º lugar deste computador; `↑` `↓` escolhem e o top da música aparece. **O** abre a mesma música no placar mundial.
-- **Mundial**: o placar de todo mundo. À esquerda, a lista geral das músicas com quantas pessoas cantaram e quem está em 1º; `←` `→` alternam entre **Todas** e **Só as que tenho**. À direita, o top 20 da música escolhida, com os usuários deste computador em destaque e a posição deles mesmo quando estão fora do top. Cada pessoa aparece com o seu melhor resultado.
+- **Mundial**: o placar de todo mundo. À esquerda, a lista geral das músicas com quantas pessoas cantaram e quem está em 1º; `←` `→` alternam entre **Todas** e **Só as que tenho**. À direita, o top 20 da música escolhida, com os usuários deste computador em destaque e a posição deles mesmo quando estão fora do top. Cada pessoa aparece com o seu melhor resultado. O triângulo ao lado de uma nota (ou **O**) toca aquela sessão com a música do seu computador; precisa de uma conta. Se a música não estiver no computador, o programa cria a escala, baixa a mesma versão do USDB ou toca só a voz. **Tirar** (ou `Del`), nas notas das contas deste computador, remove do placar mundial a sessão inteira: nota, voz e curva.
 
 ![Placar > Histórico: as sessões e a nuvem de cada uma](docs/img/tutorial/09-placar-historico.png)
 
@@ -163,6 +163,7 @@ Na seção **Gravações** (ou com `Enter` numa linha do Histórico):
 - `T` liga e desliga os **efeitos** (reverberação, equalizador, compressão e o volume extra da voz). `F` ajusta os efeitos. O arquivo gravado guarda sempre a sua voz original; os efeitos entram só ao ouvir e ao exportar.
 - `E` **exporta**: voz e música ou só a voz, em MP3 ou WAV, como está tocando (com os volumes e efeitos de agora).
 - `Delete` apaga a gravação, com confirmação. A nota continua no histórico.
+- **Sem a música**: a música saiu do computador. Ao abrir, o programa cria a escala de novo ou oferece baixar a mesma versão do USDB; sem saber a versão, toca só a voz.
 
 ![Gravações: a lista das gravações de cada usuário](docs/img/tutorial/06-gravacoes.png)
 
@@ -213,7 +214,7 @@ Em **Configurações > Músicas e separação > Modelo de separação** dá para
 - Notas, usuários e configurações: `%APPDATA%\Kara-o-que`. Desinstalar o programa não apaga.
 - Gravações e exportações: nas pastas escolhidas em **Configurações > Gravações**.
 - Login do placar mundial: no **Gerenciador de Credenciais do Windows**, uma entrada por conta. A senha nunca é guardada, só o token que renova o login. **Sair da conta** apaga a entrada.
-- No placar mundial vão só o nome de usuário, a música (artista, título e um código das notas) e o resumo da nota. Detalhes em [Privacidade](PRIVACY.md).
+- No placar mundial vão só o nome de usuário, o país (se você escolher um), a música (artista, título, as notas que valem pontos e o número no USDB, quando há), o resumo da nota e a sua voz com a curva do que você cantou, só com a sua autorização. A música e a letra nunca vão. Detalhes em [Privacidade](PRIVACY.md).
 
 ### 13. Quando algo não vai bem
 

@@ -175,6 +175,8 @@
   "saveOff": "Außerhalb der Wertung speichern",
   "discard": "Verwerfen",
   "singAgain": "Nochmal singen",
+  "saving": "Wird gespeichert…",
+  "savingWait": "Die Sitzung wird noch gespeichert. Versuch es gleich noch einmal.",
   "savedBoth": "Punkte und Aufnahme gespeichert.",
   "savedScore": "Punkte gespeichert.",
   "saveBothHint": "Speichern behält die Punkte und die Aufnahme deiner Stimme.",
@@ -283,7 +285,7 @@
       }
     }
   },
-  "accountDeleteDetail": "Das Konto, der Benutzername und alle an die Weltrangliste gesendeten Punkte werden für immer gelöscht. Auf diesem Computer bleibt der Benutzer mit Verlauf und Aufnahmen, aber ohne Konto.",
+  "accountDeleteDetail": "Das Konto, der Benutzername und alle an die Weltrangliste gesendeten Punkte und Stimmen werden für immer gelöscht. Auf diesem Computer bleibt der Benutzer mit Verlauf und Aufnahmen, aber ohne Konto.",
   "accountDeletePassword": "Gib zur Bestätigung das Passwort ein.",
   "accountDeleted": "Konto gelöscht. Der Benutzer bleibt auf diesem Computer, ohne Konto.",
   "forgotPassword": "Passwort vergessen",
@@ -310,6 +312,9 @@
   "deleteRecording": "Aufnahme löschen?",
   "deleteRecordingDetail": "{title}, {when}. Die Datei ist endgültig weg; die Punkte bleiben im Verlauf.",
   "sungFor": "{time} gesungen",
+  "lostSong": "Lied fehlt",
+  "lostTip": "Das Lied ist nicht mehr auf diesem Computer. Öffne die Aufnahme, um es zurückzuholen oder nur die Stimme zu hören.",
+  "lostUnknown": "Das Programm weiß nicht, aus welcher USDB-Version dieses Lied stammt, und kann es deshalb nicht herunterladen. Du kannst nur die Stimme hören.",
   "cantOpen": "Lässt sich nicht öffnen",
   "openingRecording": "Aufnahme wird geöffnet…",
   "escGoesBack": "Esc führt zurück zur Liste",
@@ -550,7 +555,7 @@
   "foldOn": "an",
   "foldOff": "aus",
   "catOnline": "Weltrangliste",
-  "onlineIntro": "Jeder Benutzer meldet sich auf dem Bildschirm „Wer singt?“ in seinem Konto an (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Weltrangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Um ein Konto zu bearbeiten oder dich abzumelden, nutze Einstellungen > Benutzer.",
+  "onlineIntro": "Jeder Benutzer meldet sich auf dem Bildschirm „Wer singt?“ in seinem Konto an (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Weltrangliste, immer mit der aufgenommenen Stimme, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail, und wer ein Konto hat, kann zuhören. Um ein Konto zu bearbeiten oder dich abzumelden, nutze Einstellungen > Benutzer.",
   "onlineSignIn": "Anmelden",
   "onlineSignInHint": "Ich habe schon ein Konto",
   "onlineSignUp": "Konto erstellen",
@@ -581,7 +586,7 @@
   "onlineTooMany": "Zu viele Versuche. Warte ein paar Minuten.",
   "onlineOther": "Die Rangliste hat es gerade nicht angenommen. Später erneut versuchen.",
   "onlineAutoSend": "Alle Punkte automatisch senden",
-  "onlineAutoSendHint": "Aus: Nur die Punkte, die du auswählst, im Ergebnis oder im Verlauf. An: Jedes neue rekordfähige Ergebnis geht von selbst.",
+  "onlineAutoSendHint": "Aus: Nur die Sitzungen, die du auswählst, im Ergebnis oder im Verlauf. An: Jedes neue rekordfähige Ergebnis geht von selbst, mit der Stimme.",
   "onlineSendThis": "An die Weltrangliste senden",
   "keySendOnline": "an Weltrangliste",
   "uploadPending": "Wartet auf die Weltrangliste: wird gesendet, sobald Internet da ist",
@@ -785,5 +790,63 @@
   "usdbPage": "Seite {n}",
   "usdbSavedPassword": "Passwort in der Windows-Anmeldeinformationsverwaltung gespeichert.",
   "usdbForgetSaved": "Gespeichertes Passwort vergessen",
-  "usdbSavedNoReveal": "Das gespeicherte Passwort wird nicht angezeigt. Lösche es und tippe ein neues, um es zu ändern."
+  "usdbSavedNoReveal": "Das gespeicherte Passwort wird nicht angezeigt. Lösche es und tippe ein neues, um es zu ändern.",
+  "keyHear": "Sitzung anhören",
+  "shareAsk": "Diese Sitzung an die Weltrangliste senden?",
+  "shareDetail": "Die Punkte gehen zusammen mit deiner aufgenommenen Stimme und der Kurve deines Gesangs. Wer ein Konto hat, kann sie anhören. Das Lied wird nicht gesendet. Ohne die Stimme gehen auch die Punkte nicht. In der Rangliste bleibt nur deine beste Sitzung pro Lied, und du kannst sie jederzeit unter Punkte > Welt entfernen; wer sie schon gehört hat, hat vielleicht noch eine Kopie.",
+  "shareYes": "Punkte und Stimme senden",
+  "shareWorking": "Punkte und Stimme werden gesendet…",
+  "shareNotBest": "Du hast für dieses Lied schon gleich viele oder mehr Punkte in der Weltrangliste",
+  "shareBetter": "Du hast für dieses Lied schon {points} Punkte in der Weltrangliste. Nur ein höheres Ergebnis kommt hinein.",
+  "@shareBetter": {
+    "placeholders": {
+      "points": {}
+    }
+  },
+  "shareFull": "Die Weltrangliste hat keinen Platz mehr. Die Sitzung bleibt in der Warteschlange und wird später erneut gesendet.",
+  "hearThis": "Diese Sitzung anhören",
+  "hearNoLogin": "Melde dich dafür in einem Konto an (Einstellungen > Benutzer)",
+  "hearGone": "Diese Sitzung ist nicht mehr zum Anhören freigegeben",
+  "hearNone": "Für dieses Lied hat noch niemand eine Sitzung freigegeben",
+  "hearWho": "Wen anhören?",
+  "hearLoading": "Sitzung wird heruntergeladen…",
+  "hearScale": "Diese Tonleiter wird in deiner Bibliothek erstellt…",
+  "hearMissing": "Du hast dieses Lied nicht",
+  "hearMissingDownload": "Das Programm kann es jetzt von USDB und YouTube herunterladen und die Stimme trennen. Am Ende öffnet sich die Sitzung von selbst. Oder hör jetzt schon nur die Stimme, mit der Kurve.",
+  "hearMissingUnknown": "Diese Sitzung nennt nicht die USDB-Version, die gesungen wurde, deshalb kann das Programm das Lied nicht herunterladen. Du kannst nur die Stimme hören, mit der Kurve.",
+  "hearDownload": "Lied herunterladen",
+  "hearOnlyVoice": "Nur die Stimme",
+  "fetchTitle": "Lied wird vorbereitet",
+  "fetchHint": "Die Sitzung öffnet sich von selbst, sobald das Lied fertig ist. Wenn du schließt, wird es weiter vorbereitet und kommt in die Bibliothek.",
+  "fetchOther": "Das Lied auf diesem Computer ist nicht die gesungene Version, oder ihm fehlt der Ton. Du kannst nur die Stimme hören.",
+  "fetchLogin": "Bei USDB anmelden, um das Lied herunterzuladen",
+  "fetchLoginHint": "Das Lied wird mit deinem USDB-Konto heruntergeladen. Das Passwort wird im Windows-Tresor gespeichert.",
+  "hearVoiceOnly": "Nur die Stimme: Das Lied ist nicht auf diesem Computer",
+  "keyWithdraw": "aus der Weltrangliste entfernen",
+  "withdrawThis": "Aus der Weltrangliste entfernen",
+  "withdrawAsk": "Diese Sitzung aus der Weltrangliste entfernen?",
+  "withdrawDetail": "Punkte, Stimme und Kurve verlassen die Weltrangliste. Auf dem Computer, auf dem gesungen wurde, bleibt die Sitzung und kann erneut gesendet werden.",
+  "withdrawYes": "Entfernen",
+  "withdrawWorking": "Wird entfernt…",
+  "withdrawDone": "Die Sitzung wurde aus der Weltrangliste entfernt",
+  "uploadNoRecording": "Keine Aufnahme: Punkte gehen nur zusammen mit der Stimme in die Weltrangliste. Schalte vor dem Singen „Meine Stimme aufnehmen“ ein",
+  "uploadNoCurve": "Vor Version 0.20 aufgenommen, ohne die Kurve, die zur Stimme gehört: Sie kann nicht gesendet werden",
+  "recordNeeded": "Ohne Aufnahme können die Punkte nicht in die Weltrangliste",
+  "onlineAutoSendOf": "Sitzungen von {name} automatisch senden",
+  "@onlineAutoSendOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceAsk": "Sitzungen von {name} automatisch senden, mit der Stimme?",
+  "@autoVoiceAsk": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceDetail": "Jedes neue rekordfähige Ergebnis geht mit der aufgenommenen Stimme in die Weltrangliste, ohne erneut zu fragen. Wer ein Konto hat, kann sie anhören. Nur wem die Stimme gehört, sollte das erlauben. Du kannst es unter Einstellungen > Weltrangliste ausschalten und eine Sitzung unter Punkte > Welt entfernen.",
+  "autoVoiceYes": "Erlauben",
+  "autoVoiceSettings": "Automatisches Senden einstellen",
+  "withdrawWho": "Welche Sitzung entfernen?",
+  "withdrawNone": "Du hast keine Sitzung dieses Lieds in der Weltrangliste"
 }

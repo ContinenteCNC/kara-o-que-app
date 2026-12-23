@@ -21,7 +21,7 @@ W zwykłych grach karaoke każda nuta to tak albo nie: trafiłeś w ramkę albo 
 - 🎶 **Odtwarza twoje piosenki UltraStar** (`.txt` + audio) takie, jakie są, w podfolderach.
 - 〰️ **Ciągła krzywa wysokości**, ze wskazówką stroju i „trafieniami na zielono”, żeby od razu widzieć, co się liczyło.
 - 🏆 **Wynik od 0 do 10 000**, złote nuty, tabela każdej piosenki i historia każdego użytkownika.
-- 🌍 **Opcjonalny ranking światowy**: załóż konto i wysyłaj wybrane wyniki do tabeli w internecie. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto. Widać tam tylko twoją nazwę użytkownika. Bez konta wszystko działa offline. [Prywatność](PRIVACY.md#english).
+- 🌍 **Opcjonalny ranking światowy**: załóż konto i wysyłaj wybrane wyniki do tabeli w internecie. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto. Widać tam tylko twoją nazwę użytkownika. Bez konta wszystko działa offline. Każdy wynik idzie z nagraniem twojego głosu, za twoją zgodą, a każdy, kto ma konto, może słuchać sesji innych. [Prywatność](PRIVACY.md#english).
 - 🎙️ **Nagrywaj swój głos** i odsłuchuj go z podkładem, z pogłosem, korektorem i kompresorem. Eksport do MP3 lub WAV.
 - 🎚️ **Zmień tonację** (od -6 do +6 półtonów) i **tempo** (od 50% do 150%) piosenki, razem lub osobno, żeby ćwiczyć albo dopasować ją do głosu.
 - 🔊 **Ta sama głośność dla każdej piosenki** i **odsłuch głosu na żywo** w głośnikach.
@@ -133,7 +133,7 @@ Klawisze w trakcie piosenki:
 Na końcu widać wynik, złote nuty, średnią czystość (jak blisko środka nut byłeś), najlepszą linię i tabelę piosenki.
 
 - **S** zapisuje w rankingu. **F** zapisuje poza rankingiem (zostaje w historii, ale nie liczy się do rekordów). **D** odrzuca.
-- **O** wysyła do rankingu światowego (gdy użytkownik ma konto).
+- **O** wysyła do rankingu światowego (gdy użytkownik ma konto). Wynik idzie razem z nagraniem twojego głosu i krzywą tego, co zostało zaśpiewane, a program najpierw pyta; bez głosu wynik nie idzie. Jeśli masz tam już taki sam lub wyższy wynik, przycisk jest szary.
 - **C** śpiewa ponownie.
 
 Do rekordów liczą się tylko całe piosenki, bez pominięć i niebędące ćwiczeniem.
@@ -146,7 +146,7 @@ Sekcja **Wyniki** ma trzy karty (`Tab` przełącza):
 
 - **Historia**: wszystkie sesje, od najnowszej. `←` `→` filtrują według użytkownika. `Enter` odtwarza nagranie z tej sesji. Chmurka w każdym wierszu pokazuje stan w rankingu światowym: można wysłać (szara), w kolejce, wysłana (zielona) lub odrzucona; **O** wysyła wybraną sesję, a przy sesji, której nie można wysłać, wyjaśnia dlaczego.
 - **Lokalny**: piosenki z 1. miejscem na tym komputerze; `↑` `↓` wybierają i pojawia się czołówka piosenki. **O** otwiera tę samą piosenkę w rankingu światowym.
-- **Świat**: tabela wszystkich. Po lewej ogólna lista piosenek z liczbą osób, które je śpiewały, i tym, kto jest 1.; `←` `→` przełączają między **Wszystkie** i **Tylko moje**. Po prawej top 20 wybranej piosenki, z wyróżnionymi użytkownikami tego komputera i ich miejscem także poza czołówką. Każda osoba pojawia się ze swoim najlepszym wynikiem.
+- **Świat**: tabela wszystkich. Po lewej ogólna lista piosenek z liczbą osób, które je śpiewały, i tym, kto jest 1.; `←` `→` przełączają między **Wszystkie** i **Tylko moje**. Po prawej top 20 wybranej piosenki, z wyróżnionymi użytkownikami tego komputera i ich miejscem także poza czołówką. Każda osoba pojawia się ze swoim najlepszym wynikiem. Trójkąt obok wyniku (lub **O**) odtwarza tę sesję z piosenką z twojego komputera; potrzebne jest konto. Jeśli piosenki nie ma na komputerze, program tworzy gamę, pobiera tę samą wersję z USDB albo odtwarza sam głos. **Usuń** (lub `Del`), przy wynikach kont z tego komputera, usuwa z rankingu światowego całą sesję: wynik, głos i krzywą.
 
 ![Wyniki > Historia: sesje i chmurka każdej z nich](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -163,6 +163,7 @@ W sekcji **Nagrania** (lub `Enter` na wierszu Historii):
 - `T` włącza i wyłącza **efekty** (pogłos, korektor, kompresję i dodatkową głośność głosu). `F` ustawia efekty. Nagrany plik zawsze zachowuje twój oryginalny głos; efekty działają tylko przy odsłuchu i eksporcie.
 - `E` **eksportuje**: głos i muzykę albo sam głos, jako MP3 lub WAV, tak jak teraz brzmi (z bieżącymi głośnościami i efektami).
 - `Delete` usuwa nagranie po potwierdzeniu. Wynik zostaje w historii.
+- **Brak piosenki**: piosenki nie ma już na komputerze. Przy otwieraniu program tworzy gamę od nowa albo proponuje pobranie tej samej wersji z USDB; jeśli nie zna wersji, odtwarza sam głos.
 
 ![Nagrania: nagrania każdego użytkownika](docs/img/tutorial-en/06-gravacoes.png)
 
@@ -213,7 +214,7 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 - Wyniki, użytkownicy i ustawienia: `%APPDATA%\Kara-o-que`. Odinstalowanie programu ich nie usuwa.
 - Nagrania i eksporty: w folderach wybranych w **Ustawienia > Nagrania**.
 - Logowanie do rankingu światowego: w **Menedżerze poświadczeń Windows**, jeden wpis na konto. Hasło nigdy nie jest zapisywane, tylko token odnawiający logowanie. **Wyloguj** usuwa wpis.
-- Do rankingu światowego trafia tylko nazwa użytkownika, piosenka (wykonawca, tytuł i kod utworzony z nut) i podsumowanie wyniku. Szczegóły w [Prywatność](PRIVACY.md#english).
+- Do rankingu światowego trafia tylko nazwa użytkownika, kraj (jeśli go wybierzesz), piosenka (wykonawca, tytuł, punktowane nuty i numer w USDB, jeśli jest), podsumowanie wyniku oraz twój głos z krzywą tego, co zostało zaśpiewane, tylko za twoją zgodą. Muzyka i tekst nigdy nie są wysyłane. Szczegóły w [Prywatność](PRIVACY.md#english).
 
 ### 13. Gdy coś nie działa
 

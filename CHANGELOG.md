@@ -10,6 +10,7 @@
   é comprimida (pedido do dono). Antes, a tela aparecia sem ele e o botão surgia segundos depois.
 - Fechar o programa logo depois de salvar espera a gravação terminar de ser guardada.
 - Apertar S duas vezes enquanto a sessão era salva podia esconder o botão de enviar.
+- Os textos das 0.20.0 a 0.20.4 estão nos 10 idiomas, como os READMEs.
 
 ## 0.20.3 (2026-12-23)
 
@@ -43,8 +44,7 @@ Ajustes depois do primeiro teste da 0.20.0 (pedidos do dono).
 
 ## 0.20.0 (2026-12-23)
 
-A nota vai ao placar mundial junto com a voz, e dá para ouvir a sessão dos outros (pedidos do dono). Textos novos só em pt
-e en por enquanto. Precisa do SQL `supabase/migrations/20261223200000_shared_sessions.sql`; o
+A nota vai ao placar mundial junto com a voz, e dá para ouvir a sessão dos outros (pedidos do dono). Precisa do SQL `supabase/migrations/20261223200000_shared_sessions.sql`; o
 `20261223210000_voice_required.sql` é para a hora do Release.
 
 - **Enviar ao placar mundial** agora manda a nota, a voz comprimida (cerca de 2,3 MB em 4 minutos) e a curva do que foi

@@ -21,7 +21,7 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 - 🎶 **Joue vos chansons UltraStar** (`.txt` + audio) telles quelles, dans des sous-dossiers.
 - 〰️ **Courbe continue de la voix**, avec aiguille de justesse et "réussites en vert" pour voir tout de suite ce qui a rapporté des points.
 - 🏆 **Score de 0 à 10 000**, notes dorées, classement par chanson et historique de chaque chanteur.
-- 🌍 **Classement mondial facultatif** : créez un compte et envoyez les scores de votre choix au classement sur internet. Seul votre nom d'utilisateur y apparaît. Sans compte, tout fonctionne hors ligne. [Confidentialité](PRIVACY.md#english).
+- 🌍 **Classement mondial facultatif** : créez un compte et envoyez les scores de votre choix au classement sur internet. Seul votre nom d'utilisateur y apparaît. Sans compte, tout fonctionne hors ligne. Chaque score part avec votre voix enregistrée, avec votre autorisation, et toute personne ayant un compte peut écouter les sessions des autres. [Confidentialité](PRIVACY.md#english).
 - 🎙️ **Enregistrez votre voix** et réécoutez-la avec l'instrumental, avec réverbération, égaliseur et compresseur. Export en MP3 ou WAV.
 - 🎚️ **Changez la tonalité** (de -6 à +6 demi-tons) et le **tempo** (de 50 % à 150 %) de la chanson, ensemble ou séparément, pour vous entraîner ou l'adapter à votre voix.
 - 🔊 **Même volume pour toutes les chansons** et **retour de votre voix dans les enceintes**, en direct.
@@ -133,7 +133,7 @@ Touches pendant la chanson :
 À la fin s’affichent le score, les notes dorées, la justesse moyenne (à quel point vous êtes resté près du centre des notes), la meilleure ligne et le classement de la chanson.
 
 - **S** enregistre au classement. **F** enregistre hors classement (reste dans l’historique mais ne compte pas pour les records). **D** abandonne.
-- **O** envoie au classement mondial (quand l’utilisateur a un compte).
+- **O** envoie au classement mondial (quand l’utilisateur a un compte). Le score part avec votre voix enregistrée et la courbe de ce que vous avez chanté, et le programme demande avant ; sans la voix, le score ne part pas. Si vous y avez déjà un score égal ou supérieur, le bouton est gris.
 - **C** rechante.
 
 Seules les chansons entières, sans saut et qui ne sont pas un entraînement, comptent pour les records.
@@ -146,7 +146,7 @@ La section **Scores** a trois onglets (`Tab` change) :
 
 - **Historique** : toutes les sessions, de la plus récente à la plus ancienne. `←` `→` filtrent par utilisateur. `Entrée` écoute l’enregistrement de la session. Le nuage de chaque ligne indique l’état dans le classement mondial : peut être envoyée (gris), en file, envoyée (vert) ou refusée ; **O** envoie la session choisie et, sur une session qui ne peut pas partir, explique pourquoi.
 - **Local** : les chansons avec la 1re place de cet ordinateur ; `↑` `↓` choisissent et le top de la chanson s’affiche. **O** ouvre la même chanson dans le classement mondial.
-- **Mondial** : le classement de tout le monde. À gauche, la liste générale des chansons avec combien de personnes les ont chantées et qui est 1er ; `←` `→` passent de **Toutes** à **Seulement les miennes**. À droite, le top 20 de la chanson choisie, avec les utilisateurs de cet ordinateur mis en avant et leur position même hors du top. Chaque personne apparaît avec son meilleur résultat.
+- **Mondial** : le classement de tout le monde. À gauche, la liste générale des chansons avec combien de personnes les ont chantées et qui est 1er ; `←` `→` passent de **Toutes** à **Seulement les miennes**. À droite, le top 20 de la chanson choisie, avec les utilisateurs de cet ordinateur mis en avant et leur position même hors du top. Chaque personne apparaît avec son meilleur résultat. Le triangle à côté d’un score (ou **O**) joue cette session avec la chanson de votre ordinateur ; il faut un compte. Si la chanson n’est pas sur l’ordinateur, le programme crée la gamme, télécharge la même version USDB ou joue la voix seule. **Retirer** (ou `Suppr`), sur les scores des comptes de cet ordinateur, enlève toute la session du classement mondial : score, voix et courbe.
 
 ![Scores > Historique : les sessions et le nuage de chacune](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -163,6 +163,7 @@ Dans la section **Enregistrements** (ou avec `Entrée` sur une ligne de l’Hist
 - `T` active et désactive les **effets** (réverbération, égaliseur, compression et le volume supplémentaire de la voix). `F` règle les effets. Le fichier enregistré garde toujours votre voix originale ; les effets ne s’appliquent qu’à l’écoute et à l’export.
 - `E` **exporte** : voix et musique ou voix seule, en MP3 ou WAV, tel que ça joue (avec les volumes et effets du moment).
 - `Suppr` supprime l’enregistrement, après confirmation. Le score reste dans l’historique.
+- **Chanson absente** : la chanson n’est plus sur l’ordinateur. À l’ouverture, le programme recrée la gamme ou propose de télécharger la même version USDB ; s’il ne connaît pas la version, il joue la voix seule.
 
 ![Enregistrements : les enregistrements de chaque utilisateur](docs/img/tutorial-en/06-gravacoes.png)
 
@@ -213,7 +214,7 @@ Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouv
 - Scores, utilisateurs et réglages : `%APPDATA%\Kara-o-que`. Désinstaller le programme ne les supprime pas.
 - Enregistrements et exports : dans les dossiers choisis dans **Réglages > Enregistrements**.
 - Connexion au classement mondial : dans le **Gestionnaire d’identification de Windows**, une entrée par compte. Le mot de passe n’est jamais gardé, seulement le jeton qui renouvelle la connexion. **Se déconnecter** supprime l’entrée.
-- Le classement mondial ne reçoit que le nom d’utilisateur, la chanson (artiste, titre et un code tiré des notes) et le résumé du score. Détails dans [Confidentialité](PRIVACY.md#english).
+- Le classement mondial ne reçoit que le nom d’utilisateur, le pays (si vous en choisissez un), la chanson (artiste, titre, les notes qui comptent et le numéro USDB, s’il existe), le résumé du score et votre voix avec la courbe de ce que vous avez chanté, seulement avec votre autorisation. La musique et les paroles ne sont jamais envoyées. Détails dans [Confidentialité](PRIVACY.md#english).
 
 ### 13. Quand quelque chose ne va pas
 

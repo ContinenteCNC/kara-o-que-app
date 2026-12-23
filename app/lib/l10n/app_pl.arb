@@ -175,6 +175,8 @@
   "saveOff": "Zapisz poza rankingiem",
   "discard": "Odrzuć",
   "singAgain": "Zaśpiewaj ponownie",
+  "saving": "Zapisywanie…",
+  "savingWait": "Sesja jest jeszcze zapisywana. Spróbuj ponownie za chwilę.",
   "savedBoth": "Wynik i nagranie zapisane.",
   "savedScore": "Wynik zapisany.",
   "saveBothHint": "Zapis zachowuje wynik i nagranie twojego głosu.",
@@ -283,7 +285,7 @@
       }
     }
   },
-  "accountDeleteDetail": "Konto, nazwa użytkownika i wszystkie wyniki wysłane do rankingu światowego zostaną usunięte na zawsze. Na tym komputerze użytkownik zostaje, z historią i nagraniami, ale bez konta.",
+  "accountDeleteDetail": "Konto, nazwa użytkownika i wszystkie wyniki i nagrania głosu wysłane do rankingu światowego zostaną usunięte na zawsze. Na tym komputerze użytkownik zostaje, z historią i nagraniami, ale bez konta.",
   "accountDeletePassword": "Wpisz hasło, aby potwierdzić.",
   "accountDeleted": "Konto usunięte. Użytkownik zostaje na tym komputerze, bez konta.",
   "forgotPassword": "Nie pamiętam hasła",
@@ -310,6 +312,9 @@
   "deleteRecording": "Usunąć nagranie?",
   "deleteRecordingDetail": "{title}, {when}. Plik znika na zawsze; wynik zostaje w historii.",
   "sungFor": "Zaśpiewano {time}",
+  "lostSong": "Brak piosenki",
+  "lostTip": "Tej piosenki nie ma już na tym komputerze. Otwórz nagranie, aby ją odzyskać albo posłuchać samego głosu.",
+  "lostUnknown": "Program nie wie, z której wersji w USDB pochodzi ta piosenka, więc nie może jej pobrać. Możesz posłuchać samego głosu.",
   "cantOpen": "Nie można otworzyć",
   "openingRecording": "Otwieranie nagrania…",
   "escGoesBack": "Esc wraca do listy",
@@ -550,7 +555,7 @@
   "foldOn": "tak",
   "foldOff": "nie",
   "catOnline": "Ranking światowy",
-  "onlineIntro": "Każdy użytkownik loguje się na swoje konto na ekranie „Kto śpiewa?” (E loguje, C tworzy konto), a kilka osób może być na tym komputerze każda na swoim koncie. Ważne wyniki trafiają do rankingu światowego, gdy je wybierzesz (na ekranie wyniku lub w Historii), albo wszystkie automatycznie. Widać tam tylko nazwę użytkownika, nigdy e-mail. Aby edytować konto lub się wylogować, użyj Ustawienia > Użytkownicy.",
+  "onlineIntro": "Każdy użytkownik loguje się na swoje konto na ekranie „Kto śpiewa?” (E loguje, C tworzy konto), a kilka osób może być na tym komputerze każda na swoim koncie. Ważne wyniki trafiają do rankingu światowego, zawsze z nagranym głosem, gdy je wybierzesz (na ekranie wyniku lub w Historii), albo wszystkie automatycznie. Widać tam tylko nazwę użytkownika, nigdy e-mail, a każdy, kto ma konto, może posłuchać. Aby edytować konto lub się wylogować, użyj Ustawienia > Użytkownicy.",
   "onlineSignIn": "Zaloguj",
   "onlineSignInHint": "Mam już konto",
   "onlineSignUp": "Utwórz konto",
@@ -581,7 +586,7 @@
   "onlineTooMany": "Za dużo prób. Poczekaj kilka minut.",
   "onlineOther": "Ranking teraz tego nie przyjął. Spróbuj później.",
   "onlineAutoSend": "Wysyłaj wszystkie wyniki automatycznie",
-  "onlineAutoSendHint": "Wyłączone: idą tylko wybrane wyniki, na ekranie wyniku lub w Historii. Włączone: każdy nowy wynik liczący się do rekordu idzie sam.",
+  "onlineAutoSendHint": "Wyłączone: idą tylko wybrane sesje, na ekranie wyniku lub w Historii. Włączone: każdy nowy wynik liczący się do rekordu idzie sam, z głosem.",
   "onlineSendThis": "Wyślij do rankingu światowego",
   "keySendOnline": "wyślij do rankingu",
   "uploadPending": "W kolejce do rankingu światowego: pójdzie, gdy będzie internet",
@@ -785,5 +790,63 @@
   "usdbPage": "Strona {n}",
   "usdbSavedPassword": "Hasło zapisane w Menedżerze poświadczeń Windows.",
   "usdbForgetSaved": "Zapomnij zapisane hasło",
-  "usdbSavedNoReveal": "Zapisane hasło nie jest pokazywane. Usuń je i wpisz nowe, aby je zmienić."
+  "usdbSavedNoReveal": "Zapisane hasło nie jest pokazywane. Usuń je i wpisz nowe, aby je zmienić.",
+  "keyHear": "posłuchaj sesji",
+  "shareAsk": "Wysłać tę sesję do rankingu światowego?",
+  "shareDetail": "Wynik idzie razem z nagraniem twojego głosu i krzywą tego, co zostało zaśpiewane. Każdy, kto ma konto, będzie mógł posłuchać. Piosenka nie jest wysyłana. Bez głosu wynik nie idzie. W rankingu zostaje tylko twoja najlepsza sesja z każdej piosenki i możesz ją usunąć w każdej chwili w Wyniki > Świat; kto już słuchał, mógł zachować kopię.",
+  "shareYes": "Wyślij wynik i głos",
+  "shareWorking": "Wysyłanie wyniku i głosu…",
+  "shareNotBest": "W rankingu światowym masz już taki sam lub lepszy wynik w tej piosence",
+  "shareBetter": "W rankingu światowym masz już {points} pkt w tej piosence. Wchodzi tylko wyższy wynik.",
+  "@shareBetter": {
+    "placeholders": {
+      "points": {}
+    }
+  },
+  "shareFull": "W rankingu światowym zabrakło miejsca. Sesja zostaje w kolejce i zostanie wysłana później.",
+  "hearThis": "Posłuchaj tej sesji",
+  "hearNoLogin": "Zaloguj się na konto, aby z tego skorzystać (Ustawienia > Użytkownicy)",
+  "hearGone": "Ta sesja nie jest już udostępniana",
+  "hearNone": "Nikt jeszcze nie udostępnił sesji z tą piosenką",
+  "hearWho": "Kogo posłuchać?",
+  "hearLoading": "Pobieranie sesji…",
+  "hearScale": "Tworzenie tej gamy w twojej bibliotece…",
+  "hearMissing": "Nie masz tej piosenki",
+  "hearMissingDownload": "Program może ją teraz pobrać z USDB i YouTube i oddzielić głos. Na koniec sesja otworzy się sama. Możesz też od razu posłuchać samego głosu, z krzywą.",
+  "hearMissingUnknown": "Ta sesja nie podaje, którą wersję z USDB zaśpiewano, więc program nie może jej pobrać. Możesz posłuchać samego głosu, z krzywą.",
+  "hearDownload": "Pobierz piosenkę",
+  "hearOnlyVoice": "Tylko głos",
+  "fetchTitle": "Przygotowywanie piosenki",
+  "fetchHint": "Sesja otworzy się sama, gdy piosenka będzie gotowa. Jeśli zamkniesz okno, przygotowanie potrwa dalej, a piosenka trafi do Biblioteki.",
+  "fetchOther": "Piosenka na tym komputerze to nie ta wersja, którą zaśpiewano, albo brakuje jej dźwięku. Możesz posłuchać samego głosu.",
+  "fetchLogin": "Zaloguj się do USDB, aby pobrać piosenkę",
+  "fetchLoginHint": "Piosenka jest pobierana z twojego konta USDB. Hasło jest przechowywane w sejfie systemu Windows.",
+  "hearVoiceOnly": "Tylko głos: tej piosenki nie ma na tym komputerze",
+  "keyWithdraw": "usuń z rankingu światowego",
+  "withdrawThis": "Usuń z rankingu światowego",
+  "withdrawAsk": "Usunąć tę sesję z rankingu światowego?",
+  "withdrawDetail": "Wynik, głos i krzywa znikną z rankingu światowego. Na komputerze, na którym ją zaśpiewano, sesja zostaje i można ją wysłać ponownie.",
+  "withdrawYes": "Usuń",
+  "withdrawWorking": "Usuwanie…",
+  "withdrawDone": "Sesja zniknęła z rankingu światowego",
+  "uploadNoRecording": "Brak nagrania: wynik trafia do rankingu światowego tylko razem z głosem. Włącz „Nagrywaj mój głos” przed śpiewaniem",
+  "uploadNoCurve": "Nagrana przed wersją 0.20, bez krzywej, która idzie z głosem: nie można jej wysłać",
+  "recordNeeded": "Bez nagrania wynik nie może trafić do rankingu światowego",
+  "onlineAutoSendOf": "Wysyłaj sesje automatycznie: {name}",
+  "@onlineAutoSendOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceAsk": "Wysyłać sesje automatycznie, z głosem? ({name})",
+  "@autoVoiceAsk": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceDetail": "Każdy nowy wynik liczący się do rekordu trafi do rankingu światowego razem z nagranym głosem, bez ponownego pytania. Każdy, kto ma konto, będzie mógł posłuchać. Zgodę powinna dać tylko osoba, do której należy głos. Możesz to wyłączyć w Ustawienia > Ranking światowy i usunąć sesję w Wyniki > Świat.",
+  "autoVoiceYes": "Zezwól",
+  "autoVoiceSettings": "Ustaw automatyczne wysyłanie",
+  "withdrawWho": "Którą sesję usunąć?",
+  "withdrawNone": "Nie masz sesji z tą piosenką w rankingu światowym"
 }

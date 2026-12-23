@@ -175,6 +175,8 @@
   "saveOff": "Buiten het scorebord opslaan",
   "discard": "Weggooien",
   "singAgain": "Opnieuw zingen",
+  "saving": "Opslaan…",
+  "savingWait": "De sessie wordt nog opgeslagen. Probeer het zo opnieuw.",
   "savedBoth": "Score en opname opgeslagen.",
   "savedScore": "Score opgeslagen.",
   "saveBothHint": "Opslaan bewaart de score en de opname van je stem.",
@@ -283,7 +285,7 @@
       }
     }
   },
-  "accountDeleteDetail": "Het account, de gebruikersnaam en alle scores die naar de wereldranglijst zijn gestuurd, worden voorgoed verwijderd. Op deze computer blijft de gebruiker, met geschiedenis en opnames, maar zonder account.",
+  "accountDeleteDetail": "Het account, de gebruikersnaam en alle scores en stemmen die naar de wereldranglijst zijn gestuurd, worden voorgoed verwijderd. Op deze computer blijft de gebruiker, met geschiedenis en opnames, maar zonder account.",
   "accountDeletePassword": "Typ het wachtwoord om te bevestigen.",
   "accountDeleted": "Account verwijderd. De gebruiker blijft op deze computer, zonder account.",
   "forgotPassword": "Wachtwoord vergeten",
@@ -310,6 +312,9 @@
   "deleteRecording": "De opname verwijderen?",
   "deleteRecordingDetail": "{title}, {when}. Het bestand is voorgoed weg; de score blijft in de geschiedenis.",
   "sungFor": "{time} gezongen",
+  "lostSong": "Nummer ontbreekt",
+  "lostTip": "Het nummer staat niet meer op deze computer. Open de opname om het terug te halen of alleen de stem te horen.",
+  "lostUnknown": "Het programma weet niet uit welke USDB-versie dit nummer komt en kan het dus niet downloaden. Je kunt alleen de stem beluisteren.",
   "cantOpen": "Kan niet openen",
   "openingRecording": "Opname wordt geopend…",
   "escGoesBack": "Esc gaat terug naar de lijst",
@@ -550,7 +555,7 @@
   "foldOn": "aan",
   "foldOff": "uit",
   "catOnline": "Wereldranglijst",
-  "onlineIntro": "Elke gebruiker logt in op zijn eigen account in het scherm \"Wie zingt er?\" (E logt in, C maakt een account), en meerdere mensen kunnen elk in hun eigen account op deze computer zitten. Geldige scores gaan naar de wereldranglijst wanneer je kiest (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Om een account te bewerken of uit te loggen, gebruik Instellingen > Gebruikers.",
+  "onlineIntro": "Elke gebruiker logt in op zijn eigen account in het scherm \"Wie zingt er?\" (E logt in, C maakt een account), en meerdere mensen kunnen elk in hun eigen account op deze computer zitten. Geldige scores gaan naar de wereldranglijst, altijd met de opgenomen stem, wanneer je kiest (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres, en iedereen met een account kan luisteren. Om een account te bewerken of uit te loggen, gebruik Instellingen > Gebruikers.",
   "onlineSignIn": "Inloggen",
   "onlineSignInHint": "Ik heb al een account",
   "onlineSignUp": "Account maken",
@@ -581,7 +586,7 @@
   "onlineTooMany": "Te veel pogingen. Wacht een paar minuten.",
   "onlineOther": "De ranglijst nam het nu niet aan. Probeer het later.",
   "onlineAutoSend": "Alle scores automatisch versturen",
-  "onlineAutoSendHint": "Uit: alleen de scores die je kiest, bij het resultaat of in Geschiedenis. Aan: elke nieuwe score die meetelt gaat vanzelf.",
+  "onlineAutoSendHint": "Uit: alleen de sessies die je kiest, bij het resultaat of in Geschiedenis. Aan: elke nieuwe score die meetelt gaat vanzelf, met de stem.",
   "onlineSendThis": "Naar de wereldranglijst sturen",
   "keySendOnline": "naar wereldranglijst",
   "uploadPending": "In de wachtrij voor de wereldranglijst: gaat zodra er internet is",
@@ -785,5 +790,63 @@
   "usdbPage": "Pagina {n}",
   "usdbSavedPassword": "Wachtwoord opgeslagen in Windows Referentiebeheer.",
   "usdbForgetSaved": "Opgeslagen wachtwoord vergeten",
-  "usdbSavedNoReveal": "Het opgeslagen wachtwoord wordt niet getoond. Wis het en typ een nieuw om het te wijzigen."
+  "usdbSavedNoReveal": "Het opgeslagen wachtwoord wordt niet getoond. Wis het en typ een nieuw om het te wijzigen.",
+  "keyHear": "de sessie beluisteren",
+  "shareAsk": "Deze sessie naar de wereldranglijst sturen?",
+  "shareDetail": "De score gaat samen met je opgenomen stem en de curve van wat je zong. Iedereen met een account kan ernaar luisteren. Het nummer wordt niet verstuurd. Zonder de stem gaat de score niet. Op de ranglijst blijft alleen je beste sessie per nummer staan, en je kunt die altijd weghalen in Scores > Wereld; wie al geluisterd heeft, kan een kopie hebben bewaard.",
+  "shareYes": "Score en stem versturen",
+  "shareWorking": "Score en stem versturen…",
+  "shareNotBest": "Je hebt voor dit nummer al een gelijke of betere score op de wereldranglijst",
+  "shareBetter": "Je hebt voor dit nummer al {points} punten op de wereldranglijst. Alleen een hogere score komt erop.",
+  "@shareBetter": {
+    "placeholders": {
+      "points": {}
+    }
+  },
+  "shareFull": "De wereldranglijst heeft geen ruimte meer. De sessie blijft in de wachtrij en wordt later opnieuw geprobeerd.",
+  "hearThis": "Deze sessie beluisteren",
+  "hearNoLogin": "Log in op een account om dit te gebruiken (Instellingen > Gebruikers)",
+  "hearGone": "Deze sessie wordt niet meer gedeeld",
+  "hearNone": "Nog niemand heeft een sessie van dit nummer gedeeld",
+  "hearWho": "Naar wie luisteren?",
+  "hearLoading": "Sessie downloaden…",
+  "hearScale": "Deze toonladder wordt in je bibliotheek gemaakt…",
+  "hearMissing": "Je hebt dit nummer niet",
+  "hearMissingDownload": "Het programma kan het nu van USDB en YouTube downloaden en de stem scheiden. Aan het eind gaat de sessie vanzelf open. Of luister nu al naar alleen de stem, met de curve.",
+  "hearMissingUnknown": "Deze sessie zegt niet welke USDB-versie is gezongen, dus het programma kan het nummer niet downloaden. Je kunt alleen de stem beluisteren, met de curve.",
+  "hearDownload": "Nummer downloaden",
+  "hearOnlyVoice": "Alleen de stem",
+  "fetchTitle": "Nummer voorbereiden",
+  "fetchHint": "De sessie gaat vanzelf open als het nummer klaar is. Als je sluit, gaat het voorbereiden door en komt het nummer in de Bibliotheek.",
+  "fetchOther": "Het nummer op deze computer is niet de versie die is gezongen, of de audio ontbreekt. Je kunt alleen de stem beluisteren.",
+  "fetchLogin": "Log in op USDB om het nummer te downloaden",
+  "fetchLoginHint": "Het nummer wordt gedownload met je USDB-account. Het wachtwoord wordt bewaard in de kluis van Windows.",
+  "hearVoiceOnly": "Alleen de stem: het nummer staat niet op deze computer",
+  "keyWithdraw": "van de wereldranglijst halen",
+  "withdrawThis": "Van de wereldranglijst halen",
+  "withdrawAsk": "Deze sessie van de wereldranglijst halen?",
+  "withdrawDetail": "De score, de stem en de curve verdwijnen van de wereldranglijst. Op de computer waar is gezongen blijft de sessie staan, en ze kan opnieuw worden verstuurd.",
+  "withdrawYes": "Weghalen",
+  "withdrawWorking": "Weghalen…",
+  "withdrawDone": "De sessie is van de wereldranglijst gehaald",
+  "uploadNoRecording": "Geen opname: een score gaat alleen samen met de stem naar de wereldranglijst. Zet \"Mijn stem opnemen\" aan voor je zingt",
+  "uploadNoCurve": "Opgenomen vóór versie 0.20, zonder de curve die bij de stem hoort: ze kan niet worden verstuurd",
+  "recordNeeded": "Zonder opname kan de score niet naar de wereldranglijst",
+  "onlineAutoSendOf": "Sessies van {name} vanzelf versturen",
+  "@onlineAutoSendOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceAsk": "Sessies van {name} vanzelf versturen, met de stem?",
+  "@autoVoiceAsk": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceDetail": "Elke nieuwe score die meetelt gaat samen met de opgenomen stem naar de wereldranglijst, zonder opnieuw te vragen. Iedereen met een account kan ernaar luisteren. Alleen de eigenaar van de stem hoort dit toe te staan. Je kunt het uitzetten in Instellingen > Wereldranglijst en een sessie weghalen in Scores > Wereld.",
+  "autoVoiceYes": "Toestaan",
+  "autoVoiceSettings": "Automatisch versturen instellen",
+  "withdrawWho": "Welke sessie weghalen?",
+  "withdrawNone": "Je hebt geen sessie van dit nummer op de wereldranglijst"
 }

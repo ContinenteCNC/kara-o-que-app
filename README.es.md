@@ -21,7 +21,7 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 - 🎶 **Reproduce tus canciones de UltraStar** (`.txt` + audio) tal como están, en subcarpetas.
 - 〰️ **Curva continua de la voz**, con aguja de afinación y "aciertos en verde" para ver al momento qué sumó puntos.
 - 🏆 **Nota de 0 a 10.000**, notas doradas, marcador por canción e historial de cada cantante.
-- 🌍 **Clasificación mundial opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. [Privacidad](PRIVACY.md#english).
+- 🌍 **Clasificación mundial opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. Cada nota va con tu voz grabada, con tu autorización, y quien tiene cuenta puede escuchar las sesiones de los demás. [Privacidad](PRIVACY.md#english).
 - 🎙️ **Graba tu voz** y escúchala después con el instrumental, con reverberación, ecualizador y compresor. Exporta a MP3 o WAV.
 - 🎚️ **Cambia el tono** (de -6 a +6 semitonos) y el **tempo** (del 50% al 150%) de la canción, juntos o por separado, para practicar o encajar con tu voz.
 - 🔊 **Mismo volumen en todas las canciones** y **retorno de tu voz por los altavoces**, en vivo.
@@ -133,7 +133,7 @@ Teclas durante la canción:
 Al final aparecen la nota, las doradas, la afinación media (lo cerca que estuviste del centro de las notas), la mejor línea y el marcador de esa canción.
 
 - **S** guarda en el marcador. **F** guarda fuera del marcador (queda en el historial, pero no cuenta para récord). **D** descarta.
-- **O** envía a la clasificación mundial (cuando el usuario tiene cuenta).
+- **O** envía a la clasificación mundial (cuando el usuario tiene cuenta). La nota va junto con tu voz grabada y la curva de lo que cantaste, y el programa pregunta antes; sin la voz, la nota no va. Si ya tienes allí una nota igual o mayor, el botón queda gris.
 - **C** canta de nuevo.
 
 Solo cuentan para récord las canciones enteras, sin saltos y que no son práctica.
@@ -146,7 +146,7 @@ La sección **Puntuaciones** tiene tres pestañas (`Tab` cambia):
 
 - **Historial**: todas las sesiones, de la más nueva a la más antigua. `←` `→` filtran por usuario. `Enter` reproduce la grabación de esa sesión. La nube de cada línea muestra el estado en la clasificación mundial: se puede enviar (gris), en cola, enviada (verde) o rechazada; **O** envía la sesión elegida, y en una sesión que no puede ir explica por qué.
 - **Local**: las canciones con el 1.er puesto de este ordenador; `↑` `↓` eligen y aparece el top de la canción. **O** abre la misma canción en la clasificación mundial.
-- **Mundial**: la clasificación de todos. A la izquierda, la lista general de canciones con cuántas personas las cantaron y quién va 1.º; `←` `→` alternan entre **Todas** y **Solo las mías**. A la derecha, el top 20 de la canción elegida, con los usuarios de este ordenador destacados y su posición aunque estén fuera del top. Cada persona aparece con su mejor resultado.
+- **Mundial**: la clasificación de todos. A la izquierda, la lista general de canciones con cuántas personas las cantaron y quién va 1.º; `←` `→` alternan entre **Todas** y **Solo las mías**. A la derecha, el top 20 de la canción elegida, con los usuarios de este ordenador destacados y su posición aunque estén fuera del top. Cada persona aparece con su mejor resultado. El triángulo junto a una nota (o **O**) reproduce esa sesión con la canción de tu ordenador; hace falta una cuenta. Si la canción no está en el ordenador, el programa crea la escala, descarga la misma versión de USDB o reproduce solo la voz. **Quitar** (o `Supr`), en las notas de las cuentas de este ordenador, saca de la clasificación mundial la sesión entera: nota, voz y curva.
 
 ![Puntuaciones > Historial: las sesiones y la nube de cada una](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -163,6 +163,7 @@ En la sección **Grabaciones** (o con `Enter` en una línea del Historial):
 - `T` activa y desactiva los **efectos** (reverberación, ecualizador, compresión y el volumen extra de la voz). `F` ajusta los efectos. El archivo grabado guarda siempre tu voz original; los efectos solo se aplican al escuchar y al exportar.
 - `E` **exporta**: voz y música o solo la voz, en MP3 o WAV, tal como suena (con los volúmenes y efectos de ese momento).
 - `Supr` borra la grabación, con confirmación. La nota sigue en el historial.
+- **Sin la canción**: la canción ya no está en el ordenador. Al abrir la grabación, el programa crea la escala de nuevo u ofrece descargar la misma versión de USDB; si no sabe la versión, reproduce solo la voz.
 
 ![Grabaciones: las grabaciones de cada usuario](docs/img/tutorial-en/06-gravacoes.png)
 
@@ -213,7 +214,7 @@ En **Ajustes > Canciones y separación > Modelo de separación** puedes cambiar 
 - Notas, usuarios y ajustes: `%APPDATA%\Kara-o-que`. Desinstalar el programa no los borra.
 - Grabaciones y exportaciones: en las carpetas elegidas en **Ajustes > Grabaciones**.
 - Sesión de la clasificación mundial: en el **Administrador de credenciales de Windows**, una entrada por cuenta. La contraseña nunca se guarda, solo el token que renueva la sesión. **Salir** borra la entrada.
-- A la clasificación mundial solo van el nombre de usuario, la canción (artista, título y un código hecho con las notas) y el resumen de la nota. Detalles en [Privacidad](PRIVACY.md#english).
+- A la clasificación mundial solo van el nombre de usuario, el país (si eliges uno), la canción (artista, título, las notas que puntúan y el número de USDB, si lo hay), el resumen de la nota y tu voz con la curva de lo que cantaste, solo con tu autorización. La música y la letra nunca se envían. Detalles en [Privacidad](PRIVACY.md#english).
 
 ### 13. Cuando algo no va bien
 

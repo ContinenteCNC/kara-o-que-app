@@ -600,11 +600,11 @@ class TextsDe extends Texts {
   String get singAgain => 'Nochmal singen';
 
   @override
-  String get saving => 'Salvando…';
+  String get saving => 'Wird gespeichert…';
 
   @override
   String get savingWait =>
-      'Ainda salvando a sessão. Tente de novo em instantes.';
+      'Die Sitzung wird noch gespeichert. Versuch es gleich noch einmal.';
 
   @override
   String get savedBoth => 'Punkte und Aufnahme gespeichert.';
@@ -868,7 +868,7 @@ class TextsDe extends Texts {
 
   @override
   String get accountDeleteDetail =>
-      'Das Konto, der Benutzername und alle an die Weltrangliste gesendeten Punkte werden für immer gelöscht. Auf diesem Computer bleibt der Benutzer mit Verlauf und Aufnahmen, aber ohne Konto.';
+      'Das Konto, der Benutzername und alle an die Weltrangliste gesendeten Punkte und Stimmen werden für immer gelöscht. Auf diesem Computer bleibt der Benutzer mit Verlauf und Aufnahmen, aber ohne Konto.';
 
   @override
   String get accountDeletePassword => 'Gib zur Bestätigung das Passwort ein.';
@@ -940,15 +940,15 @@ class TextsDe extends Texts {
   }
 
   @override
-  String get lostSong => 'Sem a música';
+  String get lostSong => 'Lied fehlt';
 
   @override
   String get lostTip =>
-      'A música não está mais neste computador. Abra para trazê-la de volta ou ouvir só a voz.';
+      'Das Lied ist nicht mehr auf diesem Computer. Öffne die Aufnahme, um es zurückzuholen oder nur die Stimme zu hören.';
 
   @override
   String get lostUnknown =>
-      'O programa não sabe de qual versão do USDB esta música veio, então não pode baixá-la. Você pode ouvir só a voz.';
+      'Das Programm weiß nicht, aus welcher USDB-Version dieses Lied stammt, und kann es deshalb nicht herunterladen. Du kannst nur die Stimme hören.';
 
   @override
   String get cantOpen => 'Lässt sich nicht öffnen';
@@ -1788,7 +1788,7 @@ class TextsDe extends Texts {
 
   @override
   String get onlineIntro =>
-      'Jeder Benutzer meldet sich auf dem Bildschirm „Wer singt?“ in seinem Konto an (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Weltrangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Um ein Konto zu bearbeiten oder dich abzumelden, nutze Einstellungen > Benutzer.';
+      'Jeder Benutzer meldet sich auf dem Bildschirm „Wer singt?“ in seinem Konto an (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Weltrangliste, immer mit der aufgenommenen Stimme, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail, und wer ein Konto hat, kann zuhören. Um ein Konto zu bearbeiten oder dich abzumelden, nutze Einstellungen > Benutzer.';
 
   @override
   String get onlineSignIn => 'Anmelden';
@@ -1903,7 +1903,7 @@ class TextsDe extends Texts {
 
   @override
   String get onlineAutoSendHint =>
-      'Aus: Nur die Punkte, die du auswählst, im Ergebnis oder im Verlauf. An: Jedes neue rekordfähige Ergebnis geht von selbst.';
+      'Aus: Nur die Sitzungen, die du auswählst, im Ergebnis oder im Verlauf. An: Jedes neue rekordfähige Ergebnis geht von selbst, mit der Stimme.';
 
   @override
   String get onlineSendThis => 'An die Weltrangliste senden';
@@ -2603,151 +2603,154 @@ class TextsDe extends Texts {
       'Das gespeicherte Passwort wird nicht angezeigt. Lösche es und tippe ein neues, um es zu ändern.';
 
   @override
-  String get keyHear => 'ouvir a sessão';
+  String get keyHear => 'Sitzung anhören';
 
   @override
-  String get shareAsk => 'Enviar esta sessão ao placar mundial?';
+  String get shareAsk => 'Diese Sitzung an die Weltrangliste senden?';
 
   @override
   String get shareDetail =>
-      'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode tirá-la quando quiser, em Placar > Mundial; quem já ouviu pode ter ficado com uma cópia.';
+      'Die Punkte gehen zusammen mit deiner aufgenommenen Stimme und der Kurve deines Gesangs. Wer ein Konto hat, kann sie anhören. Das Lied wird nicht gesendet. Ohne die Stimme gehen auch die Punkte nicht. In der Rangliste bleibt nur deine beste Sitzung pro Lied, und du kannst sie jederzeit unter Punkte > Welt entfernen; wer sie schon gehört hat, hat vielleicht noch eine Kopie.';
 
   @override
-  String get shareYes => 'Enviar nota e voz';
+  String get shareYes => 'Punkte und Stimme senden';
 
   @override
-  String get shareWorking => 'Enviando a nota e a voz…';
+  String get shareWorking => 'Punkte und Stimme werden gesendet…';
 
   @override
   String get shareNotBest =>
-      'Você já tem no placar mundial uma nota igual ou melhor nesta música';
+      'Du hast für dieses Lied schon gleich viele oder mehr Punkte in der Weltrangliste';
 
   @override
   String shareBetter(Object points) {
-    return 'Você já tem $points pontos nesta música no placar mundial. Só entra uma nota maior.';
+    return 'Du hast für dieses Lied schon $points Punkte in der Weltrangliste. Nur ein höheres Ergebnis kommt hinein.';
   }
 
   @override
   String get shareFull =>
-      'Acabou o espaço do placar mundial. A sessão fica na fila e tenta de novo depois.';
+      'Die Weltrangliste hat keinen Platz mehr. Die Sitzung bleibt in der Warteschlange und wird später erneut gesendet.';
 
   @override
-  String get hearThis => 'Ouvir esta sessão';
+  String get hearThis => 'Diese Sitzung anhören';
 
   @override
   String get hearNoLogin =>
-      'Entre numa conta para usar isto (Configurações > Usuários)';
+      'Melde dich dafür in einem Konto an (Einstellungen > Benutzer)';
 
   @override
-  String get hearGone => 'Quem cantou não deixa mais ouvir esta sessão';
+  String get hearGone => 'Diese Sitzung ist nicht mehr zum Anhören freigegeben';
 
   @override
-  String get hearNone => 'Ninguém deixou ouvir uma sessão desta música ainda';
+  String get hearNone =>
+      'Für dieses Lied hat noch niemand eine Sitzung freigegeben';
 
   @override
-  String get hearWho => 'Ouvir quem?';
+  String get hearWho => 'Wen anhören?';
 
   @override
-  String get hearLoading => 'Baixando a sessão…';
+  String get hearLoading => 'Sitzung wird heruntergeladen…';
 
   @override
-  String get hearScale => 'Criando esta escala na sua biblioteca…';
+  String get hearScale => 'Diese Tonleiter wird in deiner Bibliothek erstellt…';
 
   @override
-  String get hearMissing => 'Você não tem esta música';
+  String get hearMissing => 'Du hast dieses Lied nicht';
 
   @override
   String get hearMissingDownload =>
-      'O programa pode baixá-la do USDB e do YouTube e separar a voz agora. A sessão abre sozinha no fim. Ou ouça já só a voz, com a curva.';
+      'Das Programm kann es jetzt von USDB und YouTube herunterladen und die Stimme trennen. Am Ende öffnet sich die Sitzung von selbst. Oder hör jetzt schon nur die Stimme, mit der Kurve.';
 
   @override
   String get hearMissingUnknown =>
-      'Esta sessão não diz qual versão da música no USDB foi cantada, então o programa não pode baixá-la. Você pode ouvir só a voz, com a curva.';
+      'Diese Sitzung nennt nicht die USDB-Version, die gesungen wurde, deshalb kann das Programm das Lied nicht herunterladen. Du kannst nur die Stimme hören, mit der Kurve.';
 
   @override
-  String get hearDownload => 'Baixar a música';
+  String get hearDownload => 'Lied herunterladen';
 
   @override
-  String get hearOnlyVoice => 'Ouvir só a voz';
+  String get hearOnlyVoice => 'Nur die Stimme';
 
   @override
-  String get fetchTitle => 'Preparando a música';
+  String get fetchTitle => 'Lied wird vorbereitet';
 
   @override
   String get fetchHint =>
-      'A sessão abre sozinha quando a música ficar pronta. Se você fechar, ela continua sendo preparada e vai para a Biblioteca.';
+      'Die Sitzung öffnet sich von selbst, sobald das Lied fertig ist. Wenn du schließt, wird es weiter vorbereitet und kommt in die Bibliothek.';
 
   @override
   String get fetchOther =>
-      'A música que está neste computador não é a mesma versão que a pessoa cantou, ou está sem o áudio. Você pode ouvir só a voz.';
+      'Das Lied auf diesem Computer ist nicht die gesungene Version, oder ihm fehlt der Ton. Du kannst nur die Stimme hören.';
 
   @override
-  String get fetchLogin => 'Entre no USDB para baixar a música';
+  String get fetchLogin => 'Bei USDB anmelden, um das Lied herunterzuladen';
 
   @override
   String get fetchLoginHint =>
-      'A música é baixada com a sua conta do USDB. A senha fica guardada no cofre do Windows.';
+      'Das Lied wird mit deinem USDB-Konto heruntergeladen. Das Passwort wird im Windows-Tresor gespeichert.';
 
   @override
-  String get hearVoiceOnly => 'Só a voz: a música não está neste computador';
+  String get hearVoiceOnly =>
+      'Nur die Stimme: Das Lied ist nicht auf diesem Computer';
 
   @override
-  String get keyWithdraw => 'tirar do placar mundial';
+  String get keyWithdraw => 'aus der Weltrangliste entfernen';
 
   @override
-  String get withdrawThis => 'Tirar do placar mundial';
+  String get withdrawThis => 'Aus der Weltrangliste entfernen';
 
   @override
-  String get withdrawAsk => 'Tirar esta sessão do placar mundial?';
+  String get withdrawAsk => 'Diese Sitzung aus der Weltrangliste entfernen?';
 
   @override
   String get withdrawDetail =>
-      'A nota, a voz e a curva saem do placar mundial. No computador em que foi cantada a sessão continua, e pode ser enviada de novo.';
+      'Punkte, Stimme und Kurve verlassen die Weltrangliste. Auf dem Computer, auf dem gesungen wurde, bleibt die Sitzung und kann erneut gesendet werden.';
 
   @override
-  String get withdrawYes => 'Tirar';
+  String get withdrawYes => 'Entfernen';
 
   @override
-  String get withdrawWorking => 'Tirando…';
+  String get withdrawWorking => 'Wird entfernt…';
 
   @override
-  String get withdrawDone => 'A sessão saiu do placar mundial';
+  String get withdrawDone => 'Die Sitzung wurde aus der Weltrangliste entfernt';
 
   @override
   String get uploadNoRecording =>
-      'Sem gravação: a nota só vai ao placar mundial junto com a voz. Ligue \"Gravar minha voz\" antes de cantar';
+      'Keine Aufnahme: Punkte gehen nur zusammen mit der Stimme in die Weltrangliste. Schalte vor dem Singen „Meine Stimme aufnehmen“ ein';
 
   @override
   String get uploadNoCurve =>
-      'Gravada antes da versão 0.20, sem a curva que vai com a voz: não dá para enviá-la';
+      'Vor Version 0.20 aufgenommen, ohne die Kurve, die zur Stimme gehört: Sie kann nicht gesendet werden';
 
   @override
-  String get recordNeeded => 'Sem gravar, a nota não pode ir ao placar mundial';
+  String get recordNeeded =>
+      'Ohne Aufnahme können die Punkte nicht in die Weltrangliste';
 
   @override
   String onlineAutoSendOf(Object name) {
-    return 'Enviar sozinho as sessões de $name';
+    return 'Sitzungen von $name automatisch senden';
   }
 
   @override
   String autoVoiceAsk(Object name) {
-    return 'Enviar sozinho as sessões de $name, com a voz?';
+    return 'Sitzungen von $name automatisch senden, mit der Stimme?';
   }
 
   @override
   String get autoVoiceDetail =>
-      'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
+      'Jedes neue rekordfähige Ergebnis geht mit der aufgenommenen Stimme in die Weltrangliste, ohne erneut zu fragen. Wer ein Konto hat, kann sie anhören. Nur wem die Stimme gehört, sollte das erlauben. Du kannst es unter Einstellungen > Weltrangliste ausschalten und eine Sitzung unter Punkte > Welt entfernen.';
 
   @override
-  String get autoVoiceYes => 'Autorizar';
+  String get autoVoiceYes => 'Erlauben';
 
   @override
-  String get autoVoiceSettings => 'Ajustar o envio automático';
+  String get autoVoiceSettings => 'Automatisches Senden einstellen';
 
   @override
-  String get withdrawWho => 'Tirar qual sessão?';
+  String get withdrawWho => 'Welche Sitzung entfernen?';
 
   @override
   String get withdrawNone =>
-      'Você não tem sessão desta música no placar mundial';
+      'Du hast keine Sitzung dieses Lieds in der Weltrangliste';
 }

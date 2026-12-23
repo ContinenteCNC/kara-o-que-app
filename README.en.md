@@ -21,7 +21,7 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 - 🎶 **Plays your UltraStar songs** (`.txt` + audio) as they are, in subfolders.
 - 〰️ **Continuous pitch curve**, with a tuning needle and "hits in green" to see right away what scored.
 - 🏆 **Score from 0 to 10,000**, golden notes, per-song scoreboard and each user's history.
-- 🌍 **Optional world ranking**: create an account and send the scores you choose to the internet scoreboard. Several people can each be signed in to their own account on the same PC, and the program shows everyone's scoreboard. Only your username shows there. Without an account, everything works offline. [Privacy](PRIVACY.md#english).
+- 🌍 **Optional world ranking**: create an account and send the scores you choose to the internet scoreboard. Several people can each be signed in to their own account on the same PC, and the program shows everyone's scoreboard. Only your username shows there. Without an account, everything works offline. Each score goes with your recorded voice, with your permission, and anyone with an account can listen to other people's sessions. [Privacy](PRIVACY.md#english).
 - 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV.
 - 🎚️ **Change the key** (-6 to +6 semitones) and the **tempo** (50% to 150%) of the song, together or separately, to practice or fit your voice.
 - 🔊 **Same loudness for every song** and **live monitoring of your voice** through the speakers.
@@ -133,7 +133,7 @@ Keys while singing:
 At the end you see the score, the golden notes, the average tuning (how close you stayed to the center of the notes), the best line and the song's scoreboard.
 
 - **S** saves on the scoreboard. **F** saves off the scoreboard (it stays in the history but doesn't count for records). **D** discards.
-- **O** sends it to the world ranking (when the user has an account).
+- **O** sends it to the world ranking (when the user has an account). The score goes together with your recorded voice and the curve of what you sang, and the program asks first; without the voice, the score doesn't go. If you already have an equal or higher score there, the button is grey.
 - **C** sings again.
 
 Only whole songs, with no skips and not practice, count for records.
@@ -146,7 +146,7 @@ The **Scores** section has three tabs (`Tab` switches):
 
 - **History**: every session, newest first. `←` `→` filter by user. `Enter` plays that session's recording. The cloud on each line shows its state in the world ranking: can be sent (grey), queued, sent (green) or refused; **O** sends the chosen session, and on a session that can't go it explains why.
 - **Local**: the songs with this computer's 1st place; `↑` `↓` choose and the song's top list appears. **O** opens the same song in the world ranking.
-- **World**: everyone's scoreboard. On the left, the overall list of songs with how many people sang them and who is 1st; `←` `→` switch between **All** and **Only mine**. On the right, the top 20 of the chosen song, with this computer's users highlighted and their position even when they are outside the top. Each person shows up with their best result.
+- **World**: everyone's scoreboard. On the left, the overall list of songs with how many people sang them and who is 1st; `←` `→` switch between **All** and **Only mine**. On the right, the top 20 of the chosen song, with this computer's users highlighted and their position even when they are outside the top. Each person shows up with their best result. The triangle next to a score (or **O**) plays that session with the song on your computer; it needs an account. If the song isn't on the computer, the program creates the scale, downloads the same USDB version or plays the voice only. **Remove** (or `Del`), on the scores of this computer's accounts, takes the whole session off the world ranking: score, voice and curve.
 
 ![Scores > History: the sessions and the cloud of each one](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -163,6 +163,7 @@ In the **Recordings** section (or with `Enter` on a History line):
 - `T` turns the **effects** on and off (reverb, EQ, compression and the extra voice volume). `F` adjusts the effects. The recorded file always keeps your original voice; effects only apply when listening and exporting.
 - `E` **exports**: voice and music or voice only, as MP3 or WAV, as it is playing (with the current volumes and effects).
 - `Delete` deletes the recording, after confirming. The score stays in the history.
+- **Song missing**: the song is no longer on the computer. When you open the recording, the program creates the scale again or offers to download the same USDB version; if it doesn't know the version, it plays the voice only.
 
 ![Recordings: each user's recordings](docs/img/tutorial-en/06-gravacoes.png)
 
@@ -213,7 +214,7 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 - Scores, users and settings: `%APPDATA%\Kara-o-que`. Uninstalling the program doesn't delete them.
 - Recordings and exports: in the folders chosen in **Settings > Recordings**.
 - World ranking login: in the **Windows Credential Manager**, one entry per account. The password is never stored, only the token that renews the login. **Sign out** deletes the entry.
-- The world ranking only receives the username, the song (artist, title and a code made from the notes) and the score summary. Details in [Privacy](PRIVACY.md#english).
+- The world ranking only receives the username, the country (if you choose one), the song (artist, title, the notes that score and its USDB number, when there is one), the score summary and your voice with the curve of what you sang, only with your permission. The music and the lyrics are never sent. Details in [Privacy](PRIVACY.md#english).
 
 ### 13. When something goes wrong
 

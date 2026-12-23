@@ -175,6 +175,8 @@
   "saveOff": "Enregistrer hors classement",
   "discard": "Abandonner",
   "singAgain": "Rechanter",
+  "saving": "Enregistrement…",
+  "savingWait": "La session est encore en cours d’enregistrement. Réessayez dans un instant.",
   "savedBoth": "Score et enregistrement sauvegardés.",
   "savedScore": "Score sauvegardé.",
   "saveBothHint": "Sauvegarder garde le score et l’enregistrement de votre voix.",
@@ -283,7 +285,7 @@
       }
     }
   },
-  "accountDeleteDetail": "Le compte, le nom d’utilisateur et tous les scores envoyés au classement mondial sont supprimés pour toujours. Sur cet ordinateur, l’utilisateur reste, avec l’historique et les enregistrements, mais sans compte.",
+  "accountDeleteDetail": "Le compte, le nom d’utilisateur et tous les scores et toutes les voix envoyés au classement mondial sont supprimés pour toujours. Sur cet ordinateur, l’utilisateur reste, avec l’historique et les enregistrements, mais sans compte.",
   "accountDeletePassword": "Tapez le mot de passe pour confirmer.",
   "accountDeleted": "Compte supprimé. L’utilisateur reste sur cet ordinateur, sans compte.",
   "forgotPassword": "Mot de passe oublié",
@@ -310,6 +312,9 @@
   "deleteRecording": "Supprimer l’enregistrement ?",
   "deleteRecordingDetail": "{title}, {when}. Le fichier disparaît pour de bon ; le score reste dans l’historique.",
   "sungFor": "{time} chantées",
+  "lostSong": "Chanson absente",
+  "lostTip": "La chanson n’est plus sur cet ordinateur. Ouvrez l’enregistrement pour la récupérer ou écouter seulement la voix.",
+  "lostUnknown": "Le programme ne sait pas de quelle version USDB vient cette chanson, il ne peut donc pas la télécharger. Vous pouvez écouter seulement la voix.",
   "cantOpen": "Impossible d’ouvrir",
   "openingRecording": "Ouverture de l’enregistrement…",
   "escGoesBack": "Échap revient à la liste",
@@ -550,7 +555,7 @@
   "foldOn": "oui",
   "foldOff": "non",
   "catOnline": "Classement mondial",
-  "onlineIntro": "Chaque utilisateur se connecte à son compte sur l’écran « Qui chante ? » (E se connecte, C crée un compte), et plusieurs personnes peuvent être chacune dans son compte sur cet ordinateur. Les scores valables vont au classement mondial quand vous choisissez (sur l’écran de résultat ou dans l’Historique) ou tous automatiquement. Seul le nom d’utilisateur y apparaît, jamais l’email. Pour modifier un compte ou s’en déconnecter, utilisez Réglages > Utilisateurs.",
+  "onlineIntro": "Chaque utilisateur se connecte à son compte sur l’écran « Qui chante ? » (E se connecte, C crée un compte), et plusieurs personnes peuvent être chacune dans son compte sur cet ordinateur. Les scores valables vont au classement mondial, toujours avec la voix enregistrée, quand vous choisissez (sur l’écran de résultat ou dans l’Historique) ou tous automatiquement. Seul le nom d’utilisateur y apparaît, jamais l’email, et toute personne ayant un compte peut écouter. Pour modifier un compte ou s’en déconnecter, utilisez Réglages > Utilisateurs.",
   "onlineSignIn": "Se connecter",
   "onlineSignInHint": "J'ai déjà un compte",
   "onlineSignUp": "Créer un compte",
@@ -581,7 +586,7 @@
   "onlineTooMany": "Trop de tentatives. Attendez quelques minutes.",
   "onlineOther": "Le classement n'a pas accepté pour l'instant. Réessayez plus tard.",
   "onlineAutoSend": "Envoyer tous les scores automatiquement",
-  "onlineAutoSendHint": "Désactivé : seuls les scores que vous choisissez partent, sur l'écran de résultat ou dans l'Historique. Activé : chaque nouveau score qui compte part tout seul.",
+  "onlineAutoSendHint": "Désactivé : seules les sessions que vous choisissez partent, sur l'écran de résultat ou dans l'Historique. Activé : chaque nouveau score qui compte part tout seul, avec la voix.",
   "onlineSendThis": "Envoyer au classement mondial",
   "keySendOnline": "envoyer au classement",
   "uploadPending": "En attente pour le classement mondial : part dès qu'il y a internet",
@@ -785,5 +790,63 @@
   "usdbPage": "Page {n}",
   "usdbSavedPassword": "Mot de passe enregistré dans le Gestionnaire d'identification de Windows.",
   "usdbForgetSaved": "Oublier le mot de passe enregistré",
-  "usdbSavedNoReveal": "Le mot de passe enregistré n'est pas affiché. Effacez-le et tapez-en un autre pour le changer."
+  "usdbSavedNoReveal": "Le mot de passe enregistré n'est pas affiché. Effacez-le et tapez-en un autre pour le changer.",
+  "keyHear": "écouter la session",
+  "shareAsk": "Envoyer cette session au classement mondial ?",
+  "shareDetail": "Le score part avec votre voix enregistrée et la courbe de ce que vous avez chanté. Toute personne ayant un compte pourra l’écouter. La chanson n’est pas envoyée. Sans la voix, le score ne part pas. Seule votre meilleure session de chaque chanson reste au classement, et vous pouvez la retirer à tout moment dans Scores > Mondial ; ceux qui l’ont déjà écoutée peuvent en avoir gardé une copie.",
+  "shareYes": "Envoyer le score et la voix",
+  "shareWorking": "Envoi du score et de la voix…",
+  "shareNotBest": "Vous avez déjà un score égal ou meilleur pour cette chanson au classement mondial",
+  "shareBetter": "Vous avez déjà {points} points pour cette chanson au classement mondial. Seul un score plus élevé y entre.",
+  "@shareBetter": {
+    "placeholders": {
+      "points": {}
+    }
+  },
+  "shareFull": "Le classement mondial n’a plus de place. La session reste en attente et sera renvoyée plus tard.",
+  "hearThis": "Écouter cette session",
+  "hearNoLogin": "Connectez-vous à un compte pour utiliser ceci (Réglages > Utilisateurs)",
+  "hearGone": "Cette session n’est plus partagée",
+  "hearNone": "Personne n’a encore partagé de session de cette chanson",
+  "hearWho": "Écouter qui ?",
+  "hearLoading": "Téléchargement de la session…",
+  "hearScale": "Création de cette gamme dans votre bibliothèque…",
+  "hearMissing": "Vous n’avez pas cette chanson",
+  "hearMissingDownload": "Le programme peut la télécharger depuis USDB et YouTube et séparer la voix maintenant. La session s’ouvre toute seule à la fin. Ou écoutez dès maintenant la voix seule, avec la courbe.",
+  "hearMissingUnknown": "Cette session n’indique pas quelle version USDB a été chantée, le programme ne peut donc pas la télécharger. Vous pouvez écouter la voix seule, avec la courbe.",
+  "hearDownload": "Télécharger la chanson",
+  "hearOnlyVoice": "Écouter la voix seule",
+  "fetchTitle": "Préparation de la chanson",
+  "fetchHint": "La session s’ouvre toute seule quand la chanson est prête. Si vous fermez, la préparation continue et la chanson va dans la Bibliothèque.",
+  "fetchOther": "La chanson présente sur cet ordinateur n’est pas la version chantée, ou il lui manque l’audio. Vous pouvez écouter la voix seule.",
+  "fetchLogin": "Connectez-vous à USDB pour télécharger la chanson",
+  "fetchLoginHint": "La chanson est téléchargée avec votre compte USDB. Le mot de passe est gardé dans le coffre de Windows.",
+  "hearVoiceOnly": "Voix seule : la chanson n’est pas sur cet ordinateur",
+  "keyWithdraw": "retirer du classement mondial",
+  "withdrawThis": "Retirer du classement mondial",
+  "withdrawAsk": "Retirer cette session du classement mondial ?",
+  "withdrawDetail": "Le score, la voix et la courbe quittent le classement mondial. Sur l’ordinateur où elle a été chantée, la session reste et peut être renvoyée.",
+  "withdrawYes": "Retirer",
+  "withdrawWorking": "Retrait…",
+  "withdrawDone": "La session a quitté le classement mondial",
+  "uploadNoRecording": "Pas d’enregistrement : un score ne va au classement mondial qu’avec la voix. Activez « Enregistrer ma voix » avant de chanter",
+  "uploadNoCurve": "Enregistrée avant la version 0.20, sans la courbe qui accompagne la voix : impossible de l’envoyer",
+  "recordNeeded": "Sans enregistrement, le score ne peut pas aller au classement mondial",
+  "onlineAutoSendOf": "Envoyer automatiquement les sessions de {name}",
+  "@onlineAutoSendOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceAsk": "Envoyer automatiquement les sessions de {name}, avec la voix ?",
+  "@autoVoiceAsk": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceDetail": "Chaque nouveau score qui compte part au classement mondial avec la voix enregistrée, sans redemander. Toute personne ayant un compte pourra l’écouter. Seule la personne à qui appartient la voix doit l’autoriser. Vous pouvez désactiver l’envoi dans Réglages > Classement mondial et retirer une session dans Scores > Mondial.",
+  "autoVoiceYes": "Autoriser",
+  "autoVoiceSettings": "Régler l’envoi automatique",
+  "withdrawWho": "Retirer quelle session ?",
+  "withdrawNone": "Vous n’avez pas de session de cette chanson au classement mondial"
 }

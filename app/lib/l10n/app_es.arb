@@ -175,6 +175,8 @@
   "saveOff": "Guardar fuera del marcador",
   "discard": "Descartar",
   "singAgain": "Cantar de nuevo",
+  "saving": "Guardando…",
+  "savingWait": "La sesión aún se está guardando. Inténtalo de nuevo en un momento.",
   "savedBoth": "Puntuación y grabación guardadas.",
   "savedScore": "Puntuación guardada.",
   "saveBothHint": "Al guardar se conservan la puntuación y la grabación de tu voz.",
@@ -283,7 +285,7 @@
       }
     }
   },
-  "accountDeleteDetail": "La cuenta, el nombre de usuario y todas las puntuaciones enviadas a la clasificación mundial se borran para siempre. En este ordenador el usuario sigue, con el historial y las grabaciones, pero sin cuenta.",
+  "accountDeleteDetail": "La cuenta, el nombre de usuario y todas las puntuaciones y voces enviadas a la clasificación mundial se borran para siempre. En este ordenador el usuario sigue, con el historial y las grabaciones, pero sin cuenta.",
   "accountDeletePassword": "Escribe la contraseña para confirmar.",
   "accountDeleted": "Cuenta eliminada. El usuario sigue en este ordenador, sin cuenta.",
   "forgotPassword": "Olvidé la contraseña",
@@ -310,6 +312,9 @@
   "deleteRecording": "¿Borrar la grabación?",
   "deleteRecordingDetail": "{title}, {when}. El archivo se borra para siempre; la puntuación queda en el historial.",
   "sungFor": "{time} cantados",
+  "lostSong": "Sin la canción",
+  "lostTip": "La canción ya no está en este ordenador. Abre la grabación para recuperarla o para escuchar solo la voz.",
+  "lostUnknown": "El programa no sabe de qué versión de USDB vino esta canción, así que no puede descargarla. Puedes escuchar solo la voz.",
   "cantOpen": "No se puede abrir",
   "openingRecording": "Abriendo la grabación…",
   "escGoesBack": "Esc vuelve a la lista",
@@ -550,7 +555,7 @@
   "foldOn": "sí",
   "foldOff": "no",
   "catOnline": "Clasificación mundial",
-  "onlineIntro": "Cada usuario entra en su cuenta en la pantalla \"¿Quién canta?\" (E entra, C crea una cuenta), y varias personas pueden estar cada una en su cuenta en este ordenador. Las notas válidas van a la clasificación mundial cuando eliges (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email. Para editar una cuenta o salir de ella, usa Ajustes > Usuarios.",
+  "onlineIntro": "Cada usuario entra en su cuenta en la pantalla \"¿Quién canta?\" (E entra, C crea una cuenta), y varias personas pueden estar cada una en su cuenta en este ordenador. Las notas válidas van a la clasificación mundial, siempre con la voz grabada, cuando eliges (en el resultado o en el Historial) o todas solas. Allí solo aparece el nombre de usuario, nunca el email, y quien tiene cuenta puede escuchar. Para editar una cuenta o salir de ella, usa Ajustes > Usuarios.",
   "onlineSignIn": "Entrar",
   "onlineSignInHint": "Ya tengo una cuenta",
   "onlineSignUp": "Crear cuenta",
@@ -581,7 +586,7 @@
   "onlineTooMany": "Demasiados intentos. Espera unos minutos.",
   "onlineOther": "La clasificación no lo aceptó ahora. Inténtalo más tarde.",
   "onlineAutoSend": "Enviar todas las notas solas",
-  "onlineAutoSendHint": "Apagado: solo van las notas que elijas, en el resultado o en el Historial. Encendido: toda nota nueva que vale récord va sola.",
+  "onlineAutoSendHint": "Apagado: solo van las sesiones que elijas, en el resultado o en el Historial. Encendido: toda nota nueva que vale récord va sola, con la voz.",
   "onlineSendThis": "Enviar a la clasificación mundial",
   "keySendOnline": "enviar a la clasificación mundial",
   "uploadPending": "En la cola de la clasificación mundial: se envía cuando haya internet",
@@ -785,5 +790,63 @@
   "usdbPage": "Página {n}",
   "usdbSavedPassword": "Contraseña guardada en el Administrador de credenciales de Windows.",
   "usdbForgetSaved": "Olvidar la contraseña guardada",
-  "usdbSavedNoReveal": "La contraseña guardada no se muestra. Bórrala y escribe otra para cambiarla."
+  "usdbSavedNoReveal": "La contraseña guardada no se muestra. Bórrala y escribe otra para cambiarla.",
+  "keyHear": "escuchar la sesión",
+  "shareAsk": "¿Enviar esta sesión a la clasificación mundial?",
+  "shareDetail": "La nota va junto con tu voz grabada y la curva de lo que cantaste. Quien tenga una cuenta podrá escucharla. La canción no se envía. Sin la voz, la nota no va. En la clasificación queda solo tu mejor sesión de cada canción, y puedes quitarla cuando quieras en Puntuaciones > Mundial; quien ya la escuchó puede haberse quedado con una copia.",
+  "shareYes": "Enviar nota y voz",
+  "shareWorking": "Enviando la nota y la voz…",
+  "shareNotBest": "Ya tienes en la clasificación mundial una nota igual o mejor en esta canción",
+  "shareBetter": "Ya tienes {points} puntos en esta canción en la clasificación mundial. Solo entra una nota mayor.",
+  "@shareBetter": {
+    "placeholders": {
+      "points": {}
+    }
+  },
+  "shareFull": "La clasificación mundial se quedó sin espacio. La sesión sigue en la cola y se intentará de nuevo más tarde.",
+  "hearThis": "Escuchar esta sesión",
+  "hearNoLogin": "Entra en una cuenta para usar esto (Ajustes > Usuarios)",
+  "hearGone": "Esta sesión ya no se puede escuchar: quien la cantó dejó de compartirla",
+  "hearNone": "Nadie ha compartido todavía una sesión de esta canción",
+  "hearWho": "¿A quién escuchar?",
+  "hearLoading": "Descargando la sesión…",
+  "hearScale": "Creando esta escala en tu biblioteca…",
+  "hearMissing": "No tienes esta canción",
+  "hearMissingDownload": "El programa puede descargarla ahora de USDB y YouTube y separar la voz. La sesión se abre sola al final. O escucha ya solo la voz, con la curva.",
+  "hearMissingUnknown": "Esta sesión no dice qué versión de USDB se cantó, así que el programa no puede descargarla. Puedes escuchar solo la voz, con la curva.",
+  "hearDownload": "Descargar la canción",
+  "hearOnlyVoice": "Escuchar solo la voz",
+  "fetchTitle": "Preparando la canción",
+  "fetchHint": "La sesión se abre sola cuando la canción esté lista. Si cierras, la canción sigue preparándose y va a la Biblioteca.",
+  "fetchOther": "La canción de este ordenador no es la misma versión que se cantó, o le falta el audio. Puedes escuchar solo la voz.",
+  "fetchLogin": "Entra en USDB para descargar la canción",
+  "fetchLoginHint": "La canción se descarga con tu cuenta de USDB. La contraseña se guarda en el almacén de Windows.",
+  "hearVoiceOnly": "Solo la voz: la canción no está en este ordenador",
+  "keyWithdraw": "quitar de la clasificación mundial",
+  "withdrawThis": "Quitar de la clasificación mundial",
+  "withdrawAsk": "¿Quitar esta sesión de la clasificación mundial?",
+  "withdrawDetail": "La nota, la voz y la curva salen de la clasificación mundial. En el ordenador donde se cantó la sesión sigue, y se puede enviar de nuevo.",
+  "withdrawYes": "Quitar",
+  "withdrawWorking": "Quitando…",
+  "withdrawDone": "La sesión salió de la clasificación mundial",
+  "uploadNoRecording": "Sin grabación: la nota solo va a la clasificación mundial junto con la voz. Activa \"Grabar mi voz\" antes de cantar",
+  "uploadNoCurve": "Grabada antes de la versión 0.20, sin la curva que va con la voz: no se puede enviar",
+  "recordNeeded": "Sin grabar, la nota no puede ir a la clasificación mundial",
+  "onlineAutoSendOf": "Enviar solas las sesiones de {name}",
+  "@onlineAutoSendOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceAsk": "¿Enviar solas las sesiones de {name}, con la voz?",
+  "@autoVoiceAsk": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "autoVoiceDetail": "Toda nota nueva que vale récord va a la clasificación mundial junto con la voz grabada, sin volver a preguntar. Quien tenga una cuenta podrá escucharla. Solo debe autorizarlo la persona dueña de la voz. Puedes desactivarlo en Ajustes > Clasificación mundial y quitar una sesión en Puntuaciones > Mundial.",
+  "autoVoiceYes": "Autorizar",
+  "autoVoiceSettings": "Ajustar el envío automático",
+  "withdrawWho": "¿Qué sesión quitar?",
+  "withdrawNone": "No tienes ninguna sesión de esta canción en la clasificación mundial"
 }
