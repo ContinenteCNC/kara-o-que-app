@@ -603,6 +603,19 @@
   "fileVoiceAndMusic": "voz e música",
   "fileVoiceOnly": "só a voz",
   "exportHint": "Sai como está tocando, com os volumes e efeitos de agora.",
+  "video": "Vídeo",
+  "fileVideo": "vídeo",
+  "videoHint": "A curva, a letra e a nota, com os volumes e efeitos de agora. Leva alguns minutos.",
+  "errVideoTool": "Para exportar vídeo é preciso o UVR",
+  "errVideoToolDo": "O programa que faz o MP4 vem com o Ultimate Vocal Remover. Instale o UVR 6 neste computador.",
+  "timeLeft": "faltam {time}",
+  "@timeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "showInFolder": "Mostrar na pasta",
   "records": "Recordes",
   "history": "Histórico",

@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'song_view.dart';
 import 'stage_painters.dart';
+import 'video_stage.dart';
 
 /// Ouve uma gravação com a música, os efeitos e a curva.
 class PlaybackScreen extends StatefulWidget {
@@ -225,11 +226,18 @@ class _PlaybackScreenState extends State<PlaybackScreen>
 
   Future<void> _export() async {
     _playback!.pause();
+    // Atrás da janela nada muda, e um vídeo precisa da placa de vídeo inteira.
+    _ticker.stop();
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => ExportDialog(_playback!),
+      builder: (_) => ExportDialog(
+        _playback!,
+        _view,
+        original: _showOriginal ? _original : null,
+      ),
     );
+    if (mounted && !_ticker.isActive) unawaited(_ticker.start());
   }
 
   KeyEventResult _key(FocusNode _, KeyEvent e) {
@@ -514,16 +522,32 @@ class _PlaybackScreenState extends State<PlaybackScreen>
 
 /// Escolhe o que exportar, mostra o andamento e onde ficou.
 class ExportDialog extends StatefulWidget {
-  const ExportDialog(this.playback, {super.key});
+  const ExportDialog(this.playback, this.view, {super.key, this.original});
 
   final Playback playback;
+  final PlaybackView view;
+
+  /// Curva da voz original no vídeo; `null` = escondida.
+  final OriginalVoice? original;
 
   @override
   State<ExportDialog> createState() => _ExportDialogState();
 }
 
+enum _What { video, voiceAndMusic, voiceOnly }
+
 class _ExportDialogState extends State<ExportDialog> {
-  bool _withMusic = true;
+  static const _fps = 60;
+
+  /// Quanto da barra é do som do vídeo, que fica pronto antes das imagens.
+  static const _sound = .03;
+
+  _What _what = _What.voiceAndMusic;
+  int _height = 1080;
+  bool _cancelled = false;
+
+  /// Desde que as imagens começaram.
+  final _drawing = Stopwatch();
   bool _mp3 = true;
   Timer? _timer;
   double _done = 0;
@@ -539,24 +563,36 @@ class _ExportDialogState extends State<ExportDialog> {
   }
 
   Future<void> _start() async {
+    final video = _what == _What.video;
+    _drawing.reset();
     setState(() {
       _failed = null;
+      _cancelled = false;
       _done = 0;
-      _timer = Timer.periodic(
-        const Duration(milliseconds: 100),
-        (_) => setState(() => _done = busyProgress() ?? _done),
-      );
+      _timer = Timer.periodic(const Duration(milliseconds: 100), (_) {
+        // As imagens do vídeo dizem elas mesmas quanto andaram.
+        final done = _drawing.isRunning ? null : busyProgress();
+        setState(() {
+          if (done != null) _done = video ? done * _sound : done;
+        });
+      });
     });
     try {
-      _path = await widget.playback.export_(
-        withMusic: _withMusic,
-        mp3: _mp3,
-        suffix: _withMusic ? tr.fileVoiceAndMusic : tr.fileVoiceOnly,
-      );
+      _path = video
+          ? await _video()
+          : await widget.playback.export_(
+              withMusic: _what == _What.voiceAndMusic,
+              mp3: _mp3,
+              suffix: _what == _What.voiceAndMusic
+                  ? tr.fileVoiceAndMusic
+                  : tr.fileVoiceOnly,
+            );
+      if (_path == null) _failed = tr.errCancelled;
     } catch (e) {
       final (title, detail) = problemText(e);
       _failed = '$title. $detail';
     }
+    _drawing.stop();
     if (!mounted) return;
     setState(() {
       _timer!.cancel();
@@ -564,11 +600,49 @@ class _ExportDialogState extends State<ExportDialog> {
     });
   }
 
+  /// `null` = cancelado.
+  Future<String?> _video() async {
+    final video = await widget.playback.exportVideo(
+      width: _height * 16 ~/ 9,
+      height: _height,
+      fps: _fps,
+      suffix: tr.fileVideo,
+    );
+    _drawing.start();
+    try {
+      return await renderVideo(
+        widget.playback,
+        widget.view,
+        video,
+        original: widget.original,
+        height: _height,
+        fps: _fps,
+        progress: (p) => _done = _sound + (1 - _sound) * p,
+        cancelled: () => _cancelled || !mounted,
+      );
+    } finally {
+      video.dispose();
+    }
+  }
+
+  void _cancel() {
+    _cancelled = true;
+    cancelBusy();
+  }
+
+  /// Quanto falta, depois que o ritmo se firma.
+  String get _left {
+    final spent = _drawing.elapsedMilliseconds / 1000;
+    if (spent < 4) return percent(_done);
+    final seconds = spent * (1 - _done) / (_done - _sound);
+    return '${percent(_done)} · ${tr.timeLeft(clock(seconds))}';
+  }
+
   @override
   Widget build(BuildContext context) => CallbackShortcuts(
     bindings: {
       const SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false):
-          _working ? cancelBusy : () => Navigator.pop(context),
+          _working ? _cancel : () => Navigator.pop(context),
     },
     child: AlertDialog(
       backgroundColor: Palco.surface,
@@ -587,7 +661,7 @@ class _ExportDialogState extends State<ExportDialog> {
             onPressed: () => Navigator.pop(context),
           ),
         ] else if (_working)
-          StageButton(tr.cancel, autofocus: true, onPressed: cancelBusy)
+          StageButton(tr.cancel, autofocus: true, onPressed: _cancel)
         else ...[
           StageButton(tr.cancel, onPressed: () => Navigator.pop(context)),
           StageButton(
@@ -606,12 +680,21 @@ class _ExportDialogState extends State<ExportDialog> {
       return Text(path, style: inter(14, color: Palco.secondary));
     }
     if (_working) {
-      return LinearProgressIndicator(
-        value: _done,
-        minHeight: 10,
-        borderRadius: BorderRadius.circular(5),
-        color: Palco.turquoise,
-        backgroundColor: Palco.veil(.06),
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10,
+        children: [
+          LinearProgressIndicator(
+            value: _done,
+            minHeight: 10,
+            borderRadius: BorderRadius.circular(5),
+            color: Palco.turquoise,
+            backgroundColor: Palco.veil(.06),
+          ),
+          if (_what == _What.video)
+            Text(_left, style: inter(13, color: Palco.secondary)),
+        ],
       );
     }
     return Column(
@@ -620,18 +703,30 @@ class _ExportDialogState extends State<ExportDialog> {
       children: [
         ChoiceRow(
           tr.exportWhat,
-          options: [(true, tr.voiceAndMusic), (false, tr.voiceOnly)],
-          value: _withMusic,
-          onChanged: (v) => setState(() => _withMusic = v),
+          options: [
+            (_What.video, tr.video),
+            (_What.voiceAndMusic, tr.voiceAndMusic),
+            (_What.voiceOnly, tr.voiceOnly),
+          ],
+          value: _what,
+          onChanged: (v) => setState(() => _what = v),
         ),
-        ChoiceRow(
-          tr.exportFormat,
-          options: const [(true, 'MP3 320 kbps'), (false, 'WAV 16 bits')],
-          value: _mp3,
-          onChanged: (v) => setState(() => _mp3 = v),
-        ),
+        if (_what == _What.video)
+          ChoiceRow(
+            tr.exportFormat,
+            options: const [(1080, 'MP4 1920 x 1080'), (720, 'MP4 1280 x 720')],
+            value: _height,
+            onChanged: (v) => setState(() => _height = v),
+          )
+        else
+          ChoiceRow(
+            tr.exportFormat,
+            options: const [(true, 'MP3 320 kbps'), (false, 'WAV 16 bits')],
+            value: _mp3,
+            onChanged: (v) => setState(() => _mp3 = v),
+          ),
         Text(
-          _failed ?? tr.exportHint,
+          _failed ?? (_what == _What.video ? tr.videoHint : tr.exportHint),
           style: inter(
             13,
             color: _failed == null ? Palco.secondary : Palco.amber,

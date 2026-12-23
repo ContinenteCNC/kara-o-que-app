@@ -1064,6 +1064,28 @@ class TextsEn extends Texts {
       'Comes out as it is playing, with the current volumes and effects.';
 
   @override
+  String get video => 'Video';
+
+  @override
+  String get fileVideo => 'video';
+
+  @override
+  String get videoHint =>
+      'The curve, lyrics and score, with the current volumes and effects. Takes a few minutes.';
+
+  @override
+  String get errVideoTool => 'Exporting video needs UVR';
+
+  @override
+  String get errVideoToolDo =>
+      'The program that makes the MP4 comes with Ultimate Vocal Remover. Install UVR 6 on this computer.';
+
+  @override
+  String timeLeft(String time) {
+    return '$time left';
+  }
+
+  @override
   String get showInFolder => 'Show in folder';
 
   @override

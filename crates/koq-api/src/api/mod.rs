@@ -34,6 +34,8 @@ pub enum Problem {
     /// O arquivo da gravação sumiu.
     VoiceMissing,
     ExportFailed,
+    /// Sem o UVR, que traz o ffmpeg, que faz o vídeo.
+    VideoToolMissing,
     /// A calibração tocou, mas o microfone não ouviu.
     NotHeard,
     /// Sem o Ultimate Vocal Remover, que separa a voz.

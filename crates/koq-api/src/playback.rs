@@ -18,6 +18,7 @@ use koq_core::summary::song_from_chart;
 use koq_core::ultrastar::Song;
 use koq_media::export::Writer;
 use koq_media::loudness;
+use koq_media::video::{Shape, VideoWriter};
 use koq_store::curve::SungCurve;
 use koq_store::recordings::{self, FileMark, FileState, Meta, Recording, safe_name, start_of};
 use koq_store::songs::Files;
@@ -55,6 +56,8 @@ struct Heard {
 /// Curva e acertos da gravação inteira.
 struct Analysis {
     curve: Vec<(f32, f32)>,
+    /// A nota até cada ponto da curva.
+    points: Vec<u32>,
     hits: Vec<[f32; 3]>,
     lines: Vec<f32>,
 }
@@ -66,6 +69,8 @@ struct Chosen {
 
 pub struct Session {
     meta: Meta,
+    /// Quanto a voz foi deslocada, porque a música daqui começa noutro ponto (s).
+    late: f64,
     /// A curva medida ao vivo, na sessão de outra pessoa. `None` = analisa a gravação.
     sung: Option<Vec<(f64, Option<f64>)>>,
     /// Já no tom e no andamento em que foi cantada.
@@ -329,6 +334,7 @@ impl Session {
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
             sung: shared,
+            late,
             meta,
         })
     }
@@ -482,7 +488,7 @@ impl Session {
         let mut yin = Yin::new(self.rate, pitch::WINDOW);
         let mut window = vec![0.0; pitch::WINDOW];
         let voice = &self.tracks.voice;
-        let mut curve = Vec::new();
+        let (mut curve, mut points) = (Vec::new(), Vec::new());
         for i in 0..(voice.len() as f64 / rate * FPS) as usize {
             let end = (i as f64 / FPS * rate) as usize;
             let Some(from) = end.checked_sub(pitch::WINDOW) else {
@@ -497,14 +503,25 @@ impl Session {
             let t = i as f64 / FPS - late / 1000.0;
             let f = scorer.frame(t, hz);
             curve.push((t as f32, f.pitch.map_or(f32::NAN, |p| p as f32)));
+            points.push(scorer.score().points);
         }
-        analysis(&self.song, &scorer, curve)
+        analysis(&self.song, &scorer, curve, points)
     }
 
     pub fn frame(&self, before: f64, after: f64) -> Frame {
         let h = *lock(&self.heard);
         let since = h.at.elapsed().as_secs_f64().min(MAX_GUESS);
         let t = if h.playing { h.t + since } else { h.t };
+        Frame {
+            playing: h.playing,
+            ended: h.ended,
+            lost: h.lost,
+            ..self.frame_at(t, before, after)
+        }
+    }
+
+    /// O retrato de um instante qualquer, como se tocasse.
+    fn frame_at(&self, t: f64, before: f64, after: f64) -> Frame {
         let (from, to) = ((t - before) as f32, (t + after) as f32);
         let (mut curve_t, mut curve_pitch, mut hits) = (Vec::new(), Vec::new(), Vec::new());
         if let Some(a) = self.analysis.get() {
@@ -516,10 +533,10 @@ impl Session {
         }
         Frame {
             t,
-            playing: h.playing,
-            ended: h.ended,
+            playing: true,
+            ended: false,
             sung_all: false,
-            lost: h.lost,
+            lost: false,
             recording: false,
             record_failed: false,
             points: 0,
@@ -539,31 +556,85 @@ impl Session {
         }
     }
 
-    /// A mistura que se ouve, do começo ao fim. O que foi pedido e está mudo entra em 100%.
-    pub fn export(&self, with_music: bool, mp3: bool, suffix: &str) -> Result<PathBuf, AppError> {
-        // A pessoa deixou ouvir, não copiar.
-        if self.sung.is_some() {
-            return Err(Problem::ExportFailed.into());
+    /// [`Session::frame_at`] com a nota até ali, para o vídeo. Ela chega ao fim igual à que foi salva: a recontada
+    /// pelo arquivo difere um pouco da contada ao vivo.
+    pub fn scene(&self, t: f64, before: f64, after: f64) -> Frame {
+        let points = self.analysis.get().map_or(0, |a| {
+            let seen = a.curve.partition_point(|p| f64::from(p.0) <= t);
+            let at = |i: usize| i.checked_sub(1).and_then(|i| a.points.get(i)).copied();
+            let now = at(seen).unwrap_or(0);
+            let (counted, saved) = (at(a.points.len()).unwrap_or(0), self.meta.points());
+            running_points(now, counted, saved)
+        });
+        Frame {
+            points,
+            ..self.frame_at(t, before, after)
         }
-        let job = Job::start();
-        let wrong = |e: String| Problem::ExportFailed.with(e);
-        let folder = export_folder()?;
-        std::fs::create_dir_all(&folder).map_err(|e| wrong(e.to_string()))?;
-        let (mut levels, voice) = {
-            let c = lock(&self.choice);
-            (c.levels, c.voice)
-        };
+    }
+
+    /// Como se ouve agora. O que foi pedido e está mudo entra em 100%.
+    fn chosen(&self, with_music: bool) -> (Levels, VoiceSettings) {
+        let c = lock(&self.choice);
+        let mut levels = c.levels;
         let heard = |v: f32| if v > 0.0 && with_music { v } else { 1.0 };
         levels.voice = heard(levels.voice);
         levels.music = if with_music { heard(levels.music) } else { 0.0 };
         levels.vocal = 0.0;
-        let path = free_path(
-            &folder,
-            &self.file_name(suffix),
-            if mp3 { "mp3" } else { "wav" },
-        );
-        // Só ganha o nome certo quando termina.
+        (levels, c.voice)
+    }
+
+    /// Mistura um trecho (`None` = tudo, com o fim do eco) e entrega em blocos. Devolve quantas amostras saíram.
+    fn mix(
+        &self,
+        job: &Job,
+        (levels, voice): (Levels, VoiceSettings),
+        part: Option<Part>,
+        mut write: impl FnMut(&[f32]) -> Result<(), String>,
+    ) -> Result<u64, AppError> {
+        let mut mixer = Mixer::new(self.tracks.clone(), self.rate, levels, voice.chain());
+        let whole = mixer.frames_with_echo();
+        let part = part.unwrap_or(Part {
+            from: 0,
+            to: None,
+            fade: 0,
+        });
+        let to = part.to.unwrap_or(whole);
+        let mut block = [0.0; 2 * BLOCK];
+        for at in (part.from..to).step_by(BLOCK) {
+            if job.cancelled() {
+                return Err(Problem::Cancelled.into());
+            }
+            mixer.render(at, &mut block);
+            let n = usize::try_from(to - at).map_or(BLOCK, |n| n.min(BLOCK));
+            for (k, f) in block.as_chunks_mut::<2>().0[..n].iter_mut().enumerate() {
+                let gain = part.gain(at + k as u64);
+                f.iter_mut().for_each(|v| *v *= gain);
+            }
+            write(&block[..2 * n]).map_err(|e| Problem::ExportFailed.with(e))?;
+            job.at((at - part.from) as f64 / (to - part.from) as f64);
+        }
+        Ok(to.saturating_sub(part.from))
+    }
+
+    /// Onde fica um arquivo novo: `(definitivo, provisório)`. Ele só ganha o nome certo quando termina.
+    fn new_file(&self, suffix: &str, extension: &str) -> Result<(PathBuf, PathBuf), AppError> {
+        // A pessoa deixou ouvir, não copiar.
+        if self.sung.is_some() {
+            return Err(Problem::ExportFailed.into());
+        }
+        let folder = export_folder()?;
+        let wrong = |e: std::io::Error| Problem::ExportFailed.with(e.to_string());
+        std::fs::create_dir_all(&folder).map_err(wrong)?;
+        let path = free_path(&folder, &self.file_name(suffix), extension);
         let part = path.with_extension("parcial");
+        Ok((path, part))
+    }
+
+    /// A mistura que se ouve, do começo ao fim.
+    pub fn export(&self, with_music: bool, mp3: bool, suffix: &str) -> Result<PathBuf, AppError> {
+        let (path, part) = self.new_file(suffix, if mp3 { "mp3" } else { "wav" })?;
+        let job = Job::start();
+        let wrong = |e: String| Problem::ExportFailed.with(e);
         let write = || -> Result<(), AppError> {
             let file = if mp3 {
                 Writer::mp3(&part, self.rate)
@@ -571,17 +642,7 @@ impl Session {
                 Writer::wav(&part, self.rate)
             };
             let mut file = file.map_err(wrong)?;
-            let mut mixer = Mixer::new(self.tracks.clone(), self.rate, levels, voice.chain());
-            let total = mixer.frames_with_echo();
-            let mut block = [0.0; 2 * BLOCK];
-            for at in (0..total).step_by(BLOCK) {
-                if job.cancelled() {
-                    return Err(Problem::Cancelled.into());
-                }
-                mixer.render(at, &mut block);
-                file.write(&block).map_err(wrong)?;
-                job.at(at as f64 / total as f64);
-            }
+            self.mix(&job, self.chosen(with_music), None, |x| file.write(x))?;
             file.finish().map_err(wrong)?;
             std::fs::rename(&part, &path).map_err(|e| wrong(e.to_string()))
         };
@@ -590,6 +651,47 @@ impl Session {
             let _ = std::fs::remove_file(&part);
         }
         result.map(|()| path)
+    }
+
+    /// O trecho da música que foi cantado: sem o começo pulado, e sem o resto se a pessoa parou no meio.
+    fn sung_part(&self) -> Part {
+        let m = &self.meta;
+        let rate = f64::from(m.samplerate.max(1));
+        let seconds = |samples: i64| samples as f64 / rate + self.late;
+        let late = m.latency_applied_samples;
+        let from = m
+            .segments
+            .iter()
+            .map(|s| seconds(s[0] - late))
+            .reduce(f64::min);
+        let to = m.segments.iter().map(|s| seconds(s[0] - late + s[1]));
+        let last = self.song.notes.last().map_or(0.0, |n| n.end);
+        part_of(from.zip(to.reduce(f64::max)), last, self.rate)
+    }
+
+    /// Mistura o som e deixa o ffmpeg à espera das imagens.
+    pub fn video(&self, shape: Shape, suffix: &str) -> Result<VideoExport, AppError> {
+        let ffmpeg = tracks::ffmpeg().ok_or(Problem::VideoToolMissing)?;
+        let (path, part) = self.new_file(suffix, "mp4")?;
+        let job = Job::start();
+        self.analyze();
+        let sound = part.with_extension("parcial.wav");
+        let sung = self.sung_part();
+        let wrong = |e: String| Problem::ExportFailed.with(e);
+        // Apaga os provisórios se algo der errado daqui em diante.
+        let files = Unfinished { part, sound };
+        let mut file = Writer::wav(&files.sound, self.rate).map_err(wrong)?;
+        let mixed = self.mix(&job, self.chosen(true), Some(sung), |x| file.write(x))?;
+        file.finish().map_err(wrong)?;
+        let seconds = mixed as f64 / f64::from(self.rate);
+        let writer =
+            VideoWriter::start(&ffmpeg, &files.sound, &files.part, shape).map_err(wrong)?;
+        Ok(VideoExport {
+            start_s: sung.from as f64 / f64::from(self.rate),
+            frames: (seconds * f64::from(shape.fps)).ceil() as u32,
+            path,
+            work: Mutex::new(Some((writer, files))),
+        })
     }
 
     fn file_name(&self, suffix: &str) -> String {
@@ -615,6 +717,103 @@ impl Drop for Session {
     }
 }
 
+/// Um trecho da música, em amostras; `to`: `None` = até o fim do eco.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Part {
+    from: u64,
+    to: Option<u64>,
+    /// Quanto o som leva para entrar, se não é o começo da música, e para sair, se não é o fim.
+    fade: u64,
+}
+
+impl Part {
+    fn gain(&self, at: u64) -> f32 {
+        if self.fade == 0 {
+            return 1.0;
+        }
+        let share = |n: u64| (n as f32 / self.fade as f32).min(1.0);
+        let enter = if self.from > 0 {
+            share(at - self.from)
+        } else {
+            1.0
+        };
+        enter * self.to.map_or(1.0, |to| share(to.saturating_sub(at)))
+    }
+}
+
+/// Um pulo no começo menor que isto não vale um corte (s).
+const SHORT_S: f64 = 5.0;
+/// Depois que a pessoa parou de cantar no meio da música (s), e quanto o som leva para sumir.
+const AFTER_S: f64 = 1.0;
+const OUT_S: f64 = 1.0;
+
+/// `sung`: primeiro e último instantes gravados (s); `last`: fim da última nota.
+fn part_of(sung: Option<(f64, f64)>, last: f64, rate: u32) -> Part {
+    let samples = |t: f64| (t.max(0.0) * f64::from(rate)) as u64;
+    let (from, to) = sung.unwrap_or((0.0, f64::INFINITY));
+    Part {
+        from: if from < SHORT_S { 0 } else { samples(from) },
+        to: (to + 0.5 < last).then(|| samples(to + AFTER_S)),
+        fade: samples(OUT_S),
+    }
+}
+
+/// A nota até agora, na medida da nota salva.
+fn running_points(now: u32, counted: u32, saved: Option<i64>) -> u32 {
+    match saved {
+        Some(saved) if counted > 0 => {
+            (f64::from(now) / f64::from(counted) * saved as f64).round() as u32
+        }
+        _ => now,
+    }
+}
+
+/// Arquivos provisórios de um vídeo: somem no fim, com ou sem sucesso.
+struct Unfinished {
+    part: PathBuf,
+    sound: PathBuf,
+}
+
+impl Drop for Unfinished {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.part);
+        let _ = std::fs::remove_file(&self.sound);
+    }
+}
+
+/// Um vídeo à espera das imagens, que quem desenha é a interface.
+pub struct VideoExport {
+    /// Ponto da música do primeiro quadro (s).
+    pub start_s: f64,
+    pub frames: u32,
+    path: PathBuf,
+    /// O ffmpeg cai primeiro: só depois os arquivos dele podem ser apagados.
+    work: Mutex<Option<(VideoWriter, Unfinished)>>,
+}
+
+impl VideoExport {
+    pub fn frame(&self, rgba: &[u8]) -> Result<(), AppError> {
+        let mut work = lock(&self.work);
+        let (writer, _) = work.as_mut().ok_or(Problem::Cancelled)?;
+        writer
+            .frame(rgba)
+            .map_err(|e| Problem::ExportFailed.with(e))
+    }
+
+    pub fn finish(&self) -> Result<PathBuf, AppError> {
+        let (writer, files) = lock(&self.work).take().ok_or(Problem::Cancelled)?;
+        let wrong = |e: String| Problem::ExportFailed.with(e);
+        writer.finish().map_err(wrong)?;
+        std::fs::rename(&files.part, &self.path).map_err(|e| wrong(e.to_string()))?;
+        Ok(self.path.clone())
+    }
+
+    /// Para e apaga o que já tinha sido feito.
+    pub fn cancel(&self) {
+        drop(lock(&self.work).take());
+    }
+}
+
 /// `voice` começando `by` amostras depois (antes, se negativo).
 fn moved(mut voice: Vec<f32>, by: i64) -> Vec<f32> {
     let n = usize::try_from(by.unsigned_abs()).unwrap_or(usize::MAX);
@@ -634,7 +833,7 @@ fn same_volume(voice: &mut [f32], rate: u32) {
     voice.iter_mut().for_each(|v| *v *= gain);
 }
 
-fn analysis(song: &Song, scorer: &Scorer, curve: Vec<(f32, f32)>) -> Analysis {
+fn analysis(song: &Song, scorer: &Scorer, curve: Vec<(f32, f32)>, points: Vec<u32>) -> Analysis {
     let hits = scorer.hits().flat_map(|(note, parts)| {
         let part = move |p: &(f64, f64)| [note as f32, p.0 as f32, p.1 as f32];
         parts.iter().map(part)
@@ -643,17 +842,20 @@ fn analysis(song: &Song, scorer: &Scorer, curve: Vec<(f32, f32)>) -> Analysis {
         lines: line_scores(song, scorer),
         hits: hits.collect(),
         curve,
+        points,
     }
 }
 
 /// A curva medida ao vivo, como está; os trechos acertados saem dela, com a mesma conta de quando foi cantada.
 fn replay(song: &Song, mut scorer: Scorer, points: &[(f64, Option<f64>)]) -> Analysis {
     let mut curve = Vec::with_capacity(points.len());
+    let mut sums = Vec::with_capacity(points.len());
     for (t, pitch) in points {
         scorer.frame(*t, pitch.map(pitch::hz));
         curve.push((*t as f32, pitch.map_or(f32::NAN, |p| p as f32)));
+        sums.push(scorer.score().points);
     }
-    analysis(song, &scorer, curve)
+    analysis(song, &scorer, curve, sums)
 }
 
 /// Nunca grava por cima de uma exportação anterior.
@@ -708,6 +910,36 @@ fn run(mut player: Player, output: &Playing, inbox: &Receiver<Order>, heard: &Mu
 mod tests {
     use super::*;
 
+    #[test]
+    fn a_video_covers_what_was_sung() {
+        let part = |sung, last| part_of(sung, last, 1000);
+        let whole = Part {
+            from: 0,
+            to: None,
+            fade: 1000,
+        };
+        // Cantou tudo; gravação antiga, sem os trechos; parou depois da última nota.
+        assert_eq!(part(Some((0.1, 200.0)), 190.0), whole);
+        assert_eq!(part(None, 190.0), whole);
+        assert_eq!(part(Some((0.0, 189.8)), 190.0), whole);
+        // Pulou o começo e parou no meio.
+        let middle = part(Some((60.0, 90.0)), 190.0);
+        assert_eq!((middle.from, middle.to), (60_000, Some(91_000)));
+        assert_eq!(middle.gain(60_000), 0.0);
+        assert_eq!(middle.gain(70_000), 1.0);
+        assert_eq!(middle.gain(90_500), 0.5);
+        assert_eq!(whole.gain(0), 1.0);
+    }
+
+    #[test]
+    fn the_points_in_a_video_end_at_the_saved_score() {
+        assert_eq!(running_points(0, 6000, Some(6233)), 0);
+        assert_eq!(running_points(3000, 6000, Some(6233)), 3117);
+        assert_eq!(running_points(6000, 6000, Some(6233)), 6233);
+        assert_eq!(running_points(3000, 6000, None), 3000);
+        assert_eq!(running_points(0, 0, Some(10)), 0);
+    }
+
     /// A curva que chega de outra pessoa (arredondada) dá os mesmos trechos acertados de quando foi cantada, também
     /// numa cópia da música que começa noutro ponto.
     #[test]
@@ -738,7 +970,7 @@ mod tests {
         let late = here.notes[0].start - got.start_s;
         let points: Vec<_> = got.points.iter().map(|p| (p.0 + late, p.1)).collect();
         let a = replay(&here, Scorer::new(&here, true), &points);
-        let want: Vec<[f32; 3]> = analysis(&sung, &live, Vec::new()).hits;
+        let want: Vec<[f32; 3]> = analysis(&sung, &live, Vec::new(), Vec::new()).hits;
         assert_eq!(a.hits.len(), want.len());
         assert!(want.len() >= 3, "{want:?}");
         for (h, w) in a.hits.iter().zip(&want) {

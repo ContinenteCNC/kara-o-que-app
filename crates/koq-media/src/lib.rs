@@ -9,3 +9,4 @@ pub mod instrument;
 pub mod loudness;
 mod piano_table;
 pub mod tone;
+pub mod video;

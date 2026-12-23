@@ -58,6 +58,9 @@ enum Problem {
   voiceMissing,
   exportFailed,
 
+  /// Sem o UVR, que traz o ffmpeg, que faz o vídeo.
+  videoToolMissing,
+
   /// A calibração tocou, mas o microfone não ouviu.
   notHeard,
 

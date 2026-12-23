@@ -1070,6 +1070,28 @@ class TextsUk extends Texts {
       'Виходить так, як звучить зараз, з поточною гучністю й ефектами.';
 
   @override
+  String get video => 'Vídeo';
+
+  @override
+  String get fileVideo => 'vídeo';
+
+  @override
+  String get videoHint =>
+      'A curva, a letra e a nota, com os volumes e efeitos de agora. Leva alguns minutos.';
+
+  @override
+  String get errVideoTool => 'Para exportar vídeo é preciso o UVR';
+
+  @override
+  String get errVideoToolDo =>
+      'O programa que faz o MP4 vem com o Ultimate Vocal Remover. Instale o UVR 6 neste computador.';
+
+  @override
+  String timeLeft(String time) {
+    return 'faltam $time';
+  }
+
+  @override
   String get showInFolder => 'Показати в папці';
 
   @override

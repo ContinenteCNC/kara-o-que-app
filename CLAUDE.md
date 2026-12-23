@@ -338,3 +338,14 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Excluir a conta apaga os arquivos ANTES do `delete_account` (o banco não apaga do Storage).
 - Email da conta: `Online.refreshEmails` (ao abrir Usuários e Editar conta, ao voltar ao programa e a cada 10 s por 15 min
   depois de pedir a troca).
+
+## Vídeo da sessão (0.21.0, pedido do dono 2026-12-23)
+- Montado depois de cantar, nunca filmado: `VideoStage` (`app/lib/screens/video_stage.dart`) é desenhado fora da tela
+  por `VideoRenderer` (árvore de widgets própria, 1280x720 ampliado), quadro a quadro, com `Playback::video_scene(t)`. Os
+  quadros RGBA vão para o `VideoExport` (Rust), que os passa ao `ffmpeg.exe` do UVR por um pipe (`koq_media::video`).
+- DECIDIDO pelo dono: usar o ffmpeg do UVR e supor o UVR instalado; sem ele, `Problem::VideoToolMissing`.
+- O ffmpeg do UVR 6.0.2 NÃO tem libx264. Medido no PC do dono (i7-4790, RTX 2060): `h264_mf` ok; `h264_nvenc` exige driver
+  610+; `libopenh264` ok, mais lento. `ENCODERS` testa cada um e usa o primeiro que funciona.
+- Trecho: `part_of`, do primeiro ao último instante gravado (`segments`), só se faltar mais de 5 s no começo ou notas no
+  fim. A nota que sobe é a recontada, na proporção da salva (`running_points`).
+- Medir sem as telas: `app/tool/export_video.dart`.
