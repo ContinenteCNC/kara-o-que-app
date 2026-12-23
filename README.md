@@ -144,13 +144,13 @@ Só contam para recorde as músicas inteiras, sem pulos e que não são treino.
 
 A seção **Placar** tem três abas (`Tab` troca):
 
-- **Recordes**: as músicas com o 1º lugar deste computador; `↑` `↓` escolhem e o top da música aparece. **O** abre a mesma música no placar mundial.
 - **Histórico**: todas as sessões, da mais nova para a mais antiga. `←` `→` filtram por usuário. `Enter` ouve a gravação daquela sessão. A nuvem de cada linha mostra o estado no placar mundial: pode enviar (cinza), na fila, enviada (verde) ou recusada; **O** envia a sessão escolhida, e numa sessão que não pode ir explica o porquê.
+- **Local**: as músicas com o 1º lugar deste computador; `↑` `↓` escolhem e o top da música aparece. **O** abre a mesma música no placar mundial.
 - **Mundial**: o placar de todo mundo. À esquerda, a lista geral das músicas com quantas pessoas cantaram e quem está em 1º; `←` `→` alternam entre **Todas** e **Só as que tenho**. À direita, o top 20 da música escolhida, com os usuários deste computador em destaque e a posição deles mesmo quando estão fora do top. Cada pessoa aparece com o seu melhor resultado.
 
-![Placar > Recordes](docs/img/tutorial/08-placar-recordes.png)
-
 ![Placar > Histórico: as sessões e a nuvem de cada uma](docs/img/tutorial/09-placar-historico.png)
+
+![Placar > Local](docs/img/tutorial/08-placar-recordes.png)
 
 ![Placar > Mundial: a lista geral e o top da música, com o usuário deste computador em destaque](docs/img/tutorial/10-placar-online.png)
 

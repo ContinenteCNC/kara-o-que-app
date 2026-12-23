@@ -24,7 +24,8 @@ class ScoresScreen extends StatefulWidget {
 }
 
 /// As abas do Placar.
-enum _View { records, history, online }
+/// Na ordem das abas: do seu ao de todos (pedido do dono, 0.19.4). O Placar abre em Local.
+enum _View { history, records, online }
 
 class _ScoresScreenState extends State<ScoresScreen> {
   /// O que estava aberto: quem ouve uma gravação volta na mesma linha.
@@ -111,7 +112,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
 
   bool _sending = false;
 
-  /// Tecla O nos Recordes: o placar online da música escolhida.
+  /// Tecla O no Local: o placar online da música escolhida.
   void _seeOnline() {
     final hash = _songs.elementAtOrNull(_song)?.hash;
     if (hash == null) return;
@@ -174,9 +175,9 @@ class _ScoresScreenState extends State<ScoresScreen> {
           (
             'Tab',
             switch (_view) {
-              _View.records => tr.keyHistory,
-              _View.history => tr.keyOnline,
-              _View.online => tr.keyRecords,
+              _View.history => tr.keyLocal,
+              _View.records => tr.keyOnline,
+              _View.online => tr.keyHistory,
             },
           ),
           ('↑ ↓', tr.keyChoose),
@@ -200,8 +201,8 @@ class _ScoresScreenState extends State<ScoresScreen> {
                 Expanded(
                   child: Chips(
                     [
-                      (_View.records, tr.records),
                       (_View.history, tr.history),
+                      (_View.records, tr.tabLocal),
                       (_View.online, tr.tabOnline),
                     ],
                     value: _view,

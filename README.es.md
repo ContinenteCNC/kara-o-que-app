@@ -21,11 +21,11 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 - 🎶 **Reproduce tus canciones de UltraStar** (`.txt` + audio) tal como están, en subcarpetas.
 - 〰️ **Curva continua de la voz**, con aguja de afinación y "aciertos en verde" para ver al momento qué sumó puntos.
 - 🏆 **Nota de 0 a 10.000**, notas doradas, marcador por canción e historial de cada cantante.
-- 🌍 **Clasificación en línea opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. [Privacidad](PRIVACY.md#english).
+- 🌍 **Clasificación mundial opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. [Privacidad](PRIVACY.md#english).
 - 🎙️ **Graba tu voz** y escúchala después con el instrumental, con reverberación, ecualizador y compresor. Exporta a MP3 o WAV.
 - 🎚️ **Cambia el tono** (de -6 a +6 semitonos) y el **tempo** (del 50% al 150%) de la canción, juntos o por separado, para practicar o encajar con tu voz.
 - 🔊 **Mismo volumen en todas las canciones** y **retorno de tu voz por los altavoces**, en vivo.
-- 🎹 **Escalas de práctica**: el programa genera escalas (mayor, menores, pentatónicas, cromática y modos) en cualquier tónica y octava, tocadas con un piano de cola grabado, y las añade a la Biblioteca como canciones. Quedan solo en el historial, fuera del marcador.
+- 🎹 **Escalas de práctica**: el programa genera escalas (mayor, menores, pentatónicas, cromática y modos) en cualquier tónica y octava, tocadas con un piano de cola grabado, y las añade a la Biblioteca como canciones. Las notas cuentan en la clasificación local y en la mundial.
 - ✂️ **Canciones nuevas**: separa la voz del instrumental con [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Todo con teclado o ratón**, en 10 idiomas: portugués, inglés, español, francés, alemán, italiano, neerlandés, polaco, ruso y ucraniano.
 
@@ -82,7 +82,7 @@ En **Ajustes > Micrófono y detección**:
 Al elegir **Cantar**, la primera pantalla pregunta quién canta. Cada **usuario** tiene sus notas, récords y grabaciones.
 
 - **N** crea un **usuario local**: solo existe en este ordenador, no necesita internet ni email.
-- **E** (*Entrar con una cuenta*) y **C** (*Crear cuenta*) usan una cuenta de la **clasificación en línea**. El usuario toma el nombre de usuario público de la cuenta, y sus notas pueden ir a la clasificación de todos. Varias personas pueden estar, cada una, en su cuenta en el mismo ordenador.
+- **E** (*Entrar con una cuenta*) y **C** (*Crear cuenta*) usan una cuenta de la **clasificación mundial**. El usuario toma el nombre de usuario público de la cuenta, y sus notas pueden ir a la clasificación de todos. Varias personas pueden estar, cada una, en su cuenta en el mismo ordenador.
 - Clic derecho en un usuario (o la tecla **Menú**) abre las opciones: **Entrar en una cuenta** (un usuario local pasa a estar en línea y conserva todo su historial), **Salir** y **Renombrar**.
 - En la tarjeta, la nube verde significa cuenta conectada. La nube gris tachada significa que el usuario tiene cuenta, pero nadie ha entrado en ella en este ordenador: las notas esperan en la cola hasta que alguien vuelva a entrar.
 - Para quitar un usuario de la lista, usa **Ajustes > Usuarios**. Sus notas y grabaciones se conservan, y registrar el mismo nombre lo recupera todo.
@@ -95,7 +95,7 @@ Después del usuario vienen la canción y la pantalla **Antes de cantar**. `Tab`
 
 - **Tono**: de -6 a +6 semitonos, para que la canción encaje en tu voz (`+` y `−` también lo cambian). Las notas suben o bajan con él. La primera vez en un tono nuevo, UVR tarda alrededor de un minuto en preparar el audio; después queda guardado. El programa recuerda el tono de cada usuario en cada canción.
 - **Tempo**: del 50% al 150% del original, de 5 en 5 (`,` y `.` también lo cambian), sin cambiar el tono. Se pueden cambiar tono y tempo a la vez. Letra, notas y puntuación siguen a la canción. Como con el tono, la primera vez tarda cerca de un minuto en prepararse.
-- En otro tono o tempo, la puntuación queda **solo en el historial**, fuera del marcador local y del online: el marcador compara a todos cantando la canción original.
+- En otro tono o tempo, la puntuación queda **solo en el historial**, fuera del marcador local y del mundial: el marcador compara a todos cantando la canción original.
 - **Grabar mi voz** (`G`): guarda tu voz, sin la música, para escucharla después. Hay un límite de espacio (en **Ajustes > Grabaciones**); al pasarlo, se borran las grabaciones más antiguas, y el programa avisa antes.
 - **Música** y **Voz original**: el volumen de cada una al empezar. La voz original bajita sirve de guía.
 - **Oír mi voz en el altavoz**: retorno en directo de tu voz por la salida del programa, con los efectos de **Voz y efectos**. Desactívalo si tu micrófono ya tiene retorno propio.
@@ -133,7 +133,7 @@ Teclas durante la canción:
 Al final aparecen la nota, las doradas, la afinación media (lo cerca que estuviste del centro de las notas), la mejor línea y el marcador de esa canción.
 
 - **S** guarda en el marcador. **F** guarda fuera del marcador (queda en el historial, pero no cuenta para récord). **D** descarta.
-- **O** envía a la clasificación en línea (cuando el usuario tiene cuenta).
+- **O** envía a la clasificación mundial (cuando el usuario tiene cuenta).
 - **C** canta de nuevo.
 
 Solo cuentan para récord las canciones enteras, sin saltos y que no son práctica.
@@ -144,15 +144,15 @@ Solo cuentan para récord las canciones enteras, sin saltos y que no son prácti
 
 La sección **Puntuaciones** tiene tres pestañas (`Tab` cambia):
 
-- **Récords**: las canciones con el 1.er puesto de este ordenador; `↑` `↓` eligen y aparece el top de la canción. **O** abre la misma canción en la clasificación en línea.
-- **Historial**: todas las sesiones, de la más nueva a la más antigua. `←` `→` filtran por usuario. `Enter` reproduce la grabación de esa sesión. La nube de cada línea muestra el estado en la clasificación en línea: se puede enviar (gris), en cola, enviada (verde) o rechazada; **O** envía la sesión elegida, y en una sesión que no puede ir explica por qué.
-- **En línea**: la clasificación de todos. A la izquierda, la lista general de canciones con cuántas personas las cantaron y quién va 1.º; `←` `→` alternan entre **Todas** y **Solo las mías**. A la derecha, el top 20 de la canción elegida, con los usuarios de este ordenador destacados y su posición aunque estén fuera del top. Cada persona aparece con su mejor resultado.
-
-![Puntuaciones > Récords](docs/img/tutorial-en/08-placar-recordes.png)
+- **Historial**: todas las sesiones, de la más nueva a la más antigua. `←` `→` filtran por usuario. `Enter` reproduce la grabación de esa sesión. La nube de cada línea muestra el estado en la clasificación mundial: se puede enviar (gris), en cola, enviada (verde) o rechazada; **O** envía la sesión elegida, y en una sesión que no puede ir explica por qué.
+- **Local**: las canciones con el 1.er puesto de este ordenador; `↑` `↓` eligen y aparece el top de la canción. **O** abre la misma canción en la clasificación mundial.
+- **Mundial**: la clasificación de todos. A la izquierda, la lista general de canciones con cuántas personas las cantaron y quién va 1.º; `←` `→` alternan entre **Todas** y **Solo las mías**. A la derecha, el top 20 de la canción elegida, con los usuarios de este ordenador destacados y su posición aunque estén fuera del top. Cada persona aparece con su mejor resultado.
 
 ![Puntuaciones > Historial: las sesiones y la nube de cada una](docs/img/tutorial-en/09-placar-historico.png)
 
-![Puntuaciones > En línea: la lista general y el top de la canción, con el usuario de este ordenador destacado](docs/img/tutorial-en/10-placar-online.png)
+![Puntuaciones > Local](docs/img/tutorial-en/08-placar-recordes.png)
+
+![Puntuaciones > Mundial: la lista general y el top de la canción, con el usuario de este ordenador destacado](docs/img/tutorial-en/10-placar-online.png)
 
 ### 9. Escuchar grabaciones
 
@@ -192,7 +192,7 @@ En **Ajustes > Canciones y separación > Modelo de separación** puedes cambiar 
 
 ![Ajustes > Canciones y separación: carpetas, UVR y cuenta de YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Escalas de práctica**: en **Biblioteca > Crear escala** (`Ctrl+E`) eliges la escala (mayor, menor natural, armónica o melódica, pentatónica mayor o menor, cromática, o los modos dórico, frigio, lidio, mixolidio y locrio), la tónica, la octava, la extensión (1 o 2 octavas), el sentido (sube, baja o sube y baja), la duración de cada nota, el espacio entre notas, las repeticiones y el sonido: **Piano** (el [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) de Alexander Holm, CC-BY 3.0, afinado por el programa en temperamento igual) o **Sintetizado**. La pantalla muestra las notas y la duración total. **C** la crea: el programa escribe el `.txt` de UltraStar y el audio en `Escalas de práctica`, dentro de tu carpeta de canciones, y abre la escala para cantar. Una escala con las mismas notas y tiempos no se crea de nuevo: se abre la que ya existe. Las notas en escalas quedan solo en el historial, fuera del marcador local y en línea.
+**Escalas de práctica**: en **Biblioteca > Crear escala** (`Ctrl+E`) eliges la escala (mayor, menor natural, armónica o melódica, pentatónica mayor o menor, cromática, o los modos dórico, frigio, lidio, mixolidio y locrio), la tónica, la octava, la extensión (1 o 2 octavas), el sentido (sube, baja o sube y baja), la duración de cada nota, el espacio entre notas, las repeticiones y el sonido: **Piano** (el [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) de Alexander Holm, CC-BY 3.0, afinado por el programa en temperamento igual) o **Sintetizado**. La pantalla muestra las notas y la duración total. **C** la crea: el programa escribe el `.txt` de UltraStar y el audio en `Escalas de práctica`, dentro de tu carpeta de canciones, y abre la escala para cantar. Una escala con las mismas notas y tiempos no se crea de nuevo: se abre la que ya existe. Las notas en escalas cuentan en la clasificación local y pueden ir a la mundial, como las de cualquier canción.
 
 ### 11. Los ajustes, uno por uno
 
@@ -205,15 +205,15 @@ En **Ajustes > Canciones y separación > Modelo de separación** puedes cambiar 
 | **Grabaciones** | Empezar con la grabación activada, espacio máximo, carpetas de grabaciones y de exportación. |
 | **Canciones y separación** | Carpetas de canciones, UVR y modelo de separación, cuenta de YouTube. |
 | **Apariencia e idioma** | Idioma (10 opciones o el de Windows), pantalla completa, versión. |
-| **Clasificación en línea** | Enviar todas las notas solas (desactivado por defecto) y las cuentas con sesión en este ordenador, con la cola de cada una. |
+| **Clasificación mundial** | Enviar todas las notas solas (desactivado por defecto) y las cuentas con sesión en este ordenador, con la cola de cada una. |
 | **Usuarios** | La lista de usuarios, para quitar los que ya no usas. |
 
 ### 12. Dónde están tus datos
 
 - Notas, usuarios y ajustes: `%APPDATA%\Kara-o-que`. Desinstalar el programa no los borra.
 - Grabaciones y exportaciones: en las carpetas elegidas en **Ajustes > Grabaciones**.
-- Sesión de la clasificación en línea: en el **Administrador de credenciales de Windows**, una entrada por cuenta. La contraseña nunca se guarda, solo el token que renueva la sesión. **Salir** borra la entrada.
-- A la clasificación en línea solo van el nombre de usuario, la canción (artista, título y un código hecho con las notas) y el resumen de la nota. Detalles en [Privacidad](PRIVACY.md#english).
+- Sesión de la clasificación mundial: en el **Administrador de credenciales de Windows**, una entrada por cuenta. La contraseña nunca se guarda, solo el token que renueva la sesión. **Salir** borra la entrada.
+- A la clasificación mundial solo van el nombre de usuario, la canción (artista, título y un código hecho con las notas) y el resumen de la nota. Detalles en [Privacidad](PRIVACY.md#english).
 
 ### 13. Cuando algo no va bien
 
@@ -248,7 +248,7 @@ El instalador sale de `installer\build.ps1` (necesita [Inno Setup 6](https://jrs
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decodificación y volumen, base SQLite y grabaciones, canciones nuevas. |
 | `crates/koq-api` | La única parte que Flutter ve ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | La interfaz en Flutter. |
-| `supabase/` | La clasificación en línea: base de datos, reglas de acceso y la función que revisa cada nota. |
+| `supabase/` | La clasificación mundial: base de datos, reglas de acceso y la función que revisa cada nota. |
 
 Kara-o-que? es la versión nueva del [karaoke en Python](https://github.com/ContinenteCNC/Kara-oque).
 

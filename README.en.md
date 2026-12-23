@@ -144,13 +144,13 @@ Only whole songs, with no skips and not practice, count for records.
 
 The **Scores** section has three tabs (`Tab` switches):
 
-- **Records**: the songs with this computer's 1st place; `↑` `↓` choose and the song's top list appears. **O** opens the same song in the world ranking.
 - **History**: every session, newest first. `←` `→` filter by user. `Enter` plays that session's recording. The cloud on each line shows its state in the world ranking: can be sent (grey), queued, sent (green) or refused; **O** sends the chosen session, and on a session that can't go it explains why.
+- **Local**: the songs with this computer's 1st place; `↑` `↓` choose and the song's top list appears. **O** opens the same song in the world ranking.
 - **World**: everyone's scoreboard. On the left, the overall list of songs with how many people sang them and who is 1st; `←` `→` switch between **All** and **Only mine**. On the right, the top 20 of the chosen song, with this computer's users highlighted and their position even when they are outside the top. Each person shows up with their best result.
 
-![Scores > Records](docs/img/tutorial-en/08-placar-recordes.png)
-
 ![Scores > History: the sessions and the cloud of each one](docs/img/tutorial-en/09-placar-historico.png)
+
+![Scores > Local](docs/img/tutorial-en/08-placar-recordes.png)
 
 ![Scores > World: the overall list and the song's top, with this computer's user highlighted](docs/img/tutorial-en/10-placar-online.png)
 

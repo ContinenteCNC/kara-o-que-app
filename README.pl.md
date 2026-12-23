@@ -21,11 +21,11 @@ W zwykłych grach karaoke każda nuta to tak albo nie: trafiłeś w ramkę albo 
 - 🎶 **Odtwarza twoje piosenki UltraStar** (`.txt` + audio) takie, jakie są, w podfolderach.
 - 〰️ **Ciągła krzywa wysokości**, ze wskazówką stroju i „trafieniami na zielono”, żeby od razu widzieć, co się liczyło.
 - 🏆 **Wynik od 0 do 10 000**, złote nuty, tabela każdej piosenki i historia każdego użytkownika.
-- 🌍 **Opcjonalny ranking online**: załóż konto i wysyłaj wybrane wyniki do tabeli w internecie. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto. Widać tam tylko twoją nazwę użytkownika. Bez konta wszystko działa offline. [Prywatność](PRIVACY.md#english).
+- 🌍 **Opcjonalny ranking światowy**: załóż konto i wysyłaj wybrane wyniki do tabeli w internecie. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto. Widać tam tylko twoją nazwę użytkownika. Bez konta wszystko działa offline. [Prywatność](PRIVACY.md#english).
 - 🎙️ **Nagrywaj swój głos** i odsłuchuj go z podkładem, z pogłosem, korektorem i kompresorem. Eksport do MP3 lub WAV.
 - 🎚️ **Zmień tonację** (od -6 do +6 półtonów) i **tempo** (od 50% do 150%) piosenki, razem lub osobno, żeby ćwiczyć albo dopasować ją do głosu.
 - 🔊 **Ta sama głośność dla każdej piosenki** i **odsłuch głosu na żywo** w głośnikach.
-- 🎹 **Gamy do ćwiczeń**: program tworzy gamy (durową, molowe, pentatoniki, chromatyczną i skale modalne) od dowolnego dźwięku i w dowolnej oktawie, grane na nagranym fortepianie koncertowym, i dodaje je do Biblioteki jak piosenki. Zostają tylko w historii, poza rankingiem.
+- 🎹 **Gamy do ćwiczeń**: program tworzy gamy (durową, molowe, pentatoniki, chromatyczną i skale modalne) od dowolnego dźwięku i w dowolnej oktawie, grane na nagranym fortepianie koncertowym, i dodaje je do Biblioteki jak piosenki. Wyniki liczą się w rankingu lokalnym i światowym.
 - ✂️ **Nowe piosenki**: oddziela głos od podkładu za pomocą [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Wszystko klawiaturą lub myszą**, w 10 językach: portugalskim, angielskim, hiszpańskim, francuskim, niemieckim, włoskim, niderlandzkim, polskim, rosyjskim i ukraińskim.
 
@@ -82,7 +82,7 @@ W **Ustawienia > Mikrofon i wykrywanie**:
 Po wybraniu **Śpiewaj** pierwszy ekran pyta, kto śpiewa. Każdy **użytkownik** ma własne wyniki, rekordy i nagrania.
 
 - **N** tworzy **użytkownika lokalnego**: istnieje tylko na tym komputerze, nie potrzebuje internetu ani e-maila.
-- **E** (*Zaloguj się kontem*) i **C** (*Utwórz konto*) używają konta **rankingu online**. Użytkownik przyjmuje publiczną nazwę konta, a jego wyniki mogą trafiać do wspólnej tabeli. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto.
+- **E** (*Zaloguj się kontem*) i **C** (*Utwórz konto*) używają konta **rankingu światowego**. Użytkownik przyjmuje publiczną nazwę konta, a jego wyniki mogą trafiać do wspólnej tabeli. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto.
 - Prawy przycisk myszy na użytkowniku (lub klawisz **Menu**) otwiera opcje: **Zaloguj się na konto** (użytkownik lokalny przechodzi do trybu online i zachowuje całą historię), **Wyloguj** i **Zmień nazwę**.
 - Na karcie zielona chmurka oznacza połączone konto. Szara, przekreślona chmurka oznacza, że użytkownik ma konto, ale nikt nie jest na nie zalogowany na tym komputerze: wyniki czekają w kolejce do następnego logowania.
 - Aby usunąć użytkownika z listy, użyj **Ustawienia > Użytkownicy**. Jego wyniki i nagrania zostają, a dodanie tej samej nazwy przywraca wszystko.
@@ -95,7 +95,7 @@ Po użytkowniku przychodzi piosenka i ekran **Przed śpiewaniem**. `Tab` przecho
 
 - **Tonacja**: od -6 do +6 półtonów, żeby piosenka pasowała do głosu (`+` i `−` też ją zmieniają). Nuty przesuwają się razem z nią. Za pierwszym razem w nowej tonacji UVR potrzebuje około minuty na przygotowanie dźwięku; potem jest zapamiętany. Program pamięta tonację każdego użytkownika dla każdej piosenki.
 - **Tempo**: od 50% do 150% oryginału, co 5 (`,` i `.` też je zmieniają), bez zmiany tonacji. Tonację i tempo można zmienić jednocześnie. Tekst, nuty i wynik nadążają za piosenką. Jak przy tonacji, pierwszy raz trwa około minuty.
-- W innej tonacji lub tempie wynik zostaje **tylko w historii**, poza rankingiem lokalnym i online: ranking porównuje wszystkich śpiewających oryginalną piosenkę.
+- W innej tonacji lub tempie wynik zostaje **tylko w historii**, poza rankingiem lokalnym i światowym: ranking porównuje wszystkich śpiewających oryginalną piosenkę.
 - **Nagrywaj mój głos** (`G`): zapisuje twój głos, bez muzyki, do odsłuchania później. Jest limit miejsca (w **Ustawienia > Nagrania**); po jego przekroczeniu najstarsze nagrania są usuwane, a program uprzedza o tym wcześniej.
 - **Muzyka** i **Oryginalny głos**: głośność każdego na starcie. Cichy oryginalny głos służy za przewodnika.
 - **Słysz mój głos w głośniku**: odsłuch głosu na żywo przez wyjście programu, z efektami z **Głos i efekty**. Wyłącz, jeśli twój mikrofon ma własny odsłuch.
@@ -133,7 +133,7 @@ Klawisze w trakcie piosenki:
 Na końcu widać wynik, złote nuty, średnią czystość (jak blisko środka nut byłeś), najlepszą linię i tabelę piosenki.
 
 - **S** zapisuje w rankingu. **F** zapisuje poza rankingiem (zostaje w historii, ale nie liczy się do rekordów). **D** odrzuca.
-- **O** wysyła do rankingu online (gdy użytkownik ma konto).
+- **O** wysyła do rankingu światowego (gdy użytkownik ma konto).
 - **C** śpiewa ponownie.
 
 Do rekordów liczą się tylko całe piosenki, bez pominięć i niebędące ćwiczeniem.
@@ -144,15 +144,15 @@ Do rekordów liczą się tylko całe piosenki, bez pominięć i niebędące ćwi
 
 Sekcja **Wyniki** ma trzy karty (`Tab` przełącza):
 
-- **Rekordy**: piosenki z 1. miejscem na tym komputerze; `↑` `↓` wybierają i pojawia się czołówka piosenki. **O** otwiera tę samą piosenkę w rankingu online.
-- **Historia**: wszystkie sesje, od najnowszej. `←` `→` filtrują według użytkownika. `Enter` odtwarza nagranie z tej sesji. Chmurka w każdym wierszu pokazuje stan w rankingu online: można wysłać (szara), w kolejce, wysłana (zielona) lub odrzucona; **O** wysyła wybraną sesję, a przy sesji, której nie można wysłać, wyjaśnia dlaczego.
-- **Online**: tabela wszystkich. Po lewej ogólna lista piosenek z liczbą osób, które je śpiewały, i tym, kto jest 1.; `←` `→` przełączają między **Wszystkie** i **Tylko moje**. Po prawej top 20 wybranej piosenki, z wyróżnionymi użytkownikami tego komputera i ich miejscem także poza czołówką. Każda osoba pojawia się ze swoim najlepszym wynikiem.
-
-![Wyniki > Rekordy](docs/img/tutorial-en/08-placar-recordes.png)
+- **Historia**: wszystkie sesje, od najnowszej. `←` `→` filtrują według użytkownika. `Enter` odtwarza nagranie z tej sesji. Chmurka w każdym wierszu pokazuje stan w rankingu światowym: można wysłać (szara), w kolejce, wysłana (zielona) lub odrzucona; **O** wysyła wybraną sesję, a przy sesji, której nie można wysłać, wyjaśnia dlaczego.
+- **Lokalny**: piosenki z 1. miejscem na tym komputerze; `↑` `↓` wybierają i pojawia się czołówka piosenki. **O** otwiera tę samą piosenkę w rankingu światowym.
+- **Świat**: tabela wszystkich. Po lewej ogólna lista piosenek z liczbą osób, które je śpiewały, i tym, kto jest 1.; `←` `→` przełączają między **Wszystkie** i **Tylko moje**. Po prawej top 20 wybranej piosenki, z wyróżnionymi użytkownikami tego komputera i ich miejscem także poza czołówką. Każda osoba pojawia się ze swoim najlepszym wynikiem.
 
 ![Wyniki > Historia: sesje i chmurka każdej z nich](docs/img/tutorial-en/09-placar-historico.png)
 
-![Wyniki > Online: ogólna lista i czołówka piosenki, z wyróżnionym użytkownikiem tego komputera](docs/img/tutorial-en/10-placar-online.png)
+![Wyniki > Lokalny](docs/img/tutorial-en/08-placar-recordes.png)
+
+![Wyniki > Świat: ogólna lista i czołówka piosenki, z wyróżnionym użytkownikiem tego komputera](docs/img/tutorial-en/10-placar-online.png)
 
 ### 9. Odsłuch nagrań
 
@@ -192,7 +192,7 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 
 ![Ustawienia > Piosenki i separacja: foldery, UVR i konto YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Gamy do ćwiczeń**: w **Biblioteka > Utwórz gamę** (`Ctrl+E`) wybierasz gamę (durową, molową naturalną, harmoniczną lub melodyczną, pentatonikę durową lub molową, chromatyczną albo skale dorycką, frygijską, lidyjską, miksolidyjską i lokrycką), tonikę, oktawę, zakres (1 lub 2 oktawy), kierunek (w górę, w dół albo w górę i w dół), długość każdej nuty, odstęp między nutami, powtórzenia i dźwięk: **Fortepian** ([Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) Alexandra Holma, CC-BY 3.0, nastrojony przez program w stroju równomiernie temperowanym) lub **Syntetyczny**. Ekran pokazuje nuty i łączny czas. **C** ją tworzy: program zapisuje `.txt` UltraStar i dźwięk w `Gamy do ćwiczeń`, w twoim folderze piosenek, i otwiera gamę do śpiewania. Gama z tymi samymi nutami i czasami nie jest tworzona ponownie: otwiera się istniejąca. Wyniki na gamach zostają tylko w historii, poza rankingiem lokalnym i online.
+**Gamy do ćwiczeń**: w **Biblioteka > Utwórz gamę** (`Ctrl+E`) wybierasz gamę (durową, molową naturalną, harmoniczną lub melodyczną, pentatonikę durową lub molową, chromatyczną albo skale dorycką, frygijską, lidyjską, miksolidyjską i lokrycką), tonikę, oktawę, zakres (1 lub 2 oktawy), kierunek (w górę, w dół albo w górę i w dół), długość każdej nuty, odstęp między nutami, powtórzenia i dźwięk: **Fortepian** ([Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) Alexandra Holma, CC-BY 3.0, nastrojony przez program w stroju równomiernie temperowanym) lub **Syntetyczny**. Ekran pokazuje nuty i łączny czas. **C** ją tworzy: program zapisuje `.txt` UltraStar i dźwięk w `Gamy do ćwiczeń`, w twoim folderze piosenek, i otwiera gamę do śpiewania. Gama z tymi samymi nutami i czasami nie jest tworzona ponownie: otwiera się istniejąca. Wyniki na gamach liczą się w rankingu lokalnym i mogą trafić do światowego, jak w każdej piosence.
 
 ### 11. Ustawienia po kolei
 
@@ -205,15 +205,15 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 | **Nagrania** | Zaczynanie z włączonym nagrywaniem, maksymalne miejsce, foldery nagrań i eksportu. |
 | **Piosenki i separacja** | Foldery piosenek, UVR i model separacji, konto YouTube. |
 | **Wygląd i język** | Język (10 do wyboru lub język Windows), pełny ekran, wersja. |
-| **Ranking online** | Automatyczne wysyłanie wszystkich wyników (domyślnie wyłączone) i konta zalogowane na tym komputerze, z kolejką każdego z nich. |
+| **Ranking światowy** | Automatyczne wysyłanie wszystkich wyników (domyślnie wyłączone) i konta zalogowane na tym komputerze, z kolejką każdego z nich. |
 | **Użytkownicy** | Lista użytkowników, aby usunąć tych, których już nie używasz. |
 
 ### 12. Gdzie są twoje dane
 
 - Wyniki, użytkownicy i ustawienia: `%APPDATA%\Kara-o-que`. Odinstalowanie programu ich nie usuwa.
 - Nagrania i eksporty: w folderach wybranych w **Ustawienia > Nagrania**.
-- Logowanie do rankingu online: w **Menedżerze poświadczeń Windows**, jeden wpis na konto. Hasło nigdy nie jest zapisywane, tylko token odnawiający logowanie. **Wyloguj** usuwa wpis.
-- Do rankingu online trafia tylko nazwa użytkownika, piosenka (wykonawca, tytuł i kod utworzony z nut) i podsumowanie wyniku. Szczegóły w [Prywatność](PRIVACY.md#english).
+- Logowanie do rankingu światowego: w **Menedżerze poświadczeń Windows**, jeden wpis na konto. Hasło nigdy nie jest zapisywane, tylko token odnawiający logowanie. **Wyloguj** usuwa wpis.
+- Do rankingu światowego trafia tylko nazwa użytkownika, piosenka (wykonawca, tytuł i kod utworzony z nut) i podsumowanie wyniku. Szczegóły w [Prywatność](PRIVACY.md#english).
 
 ### 13. Gdy coś nie działa
 
@@ -248,7 +248,7 @@ Instalator powstaje z `installer\build.ps1` (wymaga [Inno Setup 6](https://jrsof
 | `crates/koq-media`, `koq-store`, `koq-prep` | Dekodowanie i głośność, baza SQLite i nagrania, nowe piosenki. |
 | `crates/koq-api` | Jedyna część widoczna dla Fluttera ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | Interfejs we Flutterze. |
-| `supabase/` | Ranking online: baza danych, zasady dostępu i funkcja sprawdzająca każdy wynik. |
+| `supabase/` | Ranking światowy: baza danych, zasady dostępu i funkcja sprawdzająca każdy wynik. |
 
 Kara-o-que? to nowa wersja [karaoke w Pythonie](https://github.com/ContinenteCNC/Kara-oque).
 

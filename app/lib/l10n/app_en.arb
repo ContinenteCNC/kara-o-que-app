@@ -593,6 +593,8 @@
   "hidePassword": "Hide password",
   "uploadNoSummary": "This session is from before version 0.11 and lacks the note-by-note summary the world ranking checks: it cannot be sent",
   "tabOnline": "World",
+  "tabLocal": "Local",
+  "keyLocal": "local",
   "keyOnline": "world",
   "keyFilter": "filter",
   "boardAll": "All",

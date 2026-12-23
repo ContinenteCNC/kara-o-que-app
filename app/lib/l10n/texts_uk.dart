@@ -761,7 +761,7 @@ class TextsUk extends Texts {
 
   @override
   String get newUserAccount =>
-      'Кожен співає зі своїм обліковим записом: результати зберігаються в ньому й можуть потрапити до онлайн-рейтингу. Там видно лише ім’я користувача, ніколи email.';
+      'Кожен співає зі своїм обліковим записом: результати зберігаються в ньому й можуть потрапити до світового рейтингу. Там видно лише ім’я користувача, ніколи email.';
 
   @override
   String get newUserMany =>
@@ -782,7 +782,7 @@ class TextsUk extends Texts {
 
   @override
   String get countryHint =>
-      'Прапор з’являється біля вашого імені в онлайн-рейтингу';
+      'Прапор з’являється біля вашого імені у світовому рейтингу';
 
   @override
   String get countrySearch => 'Знайти країну';
@@ -807,7 +807,7 @@ class TextsUk extends Texts {
 
   @override
   String accountUsernameDone(String name) {
-    return 'Тепер ви $name в онлайн-рейтингу, і в старих результатах теж.';
+    return 'Тепер ви $name у світовому рейтингу, і в старих результатах теж.';
   }
 
   @override
@@ -849,7 +849,7 @@ class TextsUk extends Texts {
 
   @override
   String get accountDeleteHint =>
-      'Видаляє обліковий запис і всі ваші результати з онлайн-рейтингу. Скасувати не можна';
+      'Видаляє обліковий запис і всі ваші результати зі світового рейтингу. Скасувати не можна';
 
   @override
   String get accountDeleteGo => 'Видалити';
@@ -861,7 +861,7 @@ class TextsUk extends Texts {
 
   @override
   String get accountDeleteDetail =>
-      'Обліковий запис, ім’я користувача й усі результати, надіслані до онлайн-рейтингу, видаляються назавжди. На цьому комп’ютері користувач залишається, з історією та записами, але без облікового запису.';
+      'Обліковий запис, ім’я користувача й усі результати, надіслані до світового рейтингу, видаляються назавжди. На цьому комп’ютері користувач залишається, з історією та записами, але без облікового запису.';
 
   @override
   String get accountDeletePassword => 'Введіть пароль для підтвердження.';
@@ -1754,11 +1754,11 @@ class TextsUk extends Texts {
   String get foldOff => 'ні';
 
   @override
-  String get catOnline => 'Онлайн-рейтинг';
+  String get catOnline => 'Світовий рейтинг';
 
   @override
   String get onlineIntro =>
-      'Кожен користувач входить у свій обліковий запис на екрані «Хто співає?» (E — увійти, C — створити), і на цьому комп’ютері кілька людей можуть бути кожна у своєму обліковому записі. Придатні результати потрапляють до онлайн-рейтингу, коли ви обираєте (на екрані результату або в Історії), або всі автоматично. Там видно лише ім’я користувача, ніколи email. Щоб змінити обліковий запис або вийти з нього, відкрийте Налаштування > Користувачі.';
+      'Кожен користувач входить у свій обліковий запис на екрані «Хто співає?» (E — увійти, C — створити), і на цьому комп’ютері кілька людей можуть бути кожна у своєму обліковому записі. Придатні результати потрапляють до світового рейтингу, коли ви обираєте (на екрані результату або в Історії), або всі автоматично. Там видно лише ім’я користувача, ніколи email. Щоб змінити обліковий запис або вийти з нього, відкрийте Налаштування > Користувачі.';
 
   @override
   String get onlineSignIn => 'Увійти';
@@ -1785,7 +1785,7 @@ class TextsUk extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Його результати, що йдуть у залік рекорду, можна надіслати до онлайн-рейтингу';
+      'Його результати, що йдуть у залік рекорду, можна надіслати до світового рейтингу';
 
   @override
   String get onlineNobody => 'Ніхто';
@@ -1874,28 +1874,28 @@ class TextsUk extends Texts {
       'Вимкнено: надсилаються лише вибрані результати, на екрані результату чи в Історії. Увімкнено: кожен новий заліковий результат іде сам.';
 
   @override
-  String get onlineSendThis => 'Надіслати до онлайн-рейтингу';
+  String get onlineSendThis => 'Надіслати до світового рейтингу';
 
   @override
-  String get keySendOnline => 'до онлайн-рейтингу';
+  String get keySendOnline => 'до світового рейтингу';
 
   @override
   String get uploadPending =>
-      'У черзі до онлайн-рейтингу: піде, коли з\'явиться інтернет';
+      'У черзі до світового рейтингу: піде, коли з\'явиться інтернет';
 
   @override
-  String get uploadSent => 'Надіслано до онлайн-рейтингу';
+  String get uploadSent => 'Надіслано до світового рейтингу';
 
   @override
-  String get uploadRefused => 'Онлайн-рейтинг не прийняв цей результат';
+  String get uploadRefused => 'Світовий рейтинг не прийняв цей результат';
 
   @override
   String get uploadNoAccount =>
-      'Щоб надіслати до онлайн-рейтингу, цьому користувачеві треба увійти в обліковий запис (екран «Хто співає?», клавіша E)';
+      'Щоб надіслати до світового рейтингу, цьому користувачеві треба увійти в обліковий запис (екран «Хто співає?», клавіша E)';
 
   @override
   String get uploadNotEligible =>
-      'До онлайн-рейтингу йдуть лише повні результати, без пропусків і не тренування';
+      'До світового рейтингу йдуть лише повні результати, без пропусків і не тренування';
 
   @override
   String get showPassword => 'Показати пароль';
@@ -1905,13 +1905,19 @@ class TextsUk extends Texts {
 
   @override
   String get uploadNoSummary =>
-      'Ця сесія з часів до версії 0.11, і в ній немає зведення по нотах, яке перевіряє онлайн-рейтинг: надіслати її не можна';
+      'Ця сесія з часів до версії 0.11, і в ній немає зведення по нотах, яке перевіряє світовий рейтинг: надіслати її не можна';
 
   @override
-  String get tabOnline => 'Онлайн';
+  String get tabOnline => 'Світ';
 
   @override
-  String get keyOnline => 'онлайн';
+  String get tabLocal => 'Локальний';
+
+  @override
+  String get keyLocal => 'локальний';
+
+  @override
+  String get keyOnline => 'світ';
 
   @override
   String get keyFilter => 'фільтр';
@@ -1923,14 +1929,14 @@ class TextsUk extends Texts {
   String get boardMine => 'Лише мої';
 
   @override
-  String get boardEmpty => 'В онлайн-рейтингу ще немає результатів';
+  String get boardEmpty => 'В світового рейтингу ще немає результатів';
 
   @override
   String get boardEmptyDetail =>
       'Заспівай пісню повністю й надішли результат, щоб побачити його тут.';
 
   @override
-  String get boardMineEmpty => 'Жодної твоєї пісні немає в онлайн-рейтингу';
+  String get boardMineEmpty => 'Жодної твоєї пісні немає у світовому рейтингу';
 
   @override
   String boardSingers(int n) {
@@ -1946,14 +1952,14 @@ class TextsUk extends Texts {
   }
 
   @override
-  String get keyOnlineSong => 'дивитися в онлайн-рейтингу';
+  String get keyOnlineSong => 'дивитися у світовому рейтингу';
 
   @override
   String get boardNoSong =>
-      'Для цієї пісні ще ніхто не надіслав результат до онлайн-рейтингу';
+      'Для цієї пісні ще ніхто не надіслав результат до світового рейтингу';
 
   @override
-  String get boardLoading => 'Завантаження онлайн-рейтингу…';
+  String get boardLoading => 'Завантаження світового рейтингу…';
 
   @override
   String get errNameTaken => 'Це ім’я вже зайняте';
@@ -1997,7 +2003,7 @@ class TextsUk extends Texts {
   String get signInWithAccount => 'Увійти з обліковим записом';
 
   @override
-  String get userOnline => 'Підключено до онлайн-рейтингу';
+  String get userOnline => 'Підключено до світового рейтингу';
 
   @override
   String get onlineNoLogin =>
@@ -2073,7 +2079,7 @@ class TextsUk extends Texts {
 
   @override
   String get scaleIntro =>
-      'Програма грає гаму на фортепіано і додає її до Бібліотеки як пісню. Навчальні гами лишаються тільки в історії, поза таблицею.';
+      'Програма грає гаму на фортепіано і додає її до Бібліотеки як пісню. Результати йдуть до рейтингів, як у будь-якої пісні.';
 
   @override
   String get scaleKind => 'Гама';
@@ -2296,14 +2302,14 @@ class TextsUk extends Texts {
   String get usdbDownloadedMark => 'завантажена';
 
   @override
-  String get usdbHave => 'já baixada';
+  String get usdbHave => 'уже завантажена';
 
   @override
-  String get usdbSameName => 'Mesmo nome na biblioteca';
+  String get usdbSameName => 'Та сама назва в бібліотеці';
 
   @override
   String get usdbSameNameTip =>
-      'Você já tem uma música com este artista e título, mas não dá para saber se é esta mesma versão do USDB. Se for outra, o download avisa que a pasta já existe.';
+      'У вас уже є пісня з цим виконавцем і назвою, але не можна дізнатися, чи це та сама версія з USDB. Якщо інша, завантаження повідомить, що папка вже існує.';
 
   @override
   String get usdbDemo =>
@@ -2361,7 +2367,7 @@ class TextsUk extends Texts {
 
   @override
   String get errUsdbLoginDo =>
-      'Перевірте введене. Це обліковий запис сайту USDB, а не онлайн-таблиці результатів.';
+      'Перевірте введене. Це обліковий запис сайту USDB, а не світового рейтингу.';
 
   @override
   String get errUsdbRegister => 'USDB не прийняв реєстрацію';

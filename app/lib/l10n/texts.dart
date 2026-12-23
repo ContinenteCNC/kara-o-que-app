@@ -3426,6 +3426,18 @@ abstract class Texts {
   /// **'Mundial'**
   String get tabOnline;
 
+  /// No description provided for @tabLocal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Local'**
+  String get tabLocal;
+
+  /// No description provided for @keyLocal.
+  ///
+  /// In pt, this message translates to:
+  /// **'local'**
+  String get keyLocal;
+
   /// No description provided for @keyOnline.
   ///
   /// In pt, this message translates to:

@@ -760,7 +760,7 @@ class TextsDe extends Texts {
 
   @override
   String get newUserAccount =>
-      'Jede Person singt mit ihrem eigenen Konto: Die Punkte werden dort gespeichert und können in die Online-Rangliste gehen. Dort erscheint nur der Benutzername, nie die E-Mail.';
+      'Jede Person singt mit ihrem eigenen Konto: Die Punkte werden dort gespeichert und können in die Weltrangliste gehen. Dort erscheint nur der Benutzername, nie die E-Mail.';
 
   @override
   String get newUserMany =>
@@ -781,7 +781,7 @@ class TextsDe extends Texts {
 
   @override
   String get countryHint =>
-      'Die Flagge erscheint neben deinem Namen in der Online-Rangliste';
+      'Die Flagge erscheint neben deinem Namen in der Weltrangliste';
 
   @override
   String get countrySearch => 'Land suchen';
@@ -806,7 +806,7 @@ class TextsDe extends Texts {
 
   @override
   String accountUsernameDone(String name) {
-    return 'Du bist jetzt $name in der Online-Rangliste, auch bei alten Punkten.';
+    return 'Du bist jetzt $name in der Weltrangliste, auch bei alten Punkten.';
   }
 
   @override
@@ -849,7 +849,7 @@ class TextsDe extends Texts {
 
   @override
   String get accountDeleteHint =>
-      'Löscht das Konto und alle deine Punkte in der Online-Rangliste. Nicht rückgängig zu machen';
+      'Löscht das Konto und alle deine Punkte in der Weltrangliste. Nicht rückgängig zu machen';
 
   @override
   String get accountDeleteGo => 'Löschen';
@@ -861,7 +861,7 @@ class TextsDe extends Texts {
 
   @override
   String get accountDeleteDetail =>
-      'Das Konto, der Benutzername und alle an die Online-Rangliste gesendeten Punkte werden für immer gelöscht. Auf diesem Computer bleibt der Benutzer mit Verlauf und Aufnahmen, aber ohne Konto.';
+      'Das Konto, der Benutzername und alle an die Weltrangliste gesendeten Punkte werden für immer gelöscht. Auf diesem Computer bleibt der Benutzer mit Verlauf und Aufnahmen, aber ohne Konto.';
 
   @override
   String get accountDeletePassword => 'Gib zur Bestätigung das Passwort ein.';
@@ -1766,11 +1766,11 @@ class TextsDe extends Texts {
   String get foldOff => 'aus';
 
   @override
-  String get catOnline => 'Online-Rangliste';
+  String get catOnline => 'Weltrangliste';
 
   @override
   String get onlineIntro =>
-      'Jeder Benutzer meldet sich auf dem Bildschirm „Wer singt?“ in seinem Konto an (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Online-Rangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Um ein Konto zu bearbeiten oder dich abzumelden, nutze Einstellungen > Benutzer.';
+      'Jeder Benutzer meldet sich auf dem Bildschirm „Wer singt?“ in seinem Konto an (E meldet an, C erstellt ein Konto), und mehrere Personen können auf diesem PC jeweils in ihrem Konto sein. Gültige Punkte gehen in die Weltrangliste, wenn du es wählst (im Ergebnis oder im Verlauf), oder alle automatisch. Dort erscheint nur der Benutzername, nie die E-Mail. Um ein Konto zu bearbeiten oder dich abzumelden, nutze Einstellungen > Benutzer.';
 
   @override
   String get onlineSignIn => 'Anmelden';
@@ -1798,7 +1798,7 @@ class TextsDe extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Die rekordfähigen Punkte können in die Online-Rangliste';
+      'Die rekordfähigen Punkte können in die Weltrangliste';
 
   @override
   String get onlineNobody => 'Keiner';
@@ -1888,29 +1888,29 @@ class TextsDe extends Texts {
       'Aus: Nur die Punkte, die du auswählst, im Ergebnis oder im Verlauf. An: Jedes neue rekordfähige Ergebnis geht von selbst.';
 
   @override
-  String get onlineSendThis => 'An die Online-Rangliste senden';
+  String get onlineSendThis => 'An die Weltrangliste senden';
 
   @override
-  String get keySendOnline => 'an Online-Rangliste';
+  String get keySendOnline => 'an Weltrangliste';
 
   @override
   String get uploadPending =>
-      'Wartet auf die Online-Rangliste: wird gesendet, sobald Internet da ist';
+      'Wartet auf die Weltrangliste: wird gesendet, sobald Internet da ist';
 
   @override
-  String get uploadSent => 'An die Online-Rangliste gesendet';
+  String get uploadSent => 'An die Weltrangliste gesendet';
 
   @override
   String get uploadRefused =>
-      'Die Online-Rangliste hat dieses Ergebnis nicht angenommen';
+      'Die Weltrangliste hat dieses Ergebnis nicht angenommen';
 
   @override
   String get uploadNoAccount =>
-      'Zum Senden an die Online-Rangliste muss sich dieser Benutzer in einem Konto anmelden (Bildschirm „Wer singt?“, Taste E)';
+      'Zum Senden an die Weltrangliste muss sich dieser Benutzer in einem Konto anmelden (Bildschirm „Wer singt?“, Taste E)';
 
   @override
   String get uploadNotEligible =>
-      'In die Online-Rangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung';
+      'In die Weltrangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung';
 
   @override
   String get showPassword => 'Passwort anzeigen';
@@ -1920,13 +1920,19 @@ class TextsDe extends Texts {
 
   @override
   String get uploadNoSummary =>
-      'Diese Sitzung stammt aus der Zeit vor Version 0.11 und hat nicht die Notenübersicht, die die Online-Rangliste prüft: Sie kann nicht gesendet werden';
+      'Diese Sitzung stammt aus der Zeit vor Version 0.11 und hat nicht die Notenübersicht, die die Weltrangliste prüft: Sie kann nicht gesendet werden';
 
   @override
-  String get tabOnline => 'Online';
+  String get tabOnline => 'Welt';
 
   @override
-  String get keyOnline => 'online';
+  String get tabLocal => 'Lokal';
+
+  @override
+  String get keyLocal => 'lokal';
+
+  @override
+  String get keyOnline => 'Welt';
 
   @override
   String get keyFilter => 'Filter';
@@ -1938,15 +1944,14 @@ class TextsDe extends Texts {
   String get boardMine => 'Nur meine';
 
   @override
-  String get boardEmpty => 'Noch keine Punkte in der Online-Rangliste';
+  String get boardEmpty => 'Noch keine Punkte in der Weltrangliste';
 
   @override
   String get boardEmptyDetail =>
       'Sing ein ganzes Lied und sende die Punkte, damit sie hier erscheinen.';
 
   @override
-  String get boardMineEmpty =>
-      'Keines deiner Lieder ist in der Online-Rangliste';
+  String get boardMineEmpty => 'Keines deiner Lieder ist in der Weltrangliste';
 
   @override
   String boardSingers(int n) {
@@ -1960,14 +1965,14 @@ class TextsDe extends Texts {
   }
 
   @override
-  String get keyOnlineSong => 'in der Online-Rangliste ansehen';
+  String get keyOnlineSong => 'in der Weltrangliste ansehen';
 
   @override
   String get boardNoSong =>
-      'Für dieses Lied hat noch niemand Punkte an die Online-Rangliste gesendet';
+      'Für dieses Lied hat noch niemand Punkte an die Weltrangliste gesendet';
 
   @override
-  String get boardLoading => 'Online-Rangliste wird geladen…';
+  String get boardLoading => 'Weltrangliste wird geladen…';
 
   @override
   String get errNameTaken => 'Dieser Name ist schon vergeben';
@@ -2011,7 +2016,7 @@ class TextsDe extends Texts {
   String get signInWithAccount => 'Mit einem Konto anmelden';
 
   @override
-  String get userOnline => 'Mit der Online-Rangliste verbunden';
+  String get userOnline => 'Mit der Weltrangliste verbunden';
 
   @override
   String get onlineNoLogin =>
@@ -2086,7 +2091,7 @@ class TextsDe extends Texts {
 
   @override
   String get scaleIntro =>
-      'Das Programm spielt die Tonleiter auf einem Klavier und fügt sie der Bibliothek als Lied hinzu. Übungstonleitern bleiben nur im Verlauf, außerhalb der Wertung.';
+      'Das Programm spielt die Tonleiter auf einem Klavier und fügt sie der Bibliothek als Lied hinzu. Die Punkte zählen in den Ranglisten wie bei jedem Lied.';
 
   @override
   String get scaleKind => 'Tonleiter';
@@ -2310,14 +2315,14 @@ class TextsDe extends Texts {
   String get usdbDownloadedMark => 'heruntergeladen';
 
   @override
-  String get usdbHave => 'já baixada';
+  String get usdbHave => 'bereits heruntergeladen';
 
   @override
-  String get usdbSameName => 'Mesmo nome na biblioteca';
+  String get usdbSameName => 'Gleicher Name in der Bibliothek';
 
   @override
   String get usdbSameNameTip =>
-      'Você já tem uma música com este artista e título, mas não dá para saber se é esta mesma versão do USDB. Se for outra, o download avisa que a pasta já existe.';
+      'Du hast schon ein Lied mit diesem Interpreten und Titel, aber es lässt sich nicht erkennen, ob es dieselbe USDB-Version ist. Wenn es eine andere ist, meldet der Download, dass der Ordner schon existiert.';
 
   @override
   String get usdbDemo =>
@@ -2375,7 +2380,7 @@ class TextsDe extends Texts {
 
   @override
   String get errUsdbLoginDo =>
-      'Prüfe die Eingabe. Es ist das Konto der USDB-Website, nicht das der Online-Bestenliste.';
+      'Prüfe die Eingabe. Es ist das Konto der USDB-Website, nicht das der Weltrangliste.';
 
   @override
   String get errUsdbRegister =>

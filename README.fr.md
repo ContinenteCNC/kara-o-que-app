@@ -21,11 +21,11 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 - 🎶 **Joue vos chansons UltraStar** (`.txt` + audio) telles quelles, dans des sous-dossiers.
 - 〰️ **Courbe continue de la voix**, avec aiguille de justesse et "réussites en vert" pour voir tout de suite ce qui a rapporté des points.
 - 🏆 **Score de 0 à 10 000**, notes dorées, classement par chanson et historique de chaque chanteur.
-- 🌍 **Classement en ligne facultatif** : créez un compte et envoyez les scores de votre choix au classement sur internet. Seul votre nom d'utilisateur y apparaît. Sans compte, tout fonctionne hors ligne. [Confidentialité](PRIVACY.md#english).
+- 🌍 **Classement mondial facultatif** : créez un compte et envoyez les scores de votre choix au classement sur internet. Seul votre nom d'utilisateur y apparaît. Sans compte, tout fonctionne hors ligne. [Confidentialité](PRIVACY.md#english).
 - 🎙️ **Enregistrez votre voix** et réécoutez-la avec l'instrumental, avec réverbération, égaliseur et compresseur. Export en MP3 ou WAV.
 - 🎚️ **Changez la tonalité** (de -6 à +6 demi-tons) et le **tempo** (de 50 % à 150 %) de la chanson, ensemble ou séparément, pour vous entraîner ou l'adapter à votre voix.
 - 🔊 **Même volume pour toutes les chansons** et **retour de votre voix dans les enceintes**, en direct.
-- 🎹 **Gammes d’entraînement** : le programme crée des gammes (majeure, mineures, pentatoniques, chromatique et modes) dans n’importe quelle tonalité et octave, jouées sur un piano à queue enregistré, et les ajoute à la Bibliothèque comme des chansons. Elles restent seulement dans l’historique, hors classement.
+- 🎹 **Gammes d’entraînement** : le programme crée des gammes (majeure, mineures, pentatoniques, chromatique et modes) dans n’importe quelle tonalité et octave, jouées sur un piano à queue enregistré, et les ajoute à la Bibliothèque comme des chansons. Les scores comptent dans le classement local et mondial.
 - ✂️ **Nouvelles chansons** : sépare la voix de l'instrumental avec [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tout au clavier ou à la souris**, en 10 langues : portugais, anglais, espagnol, français, allemand, italien, néerlandais, polonais, russe et ukrainien.
 
@@ -82,7 +82,7 @@ Dans **Réglages > Micro et détection** :
 Quand vous choisissez **Chanter**, le premier écran demande qui chante. Chaque **utilisateur** a ses scores, ses records et ses enregistrements.
 
 - **N** crée un **utilisateur local** : il n’existe que sur cet ordinateur et n’a besoin ni d’internet ni d’email.
-- **E** (*Se connecter avec un compte*) et **C** (*Créer un compte*) utilisent un compte du **classement en ligne**. L’utilisateur prend le nom d’utilisateur public du compte, et ses scores peuvent aller au classement de tout le monde. Plusieurs personnes peuvent être chacune dans son compte sur le même ordinateur.
+- **E** (*Se connecter avec un compte*) et **C** (*Créer un compte*) utilisent un compte du **classement mondial**. L’utilisateur prend le nom d’utilisateur public du compte, et ses scores peuvent aller au classement de tout le monde. Plusieurs personnes peuvent être chacune dans son compte sur le même ordinateur.
 - Un clic droit sur un utilisateur (ou la touche **Menu**) ouvre les options : **Se connecter à un compte** (un utilisateur local passe en ligne et garde tout son historique), **Se déconnecter** et **Renommer**.
 - Sur la carte, le nuage vert signifie compte connecté. Le nuage gris barré signifie que l’utilisateur a un compte mais que personne n’y est connecté sur cet ordinateur : les scores attendent dans la file jusqu’à la prochaine connexion.
 - Pour retirer un utilisateur de la liste, passez par **Réglages > Utilisateurs**. Ses scores et enregistrements sont gardés, et ajouter le même nom ramène tout.
@@ -95,7 +95,7 @@ Après l’utilisateur viennent la chanson et l’écran **Avant de chanter**. `
 
 - **Tonalité** : de -6 à +6 demi-tons, pour que la chanson tienne dans votre voix (`+` et `−` la changent aussi). Les notes montent ou descendent avec elle. La première fois dans une nouvelle tonalité, UVR met environ une minute à préparer l’audio ; ensuite c’est gardé. Le programme retient la tonalité de chaque utilisateur pour chaque chanson.
 - **Tempo** : de 50 % à 150 % de l’original, par pas de 5 (`,` et `.` le changent aussi), sans changer la tonalité. Tonalité et tempo peuvent changer en même temps. Paroles, notes et score suivent la chanson. Comme pour la tonalité, la première fois prend environ une minute.
-- Dans une autre tonalité ou un autre tempo, le score reste **seulement dans l’historique**, hors des classements local et en ligne : le classement compare tout le monde sur la chanson originale.
+- Dans une autre tonalité ou un autre tempo, le score reste **seulement dans l’historique**, hors des classements local et mondial : le classement compare tout le monde sur la chanson originale.
 - **Enregistrer ma voix** (`G`) : garde votre voix, sans la musique, pour l’écouter plus tard. Il y a une limite d’espace (dans **Réglages > Enregistrements**) ; au-delà, les plus anciens enregistrements sont supprimés, et le programme prévient avant.
 - **Musique** et **Voix originale** : le volume de chacune au départ. La voix originale, basse, sert de guide.
 - **Entendre ma voix dans l’enceinte** : retour en direct de votre voix par la sortie du programme, avec les effets de **Voix et effets**. Désactivez-le si votre micro a déjà son propre retour.
@@ -133,7 +133,7 @@ Touches pendant la chanson :
 À la fin s’affichent le score, les notes dorées, la justesse moyenne (à quel point vous êtes resté près du centre des notes), la meilleure ligne et le classement de la chanson.
 
 - **S** enregistre au classement. **F** enregistre hors classement (reste dans l’historique mais ne compte pas pour les records). **D** abandonne.
-- **O** envoie au classement en ligne (quand l’utilisateur a un compte).
+- **O** envoie au classement mondial (quand l’utilisateur a un compte).
 - **C** rechante.
 
 Seules les chansons entières, sans saut et qui ne sont pas un entraînement, comptent pour les records.
@@ -144,15 +144,15 @@ Seules les chansons entières, sans saut et qui ne sont pas un entraînement, co
 
 La section **Scores** a trois onglets (`Tab` change) :
 
-- **Records** : les chansons avec la 1re place de cet ordinateur ; `↑` `↓` choisissent et le top de la chanson s’affiche. **O** ouvre la même chanson dans le classement en ligne.
-- **Historique** : toutes les sessions, de la plus récente à la plus ancienne. `←` `→` filtrent par utilisateur. `Entrée` écoute l’enregistrement de la session. Le nuage de chaque ligne indique l’état dans le classement en ligne : peut être envoyée (gris), en file, envoyée (vert) ou refusée ; **O** envoie la session choisie et, sur une session qui ne peut pas partir, explique pourquoi.
-- **En ligne** : le classement de tout le monde. À gauche, la liste générale des chansons avec combien de personnes les ont chantées et qui est 1er ; `←` `→` passent de **Toutes** à **Seulement les miennes**. À droite, le top 20 de la chanson choisie, avec les utilisateurs de cet ordinateur mis en avant et leur position même hors du top. Chaque personne apparaît avec son meilleur résultat.
-
-![Scores > Records](docs/img/tutorial-en/08-placar-recordes.png)
+- **Historique** : toutes les sessions, de la plus récente à la plus ancienne. `←` `→` filtrent par utilisateur. `Entrée` écoute l’enregistrement de la session. Le nuage de chaque ligne indique l’état dans le classement mondial : peut être envoyée (gris), en file, envoyée (vert) ou refusée ; **O** envoie la session choisie et, sur une session qui ne peut pas partir, explique pourquoi.
+- **Local** : les chansons avec la 1re place de cet ordinateur ; `↑` `↓` choisissent et le top de la chanson s’affiche. **O** ouvre la même chanson dans le classement mondial.
+- **Mondial** : le classement de tout le monde. À gauche, la liste générale des chansons avec combien de personnes les ont chantées et qui est 1er ; `←` `→` passent de **Toutes** à **Seulement les miennes**. À droite, le top 20 de la chanson choisie, avec les utilisateurs de cet ordinateur mis en avant et leur position même hors du top. Chaque personne apparaît avec son meilleur résultat.
 
 ![Scores > Historique : les sessions et le nuage de chacune](docs/img/tutorial-en/09-placar-historico.png)
 
-![Scores > En ligne : la liste générale et le top de la chanson, avec l’utilisateur de cet ordinateur mis en avant](docs/img/tutorial-en/10-placar-online.png)
+![Scores > Local](docs/img/tutorial-en/08-placar-recordes.png)
+
+![Scores > Mondial : la liste générale et le top de la chanson, avec l’utilisateur de cet ordinateur mis en avant](docs/img/tutorial-en/10-placar-online.png)
 
 ### 9. Écouter les enregistrements
 
@@ -192,7 +192,7 @@ Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouv
 
 ![Réglages > Chansons et séparation : dossiers, UVR et compte YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Gammes d’entraînement** : dans **Bibliothèque > Créer une gamme** (`Ctrl+E`), choisissez la gamme (majeure, mineure naturelle, harmonique ou mélodique, pentatonique majeure ou mineure, chromatique, ou les modes dorien, phrygien, lydien, mixolydien et locrien), la tonique, l’octave, l’étendue (1 ou 2 octaves), le sens (montante, descendante, ou monte et descend), la durée de chaque note, l’espace entre les notes, les répétitions et le son : **Piano** (le [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) d’Alexander Holm, CC-BY 3.0, accordé par le programme au tempérament égal) ou **Synthétique**. L’écran montre les notes et la durée totale. **C** la crée : le programme écrit le `.txt` UltraStar et l’audio dans `Gammes d’entraînement`, dans votre dossier de chansons, et ouvre la gamme pour chanter. Une gamme avec les mêmes notes et durées n’est pas recréée : celle qui existe s’ouvre. Les scores sur une gamme restent seulement dans l’historique, hors classement local et en ligne.
+**Gammes d’entraînement** : dans **Bibliothèque > Créer une gamme** (`Ctrl+E`), choisissez la gamme (majeure, mineure naturelle, harmonique ou mélodique, pentatonique majeure ou mineure, chromatique, ou les modes dorien, phrygien, lydien, mixolydien et locrien), la tonique, l’octave, l’étendue (1 ou 2 octaves), le sens (montante, descendante, ou monte et descend), la durée de chaque note, l’espace entre les notes, les répétitions et le son : **Piano** (le [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) d’Alexander Holm, CC-BY 3.0, accordé par le programme au tempérament égal) ou **Synthétique**. L’écran montre les notes et la durée totale. **C** la crée : le programme écrit le `.txt` UltraStar et l’audio dans `Gammes d’entraînement`, dans votre dossier de chansons, et ouvre la gamme pour chanter. Une gamme avec les mêmes notes et durées n’est pas recréée : celle qui existe s’ouvre. Les scores sur une gamme comptent dans le classement local et peuvent aller au classement mondial, comme pour toute chanson.
 
 ### 11. Les réglages, un par un
 
@@ -205,15 +205,15 @@ Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouv
 | **Enregistrements** | Commencer avec l’enregistrement activé, espace maximal, dossiers des enregistrements et d’export. |
 | **Chansons et séparation** | Dossiers de chansons, UVR et modèle de séparation, compte YouTube. |
 | **Apparence et langue** | Langue (10 choix ou celle de Windows), plein écran, version. |
-| **Classement en ligne** | Envoyer tous les scores automatiquement (désactivé par défaut) et les comptes connectés sur cet ordinateur, avec la file de chacun. |
+| **Classement mondial** | Envoyer tous les scores automatiquement (désactivé par défaut) et les comptes connectés sur cet ordinateur, avec la file de chacun. |
 | **Utilisateurs** | La liste des utilisateurs, pour retirer ceux que vous n’utilisez plus. |
 
 ### 12. Où sont vos données
 
 - Scores, utilisateurs et réglages : `%APPDATA%\Kara-o-que`. Désinstaller le programme ne les supprime pas.
 - Enregistrements et exports : dans les dossiers choisis dans **Réglages > Enregistrements**.
-- Connexion au classement en ligne : dans le **Gestionnaire d’identification de Windows**, une entrée par compte. Le mot de passe n’est jamais gardé, seulement le jeton qui renouvelle la connexion. **Se déconnecter** supprime l’entrée.
-- Le classement en ligne ne reçoit que le nom d’utilisateur, la chanson (artiste, titre et un code tiré des notes) et le résumé du score. Détails dans [Confidentialité](PRIVACY.md#english).
+- Connexion au classement mondial : dans le **Gestionnaire d’identification de Windows**, une entrée par compte. Le mot de passe n’est jamais gardé, seulement le jeton qui renouvelle la connexion. **Se déconnecter** supprime l’entrée.
+- Le classement mondial ne reçoit que le nom d’utilisateur, la chanson (artiste, titre et un code tiré des notes) et le résumé du score. Détails dans [Confidentialité](PRIVACY.md#english).
 
 ### 13. Quand quelque chose ne va pas
 
@@ -248,7 +248,7 @@ L'installateur sort de `installer\build.ps1` (nécessite [Inno Setup 6](https://
 | `crates/koq-media`, `koq-store`, `koq-prep` | Décodage et volume, base SQLite et enregistrements, nouvelles chansons. |
 | `crates/koq-api` | La seule partie visible par Flutter ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | L'interface Flutter. |
-| `supabase/` | Le classement en ligne : base, règles d'accès et la fonction qui vérifie chaque score. |
+| `supabase/` | Le classement mondial : base, règles d'accès et la fonction qui vérifie chaque score. |
 
 Kara-o-que? est la nouvelle version du [karaoké en Python](https://github.com/ContinenteCNC/Kara-oque).
 

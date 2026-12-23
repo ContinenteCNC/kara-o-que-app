@@ -1628,9 +1628,10 @@ void main() {
     await go(tester, LogicalKeyboardKey.digit4);
     await shot('08-placar-recordes');
     await key(tester, LogicalKeyboardKey.tab);
+    await shot('10-placar-online');
+    await key(tester, LogicalKeyboardKey.tab);
     await shot('09-placar-historico');
     await key(tester, LogicalKeyboardKey.tab);
-    await shot('10-placar-online');
     await go(tester, LogicalKeyboardKey.digit5);
     await shot('11-configuracoes-audio');
     for (var i = 0; i < 5; i++) {
@@ -1785,6 +1786,16 @@ void main() {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit4);
     expect(find.textContaining('tom +2'), findsOneWidget);
+    // Abas na ordem Histórico, Local, Mundial; o Tab anda para a direita e volta ao começo.
+    expect(
+      tester.getTopLeft(find.text('Histórico')).dx,
+      lessThan(tester.getTopLeft(find.text('Local')).dx),
+    );
+    expect(
+      tester.getTopLeft(find.text('Local')).dx,
+      lessThan(tester.getTopLeft(find.text('Mundial')).dx),
+    );
+    await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.tab);
     expect(find.text('Incompleta'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.enter);
@@ -1823,7 +1834,9 @@ void main() {
     await key(tester, LogicalKeyboardKey.arrowLeft);
     expect(find.text('1 pessoa'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.tab);
-    expect(find.text('Recordes'), findsWidgets);
+    expect(find.text('Incompleta'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.tab);
+    expect(find.textContaining('tom +2'), findsOneWidget);
   });
 
   testWidgets('enviar a nota ao placar mundial pelo resultado', (tester) async {

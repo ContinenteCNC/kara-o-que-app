@@ -1903,6 +1903,12 @@ class TextsPt extends Texts {
   String get tabOnline => 'Mundial';
 
   @override
+  String get tabLocal => 'Local';
+
+  @override
+  String get keyLocal => 'local';
+
+  @override
   String get keyOnline => 'mundial';
 
   @override

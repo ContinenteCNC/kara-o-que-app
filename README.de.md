@@ -21,11 +21,11 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 - 🎶 **Spielt deine UltraStar-Songs** (`.txt` + Audio) so, wie sie sind, auch in Unterordnern.
 - 〰️ **Durchgehende Tonhöhenkurve**, mit Stimmnadel und "Treffer in Grün", um sofort zu sehen, was gezählt hat.
 - 🏆 **Punkte von 0 bis 10.000**, goldene Noten, Bestenliste pro Song und Verlauf jeder Person.
-- 🌍 **Optionale Online-Rangliste**: Konto anlegen und die Ergebnisse, die du willst, an die Internet-Bestenliste senden. Dort steht nur dein Benutzername. Ohne Konto läuft alles offline. [Datenschutz](PRIVACY.md#english).
+- 🌍 **Optionale Weltrangliste**: Konto anlegen und die Ergebnisse, die du willst, an die Internet-Bestenliste senden. Dort steht nur dein Benutzername. Ohne Konto läuft alles offline. [Datenschutz](PRIVACY.md#english).
 - 🎙️ **Nimm deine Stimme auf** und hör sie später mit dem Instrumental, mit Hall, Equalizer und Kompressor. Export als MP3 oder WAV.
 - 🎚️ **Tonart** (-6 bis +6 Halbtöne) und **Tempo** (50 % bis 150 %) des Liedes ändern, zusammen oder einzeln, zum Üben oder passend zu deiner Stimme.
 - 🔊 **Gleiche Lautstärke für alle Songs** und **deine Stimme live über die Lautsprecher**.
-- 🎹 **Übungstonleitern**: Das Programm erzeugt Tonleitern (Dur, Moll, Pentatonik, chromatisch und Kirchentonarten) in jeder Tonart und Oktave, gespielt auf einem aufgenommenen Flügel, und legt sie als Lieder in die Bibliothek. Sie bleiben nur im Verlauf, außerhalb der Wertung.
+- 🎹 **Übungstonleitern**: Das Programm erzeugt Tonleitern (Dur, Moll, Pentatonik, chromatisch und Kirchentonarten) in jeder Tonart und Oktave, gespielt auf einem aufgenommenen Flügel, und legt sie als Lieder in die Bibliothek. Die Punkte zählen in der lokalen und der Weltrangliste.
 - ✂️ **Neue Songs**: trennt Gesang und Instrumental mit [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Alles mit Tastatur oder Maus**, in 10 Sprachen: Portugiesisch, Englisch, Spanisch, Französisch, Deutsch, Italienisch, Niederländisch, Polnisch, Russisch und Ukrainisch.
 
@@ -82,7 +82,7 @@ Unter **Einstellungen > Mikrofon und Erkennung**:
 Wenn du **Singen** wählst, fragt der erste Bildschirm, wer singt. Jeder **Benutzer** hat eigene Punkte, Rekorde und Aufnahmen.
 
 - **N** legt einen **lokalen Benutzer** an: Er existiert nur auf diesem Computer und braucht weder Internet noch E-Mail.
-- **E** (*Mit einem Konto anmelden*) und **C** (*Konto erstellen*) nutzen ein Konto der **Online-Rangliste**. Der Benutzer übernimmt den öffentlichen Benutzernamen des Kontos, und seine Punkte können in die Rangliste aller. Mehrere Personen können auf demselben Computer jeweils in ihrem eigenen Konto angemeldet sein.
+- **E** (*Mit einem Konto anmelden*) und **C** (*Konto erstellen*) nutzen ein Konto der **Weltrangliste**. Der Benutzer übernimmt den öffentlichen Benutzernamen des Kontos, und seine Punkte können in die Rangliste aller. Mehrere Personen können auf demselben Computer jeweils in ihrem eigenen Konto angemeldet sein.
 - Rechtsklick auf einen Benutzer (oder die **Menü**-Taste) öffnet die Optionen: **In einem Konto anmelden** (ein lokaler Benutzer geht online und behält seinen ganzen Verlauf), **Abmelden** und **Umbenennen**.
 - Auf der Karte bedeutet die grüne Wolke: Konto verbunden. Die graue, durchgestrichene Wolke bedeutet: Der Benutzer hat ein Konto, aber niemand ist auf diesem Computer angemeldet; die Punkte warten in der Warteschlange bis zur nächsten Anmeldung.
 - Einen Benutzer aus der Liste nehmen geht unter **Einstellungen > Benutzer**. Seine Punkte und Aufnahmen bleiben erhalten, und derselbe Name holt alles zurück.
@@ -95,7 +95,7 @@ Nach dem Benutzer kommen das Lied und der Bildschirm **Vor dem Singen**. `Tab` w
 
 - **Tonart**: -6 bis +6 Halbtöne, damit das Lied zu deiner Stimme passt (`+` und `−` ändern sie auch). Die Noten wandern mit. Beim ersten Mal in einer neuen Tonart braucht UVR etwa eine Minute für das Audio; danach bleibt es gespeichert. Das Programm merkt sich die Tonart jedes Benutzers für jedes Lied.
 - **Tempo**: 50 % bis 150 % des Originals, in 5er-Schritten (`,` und `.` ändern es auch), ohne die Tonart zu ändern. Tonart und Tempo lassen sich gleichzeitig ändern. Text, Noten und Punkte folgen dem Lied. Wie bei der Tonart dauert das erste Mal etwa eine Minute.
-- In anderer Tonart oder anderem Tempo bleibt die Punktzahl **nur im Verlauf**, außerhalb der lokalen und der Online-Wertung: die Wertung vergleicht alle mit dem Originallied.
+- In anderer Tonart oder anderem Tempo bleibt die Punktzahl **nur im Verlauf**, außerhalb der lokalen und der Weltrangliste: die Wertung vergleicht alle mit dem Originallied.
 - **Meine Stimme aufnehmen** (`G`): speichert deine Stimme ohne Musik zum späteren Anhören. Es gibt ein Platzlimit (unter **Einstellungen > Aufnahmen**); darüber werden die ältesten Aufnahmen gelöscht, mit Hinweis vorher.
 - **Musik** und **Originalstimme**: die Lautstärke beider zu Beginn. Die leise Originalstimme dient als Führung.
 - **Meine Stimme im Lautsprecher hören**: Live-Mithören deiner Stimme über die Ausgabe des Programms, mit den Effekten aus **Stimme und Effekte**. Schalte es aus, wenn dein Mikrofon schon ein eigenes Mithören hat.
@@ -133,7 +133,7 @@ Tasten während des Lieds:
 Am Ende siehst du Punkte, goldene Noten, die durchschnittliche Intonation (wie nah du an der Mitte der Noten warst), die beste Zeile und die Bestenliste des Lieds.
 
 - **S** speichert in der Wertung. **F** speichert außerhalb der Wertung (bleibt im Verlauf, zählt aber nicht für Rekorde). **D** verwirft.
-- **O** sendet an die Online-Rangliste (wenn der Benutzer ein Konto hat).
+- **O** sendet an die Weltrangliste (wenn der Benutzer ein Konto hat).
 - **C** singt nochmal.
 
 Für Rekorde zählen nur ganze Lieder, ohne Sprünge und keine Übung.
@@ -144,15 +144,15 @@ Für Rekorde zählen nur ganze Lieder, ohne Sprünge und keine Übung.
 
 Der Bereich **Punkte** hat drei Reiter (`Tab` wechselt):
 
-- **Rekorde**: die Lieder mit dem 1. Platz dieses Computers; `↑` `↓` wählen, und die Bestenliste des Lieds erscheint. **O** öffnet dasselbe Lied in der Online-Rangliste.
-- **Verlauf**: alle Sitzungen, die neueste zuerst. `←` `→` filtern nach Benutzer. `Enter` spielt die Aufnahme der Sitzung. Die Wolke jeder Zeile zeigt den Stand in der Online-Rangliste: kann gesendet werden (grau), in der Warteschlange, gesendet (grün) oder abgelehnt; **O** sendet die gewählte Sitzung und erklärt bei einer Sitzung, die nicht gehen kann, warum.
-- **Online**: die Rangliste aller. Links die Gesamtliste der Lieder mit der Zahl der Sänger und dem Ersten; `←` `→` wechseln zwischen **Alle** und **Nur meine**. Rechts die Top 20 des gewählten Lieds, mit den Benutzern dieses Computers hervorgehoben und ihrer Platzierung auch außerhalb der Top. Jede Person erscheint mit ihrem besten Ergebnis.
-
-![Punkte > Rekorde](docs/img/tutorial-en/08-placar-recordes.png)
+- **Verlauf**: alle Sitzungen, die neueste zuerst. `←` `→` filtern nach Benutzer. `Enter` spielt die Aufnahme der Sitzung. Die Wolke jeder Zeile zeigt den Stand in der Weltrangliste: kann gesendet werden (grau), in der Warteschlange, gesendet (grün) oder abgelehnt; **O** sendet die gewählte Sitzung und erklärt bei einer Sitzung, die nicht gehen kann, warum.
+- **Lokal**: die Lieder mit dem 1. Platz dieses Computers; `↑` `↓` wählen, und die Bestenliste des Lieds erscheint. **O** öffnet dasselbe Lied in der Weltrangliste.
+- **Welt**: die Rangliste aller. Links die Gesamtliste der Lieder mit der Zahl der Sänger und dem Ersten; `←` `→` wechseln zwischen **Alle** und **Nur meine**. Rechts die Top 20 des gewählten Lieds, mit den Benutzern dieses Computers hervorgehoben und ihrer Platzierung auch außerhalb der Top. Jede Person erscheint mit ihrem besten Ergebnis.
 
 ![Punkte > Verlauf: die Sitzungen und die Wolke jeder einzelnen](docs/img/tutorial-en/09-placar-historico.png)
 
-![Punkte > Online: die Gesamtliste und die Top des Lieds, mit dem Benutzer dieses Computers hervorgehoben](docs/img/tutorial-en/10-placar-online.png)
+![Punkte > Lokal](docs/img/tutorial-en/08-placar-recordes.png)
+
+![Punkte > Welt: die Gesamtliste und die Top des Lieds, mit dem Benutzer dieses Computers hervorgehoben](docs/img/tutorial-en/10-placar-online.png)
 
 ### 9. Aufnahmen anhören
 
@@ -192,7 +192,7 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 
 ![Einstellungen > Lieder und Trennung: Ordner, UVR und YouTube-Konto](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Übungstonleitern**: Unter **Bibliothek > Tonleiter erstellen** (`Strg+E`) wählst du die Tonleiter (Dur, natürliches, harmonisches oder melodisches Moll, Dur- oder Moll-Pentatonik, chromatisch oder die Modi Dorisch, Phrygisch, Lydisch, Mixolydisch und Lokrisch), den Grundton, die Oktave, den Umfang (1 oder 2 Oktaven), die Richtung (auf, ab oder auf und ab), die Dauer jedes Tons, den Abstand zwischen den Tönen, die Wiederholungen und den Klang: **Klavier** (das [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) von Alexander Holm, CC-BY 3.0, vom Programm gleichstufig gestimmt) oder **Synthetisch**. Der Bildschirm zeigt die Töne und die Gesamtdauer. **C** erstellt sie: Das Programm schreibt die UltraStar-`.txt` und das Audio nach `Übungstonleitern` in deinem Liederordner und öffnet die Tonleiter zum Singen. Eine Tonleiter mit denselben Tönen und Zeiten wird nicht noch einmal erstellt: Die vorhandene öffnet sich. Punkte auf Tonleitern bleiben nur im Verlauf, außerhalb der lokalen und der Online-Rangliste.
+**Übungstonleitern**: Unter **Bibliothek > Tonleiter erstellen** (`Strg+E`) wählst du die Tonleiter (Dur, natürliches, harmonisches oder melodisches Moll, Dur- oder Moll-Pentatonik, chromatisch oder die Modi Dorisch, Phrygisch, Lydisch, Mixolydisch und Lokrisch), den Grundton, die Oktave, den Umfang (1 oder 2 Oktaven), die Richtung (auf, ab oder auf und ab), die Dauer jedes Tons, den Abstand zwischen den Tönen, die Wiederholungen und den Klang: **Klavier** (das [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) von Alexander Holm, CC-BY 3.0, vom Programm gleichstufig gestimmt) oder **Synthetisch**. Der Bildschirm zeigt die Töne und die Gesamtdauer. **C** erstellt sie: Das Programm schreibt die UltraStar-`.txt` und das Audio nach `Übungstonleitern` in deinem Liederordner und öffnet die Tonleiter zum Singen. Eine Tonleiter mit denselben Tönen und Zeiten wird nicht noch einmal erstellt: Die vorhandene öffnet sich. Punkte auf Tonleitern zählen in der lokalen Rangliste und können wie bei jedem Lied in die Weltrangliste.
 
 ### 11. Die Einstellungen im Einzelnen
 
@@ -205,15 +205,15 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 | **Aufnahmen** | Mit eingeschalteter Aufnahme beginnen, maximaler Platz, Aufnahme- und Exportordner. |
 | **Lieder und Trennung** | Liederordner, UVR und Trennungsmodell, YouTube-Konto. |
 | **Aussehen und Sprache** | Sprache (10 zur Wahl oder die von Windows), Vollbild, Version. |
-| **Online-Rangliste** | Alle Punkte automatisch senden (standardmäßig aus) und die auf diesem Computer angemeldeten Konten, mit der Warteschlange jedes Kontos. |
+| **Weltrangliste** | Alle Punkte automatisch senden (standardmäßig aus) und die auf diesem Computer angemeldeten Konten, mit der Warteschlange jedes Kontos. |
 | **Benutzer** | Die Liste der Benutzer, um nicht mehr genutzte zu entfernen. |
 
 ### 12. Wo deine Daten liegen
 
 - Punkte, Benutzer und Einstellungen: `%APPDATA%\Kara-o-que`. Deinstallieren löscht sie nicht.
 - Aufnahmen und Exporte: in den Ordnern aus **Einstellungen > Aufnahmen**.
-- Anmeldung zur Online-Rangliste: in der **Windows-Anmeldeinformationsverwaltung**, ein Eintrag pro Konto. Das Passwort wird nie gespeichert, nur das Token, das die Anmeldung erneuert. **Abmelden** löscht den Eintrag.
-- Die Online-Rangliste erhält nur den Benutzernamen, das Lied (Interpret, Titel und einen aus den Noten gebildeten Code) und die Zusammenfassung der Punkte. Details unter [Datenschutz](PRIVACY.md#english).
+- Anmeldung zur Weltrangliste: in der **Windows-Anmeldeinformationsverwaltung**, ein Eintrag pro Konto. Das Passwort wird nie gespeichert, nur das Token, das die Anmeldung erneuert. **Abmelden** löscht den Eintrag.
+- Die Weltrangliste erhält nur den Benutzernamen, das Lied (Interpret, Titel und einen aus den Noten gebildeten Code) und die Zusammenfassung der Punkte. Details unter [Datenschutz](PRIVACY.md#english).
 
 ### 13. Wenn etwas nicht klappt
 
@@ -248,7 +248,7 @@ Der Installer entsteht mit `installer\build.ps1` (braucht [Inno Setup 6](https:/
 | `crates/koq-media`, `koq-store`, `koq-prep` | Dekodierung und Lautheit, SQLite-Datenbank und Aufnahmen, neue Songs. |
 | `crates/koq-api` | Der einzige Teil, den Flutter sieht ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | Die Flutter-Oberfläche. |
-| `supabase/` | Die Online-Rangliste: Datenbank, Zugriffsregeln und die Funktion, die jedes Ergebnis prüft. |
+| `supabase/` | Die Weltrangliste: Datenbank, Zugriffsregeln und die Funktion, die jedes Ergebnis prüft. |
 
 Kara-o-que? ist die neue Version des [Karaoke in Python](https://github.com/ContinenteCNC/Kara-oque).
 

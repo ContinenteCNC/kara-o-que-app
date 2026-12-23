@@ -1907,6 +1907,12 @@ class TextsEn extends Texts {
   String get tabOnline => 'World';
 
   @override
+  String get tabLocal => 'Local';
+
+  @override
+  String get keyLocal => 'local';
+
+  @override
   String get keyOnline => 'world';
 
   @override

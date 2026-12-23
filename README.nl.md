@@ -21,11 +21,11 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 - 🎶 **Speelt je UltraStar-nummers** (`.txt` + audio) zoals ze zijn, in submappen.
 - 〰️ **Doorlopende toonhoogtecurve**, met een stemnaald en "treffers in groen" om meteen te zien wat telde.
 - 🏆 **Score van 0 tot 10.000**, gouden noten, scorebord per nummer en de geschiedenis van elke gebruiker.
-- 🌍 **Optionele online ranglijst**: maak een account en stuur de scores die je kiest naar het scorebord op internet. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde pc. Alleen je gebruikersnaam is daar te zien. Zonder account werkt alles offline. [Privacy](PRIVACY.md#english).
+- 🌍 **Optionele wereldranglijst**: maak een account en stuur de scores die je kiest naar het scorebord op internet. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde pc. Alleen je gebruikersnaam is daar te zien. Zonder account werkt alles offline. [Privacy](PRIVACY.md#english).
 - 🎙️ **Neem je stem op** en luister terug met de instrumentale versie, met galm, EQ en compressor. Exporteer naar MP3 of WAV.
 - 🎚️ **Verander de toonsoort** (-6 tot +6 halve tonen) en het **tempo** (50% tot 150%) van het nummer, samen of apart, om te oefenen of zodat het bij je stem past.
 - 🔊 **Hetzelfde volume voor elk nummer** en **je stem live meeluisteren** via de luidsprekers.
-- 🎹 **Oefentoonladders**: het programma maakt toonladders (majeur, mineur, pentatonisch, chromatisch en kerktoonladders) in elke toonsoort en elk octaaf, gespeeld op een opgenomen vleugel, en zet ze als nummers in de Bibliotheek. Ze blijven alleen in de geschiedenis, buiten het scorebord.
+- 🎹 **Oefentoonladders**: het programma maakt toonladders (majeur, mineur, pentatonisch, chromatisch en kerktoonladders) in elke toonsoort en elk octaaf, gespeeld op een opgenomen vleugel, en zet ze als nummers in de Bibliotheek. De scores tellen mee in de lokale ranglijst en de wereldranglijst.
 - ✂️ **Nieuwe nummers**: scheidt de stem van de instrumentale versie met [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Alles met toetsenbord of muis**, in 10 talen: Portugees, Engels, Spaans, Frans, Duits, Italiaans, Nederlands, Pools, Russisch en Oekraïens.
 
@@ -82,7 +82,7 @@ In **Instellingen > Microfoon en detectie**:
 Als je **Zingen** kiest, vraagt het eerste scherm wie er zingt. Elke **gebruiker** heeft eigen scores, records en opnames.
 
 - **N** maakt een **lokale gebruiker**: die bestaat alleen op deze computer en heeft geen internet of e-mail nodig.
-- **E** (*Inloggen met een account*) en **C** (*Account maken*) gebruiken een account van de **online ranglijst**. De gebruiker krijgt de openbare gebruikersnaam van het account, en zijn scores kunnen naar het scorebord van iedereen. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde computer.
+- **E** (*Inloggen met een account*) en **C** (*Account maken*) gebruiken een account van de **wereldranglijst**. De gebruiker krijgt de openbare gebruikersnaam van het account, en zijn scores kunnen naar het scorebord van iedereen. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde computer.
 - Rechtsklik op een gebruiker (of de **Menu**-toets) opent de opties: **Inloggen op een account** (een lokale gebruiker gaat online en houdt zijn hele geschiedenis), **Uitloggen** en **Hernoemen**.
 - Op de kaart betekent de groene wolk: account verbonden. De grijze, doorgestreepte wolk betekent dat de gebruiker een account heeft, maar dat niemand er op deze computer op is ingelogd: de scores wachten in de wachtrij tot iemand weer inlogt.
 - Een gebruiker uit de lijst halen gaat via **Instellingen > Gebruikers**. Zijn scores en opnames blijven bewaard, en dezelfde naam opnieuw toevoegen haalt alles terug.
@@ -95,7 +95,7 @@ Na de gebruiker komen het nummer en het scherm **Voor het zingen**. `Tab` gaat n
 
 - **Toonsoort**: -6 tot +6 halve tonen, zodat het nummer bij je stem past (`+` en `−` veranderen hem ook). De noten gaan mee omhoog of omlaag. De eerste keer in een nieuwe toonsoort heeft UVR ongeveer een minuut nodig om de audio voor te bereiden; daarna wordt die bewaard. Het programma onthoudt de toonsoort van elke gebruiker per nummer.
 - **Tempo**: 50% tot 150% van het origineel, in stappen van 5 (`,` en `.` veranderen het ook), zonder de toonsoort te veranderen. Toonsoort en tempo kunnen tegelijk veranderen. Tekst, noten en score volgen het nummer. Net als bij de toonsoort duurt de eerste keer ongeveer een minuut.
-- In een andere toonsoort of een ander tempo blijft de score **alleen in de geschiedenis**, buiten het lokale en het online scorebord: het scorebord vergelijkt iedereen op het originele nummer.
+- In een andere toonsoort of een ander tempo blijft de score **alleen in de geschiedenis**, buiten het lokale en de wereldranglijst: het scorebord vergelijkt iedereen op het originele nummer.
 - **Mijn stem opnemen** (`G`): bewaart je stem, zonder de muziek, om later te beluisteren. Er is een ruimtelimiet (in **Instellingen > Opnames**); daarboven worden de oudste opnames gewist, met een waarschuwing vooraf.
 - **Muziek** en **Originele stem**: het volume van elk bij de start. De zachte originele stem dient als gids.
 - **Mijn stem in de luidspreker horen**: live meeluisteren van je stem via de uitgang van het programma, met de effecten uit **Stem en effecten**. Zet het uit als je microfoon al zelf kan meeluisteren.
@@ -133,7 +133,7 @@ Toetsen tijdens het nummer:
 Aan het eind zie je de score, de gouden noten, de gemiddelde zuiverheid (hoe dicht je bij het midden van de noten bleef), de beste regel en het scorebord van het nummer.
 
 - **S** slaat op in het scorebord. **F** slaat op buiten het scorebord (blijft in de geschiedenis, maar telt niet voor records). **D** gooit weg.
-- **O** stuurt naar de online ranglijst (als de gebruiker een account heeft).
+- **O** stuurt naar de wereldranglijst (als de gebruiker een account heeft).
 - **C** zingt opnieuw.
 
 Alleen hele nummers, zonder overslaan en geen oefening, tellen voor records.
@@ -144,15 +144,15 @@ Alleen hele nummers, zonder overslaan en geen oefening, tellen voor records.
 
 Het onderdeel **Scores** heeft drie tabbladen (`Tab` wisselt):
 
-- **Records**: de nummers met de 1e plaats van deze computer; `↑` `↓` kiezen en de top van het nummer verschijnt. **O** opent hetzelfde nummer in de online ranglijst.
-- **Geschiedenis**: alle sessies, de nieuwste eerst. `←` `→` filteren op gebruiker. `Enter` speelt de opname van die sessie. De wolk op elke regel toont de status in de online ranglijst: kan verstuurd worden (grijs), in de wachtrij, verstuurd (groen) of geweigerd; **O** verstuurt de gekozen sessie en legt bij een sessie die niet kan uit waarom.
-- **Online**: het scorebord van iedereen. Links de algemene lijst van nummers met hoeveel mensen ze zongen en wie 1e is; `←` `→` wisselen tussen **Alle** en **Alleen de mijne**. Rechts de top 20 van het gekozen nummer, met de gebruikers van deze computer gemarkeerd en hun plaats, ook buiten de top. Iedereen staat er met zijn beste resultaat.
-
-![Scores > Records](docs/img/tutorial-en/08-placar-recordes.png)
+- **Geschiedenis**: alle sessies, de nieuwste eerst. `←` `→` filteren op gebruiker. `Enter` speelt de opname van die sessie. De wolk op elke regel toont de status in de wereldranglijst: kan verstuurd worden (grijs), in de wachtrij, verstuurd (groen) of geweigerd; **O** verstuurt de gekozen sessie en legt bij een sessie die niet kan uit waarom.
+- **Lokaal**: de nummers met de 1e plaats van deze computer; `↑` `↓` kiezen en de top van het nummer verschijnt. **O** opent hetzelfde nummer in de wereldranglijst.
+- **Wereld**: het scorebord van iedereen. Links de algemene lijst van nummers met hoeveel mensen ze zongen en wie 1e is; `←` `→` wisselen tussen **Alle** en **Alleen de mijne**. Rechts de top 20 van het gekozen nummer, met de gebruikers van deze computer gemarkeerd en hun plaats, ook buiten de top. Iedereen staat er met zijn beste resultaat.
 
 ![Scores > Geschiedenis: de sessies en de wolk van elk](docs/img/tutorial-en/09-placar-historico.png)
 
-![Scores > Online: de algemene lijst en de top van het nummer, met de gebruiker van deze computer gemarkeerd](docs/img/tutorial-en/10-placar-online.png)
+![Scores > Lokaal](docs/img/tutorial-en/08-placar-recordes.png)
+
+![Scores > Wereld: de algemene lijst en de top van het nummer, met de gebruiker van deze computer gemarkeerd](docs/img/tutorial-en/10-placar-online.png)
 
 ### 9. Opnames beluisteren
 
@@ -192,7 +192,7 @@ In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-mode
 
 ![Instellingen > Nummers en scheiding: mappen, UVR en YouTube-account](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Oefentoonladders**: in **Bibliotheek > Toonladder maken** (`Ctrl+E`) kies je de toonladder (majeur, natuurlijk, harmonisch of melodisch mineur, majeur- of mineur-pentatonisch, chromatisch, of de modi Dorisch, Frygisch, Lydisch, Mixolydisch en Locrisch), de grondtoon, het octaaf, de omvang (1 of 2 octaven), de richting (omhoog, omlaag, of omhoog en omlaag), de duur van elke noot, de ruimte tussen noten, de herhalingen en de klank: **Piano** (de [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) van Alexander Holm, CC-BY 3.0, door het programma gelijkzwevend gestemd) of **Synthetisch**. Het scherm toont de noten en de totale duur. **C** maakt hem: het programma schrijft de UltraStar-`.txt` en de audio naar `Oefentoonladders` in je nummermap en opent de toonladder om te zingen. Een toonladder met dezelfde noten en tijden wordt niet opnieuw gemaakt: de bestaande gaat open. Scores op toonladders blijven alleen in de geschiedenis, buiten het lokale en online scorebord.
+**Oefentoonladders**: in **Bibliotheek > Toonladder maken** (`Ctrl+E`) kies je de toonladder (majeur, natuurlijk, harmonisch of melodisch mineur, majeur- of mineur-pentatonisch, chromatisch, of de modi Dorisch, Frygisch, Lydisch, Mixolydisch en Locrisch), de grondtoon, het octaaf, de omvang (1 of 2 octaven), de richting (omhoog, omlaag, of omhoog en omlaag), de duur van elke noot, de ruimte tussen noten, de herhalingen en de klank: **Piano** (de [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) van Alexander Holm, CC-BY 3.0, door het programma gelijkzwevend gestemd) of **Synthetisch**. Het scherm toont de noten en de totale duur. **C** maakt hem: het programma schrijft de UltraStar-`.txt` en de audio naar `Oefentoonladders` in je nummermap en opent de toonladder om te zingen. Een toonladder met dezelfde noten en tijden wordt niet opnieuw gemaakt: de bestaande gaat open. Scores op toonladders tellen mee in het lokale scorebord en kunnen naar de wereldranglijst, zoals bij elk nummer.
 
 ### 11. De instellingen, een voor een
 
@@ -205,15 +205,15 @@ In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-mode
 | **Opnames** | Beginnen met opnemen aan, maximale ruimte, map voor opnames en exportmap. |
 | **Nummers en scheiding** | Mappen met nummers, UVR en scheidingsmodel, YouTube-account. |
 | **Uiterlijk en taal** | Taal (10 keuzes of die van Windows), volledig scherm, versie. |
-| **Online ranglijst** | Alle scores automatisch versturen (standaard uit) en de accounts die op deze computer zijn ingelogd, met de wachtrij van elk. |
+| **Wereldranglijst** | Alle scores automatisch versturen (standaard uit) en de accounts die op deze computer zijn ingelogd, met de wachtrij van elk. |
 | **Gebruikers** | De lijst met gebruikers, om weg te halen wie je niet meer gebruikt. |
 
 ### 12. Waar je gegevens staan
 
 - Scores, gebruikers en instellingen: `%APPDATA%\Kara-o-que`. De-installeren wist ze niet.
 - Opnames en exports: in de mappen gekozen in **Instellingen > Opnames**.
-- Login van de online ranglijst: in **Windows Referentiebeheer**, één item per account. Het wachtwoord wordt nooit bewaard, alleen het token dat de login vernieuwt. **Uitloggen** wist het item.
-- De online ranglijst krijgt alleen de gebruikersnaam, het nummer (artiest, titel en een code uit de noten) en de samenvatting van de score. Details in [Privacy](PRIVACY.md#english).
+- Login van de wereldranglijst: in **Windows Referentiebeheer**, één item per account. Het wachtwoord wordt nooit bewaard, alleen het token dat de login vernieuwt. **Uitloggen** wist het item.
+- De wereldranglijst krijgt alleen de gebruikersnaam, het nummer (artiest, titel en een code uit de noten) en de samenvatting van de score. Details in [Privacy](PRIVACY.md#english).
 
 ### 13. Als iets niet goed gaat
 
@@ -248,7 +248,7 @@ Het installatieprogramma komt uit `installer\build.ps1` (vereist [Inno Setup 6](
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decoderen en luidheid, SQLite-database en opnames, nieuwe nummers. |
 | `crates/koq-api` | Het enige deel dat Flutter ziet ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | De Flutter-interface. |
-| `supabase/` | De online ranglijst: database, toegangsregels en de functie die elke score controleert. |
+| `supabase/` | De wereldranglijst: database, toegangsregels en de functie die elke score controleert. |
 
 Kara-o-que? is de nieuwe versie van de [karaoke in Python](https://github.com/ContinenteCNC/Kara-oque).
 

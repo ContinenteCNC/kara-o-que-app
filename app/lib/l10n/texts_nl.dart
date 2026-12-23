@@ -762,7 +762,7 @@ class TextsNl extends Texts {
 
   @override
   String get newUserAccount =>
-      'Iedereen zingt met een eigen account: de scores worden daarbij bewaard en kunnen naar de online ranglijst. Daar staat alleen de gebruikersnaam, nooit het e-mailadres.';
+      'Iedereen zingt met een eigen account: de scores worden daarbij bewaard en kunnen naar de wereldranglijst. Daar staat alleen de gebruikersnaam, nooit het e-mailadres.';
 
   @override
   String get newUserMany =>
@@ -782,8 +782,7 @@ class TextsNl extends Texts {
   String get country => 'Land';
 
   @override
-  String get countryHint =>
-      'De vlag staat naast je naam in de online ranglijst';
+  String get countryHint => 'De vlag staat naast je naam in de wereldranglijst';
 
   @override
   String get countrySearch => 'Land zoeken';
@@ -808,7 +807,7 @@ class TextsNl extends Texts {
 
   @override
   String accountUsernameDone(String name) {
-    return 'Je bent nu $name in de online ranglijst, ook bij oude scores.';
+    return 'Je bent nu $name in de wereldranglijst, ook bij oude scores.';
   }
 
   @override
@@ -851,7 +850,7 @@ class TextsNl extends Texts {
 
   @override
   String get accountDeleteHint =>
-      'Verwijdert het account en al je scores uit de online ranglijst. Kan niet ongedaan worden';
+      'Verwijdert het account en al je scores uit de wereldranglijst. Kan niet ongedaan worden';
 
   @override
   String get accountDeleteGo => 'Verwijderen';
@@ -863,7 +862,7 @@ class TextsNl extends Texts {
 
   @override
   String get accountDeleteDetail =>
-      'Het account, de gebruikersnaam en alle scores die naar de online ranglijst zijn gestuurd, worden voorgoed verwijderd. Op deze computer blijft de gebruiker, met geschiedenis en opnames, maar zonder account.';
+      'Het account, de gebruikersnaam en alle scores die naar de wereldranglijst zijn gestuurd, worden voorgoed verwijderd. Op deze computer blijft de gebruiker, met geschiedenis en opnames, maar zonder account.';
 
   @override
   String get accountDeletePassword => 'Typ het wachtwoord om te bevestigen.';
@@ -1766,11 +1765,11 @@ class TextsNl extends Texts {
   String get foldOff => 'uit';
 
   @override
-  String get catOnline => 'Online ranglijst';
+  String get catOnline => 'Wereldranglijst';
 
   @override
   String get onlineIntro =>
-      'Elke gebruiker logt in op zijn eigen account in het scherm \"Wie zingt er?\" (E logt in, C maakt een account), en meerdere mensen kunnen elk in hun eigen account op deze computer zitten. Geldige scores gaan naar de online ranglijst wanneer je kiest (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Om een account te bewerken of uit te loggen, gebruik Instellingen > Gebruikers.';
+      'Elke gebruiker logt in op zijn eigen account in het scherm \"Wie zingt er?\" (E logt in, C maakt een account), en meerdere mensen kunnen elk in hun eigen account op deze computer zitten. Geldige scores gaan naar de wereldranglijst wanneer je kiest (bij het resultaat of in Geschiedenis) of allemaal automatisch. Daar staat alleen de gebruikersnaam, nooit het e-mailadres. Om een account te bewerken of uit te loggen, gebruik Instellingen > Gebruikers.';
 
   @override
   String get onlineSignIn => 'Inloggen';
@@ -1798,7 +1797,7 @@ class TextsNl extends Texts {
 
   @override
   String get onlineSingerHint =>
-      'Scores die voor het record tellen kunnen naar de online ranglijst';
+      'Scores die voor het record tellen kunnen naar de wereldranglijst';
 
   @override
   String get onlineNobody => 'Geen';
@@ -1888,29 +1887,29 @@ class TextsNl extends Texts {
       'Uit: alleen de scores die je kiest, bij het resultaat of in Geschiedenis. Aan: elke nieuwe score die meetelt gaat vanzelf.';
 
   @override
-  String get onlineSendThis => 'Naar de online ranglijst sturen';
+  String get onlineSendThis => 'Naar de wereldranglijst sturen';
 
   @override
-  String get keySendOnline => 'naar online ranglijst';
+  String get keySendOnline => 'naar wereldranglijst';
 
   @override
   String get uploadPending =>
-      'In de wachtrij voor de online ranglijst: gaat zodra er internet is';
+      'In de wachtrij voor de wereldranglijst: gaat zodra er internet is';
 
   @override
-  String get uploadSent => 'Naar de online ranglijst gestuurd';
+  String get uploadSent => 'Naar de wereldranglijst gestuurd';
 
   @override
   String get uploadRefused =>
-      'De online ranglijst heeft deze score niet aangenomen';
+      'De wereldranglijst heeft deze score niet aangenomen';
 
   @override
   String get uploadNoAccount =>
-      'Om hem naar de online ranglijst te sturen, moet deze gebruiker inloggen op een account (scherm \"Wie zingt er?\", toets E)';
+      'Om hem naar de wereldranglijst te sturen, moet deze gebruiker inloggen op een account (scherm \"Wie zingt er?\", toets E)';
 
   @override
   String get uploadNotEligible =>
-      'Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de online ranglijst';
+      'Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de wereldranglijst';
 
   @override
   String get showPassword => 'Wachtwoord tonen';
@@ -1920,13 +1919,19 @@ class TextsNl extends Texts {
 
   @override
   String get uploadNoSummary =>
-      'Deze sessie is van vóór versie 0.11 en mist het overzicht per noot dat de online ranglijst controleert: ze kan niet worden verstuurd';
+      'Deze sessie is van vóór versie 0.11 en mist het overzicht per noot dat de wereldranglijst controleert: ze kan niet worden verstuurd';
 
   @override
-  String get tabOnline => 'Online';
+  String get tabOnline => 'Wereld';
 
   @override
-  String get keyOnline => 'online';
+  String get tabLocal => 'Lokaal';
+
+  @override
+  String get keyLocal => 'lokaal';
+
+  @override
+  String get keyOnline => 'wereld';
 
   @override
   String get keyFilter => 'filter';
@@ -1938,7 +1943,7 @@ class TextsNl extends Texts {
   String get boardMine => 'Alleen de mijne';
 
   @override
-  String get boardEmpty => 'Nog geen scores in de online ranglijst';
+  String get boardEmpty => 'Nog geen scores in de wereldranglijst';
 
   @override
   String get boardEmptyDetail =>
@@ -1946,7 +1951,7 @@ class TextsNl extends Texts {
 
   @override
   String get boardMineEmpty =>
-      'Geen van je nummers staat in de online ranglijst';
+      'Geen van je nummers staat in de wereldranglijst';
 
   @override
   String boardSingers(int n) {
@@ -1960,14 +1965,14 @@ class TextsNl extends Texts {
   }
 
   @override
-  String get keyOnlineSong => 'bekijk in de online ranglijst';
+  String get keyOnlineSong => 'bekijk in de wereldranglijst';
 
   @override
   String get boardNoSong =>
-      'Niemand heeft nog een score voor dit nummer naar de online ranglijst gestuurd';
+      'Niemand heeft nog een score voor dit nummer naar de wereldranglijst gestuurd';
 
   @override
-  String get boardLoading => 'Online ranglijst laden…';
+  String get boardLoading => 'Wereldranglijst laden…';
 
   @override
   String get errNameTaken => 'Die naam is al in gebruik';
@@ -2011,7 +2016,7 @@ class TextsNl extends Texts {
   String get signInWithAccount => 'Inloggen met een account';
 
   @override
-  String get userOnline => 'Verbonden met de online ranglijst';
+  String get userOnline => 'Verbonden met de wereldranglijst';
 
   @override
   String get onlineNoLogin =>
@@ -2086,7 +2091,7 @@ class TextsNl extends Texts {
 
   @override
   String get scaleIntro =>
-      'Het programma speelt de toonladder op een piano en zet hem in de Bibliotheek als een nummer. Oefentoonladders blijven alleen in de geschiedenis, buiten het scorebord.';
+      'Het programma speelt de toonladder op een piano en zet hem in de Bibliotheek als een nummer. De scores tellen mee in de ranglijsten, zoals bij elk nummer.';
 
   @override
   String get scaleKind => 'Toonladder';
@@ -2310,14 +2315,14 @@ class TextsNl extends Texts {
   String get usdbDownloadedMark => 'gedownload';
 
   @override
-  String get usdbHave => 'já baixada';
+  String get usdbHave => 'al gedownload';
 
   @override
-  String get usdbSameName => 'Mesmo nome na biblioteca';
+  String get usdbSameName => 'Zelfde naam in bibliotheek';
 
   @override
   String get usdbSameNameTip =>
-      'Você já tem uma música com este artista e título, mas não dá para saber se é esta mesma versão do USDB. Se for outra, o download avisa que a pasta já existe.';
+      'Je hebt al een nummer met deze artiest en titel, maar het is niet te zien of het deze zelfde USDB-versie is. Als het een andere is, meldt de download dat de map al bestaat.';
 
   @override
   String get usdbDemo =>
@@ -2375,7 +2380,7 @@ class TextsNl extends Texts {
 
   @override
   String get errUsdbLoginDo =>
-      'Controleer wat je typte. Het is het account van de USDB-website, niet dat van het online scorebord.';
+      'Controleer wat je typte. Het is het account van de USDB-website, niet dat van het wereldranglijst.';
 
   @override
   String get errUsdbRegister => 'USDB heeft de registratie niet geaccepteerd';

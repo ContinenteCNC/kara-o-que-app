@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.19.4 (2026-12-23)
+
+Abas do Placar reorganizadas e textos nos 10 idiomas (pedidos do dono).
+
+- As abas do Placar agora vão do seu ao de todos: Histórico, Local (antes "Recordes") e Mundial. O Placar continua
+  abrindo em Local, e o `Tab` anda para a direita.
+- Os textos das 0.19.0 a 0.19.4 (Placar mundial, escalas no placar, músicas já baixadas do USDB) estão nos 10 idiomas,
+  como os READMEs e o email de confirmação da conta.
+
 ## 0.19.3 (2026-12-23)
 
 Ícone do Ko-fi ao lado da versão (pedido do dono).
