@@ -1922,7 +1922,8 @@ class TextsPt extends Texts {
       'Cante uma música inteira e envie a nota para ela aparecer aqui.';
 
   @override
-  String get boardMineEmpty => 'Nenhuma das suas músicas está no placar mundial';
+  String get boardMineEmpty =>
+      'Nenhuma das suas músicas está no placar mundial';
 
   @override
   String boardSingers(int n) {
