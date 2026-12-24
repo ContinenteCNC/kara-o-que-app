@@ -2828,4 +2828,61 @@ class TextsEn extends Texts {
   @override
   String get uvrReminderWhat =>
       'It is only needed to add songs and change the key. The program picks the right version for your graphics card, downloads it and opens the installer.';
+
+  @override
+  String updateTitle(String version) {
+    return 'There is a new version: $version';
+  }
+
+  @override
+  String updateWhat(String current, String size) {
+    return 'You have $current. The new one is $size MB and replaces it: your songs, scores, recordings and settings stay as they are. Kara-o-que? closes when the installer opens.';
+  }
+
+  @override
+  String get updateNews => 'What changed';
+
+  @override
+  String get updateLater => 'Not now';
+
+  @override
+  String updateDownloadingHint(String version) {
+    return 'At the end, the installer opens and Kara-o-que? closes. If you hide this window, it waits until you click “Version $version” in the sidebar.';
+  }
+
+  @override
+  String updateWait(String what) {
+    return 'Downloaded. The installer opens when $what finishes.';
+  }
+
+  @override
+  String get updateWaitSongs => 'song preparation';
+
+  @override
+  String get updateWaitUvr => 'the UVR installation';
+
+  @override
+  String get updateOpening =>
+      'Opening the installer. Kara-o-que? closes when it appears.';
+
+  @override
+  String updateLine(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateAvailable => 'Available. Click to install.';
+
+  @override
+  String get updateReady => 'Downloaded. Click to install.';
+
+  @override
+  String get updateFailed => 'Not installed. Click to try again.';
+
+  @override
+  String get errUpdateUnfinished => 'The new version was not installed';
+
+  @override
+  String get errUpdateUnfinishedDo =>
+      'The installer closed before the end. The download was kept: try again.';
 }

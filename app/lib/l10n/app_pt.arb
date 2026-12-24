@@ -1549,5 +1549,58 @@
   "uvrLine": "Instalação do UVR",
   "errUvrUnfinished": "O UVR não foi instalado",
   "errUvrUnfinishedDo": "O instalador dele fechou antes do fim. O download ficou guardado: tente de novo.",
-  "uvrReminderWhat": "Ele só é preciso para adicionar músicas e mudar o tom. O programa escolhe a versão certa para a sua placa de vídeo, baixa e abre o instalador."
+  "uvrReminderWhat": "Ele só é preciso para adicionar músicas e mudar o tom. O programa escolhe a versão certa para a sua placa de vídeo, baixa e abre o instalador.",
+  "updateTitle": "Há uma versão nova: {version}",
+  "@updateTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWhat": "Você tem a {current}. A nova tem {size} MB e entra no lugar dela: as suas músicas, notas, gravações e configurações ficam como estão. O Kara-o-que? fecha quando o instalador abrir.",
+  "@updateWhat": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "updateNews": "O que mudou",
+  "updateLater": "Agora não",
+  "updateDownloadingHint": "No fim, o instalador abre e o Kara-o-que? fecha. Se você esconder esta janela, ele espera você clicar em “Versão {version}” na barra lateral.",
+  "@updateDownloadingHint": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWait": "Baixada. O instalador abre quando terminar {what}.",
+  "@updateWait": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWaitSongs": "o preparo das músicas",
+  "updateWaitUvr": "a instalação do UVR",
+  "updateOpening": "Abrindo o instalador. O Kara-o-que? fecha quando ele aparecer.",
+  "updateLine": "Versão {version}",
+  "@updateLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAvailable": "Disponível. Clique para instalar.",
+  "updateReady": "Baixada. Clique para instalar.",
+  "updateFailed": "Não foi instalada. Clique para tentar de novo.",
+  "errUpdateUnfinished": "A versão nova não foi instalada",
+  "errUpdateUnfinishedDo": "O instalador fechou antes do fim. O download ficou guardado: tente de novo."
 }

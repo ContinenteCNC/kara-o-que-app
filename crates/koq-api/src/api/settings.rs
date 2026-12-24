@@ -267,6 +267,8 @@ pub fn startup() -> Result<Startup, AppError> {
         // O download que ficou no meio e não serve mais.
         let _ = std::fs::remove_dir_all(d.dir.join(super::prepare::UVR_SETUP_FOLDER));
     }
+    // A versão nova já foi instalada, ou o download ficou no meio.
+    let _ = std::fs::remove_dir_all(d.dir.join(super::update::UPDATE_FOLDER));
     Ok(Startup {
         language: Choice::Language
             .read(&d.config)

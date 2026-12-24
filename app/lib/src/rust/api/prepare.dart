@@ -8,7 +8,7 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `cookies`, `file_name`, `inbox_folder`, `issue_of`, `issue`, `notice_seen`, `place`, `prepare_only`, `preparing`, `problem`, `start`, `status_now`, `step`, `uvr_installed`
+// These functions are ignored because they are not marked as `pub`: `cookies`, `file_name`, `inbox_folder`, `issue_of`, `issue`, `notice_seen`, `place`, `prepare_only`, `preparing`, `problem`, `setup_status`, `start`, `status_now`, `step`, `uvr_installed`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Where`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
@@ -318,6 +318,9 @@ enum Site {
 
   /// Página de apoio ao projeto no Ko-fi.
   koFi,
+
+  /// O que mudou na última versão publicada.
+  lastRelease,
 }
 
 class UvrOffer {
@@ -367,6 +370,7 @@ enum UvrSetupState {
   failed,
 }
 
+/// Do instalador do UVR ou do da versão nova do programa (`api/update.rs`).
 class UvrSetupStatus {
   final UvrSetupState state;
 

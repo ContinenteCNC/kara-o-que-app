@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.24.0 (2026-12-24)
+
+- Avisa quando há uma versão nova (pedido do dono). Ao abrir, o programa pergunta ao GitHub qual é a última; se for mais
+  nova, uma janela oferece "Baixar e instalar", uma vez por versão, e depois fica só uma linha na barra lateral. O download
+  é conferido (SHA-256), o instalador abre e o programa fecha sozinho. Ele nunca abre enquanto alguém canta, uma gravação
+  é salva, músicas são preparadas, um vídeo é exportado ou o UVR é instalado. Sem internet, nada aparece.
+
 ## 0.23.2 (2026-12-24)
 
 - Fundo liso em todas as telas e no vídeo exportado. As duas luzes fracas dos cantos tinham poucos degraus de cor (8 bits) e

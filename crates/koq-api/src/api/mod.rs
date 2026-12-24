@@ -8,6 +8,7 @@ pub mod scores;
 pub mod settings;
 pub mod share;
 pub mod stage;
+pub mod update;
 pub mod usdb;
 pub mod usdb_queue;
 
@@ -42,6 +43,8 @@ pub enum Problem {
     UvrMissing,
     /// O instalador do UVR fechou sem instalar.
     UvrUnfinished,
+    /// O instalador da versão nova fechou sem instalar.
+    UpdateUnfinished,
     /// Já existe uma pasta de música com esse nome.
     FolderExists,
     /// O yt-dlp não baixou a música.

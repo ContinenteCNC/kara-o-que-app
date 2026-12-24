@@ -11,6 +11,7 @@ mod live;
 mod pace;
 #[cfg(windows)]
 mod pickle;
+pub mod release;
 mod run;
 pub mod setup;
 pub mod tools;
@@ -44,7 +45,7 @@ pub enum PrepError {
     Corrupted(String),
     /// Falta espaço no disco desta pasta.
     DiskFull(String),
-    /// O instalador do UVR fechou sem instalar.
+    /// O instalador (do UVR ou da versão nova) fechou sem instalar.
     Unfinished,
 }
 

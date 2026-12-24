@@ -3,6 +3,7 @@
 //!
 //! O instalador só abre quando a interface pede ([`Setup::open`]): ninguém quer uma janela no meio da música.
 
+use crate::release::Release;
 use crate::{PrepError, fetch};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
@@ -150,6 +151,18 @@ impl Setup {
             folders,
         };
         Self::with(job, koq_platform::run_installer, installed)
+    }
+
+    /// O instalador de uma versão nova do próprio Kara-o-que?. Nunca chega a [`State::Done`]: quando a janela dele aparece,
+    /// é este programa que fecha.
+    pub fn update(release: &Release, folder: PathBuf) -> Self {
+        let job = Job {
+            base: release.base.clone(),
+            files: vec![(release.file.clone(), release.sha256.clone())],
+            bytes: release.bytes,
+            folders: vec![folder],
+        };
+        Self::with(job, koq_platform::run_installer, || false)
     }
 
     fn with(

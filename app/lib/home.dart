@@ -19,6 +19,7 @@ import 'screens/settings.dart';
 import 'screens/share.dart';
 import 'screens/sing.dart';
 import 'screens/singers.dart';
+import 'screens/update.dart';
 import 'screens/uvr_setup.dart';
 import 'src/rust/api/library.dart';
 import 'src/rust/api/online.dart'
@@ -28,6 +29,7 @@ import 'src/rust/api/recordings.dart' show Playback;
 import 'src/rust/api/app.dart';
 import 'src/rust/api/settings.dart';
 import 'src/rust/api/stage.dart';
+import 'src/rust/api/update.dart';
 import 'src/rust/api/usdb_queue.dart';
 import 'texts.dart';
 import 'theme.dart';
@@ -158,6 +160,7 @@ class _HomeState extends State<Home> {
       _checkDevices();
       _checkPreparing();
       _checkUvr();
+      _checkUpdate();
       if (_scanning && ++_scanTick % 3 == 0) {
         usdbQueueScan(english: _english, take: true).ignore();
       }
@@ -208,6 +211,7 @@ class _HomeState extends State<Home> {
   void _rebuild() => setState(() {});
 
   Future<void> _start() async {
+    unawaited(_lookForUpdate());
     var remind = false;
     try {
       _devices = await devices();
@@ -221,6 +225,74 @@ class _HomeState extends State<Home> {
     }
     await _firstScan();
     if (remind && mounted) await _uvrReminder();
+    _started = true;
+  }
+
+  /// Os avisos de quando o programa abre já passaram.
+  bool _started = false;
+
+  /// A versão nova que o GitHub tem, e o andamento do download dela.
+  NewVersion? _new;
+  UvrSetupStatus? _update;
+  bool _leaving = false;
+
+  /// Sem internet não há aviso nenhum.
+  Future<void> _lookForUpdate() async {
+    try {
+      final found = await checkUpdate();
+      if (mounted) setState(() => _new = found);
+    } catch (_) {}
+  }
+
+  /// Avisa uma vez por versão, só com a tela livre; depois fica a linha na barra lateral.
+  void _checkUpdate() {
+    final found = _new;
+    if (!mounted || found == null) return;
+    setState(() => _update = updateStatus());
+    if (_update?.state == UvrSetupState.installing) {
+      // O instalador está à vista e precisa trocar os arquivos deste programa.
+      if (_leaving) return;
+      _leaving = true;
+      unawaited(closeProgram());
+      return;
+    }
+    _leaving = false;
+    final free =
+        _started &&
+        _open == null &&
+        _playing == null &&
+        !_hearing &&
+        (ModalRoute.of(context)?.isCurrent ?? true);
+    if (found.told || !free) return;
+    _new = NewVersion(version: found.version, sizeMb: found.sizeMb, told: true);
+    updateTold(version: found.version).ignore();
+    unawaited(_offerUpdate());
+  }
+
+  Future<void> _offerUpdate() async {
+    final open = _open;
+    final found = _new;
+    if (found == null || open != null && (open.singing || open.preparing)) {
+      return;
+    }
+    await showUpdate(
+      context,
+      found,
+      waitFor: _busyWith,
+      beforeOpening: () async {
+        await _leaveResult();
+        await _saved;
+      },
+    );
+  }
+
+  /// O que não pode ser cortado pelo instalador da versão nova; `null` = nada.
+  String? _busyWith() {
+    if (prepStatus()?.running ?? false) return tr.updateWaitSongs;
+    return switch (uvrSetupStatus()?.state) {
+      null || UvrSetupState.done || UvrSetupState.failed => null,
+      _ => tr.updateWaitUvr,
+    };
   }
 
   /// O instalador não conseguiu instalar o UVR: lembra uma vez a cada abertura, até ele aparecer.
@@ -805,6 +877,11 @@ class _HomeState extends State<Home> {
                 onGo: _go,
                 usdb: _usdb,
                 uvr: _uvr,
+                update: switch (_new) {
+                  final found? => (found.version, updateLine(_update)),
+                  null => null,
+                },
+                onUpdate: _offerUpdate,
               ),
               Expanded(child: _page()),
             ],
@@ -822,6 +899,8 @@ class _Sidebar extends StatelessWidget {
     required this.onGo,
     this.usdb,
     this.uvr,
+    this.update,
+    this.onUpdate,
   });
 
   final Section current;
@@ -829,6 +908,10 @@ class _Sidebar extends StatelessWidget {
   final void Function(Section) onGo;
   final UsdbQueue? usdb;
   final UvrSetupStatus? uvr;
+
+  /// A versão nova e o pé em que ela está.
+  final (String, String)? update;
+  final VoidCallback? onUpdate;
 
   /// Uma linha sobre a fila do USDB enquanto ela tem o que fazer; `null` = nada a mostrar.
   String? _usdbLine() {
@@ -903,6 +986,12 @@ class _Sidebar extends StatelessWidget {
         for (final (i, section) in Section.values.indexed)
           _item(section, 'Ctrl+${i + 1}'),
         const Spacer(),
+        if (update case (final version, final line))
+          InkWell(
+            canRequestFocus: false,
+            onTap: onUpdate,
+            child: _progress(tr.updateLine(version), line),
+          ),
         if (uvrSetupLine(uvr) case final line?)
           InkWell(
             canRequestFocus: false,

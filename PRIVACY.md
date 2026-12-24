@@ -11,7 +11,8 @@
 ## Português
 
 O Kara-o-que? funciona inteiro no seu computador, sem conta e sem internet. Só o **placar mundial** e o **USDB**, ambos
-opcionais, mandam dados para fora. Sem conta, nada sai do seu computador.
+opcionais, mandam dados seus para fora. Sem conta, nenhum dado seu é enviado. Ao abrir, o programa pergunta ao GitHub se
+há uma versão nova (abaixo), sem mandar nada sobre você.
 
 ### O que fica só no seu computador
 Gravações da sua voz, músicas, histórico, cantores e configurações. Nada disso é enviado, nem com conta, a não ser a voz
@@ -42,6 +43,12 @@ uma conta pelo programa, os dados do cadastro, direto para o site). Nada disso p
 "Lembrar neste PC", a senha fica no Gerenciador de Credenciais do Windows, nunca em arquivo ou log. A privacidade
 desses dados é a do próprio USDB. `"usdb": {"enabled": false}` no `config.json` desliga tudo.
 
+### Versão nova
+Ao abrir, o programa pede ao [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement),
+onde ele é publicado, qual é a última versão. O pedido é igual para todo mundo: não leva nome, conta, músicas nem a versão que
+você tem. Como em qualquer acesso à internet, o GitHub vê o endereço IP. O instalador só é baixado, também do GitHub, se
+você mandar. Sem internet, nada acontece.
+
 ### Onde e com quem
 - Os dados ficam no [Supabase](https://supabase.com/privacy), na região de São Paulo (Brasil).
 - Os emails de confirmação saem por um serviço de envio de emails (SMTP) contratado pelo projeto, que recebe só o
@@ -59,7 +66,8 @@ Responsável: quem mantém o projeto [ContinenteCNC/kara-o-que-app](https://gith
 ## English
 
 Kara-o-que? runs entirely on your computer, with no account and no internet. Only the **world ranking** and **USDB**,
-both optional, send data out. Without an account, nothing leaves your computer.
+both optional, send your data out. Without an account, none of your data is sent. When it opens, the program asks GitHub
+whether there is a new version (below), without sending anything about you.
 
 ### What stays on your computer
 Recordings of your voice, songs, history, singers and settings. None of it is sent, not even with an account, except the
@@ -90,6 +98,12 @@ username and password to sign in, the searches you make and the requests for the
 create an account from the program, the sign-up data, straight to the site). None of it goes through the Kara-o-que?
 project. With "Remember on this PC", the password stays in the Windows Credential Manager, never in a file or log.
 USDB's own privacy terms apply to this data. `"usdb": {"enabled": false}` in `config.json` turns it all off.
+
+### New version
+When it opens, the program asks [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement),
+where it is published, which version is the latest. The request is the same for everyone: it carries no name, account, songs
+or the version you have. As with any internet access, GitHub sees the IP address. The installer is only downloaded, also from
+GitHub, if you ask for it. Without internet, nothing happens.
 
 ### Where and with whom
 - The data is stored at [Supabase](https://supabase.com/privacy), in the São Paulo region (Brazil).

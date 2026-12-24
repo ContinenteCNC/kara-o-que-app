@@ -14,6 +14,7 @@ import 'package:kara_o_que/screens/scores.dart';
 import 'package:kara_o_que/screens/settings.dart';
 import 'package:kara_o_que/screens/sing.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
+import 'package:kara_o_que/screens/update.dart';
 import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/exercise.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
@@ -24,6 +25,7 @@ import 'package:kara_o_que/src/rust/api/scores.dart';
 import 'package:kara_o_que/src/rust/api/settings.dart';
 import 'package:kara_o_que/src/rust/api/share.dart';
 import 'package:kara_o_que/src/rust/api/stage.dart';
+import 'package:kara_o_que/src/rust/api/update.dart';
 import 'package:kara_o_que/src/rust/api/usdb.dart';
 import 'package:kara_o_que/src/rust/api/usdb_queue.dart';
 import 'package:kara_o_que/src/rust/frb_generated.dart';
@@ -133,6 +135,38 @@ class _Rust extends Fake implements RustLibApi {
   void crateApiPrepareCancelUvrSetup() {
     asked.add('parar UVR');
     uvrSetup = null;
+  }
+
+  /// A versão nova que o GitHub tem, e o download dela.
+  NewVersion? newVersion;
+  UvrSetupStatus? update;
+
+  @override
+  Future<NewVersion?> crateApiUpdateCheckUpdate() async => newVersion;
+
+  @override
+  Future<void> crateApiUpdateUpdateTold({required String version}) async =>
+      asked.add('avisou $version');
+
+  @override
+  Future<void> crateApiUpdateStartUpdate() async {
+    asked.add('baixar versão');
+    update = const UvrSetupStatus(state: UvrSetupState.downloading, done: .4);
+  }
+
+  @override
+  UvrSetupStatus? crateApiUpdateUpdateStatus() => update;
+
+  @override
+  void crateApiUpdateOpenUpdate() {
+    asked.add('abrir versão');
+    update = const UvrSetupStatus(state: UvrSetupState.opening, done: 1);
+  }
+
+  @override
+  void crateApiUpdateCancelUpdate() {
+    asked.add('parar versão');
+    update = null;
   }
 
   @override
@@ -1854,6 +1888,138 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     expect(find.text('Instalar o UVR'), findsNothing);
+  });
+
+  const newer = NewVersion(version: '0.99.0', sizeMb: 17.3, told: false);
+  const downloaded = UvrSetupStatus(state: UvrSetupState.ready, done: 1);
+
+  testWidgets('versão nova: avisa, baixa, abre o instalador e fecha', (
+    tester,
+  ) async {
+    var exits = 0;
+    final close = closeProgram;
+    closeProgram = () async => exits++;
+    addTearDown(() => closeProgram = close);
+    rust.newVersion = newer;
+    await start(tester);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Há uma versão nova: 0.99.0'), findsOneWidget);
+    expect(find.textContaining('18 MB'), findsOneWidget);
+    expect(rust.asked, contains('avisou 0.99.0'));
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('O que mudou'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.asked.last, 'site Site.lastRelease');
+
+    // Baixar é um Enter; com músicas sendo preparadas, o instalador espera.
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked.last, 'baixar versão');
+    expect(find.text('40%'), findsWidgets);
+    rust
+      ..prep = const PrepStatus(
+        rows: [],
+        step: PrepStep.separating,
+        running: true,
+      )
+      ..update = downloaded;
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(
+      find.textContaining('quando terminar o preparo das músicas'),
+      findsOneWidget,
+    );
+    expect(rust.asked, isNot(contains('abrir versão')));
+    rust.prep = null;
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.asked.last, 'abrir versão');
+
+    // Abrindo, a janela não sai da frente; o programa só fecha com o instalador à vista.
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Há uma versão nova: 0.99.0'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    expect(exits, 0);
+    rust.update = const UvrSetupStatus(
+      state: UvrSetupState.installing,
+      done: 1,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(exits, 1);
+  });
+
+  testWidgets('versão nova: escondida, espera o clique na barra lateral', (
+    tester,
+  ) async {
+    rust.newVersion = newer;
+    await start(tester);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Agora não'));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Há uma versão nova: 0.99.0'), findsNothing);
+    expect(rust.asked.where((a) => a == 'avisou 0.99.0'), hasLength(1));
+
+    await tester.tap(find.text('Versão 0.99.0'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Baixar e instalar'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text('Esconder'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    rust.update = downloaded;
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Baixada. Clique para instalar.'), findsOneWidget);
+    expect(rust.asked, isNot(contains('abrir versão')));
+    await tester.tap(find.text('Versão 0.99.0'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.asked.last, 'abrir versão');
+
+    // O instalador nem abriu: diz o que houve e deixa tentar de novo.
+    rust.update = const UvrSetupStatus(
+      state: UvrSetupState.failed,
+      done: 0,
+      error: AppError(problem: Problem.updateUnfinished),
+    );
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(
+      find.textContaining('A versão nova não foi instalada'),
+      findsOneWidget,
+    );
+    expect(find.text('Baixar e instalar'), findsOneWidget);
+  });
+
+  testWidgets('versão nova: nada aparece cantando nem para quem já viu', (
+    tester,
+  ) async {
+    await start(tester);
+    expect(find.textContaining('Versão 0.'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    rust.newVersion = newer;
+    await start(tester);
+    for (var i = 0; i < 3; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.byType(SingScreen), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Há uma versão nova: 0.99.0'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    rust.newVersion = const NewVersion(
+      version: '0.99.0',
+      sizeMb: 17.3,
+      told: true,
+    );
+    await start(tester);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Há uma versão nova: 0.99.0'), findsNothing);
+    expect(find.text('Disponível. Clique para instalar.'), findsOneWidget);
   });
 
   testWidgets('cantando, o instalador do UVR espera', (tester) async {

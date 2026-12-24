@@ -70,6 +70,9 @@ enum Problem {
   /// O instalador do UVR fechou sem instalar.
   uvrUnfinished,
 
+  /// O instalador da versão nova fechou sem instalar.
+  updateUnfinished,
+
   /// Já existe uma pasta de música com esse nome.
   folderExists,
 

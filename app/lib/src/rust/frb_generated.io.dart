@@ -14,6 +14,7 @@ import 'api/scores.dart';
 import 'api/settings.dart';
 import 'api/share.dart';
 import 'api/stage.dart';
+import 'api/update.dart';
 import 'api/usdb.dart';
 import 'api/usdb_queue.dart';
 
@@ -149,6 +150,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LostSong dco_decode_box_autoadd_lost_song(dynamic raw);
+
+  @protected
+  NewVersion dco_decode_box_autoadd_new_version(dynamic raw);
 
   @protected
   OriginalVoice dco_decode_box_autoadd_original_voice(dynamic raw);
@@ -295,6 +299,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   LostSong dco_decode_lost_song(dynamic raw);
 
   @protected
+  NewVersion dco_decode_new_version(dynamic raw);
+
+  @protected
   NoteKind dco_decode_note_kind(dynamic raw);
 
   @protected
@@ -323,6 +330,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LostSong? dco_decode_opt_box_autoadd_lost_song(dynamic raw);
+
+  @protected
+  NewVersion? dco_decode_opt_box_autoadd_new_version(dynamic raw);
 
   @protected
   OriginalVoice? dco_decode_opt_box_autoadd_original_voice(dynamic raw);
@@ -628,6 +638,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   LostSong sse_decode_box_autoadd_lost_song(SseDeserializer deserializer);
 
   @protected
+  NewVersion sse_decode_box_autoadd_new_version(SseDeserializer deserializer);
+
+  @protected
   OriginalVoice sse_decode_box_autoadd_original_voice(
     SseDeserializer deserializer,
   );
@@ -786,6 +799,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   LostSong sse_decode_lost_song(SseDeserializer deserializer);
 
   @protected
+  NewVersion sse_decode_new_version(SseDeserializer deserializer);
+
+  @protected
   NoteKind sse_decode_note_kind(SseDeserializer deserializer);
 
   @protected
@@ -816,6 +832,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LostSong? sse_decode_opt_box_autoadd_lost_song(SseDeserializer deserializer);
+
+  @protected
+  NewVersion? sse_decode_opt_box_autoadd_new_version(
+    SseDeserializer deserializer,
+  );
 
   @protected
   OriginalVoice? sse_decode_opt_box_autoadd_original_voice(
@@ -1155,6 +1176,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_new_version(
+    NewVersion self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_original_voice(
     OriginalVoice self,
     SseSerializer serializer,
@@ -1359,6 +1386,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_lost_song(LostSong self, SseSerializer serializer);
 
   @protected
+  void sse_encode_new_version(NewVersion self, SseSerializer serializer);
+
+  @protected
   void sse_encode_note_kind(NoteKind self, SseSerializer serializer);
 
   @protected
@@ -1397,6 +1427,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_lost_song(
     LostSong? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_new_version(
+    NewVersion? self,
     SseSerializer serializer,
   );
 

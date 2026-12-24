@@ -5045,6 +5045,96 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Ele só é preciso para adicionar músicas e mudar o tom. O programa escolhe a versão certa para a sua placa de vídeo, baixa e abre o instalador.'**
   String get uvrReminderWhat;
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Há uma versão nova: {version}'**
+  String updateTitle(String version);
+
+  /// No description provided for @updateWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você tem a {current}. A nova tem {size} MB e entra no lugar dela: as suas músicas, notas, gravações e configurações ficam como estão. O Kara-o-que? fecha quando o instalador abrir.'**
+  String updateWhat(String current, String size);
+
+  /// No description provided for @updateNews.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que mudou'**
+  String get updateNews;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get updateLater;
+
+  /// No description provided for @updateDownloadingHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'No fim, o instalador abre e o Kara-o-que? fecha. Se você esconder esta janela, ele espera você clicar em “Versão {version}” na barra lateral.'**
+  String updateDownloadingHint(String version);
+
+  /// No description provided for @updateWait.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixada. O instalador abre quando terminar {what}.'**
+  String updateWait(String what);
+
+  /// No description provided for @updateWaitSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'o preparo das músicas'**
+  String get updateWaitSongs;
+
+  /// No description provided for @updateWaitUvr.
+  ///
+  /// In pt, this message translates to:
+  /// **'a instalação do UVR'**
+  String get updateWaitUvr;
+
+  /// No description provided for @updateOpening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo o instalador. O Kara-o-que? fecha quando ele aparecer.'**
+  String get updateOpening;
+
+  /// No description provided for @updateLine.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão {version}'**
+  String updateLine(String version);
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Disponível. Clique para instalar.'**
+  String get updateAvailable;
+
+  /// No description provided for @updateReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixada. Clique para instalar.'**
+  String get updateReady;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi instalada. Clique para tentar de novo.'**
+  String get updateFailed;
+
+  /// No description provided for @errUpdateUnfinished.
+  ///
+  /// In pt, this message translates to:
+  /// **'A versão nova não foi instalada'**
+  String get errUpdateUnfinished;
+
+  /// No description provided for @errUpdateUnfinishedDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'O instalador fechou antes do fim. O download ficou guardado: tente de novo.'**
+  String get errUpdateUnfinishedDo;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

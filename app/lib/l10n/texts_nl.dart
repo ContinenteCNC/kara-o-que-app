@@ -2853,4 +2853,61 @@ class TextsNl extends Texts {
   @override
   String get uvrReminderWhat =>
       'Het is alleen nodig om nummers toe te voegen en de toonsoort te veranderen. Het programma kiest de juiste versie voor je videokaart, downloadt die en opent het installatieprogramma.';
+
+  @override
+  String updateTitle(String version) {
+    return 'Há uma versão nova: $version';
+  }
+
+  @override
+  String updateWhat(String current, String size) {
+    return 'Você tem a $current. A nova tem $size MB e entra no lugar dela: as suas músicas, notas, gravações e configurações ficam como estão. O Kara-o-que? fecha quando o instalador abrir.';
+  }
+
+  @override
+  String get updateNews => 'O que mudou';
+
+  @override
+  String get updateLater => 'Agora não';
+
+  @override
+  String updateDownloadingHint(String version) {
+    return 'No fim, o instalador abre e o Kara-o-que? fecha. Se você esconder esta janela, ele espera você clicar em “Versão $version” na barra lateral.';
+  }
+
+  @override
+  String updateWait(String what) {
+    return 'Baixada. O instalador abre quando terminar $what.';
+  }
+
+  @override
+  String get updateWaitSongs => 'o preparo das músicas';
+
+  @override
+  String get updateWaitUvr => 'a instalação do UVR';
+
+  @override
+  String get updateOpening =>
+      'Abrindo o instalador. O Kara-o-que? fecha quando ele aparecer.';
+
+  @override
+  String updateLine(String version) {
+    return 'Versão $version';
+  }
+
+  @override
+  String get updateAvailable => 'Disponível. Clique para instalar.';
+
+  @override
+  String get updateReady => 'Baixada. Clique para instalar.';
+
+  @override
+  String get updateFailed => 'Não foi instalada. Clique para tentar de novo.';
+
+  @override
+  String get errUpdateUnfinished => 'A versão nova não foi instalada';
+
+  @override
+  String get errUpdateUnfinishedDo =>
+      'O instalador fechou antes do fim. O download ficou guardado: tente de novo.';
 }

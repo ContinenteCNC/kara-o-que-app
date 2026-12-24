@@ -341,10 +341,15 @@ pub enum Site {
     UsdbRegister,
     /// Página de apoio ao projeto no Ko-fi.
     KoFi,
+    /// O que mudou na última versão publicada.
+    LastRelease,
 }
 
 /// Apoiar o projeto (Configurações > Aparência e idioma).
 pub const KO_FI: &str = "https://ko-fi.com/continentecnc";
+
+/// O GitHub leva daqui à página da última versão.
+const LAST_RELEASE: &str = "https://github.com/ContinenteCNC/kara-o-que-app/releases/latest";
 
 pub fn open_site(which: Site) {
     koq_platform::open(match which {
@@ -352,6 +357,7 @@ pub fn open_site(which: Site) {
         Site::Uvr => koq_prep::uvr::PAGE,
         Site::UsdbRegister => koq_usdb::site::LICENSE_URL,
         Site::KoFi => KO_FI,
+        Site::LastRelease => LAST_RELEASE,
     });
 }
 
@@ -464,6 +470,7 @@ pub enum UvrSetupState {
     Failed,
 }
 
+/// Do instalador do UVR ou do da versão nova do programa (`api/update.rs`).
 pub struct UvrSetupStatus {
     pub state: UvrSetupState,
     /// Do download, de 0 a 1.
@@ -475,7 +482,15 @@ pub struct UvrSetupStatus {
 /// `None` = nada foi pedido desde que o programa abriu, ou o pedido foi cancelado.
 #[flutter_rust_bridge::frb(sync)]
 pub fn uvr_setup_status() -> Option<UvrSetupStatus> {
-    let now = lock(&UVR_SETUP).as_ref()?.now();
+    setup_status(&UVR_SETUP, Problem::UvrUnfinished)
+}
+
+/// O andamento de um instalador; `unfinished` = a janela dele fechou antes do fim.
+pub(crate) fn setup_status(
+    which: &Mutex<Option<Setup>>,
+    unfinished: Problem,
+) -> Option<UvrSetupStatus> {
+    let now = lock(which).as_ref()?.now();
     let (state, done, seconds_left, error) = match now {
         setup::State::Downloading { done, left } => (UvrSetupState::Downloading, done, left, None),
         setup::State::Ready => (UvrSetupState::Ready, 1.0, None, None),
@@ -483,6 +498,9 @@ pub fn uvr_setup_status() -> Option<UvrSetupStatus> {
         setup::State::Installing => (UvrSetupState::Installing, 1.0, None, None),
         setup::State::Done => (UvrSetupState::Done, 1.0, None, None),
         setup::State::Failed(PrepError::Cancelled) => return None,
+        setup::State::Failed(PrepError::Unfinished) => {
+            (UvrSetupState::Failed, 0.0, None, Some(unfinished.into()))
+        }
         setup::State::Failed(e) => (UvrSetupState::Failed, 0.0, None, Some(problem(e))),
     };
     Some(UvrSetupStatus {

@@ -877,5 +877,20 @@
   "uvrLine": "UVR installation",
   "errUvrUnfinished": "UVR was not installed",
   "errUvrUnfinishedDo": "Its installer closed before the end. The download was kept: try again.",
-  "uvrReminderWhat": "It is only needed to add songs and change the key. The program picks the right version for your graphics card, downloads it and opens the installer."
+  "uvrReminderWhat": "It is only needed to add songs and change the key. The program picks the right version for your graphics card, downloads it and opens the installer.",
+  "updateTitle": "There is a new version: {version}",
+  "updateWhat": "You have {current}. The new one is {size} MB and replaces it: your songs, scores, recordings and settings stay as they are. Kara-o-que? closes when the installer opens.",
+  "updateNews": "What changed",
+  "updateLater": "Not now",
+  "updateDownloadingHint": "At the end, the installer opens and Kara-o-que? closes. If you hide this window, it waits until you click “Version {version}” in the sidebar.",
+  "updateWait": "Downloaded. The installer opens when {what} finishes.",
+  "updateWaitSongs": "song preparation",
+  "updateWaitUvr": "the UVR installation",
+  "updateOpening": "Opening the installer. Kara-o-que? closes when it appears.",
+  "updateLine": "Version {version}",
+  "updateAvailable": "Available. Click to install.",
+  "updateReady": "Downloaded. Click to install.",
+  "updateFailed": "Not installed. Click to try again.",
+  "errUpdateUnfinished": "The new version was not installed",
+  "errUpdateUnfinishedDo": "The installer closed before the end. The download was kept: try again."
 }

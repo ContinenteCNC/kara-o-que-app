@@ -362,3 +362,12 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - DECIDIDO pelo dono: a música sai inteira, com as partes puladas e o resto de quem parou no meio.
 - A nota que sobe é a recontada, na proporção da salva (`running_points`).
 - Medir sem as telas: `app/tool/export_video.dart`.
+
+## Versão nova (0.24.0, pedido do dono 2026-12-24)
+- `koq_prep::release` lê o último Release do GitHub (uma vez por abertura, sem nada da pessoa nem a versão instalada); sem
+  `Kara-o-que-Setup.exe` com `digest` (SHA-256) no Release, não oferece nada. Todo Release tem de levar esse nome de arquivo.
+- `Setup::update` baixa em `<dados>/atualizacao` (apagada em `startup()`). `showUpdate` (`screens/update.dart`) só abre o
+  instalador com a janela à vista e `_busyWith` vazio; a `Home` fecha o programa quando a janela dele aparece (`Installing`).
+  Trabalho novo que não possa ser cortado: pôr em `_busyWith`.
+- A janela aparece sozinha uma vez por versão (`updates.told` no config.json); depois, só a linha na barra lateral.
+- Testar: abrir o programa com `KOQ_AS_VERSION=0.1.0`, que finge uma versão antiga.
