@@ -22,7 +22,7 @@ Nei karaoke di sempre ogni nota diventa un sì o un no: hai preso il riquadro o 
 - 〰️ **Curva continua della voce**, con lancetta dell'intonazione e "centri in verde" per vedere subito cosa ha fatto punti.
 - 🏆 **Punteggio da 0 a 10.000**, note d'oro, classifica per canzone e cronologia di ogni cantante.
 - 🌍 **Classifica mondiale facoltativa**: crea un account e invia i punteggi che vuoi alla classifica su internet. Lì compare solo il tuo nome utente. Senza account tutto funziona offline. Ogni punteggio va con la tua voce registrata, con la tua autorizzazione, e chi ha un account può ascoltare le sessioni degli altri. [Privacy](PRIVACY.md#english).
-- 🎙️ **Registra la tua voce** e riascoltala con la base, con riverbero, equalizzatore e compressore. Esporta in MP3 o WAV.
+- 🎙️ **Registra la tua voce** e riascoltala con la base, con riverbero, equalizzatore e compressore. Esporta in MP3 o WAV. Oppure esporta un **video** MP4 con la curva, il testo e il punteggio che sale.
 - 🎚️ **Cambia tonalità** (da -6 a +6 semitoni) e **tempo** (dal 50% al 150%) della canzone, insieme o separatamente, per esercitarti o adattarla alla tua voce.
 - 🔊 **Stesso volume per tutte le canzoni** e **la tua voce nelle casse**, dal vivo.
 - 🎹 **Scale di esercizio**: il programma crea scale (maggiore, minori, pentatoniche, cromatica e modi) in qualsiasi tonalità e ottava, suonate con un pianoforte a coda registrato, e le aggiunge alla Libreria come canzoni. I punteggi contano nella classifica locale e in quella mondiale.
@@ -161,7 +161,7 @@ Nella sezione **Registrazioni** (o con `Invio` su una riga della Cronologia):
 - Suona la tua voce con la base, nella tonalità in cui hai cantato, con la curva della tua voce.
 - `G`, `M` e `V` cambiano il volume della tua voce, della musica e della voce originale. `←` `→` saltano di riga. `C` mostra la curva originale.
 - `T` attiva e disattiva gli **effetti** (riverbero, equalizzatore, compressione e il volume extra della voce). `F` regola gli effetti. Il file registrato tiene sempre la tua voce originale; gli effetti valgono solo all'ascolto e all'esportazione.
-- `E` **esporta**: voce e musica o solo voce, in MP3 o WAV, così come suona (con i volumi e gli effetti del momento).
+- `E` **esporta**: voce e musica o solo voce, in MP3 o WAV, così come suona (con i volumi e gli effetti del momento). Oppure un **video** MP4 (1080p o 720p, a 60 o 30 fotogrammi al secondo) con la curva, il testo e il punteggio che sale: richiede qualche minuto e UVR installato.
 - `Canc` cancella la registrazione, dopo conferma. Il punteggio resta nella cronologia.
 - **Manca la canzone**: la canzone non è più sul computer. All'apertura, il programma crea di nuovo la scala o propone di scaricare la stessa versione di USDB; se non conosce la versione, suona solo la voce.
 
@@ -221,7 +221,7 @@ In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambia
 - **La curva non compare o si interrompe spesso**: controlla il microfono in **Impostazioni > Audio** (c'è un indicatore di livello) e abbassa la **Sensibilità del microfono**. Il pannello `D` mostra in verde quando il rilevatore sente la voce e in rosso cosa l'ha bloccata.
 - **La curva è in anticipo o in ritardo rispetto alle note**: ripeti **Calibra audio**.
 - **La curva salta di un'ottava**: lascia attivo **Accetta qualsiasi ottava**.
-- **La canzone non cambia tonalità o non separa la voce**: manca UVR. Installalo con l'installatore del programma o dalla [pagina di UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **La canzone non cambia tonalità, non separa la voce o non esporta il video**: manca UVR. Fai clic su **Installa UVR** nel messaggio stesso o in **Impostazioni > Canzoni e separazione**: il programma sceglie la versione giusta per la tua scheda video, la scarica e apre l'installazione. Puoi scaricarlo anche dalla [pagina di UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
 - **Il microfono o le cuffie sono stati scollegati**: il programma va in pausa e avvisa. Ricollegali e premi `Spazio`: la canzone riprende dall'inizio della riga.
 
 ## Compilare su Windows

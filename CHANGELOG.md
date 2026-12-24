@@ -4,6 +4,7 @@
 
 - Fundo liso em todas as telas e no vídeo exportado. As duas luzes fracas dos cantos tinham poucos degraus de cor (8 bits) e
   apareciam como anéis (o dono viu no vídeo e no programa).
+- Exportar vídeo e instalar o UVR nos 10 idiomas; READMEs e imagens atualizados.
 
 ## 0.23.1 (2026-12-23)
 

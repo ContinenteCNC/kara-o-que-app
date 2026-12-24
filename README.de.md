@@ -22,7 +22,7 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 - 〰️ **Durchgehende Tonhöhenkurve**, mit Stimmnadel und "Treffer in Grün", um sofort zu sehen, was gezählt hat.
 - 🏆 **Punkte von 0 bis 10.000**, goldene Noten, Bestenliste pro Song und Verlauf jeder Person.
 - 🌍 **Optionale Weltrangliste**: Konto anlegen und die Ergebnisse, die du willst, an die Internet-Bestenliste senden. Dort steht nur dein Benutzername. Ohne Konto läuft alles offline. Jedes Ergebnis geht mit deiner aufgenommenen Stimme, mit deiner Erlaubnis, und wer ein Konto hat, kann die Sitzungen anderer anhören. [Datenschutz](PRIVACY.md#english).
-- 🎙️ **Nimm deine Stimme auf** und hör sie später mit dem Instrumental, mit Hall, Equalizer und Kompressor. Export als MP3 oder WAV.
+- 🎙️ **Nimm deine Stimme auf** und hör sie später mit dem Instrumental, mit Hall, Equalizer und Kompressor. Export als MP3 oder WAV. Oder exportiere ein MP4-**Video** mit der Kurve, dem Text und den steigenden Punkten.
 - 🎚️ **Tonart** (-6 bis +6 Halbtöne) und **Tempo** (50 % bis 150 %) des Liedes ändern, zusammen oder einzeln, zum Üben oder passend zu deiner Stimme.
 - 🔊 **Gleiche Lautstärke für alle Songs** und **deine Stimme live über die Lautsprecher**.
 - 🎹 **Übungstonleitern**: Das Programm erzeugt Tonleitern (Dur, Moll, Pentatonik, chromatisch und Kirchentonarten) in jeder Tonart und Oktave, gespielt auf einem aufgenommenen Flügel, und legt sie als Lieder in die Bibliothek. Die Punkte zählen in der lokalen und der Weltrangliste.
@@ -161,7 +161,7 @@ Im Bereich **Aufnahmen** (oder mit `Enter` auf einer Zeile im Verlauf):
 - Spielt deine Stimme mit dem Instrumental, in der Tonart, in der du gesungen hast, mit deiner Stimmkurve.
 - `G`, `M` und `V` ändern die Lautstärke deiner Stimme, der Musik und der Originalstimme. `←` `→` springen zeilenweise. `C` zeigt die Originalkurve.
 - `T` schaltet die **Effekte** an und aus (Hall, Equalizer, Kompression und die zusätzliche Stimmlautstärke). `F` stellt die Effekte ein. Die Aufnahmedatei behält immer deine Originalstimme; Effekte wirken nur beim Anhören und Exportieren.
-- `E` **exportiert**: Stimme und Musik oder nur Stimme, als MP3 oder WAV, so wie es gerade klingt (mit den aktuellen Lautstärken und Effekten).
+- `E` **exportiert**: Stimme und Musik oder nur Stimme, als MP3 oder WAV, so wie es gerade klingt (mit den aktuellen Lautstärken und Effekten). Oder ein MP4-**Video** (1080p oder 720p, mit 60 oder 30 Bildern pro Sekunde) mit der Kurve, dem Text und den steigenden Punkten: Das dauert ein paar Minuten und braucht UVR.
 - `Entf` löscht die Aufnahme nach Bestätigung. Die Punkte bleiben im Verlauf.
 - **Lied fehlt**: Das Lied ist nicht mehr auf dem Computer. Beim Öffnen erstellt das Programm die Tonleiter neu oder bietet an, dieselbe USDB-Version herunterzuladen; kennt es die Version nicht, spielt es nur die Stimme.
 
@@ -221,7 +221,7 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 - **Die Kurve erscheint nicht oder bricht oft ab**: prüfe das Mikrofon unter **Einstellungen > Audio** (es gibt eine Pegelanzeige) und senke die **Mikrofonempfindlichkeit**. Das Panel `D` zeigt grün, wenn die Erkennung die Stimme hört, und rot, was sie blockiert hat.
 - **Die Kurve ist den Noten voraus oder hinterher**: **Audio kalibrieren** wiederholen.
 - **Die Kurve springt eine Oktave**: **Jede Oktave akzeptieren** eingeschaltet lassen.
-- **Das Lied ändert die Tonart nicht oder trennt die Stimme nicht**: UVR fehlt. Installiere es mit dem Installationsprogramm oder von der [UVR-Seite](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **Das Lied ändert die Tonart nicht, trennt die Stimme nicht oder exportiert kein Video**: UVR fehlt. Klicke auf **UVR installieren** in der Meldung selbst oder unter **Einstellungen > Lieder und Trennung**: Das Programm wählt die richtige Version für deine Grafikkarte, lädt sie herunter und öffnet den Installer. Du bekommst UVR auch auf der [UVR-Seite](https://github.com/Anjok07/ultimatevocalremovergui/releases).
 - **Mikrofon oder Kopfhörer wurden abgezogen**: das Programm pausiert und meldet es. Wieder anschließen und `Leertaste` drücken: das Lied geht am Anfang der Zeile weiter.
 
 ## Unter Windows bauen

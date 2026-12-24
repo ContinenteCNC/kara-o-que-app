@@ -611,7 +611,10 @@ mod tests {
         let items = inbox::pending(&inbox);
         let (batch, thread) = Batch::with(fake, inbox.clone(), items, 1);
         // A primeira separa (presa) e a segunda já baixou, esperando a vez.
-        while batch.now().entries[1].state != State::Downloaded {
+        // São duas threads: qualquer uma das duas coisas pode acontecer antes.
+        let separating =
+            |b: &Batch| b.now().entries[0].report.map(|r| r.step) == Some(Step::Separating);
+        while batch.now().entries[1].state != State::Downloaded || !separating(&batch) {
             std::thread::yield_now();
         }
         let now = batch.now();

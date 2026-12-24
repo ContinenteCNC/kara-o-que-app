@@ -22,7 +22,7 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 - 〰️ **Curva continua de la voz**, con aguja de afinación y "aciertos en verde" para ver al momento qué sumó puntos.
 - 🏆 **Nota de 0 a 10.000**, notas doradas, marcador por canción e historial de cada cantante.
 - 🌍 **Clasificación mundial opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. Cada nota va con tu voz grabada, con tu autorización, y quien tiene cuenta puede escuchar las sesiones de los demás. [Privacidad](PRIVACY.md#english).
-- 🎙️ **Graba tu voz** y escúchala después con el instrumental, con reverberación, ecualizador y compresor. Exporta a MP3 o WAV.
+- 🎙️ **Graba tu voz** y escúchala después con el instrumental, con reverberación, ecualizador y compresor. Exporta a MP3 o WAV. O exporta un **vídeo** MP4 con la curva, la letra y la puntuación subiendo.
 - 🎚️ **Cambia el tono** (de -6 a +6 semitonos) y el **tempo** (del 50% al 150%) de la canción, juntos o por separado, para practicar o encajar con tu voz.
 - 🔊 **Mismo volumen en todas las canciones** y **retorno de tu voz por los altavoces**, en vivo.
 - 🎹 **Escalas de práctica**: el programa genera escalas (mayor, menores, pentatónicas, cromática y modos) en cualquier tónica y octava, tocadas con un piano de cola grabado, y las añade a la Biblioteca como canciones. Las notas cuentan en la clasificación local y en la mundial.
@@ -161,7 +161,7 @@ En la sección **Grabaciones** (o con `Enter` en una línea del Historial):
 - Reproduce tu voz junto con el instrumental, en el mismo tono en que cantaste, con la curva de tu voz.
 - `G`, `M` y `V` cambian el volumen de tu voz, de la música y de la voz original. `←` `→` saltan de línea. `C` muestra la curva original.
 - `T` activa y desactiva los **efectos** (reverberación, ecualizador, compresión y el volumen extra de la voz). `F` ajusta los efectos. El archivo grabado guarda siempre tu voz original; los efectos solo se aplican al escuchar y al exportar.
-- `E` **exporta**: voz y música o solo la voz, en MP3 o WAV, tal como suena (con los volúmenes y efectos de ese momento).
+- `E` **exporta**: voz y música o solo la voz, en MP3 o WAV, tal como suena (con los volúmenes y efectos de ese momento). O un **vídeo** MP4 (1080p o 720p, a 60 o 30 fotogramas por segundo) con la curva, la letra y la puntuación subiendo: tarda unos minutos y necesita UVR instalado.
 - `Supr` borra la grabación, con confirmación. La nota sigue en el historial.
 - **Sin la canción**: la canción ya no está en el ordenador. Al abrir la grabación, el programa crea la escala de nuevo u ofrece descargar la misma versión de USDB; si no sabe la versión, reproduce solo la voz.
 
@@ -221,7 +221,7 @@ En **Ajustes > Canciones y separación > Modelo de separación** puedes cambiar 
 - **La curva no aparece o falla mucho**: revisa el micrófono en **Ajustes > Audio** (hay un medidor de nivel) y baja la **Sensibilidad del micrófono**. El panel `D` muestra en verde cuando el detector oye la voz y en rojo lo que la bloqueó.
 - **La curva va adelantada o atrasada respecto a las notas**: repite **Calibrar audio**.
 - **La curva salta una octava**: deja activado **Aceptar cualquier octava**.
-- **La canción no cambia de tono o no separa la voz**: falta UVR. Instálalo con el instalador del programa o desde la [página de UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **La canción no cambia de tono, no separa la voz o no exporta vídeo**: falta UVR. Haz clic en **Instalar UVR** en el propio mensaje o en **Ajustes > Canciones y separación**: el programa elige la versión correcta para tu tarjeta gráfica, la descarga y abre el instalador. También puedes descargarlo desde la [página de UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
 - **Se desconectó el micrófono o los auriculares**: el programa pausa y avisa. Conéctalos de nuevo y pulsa `Espacio`: la canción vuelve desde el principio de la línea.
 
 ## Compilar en Windows

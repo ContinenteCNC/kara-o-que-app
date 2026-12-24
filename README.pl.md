@@ -22,7 +22,7 @@ W zwykłych grach karaoke każda nuta to tak albo nie: trafiłeś w ramkę albo 
 - 〰️ **Ciągła krzywa wysokości**, ze wskazówką stroju i „trafieniami na zielono”, żeby od razu widzieć, co się liczyło.
 - 🏆 **Wynik od 0 do 10 000**, złote nuty, tabela każdej piosenki i historia każdego użytkownika.
 - 🌍 **Opcjonalny ranking światowy**: załóż konto i wysyłaj wybrane wyniki do tabeli w internecie. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto. Widać tam tylko twoją nazwę użytkownika. Bez konta wszystko działa offline. Każdy wynik idzie z nagraniem twojego głosu, za twoją zgodą, a każdy, kto ma konto, może słuchać sesji innych. [Prywatność](PRIVACY.md#english).
-- 🎙️ **Nagrywaj swój głos** i odsłuchuj go z podkładem, z pogłosem, korektorem i kompresorem. Eksport do MP3 lub WAV.
+- 🎙️ **Nagrywaj swój głos** i odsłuchuj go z podkładem, z pogłosem, korektorem i kompresorem. Eksport do MP3 lub WAV. Możesz też wyeksportować **wideo** MP4 z krzywą, tekstem i rosnącym wynikiem.
 - 🎚️ **Zmień tonację** (od -6 do +6 półtonów) i **tempo** (od 50% do 150%) piosenki, razem lub osobno, żeby ćwiczyć albo dopasować ją do głosu.
 - 🔊 **Ta sama głośność dla każdej piosenki** i **odsłuch głosu na żywo** w głośnikach.
 - 🎹 **Gamy do ćwiczeń**: program tworzy gamy (durową, molowe, pentatoniki, chromatyczną i skale modalne) od dowolnego dźwięku i w dowolnej oktawie, grane na nagranym fortepianie koncertowym, i dodaje je do Biblioteki jak piosenki. Wyniki liczą się w rankingu lokalnym i światowym.
@@ -161,7 +161,7 @@ W sekcji **Nagrania** (lub `Enter` na wierszu Historii):
 - Odtwarza twój głos z podkładem, w tonacji, w której śpiewałeś, z krzywą twojego głosu.
 - `G`, `M` i `V` zmieniają głośność twojego głosu, muzyki i oryginalnego głosu. `←` `→` przeskakują o linię. `C` pokazuje oryginalną krzywą.
 - `T` włącza i wyłącza **efekty** (pogłos, korektor, kompresję i dodatkową głośność głosu). `F` ustawia efekty. Nagrany plik zawsze zachowuje twój oryginalny głos; efekty działają tylko przy odsłuchu i eksporcie.
-- `E` **eksportuje**: głos i muzykę albo sam głos, jako MP3 lub WAV, tak jak teraz brzmi (z bieżącymi głośnościami i efektami).
+- `E` **eksportuje**: głos i muzykę albo sam głos, jako MP3 lub WAV, tak jak teraz brzmi (z bieżącymi głośnościami i efektami). Albo **wideo** MP4 (1080p lub 720p, 60 lub 30 klatek na sekundę) z krzywą, tekstem i rosnącym wynikiem: trwa to kilka minut i wymaga zainstalowanego UVR.
 - `Delete` usuwa nagranie po potwierdzeniu. Wynik zostaje w historii.
 - **Brak piosenki**: piosenki nie ma już na komputerze. Przy otwieraniu program tworzy gamę od nowa albo proponuje pobranie tej samej wersji z USDB; jeśli nie zna wersji, odtwarza sam głos.
 
@@ -221,7 +221,7 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 - **Krzywa się nie pojawia lub często się urywa**: sprawdź mikrofon w **Ustawienia > Dźwięk** (jest wskaźnik poziomu) i zmniejsz **Czułość mikrofonu**. Panel `D` pokazuje na zielono, kiedy detektor słyszy głos, a na czerwono, co go zablokowało.
 - **Krzywa wyprzedza nuty lub się spóźnia**: powtórz **Kalibruj dźwięk**.
 - **Krzywa przeskakuje o oktawę**: zostaw włączone **Akceptuj każdą oktawę**.
-- **Piosenka nie zmienia tonacji lub nie oddziela głosu**: brakuje UVR. Zainstaluj go instalatorem programu lub ze [strony UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **Piosenka nie zmienia tonacji, nie oddziela głosu lub nie eksportuje wideo**: brakuje UVR. Kliknij **Zainstaluj UVR** w samym komunikacie lub w **Ustawienia > Piosenki i separacja**: program wybierze właściwą wersję dla twojej karty graficznej, pobierze ją i otworzy instalator. Możesz też pobrać go ze [strony UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
 - **Odłączono mikrofon lub słuchawki**: program wstrzymuje się i to zgłasza. Podłącz je ponownie i naciśnij `Spacja`: piosenka wraca od początku linii.
 
 ## Kompilacja w Windows

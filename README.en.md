@@ -22,7 +22,7 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 - 〰️ **Continuous pitch curve**, with a tuning needle and "hits in green" to see right away what scored.
 - 🏆 **Score from 0 to 10,000**, golden notes, per-song scoreboard and each user's history.
 - 🌍 **Optional world ranking**: create an account and send the scores you choose to the internet scoreboard. Several people can each be signed in to their own account on the same PC, and the program shows everyone's scoreboard. Only your username shows there. Without an account, everything works offline. Each score goes with your recorded voice, with your permission, and anyone with an account can listen to other people's sessions. [Privacy](PRIVACY.md#english).
-- 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV.
+- 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV. Or export an MP4 **video** with the curve, the lyrics and the score going up.
 - 🎚️ **Change the key** (-6 to +6 semitones) and the **tempo** (50% to 150%) of the song, together or separately, to practice or fit your voice.
 - 🔊 **Same loudness for every song** and **live monitoring of your voice** through the speakers.
 - 🎹 **Practice scales**: the program generates scales (major, minors, pentatonics, chromatic and modes) in any key and octave, played on a recorded grand piano, and adds them to the Library as songs. Scores count on the local and world rankings.
@@ -161,7 +161,7 @@ In the **Recordings** section (or with `Enter` on a History line):
 - Plays your voice with the instrumental, in the key you sang, with your voice curve.
 - `G`, `M` and `V` change the volume of your voice, the music and the original voice. `←` `→` jump between lines. `C` shows the original curve.
 - `T` turns the **effects** on and off (reverb, EQ, compression and the extra voice volume). `F` adjusts the effects. The recorded file always keeps your original voice; effects only apply when listening and exporting.
-- `E` **exports**: voice and music or voice only, as MP3 or WAV, as it is playing (with the current volumes and effects).
+- `E` **exports**: voice and music or voice only, as MP3 or WAV, as it is playing (with the current volumes and effects). Or an MP4 **video** (1080p or 720p, at 60 or 30 frames per second) with the curve, the lyrics and the score going up: it takes a few minutes and needs UVR installed.
 - `Delete` deletes the recording, after confirming. The score stays in the history.
 - **Song missing**: the song is no longer on the computer. When you open the recording, the program creates the scale again or offers to download the same USDB version; if it doesn't know the version, it plays the voice only.
 
@@ -221,7 +221,7 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 - **The curve doesn't show or breaks a lot**: check the microphone in **Settings > Audio** (there is a level meter) and lower the **Microphone sensitivity**. The `D` panel shows in green when the detector hears the voice and in red what blocked it.
 - **The curve is early or late compared to the notes**: run **Calibrate audio** again.
 - **The curve jumps an octave**: keep **Accept any octave** on.
-- **The song doesn't change key or split the voice**: UVR is missing. Install it with the program's installer or from the [UVR page](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **The song doesn't change key, split the voice or export video**: UVR is missing. Click **Install UVR** in the message itself or in **Settings > Songs and separation**: the program picks the right version for your graphics card, downloads it and opens the installer. You can also get it from the [UVR page](https://github.com/Anjok07/ultimatevocalremovergui/releases).
 - **The microphone or headphones were unplugged**: the program pauses and tells you. Plug them in again and press `Space`: the song resumes from the start of the line.
 
 ## Build on Windows

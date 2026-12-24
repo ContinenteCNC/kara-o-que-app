@@ -2094,6 +2094,41 @@ void main() {
     expect(rust.playback.done, contains('vídeo 1920 1080 60 vídeo'));
   });
 
+  testWidgets('exportar vídeo e instalar o UVR cabem em todos os idiomas', (
+    tester,
+  ) async {
+    addTearDown(() => setLanguage('pt'));
+    for (final (language, _) in languages) {
+      setLanguage(language);
+      rust.playback.noVideoTool = true;
+      rust.uvrSetup = null;
+      await start(tester);
+      await go(tester, LogicalKeyboardKey.digit3);
+      await key(tester, LogicalKeyboardKey.enter);
+      await key(tester, LogicalKeyboardKey.keyE);
+      await tester.tap(find.byIcon(Icons.chevron_left_rounded).first);
+      await tester.pump();
+      expect(find.text(tr.videoHint), findsOneWidget, reason: language);
+      await tester.tap(find.widgetWithText(StageButton, tr.export));
+      await key(tester, LogicalKeyboardKey.shiftLeft);
+      expect(
+        find.textContaining(tr.errVideoTool),
+        findsOneWidget,
+        reason: language,
+      );
+      await tester.tap(find.text(tr.uvrInstall));
+      await key(tester, LogicalKeyboardKey.shiftLeft);
+      expect(find.text(tr.uvrDoubt), findsOneWidget, reason: language);
+      for (final state in UvrSetupState.values) {
+        rust.uvrSetup = UvrSetupStatus(state: state, done: .5);
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull, reason: '$language $state');
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('exportar vídeo: todas as imagens, na ordem, até o fim', (
     tester,
   ) async {

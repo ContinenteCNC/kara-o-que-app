@@ -22,7 +22,7 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 - 〰️ **Courbe continue de la voix**, avec aiguille de justesse et "réussites en vert" pour voir tout de suite ce qui a rapporté des points.
 - 🏆 **Score de 0 à 10 000**, notes dorées, classement par chanson et historique de chaque chanteur.
 - 🌍 **Classement mondial facultatif** : créez un compte et envoyez les scores de votre choix au classement sur internet. Seul votre nom d'utilisateur y apparaît. Sans compte, tout fonctionne hors ligne. Chaque score part avec votre voix enregistrée, avec votre autorisation, et toute personne ayant un compte peut écouter les sessions des autres. [Confidentialité](PRIVACY.md#english).
-- 🎙️ **Enregistrez votre voix** et réécoutez-la avec l'instrumental, avec réverbération, égaliseur et compresseur. Export en MP3 ou WAV.
+- 🎙️ **Enregistrez votre voix** et réécoutez-la avec l'instrumental, avec réverbération, égaliseur et compresseur. Export en MP3 ou WAV. Ou exportez une **vidéo** MP4 avec la courbe, les paroles et le score qui monte.
 - 🎚️ **Changez la tonalité** (de -6 à +6 demi-tons) et le **tempo** (de 50 % à 150 %) de la chanson, ensemble ou séparément, pour vous entraîner ou l'adapter à votre voix.
 - 🔊 **Même volume pour toutes les chansons** et **retour de votre voix dans les enceintes**, en direct.
 - 🎹 **Gammes d’entraînement** : le programme crée des gammes (majeure, mineures, pentatoniques, chromatique et modes) dans n’importe quelle tonalité et octave, jouées sur un piano à queue enregistré, et les ajoute à la Bibliothèque comme des chansons. Les scores comptent dans le classement local et mondial.
@@ -161,7 +161,7 @@ Dans la section **Enregistrements** (ou avec `Entrée` sur une ligne de l’Hist
 - Joue votre voix avec l’instrumental, dans la tonalité où vous avez chanté, avec la courbe de votre voix.
 - `G`, `M` et `V` changent le volume de votre voix, de la musique et de la voix originale. `←` `→` sautent de ligne. `C` affiche la courbe originale.
 - `T` active et désactive les **effets** (réverbération, égaliseur, compression et le volume supplémentaire de la voix). `F` règle les effets. Le fichier enregistré garde toujours votre voix originale ; les effets ne s’appliquent qu’à l’écoute et à l’export.
-- `E` **exporte** : voix et musique ou voix seule, en MP3 ou WAV, tel que ça joue (avec les volumes et effets du moment).
+- `E` **exporte** : voix et musique ou voix seule, en MP3 ou WAV, tel que ça joue (avec les volumes et effets du moment). Ou une **vidéo** MP4 (1080p ou 720p, à 60 ou 30 images par seconde) avec la courbe, les paroles et le score qui monte : cela prend quelques minutes et demande UVR.
 - `Suppr` supprime l’enregistrement, après confirmation. Le score reste dans l’historique.
 - **Chanson absente** : la chanson n’est plus sur l’ordinateur. À l’ouverture, le programme recrée la gamme ou propose de télécharger la même version USDB ; s’il ne connaît pas la version, il joue la voix seule.
 
@@ -221,7 +221,7 @@ Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouv
 - **La courbe n’apparaît pas ou se coupe souvent** : vérifiez le micro dans **Réglages > Audio** (il y a un indicateur de niveau) et baissez la **Sensibilité du micro**. Le panneau `D` montre en vert quand le détecteur entend la voix et en rouge ce qui l’a bloquée.
 - **La courbe est en avance ou en retard sur les notes** : refaites **Calibrer le son**.
 - **La courbe saute d’une octave** : laissez **Accepter n’importe quelle octave** activé.
-- **La chanson ne change pas de tonalité ou ne sépare pas la voix** : UVR manque. Installez-le avec l’installateur du programme ou depuis la [page d’UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **La chanson ne change pas de tonalité, ne sépare pas la voix ou n’exporte pas de vidéo** : UVR manque. Cliquez sur **Installer UVR** dans le message lui-même ou dans **Réglages > Chansons et séparation** : le programme choisit la bonne version pour votre carte graphique, la télécharge et ouvre l’installateur. Vous pouvez aussi le télécharger depuis la [page d’UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
 - **Le micro ou le casque a été débranché** : le programme se met en pause et prévient. Rebranchez-le et appuyez sur `Espace` : la chanson reprend au début de la ligne.
 
 ## Compiler sous Windows

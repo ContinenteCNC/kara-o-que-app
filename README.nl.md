@@ -22,7 +22,7 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 - 〰️ **Doorlopende toonhoogtecurve**, met een stemnaald en "treffers in groen" om meteen te zien wat telde.
 - 🏆 **Score van 0 tot 10.000**, gouden noten, scorebord per nummer en de geschiedenis van elke gebruiker.
 - 🌍 **Optionele wereldranglijst**: maak een account en stuur de scores die je kiest naar het scorebord op internet. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde pc. Alleen je gebruikersnaam is daar te zien. Zonder account werkt alles offline. Elke score gaat met je opgenomen stem, met jouw toestemming, en iedereen met een account kan naar sessies van anderen luisteren. [Privacy](PRIVACY.md#english).
-- 🎙️ **Neem je stem op** en luister terug met de instrumentale versie, met galm, EQ en compressor. Exporteer naar MP3 of WAV.
+- 🎙️ **Neem je stem op** en luister terug met de instrumentale versie, met galm, EQ en compressor. Exporteer naar MP3 of WAV. Of exporteer een MP4-**video** met de curve, de tekst en de oplopende score.
 - 🎚️ **Verander de toonsoort** (-6 tot +6 halve tonen) en het **tempo** (50% tot 150%) van het nummer, samen of apart, om te oefenen of zodat het bij je stem past.
 - 🔊 **Hetzelfde volume voor elk nummer** en **je stem live meeluisteren** via de luidsprekers.
 - 🎹 **Oefentoonladders**: het programma maakt toonladders (majeur, mineur, pentatonisch, chromatisch en kerktoonladders) in elke toonsoort en elk octaaf, gespeeld op een opgenomen vleugel, en zet ze als nummers in de Bibliotheek. De scores tellen mee in de lokale ranglijst en de wereldranglijst.
@@ -161,7 +161,7 @@ In het onderdeel **Opnames** (of met `Enter` op een regel van de Geschiedenis):
 - Speelt je stem met de instrumentale versie, in de toonsoort waarin je zong, met de curve van je stem.
 - `G`, `M` en `V` veranderen het volume van je stem, de muziek en de originele stem. `←` `→` springen per regel. `C` toont de originele curve.
 - `T` zet de **effecten** aan en uit (galm, equalizer, compressie en het extra stemvolume). `F` stelt de effecten in. Het opgenomen bestand bewaart altijd je originele stem; effecten gelden alleen bij het luisteren en exporteren.
-- `E` **exporteert**: stem en muziek of alleen stem, als MP3 of WAV, zoals het nu klinkt (met de huidige volumes en effecten).
+- `E` **exporteert**: stem en muziek of alleen stem, als MP3 of WAV, zoals het nu klinkt (met de huidige volumes en effecten). Of een MP4-**video** (1080p of 720p, met 60 of 30 beelden per seconde) met de curve, de tekst en de oplopende score: dat duurt een paar minuten en UVR moet geïnstalleerd zijn.
 - `Delete` wist de opname, na bevestiging. De score blijft in de geschiedenis.
 - **Nummer ontbreekt**: het nummer staat niet meer op de computer. Bij het openen maakt het programma de toonladder opnieuw of biedt het aan dezelfde USDB-versie te downloaden; kent het de versie niet, dan speelt het alleen de stem.
 
@@ -221,7 +221,7 @@ In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-mode
 - **De curve verschijnt niet of valt vaak weg**: controleer de microfoon in **Instellingen > Geluid** (er is een niveaumeter) en verlaag de **Gevoeligheid van de microfoon**. Het paneel `D` toont in groen wanneer de detectie de stem hoort en in rood wat hem tegenhield.
 - **De curve loopt voor of achter op de noten**: doe **Geluid kalibreren** opnieuw.
 - **De curve springt een octaaf**: laat **Elk octaaf accepteren** aan.
-- **Het nummer verandert niet van toonsoort of scheidt de stem niet**: UVR ontbreekt. Installeer het met het installatieprogramma of via de [UVR-pagina](https://github.com/Anjok07/ultimatevocalremovergui/releases).
+- **Het nummer verandert niet van toonsoort, scheidt de stem niet of exporteert geen video**: UVR ontbreekt. Klik op **UVR installeren** in de melding zelf of in **Instellingen > Nummers en scheiding**: het programma kiest de juiste versie voor je videokaart, downloadt die en opent het installatieprogramma. Je kunt UVR ook downloaden via de [UVR-pagina](https://github.com/Anjok07/ultimatevocalremovergui/releases).
 - **Microfoon of koptelefoon losgekoppeld**: het programma pauzeert en meldt het. Steek ze weer in en druk op `Spatie`: het nummer gaat verder vanaf het begin van de regel.
 
 ## Bouwen op Windows

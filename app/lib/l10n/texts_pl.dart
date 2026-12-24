@@ -1069,32 +1069,32 @@ class TextsPl extends Texts {
       'Wychodzi tak, jak gra teraz, z obecnymi głośnościami i efektami.';
 
   @override
-  String get video => 'Vídeo';
+  String get video => 'Wideo';
 
   @override
-  String get fileVideo => 'vídeo';
+  String get fileVideo => 'wideo';
 
   @override
-  String get videoFps => 'Quadros por segundo';
+  String get videoFps => 'Klatki na sekundę';
 
   @override
   String get videoFpsHint =>
-      '30: arquivo menor e pronto mais cedo; 60: movimento mais suave';
+      '30: mniejszy plik, szybciej gotowy; 60: płynniejszy ruch';
 
   @override
   String get videoHint =>
-      'A curva, a letra e a nota, com os volumes e efeitos de agora. Leva alguns minutos.';
+      'Krzywa, tekst i wynik, z obecnymi głośnościami i efektami. Trwa kilka minut.';
 
   @override
-  String get errVideoTool => 'Para exportar vídeo é preciso o UVR';
+  String get errVideoTool => 'Eksport wideo wymaga UVR';
 
   @override
   String get errVideoToolDo =>
-      'O programa que faz o MP4 vem com o Ultimate Vocal Remover. Instale o UVR 6 neste computador.';
+      'Program tworzący plik MP4 jest częścią Ultimate Vocal Remover. Zainstaluj UVR 6 na tym komputerze.';
 
   @override
   String timeLeft(String time) {
-    return 'faltam $time';
+    return 'zostało $time';
   }
 
   @override
@@ -2758,84 +2758,84 @@ class TextsPl extends Texts {
       'Nie masz sesji z tą piosenką w rankingu światowym';
 
   @override
-  String get uvrInstall => 'Instalar o UVR';
+  String get uvrInstall => 'Zainstaluj UVR';
 
   @override
-  String get uvrInstallTitle => 'Instalar o Ultimate Vocal Remover 6';
+  String get uvrInstallTitle => 'Zainstaluj Ultimate Vocal Remover 6';
 
   @override
   String get uvrInstallWhy =>
-      'É um programa gratuito, à parte do Kara-o-que, que separa a voz da música e muda o tom.';
+      'To darmowy program, niezależny od Kara-o-que, który oddziela głos od muzyki i zmienia tonację.';
 
   @override
   String uvrCards(String cards) {
-    return 'Placa de vídeo deste computador: $cards. A versão indicada já está marcada.';
+    return 'Karta tego komputera: $cards. Zalecana wersja jest już zaznaczona.';
   }
 
   @override
-  String get uvrNoCard => 'não identificada';
+  String get uvrNoCard => 'nie rozpoznano';
 
   @override
   String get uvrPackStandard =>
-      'NVIDIA GTX 900 até RTX 40, ou sem placa compatível (1,7 GB)';
+      'NVIDIA od GTX 900 do RTX 40 lub brak zgodnej karty (1,7 GB)';
 
   @override
   String get uvrPackRtx50 => 'NVIDIA RTX 50 (1,9 GB)';
 
   @override
-  String get uvrPackAmd => 'AMD Radeon RX 7000 ou RX 9000 (3 GB)';
+  String get uvrPackAmd => 'AMD Radeon RX 7000 lub RX 9000 (3 GB)';
 
   @override
   String get uvrPackDirectMl =>
-      'AMD Radeon RX 400 até RX 6000, ou Intel Arc (0,3 GB)';
+      'AMD Radeon od RX 400 do RX 6000 lub Intel Arc (0,3 GB)';
 
   @override
   String get uvrDoubt =>
-      'Na dúvida, use a primeira: sem placa compatível ela usa o processador, bem mais devagar. Depois de instalado, o UVR ocupa vários GB.';
+      'W razie wątpliwości wybierz pierwszą: bez zgodnej karty używa procesora, dużo wolniej. Po instalacji UVR zajmuje kilka GB.';
 
   @override
-  String get uvrStart => 'Baixar e instalar';
+  String get uvrStart => 'Pobierz i zainstaluj';
 
   @override
-  String get uvrStop => 'Parar o download';
+  String get uvrStop => 'Zatrzymaj pobieranie';
 
   @override
-  String get uvrHide => 'Esconder';
+  String get uvrHide => 'Ukryj';
 
   @override
   String get uvrDownloadingHint =>
-      'Você pode esconder esta janela e continuar usando o programa. No fim, o instalador do UVR abre sozinho, mas nunca enquanto alguém canta.';
+      'Możesz ukryć to okno i dalej korzystać z programu. Na koniec instalator UVR otworzy się sam, ale nigdy, gdy ktoś śpiewa.';
 
   @override
-  String get uvrReady => 'Baixado. O instalador do UVR já vai abrir.';
+  String get uvrReady => 'Pobrano. Instalator UVR zaraz się otworzy.';
 
   @override
   String get uvrOpening =>
-      'Abrindo o instalador do UVR. A janela dele pode levar até um minuto para aparecer.';
+      'Otwieranie instalatora UVR. Jego okno może pojawić się dopiero po chwili, nawet do minuty.';
 
   @override
-  String get uvrInstalling => 'Siga a janela do instalador do UVR.';
+  String get uvrInstalling => 'Postępuj zgodnie z oknem instalatora UVR.';
 
   @override
-  String get uvrInstallingShow => 'Clique aqui se ela não estiver à vista.';
+  String get uvrInstallingShow => 'Kliknij tutaj, jeśli go nie widzisz.';
 
   @override
-  String get uvrShow => 'Mostrar o instalador';
+  String get uvrShow => 'Pokaż instalator';
 
   @override
-  String get uvrDone => 'O Ultimate Vocal Remover 6 foi instalado.';
+  String get uvrDone => 'Ultimate Vocal Remover 6 został zainstalowany.';
 
   @override
-  String get uvrLine => 'Instalação do UVR';
+  String get uvrLine => 'Instalacja UVR';
 
   @override
-  String get errUvrUnfinished => 'O UVR não foi instalado';
+  String get errUvrUnfinished => 'UVR nie został zainstalowany';
 
   @override
   String get errUvrUnfinishedDo =>
-      'O instalador dele fechou antes do fim. O download ficou guardado: tente de novo.';
+      'Jego instalator zamknięto przed końcem. Pobrany plik został zachowany: spróbuj ponownie.';
 
   @override
   String get uvrReminderWhat =>
-      'Ele só é preciso para adicionar músicas e mudar o tom. O programa escolhe a versão certa para a sua placa de vídeo, baixa e abre o instalador.';
+      'Jest potrzebny tylko do dodawania piosenek i zmiany tonacji. Program wybiera właściwą wersję dla twojej karty graficznej, pobiera ją i otwiera instalator.';
 }
