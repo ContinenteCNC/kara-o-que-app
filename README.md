@@ -33,7 +33,7 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 
 ## Instalar
 
-O instalador para Windows (`Kara-o-que-Setup.exe`, ~15 MB) instala sem pedir administrador e oferece instalar o Ultimate Vocal Remover, que separa a voz e muda o tom. **Nenhuma música vem junto**: use as suas. Baixe o instalador mais recente em [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+O instalador para Windows (`Kara-o-que-Setup.exe`, ~18 MB) instala sem pedir administrador e oferece instalar o Ultimate Vocal Remover, que separa a voz e muda o tom. **Nenhuma música vem junto**: use as suas. Baixe o instalador mais recente em [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Tutorial
 
@@ -44,6 +44,7 @@ Um passeio por tudo o que o programa faz, na ordem em que você vai precisar. Tu
 1. Rode o `Kara-o-que-Setup.exe`. Ele pergunta o idioma, instala na sua pasta de usuário (sem pedir administrador) e oferece instalar o **Ultimate Vocal Remover (UVR)**. O UVR é opcional, mas sem ele o programa não muda o tom nem separa a voz de músicas novas. O instalador já sugere a versão certa para a sua placa de vídeo.
 2. Ao abrir, a tela inicial tem cinco seções: **Cantar**, **Biblioteca**, **Gravações**, **Placar** e **Configurações**. `Ctrl+1` a `Ctrl+5` pulam direto para cada uma, de qualquer tela. `F11` liga e desliga a tela cheia.
 3. Use fone de ouvido. Pela caixa de som, o microfone ouve a música e o detector se confunde.
+4. Quando sai uma versão nova, o programa avisa ao abrir. Clique em **Baixar e instalar**: ele baixa, confere e abre o instalador. As suas músicas, notas, gravações e configurações ficam como estão.
 
 ### 2. Pôr as suas músicas
 

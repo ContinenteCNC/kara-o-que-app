@@ -365,7 +365,10 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 
 ## Versão nova (0.24.0, pedido do dono 2026-12-24)
 - `koq_prep::release` lê o último Release do GitHub (uma vez por abertura, sem nada da pessoa nem a versão instalada); sem
-  `Kara-o-que-Setup.exe` com `digest` (SHA-256) no Release, não oferece nada. Todo Release tem de levar esse nome de arquivo.
+  `Kara-o-que-Setup.exe` com `digest` (SHA-256) no Release, não oferece nada.
+- **Todo Release tem de seguir este formato, senão o aviso some em silêncio nos programas já instalados**: tag `vX.Y.Z` (só
+  números), marcado como Latest (nem rascunho nem pre-release), e o anexo com o nome exato `Kara-o-que-Setup.exe`. O SHA-256
+  (`digest`) é o GitHub que calcula. Conferir depois de publicar: `gh api repos/ContinenteCNC/kara-o-que-app/releases/latest`.
 - `Setup::update` baixa em `<dados>/atualizacao` (apagada em `startup()`). `showUpdate` (`screens/update.dart`) só abre o
   instalador com a janela à vista e `_busyWith` vazio; a `Home` fecha o programa quando a janela dele aparece (`Installing`).
   Trabalho novo que não possa ser cortado: pôr em `_busyWith`.

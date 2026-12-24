@@ -33,7 +33,7 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 
 ## Install
 
-The Windows installer (`Kara-o-que-Setup.exe`, ~15 MB) needs no administrator rights and offers to install Ultimate Vocal Remover, which splits the voice and changes the key. **No songs are included**: bring your own. Download the latest installer from [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+The Windows installer (`Kara-o-que-Setup.exe`, ~18 MB) needs no administrator rights and offers to install Ultimate Vocal Remover, which splits the voice and changes the key. **No songs are included**: bring your own. Download the latest installer from [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Tutorial
 
@@ -44,6 +44,7 @@ A tour of everything the program does, in the order you will need it. Everything
 1. Run `Kara-o-que-Setup.exe`. It asks for the language, installs into your user folder (no administrator rights) and offers to install **Ultimate Vocal Remover (UVR)**. UVR is optional, but without it the program can't change the key or split the voice of new songs. The installer suggests the right version for your graphics card.
 2. The main screen has five sections: **Sing**, **Library**, **Recordings**, **Scores** and **Settings**. `Ctrl+1` to `Ctrl+5` jump to each of them from any screen. `F11` toggles full screen.
 3. Use headphones. With speakers, the microphone hears the music and the detector gets confused.
+4. When a new version comes out, the program tells you when it opens. Click **Download and install**: it downloads, checks and opens the installer. Your songs, scores, recordings and settings stay as they are.
 
 ### 2. Add your songs
 

@@ -33,7 +33,7 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 
 ## Installieren
 
-Der Windows-Installer (`Kara-o-que-Setup.exe`, ~15 MB) braucht keine Administratorrechte und bietet an, Ultimate Vocal Remover zu installieren, der Gesang trennt und die Tonart ändert. **Es sind keine Songs dabei**: Nimm deine eigenen. Den neuesten Installer gibt es unter [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+Der Windows-Installer (`Kara-o-que-Setup.exe`, ~18 MB) braucht keine Administratorrechte und bietet an, Ultimate Vocal Remover zu installieren, der Gesang trennt und die Tonart ändert. **Es sind keine Songs dabei**: Nimm deine eigenen. Den neuesten Installer gibt es unter [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Anleitung
 
@@ -44,6 +44,7 @@ Ein Rundgang durch alles, was das Programm kann, in der Reihenfolge, in der du e
 1. Starte `Kara-o-que-Setup.exe`. Es fragt nach der Sprache, installiert in deinen Benutzerordner (ohne Administratorrechte) und bietet an, **Ultimate Vocal Remover (UVR)** zu installieren. UVR ist optional, aber ohne ihn kann das Programm weder die Tonart ändern noch die Stimme neuer Lieder trennen. Das Installationsprogramm schlägt die passende Version für deine Grafikkarte vor.
 2. Der Startbildschirm hat fünf Bereiche: **Singen**, **Bibliothek**, **Aufnahmen**, **Punkte** und **Einstellungen**. `Strg+1` bis `Strg+5` springen von jedem Bildschirm aus dorthin. `F11` schaltet den Vollbildmodus um.
 3. Benutze Kopfhörer. Mit Lautsprechern hört das Mikrofon die Musik und die Erkennung kommt durcheinander.
+4. Wenn eine neue Version erscheint, sagt dir das Programm beim Öffnen Bescheid. Klicke auf **Herunterladen und installieren**: Es lädt den Installer herunter, prüft ihn und öffnet ihn. Deine Lieder, Punkte, Aufnahmen und Einstellungen bleiben, wie sie sind.
 
 ### 2. Deine Lieder hinzufügen
 

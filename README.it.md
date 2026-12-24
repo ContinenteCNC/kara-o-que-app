@@ -33,7 +33,7 @@ Nei karaoke di sempre ogni nota diventa un sì o un no: hai preso il riquadro o 
 
 ## Installare
 
-L'installer per Windows (`Kara-o-que-Setup.exe`, ~15 MB) non chiede i diritti di amministratore e propone di installare Ultimate Vocal Remover, che separa la voce e cambia tonalità. **Nessuna canzone inclusa**: usa le tue. Scarica l'installer più recente da [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+L'installer per Windows (`Kara-o-que-Setup.exe`, ~18 MB) non chiede i diritti di amministratore e propone di installare Ultimate Vocal Remover, che separa la voce e cambia tonalità. **Nessuna canzone inclusa**: usa le tue. Scarica l'installer più recente da [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Guida
 
@@ -44,6 +44,7 @@ Un giro di tutto quello che fa il programma, nell'ordine in cui ti servirà. Tut
 1. Avvia `Kara-o-que-Setup.exe`. Chiede la lingua, installa nella tua cartella utente (senza permessi di amministratore) e propone di installare **Ultimate Vocal Remover (UVR)**. UVR è facoltativo, ma senza di lui il programma non cambia la tonalità e non separa la voce delle canzoni nuove. L'installatore suggerisce già la versione giusta per la tua scheda video.
 2. La schermata iniziale ha cinque sezioni: **Canta**, **Libreria**, **Registrazioni**, **Punteggi** e **Impostazioni**. `Ctrl+1` a `Ctrl+5` portano a ciascuna da qualsiasi schermata. `F11` attiva e disattiva lo schermo intero.
 3. Usa le cuffie. Con le casse, il microfono sente la musica e il rilevatore si confonde.
+4. Quando esce una nuova versione, il programma ti avvisa all'apertura. Fai clic su **Scarica e installa**: scarica, verifica e apre il programma di installazione. Canzoni, punteggi, registrazioni e impostazioni restano come sono.
 
 ### 2. Aggiungere le tue canzoni
 

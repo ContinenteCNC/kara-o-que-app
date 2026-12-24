@@ -33,7 +33,7 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 
 ## Instalar
 
-El instalador para Windows (`Kara-o-que-Setup.exe`, ~15 MB) no pide administrador y ofrece instalar Ultimate Vocal Remover, que separa la voz y cambia el tono. **No incluye canciones**: usa las tuyas. Descarga el instalador más reciente en [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+El instalador para Windows (`Kara-o-que-Setup.exe`, ~18 MB) no pide administrador y ofrece instalar Ultimate Vocal Remover, que separa la voz y cambia el tono. **No incluye canciones**: usa las tuyas. Descarga el instalador más reciente en [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Tutorial
 
@@ -44,6 +44,7 @@ Un recorrido por todo lo que hace el programa, en el orden en que lo vas a neces
 1. Ejecuta `Kara-o-que-Setup.exe`. Pregunta el idioma, instala en tu carpeta de usuario (sin pedir administrador) y ofrece instalar **Ultimate Vocal Remover (UVR)**. UVR es opcional, pero sin él el programa no cambia el tono ni separa la voz de canciones nuevas. El instalador ya sugiere la versión adecuada para tu tarjeta gráfica.
 2. La pantalla inicial tiene cinco secciones: **Cantar**, **Biblioteca**, **Grabaciones**, **Puntuaciones** y **Ajustes**. `Ctrl+1` a `Ctrl+5` saltan a cada una desde cualquier pantalla. `F11` activa y desactiva la pantalla completa.
 3. Usa auriculares. Con altavoces, el micrófono oye la música y el detector se confunde.
+4. Cuando sale una versión nueva, el programa avisa al abrirse. Haz clic en **Descargar e instalar**: descarga, comprueba y abre el instalador. Tus canciones, puntuaciones, grabaciones y ajustes se quedan como están.
 
 ### 2. Añadir tus canciones
 

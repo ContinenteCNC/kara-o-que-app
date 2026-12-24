@@ -2852,58 +2852,58 @@ class TextsFr extends Texts {
 
   @override
   String updateTitle(String version) {
-    return 'Há uma versão nova: $version';
+    return 'Une nouvelle version est disponible : $version';
   }
 
   @override
   String updateWhat(String current, String size) {
-    return 'Você tem a $current. A nova tem $size MB e entra no lugar dela: as suas músicas, notas, gravações e configurações ficam como estão. O Kara-o-que? fecha quando o instalador abrir.';
+    return 'Vous avez la $current. La nouvelle fait $size Mo et la remplace : vos chansons, scores, enregistrements et réglages restent tels quels. Kara-o-que? se ferme quand l’installateur s’ouvre.';
   }
 
   @override
-  String get updateNews => 'O que mudou';
+  String get updateNews => 'Nouveautés';
 
   @override
-  String get updateLater => 'Agora não';
+  String get updateLater => 'Pas maintenant';
 
   @override
   String updateDownloadingHint(String version) {
-    return 'No fim, o instalador abre e o Kara-o-que? fecha. Se você esconder esta janela, ele espera você clicar em “Versão $version” na barra lateral.';
+    return 'À la fin, l’installateur s’ouvre et Kara-o-que? se ferme. Si vous masquez cette fenêtre, il attend que vous cliquiez sur « Version $version » dans la barre latérale.';
   }
 
   @override
   String updateWait(String what) {
-    return 'Baixada. O instalador abre quando terminar $what.';
+    return 'Téléchargée. L’installateur attend la fin de : $what.';
   }
 
   @override
-  String get updateWaitSongs => 'o preparo das músicas';
+  String get updateWaitSongs => 'la préparation des chansons';
 
   @override
-  String get updateWaitUvr => 'a instalação do UVR';
+  String get updateWaitUvr => 'l’installation d’UVR';
 
   @override
   String get updateOpening =>
-      'Abrindo o instalador. O Kara-o-que? fecha quando ele aparecer.';
+      'Ouverture de l’installateur. Kara-o-que? se ferme dès qu’il apparaît.';
 
   @override
   String updateLine(String version) {
-    return 'Versão $version';
+    return 'Version $version';
   }
 
   @override
-  String get updateAvailable => 'Disponível. Clique para instalar.';
+  String get updateAvailable => 'Disponible. Cliquez pour l’installer.';
 
   @override
-  String get updateReady => 'Baixada. Clique para instalar.';
+  String get updateReady => 'Téléchargée. Cliquez pour l’installer.';
 
   @override
-  String get updateFailed => 'Não foi instalada. Clique para tentar de novo.';
+  String get updateFailed => 'Non installée. Cliquez pour réessayer.';
 
   @override
-  String get errUpdateUnfinished => 'A versão nova não foi instalada';
+  String get errUpdateUnfinished => 'La nouvelle version n’a pas été installée';
 
   @override
   String get errUpdateUnfinishedDo =>
-      'O instalador fechou antes do fim. O download ficou guardado: tente de novo.';
+      'L’installateur s’est fermé avant la fin. Le téléchargement est conservé : réessayez.';
 }

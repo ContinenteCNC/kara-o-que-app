@@ -877,5 +877,20 @@
   "uvrLine": "UVR-installatie",
   "errUvrUnfinished": "UVR is niet geïnstalleerd",
   "errUvrUnfinishedDo": "Het installatieprogramma is voor het einde gesloten. De download is bewaard: probeer het opnieuw.",
-  "uvrReminderWhat": "Het is alleen nodig om nummers toe te voegen en de toonsoort te veranderen. Het programma kiest de juiste versie voor je videokaart, downloadt die en opent het installatieprogramma."
+  "uvrReminderWhat": "Het is alleen nodig om nummers toe te voegen en de toonsoort te veranderen. Het programma kiest de juiste versie voor je videokaart, downloadt die en opent het installatieprogramma.",
+  "updateTitle": "Er is een nieuwe versie: {version}",
+  "updateWhat": "Je hebt {current}. De nieuwe is {size} MB en vervangt die: je nummers, scores, opnamen en instellingen blijven zoals ze zijn. Kara-o-que? sluit wanneer het installatieprogramma opent.",
+  "updateNews": "Wat is er nieuw",
+  "updateLater": "Niet nu",
+  "updateDownloadingHint": "Aan het eind opent het installatieprogramma en sluit Kara-o-que?. Als je dit venster verbergt, wacht het tot je op ‘Versie {version}’ in de zijbalk klikt.",
+  "updateWait": "Gedownload. Het installatieprogramma wacht nog op: {what}.",
+  "updateWaitSongs": "voorbereiding van de nummers",
+  "updateWaitUvr": "installatie van UVR",
+  "updateOpening": "Het installatieprogramma wordt geopend. Kara-o-que? sluit zodra het verschijnt.",
+  "updateLine": "Versie {version}",
+  "updateAvailable": "Beschikbaar. Klik om te installeren.",
+  "updateReady": "Gedownload. Klik om te installeren.",
+  "updateFailed": "Niet geïnstalleerd. Klik om het opnieuw te proberen.",
+  "errUpdateUnfinished": "De nieuwe versie is niet geïnstalleerd",
+  "errUpdateUnfinishedDo": "Het installatieprogramma is voor het einde gesloten. De download is bewaard: probeer het opnieuw."
 }

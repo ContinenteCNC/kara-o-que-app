@@ -33,7 +33,7 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 
 ## Installer
 
-L'installateur Windows (`Kara-o-que-Setup.exe`, ~15 Mo) ne demande pas les droits d'administrateur et propose d'installer Ultimate Vocal Remover, qui sépare la voix et change la tonalité. **Aucune chanson n'est fournie** : utilisez les vôtres. Téléchargez le dernier installateur dans [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+L'installateur Windows (`Kara-o-que-Setup.exe`, ~18 Mo) ne demande pas les droits d'administrateur et propose d'installer Ultimate Vocal Remover, qui sépare la voix et change la tonalité. **Aucune chanson n'est fournie** : utilisez les vôtres. Téléchargez le dernier installateur dans [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Tutoriel
 
@@ -44,6 +44,7 @@ Un tour de tout ce que fait le programme, dans l’ordre où vous en aurez besoi
 1. Lancez `Kara-o-que-Setup.exe`. Il demande la langue, s’installe dans votre dossier utilisateur (sans droits d’administrateur) et propose d’installer **Ultimate Vocal Remover (UVR)**. UVR est facultatif, mais sans lui le programme ne change pas la tonalité et ne sépare pas la voix des nouvelles chansons. L’installateur suggère la bonne version pour votre carte graphique.
 2. L’écran d’accueil a cinq sections : **Chanter**, **Bibliothèque**, **Enregistrements**, **Scores** et **Réglages**. `Ctrl+1` à `Ctrl+5` mènent à chacune depuis n’importe quel écran. `F11` active et désactive le plein écran.
 3. Utilisez un casque. Avec des enceintes, le micro entend la musique et le détecteur se trompe.
+4. Quand une nouvelle version sort, le programme vous prévient à l’ouverture. Cliquez sur **Télécharger et installer** : il télécharge, vérifie et ouvre l’installateur. Vos chansons, scores, enregistrements et réglages restent tels quels.
 
 ### 2. Ajouter vos chansons
 

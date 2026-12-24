@@ -33,7 +33,7 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 
 ## Installeren
 
-Het Windows-installatieprogramma (`Kara-o-que-Setup.exe`, ~15 MB) heeft geen beheerdersrechten nodig en biedt aan om Ultimate Vocal Remover te installeren, dat de stem scheidt en de toonsoort verandert. **Er zitten geen nummers bij**: gebruik je eigen. Download het nieuwste installatieprogramma via [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+Het Windows-installatieprogramma (`Kara-o-que-Setup.exe`, ~18 MB) heeft geen beheerdersrechten nodig en biedt aan om Ultimate Vocal Remover te installeren, dat de stem scheidt en de toonsoort verandert. **Er zitten geen nummers bij**: gebruik je eigen. Download het nieuwste installatieprogramma via [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Handleiding
 
@@ -44,6 +44,7 @@ Een rondleiding door alles wat het programma doet, in de volgorde waarin je het 
 1. Start `Kara-o-que-Setup.exe`. Het vraagt de taal, installeert in je gebruikersmap (zonder beheerdersrechten) en biedt aan **Ultimate Vocal Remover (UVR)** te installeren. UVR is optioneel, maar zonder UVR kan het programma de toonsoort niet veranderen en de stem van nieuwe nummers niet scheiden. Het installatieprogramma stelt de juiste versie voor je videokaart voor.
 2. Het startscherm heeft vijf onderdelen: **Zingen**, **Bibliotheek**, **Opnames**, **Scores** en **Instellingen**. `Ctrl+1` tot `Ctrl+5` springen er vanuit elk scherm naartoe. `F11` zet volledig scherm aan en uit.
 3. Gebruik een koptelefoon. Met luidsprekers hoort de microfoon de muziek en raakt de detectie in de war.
+4. Als er een nieuwe versie is, meldt het programma dat bij het openen. Klik op **Downloaden en installeren**: het downloadt, controleert en opent het installatieprogramma. Je nummers, scores, opnamen en instellingen blijven zoals ze zijn.
 
 ### 2. Je nummers toevoegen
 

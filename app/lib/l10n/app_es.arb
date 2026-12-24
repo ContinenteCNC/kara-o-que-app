@@ -877,5 +877,20 @@
   "uvrLine": "Instalación de UVR",
   "errUvrUnfinished": "UVR no se instaló",
   "errUvrUnfinishedDo": "Su instalador se cerró antes de terminar. La descarga se conserva: inténtalo de nuevo.",
-  "uvrReminderWhat": "Solo hace falta para añadir canciones y cambiar el tono. El programa elige la versión correcta para tu tarjeta gráfica, la descarga y abre el instalador."
+  "uvrReminderWhat": "Solo hace falta para añadir canciones y cambiar el tono. El programa elige la versión correcta para tu tarjeta gráfica, la descarga y abre el instalador.",
+  "updateTitle": "Hay una versión nueva: {version}",
+  "updateWhat": "Tienes la {current}. La nueva ocupa {size} MB y la reemplaza: tus canciones, puntuaciones, grabaciones y ajustes se quedan como están. Kara-o-que? se cierra cuando se abre el instalador.",
+  "updateNews": "Qué ha cambiado",
+  "updateLater": "Ahora no",
+  "updateDownloadingHint": "Al terminar, se abre el instalador y Kara-o-que? se cierra. Si ocultas esta ventana, espera a que hagas clic en «Versión {version}» en la barra lateral.",
+  "updateWait": "Descargada. El instalador espera a que termine: {what}.",
+  "updateWaitSongs": "la preparación de las canciones",
+  "updateWaitUvr": "la instalación de UVR",
+  "updateOpening": "Abriendo el instalador. Kara-o-que? se cierra cuando aparezca.",
+  "updateLine": "Versión {version}",
+  "updateAvailable": "Disponible. Haz clic para instalarla.",
+  "updateReady": "Descargada. Haz clic para instalarla.",
+  "updateFailed": "No se instaló. Haz clic para intentarlo de nuevo.",
+  "errUpdateUnfinished": "La versión nueva no se instaló",
+  "errUpdateUnfinishedDo": "El instalador se cerró antes de terminar. La descarga se conserva: inténtalo de nuevo."
 }

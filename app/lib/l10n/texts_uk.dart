@@ -2840,58 +2840,58 @@ class TextsUk extends Texts {
 
   @override
   String updateTitle(String version) {
-    return 'Há uma versão nova: $version';
+    return 'Є нова версія: $version';
   }
 
   @override
   String updateWhat(String current, String size) {
-    return 'Você tem a $current. A nova tem $size MB e entra no lugar dela: as suas músicas, notas, gravações e configurações ficam como estão. O Kara-o-que? fecha quando o instalador abrir.';
+    return 'У тебе версія $current. Нова займає $size МБ і замінить її: пісні, бали, записи й налаштування залишаться як є. Kara-o-que? закриється, коли відкриється інсталятор.';
   }
 
   @override
-  String get updateNews => 'O que mudou';
+  String get updateNews => 'Що нового';
 
   @override
-  String get updateLater => 'Agora não';
+  String get updateLater => 'Не зараз';
 
   @override
   String updateDownloadingHint(String version) {
-    return 'No fim, o instalador abre e o Kara-o-que? fecha. Se você esconder esta janela, ele espera você clicar em “Versão $version” na barra lateral.';
+    return 'Наприкінці відкриється інсталятор, а Kara-o-que? закриється. Якщо сховати це вікно, інсталятор зачекає, доки ти не натиснеш «Версія $version» на бічній панелі.';
   }
 
   @override
   String updateWait(String what) {
-    return 'Baixada. O instalador abre quando terminar $what.';
+    return 'Завантажено. Інсталятор чекає на завершення: $what.';
   }
 
   @override
-  String get updateWaitSongs => 'o preparo das músicas';
+  String get updateWaitSongs => 'підготовка пісень';
 
   @override
-  String get updateWaitUvr => 'a instalação do UVR';
+  String get updateWaitUvr => 'встановлення UVR';
 
   @override
   String get updateOpening =>
-      'Abrindo o instalador. O Kara-o-que? fecha quando ele aparecer.';
+      'Відкриваю інсталятор. Kara-o-que? закриється, коли він з’явиться.';
 
   @override
   String updateLine(String version) {
-    return 'Versão $version';
+    return 'Версія $version';
   }
 
   @override
-  String get updateAvailable => 'Disponível. Clique para instalar.';
+  String get updateAvailable => 'Доступна. Натисни, щоб установити.';
 
   @override
-  String get updateReady => 'Baixada. Clique para instalar.';
+  String get updateReady => 'Завантажена. Натисни, щоб установити.';
 
   @override
-  String get updateFailed => 'Não foi instalada. Clique para tentar de novo.';
+  String get updateFailed => 'Не встановлена. Натисни, щоб спробувати ще раз.';
 
   @override
-  String get errUpdateUnfinished => 'A versão nova não foi instalada';
+  String get errUpdateUnfinished => 'Нову версію не було встановлено';
 
   @override
   String get errUpdateUnfinishedDo =>
-      'O instalador fechou antes do fim. O download ficou guardado: tente de novo.';
+      'Інсталятор закрився до кінця. Завантаження збережено: спробуй ще раз.';
 }
