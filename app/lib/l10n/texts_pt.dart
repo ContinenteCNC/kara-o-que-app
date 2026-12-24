@@ -1666,6 +1666,9 @@ class TextsPt extends Texts {
   String get closeAnyway => 'Fechar';
 
   @override
+  String get closeProgram => 'Fechar o programa';
+
+  @override
   String get separationModel => 'Modelo de separação';
 
   @override
@@ -2516,6 +2519,22 @@ class TextsPt extends Texts {
 
   @override
   String get usdbQueueContinue => 'Continuar';
+
+  @override
+  String get usdbQueueShow => 'Mostrar a fila';
+
+  @override
+  String get usdbQueueHide => 'Recolher a fila';
+
+  @override
+  String usdbQueueReady(String ready, String total) {
+    return '$ready de $total prontas';
+  }
+
+  @override
+  String usdbQueueFailed(String count) {
+    return '$count com problema';
+  }
 
   @override
   String get usdbQueueClear => 'Limpar a lista';

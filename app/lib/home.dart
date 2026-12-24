@@ -6,9 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'online.dart';
 import 'rows.dart';
-import 'screens/add_songs.dart' show prepRowOf, prepRowText;
 import 'screens/before.dart';
-import 'screens/usdb.dart' show waitText;
+import 'screens/usdb.dart' show queueNow;
 import 'screens/library.dart';
 import 'screens/online.dart' show accountOf, onlineProblemText;
 import 'screens/playback.dart';
@@ -928,23 +927,7 @@ class _Sidebar extends StatelessWidget {
     );
     if (left.isEmpty) return null;
     if (q.paused || q.blocked != null) return tr.usdbQueuePaused;
-    // A separação é o que mais demora: ela aparece primeiro; senão, um download.
-    final status = prepStatus();
-    bool separating(UsdbItem i) => switch (prepRowOf(status, i.file)) {
-      final r? => r.state == PrepState.working && r.step == PrepStep.separating,
-      null => false,
-    };
-    bool working(UsdbItem i) =>
-        prepRowOf(status, i.file)?.state == PrepState.working;
-    final now =
-        left.where(separating).followedBy(left.where(working)).firstOrNull ??
-        left.where((i) => i.state == UsdbItemState.downloading).firstOrNull;
-    final what = switch (now) {
-      final i? when i.state == UsdbItemState.downloading =>
-        '${i.title}: ${waitText(i.wait)}',
-      final i? => '${i.title}: ${prepRowText(prepRowOf(status, i.file)!)}',
-      null => null,
-    };
+    final what = queueNow(q, prepStatus());
     final more = left.length - (what == null ? 0 : 1);
     return [?what, if (more > 0) tr.usdbQueueMore('$more')].join('\n');
   }
@@ -985,31 +968,46 @@ class _Sidebar extends StatelessWidget {
         ),
         for (final (i, section) in Section.values.indexed)
           _item(section, 'Ctrl+${i + 1}'),
-        const Spacer(),
-        if (update case (final version, final line))
-          InkWell(
-            canRequestFocus: false,
-            onTap: onUpdate,
-            child: _progress(tr.updateLine(version), line),
-          ),
-        if (uvrSetupLine(uvr) case final line?)
-          InkWell(
-            canRequestFocus: false,
-            // Com a janela do UVR aberta, o clique a traz para a frente.
-            onTap: () {
-              if (uvr?.state == UvrSetupState.installing && showUvrSetup()) {
-                return;
-              }
-              installUvr(context);
-            },
-            child: _progress(
-              tr.uvrLine,
-              uvr?.state == UvrSetupState.installing
-                  ? '$line ${tr.uvrInstallingShow}'
-                  : line,
+        // Com vários avisos juntos, eles rolam: usuário, fechar e versão ficam sempre à vista.
+        Expanded(
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 6,
+                children: [
+                  if (update case (final version, final line))
+                    InkWell(
+                      canRequestFocus: false,
+                      onTap: onUpdate,
+                      child: _progress(tr.updateLine(version), line),
+                    ),
+                  if (uvrSetupLine(uvr) case final line?)
+                    InkWell(
+                      canRequestFocus: false,
+                      // Com a janela do UVR aberta, o clique a traz para a frente.
+                      onTap: () {
+                        if (uvr?.state == UvrSetupState.installing &&
+                            showUvrSetup()) {
+                          return;
+                        }
+                        installUvr(context);
+                      },
+                      child: _progress(
+                        tr.uvrLine,
+                        uvr?.state == UvrSetupState.installing
+                            ? '$line ${tr.uvrInstallingShow}'
+                            : line,
+                      ),
+                    ),
+                  if (_usdbLine() case final line?)
+                    _progress(tr.usdbQueueTitle, line),
+                ],
+              ),
             ),
           ),
-        if (_usdbLine() case final line?) _progress(tr.usdbQueueTitle, line),
+        ),
         if (singer != null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -1033,6 +1031,12 @@ class _Sidebar extends StatelessWidget {
               ],
             ),
           ),
+        // Em tela cheia não há o X da janela.
+        _row(
+          icon: Icons.power_settings_new_rounded,
+          label: tr.closeProgram,
+          onTap: () => unawaited(closeProgram()),
+        ),
         // Versão sempre à vista, para saber o que está instalado; ao lado, o Ko-fi, só o ícone (pedido do dono).
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
@@ -1089,8 +1093,21 @@ class _Sidebar extends StatelessWidget {
     ),
   );
 
-  Widget _item(Section section, String keys) {
-    final on = section == current;
+  Widget _item(Section section, String keys) => _row(
+    icon: section.icon,
+    label: section.label,
+    keys: keys,
+    on: section == current,
+    onTap: () => onGo(section),
+  );
+
+  Widget _row({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    String? keys,
+    bool on = false,
+  }) {
     return Material(
       color: on ? Palco.raised : Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -1103,21 +1120,17 @@ class _Sidebar extends StatelessWidget {
         // As seções têm Ctrl+número; o Tab fica para o conteúdo da tela.
         canRequestFocus: false,
         borderRadius: BorderRadius.circular(12),
-        onTap: () => onGo(section),
+        onTap: onTap,
         child: Container(
           height: 48,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(
             spacing: 10,
             children: [
-              Icon(
-                section.icon,
-                size: 20,
-                color: on ? Palco.coral : Palco.secondary,
-              ),
+              Icon(icon, size: 20, color: on ? Palco.coral : Palco.secondary),
               Expanded(
                 child: Text(
-                  section.label,
+                  label,
                   maxLines: 1,
                   softWrap: false,
                   style: inter(
@@ -1127,7 +1140,7 @@ class _Sidebar extends StatelessWidget {
                   ),
                 ),
               ),
-              Text(keys, style: inter(12, color: Palco.dim)),
+              if (keys != null) Text(keys, style: inter(12, color: Palco.dim)),
             ],
           ),
         ),

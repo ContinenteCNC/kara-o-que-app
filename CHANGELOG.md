@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.26.0 (2026-12-24)
+
+- Buscar no USDB: a fila de músicas novas começa recolhida, em uma linha com quantas estão prontas, quantas falharam e o que está
+  em andamento; um clique no título abre e recolhe a lista (pedido do dono).
+- "Fechar o programa" na barra lateral: em tela cheia não havia como fechar com o mouse (pedido do dono). Pergunta antes se
+  houver músicas sendo preparadas.
+
 ## 0.25.2 (2026-12-24)
 
 - Mostradores, dificuldade e tamanho nos 10 idiomas; READMEs e imagens atualizados.

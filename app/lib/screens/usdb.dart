@@ -19,6 +19,24 @@ import 'online.dart' show PasswordField, fieldDecoration;
 String waitText(int? seconds) =>
     seconds == null ? tr.usdbTxtDownloading : tr.usdbSiteWait('$seconds');
 
+/// O que a fila está fazendo agora, em uma linha; `null` = nada em andamento.
+String? queueNow(UsdbQueue q, PrepStatus? prep) {
+  PrepRow? row(UsdbItem i) => i.state == UsdbItemState.preparing
+      ? switch (prepRowOf(prep, i.file)) {
+          final r? when r.state == PrepState.working => r,
+          _ => null,
+        }
+      : null;
+  // A separação é o que mais demora: ela aparece primeiro; senão, um download.
+  final now =
+      q.items.where((i) => row(i)?.step == PrepStep.separating).firstOrNull ??
+      q.items.where((i) => row(i) != null).firstOrNull ??
+      q.items.where((i) => i.state == UsdbItemState.downloading).firstOrNull;
+  if (now == null) return null;
+  final r = row(now);
+  return '${now.title}: ${r == null ? waitText(now.wait) : prepRowText(r)}';
+}
+
 /// Buscar no USDB e baixar o `.txt` para a pasta de entrada, como uma pessoa faria no site: uma busca quando ela
 /// pede, um download por música escolhida. O Rust espera no mínimo 1 s entre pedidos.
 class UsdbScreen extends StatefulWidget {
@@ -71,6 +89,9 @@ class _UsdbScreenState extends State<UsdbScreen> {
   /// A fila do USDB (do programa inteiro; continua fora desta tela).
   UsdbQueue? _queue;
   PrepStatus? _prep;
+
+  /// A lista da fila aberta. Começa recolhida, para sobrar espaço para a busca (pedido do dono).
+  bool _queueOpen = false;
   Timer? _timer;
 
   /// "Preparar automaticamente depois de baixar do USDB" (Configurações).
@@ -647,7 +668,10 @@ class _UsdbScreenState extends State<UsdbScreen> {
     );
     final stopped = q.paused || q.blocked != null;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: _queueOpen ? 12 : 4,
+      ),
       constraints: const BoxConstraints(maxHeight: 240),
       decoration: BoxDecoration(
         color: Palco.raised,
@@ -655,18 +679,14 @@ class _UsdbScreenState extends State<UsdbScreen> {
         border: Border.all(color: Palco.turquoise.withValues(alpha: .5)),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
         children: [
           Row(
             spacing: 10,
             children: [
-              Expanded(
-                child: Text(
-                  tr.usdbQueueTitle,
-                  style: inter(15, weight: FontWeight.w700),
-                ),
-              ),
+              Expanded(child: _queueHeader(q, prep)),
               if (active && !stopped)
                 StageButton(
                   tr.stopPreparing,
@@ -703,7 +723,7 @@ class _UsdbScreenState extends State<UsdbScreen> {
                 ),
             ],
           ),
-          if (q.items.any((i) => (i.wait ?? 0) > 0))
+          if (_queueOpen && q.items.any((i) => (i.wait ?? 0) > 0))
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: 6,
@@ -741,13 +761,67 @@ class _UsdbScreenState extends State<UsdbScreen> {
               _failure(f),
               style: inter(14, weight: FontWeight.w600, color: Palco.bad),
             ),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [for (final i in q.items) _queueRow(i, prep)],
+          if (_queueOpen)
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [for (final i in q.items) _queueRow(i, prep)],
+              ),
             ),
-          ),
         ],
+      ),
+    );
+  }
+
+  /// Abre e recolhe a lista. Recolhida, resume a fila em uma linha.
+  Widget _queueHeader(UsdbQueue q, PrepStatus? prep) {
+    int count(UsdbItemState s) => q.items.where((i) => i.state == s).length;
+    final failed = count(UsdbItemState.failed);
+    return Tooltip(
+      message: _queueOpen ? tr.usdbQueueHide : tr.usdbQueueShow,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => setState(() => _queueOpen = !_queueOpen),
+        child: SizedBox(
+          height: 48,
+          child: Row(
+            spacing: 10,
+            children: [
+              Icon(
+                _queueOpen
+                    ? Icons.expand_less_rounded
+                    : Icons.expand_more_rounded,
+                color: Palco.coral,
+              ),
+              Text(
+                tr.usdbQueueTitle,
+                style: inter(15, weight: FontWeight.w700),
+              ),
+              if (!_queueOpen) ...[
+                Text(
+                  tr.usdbQueueReady(
+                    '${count(UsdbItemState.ready)}',
+                    '${q.items.length}',
+                  ),
+                  style: inter(14, color: Palco.secondary),
+                ),
+                if (failed > 0)
+                  Text(
+                    tr.usdbQueueFailed('$failed'),
+                    style: inter(14, color: Palco.bad),
+                  ),
+                Expanded(
+                  child: Text(
+                    queueNow(q, prep) ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: inter(14, color: Palco.turquoise),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -3044,6 +3044,12 @@ abstract class Texts {
   /// **'Fechar'**
   String get closeAnyway;
 
+  /// No description provided for @closeProgram.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar o programa'**
+  String get closeProgram;
+
   /// No description provided for @separationModel.
   ///
   /// In pt, this message translates to:
@@ -4511,6 +4517,30 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Continuar'**
   String get usdbQueueContinue;
+
+  /// No description provided for @usdbQueueShow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar a fila'**
+  String get usdbQueueShow;
+
+  /// No description provided for @usdbQueueHide.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recolher a fila'**
+  String get usdbQueueHide;
+
+  /// No description provided for @usdbQueueReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'{ready} de {total} prontas'**
+  String usdbQueueReady(String ready, String total);
+
+  /// No description provided for @usdbQueueFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} com problema'**
+  String usdbQueueFailed(String count);
 
   /// No description provided for @usdbQueueClear.
   ///

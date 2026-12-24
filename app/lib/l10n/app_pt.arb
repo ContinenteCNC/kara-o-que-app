@@ -953,6 +953,7 @@
   "prepRunningExit": "Há músicas sendo preparadas",
   "prepRunningExitDo": "Fechar agora para o preparo. A música em andamento volta para a fila.",
   "closeAnyway": "Fechar",
+  "closeProgram": "Fechar o programa",
   "separationModel": "Modelo de separação",
   "separationModelHint": "O padrão é o MB-Roformer-Kim. Outros modelos se instalam pelo próprio UVR.",
   "loadingModels": "Lendo os modelos do UVR…",
@@ -1421,6 +1422,27 @@
   },
   "usdbQueueTitle": "Fila de músicas novas",
   "usdbQueueContinue": "Continuar",
+  "usdbQueueShow": "Mostrar a fila",
+  "usdbQueueHide": "Recolher a fila",
+  "usdbQueueReady": "{ready} de {total} prontas",
+  "@usdbQueueReady": {
+    "placeholders": {
+      "ready": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "usdbQueueFailed": "{count} com problema",
+  "@usdbQueueFailed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "usdbQueueClear": "Limpar a lista",
   "usdbQueuePaused": "Fila parada.",
   "usdbQueued": "Na fila",

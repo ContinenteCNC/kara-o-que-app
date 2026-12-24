@@ -1608,6 +1608,9 @@ void main() {
     expect(rust.asked.last, 'usdb fila 9001');
     expect(find.text('baixada'), findsOneWidget);
     // Sem o preparo automático: a música espera o botão.
+    expect(find.text('Preparar agora'), findsOneWidget);
+    await tester.tap(find.text('Fila de músicas novas'));
+    await tester.pumpAndSettle();
     expect(find.text('Baixada (falta preparar)'), findsOneWidget);
     expect(find.text('Preparar agora'), findsOneWidget);
     // Sair sem esquecer: a caixa de senha já vem com pontos (a senha guardada) e Entrar usa a do cofre.
@@ -1664,6 +1667,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'usdb fila 9001');
     expect(find.text('Fila de músicas novas'), findsOneWidget);
+    // Recolhida por padrão, com o resumo.
+    expect(find.text('0 de 1 prontas'), findsOneWidget);
+    expect(find.text('Banda - Canção Um'), findsNothing);
+    final box = find.ancestor(
+      of: find.text('Fila de músicas novas'),
+      matching: find.byType(Container),
+    );
+    expect(tester.getSize(box.first).height, lessThan(70));
     // A contagem do site aparece na fila.
     rust.usdbItems[0] = const UsdbItem(
       id: 9001,
@@ -1673,6 +1684,11 @@ void main() {
       wait: 12,
     );
     await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Canção Um: Aguardando o site (12 s)'), findsOneWidget);
+    expect(find.textContaining('Ela pode ser reduzida'), findsNothing);
+    await tester.tap(find.text('Fila de músicas novas'));
+    await tester.pump();
+    expect(find.text('Banda - Canção Um'), findsOneWidget);
     expect(find.text('Aguardando o site (12 s)'), findsOneWidget);
     expect(find.textContaining('Ela pode ser reduzida'), findsOneWidget);
     expect(find.text('usdb.animux.de'), findsOneWidget);
@@ -1732,7 +1748,22 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.text('Sem link do YouTube na tag #VIDEO'), findsOneWidget);
+    // Recolhida de novo: a falha continua avisada.
+    await tester.tap(find.text('Fila de músicas novas'));
+    await tester.pump();
+    expect(find.text('Sem link do YouTube na tag #VIDEO'), findsNothing);
+    expect(find.text('1 com problema'), findsOneWidget);
     rust.usdbItems.clear();
+  });
+
+  testWidgets('fechar o programa pela barra lateral', (tester) async {
+    var exits = 0;
+    final close = closeProgram;
+    closeProgram = () async => exits++;
+    addTearDown(() => closeProgram = close);
+    await start(tester);
+    await tester.tap(find.text('Fechar o programa'));
+    expect(exits, 1);
   });
 
   testWidgets('muitos .txt na pasta ao abrir: pergunta antes', (tester) async {
