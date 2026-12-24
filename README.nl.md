@@ -20,6 +20,7 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 
 - 🎶 **Speelt je UltraStar-nummers** (`.txt` + audio) zoals ze zijn, in submappen.
 - 〰️ **Doorlopende toonhoogtecurve**, met een stemnaald en "treffers in groen" om meteen te zien wat telde.
+- 🔥 **Meters voor vaart en dekking**, zoals op een autodashboard: vonken, rook en dan vuur naarmate je de noten raakt. Makkelijk, gemiddeld of moeilijk, zonder de score te veranderen.
 - 🏆 **Score van 0 tot 10.000**, gouden noten, scorebord per nummer en de geschiedenis van elke gebruiker.
 - 🌍 **Optionele wereldranglijst**: maak een account en stuur de scores die je kiest naar het scorebord op internet. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde pc. Alleen je gebruikersnaam is daar te zien. Zonder account werkt alles offline. Elke score gaat met je opgenomen stem, met jouw toestemming, en iedereen met een account kan naar sessies van anderen luisteren. [Privacy](PRIVACY.md#english).
 - 🎙️ **Neem je stem op** en luister terug met de instrumentale versie, met galm, EQ en compressor. Exporteer naar MP3 of WAV. Of exporteer een MP4-**video** met de curve, de tekst en de oplopende score.
@@ -109,7 +110,8 @@ Na de gebruiker komen het nummer en het scherm **Voor het zingen**. `Tab` gaat n
 
 - De **vakjes** zijn de noten van het nummer: de hoogte van het vakje is de toonhoogte, de lengte is de duur. **Gouden** vakjes tellen dubbel.
 - De **witte curve** is je stem, de hele tijd getekend. Met **Treffers in groen** aan worden vakje en curve groen waar je raak zingt.
-- De **stemnaald** toont -1 tot +1 halve toon vanaf het midden van de noot: boven het midden zing je te hoog, eronder te laag.
+- De **stemnaald** toont -1 tot +1 halve toon vanaf het midden van de noot: boven het midden zing je te hoog, eronder te laag. Hij staat standaard uit; `P` toont hem.
+- De **meters** in de hoek zijn alleen voor de lol en veranderen de score niet. **Vaart** stijgt met elk geraakt vak en daalt met elke misser; **dekking** is hoeveel van de laatste vakken je zuiver zong. De meters en de curve geven vonken, dan rook, dan vuur. Op **moeilijk** zet één misser de vaart op nul. Moeilijkheid en grootte staan in **Instellingen > Startvolumes**; de moeilijkheid wordt bij de sessie bewaard, dus wie luistert ziet wat jij zag.
 - De **curve van de originele stem** (als het nummer een losse stem heeft) laat zien hoe de originele zanger het deed.
 
 ![Tijdens het zingen: de witte curve is de stem, de vakjes zijn de noten](docs/img/cantar-en.png)
@@ -203,7 +205,7 @@ In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-mode
 | **Geluid** | Microfoon, geluidsuitgang, geluid kalibreren, hetzelfde volume voor alle nummers. |
 | **Microfoon en detectie** | Gevoeligheid, elk octaaf accepteren, strengheid van de detectie. |
 | **Stem en effecten** | Meeluisteren van de stem in de luidspreker en het volume daarvan; galm (kleine kamer, podium of kerk), equalizer (lage, midden- en hoge tonen), compressie, laag gerommel wegsnijden en het volume van de opgenomen stem. Gelden voor live meeluisteren en voor het beluisteren en exporteren van opnames. |
-| **Startvolumes** | De volumes van muziek, originele stem en je stem bij het begin van het zingen en bij het beluisteren van opnames; de originele curve en de naald tonen; treffers in groen; korte gaten in de curve overbruggen. |
+| **Startvolumes** | De volumes van muziek, originele stem en je stem bij het begin van het zingen en bij het beluisteren van opnames; de originele curve en de naald tonen; meters voor vaart en dekking, met moeilijkheid en grootte; treffers in groen; korte gaten in de curve overbruggen. |
 | **Opnames** | Beginnen met opnemen aan, maximale ruimte, map voor opnames en exportmap. |
 | **Nummers en scheiding** | Mappen met nummers, UVR en scheidingsmodel, YouTube-account. |
 | **Uiterlijk en taal** | Taal (10 keuzes of die van Windows), volledig scherm, versie. |

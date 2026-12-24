@@ -20,6 +20,7 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 
 - 🎶 **Joue vos chansons UltraStar** (`.txt` + audio) telles quelles, dans des sous-dossiers.
 - 〰️ **Courbe continue de la voix**, avec aiguille de justesse et "réussites en vert" pour voir tout de suite ce qui a rapporté des points.
+- 🔥 **Cadrans d’élan et de couverture**, comme sur un tableau de bord : étincelles, fumée puis feu à mesure que vous chantez juste. Facile, moyen ou difficile, sans toucher au score.
 - 🏆 **Score de 0 à 10 000**, notes dorées, classement par chanson et historique de chaque chanteur.
 - 🌍 **Classement mondial facultatif** : créez un compte et envoyez les scores de votre choix au classement sur internet. Seul votre nom d'utilisateur y apparaît. Sans compte, tout fonctionne hors ligne. Chaque score part avec votre voix enregistrée, avec votre autorisation, et toute personne ayant un compte peut écouter les sessions des autres. [Confidentialité](PRIVACY.md#english).
 - 🎙️ **Enregistrez votre voix** et réécoutez-la avec l'instrumental, avec réverbération, égaliseur et compresseur. Export en MP3 ou WAV. Ou exportez une **vidéo** MP4 avec la courbe, les paroles et le score qui monte.
@@ -109,7 +110,8 @@ Après l’utilisateur viennent la chanson et l’écran **Avant de chanter**. `
 
 - Les **cases** sont les notes de la chanson : la hauteur de la case est la note, la longueur est la durée. Les cases **dorées** valent le double.
 - La **courbe blanche** est votre voix, dessinée en permanence. Avec **Réussites en vert** activé, la case et la courbe deviennent vertes là où vous êtes juste.
-- L’**aiguille de justesse** montre de -1 à +1 demi-ton par rapport au centre de la note : au-dessus du centre, vous chantez trop haut ; en dessous, trop bas.
+- L’**aiguille de justesse** montre de -1 à +1 demi-ton par rapport au centre de la note : au-dessus du centre, vous chantez trop haut ; en dessous, trop bas. Elle est désactivée au départ ; `P` l’affiche.
+- Les **cadrans** dans le coin sont là pour le plaisir et ne changent pas le score. L’**élan** monte à chaque case réussie et baisse à chaque erreur ; la **couverture** indique quelle part des dernières cases vous avez chantée juste. Les cadrans et la courbe lancent des étincelles, puis de la fumée, puis du feu. En **difficile**, une erreur remet l’élan à zéro. La difficulté et la taille sont dans **Réglages > Volumes de départ** ; la difficulté est enregistrée avec la session, et ceux qui écoutent voient ce que vous avez vu.
 - La **courbe de la voix originale** (quand la chanson a la voix séparée) montre ce que faisait le chanteur original.
 
 ![En chantant : la courbe blanche est la voix, les cases sont les notes](docs/img/cantar-en.png)
@@ -203,7 +205,7 @@ Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouv
 | **Audio** | Micro, sortie audio, calibrer le son, même volume pour toutes les chansons. |
 | **Micro et détection** | Sensibilité, accepter n’importe quelle octave, rigueur de la détection. |
 | **Voix et effets** | Retour de la voix dans l’enceinte et son volume ; réverbération (petite salle, scène ou église), égaliseur (graves, médiums, aigus), compression, couper le grondement grave et le volume de la voix enregistrée. Valables pour le retour en direct et pour l’écoute et l’export des enregistrements. |
-| **Volumes de départ** | Les volumes de la musique, de la voix originale et de votre voix au début du chant et à l’écoute des enregistrements ; afficher la courbe originale et l’aiguille ; réussites en vert ; relier les courts trous de la courbe. |
+| **Volumes de départ** | Les volumes de la musique, de la voix originale et de votre voix au début du chant et à l’écoute des enregistrements ; afficher la courbe originale et l’aiguille ; cadrans d’élan et de couverture, avec leur difficulté et leur taille ; réussites en vert ; relier les courts trous de la courbe. |
 | **Enregistrements** | Commencer avec l’enregistrement activé, espace maximal, dossiers des enregistrements et d’export. |
 | **Chansons et séparation** | Dossiers de chansons, UVR et modèle de séparation, compte YouTube. |
 | **Apparence et langue** | Langue (10 choix ou celle de Windows), plein écran, version. |

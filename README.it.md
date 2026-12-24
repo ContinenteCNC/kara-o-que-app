@@ -20,6 +20,7 @@ Nei karaoke di sempre ogni nota diventa un sì o un no: hai preso il riquadro o 
 
 - 🎶 **Suona le tue canzoni UltraStar** (`.txt` + audio) così come sono, anche in sottocartelle.
 - 〰️ **Curva continua della voce**, con lancetta dell'intonazione e "centri in verde" per vedere subito cosa ha fatto punti.
+- 🔥 **Indicatori di slancio e copertura**, come nel cruscotto di un'auto: scintille, fumo e poi fuoco man mano che prendi le note. Facile, medio o difficile, senza toccare il punteggio.
 - 🏆 **Punteggio da 0 a 10.000**, note d'oro, classifica per canzone e cronologia di ogni cantante.
 - 🌍 **Classifica mondiale facoltativa**: crea un account e invia i punteggi che vuoi alla classifica su internet. Lì compare solo il tuo nome utente. Senza account tutto funziona offline. Ogni punteggio va con la tua voce registrata, con la tua autorizzazione, e chi ha un account può ascoltare le sessioni degli altri. [Privacy](PRIVACY.md#english).
 - 🎙️ **Registra la tua voce** e riascoltala con la base, con riverbero, equalizzatore e compressore. Esporta in MP3 o WAV. Oppure esporta un **video** MP4 con la curva, il testo e il punteggio che sale.
@@ -109,7 +110,8 @@ Dopo l'utente vengono la canzone e la schermata **Prima di cantare**. `Tab` pass
 
 - I **riquadri** sono le note della canzone: l'altezza del riquadro è la nota, la lunghezza è la durata. I riquadri **d'oro** valgono il doppio.
 - La **curva bianca** è la tua voce, disegnata sempre. Con **Note prese in verde** attivo, riquadro e curva diventano verdi dove prendi la nota.
-- La **lancetta dell'intonazione** mostra da -1 a +1 semitono rispetto al centro della nota: sopra il centro sei crescente; sotto, calante.
+- La **lancetta dell'intonazione** mostra da -1 a +1 semitono rispetto al centro della nota: sopra il centro sei crescente; sotto, calante. All'inizio è disattivata; `P` la mostra.
+- Gli **indicatori** nell'angolo sono solo per divertimento e non cambiano il punteggio. Lo **slancio** sale a ogni riquadro preso e scende a ogni errore; la **copertura** è quanto degli ultimi riquadri hai cantato intonato. Gli indicatori e la curva fanno scintille, poi fumo, poi fuoco. In **difficile**, un errore azzera lo slancio. Difficoltà e dimensione sono in **Impostazioni > Volumi iniziali**; la difficoltà resta salvata con la sessione, e chi ascolta vede quello che hai visto tu.
 - La **curva della voce originale** (quando la canzone ha la voce separata) mostra come cantava l'interprete originale.
 
 ![Mentre canti: la curva bianca è la voce, i riquadri sono le note](docs/img/cantar-en.png)
@@ -203,7 +205,7 @@ In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambia
 | **Audio** | Microfono, uscita audio, calibra audio, stesso volume per tutte le canzoni. |
 | **Microfono e rilevamento** | Sensibilità, accetta qualsiasi ottava, rigore del rilevamento. |
 | **Voce ed effetti** | Ascolto della voce nella cassa e il suo volume; riverbero (stanza piccola, palco o chiesa), equalizzatore (bassi, medi, acuti), compressione, taglia il rimbombo grave e il volume della voce registrata. Valgono per l'ascolto dal vivo e per ascoltare ed esportare le registrazioni. |
-| **Volumi iniziali** | I volumi di musica, voce originale e tua voce all'inizio del canto e all'ascolto delle registrazioni; mostrare la curva originale e la lancetta; note prese in verde; unire i buchi brevi della curva. |
+| **Volumi iniziali** | I volumi di musica, voce originale e tua voce all'inizio del canto e all'ascolto delle registrazioni; mostrare la curva originale e la lancetta; indicatori di slancio e copertura, con difficoltà e dimensione; note prese in verde; unire i buchi brevi della curva. |
 | **Registrazioni** | Iniziare con la registrazione attiva, spazio massimo, cartelle delle registrazioni e di esportazione. |
 | **Canzoni e separazione** | Cartelle delle canzoni, UVR e modello di separazione, account YouTube. |
 | **Aspetto e lingua** | Lingua (10 scelte o quella di Windows), schermo intero, versione. |

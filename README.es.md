@@ -20,6 +20,7 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 
 - 🎶 **Reproduce tus canciones de UltraStar** (`.txt` + audio) tal como están, en subcarpetas.
 - 〰️ **Curva continua de la voz**, con aguja de afinación y "aciertos en verde" para ver al momento qué sumó puntos.
+- 🔥 **Indicadores de racha y cobertura**, como en el tablero de un coche: sueltan chispas, humo y se prenden fuego según aciertas. Fácil, medio o difícil, sin tocar la puntuación.
 - 🏆 **Nota de 0 a 10.000**, notas doradas, marcador por canción e historial de cada cantante.
 - 🌍 **Clasificación mundial opcional**: crea una cuenta y envía las notas que quieras al marcador de internet. Allí solo aparece tu nombre de usuario. Sin cuenta, todo funciona sin conexión. Cada nota va con tu voz grabada, con tu autorización, y quien tiene cuenta puede escuchar las sesiones de los demás. [Privacidad](PRIVACY.md#english).
 - 🎙️ **Graba tu voz** y escúchala después con el instrumental, con reverberación, ecualizador y compresor. Exporta a MP3 o WAV. O exporta un **vídeo** MP4 con la curva, la letra y la puntuación subiendo.
@@ -109,7 +110,8 @@ Después del usuario vienen la canción y la pantalla **Antes de cantar**. `Tab`
 
 - Las **cajas** son las notas de la canción: la altura de la caja es la nota, el largo es la duración. Las cajas **doradas** valen el doble.
 - La **curva blanca** es tu voz, dibujada todo el tiempo. Con **Aciertos en verde** activado, la caja y la curva se ponen verdes donde aciertas.
-- La **aguja de afinación** muestra de -1 a +1 semitono respecto al centro de la nota: por encima del centro estás aguda; por debajo, grave.
+- La **aguja de afinación** muestra de -1 a +1 semitono respecto al centro de la nota: por encima del centro estás aguda; por debajo, grave. Viene desactivada; `P` la muestra.
+- Los **indicadores** de la esquina solo animan, no cambian la puntuación. La **racha** sube con cada caja acertada y baja con cada error; la **cobertura** es cuánto de las últimas cajas cantaste afinado. Ellos y la curva sueltan chispas, luego humo y luego fuego. En **difícil**, un error pone la racha a cero. La dificultad y el tamaño están en **Ajustes > Volúmenes iniciales**; la dificultad se guarda con la sesión, y quien escucha ve lo mismo que tú viste.
 - La **curva de la voz original** (cuando la canción tiene la voz separada) muestra cómo lo hizo el cantante original.
 
 ![Cantando: la curva blanca es la voz, las cajas son las notas](docs/img/cantar-en.png)
@@ -203,7 +205,7 @@ En **Ajustes > Canciones y separación > Modelo de separación** puedes cambiar 
 | **Audio** | Micrófono, salida de audio, calibrar audio, mismo volumen en todas las canciones. |
 | **Micrófono y detección** | Sensibilidad, aceptar cualquier octava, rigor de la detección. |
 | **Voz y efectos** | Retorno de la voz en el altavoz y su volumen; reverberación (sala pequeña, escenario o iglesia), ecualizador (graves, medios, agudos), compresión, cortar retumbo grave y el volumen de la voz grabada. Valen para el retorno en directo y para escuchar y exportar grabaciones. |
-| **Volúmenes iniciales** | Los volúmenes de música, voz original y tu voz al empezar a cantar y al escuchar grabaciones; mostrar la curva original y la aguja; aciertos en verde; unir huecos cortos de la curva. |
+| **Volúmenes iniciales** | Los volúmenes de música, voz original y tu voz al empezar a cantar y al escuchar grabaciones; mostrar la curva original y la aguja; indicadores de racha y cobertura, con su dificultad y tamaño; aciertos en verde; unir huecos cortos de la curva. |
 | **Grabaciones** | Empezar con la grabación activada, espacio máximo, carpetas de grabaciones y de exportación. |
 | **Canciones y separación** | Carpetas de canciones, UVR y modelo de separación, cuenta de YouTube. |
 | **Apariencia e idioma** | Idioma (10 opciones o el de Windows), pantalla completa, versión. |

@@ -392,7 +392,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   no difícil.
 - `Scorer::momentum(t)` reconta do zero a cada quadro, só com as caixas já terminadas: um pulo para trás desfaz sozinho.
   Recorde pessoal = `Db::best_momentum`, recontado pelos resumos já salvos (nada novo no banco).
-- Regra da 0.25.0 medida no histórico (9 sessões de uma música de 283 caixas, notas 1943 a 5610; 27 de escalas): com os degraus 5/15/30
+- Regra da 0.25.0 medida no histórico (9 sessões de uma música de 283 caixas; 27 de escalas): com os degraus 5/15/30
   ninguém chega ao fogo; com 4/10/16 e 10% da caixa, 8 de 9 chegam (e 23 de 27 nas escalas); com 20% ou mais, ninguém.
 - Cobertura = média das últimas `RECENT` (8) caixas; dois mostradores (`Gauges`), nunca fundidos num só: pedido do dono.
   Níveis em 30/45/60%, medidos na mesma amostra: as 9 sessões chegam ao fogo, aceso em 7,5% das caixas (30/50/70: 1,8%).

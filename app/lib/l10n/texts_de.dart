@@ -1389,68 +1389,68 @@ class TextsDe extends Texts {
       'Von -1 bis +1 Halbton um die Mitte der Note; P schaltet während des Lieds um. Ändert die Punkte nicht';
 
   @override
-  String get cover => 'Cobertura';
+  String get cover => 'Abdeckung';
 
   @override
-  String get showMomentum => 'Mostrar os mostradores de embalo e cobertura';
+  String get showMomentum => 'Anzeigen für Schwung und Abdeckung zeigen';
 
   @override
   String get showMomentumHint =>
-      'Embalo sobe a cada caixa acertada e cai a cada erro. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota';
+      'Schwung steigt mit jedem getroffenen Kasten und fällt mit jedem Fehler. Abdeckung zeigt, wie viel der letzten Kästen du richtig gesungen hast. Beides ändert die Punkte nicht';
 
   @override
-  String get difficulty => 'Dificuldade dos mostradores';
+  String get difficulty => 'Schwierigkeit der Anzeigen';
 
   @override
-  String get difficultyEasy => 'Fácil';
+  String get difficultyEasy => 'Leicht';
 
   @override
-  String get difficultyMedium => 'Médio';
+  String get difficultyMedium => 'Mittel';
 
   @override
-  String get difficultyHard => 'Difícil';
+  String get difficultyHard => 'Schwer';
 
   @override
   String get difficultyHint =>
-      'Vale a partir da próxima música e fica guardada com a sessão. Quanto mais difícil, mais afinação para subir e mais se perde num erro. Não muda a nota';
+      'Gilt ab dem nächsten Lied und bleibt bei der Sitzung gespeichert. Je schwerer, desto genauer musst du singen und desto mehr kostet ein Fehler. Ändert die Punkte nicht';
 
   @override
-  String get gaugeSize => 'Tamanho dos mostradores';
+  String get gaugeSize => 'Größe der Anzeigen';
 
   @override
-  String get gaugeSizeHint => 'Vale ao cantar e ao ouvir gravações';
+  String get gaugeSizeHint => 'Gilt beim Singen und beim Anhören von Aufnahmen';
 
   @override
-  String get gaugeSmall => 'Pequeno';
+  String get gaugeSmall => 'Klein';
 
   @override
-  String get gaugeMedium => 'Médio';
+  String get gaugeMedium => 'Mittel';
 
   @override
-  String get gaugeLarge => 'Grande';
+  String get gaugeLarge => 'Groß';
 
   @override
-  String get momentumCold => 'Frio';
+  String get momentumCold => 'Kalt';
 
   @override
-  String get momentumWarm => 'Aquecendo';
+  String get momentumWarm => 'Wird warm';
 
   @override
-  String get momentumHot => 'Embalado';
+  String get momentumHot => 'In Fahrt';
 
   @override
-  String get momentumFire => 'Pegando fogo!';
+  String get momentumFire => 'Du brennst!';
 
   @override
   String bestMomentum(String count, String level) {
-    return 'Maior embalo: $count ($level)';
+    return 'Größter Schwung: $count ($level)';
   }
 
   @override
-  String get momentumRecord => 'Recorde pessoal!';
+  String get momentumRecord => 'Persönlicher Rekord!';
 
   @override
-  String get perfectRun => 'Sem errar nenhuma caixa!';
+  String get perfectRun => 'Keinen Kasten verfehlt!';
 
   @override
   String get diagQuiet => 'Zu leise';

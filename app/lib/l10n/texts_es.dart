@@ -1385,65 +1385,65 @@ class TextsEs extends Texts {
   String get cover => 'Cobertura';
 
   @override
-  String get showMomentum => 'Mostrar os mostradores de embalo e cobertura';
+  String get showMomentum => 'Mostrar los indicadores de racha y cobertura';
 
   @override
   String get showMomentumHint =>
-      'Embalo sobe a cada caixa acertada e cai a cada erro. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota';
+      'La racha sube con cada caja acertada y baja con cada error. La cobertura es cuánto de las últimas cajas cantaste afinado. No cambian la puntuación';
 
   @override
-  String get difficulty => 'Dificuldade dos mostradores';
+  String get difficulty => 'Dificultad de los indicadores';
 
   @override
   String get difficultyEasy => 'Fácil';
 
   @override
-  String get difficultyMedium => 'Médio';
+  String get difficultyMedium => 'Medio';
 
   @override
   String get difficultyHard => 'Difícil';
 
   @override
   String get difficultyHint =>
-      'Vale a partir da próxima música e fica guardada com a sessão. Quanto mais difícil, mais afinação para subir e mais se perde num erro. Não muda a nota';
+      'Vale desde la próxima canción y se guarda con la sesión. Cuanto más difícil, más afinación hace falta para subir y más se pierde con un error. No cambia la puntuación';
 
   @override
-  String get gaugeSize => 'Tamanho dos mostradores';
+  String get gaugeSize => 'Tamaño de los indicadores';
 
   @override
-  String get gaugeSizeHint => 'Vale ao cantar e ao ouvir gravações';
+  String get gaugeSizeHint => 'Vale al cantar y al escuchar grabaciones';
 
   @override
-  String get gaugeSmall => 'Pequeno';
+  String get gaugeSmall => 'Pequeño';
 
   @override
-  String get gaugeMedium => 'Médio';
+  String get gaugeMedium => 'Mediano';
 
   @override
   String get gaugeLarge => 'Grande';
 
   @override
-  String get momentumCold => 'Frio';
+  String get momentumCold => 'Frío';
 
   @override
-  String get momentumWarm => 'Aquecendo';
+  String get momentumWarm => 'Calentando';
 
   @override
-  String get momentumHot => 'Embalado';
+  String get momentumHot => 'En racha';
 
   @override
-  String get momentumFire => 'Pegando fogo!';
+  String get momentumFire => '¡En llamas!';
 
   @override
   String bestMomentum(String count, String level) {
-    return 'Maior embalo: $count ($level)';
+    return 'Mejor racha: $count ($level)';
   }
 
   @override
-  String get momentumRecord => 'Recorde pessoal!';
+  String get momentumRecord => '¡Récord personal!';
 
   @override
-  String get perfectRun => 'Sem errar nenhuma caixa!';
+  String get perfectRun => '¡Sin fallar ninguna caja!';
 
   @override
   String get diagQuiet => 'Muy bajo';

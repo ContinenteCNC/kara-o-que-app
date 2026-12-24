@@ -20,6 +20,7 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 
 - 🎶 **Spielt deine UltraStar-Songs** (`.txt` + Audio) so, wie sie sind, auch in Unterordnern.
 - 〰️ **Durchgehende Tonhöhenkurve**, mit Stimmnadel und "Treffer in Grün", um sofort zu sehen, was gezählt hat.
+- 🔥 **Anzeigen für Schwung und Abdeckung**, wie im Auto-Cockpit: Sie sprühen Funken, rauchen und fangen Feuer, wenn du triffst. Leicht, mittel oder schwer, ohne die Punkte zu ändern.
 - 🏆 **Punkte von 0 bis 10.000**, goldene Noten, Bestenliste pro Song und Verlauf jeder Person.
 - 🌍 **Optionale Weltrangliste**: Konto anlegen und die Ergebnisse, die du willst, an die Internet-Bestenliste senden. Dort steht nur dein Benutzername. Ohne Konto läuft alles offline. Jedes Ergebnis geht mit deiner aufgenommenen Stimme, mit deiner Erlaubnis, und wer ein Konto hat, kann die Sitzungen anderer anhören. [Datenschutz](PRIVACY.md#english).
 - 🎙️ **Nimm deine Stimme auf** und hör sie später mit dem Instrumental, mit Hall, Equalizer und Kompressor. Export als MP3 oder WAV. Oder exportiere ein MP4-**Video** mit der Kurve, dem Text und den steigenden Punkten.
@@ -109,7 +110,8 @@ Nach dem Benutzer kommen das Lied und der Bildschirm **Vor dem Singen**. `Tab` w
 
 - Die **Kästen** sind die Noten des Lieds: Höhe des Kastens = Tonhöhe, Länge = Dauer. **Goldene** Kästen zählen doppelt.
 - Die **weiße Kurve** ist deine Stimme, die ganze Zeit gezeichnet. Mit **Treffer in Grün** werden Kasten und Kurve grün, wo du triffst.
-- Die **Stimmnadel** zeigt -1 bis +1 Halbton von der Mitte der Note: über der Mitte singst du zu hoch, darunter zu tief.
+- Die **Stimmnadel** zeigt -1 bis +1 Halbton von der Mitte der Note: über der Mitte singst du zu hoch, darunter zu tief. Sie ist anfangs aus; `P` zeigt sie.
+- Die **Anzeigen** in der Ecke dienen nur dem Spaß und ändern die Punkte nicht. Der **Schwung** steigt mit jedem getroffenen Kasten und fällt mit jedem Fehler; die **Abdeckung** zeigt, wie viel der letzten Kästen du richtig gesungen hast. Anzeigen und Kurve sprühen Funken, dann kommt Rauch, dann Feuer. Auf **schwer** setzt ein Fehler den Schwung auf null. Schwierigkeit und Größe stehen unter **Einstellungen > Start-Lautstärken**; die Schwierigkeit wird mit der Sitzung gespeichert, und wer zuhört, sieht dasselbe wie du.
 - Die **Kurve der Originalstimme** (wenn das Lied eine getrennte Stimme hat) zeigt, wie der Originalsänger es gemacht hat.
 
 ![Beim Singen: die weiße Kurve ist die Stimme, die Kästen sind die Noten](docs/img/cantar-en.png)
@@ -203,7 +205,7 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 | **Audio** | Mikrofon, Audioausgabe, Audio kalibrieren, gleiche Lautstärke für alle Lieder. |
 | **Mikrofon und Erkennung** | Empfindlichkeit, jede Oktave akzeptieren, Strenge der Erkennung. |
 | **Stimme und Effekte** | Mithören der Stimme im Lautsprecher und seine Lautstärke; Hall (kleiner Raum, Bühne oder Kirche), Equalizer (Bässe, Mitten, Höhen), Kompression, tiefes Brummen abschneiden und Lautstärke der aufgenommenen Stimme. Gilt fürs Live-Mithören und fürs Anhören und Exportieren von Aufnahmen. |
-| **Start-Lautstärken** | Lautstärken von Musik, Originalstimme und deiner Stimme beim Singen und beim Anhören; Originalkurve und Nadel zeigen; Treffer in Grün; kurze Lücken der Kurve überbrücken. |
+| **Start-Lautstärken** | Lautstärken von Musik, Originalstimme und deiner Stimme beim Singen und beim Anhören; Originalkurve und Nadel zeigen; Anzeigen für Schwung und Abdeckung, mit Schwierigkeit und Größe; Treffer in Grün; kurze Lücken der Kurve überbrücken. |
 | **Aufnahmen** | Mit eingeschalteter Aufnahme beginnen, maximaler Platz, Aufnahme- und Exportordner. |
 | **Lieder und Trennung** | Liederordner, UVR und Trennungsmodell, YouTube-Konto. |
 | **Aussehen und Sprache** | Sprache (10 zur Wahl oder die von Windows), Vollbild, Version. |

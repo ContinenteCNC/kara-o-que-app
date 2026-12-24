@@ -997,10 +997,10 @@ class _Stage extends Fake implements Stage {
     wave: Float32List.fromList([.2, .8, 1, .4]),
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
-    showNeedle: true,
+    showNeedle: showNeedle,
     showMomentum: showMomentum,
     gaugeScale: gaugeScale,
-    difficulty: Difficulty.hard,
+    difficulty: difficulty,
     momentumSteps: Uint32List.fromList([4, 10, 16]),
     coverSteps: Float64List.fromList([.3, .45, .6]),
     exercise: false,
@@ -1061,6 +1061,37 @@ class _Stage extends Fake implements Stage {
   double cover = double.nan;
   bool showMomentum = true;
   double gaugeScale = 1;
+  Difficulty difficulty = Difficulty.hard;
+  bool showNeedle = true;
+
+  /// Como nas imagens do README: voz cantada, mostradores acesos e o ponteiro escondido, como vem de fábrica.
+  void showOff() {
+    difficulty = Difficulty.easy;
+    showNeedle = false;
+    momentum = 18;
+    cover = .63;
+    t = 5.45;
+    // Uma voz de mentira: segue as notas com vibrato, chega atrasada e desliza entre elas.
+    final ts = <double>[], ps = <double>[];
+    const notes = [(2.0, 2.8, 0), (3.0, 3.8, 1), (4.0, 4.8, 2), (5.0, 5.8, 3)];
+    for (var t = 1.95; t < 5.45; t += 1 / 60) {
+      final i = notes.lastIndexWhere((n) => n.$1 - .12 <= t);
+      if (i < 0) continue;
+      final (start, end, pitch) = notes[i];
+      if (t > end + .06) {
+        ts.add(t);
+        ps.add(double.nan);
+        continue;
+      }
+      final attack = ((t - start + .12) / .18).clamp(0.0, 1.0);
+      final from = i == 0 ? pitch - .8 : notes[i - 1].$3.toDouble();
+      final vibrato = .22 * math.sin(2 * math.pi * 5.3 * t) * attack;
+      ts.add(t);
+      ps.add(from + (pitch - from) * attack + vibrato + .08);
+    }
+    demoT = Float32List.fromList(ts);
+    demoPitch = Float32List.fromList(ps);
+  }
 
   /// Curva da voz das imagens do README.
   Float32List? demoT, demoPitch;
@@ -1243,39 +1274,16 @@ void main() {
       rust = _Rust();
       RustLib.dispose();
       RustLib.initMock(api: rust);
+      rust.stage
+        ..showOff()
+        ..t = 0;
       await tester.pumpWidget(const SizedBox());
       await sing(tester, check: false);
+      rust.stage.t = 5.45;
       // O mesmo tamanho lógico, com o dobro de pixels.
       tester.view
         ..physicalSize = const Size(2560, 1520)
         ..devicePixelRatio = 2;
-      // Uma voz de mentira: segue as notas com vibrato, chega atrasada e desliza entre elas.
-      final ts = <double>[], ps = <double>[];
-      const notes = [
-        (2.0, 2.8, 0),
-        (3.0, 3.8, 1),
-        (4.0, 4.8, 2),
-        (5.0, 5.8, 3),
-      ];
-      for (var t = 1.95; t < 5.45; t += 1 / 60) {
-        final i = notes.lastIndexWhere((n) => n.$1 - .12 <= t);
-        if (i < 0) continue;
-        final (start, end, pitch) = notes[i];
-        if (t > end + .06) {
-          ts.add(t);
-          ps.add(double.nan);
-          continue;
-        }
-        final attack = ((t - start + .12) / .18).clamp(0.0, 1.0);
-        final from = i == 0 ? pitch - .8 : notes[i - 1].$3.toDouble();
-        final vibrato = .22 * math.sin(2 * math.pi * 5.3 * t) * attack;
-        ts.add(t);
-        ps.add(from + (pitch - from) * attack + vibrato + .08);
-      }
-      rust.stage
-        ..t = 5.45
-        ..demoT = Float32List.fromList(ts)
-        ..demoPitch = Float32List.fromList(ps);
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
@@ -2130,6 +2138,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.escape);
     await go(tester, LogicalKeyboardKey.digit3);
     await shot('06-gravacoes');
+    rust.playback._stage.showOff();
     await key(tester, LogicalKeyboardKey.enter);
     await shot('07-ouvir-gravacao');
     await key(tester, LogicalKeyboardKey.escape);

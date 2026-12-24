@@ -20,6 +20,7 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 
 - 🎶 **Plays your UltraStar songs** (`.txt` + audio) as they are, in subfolders.
 - 〰️ **Continuous pitch curve**, with a tuning needle and "hits in green" to see right away what scored.
+- 🔥 **Momentum and coverage gauges**, like a car dashboard: they throw sparks, smoke and catch fire as you hit the notes. Easy, medium or hard, without touching the score.
 - 🏆 **Score from 0 to 10,000**, golden notes, per-song scoreboard and each user's history.
 - 🌍 **Optional world ranking**: create an account and send the scores you choose to the internet scoreboard. Several people can each be signed in to their own account on the same PC, and the program shows everyone's scoreboard. Only your username shows there. Without an account, everything works offline. Each score goes with your recorded voice, with your permission, and anyone with an account can listen to other people's sessions. [Privacy](PRIVACY.md#english).
 - 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV. Or export an MP4 **video** with the curve, the lyrics and the score going up.
@@ -109,7 +110,8 @@ After the user comes the song and the **Before you sing** screen. `Tab` moves be
 
 - The **boxes** are the song's notes: the box height is the pitch, the length is the duration. **Golden** boxes are worth double.
 - The **white curve** is your voice, drawn all the time. With **Hits in green** on, the box and the curve turn green where you hit the note.
-- The **tuning needle** shows -1 to +1 semitone from the center of the note: above the center you are sharp; below, flat.
+- The **tuning needle** shows -1 to +1 semitone from the center of the note: above the center you are sharp; below, flat. It is off by default; `P` shows it.
+- The **gauges** in the corner are just for fun and do not change the score. **Momentum** rises with every box you hit and falls with every miss; **coverage** is how much of the latest boxes you sang in tune. The gauges and the curve throw sparks, then smoke, then fire. On **hard**, one miss resets momentum. Difficulty and size are in **Settings > Starting volumes**; the difficulty is kept with the session, so whoever listens sees what you saw.
 - The **original voice curve** (when the song has separate vocals) shows how the original singer did it.
 
 ![Singing: the white curve is the voice, the boxes are the notes](docs/img/cantar-en.png)
@@ -203,7 +205,7 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 | **Audio** | Microphone, audio output, calibrate audio, same volume for every song. |
 | **Microphone and detection** | Sensitivity, accept any octave, detection strictness. |
 | **Voice and effects** | Voice monitoring on the speaker and its volume; reverb (small room, stage or church), EQ (bass, mids, treble), compression, cut low rumble and the recorded voice volume. They apply to live monitoring and to playing and exporting recordings. |
-| **Starting volumes** | The volumes of music, original voice and your voice when singing starts and when playing recordings; show the original curve and the needle; hits in green; bridge short gaps in the curve. |
+| **Starting volumes** | The volumes of music, original voice and your voice when singing starts and when playing recordings; show the original curve and the needle; momentum and coverage gauges, with their difficulty and size; hits in green; bridge short gaps in the curve. |
 | **Recordings** | Start with recording on, maximum space, recordings and export folders. |
 | **Songs and separation** | Songs folders, UVR and separation model, YouTube account. |
 | **Look and language** | Language (10 options or the Windows one), full screen, version. |

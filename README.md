@@ -20,6 +20,7 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 
 - 🎶 **Toca as suas músicas do UltraStar** (`.txt` + áudio), do jeito que já estão, em subpastas.
 - 〰️ **Curva contínua da voz**, com ponteiro de afinação e "acertos em verde" para ver na hora o que valeu ponto.
+- 🔥 **Mostradores de embalo e cobertura**, como num painel de carro: soltam faíscas, fumaça e pegam fogo conforme você acerta. Fácil, médio ou difícil, sem mexer na nota.
 - 🏆 **Nota de 0 a 10.000**, notas douradas, placar por música e histórico de cada usuário.
 - 🌍 **Placar mundial opcional**: crie uma conta e mande as notas que quiser para o placar mundial. Várias pessoas podem estar cada uma na sua conta no mesmo PC, e no programa aparece o placar de todo mundo. Lá aparece só o seu nome de usuário. Sem conta, tudo funciona offline. Cada nota vai com a sua voz gravada, com a sua autorização, e quem tem conta pode ouvir as sessões dos outros. [Privacidade](PRIVACY.md).
 - 🎙️ **Grave a sua voz** e ouça depois com o instrumental, com reverb, equalizador e compressor. Exporte em MP3 ou WAV. Ou exporte um **vídeo** MP4 com a curva, a letra e a nota subindo.
@@ -109,7 +110,8 @@ Depois do usuário vem a música e a tela **Antes de cantar**. `Tab` passa de um
 
 - As **caixas** são as notas da música: a altura da caixa é a nota, o comprimento é a duração. Caixas **douradas** valem o dobro.
 - A **curva branca** é a sua voz, desenhada o tempo todo. Com **Acertos em verde** ligado, a caixa e a curva ficam verdes onde você acertou.
-- O **ponteiro de afinação** mostra de -1 a +1 semitom em relação ao centro da nota: acima do centro, você está aguda; abaixo, grave.
+- O **ponteiro de afinação** mostra de -1 a +1 semitom em relação ao centro da nota: acima do centro, você está aguda; abaixo, grave. Vem desligado; `P` mostra.
+- Os **mostradores** no canto só animam, não mudam a nota. O **embalo** sobe a cada caixa acertada e cai a cada erro; a **cobertura** é quanto das últimas caixas você cantou no tom. Eles e a curva soltam faíscas, depois fumaça, depois fogo. No **difícil**, um erro zera o embalo. A dificuldade e o tamanho ficam em **Configurações > Volumes ao abrir**; a dificuldade fica guardada com a sessão, e quem ouve vê a mesma coisa que você viu.
 - A **curva da voz original** (quando a música tem a voz separada) mostra como o cantor original fez.
 
 ![Cantando: a curva branca é a voz, as caixas são as notas](docs/img/cantar-pt.png)
@@ -203,7 +205,7 @@ Em **Configurações > Músicas e separação > Modelo de separação** dá para
 | **Áudio** | Microfone, saída de som, calibrar áudio, mesmo volume em todas as músicas. |
 | **Microfone e detecção** | Sensibilidade, aceitar qualquer oitava, rigor da detecção. |
 | **Voz e efeitos** | Retorno da voz na caixa e o volume dele; reverberação (sala, palco ou igreja), equalizador (graves, médios, agudos), compressão, cortar ruído grave e o volume da voz gravada. Valem para o retorno ao vivo e para ouvir e exportar gravações. |
-| **Volumes ao abrir** | Os volumes de música, voz original e sua voz ao começar a cantar e ao ouvir gravações; mostrar a curva original e o ponteiro; acertos em verde; ligar falhas curtas da curva. |
+| **Volumes ao abrir** | Os volumes de música, voz original e sua voz ao começar a cantar e ao ouvir gravações; mostrar a curva original e o ponteiro; mostradores de embalo e cobertura, com a dificuldade e o tamanho; acertos em verde; ligar falhas curtas da curva. |
 | **Gravações** | Começar com a gravação ligada, espaço máximo, pasta das gravações e das exportações. |
 | **Músicas e separação** | Pastas de músicas, UVR e modelo de separação, conta do YouTube. |
 | **Aparência e idioma** | Idioma (10 opções ou o do Windows), tela cheia, versão. |

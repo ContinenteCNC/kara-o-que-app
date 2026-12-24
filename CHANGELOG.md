@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.25.2 (2026-12-24)
+
+- Mostradores, dificuldade e tamanho nos 10 idiomas; READMEs e imagens atualizados.
+
 ## 0.25.1 (2026-12-24)
 
 - Os mostradores de embalo e cobertura aparecem também ao ouvir gravações e sessões do placar mundial, e no vídeo exportado,

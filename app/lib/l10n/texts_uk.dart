@@ -1380,68 +1380,68 @@ class TextsUk extends Texts {
       'Від -1 до +1 півтону від центру ноти; P перемикає під час пісні. Не змінює бали';
 
   @override
-  String get cover => 'Cobertura';
+  String get cover => 'Покриття';
 
   @override
-  String get showMomentum => 'Mostrar os mostradores de embalo e cobertura';
+  String get showMomentum => 'Показувати прилади розгону й покриття';
 
   @override
   String get showMomentumHint =>
-      'Embalo sobe a cada caixa acertada e cai a cada erro. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota';
+      'Розгін зростає з кожним влучанням у блок і падає з кожною помилкою. Покриття — яку частину останніх блоків ви заспівали чисто. Вони не змінюють бали';
 
   @override
-  String get difficulty => 'Dificuldade dos mostradores';
+  String get difficulty => 'Складність приладів';
 
   @override
-  String get difficultyEasy => 'Fácil';
+  String get difficultyEasy => 'Легко';
 
   @override
-  String get difficultyMedium => 'Médio';
+  String get difficultyMedium => 'Середньо';
 
   @override
-  String get difficultyHard => 'Difícil';
+  String get difficultyHard => 'Складно';
 
   @override
   String get difficultyHint =>
-      'Vale a partir da próxima música e fica guardada com a sessão. Quanto mais difícil, mais afinação para subir e mais se perde num erro. Não muda a nota';
+      'Діє з наступної пісні та зберігається разом із сесією. Що складніше, то чистіше треба співати для зростання й то дорожча помилка. Не змінює бали';
 
   @override
-  String get gaugeSize => 'Tamanho dos mostradores';
+  String get gaugeSize => 'Розмір приладів';
 
   @override
-  String get gaugeSizeHint => 'Vale ao cantar e ao ouvir gravações';
+  String get gaugeSizeHint => 'Діє під час співу та прослуховування записів';
 
   @override
-  String get gaugeSmall => 'Pequeno';
+  String get gaugeSmall => 'Малий';
 
   @override
-  String get gaugeMedium => 'Médio';
+  String get gaugeMedium => 'Середній';
 
   @override
-  String get gaugeLarge => 'Grande';
+  String get gaugeLarge => 'Великий';
 
   @override
-  String get momentumCold => 'Frio';
+  String get momentumCold => 'Холодно';
 
   @override
-  String get momentumWarm => 'Aquecendo';
+  String get momentumWarm => 'Розігрів';
 
   @override
-  String get momentumHot => 'Embalado';
+  String get momentumHot => 'В ударі';
 
   @override
-  String get momentumFire => 'Pegando fogo!';
+  String get momentumFire => 'Вогонь!';
 
   @override
   String bestMomentum(String count, String level) {
-    return 'Maior embalo: $count ($level)';
+    return 'Найкращий розгін: $count ($level)';
   }
 
   @override
-  String get momentumRecord => 'Recorde pessoal!';
+  String get momentumRecord => 'Особистий рекорд!';
 
   @override
-  String get perfectRun => 'Sem errar nenhuma caixa!';
+  String get perfectRun => 'Жодного промаху!';
 
   @override
   String get diagQuiet => 'Занадто тихо';

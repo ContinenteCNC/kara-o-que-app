@@ -20,6 +20,7 @@ W zwykłych grach karaoke każda nuta to tak albo nie: trafiłeś w ramkę albo 
 
 - 🎶 **Odtwarza twoje piosenki UltraStar** (`.txt` + audio) takie, jakie są, w podfolderach.
 - 〰️ **Ciągła krzywa wysokości**, ze wskazówką stroju i „trafieniami na zielono”, żeby od razu widzieć, co się liczyło.
+- 🔥 **Wskaźniki rozpędu i pokrycia**, jak na desce rozdzielczej auta: iskry, dym, a potem ogień, gdy trafiasz w nuty. Łatwy, średni lub trudny, bez wpływu na wynik.
 - 🏆 **Wynik od 0 do 10 000**, złote nuty, tabela każdej piosenki i historia każdego użytkownika.
 - 🌍 **Opcjonalny ranking światowy**: załóż konto i wysyłaj wybrane wyniki do tabeli w internecie. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto. Widać tam tylko twoją nazwę użytkownika. Bez konta wszystko działa offline. Każdy wynik idzie z nagraniem twojego głosu, za twoją zgodą, a każdy, kto ma konto, może słuchać sesji innych. [Prywatność](PRIVACY.md#english).
 - 🎙️ **Nagrywaj swój głos** i odsłuchuj go z podkładem, z pogłosem, korektorem i kompresorem. Eksport do MP3 lub WAV. Możesz też wyeksportować **wideo** MP4 z krzywą, tekstem i rosnącym wynikiem.
@@ -109,7 +110,8 @@ Po użytkowniku przychodzi piosenka i ekran **Przed śpiewaniem**. `Tab` przecho
 
 - **Prostokąty** to nuty piosenki: wysokość prostokąta to wysokość dźwięku, długość to czas trwania. **Złote** prostokąty liczą się podwójnie.
 - **Biała krzywa** to twój głos, rysowany cały czas. Z włączonymi **Trafieniami na zielono** prostokąt i krzywa zielenieją tam, gdzie trafiasz.
-- **Wskazówka stroju** pokazuje od -1 do +1 półtonu względem środka nuty: powyżej środka śpiewasz za wysoko, poniżej za nisko.
+- **Wskazówka stroju** pokazuje od -1 do +1 półtonu względem środka nuty: powyżej środka śpiewasz za wysoko, poniżej za nisko. Na początku jest wyłączona; `P` ją pokazuje.
+- **Wskaźniki** w rogu są tylko dla zabawy i nie zmieniają wyniku. **Rozpęd** rośnie z każdym trafionym polem i spada z każdym błędem; **pokrycie** to część ostatnich pól zaśpiewana czysto. Wskaźniki i krzywa sypią iskrami, potem dymią, potem płoną. Na poziomie **trudnym** jeden błąd zeruje rozpęd. Trudność i rozmiar są w **Ustawienia > Głośności startowe**; trudność zapisuje się z sesją, więc słuchający widzi to samo co ty.
 - **Krzywa oryginalnego głosu** (gdy piosenka ma oddzielony głos) pokazuje, jak śpiewał oryginalny wykonawca.
 
 ![Podczas śpiewania: biała krzywa to głos, prostokąty to nuty](docs/img/cantar-en.png)
@@ -203,7 +205,7 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 | **Dźwięk** | Mikrofon, wyjście audio, kalibracja dźwięku, ta sama głośność dla wszystkich piosenek. |
 | **Mikrofon i wykrywanie** | Czułość, akceptuj każdą oktawę, surowość wykrywania. |
 | **Głos i efekty** | Odsłuch głosu w głośniku i jego głośność; pogłos (mały pokój, scena lub kościół), korektor (basy, środek, soprany), kompresja, wycięcie niskiego dudnienia i głośność nagranego głosu. Działają przy odsłuchu na żywo oraz przy odsłuchu i eksporcie nagrań. |
-| **Głośności startowe** | Głośności muzyki, oryginalnego głosu i twojego głosu na początku śpiewania i przy odsłuchu nagrań; pokazywanie oryginalnej krzywej i wskazówki; trafienia na zielono; łączenie krótkich przerw krzywej. |
+| **Głośności startowe** | Głośności muzyki, oryginalnego głosu i twojego głosu na początku śpiewania i przy odsłuchu nagrań; pokazywanie oryginalnej krzywej i wskazówki; wskaźniki rozpędu i pokrycia, z trudnością i rozmiarem; trafienia na zielono; łączenie krótkich przerw krzywej. |
 | **Nagrania** | Zaczynanie z włączonym nagrywaniem, maksymalne miejsce, foldery nagrań i eksportu. |
 | **Piosenki i separacja** | Foldery piosenek, UVR i model separacji, konto YouTube. |
 | **Wygląd i język** | Język (10 do wyboru lub język Windows), pełny ekran, wersja. |
