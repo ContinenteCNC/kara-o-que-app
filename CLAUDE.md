@@ -404,3 +404,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   gravações sem `.curva` (antes da 0.20) saem da análise da voz e podem diferir um pouco.
 - DECIDIDO pelo dono (0.25.1): tamanho em Configurações (`Number::GaugeScale`; médio = 1); efeitos na curva fortes na ponta e
   esmaecendo ao longo dela; caixas muito curtas contam como as outras (dono edita o `.txt`).
+
+## Fila do USDB recolhida e fechar o programa (0.26.0, pedidos do dono 2026-12-24)
+- Em Buscar no USDB a fila começa recolhida a cada visita (`_queueOpen`), com o resumo em uma linha (`queueNow`, o mesmo da
+  barra lateral). Fila bloqueada, falha do preparo e "Instalar o UVR" aparecem mesmo recolhida.
+- "Fechar o programa" na barra lateral chama `closeProgram`, o mesmo caminho do X da janela (`onExitRequested`).

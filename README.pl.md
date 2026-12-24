@@ -43,7 +43,7 @@ Przegląd wszystkiego, co robi program, w kolejności, w jakiej będzie ci potrz
 ### 1. Instalacja i uruchomienie
 
 1. Uruchom `Kara-o-que-Setup.exe`. Zapyta o język, zainstaluje się w folderze użytkownika (bez uprawnień administratora) i zaproponuje instalację **Ultimate Vocal Remover (UVR)**. UVR jest opcjonalny, ale bez niego program nie zmieni tonacji ani nie oddzieli głosu w nowych piosenkach. Instalator sam proponuje wersję pasującą do twojej karty graficznej.
-2. Ekran startowy ma pięć sekcji: **Śpiewaj**, **Biblioteka**, **Nagrania**, **Wyniki** i **Ustawienia**. `Ctrl+1` do `Ctrl+5` przechodzą do każdej z nich z dowolnego ekranu. `F11` włącza i wyłącza pełny ekran.
+2. Ekran startowy ma pięć sekcji: **Śpiewaj**, **Biblioteka**, **Nagrania**, **Wyniki** i **Ustawienia**. `Ctrl+1` do `Ctrl+5` przechodzą do każdej z nich z dowolnego ekranu. `F11` włącza i wyłącza pełny ekran. **Zamknij program** jest na dole paska bocznego.
 3. Używaj słuchawek. Przy głośnikach mikrofon słyszy muzykę i detektor się myli.
 4. Gdy wyjdzie nowa wersja, program powie o tym po otwarciu. Kliknij **Pobierz i zainstaluj**: pobierze instalator, sprawdzi go i otworzy. Twoje piosenki, wyniki, nagrania i ustawienia zostaną bez zmian.
 
@@ -182,7 +182,7 @@ W **Biblioteka > Dodaj piosenki** (`Ctrl+N`):
 
 ![Dodaj piosenki: USDB, folder wejściowy i przygotowanie](docs/img/tutorial-en/05-adicionar-musicas.png)
 
-**Szukaj w USDB**: zaloguj się kontem ze strony (**Zapamiętaj na tym PC** zapisuje hasło w Menedżerze poświadczeń Windows; potem pole pokazuje tylko kropki, a program czeka, aż klikniesz **Zaloguj**). Szukaj po wykonawcy i tytule; **Więcej opcji wyszukiwania** daje te same pola co strona (edycja, język, gatunek, rok, autor, kolejność, utwory na stronę, tylko ze złotymi nutami, tylko sprawdzone [SC]). Kliknij utwór, aby dodać go do **kolejki**: program czeka przed każdym pobraniem odliczanie, którego wymaga strona, jak w przeglądarce (kto wysłał własne utwory do USDB, czeka krócej), a `.txt` sam trafia do folderu wejściowego. Z **Automatycznie przygotowuj nowe utwory** (Ustawienia > Piosenki i separacja, domyślnie włączone) każdy utwór od razu idzie do przygotowania: dźwięki z YouTube pobierają się równocześnie (domyślnie do 5), a głos jest oddzielany po jednym utworze. Kolejka działa dalej, gdy wyjdziesz z ekranu lub zamkniesz program.
+**Szukaj w USDB**: zaloguj się kontem ze strony (**Zapamiętaj na tym PC** zapisuje hasło w Menedżerze poświadczeń Windows; potem pole pokazuje tylko kropki, a program czeka, aż klikniesz **Zaloguj**). Szukaj po wykonawcy i tytule; **Więcej opcji wyszukiwania** daje te same pola co strona (edycja, język, gatunek, rok, autor, kolejność, utwory na stronę, tylko ze złotymi nutami, tylko sprawdzone [SC]). Kliknij utwór, aby dodać go do **kolejki**: program czeka przed każdym pobraniem odliczanie, którego wymaga strona, jak w przeglądarce (kto wysłał własne utwory do USDB, czeka krócej), a `.txt` sam trafia do folderu wejściowego. Z **Automatycznie przygotowuj nowe utwory** (Ustawienia > Piosenki i separacja, domyślnie włączone) każdy utwór od razu idzie do przygotowania: dźwięki z YouTube pobierają się równocześnie (domyślnie do 5), a głos jest oddzielany po jednym utworze. Kolejka działa dalej, gdy wyjdziesz z ekranu lub zamkniesz program. Jest zwinięta do jednej linii; kliknij tytuł, aby zobaczyć listę.
 
 ![Szukaj w USDB: więcej opcji i kolejka z odliczaniem strony](docs/usdb/3-buscar-en.png)
 

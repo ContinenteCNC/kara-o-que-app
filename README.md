@@ -43,7 +43,7 @@ Um passeio por tudo o que o programa faz, na ordem em que você vai precisar. Tu
 ### 1. Instalar e abrir
 
 1. Rode o `Kara-o-que-Setup.exe`. Ele pergunta o idioma, instala na sua pasta de usuário (sem pedir administrador) e oferece instalar o **Ultimate Vocal Remover (UVR)**. O UVR é opcional, mas sem ele o programa não muda o tom nem separa a voz de músicas novas. O instalador já sugere a versão certa para a sua placa de vídeo.
-2. Ao abrir, a tela inicial tem cinco seções: **Cantar**, **Biblioteca**, **Gravações**, **Placar** e **Configurações**. `Ctrl+1` a `Ctrl+5` pulam direto para cada uma, de qualquer tela. `F11` liga e desliga a tela cheia.
+2. Ao abrir, a tela inicial tem cinco seções: **Cantar**, **Biblioteca**, **Gravações**, **Placar** e **Configurações**. `Ctrl+1` a `Ctrl+5` pulam direto para cada uma, de qualquer tela. `F11` liga e desliga a tela cheia. **Fechar o programa** fica no fim da barra lateral.
 3. Use fone de ouvido. Pela caixa de som, o microfone ouve a música e o detector se confunde.
 4. Quando sai uma versão nova, o programa avisa ao abrir. Clique em **Baixar e instalar**: ele baixa, confere e abre o instalador. As suas músicas, notas, gravações e configurações ficam como estão.
 
@@ -182,7 +182,7 @@ Em **Biblioteca > Adicionar músicas** (`Ctrl+N`):
 
 ![Adicionar músicas: USDB, pasta de entrada e preparar](docs/img/tutorial/05-adicionar-musicas.png)
 
-**Buscar no USDB**: entre com a conta do site (**Lembrar neste PC** guarda a senha no Gerenciador de Credenciais do Windows; depois a caixa mostra só pontos e o programa espera você clicar em **Entrar**). Busque por artista e título; **Mais opções de busca** traz os mesmos campos do site (edição, idioma, gênero, ano, criador, ordem, músicas por página, só com notas douradas, só conferidas [SC]). Clique numa música para pô-la na **fila**: o programa espera a contagem que o site pede antes de cada download, como no navegador (quem enviou músicas próprias ao USDB espera menos), e o `.txt` vai sozinho para a pasta de entrada. Com **Preparar músicas novas automaticamente** (Configurações > Músicas e separação, ligado por padrão), cada música segue direto para o preparo: os áudios do YouTube baixam juntos (até 5 por padrão) e a voz é separada uma música por vez. A fila continua se você sair da tela ou fechar o programa.
+**Buscar no USDB**: entre com a conta do site (**Lembrar neste PC** guarda a senha no Gerenciador de Credenciais do Windows; depois a caixa mostra só pontos e o programa espera você clicar em **Entrar**). Busque por artista e título; **Mais opções de busca** traz os mesmos campos do site (edição, idioma, gênero, ano, criador, ordem, músicas por página, só com notas douradas, só conferidas [SC]). Clique numa música para pô-la na **fila**: o programa espera a contagem que o site pede antes de cada download, como no navegador (quem enviou músicas próprias ao USDB espera menos), e o `.txt` vai sozinho para a pasta de entrada. Com **Preparar músicas novas automaticamente** (Configurações > Músicas e separação, ligado por padrão), cada música segue direto para o preparo: os áudios do YouTube baixam juntos (até 5 por padrão) e a voz é separada uma música por vez. A fila continua se você sair da tela ou fechar o programa. Ela aparece recolhida em uma linha; clique no título para ver a lista.
 
 ![Buscar no USDB: mais opções e a fila com a contagem do site](docs/usdb/3-buscar-pt.png)
 

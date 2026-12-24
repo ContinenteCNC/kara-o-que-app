@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.26.1 (2026-12-24)
+
+- Fila do USDB recolhida e "Fechar o programa" nos 10 idiomas; READMEs atualizados.
+
 ## 0.26.0 (2026-12-24)
 
 - Buscar no USDB: a fila de músicas novas começa recolhida, em uma linha com quantas estão prontas, quantas falharam e o que está

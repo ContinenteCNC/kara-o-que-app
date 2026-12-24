@@ -1681,7 +1681,7 @@ class TextsNl extends Texts {
   String get closeAnyway => 'Sluiten';
 
   @override
-  String get closeProgram => 'Fechar o programa';
+  String get closeProgram => 'Programma sluiten';
 
   @override
   String get separationModel => 'Scheidingsmodel';
@@ -2546,19 +2546,19 @@ class TextsNl extends Texts {
   String get usdbQueueContinue => 'Doorgaan';
 
   @override
-  String get usdbQueueShow => 'Mostrar a fila';
+  String get usdbQueueShow => 'Wachtrij tonen';
 
   @override
-  String get usdbQueueHide => 'Recolher a fila';
+  String get usdbQueueHide => 'Wachtrij inklappen';
 
   @override
   String usdbQueueReady(String ready, String total) {
-    return '$ready de $total prontas';
+    return '$ready van $total klaar';
   }
 
   @override
   String usdbQueueFailed(String count) {
-    return '$count com problema';
+    return '$count met problemen';
   }
 
   @override

@@ -43,7 +43,7 @@ A tour of everything the program does, in the order you will need it. Everything
 ### 1. Install and open
 
 1. Run `Kara-o-que-Setup.exe`. It asks for the language, installs into your user folder (no administrator rights) and offers to install **Ultimate Vocal Remover (UVR)**. UVR is optional, but without it the program can't change the key or split the voice of new songs. The installer suggests the right version for your graphics card.
-2. The main screen has five sections: **Sing**, **Library**, **Recordings**, **Scores** and **Settings**. `Ctrl+1` to `Ctrl+5` jump to each of them from any screen. `F11` toggles full screen.
+2. The main screen has five sections: **Sing**, **Library**, **Recordings**, **Scores** and **Settings**. `Ctrl+1` to `Ctrl+5` jump to each of them from any screen. `F11` toggles full screen. **Close the program** is at the bottom of the sidebar.
 3. Use headphones. With speakers, the microphone hears the music and the detector gets confused.
 4. When a new version comes out, the program tells you when it opens. Click **Download and install**: it downloads, checks and opens the installer. Your songs, scores, recordings and settings stay as they are.
 
@@ -182,7 +182,7 @@ In **Library > Add songs** (`Ctrl+N`):
 
 ![Add songs: USDB, input folder and prepare](docs/img/tutorial-en/05-adicionar-musicas.png)
 
-**Search USDB**: sign in with your account on the site (**Remember on this PC** keeps the password in the Windows Credential Manager; after that the box only shows dots and the program waits for you to click **Sign in**). Search by artist and title; **More search options** brings the same fields as the site (edition, language, genre, year, creator, order, songs per page, only with golden notes, only checked [SC]). Click a song to add it to the **queue**: the program waits the countdown the site asks for before each download, as in the browser (people who uploaded their own songs to USDB wait less), and the `.txt` goes into the input folder by itself. With **Prepare new songs automatically** (Settings > Songs and separation, on by default), each song goes straight to preparation: YouTube audio downloads run together (up to 5 by default) and the voice is separated one song at a time. The queue keeps going if you leave the screen or close the program.
+**Search USDB**: sign in with your account on the site (**Remember on this PC** keeps the password in the Windows Credential Manager; after that the box only shows dots and the program waits for you to click **Sign in**). Search by artist and title; **More search options** brings the same fields as the site (edition, language, genre, year, creator, order, songs per page, only with golden notes, only checked [SC]). Click a song to add it to the **queue**: the program waits the countdown the site asks for before each download, as in the browser (people who uploaded their own songs to USDB wait less), and the `.txt` goes into the input folder by itself. With **Prepare new songs automatically** (Settings > Songs and separation, on by default), each song goes straight to preparation: YouTube audio downloads run together (up to 5 by default) and the voice is separated one song at a time. The queue keeps going if you leave the screen or close the program. It shows collapsed in one line; click its title to see the list.
 
 ![Search USDB: more options and the queue with the site's countdown](docs/usdb/3-buscar-en.png)
 

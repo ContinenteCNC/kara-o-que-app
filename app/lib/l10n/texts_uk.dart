@@ -1672,7 +1672,7 @@ class TextsUk extends Texts {
   String get closeAnyway => 'Закрити';
 
   @override
-  String get closeProgram => 'Fechar o programa';
+  String get closeProgram => 'Закрити програму';
 
   @override
   String get separationModel => 'Модель розділення';
@@ -2531,19 +2531,19 @@ class TextsUk extends Texts {
   String get usdbQueueContinue => 'Продовжити';
 
   @override
-  String get usdbQueueShow => 'Mostrar a fila';
+  String get usdbQueueShow => 'Показати чергу';
 
   @override
-  String get usdbQueueHide => 'Recolher a fila';
+  String get usdbQueueHide => 'Згорнути чергу';
 
   @override
   String usdbQueueReady(String ready, String total) {
-    return '$ready de $total prontas';
+    return 'готово $ready з $total';
   }
 
   @override
   String usdbQueueFailed(String count) {
-    return '$count com problema';
+    return 'з проблемами: $count';
   }
 
   @override
