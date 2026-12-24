@@ -6151,6 +6151,18 @@ impl SseDecode for Vec<f32> {
     }
 }
 
+impl SseDecode for Vec<f64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<f64>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<i32> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -7347,6 +7359,7 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_showMomentum = <bool>::sse_decode(deserializer);
         let mut var_momentumSteps = <Vec<u32>>::sse_decode(deserializer);
+        let mut var_coverSteps = <Vec<f64>>::sse_decode(deserializer);
         let mut var_exercise = <bool>::sse_decode(deserializer);
         let mut var_guest = <bool>::sse_decode(deserializer);
         let mut var_greenHits = <bool>::sse_decode(deserializer);
@@ -7391,6 +7404,7 @@ impl SseDecode for crate::api::stage::SongView {
             show_needle: var_showNeedle,
             show_momentum: var_showMomentum,
             momentum_steps: var_momentumSteps,
+            cover_steps: var_coverSteps,
             exercise: var_exercise,
             guest: var_guest,
             green_hits: var_greenHits,
@@ -9280,6 +9294,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.show_needle.into_into_dart().into_dart(),
             self.show_momentum.into_into_dart().into_dart(),
             self.momentum_steps.into_into_dart().into_dart(),
+            self.cover_steps.into_into_dart().into_dart(),
             self.exercise.into_into_dart().into_dart(),
             self.guest.into_into_dart().into_dart(),
             self.green_hits.into_into_dart().into_dart(),
@@ -10101,6 +10116,16 @@ impl SseEncode for Vec<f32> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <f32>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<f64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <f64>::sse_encode(item, serializer);
         }
     }
 }
@@ -11046,6 +11071,7 @@ impl SseEncode for crate::api::stage::SongView {
         <bool>::sse_encode(self.show_needle, serializer);
         <bool>::sse_encode(self.show_momentum, serializer);
         <Vec<u32>>::sse_encode(self.momentum_steps, serializer);
+        <Vec<f64>>::sse_encode(self.cover_steps, serializer);
         <bool>::sse_encode(self.exercise, serializer);
         <bool>::sse_encode(self.guest, serializer);
         <bool>::sse_encode(self.green_hits, serializer);

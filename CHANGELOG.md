@@ -3,9 +3,10 @@
 ## 0.25.0 (2026-12-24)
 
 - Dois mostradores no canto de cima da tela de canto, como um painel de carro (pedido do dono, primeira versão para teste).
-  **Embalo**: cada caixa acertada soma 1, e o ponteiro vai de Frio a Aquecendo (4), Embalado (10) e Pegando fogo (16), com
-  cor, tremor, faíscas, chamas e um rastro de fogo na curva; uma caixa errada desce um nível inteiro, sem zerar tudo.
-  **Cobertura**: quanto das últimas 8 caixas foi cantado no tom. Caixa pulada não conta. Não mudam a nota.
+  **Embalo**: cada caixa acertada soma 1, e o ponteiro vai de Frio a Aquecendo (4), Embalado (10) e Pegando fogo (16), e
+  no fogo a curva ganha um rastro; uma caixa errada desce um nível inteiro, sem zerar tudo. **Cobertura**: quanto das
+  últimas 8 caixas foi cantado no tom, com níveis em 30, 45 e 60%. Nos dois: faíscas no nível 2, fumaça e faíscas no 3,
+  fogo no 4. Caixa pulada não conta. Não mudam a nota.
 - O resultado mostra o maior embalo, o recorde pessoal na música e se nenhuma caixa foi errada. Liga e desliga em
   Configurações.
 - O ponteiro de afinação vem desligado (pedido do dono); quem já tinha mexido na opção fica como estava. P continua mudando.

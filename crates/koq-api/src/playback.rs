@@ -371,6 +371,7 @@ impl Session {
             show_needle: false,
             show_momentum: false,
             momentum_steps: koq_core::momentum::RULES.steps.to_vec(),
+            cover_steps: koq_core::momentum::RULES.cover.to_vec(),
             exercise: koq_core::scale::is_exercise(&self.song),
             guest: false,
             green_hits,

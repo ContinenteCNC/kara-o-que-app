@@ -12,6 +12,8 @@ pub struct Rules {
     pub steps: [u32; 3],
     /// Quantos níveis uma caixa errada desce.
     pub drop: usize,
+    /// Cobertura (0 a 1) a partir da qual o outro mostrador passa a cada um dos mesmos níveis.
+    pub cover: [f64; 3],
 }
 
 /// Medidos em sessões de verdade (0.25.0, ver CLAUDE.md): exigindo 20% da caixa, ninguém chegava ao fogo numa música.
@@ -19,6 +21,7 @@ pub const RULES: Rules = Rules {
     hit: 0.1,
     steps: [4, 10, 16],
     drop: 1,
+    cover: [0.3, 0.45, 0.6],
 };
 
 impl Rules {
@@ -34,6 +37,8 @@ impl Rules {
 
 /// Quantas das últimas caixas entram no mostrador de cobertura.
 pub const RECENT: usize = 8;
+/// Antes de tantas caixas a média saltaria a cada uma: ainda não há cobertura.
+pub const ENOUGH: usize = 4;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Momentum {
@@ -43,7 +48,8 @@ pub struct Momentum {
     pub peak: u32,
     pub hits: u32,
     pub misses: u32,
-    /// Cobertura: quanto das últimas [`RECENT`] caixas foi cantado no tom, 0 a 1. `None` = nenhuma ainda.
+    /// Cobertura: quanto das últimas [`RECENT`] caixas foi cantado no tom, 0 a 1. `None` = menos de
+    /// [`ENOUGH`] caixas.
     pub cover: Option<f64>,
 }
 
@@ -66,7 +72,8 @@ impl Momentum {
                 m.count = rules.after_miss(m.count);
             }
         }
-        m.cover = (!recent.is_empty()).then(|| recent.iter().sum::<f64>() / recent.len() as f64);
+        m.cover =
+            (recent.len() >= ENOUGH).then(|| recent.iter().sum::<f64>() / recent.len() as f64);
         m
     }
 
@@ -101,8 +108,8 @@ mod tests {
 
     #[test]
     fn cover_is_the_mean_of_the_last_boxes() {
-        assert_eq!(Momentum::of(&RULES, []).cover, None);
-        assert_eq!(Momentum::of(&RULES, [1.0, 0.5]).cover, Some(0.75));
+        assert_eq!(Momentum::of(&RULES, [1.0; ENOUGH - 1]).cover, None);
+        assert_eq!(Momentum::of(&RULES, [1.0, 0.5, 1.0, 0.5]).cover, Some(0.75));
         let mut hits = vec![0.0; 20];
         hits.extend([0.5; RECENT]);
         assert_eq!(Momentum::of(&RULES, hits).cover, Some(0.5));

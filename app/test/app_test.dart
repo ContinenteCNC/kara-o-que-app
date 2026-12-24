@@ -993,6 +993,7 @@ class _Stage extends Fake implements Stage {
     showNeedle: true,
     showMomentum: showMomentum,
     momentumSteps: Uint32List.fromList([4, 10, 16]),
+    coverSteps: Float64List.fromList([.3, .45, .6]),
     exercise: false,
     greenHits: true,
     curveGap: 0,
@@ -2870,7 +2871,7 @@ void main() {
   ) async {
     await sing(tester);
     expect(find.byType(Gauges), findsOneWidget);
-    // Cada nível desenha os seus efeitos; a queda solta fumaça, e um pulo não.
+    // Cada nível desenha os seus efeitos nos dois mostradores.
     for (final (t, count) in [
       (2.0, 1),
       (2.5, 4),
@@ -2883,7 +2884,8 @@ void main() {
     ]) {
       rust.stage
         ..t = t
-        ..momentum = count;
+        ..momentum = count
+        ..cover = math.min(1, count / 20);
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pump(const Duration(milliseconds: 16));
       expect(tester.takeException(), isNull);

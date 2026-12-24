@@ -5560,6 +5560,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Float64List;
+  }
+
+  @protected
   Int32List dco_decode_list_prim_i_32_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Int32List;
@@ -6284,8 +6290,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SongView dco_decode_song_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 43)
-      throw Exception('unexpected arr length: expect 43 but see ${arr.length}');
+    if (arr.length != 44)
+      throw Exception('unexpected arr length: expect 44 but see ${arr.length}');
     return SongView(
       artist: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
@@ -6305,31 +6311,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       showNeedle: dco_decode_bool(arr[15]),
       showMomentum: dco_decode_bool(arr[16]),
       momentumSteps: dco_decode_list_prim_u_32_strict(arr[17]),
-      exercise: dco_decode_bool(arr[18]),
-      guest: dco_decode_bool(arr[19]),
-      greenHits: dco_decode_bool(arr[20]),
-      curveGap: dco_decode_f_64(arr[21]),
-      monitor: dco_decode_bool(arr[22]),
-      monitorDb: dco_decode_f_64(arr[23]),
-      voiceFile: dco_decode_opt_String(arr[24]),
-      gateDb: dco_decode_f_64(arr[25]),
-      threshold: dco_decode_f_64(arr[26]),
-      tolerance: dco_decode_f_64(arr[27]),
-      window: dco_decode_u_32(arr[28]),
-      analyses: dco_decode_f_64(arr[29]),
-      minHz: dco_decode_f_64(arr[30]),
-      maxHz: dco_decode_f_64(arr[31]),
-      anyOctave: dco_decode_bool(arr[32]),
-      hasVocal: dco_decode_bool(arr[33]),
-      musicVolume: dco_decode_f_64(arr[34]),
-      vocalVolume: dco_decode_f_64(arr[35]),
-      record: dco_decode_bool(arr[36]),
-      best: dco_decode_opt_box_autoadd_i_64(arr[37]),
-      microphone: dco_decode_String(arr[38]),
-      output: dco_decode_String(arr[39]),
-      fallback: dco_decode_bool(arr[40]),
-      recordingsToDelete: dco_decode_u_32(arr[41]),
-      recordingsMaxMb: dco_decode_f_64(arr[42]),
+      coverSteps: dco_decode_list_prim_f_64_strict(arr[18]),
+      exercise: dco_decode_bool(arr[19]),
+      guest: dco_decode_bool(arr[20]),
+      greenHits: dco_decode_bool(arr[21]),
+      curveGap: dco_decode_f_64(arr[22]),
+      monitor: dco_decode_bool(arr[23]),
+      monitorDb: dco_decode_f_64(arr[24]),
+      voiceFile: dco_decode_opt_String(arr[25]),
+      gateDb: dco_decode_f_64(arr[26]),
+      threshold: dco_decode_f_64(arr[27]),
+      tolerance: dco_decode_f_64(arr[28]),
+      window: dco_decode_u_32(arr[29]),
+      analyses: dco_decode_f_64(arr[30]),
+      minHz: dco_decode_f_64(arr[31]),
+      maxHz: dco_decode_f_64(arr[32]),
+      anyOctave: dco_decode_bool(arr[33]),
+      hasVocal: dco_decode_bool(arr[34]),
+      musicVolume: dco_decode_f_64(arr[35]),
+      vocalVolume: dco_decode_f_64(arr[36]),
+      record: dco_decode_bool(arr[37]),
+      best: dco_decode_opt_box_autoadd_i_64(arr[38]),
+      microphone: dco_decode_String(arr[39]),
+      output: dco_decode_String(arr[40]),
+      fallback: dco_decode_bool(arr[41]),
+      recordingsToDelete: dco_decode_u_32(arr[42]),
+      recordingsMaxMb: dco_decode_f_64(arr[43]),
     );
   }
 
@@ -7144,6 +7151,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getFloat32List(len_);
+  }
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getFloat64List(len_);
   }
 
   @protected
@@ -8158,6 +8172,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_showNeedle = sse_decode_bool(deserializer);
     var var_showMomentum = sse_decode_bool(deserializer);
     var var_momentumSteps = sse_decode_list_prim_u_32_strict(deserializer);
+    var var_coverSteps = sse_decode_list_prim_f_64_strict(deserializer);
     var var_exercise = sse_decode_bool(deserializer);
     var var_guest = sse_decode_bool(deserializer);
     var var_greenHits = sse_decode_bool(deserializer);
@@ -8202,6 +8217,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       showNeedle: var_showNeedle,
       showMomentum: var_showMomentum,
       momentumSteps: var_momentumSteps,
+      coverSteps: var_coverSteps,
       exercise: var_exercise,
       guest: var_guest,
       greenHits: var_greenHits,
@@ -9052,6 +9068,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putFloat64List(self);
+  }
+
+  @protected
   void sse_encode_list_prim_i_32_strict(
     Int32List self,
     SseSerializer serializer,
@@ -9850,6 +9876,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.showNeedle, serializer);
     sse_encode_bool(self.showMomentum, serializer);
     sse_encode_list_prim_u_32_strict(self.momentumSteps, serializer);
+    sse_encode_list_prim_f_64_strict(self.coverSteps, serializer);
     sse_encode_bool(self.exercise, serializer);
     sse_encode_bool(self.guest, serializer);
     sse_encode_bool(self.greenHits, serializer);

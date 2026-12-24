@@ -384,4 +384,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Medido no histórico (9 sessões de uma música de 283 caixas, notas 1943 a 5610; 27 de escalas): com os degraus 5/15/30
   ninguém chega ao fogo; com 4/10/16 e 10% da caixa, 8 de 9 chegam (e 23 de 27 nas escalas); com 20% ou mais, ninguém.
 - Cobertura = média das últimas `RECENT` (8) caixas; dois mostradores (`Gauges`), nunca fundidos num só: pedido do dono.
+  Níveis em 30/45/60%, medidos na mesma amostra: as 9 sessões chegam ao fogo, aceso em 7,5% das caixas (30/50/70: 1,8%).
+  Metade das passagens durava uma caixa só: por isso o nível só desce 5 pontos abaixo do degrau (`_slack`).
+- DECIDIDO pelo dono: nos dois, faíscas no nível 2, fumaça com faíscas no 3, fogo no 4; moldura de painel de carro. A fumaça
+  só quer dizer "fogo perto": a queda por erro é um tranco do ponteiro e o aro vermelho.
 - A animação (`screens/momentum.dart`) anda com o tempo da música, então para na pausa. Não aparece nas gravações nem no vídeo.

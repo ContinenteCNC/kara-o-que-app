@@ -480,6 +480,7 @@ impl Running {
             show_needle: o.show_needle,
             show_momentum: o.show_momentum,
             momentum_steps: koq_core::momentum::RULES.steps.to_vec(),
+            cover_steps: koq_core::momentum::RULES.cover.to_vec(),
             exercise: koq_core::scale::is_exercise(&o.song),
             guest: o.guest,
             green_hits: Toggle::GreenHits.read(&d.config),

@@ -610,6 +610,9 @@ class SongView {
   /// Caixas a partir das quais o medidor passa a aquecendo, embalado e pegando fogo.
   final Uint32List momentumSteps;
 
+  /// Cobertura (0 a 1) a partir da qual o outro mostrador passa aos mesmos níveis.
+  final Float64List coverSteps;
+
   /// Escala de treino feita pelo programa.
   final bool exercise;
 
@@ -682,6 +685,7 @@ class SongView {
     required this.showNeedle,
     required this.showMomentum,
     required this.momentumSteps,
+    required this.coverSteps,
     required this.exercise,
     required this.guest,
     required this.greenHits,
@@ -729,6 +733,7 @@ class SongView {
       showNeedle.hashCode ^
       showMomentum.hashCode ^
       momentumSteps.hashCode ^
+      coverSteps.hashCode ^
       exercise.hashCode ^
       guest.hashCode ^
       greenHits.hashCode ^
@@ -778,6 +783,7 @@ class SongView {
           showNeedle == other.showNeedle &&
           showMomentum == other.showMomentum &&
           momentumSteps == other.momentumSteps &&
+          coverSteps == other.coverSteps &&
           exercise == other.exercise &&
           guest == other.guest &&
           greenHits == other.greenHits &&

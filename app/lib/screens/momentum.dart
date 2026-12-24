@@ -15,8 +15,8 @@ enum Heat {
   fire;
 
   /// O nível de um contador; os degraus vêm do Rust.
-  static Heat of(int count, List<int> steps) =>
-      values[steps.where((s) => count >= s).length];
+  static Heat of(num value, List<num> steps) =>
+      values[steps.where((s) => value >= s).length];
 
   Color get color => switch (this) {
     cold => Palco.secondary,
@@ -40,7 +40,8 @@ double scatter(num n) {
 }
 
 /// Dois mostradores: embalo (sobe a cada caixa acertada, e uma errada desce um nível) e cobertura (quanto das
-/// últimas caixas foi cantado no tom). Só mostram; não mudam a nota.
+/// últimas caixas foi cantado no tom). Só mostram; não mudam a nota. Nos dois, o segundo nível solta faíscas, o
+/// terceiro também fumaça, cada vez mais grossa, e no quarto elas acendem o fogo; um erro que derruba o embalo dá um tranco no ponteiro.
 ///
 /// Toda a animação anda com o tempo da música: em pausa, ela para junto.
 class Gauges extends StatefulWidget {
@@ -56,7 +57,11 @@ class Gauges extends StatefulWidget {
 }
 
 class _GaugesState extends State<Gauges> {
-  late final _motion = _Motion(widget.song.momentumSteps, widget.frame.value);
+  late final _motion = _Motion(
+    widget.song.momentumSteps,
+    widget.song.coverSteps,
+    widget.frame.value,
+  );
 
   @override
   void initState() {
@@ -83,7 +88,7 @@ class _GaugesState extends State<Gauges> {
 
 /// O que muda de um quadro para o outro.
 class _Motion {
-  _Motion(this.steps, Frame first)
+  _Motion(this.steps, this.coverSteps, Frame first)
     : t = first.t,
       count = first.momentum,
       cover = first.cover {
@@ -92,13 +97,14 @@ class _Motion {
   }
 
   final List<int> steps;
+  final List<double> coverSteps;
   double t;
   int count;
 
   /// Onde o ponteiro está no arco, de 0 a 1; ele desliza até o lugar do contador.
   late double needle;
 
-  /// Cobertura das últimas caixas (0 a 1; `NaN` = nenhuma ainda) e onde o ponteiro dela está.
+  /// Cobertura das últimas caixas (0 a 1; `NaN` = ainda são poucas) e onde o ponteiro dela está.
   double cover;
   late double coverNeedle;
   double get _known => cover.isNaN ? 0 : cover;
@@ -107,6 +113,22 @@ class _Motion {
   double up = -10, down = -10;
 
   Heat get heat => Heat.of(count, steps);
+
+  /// O nível da cobertura. Ela oscila em volta dos degraus: para descer, precisa cair [_slack] abaixo deles, senão o
+  /// fogo piscaria.
+  late Heat coverHeat = Heat.of(_known, coverSteps);
+  static const _slack = .05;
+
+  /// Instantes (s da música) em que cada mostrador pegou fogo.
+  double lit = -10, coverLit = -10;
+
+  /// Quanto falta para o fogo, de 0 (entrou no terceiro nível) a 1.
+  double get near => (needle * 4 - Heat.hot.index).clamp(0, 1);
+  double get coverNear =>
+      ((coverNeedle - coverSteps[1]) / (coverSteps[2] - coverSteps[1])).clamp(
+        0,
+        1,
+      );
 
   /// Cada nível ocupa um quarto do arco; o último enche em tantas caixas quantas levou para chegar nele.
   double _place(int count) {
@@ -125,12 +147,22 @@ class _Motion {
       count = f.momentum;
       needle = _place(count);
       coverNeedle = _known;
-      up = down = -10;
+      up = down = lit = coverLit = -10;
+      coverHeat = Heat.of(_known, coverSteps);
       return;
     }
     if (f.momentum > count) up = t;
     if (f.momentum < count) down = t;
+    if (heat != Heat.fire && Heat.of(f.momentum, steps) == Heat.fire) lit = t;
     count = f.momentum;
+    final now = Heat.of(_known, coverSteps);
+    final held = Heat.of(_known + _slack, coverSteps);
+    if (now.index > coverHeat.index) {
+      coverHeat = now;
+      if (now == Heat.fire) coverLit = t;
+    } else if (held.index < coverHeat.index) {
+      coverHeat = held;
+    }
     final ease = 1 - math.exp(-dt * 9);
     needle += (_place(count) - needle) * ease;
     coverNeedle += (_known - coverNeedle) * ease;
@@ -175,18 +207,41 @@ class _GaugesPainter extends CustomPainter {
     final pulse = heat == Heat.cold
         ? 0.0
         : math.exp(-math.max(0, t - m.up) * 6);
-    final smoke = (t - m.down) / 1.2;
-    // Tremor: leve no embalado, mais forte no fogo.
-    final shake = switch (heat) {
-      Heat.hot => .7,
-      Heat.fire => 1.3,
-      _ => 0.0,
-    };
+    // Caiu de nível: o ponteiro treme forte e o aro acende em vermelho, por meio segundo.
+    final fall = math.exp(-math.max(0, t - m.down) * 6);
     final middle = size.height - 74;
     final left = Offset(70, middle), right = Offset(size.width - 70, middle);
+    final coverHeat = m.coverHeat;
 
-    // As chamas saem por trás da moldura.
-    if (heat == Heat.fire) _flames(canvas, left, _face + 5, t);
+    // Fumaça e chamas saem por trás da moldura.
+    for (final (center, place, h, near, lit) in [
+      (left, m.needle, heat, m.near, m.lit),
+      (right, m.coverNeedle, coverHeat, m.coverNear, m.coverLit),
+    ]) {
+      if (h == Heat.hot) _smoke(canvas, center, near, t);
+      if (h == Heat.fire) {
+        // O fogo nasce num clarão e cresce em meio segundo.
+        final age = t - lit;
+        _flames(canvas, center, _face + 5, place, math.min(1, age / .5), t);
+        final flash = math.exp(-age * 7);
+        if (flash > .02) {
+          final glow = _face + 24 + 22 * (1 - flash);
+          const light = Color(0xFFFFE9A8);
+          canvas.drawCircle(
+            center,
+            glow,
+            Paint()
+              ..shader = RadialGradient(
+                colors: [
+                  light.withValues(alpha: flash),
+                  light.withValues(alpha: 0),
+                ],
+                stops: const [.65, 1],
+              ).createShader(Rect.fromCircle(center: center, radius: glow)),
+          );
+        }
+      }
+    }
     _cowl(canvas, size, left, right);
 
     _dial(
@@ -199,39 +254,62 @@ class _GaugesPainter extends CustomPainter {
       color: heat.color,
       dim: heat == Heat.cold,
       pulse: pulse,
-      wobble: .012 * shake * math.sin(t * 61),
+      fall: fall,
+      wobble: _shake(heat, t) + .07 * fall * math.sin((t - m.down) * 45),
     );
-    final cover = m.cover.isNaN ? null : m.coverNeedle;
-    final quality = switch (m.coverNeedle) {
-      < .25 => Palco.bad,
-      < .5 => Palco.amber,
-      _ => Palco.good,
-    };
+    final unknown = m.cover.isNaN;
     _dial(
       canvas,
       right,
       place: m.coverNeedle,
-      zones: const [(0, Palco.bad), (.25, Palco.amber), (.5, Palco.good)],
-      number: cover == null ? '–' : percent(m.cover),
+      zones: [
+        for (final h in Heat.values)
+          (h == Heat.cold ? 0 : m.coverSteps[h.index - 1], h.color),
+      ],
+      number: unknown ? '–' : percent(m.cover),
       name: tr.cover,
-      color: cover == null ? Palco.secondary : quality,
-      dim: cover == null,
+      color: coverHeat.color,
+      dim: unknown || coverHeat == Heat.cold,
+      wobble: _shake(coverHeat, t + 5),
     );
 
-    if (heat.index >= Heat.hot.index) {
-      _sparks(canvas, left, t, heat);
+    for (final (center, place, h) in [
+      (left, m.needle, heat),
+      (right, m.coverNeedle, coverHeat),
+    ]) {
+      if (h != Heat.cold) _sparks(canvas, center, place, t, h);
     }
-    if (smoke >= 0 && smoke < 1) {
-      for (var i = 0; i < 7; i++) {
-        final x = (scatter(i) - .5) * 60 + math.sin(smoke * 5 + i) * 5;
-        canvas.drawCircle(
-          left.translate(x, -25 - smoke * (45 + 35 * scatter(i + 20))),
-          6 + smoke * 12,
-          Paint()
-            ..color = const Color(0xFFB8BECC)
-                .withValues(alpha: .34 * (1 - smoke)),
-        );
-      }
+  }
+
+  /// Tremor do ponteiro: leve no terceiro nível, mais forte no fogo.
+  static double _shake(Heat heat, double t) =>
+      .012 *
+      math.sin(t * 61) *
+      switch (heat) {
+        Heat.hot => .7,
+        Heat.fire => 1.3,
+        _ => 0,
+      };
+
+  /// Fumaça que sobe sem parar e engrossa quando o fogo está perto (`near` de 0 a 1).
+  static void _smoke(Canvas canvas, Offset center, double near, double t) {
+    const puffs = 14;
+    for (var i = 0; i < puffs; i++) {
+      final life = t * .55 + i / puffs;
+      final age = life - life.floor();
+      final seed = i + 17 * (life.floor() % 89);
+      final x = (scatter(seed) - .5) * 80 * (1 - .3 * age);
+      canvas.drawCircle(
+        center.translate(
+          x + 6 * math.sin(age * 5 + i),
+          -_face * .75 - 52 * age,
+        ),
+        6 + 4 * near + 11 * age,
+        Paint()
+          ..color = const Color(0xFFB8BECC).withValues(
+            alpha: (.16 + .3 * near) * math.min(1, age * 6) * (1 - age),
+          ),
+      );
     }
   }
 
@@ -293,6 +371,7 @@ class _GaugesPainter extends CustomPainter {
     required Color color,
     required bool dim,
     double pulse = 0,
+    double fall = 0,
     double wobble = 0,
   }) {
     final disc = Rect.fromCircle(center: center, radius: _face);
@@ -318,6 +397,16 @@ class _GaugesPainter extends CustomPainter {
             colors: [Color(0xFFE6EAF2), Color(0xFF6B758E), Color(0xFF2B344C)],
           ).createShader(disc),
       );
+    if (fall > .02) {
+      canvas.drawCircle(
+        center,
+        _face,
+        Paint()
+          ..color = Palco.bad.withValues(alpha: fall)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4,
+      );
+    }
     if (pulse > .02) {
       canvas.drawCircle(
         center,
@@ -392,7 +481,14 @@ class _GaugesPainter extends CustomPainter {
   }
 
   /// Línguas de fogo em volta do arco, até onde ele está cheio.
-  void _flames(Canvas canvas, Offset center, double r, double t) {
+  static void _flames(
+    Canvas canvas,
+    Offset center,
+    double r,
+    double upTo,
+    double grown,
+    double t,
+  ) {
     Offset at(double place, double radius) => _at(center, place, radius);
     const tongues = 15;
     for (final (tall, color) in const [
@@ -403,11 +499,12 @@ class _GaugesPainter extends CustomPainter {
       final path = Path();
       for (var i = 0; i < tongues; i++) {
         final place = (i + .5) / tongues;
-        if (place > motion.needle) break;
+        if (place > upTo) break;
         final flicker =
-            .62 +
-            .25 * math.sin(t * (9 + 5 * scatter(i)) + i * 2.1) +
-            .13 * math.sin(t * 23 + i * 4.7);
+            (.62 +
+                .25 * math.sin(t * (9 + 5 * scatter(i)) + i * 2.1) +
+                .13 * math.sin(t * 23 + i * 4.7)) *
+            grown;
         final a = at(place - .055, r), b = at(place + .055, r);
         final root = at(place, r + 6);
         // O fogo sobe: a ponta sai do arco e vai para cima.
@@ -437,17 +534,23 @@ class _GaugesPainter extends CustomPainter {
   }
 
   /// Faíscas que saem da ponta do ponteiro.
-  void _sparks(Canvas canvas, Offset center, double t, Heat heat) {
-    final edge = _face;
+  static void _sparks(
+    Canvas canvas,
+    Offset center,
+    double place,
+    double t,
+    Heat heat,
+  ) {
+    const edge = _face;
     final n = heat == Heat.fire ? 14 : 9;
     for (var i = 0; i < n; i++) {
       final life = t * 1.4 + i / n;
       final age = life - life.floor();
       final seed = i + 31 * (life.floor() % 97);
-      final from = _at(center, motion.needle, edge + 4);
+      final from = _at(center, place, edge + 4);
       final to = _at(
         center,
-        motion.needle + (scatter(seed) - .5) * .35,
+        place + (scatter(seed) - .5) * .35,
         edge + 14 + 26 * scatter(seed + 7),
       );
       final p = Offset.lerp(from, to, 1 - (1 - age) * (1 - age))!;

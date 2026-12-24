@@ -54,6 +54,8 @@ pub struct SongView {
     pub show_momentum: bool,
     /// Caixas a partir das quais o medidor passa a aquecendo, embalado e pegando fogo.
     pub momentum_steps: Vec<u32>,
+    /// Cobertura (0 a 1) a partir da qual o outro mostrador passa aos mesmos níveis.
+    pub cover_steps: Vec<f64>,
     /// Escala de treino feita pelo programa.
     pub exercise: bool,
     /// Cantando como convidado: a nota fica só no histórico.
@@ -144,7 +146,7 @@ pub struct Frame {
     pub golden: u32,
     /// Embalo: sobe 1 a cada caixa acertada, e uma errada desce um nível inteiro. Não muda a nota.
     pub momentum: u32,
-    /// Quanto das últimas caixas foi cantado no tom, de 0 a 1; `NaN` = nenhuma ainda.
+    /// Quanto das últimas caixas foi cantado no tom, de 0 a 1; `NaN` = ainda são poucas.
     pub cover: f64,
     pub jumps: u32,
     pub level_db: f64,
