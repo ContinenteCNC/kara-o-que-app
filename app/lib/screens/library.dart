@@ -221,11 +221,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
     if (_error != null) {
       final (title, detail) = problemText(_error!);
-      return Glow(child: Notice(title, detail: detail));
+      return Notice(title, detail: detail);
     }
     final data = _data;
     if (data == null) {
-      return Glow(child: Notice(tr.searchingSongs, busy: true));
+      return Notice(tr.searchingSongs, busy: true);
     }
     SingleActivator on(LogicalKeyboardKey key) => SingleActivator(key);
     return CallbackShortcuts(

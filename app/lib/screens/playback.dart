@@ -300,9 +300,7 @@ class _PlaybackScreenState extends State<PlaybackScreen>
             includeRepeats: false,
           ): widget.onBack,
         },
-        child: Scaffold(
-          body: Glow(child: _error == null ? _busy() : _failed(_error!)),
-        ),
+        child: Scaffold(body: _error == null ? _busy() : _failed(_error!)),
       );
     }
     return Focus(
@@ -310,61 +308,59 @@ class _PlaybackScreenState extends State<PlaybackScreen>
       autofocus: true,
       onKeyEvent: _key,
       child: Scaffold(
-        body: Glow(
-          child: Column(
-            children: [
-              SizedBox(height: 84, child: _header(frame)),
-              Expanded(
-                flex: 62,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Expanded(flex: 43, child: _notes(frame)),
-                          Expanded(
-                            flex: 19,
-                            child: Lyrics(
-                              _view.song,
-                              frame,
-                              atEnd: tr.escGoesBack,
-                            ),
+        body: Column(
+          children: [
+            SizedBox(height: 84, child: _header(frame)),
+            Expanded(
+              flex: 62,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Expanded(flex: 43, child: _notes(frame)),
+                        Expanded(
+                          flex: 19,
+                          child: Lyrics(
+                            _view.song,
+                            frame,
+                            atEnd: tr.escGoesBack,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    if (_panel) _voicePanel(),
-                  ],
-                ),
+                  ),
+                  if (_panel) _voicePanel(),
+                ],
               ),
-              SizedBox(
-                height: 70,
-                child: SongBar(
-                  _view.song,
-                  frame,
-                  voice: Palco.text,
-                  onSeek: (t) => _playback!.seek(t: t),
-                ),
+            ),
+            SizedBox(
+              height: 70,
+              child: SongBar(
+                _view.song,
+                frame,
+                voice: Palco.text,
+                onSeek: (t) => _playback!.seek(t: t),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(32, 0, 32, 12),
-                child: KeyHints([
-                  (tr.space, tr.keyPause),
-                  ('← →', tr.keyLine),
-                  ('G', tr.keyYourVoice),
-                  if (!_view.voiceOnly) ('M', tr.keyMusic),
-                  if (_view.song.hasVocal) ...[
-                    ('V', tr.keyOriginal),
-                    ('C', tr.keyOriginalCurve),
-                  ],
-                  ('T', tr.keyEffects),
-                  ('F', tr.keyAdjust),
-                  if (!widget.shared) ('E', tr.keyExport),
-                  ('Esc', tr.keyBack),
-                ]),
-              ),
-            ],
-          ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(32, 0, 32, 12),
+              child: KeyHints([
+                (tr.space, tr.keyPause),
+                ('← →', tr.keyLine),
+                ('G', tr.keyYourVoice),
+                if (!_view.voiceOnly) ('M', tr.keyMusic),
+                if (_view.song.hasVocal) ...[
+                  ('V', tr.keyOriginal),
+                  ('C', tr.keyOriginalCurve),
+                ],
+                ('T', tr.keyEffects),
+                ('F', tr.keyAdjust),
+                if (!widget.shared) ('E', tr.keyExport),
+                ('Esc', tr.keyBack),
+              ]),
+            ),
+          ],
         ),
       ),
     );

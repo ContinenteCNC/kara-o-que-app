@@ -157,10 +157,10 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
   Widget build(BuildContext context) {
     if (_error case final error?) {
       final (title, detail) = problemText(error);
-      return Glow(child: Notice(title, detail: detail));
+      return Notice(title, detail: detail);
     }
     final all = _all;
-    if (all == null) return const Glow(child: SizedBox.expand());
+    if (all == null) return const SizedBox.expand();
     SingleActivator on(LogicalKeyboardKey key) =>
         SingleActivator(key, includeRepeats: false);
     return CallbackShortcuts(

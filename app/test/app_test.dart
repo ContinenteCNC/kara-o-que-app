@@ -2127,6 +2127,15 @@ void main() {
     expect(find.text('pasta/arquivo.mp4'), findsOneWidget);
     // As caixas andam: uma imagem não é igual à outra.
     expect(video.images.first, isNot(equals(video.images.last)));
+    // O fundo é liso até as bordas: luzes fracas viram anéis visíveis em 8 bits.
+    for (final (x, y) in [(3, 3), (1276, 3), (640, 6), (3, 540), (3, 716)]) {
+      final at = (y * 1280 + x) * 4;
+      expect(video.images.first.sublist(at, at + 3), [
+        0x0E,
+        0x14,
+        0x24,
+      ], reason: '$x, $y');
+    }
     // KOQ_VIDEO_SHOT=ARQUIVO guarda a primeira imagem, em RGBA de 1280 x 720.
     if (Platform.environment['KOQ_VIDEO_SHOT'] case final path?) {
       File(path).writeAsBytesSync(video.images.first);

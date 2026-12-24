@@ -33,36 +33,6 @@ class StageScale extends StatelessWidget {
   );
 }
 
-/// Fundo com as luzes do palco.
-class Glow extends StatelessWidget {
-  const Glow({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: RadialGradient(
-        center: const Alignment(.7, -1.2),
-        radius: 1.1,
-        colors: [Palco.coral.withValues(alpha: .10), Colors.transparent],
-        stops: const [0, .7],
-      ),
-    ),
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          center: const Alignment(-.8, 1.2),
-          radius: .9,
-          colors: [Palco.amber.withValues(alpha: .06), Colors.transparent],
-          stops: const [0, .7],
-        ),
-      ),
-      child: child,
-    ),
-  );
-}
-
 class Panel extends StatelessWidget {
   const Panel({
     super.key,
@@ -349,25 +319,23 @@ class StagePage extends StatelessWidget {
   final List<(String, String)> keys;
 
   @override
-  Widget build(BuildContext context) => Glow(
-    child: Column(
-      children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(44, 36, 44, 20),
-            child: child,
-          ),
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(44, 36, 44, 20),
+          child: child,
         ),
-        Container(
-          height: 44,
-          padding: const EdgeInsets.symmetric(horizontal: 44),
-          decoration: BoxDecoration(
-            border: Border(top: BorderSide(color: Palco.veil(.06))),
-          ),
-          child: KeyHints(keys),
+      ),
+      Container(
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 44),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: Palco.veil(.06))),
         ),
-      ],
-    ),
+        child: KeyHints(keys),
+      ),
+    ],
   );
 }
 

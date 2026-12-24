@@ -304,47 +304,38 @@ class _SingScreenState extends State<SingScreen>
     autofocus: true,
     onKeyEvent: _key,
     child: Scaffold(
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -1.2),
-            radius: .9,
-            colors: [Palco.coral.withValues(alpha: .10), Colors.transparent],
+      body: Column(
+        children: [
+          SizedBox(height: 84, child: _header()),
+          Expanded(child: _notes()),
+          // Letra com a altura do Karaokê 1.x: sobra mais tela para as notas.
+          SizedBox(
+            height: 135,
+            child: Lyrics(_song, _frame, atEnd: tr.enterShowsResult),
           ),
-        ),
-        child: Column(
-          children: [
-            SizedBox(height: 84, child: _header()),
-            Expanded(child: _notes()),
-            // Letra com a altura do Karaokê 1.x: sobra mais tela para as notas.
-            SizedBox(
-              height: 135,
-              child: Lyrics(_song, _frame, atEnd: tr.enterShowsResult),
-            ),
-            SizedBox(
-              height: 70,
-              child: SongBar(_song, _frame, onSeek: (t) => _stage.seek(t: t)),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(32, 0, 32, 12),
-              child: KeyHints([
-                (tr.space, tr.keyPause),
-                ('← →', tr.keyLine),
-                ('M', tr.keyMusic),
-                if (_song.hasVocal) ...[
-                  ('V', tr.keyOriginal),
-                  ('C', tr.keyOriginalCurve),
-                ],
-                ('P', tr.keyNeedle),
-                ('G', tr.keyMonitor),
-                ('L', tr.keyGreenHits),
-                ('Shift', tr.keyLouder),
-                ('D', tr.keyDiagnostics),
-                ('Esc', tr.keyStop),
-              ]),
-            ),
-          ],
-        ),
+          SizedBox(
+            height: 70,
+            child: SongBar(_song, _frame, onSeek: (t) => _stage.seek(t: t)),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(32, 0, 32, 12),
+            child: KeyHints([
+              (tr.space, tr.keyPause),
+              ('← →', tr.keyLine),
+              ('M', tr.keyMusic),
+              if (_song.hasVocal) ...[
+                ('V', tr.keyOriginal),
+                ('C', tr.keyOriginalCurve),
+              ],
+              ('P', tr.keyNeedle),
+              ('G', tr.keyMonitor),
+              ('L', tr.keyGreenHits),
+              ('Shift', tr.keyLouder),
+              ('D', tr.keyDiagnostics),
+              ('Esc', tr.keyStop),
+            ]),
+          ),
+        ],
       ),
     ),
   );

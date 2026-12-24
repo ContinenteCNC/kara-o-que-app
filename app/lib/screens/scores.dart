@@ -170,10 +170,10 @@ class _ScoresScreenState extends State<ScoresScreen> {
   Widget build(BuildContext context) {
     if (_error case final error?) {
       final (title, detail) = problemText(error);
-      return Glow(child: Notice(title, detail: detail));
+      return Notice(title, detail: detail);
     }
     final sessions = _sessions;
-    if (sessions == null) return const Glow(child: SizedBox.expand());
+    if (sessions == null) return const SizedBox.expand();
     SingleActivator on(LogicalKeyboardKey key) =>
         SingleActivator(key, includeRepeats: false);
     void show(_View v) {

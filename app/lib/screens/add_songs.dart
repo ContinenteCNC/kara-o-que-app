@@ -255,10 +255,10 @@ class _AddSongsScreenState extends State<AddSongsScreen> {
   Widget build(BuildContext context) {
     if (_error case final error?) {
       final (title, detail) = problemText(error);
-      return Glow(child: Notice(title, detail: detail));
+      return Notice(title, detail: detail);
     }
     final inbox = _inbox;
-    if (inbox == null) return const Glow(child: SizedBox.expand());
+    if (inbox == null) return const SizedBox.expand();
     SingleActivator on(LogicalKeyboardKey key) =>
         SingleActivator(key, includeRepeats: false);
     final failure = _status?.failure;

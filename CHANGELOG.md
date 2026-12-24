@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.23.2 (2026-12-24)
+
+- Fundo liso em todas as telas e no vídeo exportado. As duas luzes fracas dos cantos tinham poucos degraus de cor (8 bits) e
+  apareciam como anéis (o dono viu no vídeo e no programa).
+
 ## 0.23.1 (2026-12-23)
 
 - Instalar o UVR: depois do download, o programa avisa que a janela do instalador pode levar até um minuto (o Windows examina

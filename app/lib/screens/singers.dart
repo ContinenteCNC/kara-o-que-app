@@ -144,10 +144,10 @@ class _SingersScreenState extends State<SingersScreen> {
   Widget build(BuildContext context) {
     if (_error != null) {
       final (title, detail) = problemText(_error!);
-      return Glow(child: Notice(title, detail: detail));
+      return Notice(title, detail: detail);
     }
     final data = _data;
-    if (data == null) return const Glow(child: SizedBox.expand());
+    if (data == null) return const SizedBox.expand();
     final song = widget.song;
     return CallbackShortcuts(
       bindings: {

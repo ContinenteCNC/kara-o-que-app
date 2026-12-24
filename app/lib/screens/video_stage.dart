@@ -10,7 +10,6 @@ import 'package:material_ui/material_ui.dart';
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/stage.dart';
 import '../theme.dart';
-import '../widgets.dart';
 import 'song_view.dart';
 import 'stage_painters.dart';
 
@@ -29,34 +28,32 @@ class VideoStage extends StatelessWidget {
     final song = view.song;
     return ColoredBox(
       color: Palco.background,
-      child: Glow(
-        child: Column(
-          children: [
-            SizedBox(height: 84, child: _header(song)),
-            Expanded(
-              flex: 43,
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  size: Size.infinite,
-                  painter: NotesPainter(
-                    song,
-                    frame,
-                    original: original,
-                    greenHits: song.greenHits,
-                  ),
+      child: Column(
+        children: [
+          SizedBox(height: 84, child: _header(song)),
+          Expanded(
+            flex: 43,
+            child: RepaintBoundary(
+              child: CustomPaint(
+                size: Size.infinite,
+                painter: NotesPainter(
+                  song,
+                  frame,
+                  original: original,
+                  greenHits: song.greenHits,
                 ),
               ),
             ),
-            Expanded(
-              flex: 17,
-              child: RepaintBoundary(child: Lyrics(song, frame, atEnd: '')),
-            ),
-            SizedBox(
-              height: 74,
-              child: SongBar(song, frame, voice: Palco.text, onSeek: (_) {}),
-            ),
-          ],
-        ),
+          ),
+          Expanded(
+            flex: 17,
+            child: RepaintBoundary(child: Lyrics(song, frame, atEnd: '')),
+          ),
+          SizedBox(
+            height: 74,
+            child: SongBar(song, frame, voice: Palco.text, onSeek: (_) {}),
+          ),
+        ],
       ),
     );
   }
