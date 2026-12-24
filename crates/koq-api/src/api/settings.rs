@@ -4,6 +4,7 @@ use super::recordings::export_folder;
 use super::{AppError, Problem};
 use crate::data::{DELAY_MS, GATE_DB, MAX_MB, data};
 use crate::mic::Mic;
+use koq_core::momentum::Level;
 use koq_core::pitch::THRESHOLD;
 use koq_store::config::Config;
 use koq_store::{recordings, songs};
@@ -29,6 +30,8 @@ pub enum Number {
     MonitorDb,
     /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
     CurveGap,
+    /// Tamanho dos mostradores de embalo e cobertura (1 = médio).
+    GaugeScale,
     /// Downloads do YouTube ao mesmo tempo no preparo (1 a [`YOUTUBE_PARALLEL_MAX`]); a separação é sempre uma.
     YoutubeParallel,
 }
@@ -60,6 +63,7 @@ impl Number {
             Self::PlaybackVocal => ("start", "review_vocal", 0.0),
             Self::MonitorDb => ("monitor", "gain_db", 0.0),
             Self::CurveGap => ("ui", "curve_gap_s", CURVE_GAP),
+            Self::GaugeScale => ("ui", "gauge_scale", 1.0),
             Self::YoutubeParallel => ("newsongs", "youtube_parallel", YOUTUBE_PARALLEL),
         }
     }
@@ -81,7 +85,7 @@ pub enum Toggle {
     ShowOriginal,
     /// O ponteiro de afinação começa à mostra.
     ShowNeedle,
-    /// Os mostradores de embalo e de cobertura aparecem na tela de canto.
+    /// Os mostradores de embalo e de cobertura aparecem ao cantar e ao ouvir.
     ShowMomentum,
     /// Retorno da voz ao vivo pela saída do programa.
     Monitor,
@@ -117,6 +121,40 @@ impl Toggle {
     }
 }
 
+/// Dificuldade dos mostradores de embalo e cobertura. A nota é a mesma em todas.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Difficulty {
+    Easy,
+    Medium,
+    Hard,
+}
+
+const DIFFICULTIES: [(Difficulty, Level, &str); 3] = [
+    (Difficulty::Easy, Level::Easy, "easy"),
+    (Difficulty::Medium, Level::Medium, "medium"),
+    (Difficulty::Hard, Level::Hard, "hard"),
+];
+
+impl Difficulty {
+    pub(crate) fn of(level: Level) -> Self {
+        let found = DIFFICULTIES.iter().find(|d| d.1 == level);
+        found.map_or(Self::Easy, |d| d.0)
+    }
+}
+
+/// A dificuldade escolhida, para a próxima música.
+pub(crate) fn level(c: &Config) -> Level {
+    let name: Option<String> = c.get("ui", "difficulty");
+    let found = DIFFICULTIES.iter().find(|d| Some(d.2) == name.as_deref());
+    found.map_or(Level::default(), |d| d.1)
+}
+
+/// Vale a partir da próxima música que abrir: no meio de uma, ela não muda.
+pub fn set_difficulty(which: Difficulty) -> Result<(), AppError> {
+    let name = DIFFICULTIES.iter().find(|d| d.0 == which).map(|d| d.2);
+    Ok(data()?.config.set("ui", "difficulty", name)?)
+}
+
 /// Textos que podem faltar: aí vale o padrão do sistema.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Choice {
@@ -147,6 +185,16 @@ impl Choice {
     fn read(self, c: &Config) -> Option<String> {
         let (section, key) = self.key();
         c.get(section, key)
+    }
+}
+
+/// O tamanho dos mostradores, mantido no que cabe na tela.
+pub(crate) fn gauge_scale(c: &Config) -> f64 {
+    let v = Number::GaugeScale.read(c);
+    if v.is_finite() {
+        v.clamp(0.5, 1.5)
+    } else {
+        1.0
     }
 }
 
@@ -183,6 +231,9 @@ pub struct SettingsView {
     pub show_original: bool,
     pub show_needle: bool,
     pub show_momentum: bool,
+    pub difficulty: Difficulty,
+    /// Ver [`Number::GaugeScale`].
+    pub gauge_scale: f64,
     pub monitor: bool,
     pub monitor_db: f64,
     /// Ver [`Number::YoutubeParallel`].
@@ -236,6 +287,8 @@ pub fn settings() -> Result<SettingsView, AppError> {
         show_original: Toggle::ShowOriginal.read(c),
         show_needle: Toggle::ShowNeedle.read(c),
         show_momentum: Toggle::ShowMomentum.read(c),
+        difficulty: Difficulty::of(level(c)),
+        gauge_scale: gauge_scale(c),
         monitor: Toggle::Monitor.read(c),
         monitor_db: Number::MonitorDb.read(c),
         youtube_parallel: youtube_parallel(c) as f64,

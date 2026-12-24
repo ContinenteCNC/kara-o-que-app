@@ -9,6 +9,7 @@ import 'exercise.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'settings.dart';
 import 'share.dart';
 import 'stage.dart';
 

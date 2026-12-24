@@ -42,7 +42,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 685124095;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1050078020;
 
 // Section: executor
 
@@ -4393,6 +4393,39 @@ fn wire__crate__api__settings__set_choice_impl(
         },
     )
 }
+fn wire__crate__api__settings__set_difficulty_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "set_difficulty",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_which = <crate::api::settings::Difficulty>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::AppError>((move || {
+                    let output_ok = crate::api::settings::set_difficulty(api_which)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__settings__set_full_screen_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -5912,6 +5945,19 @@ impl SseDecode for crate::api::settings::Devices {
     }
 }
 
+impl SseDecode for crate::api::settings::Difficulty {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::settings::Difficulty::Easy,
+            1 => crate::api::settings::Difficulty::Medium,
+            2 => crate::api::settings::Difficulty::Hard,
+            _ => unreachable!("Invalid variant for Difficulty: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for f32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6428,7 +6474,8 @@ impl SseDecode for crate::api::settings::Number {
             8 => crate::api::settings::Number::PlaybackVocal,
             9 => crate::api::settings::Number::MonitorDb,
             10 => crate::api::settings::Number::CurveGap,
-            11 => crate::api::settings::Number::YoutubeParallel,
+            11 => crate::api::settings::Number::GaugeScale,
+            12 => crate::api::settings::Number::YoutubeParallel,
             _ => unreachable!("Invalid variant for Number: {}", inner),
         };
     }
@@ -7132,6 +7179,8 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
         let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_showMomentum = <bool>::sse_decode(deserializer);
+        let mut var_difficulty = <crate::api::settings::Difficulty>::sse_decode(deserializer);
+        let mut var_gaugeScale = <f64>::sse_decode(deserializer);
         let mut var_monitor = <bool>::sse_decode(deserializer);
         let mut var_monitorDb = <f64>::sse_decode(deserializer);
         let mut var_youtubeParallel = <f64>::sse_decode(deserializer);
@@ -7168,6 +7217,8 @@ impl SseDecode for crate::api::settings::SettingsView {
             show_original: var_showOriginal,
             show_needle: var_showNeedle,
             show_momentum: var_showMomentum,
+            difficulty: var_difficulty,
+            gauge_scale: var_gaugeScale,
             monitor: var_monitor,
             monitor_db: var_monitorDb,
             youtube_parallel: var_youtubeParallel,
@@ -7358,6 +7409,8 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
         let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_showMomentum = <bool>::sse_decode(deserializer);
+        let mut var_difficulty = <crate::api::settings::Difficulty>::sse_decode(deserializer);
+        let mut var_gaugeScale = <f64>::sse_decode(deserializer);
         let mut var_momentumSteps = <Vec<u32>>::sse_decode(deserializer);
         let mut var_coverSteps = <Vec<f64>>::sse_decode(deserializer);
         let mut var_exercise = <bool>::sse_decode(deserializer);
@@ -7403,6 +7456,8 @@ impl SseDecode for crate::api::stage::SongView {
             show_original: var_showOriginal,
             show_needle: var_showNeedle,
             show_momentum: var_showMomentum,
+            difficulty: var_difficulty,
+            gauge_scale: var_gaugeScale,
             momentum_steps: var_momentumSteps,
             cover_steps: var_coverSteps,
             exercise: var_exercise,
@@ -7946,48 +8001,49 @@ fn pde_ffi_dispatcher_primary_impl(
         107 => wire__crate__api__prepare__separation_models_impl(port, ptr, rust_vec_len, data_len),
         108 => wire__crate__api__online__set_auto_voice_impl(port, ptr, rust_vec_len, data_len),
         109 => wire__crate__api__settings__set_choice_impl(port, ptr, rust_vec_len, data_len),
-        110 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
-        111 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
-        112 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
-        113 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
-        114 => wire__crate__api__share__share_files_impl(port, ptr, rust_vec_len, data_len),
-        115 => wire__crate__api__online__share_targets_impl(port, ptr, rust_vec_len, data_len),
-        117 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
-        118 => wire__crate__api__online__song_hash_impl(port, ptr, rust_vec_len, data_len),
-        119 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
-        120 => wire__crate__api__share__song_with_hash_impl(port, ptr, rust_vec_len, data_len),
-        121 => wire__crate__api__update__start_update_impl(port, ptr, rust_vec_len, data_len),
-        122 => wire__crate__api__prepare__start_uvr_setup_impl(port, ptr, rust_vec_len, data_len),
-        123 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
-        125 => wire__crate__api__online__unlink_singer_impl(port, ptr, rust_vec_len, data_len),
-        127 => wire__crate__api__update__update_told_impl(port, ptr, rust_vec_len, data_len),
-        128 => wire__crate__api__online__upload_cleared_impl(port, ptr, rust_vec_len, data_len),
-        129 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
-        130 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
-        131 => wire__crate__api__online__upload_status_impl(port, ptr, rust_vec_len, data_len),
-        132 => wire__crate__api__usdb__usdb_download_impl(port, ptr, rust_vec_len, data_len),
-        133 => wire__crate__api__usdb_queue__usdb_enqueue_impl(port, ptr, rust_vec_len, data_len),
-        134 => wire__crate__api__usdb__usdb_login_impl(port, ptr, rust_vec_len, data_len),
-        135 => wire__crate__api__usdb__usdb_login_saved_impl(port, ptr, rust_vec_len, data_len),
-        136 => wire__crate__api__usdb__usdb_logout_impl(port, ptr, rust_vec_len, data_len),
-        139 => wire__crate__api__usdb_queue__usdb_queue_new_count_impl(
+        110 => wire__crate__api__settings__set_difficulty_impl(port, ptr, rust_vec_len, data_len),
+        111 => wire__crate__api__settings__set_full_screen_impl(port, ptr, rust_vec_len, data_len),
+        112 => wire__crate__api__settings__set_number_impl(port, ptr, rust_vec_len, data_len),
+        113 => wire__crate__api__settings__set_switch_impl(port, ptr, rust_vec_len, data_len),
+        114 => wire__crate__api__settings__settings_impl(port, ptr, rust_vec_len, data_len),
+        115 => wire__crate__api__share__share_files_impl(port, ptr, rust_vec_len, data_len),
+        116 => wire__crate__api__online__share_targets_impl(port, ptr, rust_vec_len, data_len),
+        118 => wire__crate__api__library__singers_impl(port, ptr, rust_vec_len, data_len),
+        119 => wire__crate__api__online__song_hash_impl(port, ptr, rust_vec_len, data_len),
+        120 => wire__crate__api__scores__song_top_impl(port, ptr, rust_vec_len, data_len),
+        121 => wire__crate__api__share__song_with_hash_impl(port, ptr, rust_vec_len, data_len),
+        122 => wire__crate__api__update__start_update_impl(port, ptr, rust_vec_len, data_len),
+        123 => wire__crate__api__prepare__start_uvr_setup_impl(port, ptr, rust_vec_len, data_len),
+        124 => wire__crate__api__settings__startup_impl(port, ptr, rust_vec_len, data_len),
+        126 => wire__crate__api__online__unlink_singer_impl(port, ptr, rust_vec_len, data_len),
+        128 => wire__crate__api__update__update_told_impl(port, ptr, rust_vec_len, data_len),
+        129 => wire__crate__api__online__upload_cleared_impl(port, ptr, rust_vec_len, data_len),
+        130 => wire__crate__api__online__upload_refused_impl(port, ptr, rust_vec_len, data_len),
+        131 => wire__crate__api__online__upload_sent_impl(port, ptr, rust_vec_len, data_len),
+        132 => wire__crate__api__online__upload_status_impl(port, ptr, rust_vec_len, data_len),
+        133 => wire__crate__api__usdb__usdb_download_impl(port, ptr, rust_vec_len, data_len),
+        134 => wire__crate__api__usdb_queue__usdb_enqueue_impl(port, ptr, rust_vec_len, data_len),
+        135 => wire__crate__api__usdb__usdb_login_impl(port, ptr, rust_vec_len, data_len),
+        136 => wire__crate__api__usdb__usdb_login_saved_impl(port, ptr, rust_vec_len, data_len),
+        137 => wire__crate__api__usdb__usdb_logout_impl(port, ptr, rust_vec_len, data_len),
+        140 => wire__crate__api__usdb_queue__usdb_queue_new_count_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        141 => {
+        142 => {
             wire__crate__api__usdb_queue__usdb_queue_resume_impl(port, ptr, rust_vec_len, data_len)
         }
-        142 => {
+        143 => {
             wire__crate__api__usdb_queue__usdb_queue_scan_impl(port, ptr, rust_vec_len, data_len)
         }
-        143 => wire__crate__api__usdb__usdb_register_impl(port, ptr, rust_vec_len, data_len),
-        144 => wire__crate__api__usdb__usdb_search_impl(port, ptr, rust_vec_len, data_len),
-        145 => wire__crate__api__usdb__usdb_state_impl(port, ptr, rust_vec_len, data_len),
-        146 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
-        147 => wire__crate__api__prepare__uvr_offer_impl(port, ptr, rust_vec_len, data_len),
-        149 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
+        144 => wire__crate__api__usdb__usdb_register_impl(port, ptr, rust_vec_len, data_len),
+        145 => wire__crate__api__usdb__usdb_search_impl(port, ptr, rust_vec_len, data_len),
+        146 => wire__crate__api__usdb__usdb_state_impl(port, ptr, rust_vec_len, data_len),
+        147 => wire__crate__api__settings__use_calibration_impl(port, ptr, rust_vec_len, data_len),
+        148 => wire__crate__api__prepare__uvr_offer_impl(port, ptr, rust_vec_len, data_len),
+        150 => wire__crate__api__recordings__voice_settings_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -8034,13 +8090,13 @@ fn pde_ffi_dispatcher_sync_impl(
         102 => wire__crate__api__exercise__scale_limits_impl(ptr, rust_vec_len, data_len),
         103 => wire__crate__api__exercise__scale_of_chart_impl(ptr, rust_vec_len, data_len),
         104 => wire__crate__api__exercise__scale_preview_impl(ptr, rust_vec_len, data_len),
-        116 => wire__crate__api__prepare__show_uvr_setup_impl(ptr, rust_vec_len, data_len),
-        124 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
-        126 => wire__crate__api__update__update_status_impl(ptr, rust_vec_len, data_len),
-        137 => wire__crate__api__usdb_queue__usdb_queue_impl(ptr, rust_vec_len, data_len),
-        138 => wire__crate__api__usdb_queue__usdb_queue_clear_impl(ptr, rust_vec_len, data_len),
-        140 => wire__crate__api__usdb_queue__usdb_queue_pause_impl(ptr, rust_vec_len, data_len),
-        148 => wire__crate__api__prepare__uvr_setup_status_impl(ptr, rust_vec_len, data_len),
+        117 => wire__crate__api__prepare__show_uvr_setup_impl(ptr, rust_vec_len, data_len),
+        125 => wire__crate__api__prepare__stop_preparing_impl(ptr, rust_vec_len, data_len),
+        127 => wire__crate__api__update__update_status_impl(ptr, rust_vec_len, data_len),
+        138 => wire__crate__api__usdb_queue__usdb_queue_impl(ptr, rust_vec_len, data_len),
+        139 => wire__crate__api__usdb_queue__usdb_queue_clear_impl(ptr, rust_vec_len, data_len),
+        141 => wire__crate__api__usdb_queue__usdb_queue_pause_impl(ptr, rust_vec_len, data_len),
+        149 => wire__crate__api__prepare__uvr_setup_status_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -8212,6 +8268,28 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::Devices>
     for crate::api::settings::Devices
 {
     fn into_into_dart(self) -> crate::api::settings::Devices {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::settings::Difficulty {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Easy => 0.into_dart(),
+            Self::Medium => 1.into_dart(),
+            Self::Hard => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::settings::Difficulty
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::Difficulty>
+    for crate::api::settings::Difficulty
+{
+    fn into_into_dart(self) -> crate::api::settings::Difficulty {
         self
     }
 }
@@ -8455,7 +8533,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Number {
             Self::PlaybackVocal => 8.into_dart(),
             Self::MonitorDb => 9.into_dart(),
             Self::CurveGap => 10.into_dart(),
-            Self::YoutubeParallel => 11.into_dart(),
+            Self::GaugeScale => 11.into_dart(),
+            Self::YoutubeParallel => 12.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -9059,6 +9138,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.show_original.into_into_dart().into_dart(),
             self.show_needle.into_into_dart().into_dart(),
             self.show_momentum.into_into_dart().into_dart(),
+            self.difficulty.into_into_dart().into_dart(),
+            self.gauge_scale.into_into_dart().into_dart(),
             self.monitor.into_into_dart().into_dart(),
             self.monitor_db.into_into_dart().into_dart(),
             self.youtube_parallel.into_into_dart().into_dart(),
@@ -9293,6 +9374,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.show_original.into_into_dart().into_dart(),
             self.show_needle.into_into_dart().into_dart(),
             self.show_momentum.into_into_dart().into_dart(),
+            self.difficulty.into_into_dart().into_dart(),
+            self.gauge_scale.into_into_dart().into_dart(),
             self.momentum_steps.into_into_dart().into_dart(),
             self.cover_steps.into_into_dart().into_dart(),
             self.exercise.into_into_dart().into_dart(),
@@ -9938,6 +10021,23 @@ impl SseEncode for crate::api::settings::Devices {
     }
 }
 
+impl SseEncode for crate::api::settings::Difficulty {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::settings::Difficulty::Easy => 0,
+                crate::api::settings::Difficulty::Medium => 1,
+                crate::api::settings::Difficulty::Hard => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for f32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10345,7 +10445,8 @@ impl SseEncode for crate::api::settings::Number {
                 crate::api::settings::Number::PlaybackVocal => 8,
                 crate::api::settings::Number::MonitorDb => 9,
                 crate::api::settings::Number::CurveGap => 10,
-                crate::api::settings::Number::YoutubeParallel => 11,
+                crate::api::settings::Number::GaugeScale => 11,
+                crate::api::settings::Number::YoutubeParallel => 12,
                 _ => {
                     unimplemented!("");
                 }
@@ -10920,6 +11021,8 @@ impl SseEncode for crate::api::settings::SettingsView {
         <bool>::sse_encode(self.show_original, serializer);
         <bool>::sse_encode(self.show_needle, serializer);
         <bool>::sse_encode(self.show_momentum, serializer);
+        <crate::api::settings::Difficulty>::sse_encode(self.difficulty, serializer);
+        <f64>::sse_encode(self.gauge_scale, serializer);
         <bool>::sse_encode(self.monitor, serializer);
         <f64>::sse_encode(self.monitor_db, serializer);
         <f64>::sse_encode(self.youtube_parallel, serializer);
@@ -11070,6 +11173,8 @@ impl SseEncode for crate::api::stage::SongView {
         <bool>::sse_encode(self.show_original, serializer);
         <bool>::sse_encode(self.show_needle, serializer);
         <bool>::sse_encode(self.show_momentum, serializer);
+        <crate::api::settings::Difficulty>::sse_encode(self.difficulty, serializer);
+        <f64>::sse_encode(self.gauge_scale, serializer);
         <Vec<u32>>::sse_encode(self.momentum_steps, serializer);
         <Vec<f64>>::sse_encode(self.cover_steps, serializer);
         <bool>::sse_encode(self.exercise, serializer);

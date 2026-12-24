@@ -376,16 +376,31 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Testar: abrir o programa com `KOQ_AS_VERSION=0.1.0`, que finge uma versão antiga.
 
 ## Mostradores de embalo e cobertura (0.25.0, pedido do dono 2026-12-24)
-- `koq_core::momentum`: tudo o que uma dificuldade futura mudaria está em `RULES` (parte da caixa que vale como acerto,
-  degraus, níveis que um erro desce). A tolerância da nota (±0,5) nunca muda por causa dele. Só mostra: não dá pontos.
-- DECIDIDO pelo dono: um erro desce UM NÍVEL (o contador cai para o começo do nível de baixo), não zera nem tira só 1.
+- `koq_core::momentum`: tudo o que a dificuldade muda está em `EDITIONS` (parte da caixa que vale como acerto, degraus,
+  caixas que um erro tira, níveis da cobertura). A tolerância da nota (±0,5) nunca muda por causa dele. Só mostra: não dá
+  pontos.
+- DECIDIDO pelo dono (0.25.1): fácil, médio e difícil. Um erro tira 3 caixas no fácil, 6 no médio (um nível) e zera no
+  difícil. Na 0.25.0 descia um nível.
+- DECIDIDO pelo dono: a dificuldade fica com a sessão, e ouvir (aqui ou no placar mundial) e exportar usam sempre a de quem
+  cantou, sem opção de trocar; não muda no meio da música nem aparece no placar. `Mode::code` vai no JSON (`gauge_mode`) e
+  nos 7 bits livres do byte de opções da `.curva` (sem SQL). Sem valor = fácil.
+- **Depois de um Release, nunca editar uma edição de `EDITIONS`: acrescentar outra**, senão sessões antigas mudam de cara.
+- Fácil calibrado com as sessões do dono, que está aprendendo; médio e difícil com cantores SIMULADOS (nenhum dado real).
+  O iniciante simulado foi ajustado para errar como ele (47% das caixas curtas, 24% das longas). Chega ao fogo, em 283 / 60
+  caixas: fácil, iniciante 87/25%, razoável 100/91%; médio, iniciante 5/0%, razoável 80/29%, bom 100/100%; difícil,
+  iniciante e razoável quase nunca, bom 100/82%. Em música com menos de 20 caixas o embalo não chega ao fogo no médio nem
+  no difícil.
 - `Scorer::momentum(t)` reconta do zero a cada quadro, só com as caixas já terminadas: um pulo para trás desfaz sozinho.
   Recorde pessoal = `Db::best_momentum`, recontado pelos resumos já salvos (nada novo no banco).
-- Medido no histórico (9 sessões de uma música de 283 caixas, notas 1943 a 5610; 27 de escalas): com os degraus 5/15/30
+- Regra da 0.25.0 medida no histórico (9 sessões de uma música de 283 caixas, notas 1943 a 5610; 27 de escalas): com os degraus 5/15/30
   ninguém chega ao fogo; com 4/10/16 e 10% da caixa, 8 de 9 chegam (e 23 de 27 nas escalas); com 20% ou mais, ninguém.
 - Cobertura = média das últimas `RECENT` (8) caixas; dois mostradores (`Gauges`), nunca fundidos num só: pedido do dono.
   Níveis em 30/45/60%, medidos na mesma amostra: as 9 sessões chegam ao fogo, aceso em 7,5% das caixas (30/50/70: 1,8%).
   Metade das passagens durava uma caixa só: por isso o nível só desce 5 pontos abaixo do degrau (`_slack`).
 - DECIDIDO pelo dono: nos dois, faíscas no nível 2, fumaça com faíscas no 3, fogo no 4; moldura de painel de carro. A fumaça
   só quer dizer "fogo perto": a queda por erro é um tranco do ponteiro e o aro vermelho.
-- A animação (`screens/momentum.dart`) anda com o tempo da música, então para na pausa. Não aparece nas gravações nem no vídeo.
+- A animação (`screens/momentum.dart` e `_trail` em `stage_painters.dart`) anda com o tempo da música: para na pausa e sai igual no
+  vídeo. Nas gravações e no vídeo o embalo é recontado (`Analysis::momentum`) da curva medida ao vivo; só as
+  gravações sem `.curva` (antes da 0.20) saem da análise da voz e podem diferir um pouco.
+- DECIDIDO pelo dono (0.25.1): tamanho em Configurações (`Number::GaugeScale`; médio = 1); efeitos na curva fortes na ponta e
+  esmaecendo ao longo dela; caixas muito curtas contam como as outras (dono edita o `.txt`).

@@ -459,7 +459,7 @@ class _SingScreenState extends State<SingScreen>
   );
 
   /// Onde começa o que aparece no canto de cima, à esquerda dos mostradores.
-  double get _corner => _song.showMomentum ? Gauges.size.width + 40 : 32;
+  double get _corner => 32 + Gauges.corner(_song);
 
   Widget _notes() => Stack(
     fit: StackFit.expand,

@@ -1,6 +1,7 @@
 //! Uma música aberta: antes de cantar, cantando e o resultado.
 
 use super::AppError;
+use super::settings::Difficulty;
 use crate::stage::{Options, Running};
 
 pub enum NoteKind {
@@ -52,6 +53,10 @@ pub struct SongView {
     pub show_needle: bool,
     /// Os mostradores de embalo e de cobertura aparecem.
     pub show_momentum: bool,
+    /// Em que dificuldade: a de agora ao cantar, a de quem cantou ao ouvir.
+    pub difficulty: Difficulty,
+    /// Tamanho deles (1 = médio).
+    pub gauge_scale: f64,
     /// Caixas a partir das quais o medidor passa a aquecendo, embalado e pegando fogo.
     pub momentum_steps: Vec<u32>,
     /// Cobertura (0 a 1) a partir da qual o outro mostrador passa aos mesmos níveis.
@@ -144,7 +149,7 @@ pub struct Frame {
     pub record_failed: bool,
     pub points: u32,
     pub golden: u32,
-    /// Embalo: sobe 1 a cada caixa acertada, e uma errada desce um nível inteiro. Não muda a nota.
+    /// Embalo: sobe 1 a cada caixa acertada e cai a cada errada, conforme a dificuldade. Não muda a nota.
     pub momentum: u32,
     /// Quanto das últimas caixas foi cantado no tom, de 0 a 1; `NaN` = ainda são poucas.
     pub cover: f64,

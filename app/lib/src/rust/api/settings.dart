@@ -8,8 +8,12 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `curve_gap`, `installer_language`, `key`, `key`, `key`, `read`, `read`, `read`, `shown`, `uvr_pending`, `youtube_parallel`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`
+// These functions are ignored because they are not marked as `pub`: `curve_gap`, `gauge_scale`, `installer_language`, `key`, `key`, `key`, `level`, `of`, `read`, `read`, `read`, `shown`, `uvr_pending`, `youtube_parallel`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
+
+/// Vale a partir da próxima música que abrir: no meio de uma, ela não muda.
+Future<void> setDifficulty({required Difficulty which}) =>
+    RustLib.instance.api.crateApiSettingsSetDifficulty(which: which);
 
 Future<SettingsView> settings() =>
     RustLib.instance.api.crateApiSettingsSettings();
@@ -160,6 +164,9 @@ class Devices {
           outputs == other.outputs;
 }
 
+/// Dificuldade dos mostradores de embalo e cobertura. A nota é a mesma em todas.
+enum Difficulty { easy, medium, hard }
+
 enum Number {
   /// Volume mínimo para haver voz (dB).
   gateDb,
@@ -186,6 +193,9 @@ enum Number {
   /// Maior falha da detecção (s) que a curva liga por cima; 0 = quebra em toda falha.
   curveGap,
 
+  /// Tamanho dos mostradores de embalo e cobertura (1 = médio).
+  gaugeScale,
+
   /// Downloads do YouTube ao mesmo tempo no preparo (1 a [`YOUTUBE_PARALLEL_MAX`]); a separação é sempre uma.
   youtubeParallel,
 }
@@ -210,6 +220,10 @@ class SettingsView {
   final bool showOriginal;
   final bool showNeedle;
   final bool showMomentum;
+  final Difficulty difficulty;
+
+  /// Ver [`Number::GaugeScale`].
+  final double gaugeScale;
   final bool monitor;
   final double monitorDb;
 
@@ -257,6 +271,8 @@ class SettingsView {
     required this.showOriginal,
     required this.showNeedle,
     required this.showMomentum,
+    required this.difficulty,
+    required this.gaugeScale,
     required this.monitor,
     required this.monitorDb,
     required this.youtubeParallel,
@@ -296,6 +312,8 @@ class SettingsView {
       showOriginal.hashCode ^
       showNeedle.hashCode ^
       showMomentum.hashCode ^
+      difficulty.hashCode ^
+      gaugeScale.hashCode ^
       monitor.hashCode ^
       monitorDb.hashCode ^
       youtubeParallel.hashCode ^
@@ -337,6 +355,8 @@ class SettingsView {
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
           showMomentum == other.showMomentum &&
+          difficulty == other.difficulty &&
+          gaugeScale == other.gaugeScale &&
           monitor == other.monitor &&
           monitorDb == other.monitorDb &&
           youtubeParallel == other.youtubeParallel &&
@@ -399,7 +419,7 @@ enum Toggle {
   /// O ponteiro de afinação começa à mostra.
   showNeedle,
 
-  /// Os mostradores de embalo e de cobertura aparecem na tela de canto.
+  /// Os mostradores de embalo e de cobertura aparecem ao cantar e ao ouvir.
   showMomentum,
 
   /// Retorno da voz ao vivo pela saída do programa.

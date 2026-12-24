@@ -13,6 +13,7 @@ import '../src/rust/api/settings.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'momentum.dart';
 import 'account.dart';
 import 'online.dart';
 import 'share.dart' show askAutoVoice;
@@ -710,6 +711,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
         value: s.showMomentum,
         onChanged: (on) => _switch(Toggle.showMomentum, on),
       ),
+      if (s.showMomentum) ...[
+        ChoiceRow<Difficulty>(
+          tr.difficulty,
+          hint: tr.difficultyHint,
+          options: [for (final d in Difficulty.values) (d, difficultyName(d))],
+          value: s.difficulty,
+          wrap: false,
+          onChanged: (v) => _do(setDifficulty(which: v)),
+        ),
+        ChoiceRow<double>(
+          tr.gaugeSize,
+          hint: tr.gaugeSizeHint,
+          options: [
+            (.7, tr.gaugeSmall),
+            (1, tr.gaugeMedium),
+            (1.4, tr.gaugeLarge),
+          ],
+          value: s.gaugeScale,
+          wrap: false,
+          onChanged: (v) => _number(Number.gaugeScale, v),
+        ),
+      ],
       SwitchRow(
         tr.greenHits,
         hint: tr.greenHitsHint,

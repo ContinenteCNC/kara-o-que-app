@@ -1,5 +1,17 @@
 # Histórico
 
+## 0.25.1 (2026-12-24)
+
+- Os mostradores de embalo e cobertura aparecem também ao ouvir gravações e sessões do placar mundial, e no vídeo exportado,
+  recontados da
+  curva cantada (pedido do dono).
+- Dificuldade dos mostradores em Configurações: fácil, médio e difícil (pedido do dono). Muda quanto da caixa precisa estar no
+  tom, os níveis e quanto se perde num erro (3 caixas, 6 ou tudo). A nota não muda. A dificuldade fica guardada com a
+  sessão: quem ouve ou exporta vê a de quem cantou. Sessões de antes usam o fácil.
+- Tamanho dos mostradores em Configurações: pequeno, médio (o de antes) e grande.
+- A curva acompanha o embalo: faíscas no nível 2, fumaça e faíscas no 3 e o fogo de antes no 4. Nascem fortes na ponta e
+  esmaecem ao longo dela.
+
 ## 0.25.0 (2026-12-24)
 
 - Dois mostradores no canto de cima da tela de canto, como um painel de carro (pedido do dono, primeira versão para teste).

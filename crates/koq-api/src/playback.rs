@@ -1,7 +1,7 @@
 //! Uma gravação aberta para ouvir: uma thread mistura e toca; a interface pede retratos.
 
 use crate::api::recordings::{PlaybackView, VoiceSettings, export_folder, voice_settings};
-use crate::api::settings::{Toggle, curve_gap};
+use crate::api::settings::{Difficulty, Toggle, curve_gap, gauge_scale};
 use crate::api::share::{SharedSession, heard_files};
 use crate::api::stage::{Frame, OriginalVoice, SongView};
 use crate::api::{AppError, Problem};
@@ -12,6 +12,7 @@ use crate::tracks::{self, Job, Loaded};
 use koq_audio::engine::AudioError;
 use koq_audio::output::Track;
 use koq_audio::playback::{BLOCK, Levels, Mixer, Output, Player, Playing, Tracks};
+use koq_core::momentum::{Mode, Momentum, Rules};
 use koq_core::pitch::{self, Yin};
 use koq_core::score::Scorer;
 use koq_core::summary::song_from_chart;
@@ -60,6 +61,8 @@ struct Analysis {
     points: Vec<u32>,
     hits: Vec<[f32; 3]>,
     lines: Vec<f32>,
+    /// O embalo a partir do fim de cada caixa (s).
+    momentum: Vec<(f64, Momentum)>,
 }
 
 struct Chosen {
@@ -71,6 +74,10 @@ pub struct Session {
     meta: Meta,
     /// A curva medida ao vivo, na sessão de outra pessoa. `None` = analisa a gravação.
     sung: Option<Vec<(f64, Option<f64>)>>,
+    /// A curva medida ao vivo, de uma gravação daqui (desde a 0.20): o embalo sai dela, igual ao de quando foi cantada.
+    live: Option<Vec<(f64, Option<f64>)>>,
+    /// A dificuldade em que foi cantada.
+    mode: Mode,
     /// Já no tom e no andamento em que foi cantada.
     song: Song,
     tone: i32,
@@ -106,6 +113,7 @@ fn total_gain(voice: &VoiceSettings, song_gain: i32) -> f32 {
 impl Session {
     pub fn open(json: &Path) -> Result<Self, AppError> {
         let recording = Recording::open(json)?;
+        let live = recording.curve().map(|c| c.points);
         let m = recording.meta;
         if !recording.flac.is_file() {
             return Err(Problem::VoiceMissing.into());
@@ -122,7 +130,7 @@ impl Session {
         if !music.is_some_and(|f| f.path.is_file()) {
             return Err(Problem::MusicMissing.into());
         }
-        Self::start(m, song, &recording.flac, None, 0.0)
+        Self::start(m, song, &recording.flac, None, live, 0.0)
     }
 
     /// Uma gravação cuja música saiu do lugar. `txt` = a mesma música neste PC; `None` = só a voz, com as notas se a
@@ -167,7 +175,11 @@ impl Session {
         song.transpose(r.meta.transpose.unwrap_or(0));
         song.retime(speed);
         let late = late * f64::from(koq_media::tone::NORMAL) / f64::from(speed);
-        Self::start(r.meta, song, &r.flac, None, late)
+        let live = r.curve().map(|mut c| {
+            c.points.iter_mut().for_each(|p| p.0 += late);
+            c.points
+        });
+        Self::start(r.meta, song, &r.flac, None, live, late)
     }
 
     /// A sessão de outra pessoa, com a curva e a nota originais. `txt` = a mesma música neste PC; `None` = só a voz.
@@ -183,6 +195,7 @@ impl Session {
             started_at: shared.sung_at.clone(),
             score: Some(shared.points),
             fold_octave: Some(curve.any_octave),
+            gauge_mode: Some(curve.mode.code()),
             artist: shared.artist.clone(),
             title: shared.title.clone(),
             ..Meta::default()
@@ -205,17 +218,18 @@ impl Session {
         let late = start_of(&song) - curve.start_s;
         curve.points.iter_mut().for_each(|p| p.0 += late);
         let points = curve.points;
-        Self::start(meta, song, &voice, Some(points), late)
+        Self::start(meta, song, &voice, Some(points), None, late)
     }
 
     /// `song` já no tom e no andamento de `meta`. Sem arquivo de música em `meta`, toca só a voz.
     /// `shared` = a curva medida ao vivo, na sessão de outra pessoa (já no tempo da música daqui). `late` = quanto a voz
-    /// anda (s).
+    /// anda (s). `live` = a curva medida ao vivo de uma gravação daqui.
     fn start(
         meta: Meta,
         song: Song,
         voice_file: &Path,
         shared: Option<Vec<(f64, Option<f64>)>>,
+        live: Option<Vec<(f64, Option<f64>)>>,
         late: f64,
     ) -> Result<Self, AppError> {
         let m = &meta;
@@ -332,6 +346,11 @@ impl Session {
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
             sung: shared,
+            live,
+            mode: meta
+                .gauge_mode
+                .and_then(Mode::from_code)
+                .unwrap_or_default(),
             meta,
         })
     }
@@ -340,12 +359,14 @@ impl Session {
         let m = &self.meta;
         let (notes, lines) = sheet(&self.song, 0);
         let (low, high) = self.song.range().unwrap_or((0, 12));
-        let (show_original, green_hits, curve_gap) = {
+        let (show_original, green_hits, curve_gap, show_momentum, gauge_scale) = {
             let c = &data()?.config;
             (
                 Toggle::ShowOriginal.read(c),
                 Toggle::GreenHits.read(c),
                 curve_gap(c),
+                Toggle::ShowMomentum.read(c),
+                gauge_scale(c),
             )
         };
         let voice = &self.tracks.voice;
@@ -369,9 +390,12 @@ impl Session {
             voice_wave,
             show_original,
             show_needle: false,
-            show_momentum: false,
-            momentum_steps: koq_core::momentum::RULES.steps.to_vec(),
-            cover_steps: koq_core::momentum::RULES.cover.to_vec(),
+            // Sem as notas (só a voz) não há o que contar.
+            show_momentum: show_momentum && self.song.notes.iter().any(|n| n.kind.pitched()),
+            gauge_scale,
+            difficulty: Difficulty::of(self.mode.level),
+            momentum_steps: self.mode.rules().steps.to_vec(),
+            cover_steps: self.mode.rules().cover.to_vec(),
             exercise: koq_core::scale::is_exercise(&self.song),
             guest: false,
             green_hits,
@@ -483,7 +507,7 @@ impl Session {
         let rate = f64::from(self.rate);
         let mut scorer = Scorer::new(&self.song, m.fold_octave.unwrap_or(true));
         if let Some(points) = &self.sung {
-            return replay(&self.song, scorer, points);
+            return replay(&self.song, scorer, points, self.mode.rules());
         }
         let mut yin = Yin::new(self.rate, pitch::WINDOW);
         let mut window = vec![0.0; pitch::WINDOW];
@@ -505,7 +529,17 @@ impl Session {
             curve.push((t as f32, f.pitch.map_or(f32::NAN, |p| p as f32)));
             points.push(scorer.score().points);
         }
-        analysis(&self.song, &scorer, curve, points)
+        let rules = self.mode.rules();
+        let momentum = if let Some(live) = &self.live {
+            let mut scorer = Scorer::new(&self.song, m.fold_octave.unwrap_or(true));
+            for (t, pitch) in live {
+                scorer.frame(*t, pitch.map(pitch::hz));
+            }
+            gauges(&self.song, &scorer, rules)
+        } else {
+            gauges(&self.song, &scorer, rules)
+        };
+        analysis(&self.song, &scorer, curve, points, momentum)
     }
 
     pub fn frame(&self, before: f64, after: f64) -> Frame {
@@ -531,6 +565,10 @@ impl Session {
             let seen = |h: &&[f32; 3]| h[2] > from && h[1] < to;
             hits = a.hits.iter().filter(seen).flatten().copied().collect();
         }
+        let momentum = self
+            .analysis
+            .get()
+            .map_or(Momentum::default(), |a| momentum_at(&a.momentum, t));
         Frame {
             t,
             playing: true,
@@ -541,8 +579,8 @@ impl Session {
             record_failed: false,
             points: 0,
             golden: 0,
-            momentum: 0,
-            cover: f64::NAN,
+            momentum: momentum.count,
+            cover: momentum.cover.unwrap_or(f64::NAN),
             jumps: 0,
             level_db: 0.0,
             clipping: false,
@@ -776,12 +814,27 @@ fn same_volume(voice: &mut [f32], rate: u32) {
     voice.iter_mut().for_each(|v| *v *= gain);
 }
 
-fn analysis(song: &Song, scorer: &Scorer, curve: Vec<(f32, f32)>, points: Vec<u32>) -> Analysis {
+/// O embalo a partir do fim de cada caixa.
+fn gauges(song: &Song, scorer: &Scorer, rules: &Rules) -> Vec<(f64, Momentum)> {
+    let boxes = song.notes.iter().filter(|n| n.kind.pitched());
+    boxes
+        .map(|n| (n.end, scorer.momentum(n.end, rules)))
+        .collect()
+}
+
+fn analysis(
+    song: &Song,
+    scorer: &Scorer,
+    curve: Vec<(f32, f32)>,
+    points: Vec<u32>,
+    momentum: Vec<(f64, Momentum)>,
+) -> Analysis {
     let hits = scorer.hits().flat_map(|(note, parts)| {
         let part = move |p: &(f64, f64)| [note as f32, p.0 as f32, p.1 as f32];
         parts.iter().map(part)
     });
     Analysis {
+        momentum,
         lines: line_scores(song, scorer),
         hits: hits.collect(),
         curve,
@@ -789,8 +842,20 @@ fn analysis(song: &Song, scorer: &Scorer, curve: Vec<(f32, f32)>, points: Vec<u3
     }
 }
 
+/// O embalo num ponto da gravação: o da última caixa que já terminou.
+fn momentum_at(all: &[(f64, Momentum)], t: f64) -> Momentum {
+    let seen = all.partition_point(|m| m.0 <= t);
+    seen.checked_sub(1)
+        .map_or(Momentum::default(), |i| all[i].1)
+}
+
 /// A curva medida ao vivo, como está; os trechos acertados saem dela, com a mesma conta de quando foi cantada.
-fn replay(song: &Song, mut scorer: Scorer, points: &[(f64, Option<f64>)]) -> Analysis {
+fn replay(
+    song: &Song,
+    mut scorer: Scorer,
+    points: &[(f64, Option<f64>)],
+    rules: &Rules,
+) -> Analysis {
     let mut curve = Vec::with_capacity(points.len());
     let mut sums = Vec::with_capacity(points.len());
     for (t, pitch) in points {
@@ -798,7 +863,8 @@ fn replay(song: &Song, mut scorer: Scorer, points: &[(f64, Option<f64>)]) -> Ana
         curve.push((*t as f32, pitch.map_or(f32::NAN, |p| p as f32)));
         sums.push(scorer.score().points);
     }
-    analysis(song, &scorer, curve, sums)
+    let momentum = gauges(song, &scorer, rules);
+    analysis(song, &scorer, curve, sums, momentum)
 }
 
 /// Nunca grava por cima de uma exportação anterior.
@@ -852,6 +918,7 @@ fn run(mut player: Player, output: &Playing, inbox: &Receiver<Order>, heard: &Mu
 #[cfg(test)]
 mod tests {
     use super::*;
+    use koq_core::momentum::Level;
 
     #[test]
     fn a_video_does_not_show_what_was_not_sung_yet() {
@@ -902,14 +969,17 @@ mod tests {
         let sent = SungCurve {
             start_s: 0.5,
             any_octave: true,
+            mode: Mode::now(Level::Hard),
             points,
         };
         let got = SungCurve::from_bytes(&sent.to_bytes()).unwrap();
         let here = Song::parse(text(1750).as_bytes()).unwrap();
         let late = here.notes[0].start - got.start_s;
         let points: Vec<_> = got.points.iter().map(|p| (p.0 + late, p.1)).collect();
-        let a = replay(&here, Scorer::new(&here, true), &points);
-        let want: Vec<[f32; 3]> = analysis(&sung, &live, Vec::new(), Vec::new()).hits;
+        assert_eq!(got.mode.level, Level::Hard);
+        let rules = got.mode.rules();
+        let a = replay(&here, Scorer::new(&here, true), &points, rules);
+        let want: Vec<[f32; 3]> = analysis(&sung, &live, Vec::new(), Vec::new(), Vec::new()).hits;
         assert_eq!(a.hits.len(), want.len());
         assert!(want.len() >= 3, "{want:?}");
         for (h, w) in a.hits.iter().zip(&want) {
@@ -917,6 +987,13 @@ mod tests {
             assert!((h[1] - 1.25 - w[1]).abs() < 0.001 && (h[2] - 1.25 - w[2]).abs() < 0.001);
         }
         assert_eq!(a.curve.len(), 240);
+        // E o mesmo embalo em cada ponto; antes da primeira caixa acabar e depois de um pulo para trás, zero.
+        for t in [3.4, 1.5, 2.6, 0.2, 9.0] {
+            let live = live.momentum(t, rules);
+            assert_eq!(momentum_at(&a.momentum, t + 1.25).count, live.count);
+        }
+        assert_eq!(momentum_at(&a.momentum, 9.0).count, 3);
+        assert_eq!(momentum_at(&a.momentum, 0.1), Momentum::default());
         assert!((a.curve[0].0 - 1.25).abs() < 1e-6 && a.curve[239].1.is_nan());
     }
 

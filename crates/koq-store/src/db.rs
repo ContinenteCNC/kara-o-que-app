@@ -1,7 +1,7 @@
 //! Cantores, sessões e recordes num SQLite com as mesmas tabelas do Karaokê 1.x (`profiles.py`).
 
 use crate::{Result, StoreError, now, song_key};
-use koq_core::momentum::{Momentum, RULES};
+use koq_core::momentum::{Momentum, Rules};
 use rusqlite::{Connection, OptionalExtension, Row, params};
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
@@ -914,8 +914,9 @@ impl Db {
         )?)
     }
 
-    /// O maior embalo do cantor nas sessões da música que valem no placar, recontado pelo resumo de cada uma.
-    pub fn best_momentum(&self, user: i64, song: SongRef) -> Result<Option<u32>> {
+    /// O maior embalo do cantor nas sessões da música que valem no placar, recontado pelo resumo de cada uma com os
+    /// mesmos critérios, qualquer que tenha sido a dificuldade.
+    pub fn best_momentum(&self, user: i64, song: SongRef, rules: &Rules) -> Result<Option<u32>> {
         let mut q = self.sql.prepare(&format!(
             "SELECT s.summary FROM sessions s WHERE s.user_id = ?3 AND s.summary IS NOT NULL \
              AND {SONG} AND {COUNTS}"
@@ -927,7 +928,7 @@ impl Db {
         for text in rows {
             if let Some(s) = crate::summary::from_json(&text?) {
                 best = best.max(Some(
-                    Momentum::of(&RULES, s.notes.iter().map(|n| n.hit)).peak,
+                    Momentum::of(rules, s.notes.iter().map(|n| n.hit)).peak,
                 ));
             }
         }
@@ -1242,7 +1243,8 @@ mod tests {
             txt: Path::new("a.txt"),
             hash: None,
         };
-        assert_eq!(db.best_momentum(ana.id, song).unwrap(), None);
+        let rules = koq_core::momentum::Mode::default().rules();
+        assert_eq!(db.best_momentum(ana.id, song, rules).unwrap(), None);
         let sung = |hits: &[f64], transpose| {
             let summary = koq_core::summary::Summary {
                 song_hash: String::new(),
@@ -1274,7 +1276,7 @@ mod tests {
         sung(&[1.0, 0.0], 0);
         // Outro tom fica fora do placar, e do recorde.
         sung(&[1.0; 9], -2);
-        assert_eq!(db.best_momentum(ana.id, song).unwrap(), Some(3));
+        assert_eq!(db.best_momentum(ana.id, song, rules).unwrap(), Some(3));
     }
 
     #[test]

@@ -1387,7 +1387,38 @@ class TextsUk extends Texts {
 
   @override
   String get showMomentumHint =>
-      'Embalo sobe a cada caixa acertada, e um erro desce um nível. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota';
+      'Embalo sobe a cada caixa acertada e cai a cada erro. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota';
+
+  @override
+  String get difficulty => 'Dificuldade dos mostradores';
+
+  @override
+  String get difficultyEasy => 'Fácil';
+
+  @override
+  String get difficultyMedium => 'Médio';
+
+  @override
+  String get difficultyHard => 'Difícil';
+
+  @override
+  String get difficultyHint =>
+      'Vale a partir da próxima música e fica guardada com a sessão. Quanto mais difícil, mais afinação para subir e mais se perde num erro. Não muda a nota';
+
+  @override
+  String get gaugeSize => 'Tamanho dos mostradores';
+
+  @override
+  String get gaugeSizeHint => 'Vale ao cantar e ao ouvir gravações';
+
+  @override
+  String get gaugeSmall => 'Pequeno';
+
+  @override
+  String get gaugeMedium => 'Médio';
+
+  @override
+  String get gaugeLarge => 'Grande';
 
   @override
   String get momentumCold => 'Frio';

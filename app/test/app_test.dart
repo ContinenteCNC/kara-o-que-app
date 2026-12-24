@@ -469,6 +469,8 @@ class _Rust extends Fake implements RustLibApi {
     showOriginal: true,
     showNeedle: true,
     showMomentum: true,
+    gaugeScale: 1,
+    difficulty: Difficulty.easy,
     greenHits: true,
     curveGap: 0,
     monitor: false,
@@ -487,6 +489,11 @@ class _Rust extends Fake implements RustLibApi {
     required Number which,
     required double value,
   }) async => asked.add('${which.name} $value');
+
+  @override
+  Future<void> crateApiSettingsSetDifficulty({
+    required Difficulty which,
+  }) async => asked.add('dificuldade ${which.name}');
 
   @override
   Future<void> crateApiSettingsSetSwitch({
@@ -992,6 +999,8 @@ class _Stage extends Fake implements Stage {
     showOriginal: true,
     showNeedle: true,
     showMomentum: showMomentum,
+    gaugeScale: gaugeScale,
+    difficulty: Difficulty.hard,
     momentumSteps: Uint32List.fromList([4, 10, 16]),
     coverSteps: Float64List.fromList([.3, .45, .6]),
     exercise: false,
@@ -1051,6 +1060,7 @@ class _Stage extends Fake implements Stage {
   int momentum = 0;
   double cover = double.nan;
   bool showMomentum = true;
+  double gaugeScale = 1;
 
   /// Curva da voz das imagens do README.
   Float32List? demoT, demoPitch;
@@ -2896,10 +2906,66 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Maior embalo: 18 (Pegando fogo!)'), findsOneWidget);
+    expect(
+      find.text('Maior embalo: 18 (Pegando fogo!) · Difícil'),
+      findsOneWidget,
+    );
     expect(find.text('Recorde pessoal!'), findsOneWidget);
     expect(Heat.of(3, [4, 10, 16]), Heat.cold);
     expect(Heat.of(15, [4, 10, 16]), Heat.hot);
+  });
+
+  testWidgets('mostradores ao ouvir uma gravação, no tamanho escolhido', (
+    tester,
+  ) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    for (final scale in [.7, 1.0, 1.4]) {
+      rust.playback._stage
+        ..gaugeScale = scale
+        ..momentum = 18
+        ..cover = .7;
+      await key(tester, LogicalKeyboardKey.enter);
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(
+        tester.getSize(find.byType(Gauges)).width,
+        closeTo(284 * scale, 1),
+      );
+      expect(tester.takeException(), isNull);
+      await key(tester, LogicalKeyboardKey.escape);
+    }
+    rust.playback._stage.showMomentum = false;
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(find.byType(Gauges), findsNothing);
+  });
+
+  testWidgets('dificuldade e tamanho dos mostradores em Configurações', (
+    tester,
+  ) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit5);
+    await tester.tap(find.text('Volumes ao abrir'));
+    await tester.pumpAndSettle();
+    Future<void> next(String label) async {
+      final row = find.widgetWithText(SettingRow, label);
+      await tester.scrollUntilVisible(
+        row,
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(
+        find.descendant(
+          of: row,
+          matching: find.byIcon(Icons.chevron_right_rounded),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await next('Dificuldade dos mostradores');
+    await next('Tamanho dos mostradores');
+    expect(rust.asked, ['dificuldade medium', 'gaugeScale 1.4']);
   });
 
   testWidgets('medidor de embalo desligado some do canto e do resultado', (

@@ -112,6 +112,9 @@ pub struct Meta {
     pub fold_octave: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mic_delay_ms: Option<f64>,
+    /// Dificuldade dos mostradores ([`koq_core::momentum::Mode::code`]); sem valor = de antes da 0.25.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gauge_mode: Option<u8>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub karaoke_version: Option<String>,
     /// O que basta para ouvir a gravação se a música sair do PC. Desde a 0.20.4.

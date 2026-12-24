@@ -1,37 +1,89 @@
-//! Medidor de embalo: um contador que sobe a cada caixa acertada; uma errada desce um nível inteiro, sem zerar
-//! tudo. Só mostra; não muda a nota.
+//! Medidor de embalo: um contador que sobe a cada caixa acertada e cai a cada uma errada, conforme a dificuldade.
+//! Só mostra; não muda a nota.
 
 use std::collections::VecDeque;
 
-/// O que define o medidor, num lugar só: uma dificuldade futura troca estes valores, nunca a tolerância da nota.
-#[derive(Clone, Copy, Debug)]
+/// O que define o medidor, num lugar só. A dificuldade troca estes valores, nunca a tolerância da nota.
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Rules {
     /// Uma caixa conta como acertada com pelo menos esta parte do tempo no tom.
     pub hit: f64,
     /// A partir de quantas caixas o medidor passa a aquecendo, embalado e pegando fogo.
     pub steps: [u32; 3],
-    /// Quantos níveis uma caixa errada desce.
-    pub drop: usize,
+    /// Quantas caixas uma errada tira do contador.
+    pub miss: u32,
     /// Cobertura (0 a 1) a partir da qual o outro mostrador passa a cada um dos mesmos níveis.
     pub cover: [f64; 3],
 }
 
-/// Medidos em sessões de verdade (0.25.0, ver CLAUDE.md): exigindo 20% da caixa, ninguém chegava ao fogo numa música.
-pub const RULES: Rules = Rules {
-    hit: 0.1,
-    steps: [4, 10, 16],
-    drop: 1,
-    cover: [0.3, 0.45, 0.6],
-};
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Level {
+    #[default]
+    Easy,
+    Medium,
+    Hard,
+}
 
-impl Rules {
-    /// Uma caixa errada leva o contador ao começo de um nível de baixo; do primeiro nível, a zero.
-    fn after_miss(&self, count: u32) -> u32 {
-        let level = self.steps.partition_point(|s| count >= *s);
-        match level.saturating_sub(self.drop) {
-            0 => 0,
-            below => self.steps[below - 1],
-        }
+/// Uma errada zera o contador.
+const ALL: u32 = u32::MAX;
+
+/// Os critérios de cada edição, na ordem de [`Level`]. A sessão guarda a edição em que foi cantada: depois de um
+/// Release, mudar os critérios = acrescentar uma edição, nunca editar uma que já existe.
+///
+/// Fácil: medido em sessões de verdade de quem está aprendendo. Médio e difícil: cantores simulados (ver CLAUDE.md).
+const EDITIONS: [[Rules; 3]; 1] = [[
+    Rules {
+        hit: 0.1,
+        steps: [4, 10, 16],
+        miss: 3,
+        cover: [0.3, 0.45, 0.6],
+    },
+    Rules {
+        hit: 0.2,
+        steps: [6, 12, 20],
+        miss: 6,
+        cover: [0.4, 0.55, 0.7],
+    },
+    Rules {
+        hit: 0.4,
+        steps: [6, 12, 20],
+        miss: ALL,
+        cover: [0.5, 0.65, 0.8],
+    },
+]];
+
+/// A dificuldade em que se canta, com a edição dos critérios. O padrão é o das sessões de antes de haver escolha.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Mode {
+    pub level: Level,
+    edition: u8,
+}
+
+impl Mode {
+    /// O maior [`Mode::code`] que cabe no arquivo da curva (7 bits).
+    pub const MAX_CODE: u8 = 127;
+
+    /// Para cantar agora: a edição mais nova.
+    pub fn now(level: Level) -> Self {
+        let edition = EDITIONS.len() as u8 - 1;
+        Self { level, edition }
+    }
+
+    pub fn rules(self) -> &'static Rules {
+        &EDITIONS[usize::from(self.edition)][self.level as usize]
+    }
+
+    /// Como fica guardada com a sessão: de 1 em diante (0 = não guardada).
+    pub fn code(self) -> u8 {
+        self.edition * 3 + self.level as u8 + 1
+    }
+
+    /// `None` = não guardada, ou de uma versão mais nova do programa.
+    pub fn from_code(code: u8) -> Option<Self> {
+        let i = code.checked_sub(1)?;
+        let level = [Level::Easy, Level::Medium, Level::Hard][usize::from(i % 3)];
+        let edition = i / 3;
+        (usize::from(edition) < EDITIONS.len()).then_some(Self { level, edition })
     }
 }
 
@@ -69,7 +121,7 @@ impl Momentum {
                 m.peak = m.peak.max(m.count);
             } else {
                 m.misses += 1;
-                m.count = rules.after_miss(m.count);
+                m.count = m.count.saturating_sub(rules.miss);
             }
         }
         m.cover =
@@ -87,44 +139,62 @@ impl Momentum {
 mod tests {
     use super::*;
 
+    const EASY: &Rules = &EDITIONS[0][0];
+
     #[test]
-    fn a_miss_drops_one_whole_level() {
-        let [warm, hot, fire] = RULES.steps;
-        for (count, after) in [
-            (0, 0),
-            (warm - 1, 0),
-            (warm, 0),
-            (hot - 1, 0),
-            (hot, warm),
-            (fire - 1, warm),
-            (fire, hot),
-            (fire + 50, hot),
-        ] {
-            assert_eq!(RULES.after_miss(count), after, "{count}");
+    fn a_miss_costs_more_when_harder() {
+        // 20 caixas certas (fogo em todas as dificuldades) e uma errada.
+        let mut hits = vec![1.0; 20];
+        hits.push(0.0);
+        let after = [Level::Easy, Level::Medium, Level::Hard]
+            .map(|l| Momentum::of(Mode::now(l).rules(), hits.clone()).count);
+        assert_eq!(after, [17, 14, 0]);
+        // Nunca abaixo de zero.
+        assert_eq!(Momentum::of(EASY, [1.0, 0.0]).count, 0);
+        // Meia caixa certa vale em todas; um quinto não vale no difícil.
+        let hit = |part| {
+            [Level::Easy, Level::Medium, Level::Hard].map(|l| part >= Mode::now(l).rules().hit)
+        };
+        assert_eq!(
+            (hit(0.5), hit(0.2), hit(0.1)),
+            ([true; 3], [true, true, false], [true, false, false])
+        );
+    }
+
+    #[test]
+    fn the_mode_goes_with_the_session() {
+        assert_eq!(Mode::from_code(0), None);
+        assert_eq!(Mode::from_code(Mode::MAX_CODE), None);
+        assert_eq!(Mode::default().code(), 1);
+        let last = EDITIONS.len() as u8 * 3;
+        assert!(last <= Mode::MAX_CODE);
+        for code in 1..=last {
+            assert_eq!(Mode::from_code(code).unwrap().code(), code);
         }
-        let hard = Rules { drop: 2, ..RULES };
-        assert_eq!((hard.after_miss(fire), hard.after_miss(hot)), (warm, 0));
+        for r in EDITIONS.as_flattened() {
+            assert!(r.steps.is_sorted() && r.cover.is_sorted());
+        }
     }
 
     #[test]
     fn cover_is_the_mean_of_the_last_boxes() {
-        assert_eq!(Momentum::of(&RULES, [1.0; ENOUGH - 1]).cover, None);
-        assert_eq!(Momentum::of(&RULES, [1.0, 0.5, 1.0, 0.5]).cover, Some(0.75));
+        assert_eq!(Momentum::of(EASY, [1.0; ENOUGH - 1]).cover, None);
+        assert_eq!(Momentum::of(EASY, [1.0, 0.5, 1.0, 0.5]).cover, Some(0.75));
         let mut hits = vec![0.0; 20];
         hits.extend([0.5; RECENT]);
-        assert_eq!(Momentum::of(&RULES, hits).cover, Some(0.5));
+        assert_eq!(Momentum::of(EASY, hits).cover, Some(0.5));
     }
 
     #[test]
     fn the_peak_stays_after_a_miss() {
-        let [_, hot, fire] = RULES.steps;
+        let [.., fire] = EASY.steps;
         let mut hits = vec![1.0; fire as usize];
-        assert!(Momentum::of(&RULES, hits.clone()).perfect());
-        hits.extend([RULES.hit / 2.0, RULES.hit]);
-        let m = Momentum::of(&RULES, hits);
-        assert_eq!((m.count, m.peak), (hot + 1, fire));
+        assert!(Momentum::of(EASY, hits.clone()).perfect());
+        hits.extend([EASY.hit / 2.0, EASY.hit]);
+        let m = Momentum::of(EASY, hits);
+        assert_eq!((m.count, m.peak), (fire - EASY.miss + 1, fire));
         assert_eq!((m.hits, m.misses), (fire + 1, 1));
         assert!(!m.perfect());
-        assert!(!Momentum::of(&RULES, []).perfect());
+        assert!(!Momentum::of(EASY, []).perfect());
     }
 }

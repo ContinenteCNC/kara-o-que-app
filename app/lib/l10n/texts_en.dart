@@ -1384,7 +1384,39 @@ class TextsEn extends Texts {
 
   @override
   String get showMomentumHint =>
-      'Momentum rises with every box you hit, and a miss drops one level. Coverage is how much of the latest boxes you sang in tune. They do not change the score';
+      'Momentum rises with every box you hit and falls with every miss. Coverage is how much of the latest boxes you sang in tune. They do not change the score';
+
+  @override
+  String get difficulty => 'Gauge difficulty';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String get difficultyHint =>
+      'Applies from the next song on and is kept with the session. The harder it is, the more in tune you must be to climb and the more a miss costs. Does not change the score';
+
+  @override
+  String get gaugeSize => 'Gauge size';
+
+  @override
+  String get gaugeSizeHint =>
+      'Applies when singing and when listening to recordings';
+
+  @override
+  String get gaugeSmall => 'Small';
+
+  @override
+  String get gaugeMedium => 'Medium';
+
+  @override
+  String get gaugeLarge => 'Large';
 
   @override
   String get momentumCold => 'Cold';

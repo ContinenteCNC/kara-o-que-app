@@ -11,6 +11,7 @@ import '../src/rust/api/stage.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'momentum.dart';
 import 'song_view.dart';
 import 'stage_painters.dart';
 import 'uvr_setup.dart';
@@ -480,7 +481,14 @@ class _PlaybackScreenState extends State<PlaybackScreen>
           ],
         ),
       ),
-      if (_hint != null) Positioned(right: 32, top: 10, child: Hint(_hint!)),
+      if (_view.song.showMomentum)
+        Positioned(right: 24, top: 8, child: Gauges(_view.song, frame)),
+      if (_hint != null)
+        Positioned(
+          right: 32 + Gauges.corner(_view.song),
+          top: 10,
+          child: Hint(_hint!),
+        ),
     ],
   );
 

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../src/rust/api/settings.dart';
 import '../src/rust/api/stage.dart';
 import '../texts.dart';
 import '../theme.dart';
@@ -33,15 +34,21 @@ enum Heat {
   };
 }
 
+String difficultyName(Difficulty d) => switch (d) {
+  Difficulty.easy => tr.difficultyEasy,
+  Difficulty.medium => tr.difficultyMedium,
+  Difficulty.hard => tr.difficultyHard,
+};
+
 /// Número entre 0 e 1 que parece sorteado, mas é sempre o mesmo para o mesmo `n`.
 double scatter(num n) {
   final v = math.sin(n * 127.1 + 11.7) * 43758.5453;
   return v - v.floorToDouble();
 }
 
-/// Dois mostradores: embalo (sobe a cada caixa acertada, e uma errada desce um nível) e cobertura (quanto das
+/// Dois mostradores: embalo (sobe a cada caixa acertada e cai a cada errada) e cobertura (quanto das
 /// últimas caixas foi cantado no tom). Só mostram; não mudam a nota. Nos dois, o segundo nível solta faíscas, o
-/// terceiro também fumaça, cada vez mais grossa, e no quarto elas acendem o fogo; um erro que derruba o embalo dá um tranco no ponteiro.
+/// terceiro também fumaça, cada vez mais grossa, e no quarto elas acendem o fogo; um erro dá um tranco no ponteiro.
 ///
 /// Toda a animação anda com o tempo da música: em pausa, ela para junto.
 class Gauges extends StatefulWidget {
@@ -50,7 +57,12 @@ class Gauges extends StatefulWidget {
   final SongView song;
   final ValueListenable<Frame> frame;
 
-  static const size = Size(284, 164);
+  /// O tamanho médio, em que tudo é desenhado.
+  static const _design = Size(284, 164);
+
+  /// Quanto da largura eles ocupam nesta música, com a margem; 0 = desligados.
+  static double corner(SongView song) =>
+      song.showMomentum ? _design.width * song.gaugeScale + 8 : 0;
 
   @override
   State<Gauges> createState() => _GaugesState();
@@ -79,9 +91,18 @@ class _GaugesState extends State<Gauges> {
 
   @override
   Widget build(BuildContext context) => RepaintBoundary(
-    child: CustomPaint(
-      size: Gauges.size,
-      painter: _GaugesPainter(_motion, widget.frame),
+    child: SizedBox.fromSize(
+      size: Gauges._design * widget.song.gaugeScale,
+      child: FittedBox(
+        child: CustomPaint(
+          size: Gauges._design,
+          painter: _GaugesPainter(
+            _motion,
+            widget.frame,
+            difficultyName(widget.song.difficulty),
+          ),
+        ),
+      ),
     ),
   );
 }
@@ -109,7 +130,7 @@ class _Motion {
   late double coverNeedle;
   double get _known => cover.isNaN ? 0 : cover;
 
-  /// Instantes (s da música) do último acerto e da última queda.
+  /// Instantes (s da música) do último acerto e do último erro.
   double up = -10, down = -10;
 
   Heat get heat => Heat.of(count, steps);
@@ -170,10 +191,13 @@ class _Motion {
 }
 
 class _GaugesPainter extends CustomPainter {
-  _GaugesPainter(this.motion, ValueListenable<Frame> frame)
+  _GaugesPainter(this.motion, ValueListenable<Frame> frame, this.difficulty)
     : super(repaint: frame);
 
   final _Motion motion;
+
+  /// Embaixo, entre os dois mostradores.
+  final String difficulty;
 
   /// O arco vai de -[_sweep] a +[_sweep] em volta do topo (radianos).
   static const _sweep = math.pi * .7;
@@ -207,7 +231,7 @@ class _GaugesPainter extends CustomPainter {
     final pulse = heat == Heat.cold
         ? 0.0
         : math.exp(-math.max(0, t - m.up) * 6);
-    // Caiu de nível: o ponteiro treme forte e o aro acende em vermelho, por meio segundo.
+    // Errou: o ponteiro treme forte e o aro acende em vermelho, por meio segundo.
     final fall = math.exp(-math.max(0, t - m.down) * 6);
     final middle = size.height - 74;
     final left = Offset(70, middle), right = Offset(size.width - 70, middle);
@@ -243,6 +267,11 @@ class _GaugesPainter extends CustomPainter {
       }
     }
     _cowl(canvas, size, left, right);
+    final mode = _text(difficulty, 11, Palco.secondary);
+    mode.paint(
+      canvas,
+      Offset((size.width - mode.width) / 2, middle + 55 - mode.height / 2),
+    );
 
     _dial(
       canvas,
@@ -568,5 +597,6 @@ class _GaugesPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GaugesPainter old) => old.motion != motion;
+  bool shouldRepaint(_GaugesPainter old) =>
+      old.motion != motion || old.difficulty != difficulty;
 }

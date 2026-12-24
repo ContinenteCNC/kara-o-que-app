@@ -200,6 +200,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Devices dco_decode_devices(dynamic raw);
 
   @protected
+  Difficulty dco_decode_difficulty(dynamic raw);
+
+  @protected
   double dco_decode_f_32(dynamic raw);
 
   @protected
@@ -700,6 +703,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Devices sse_decode_devices(SseDeserializer deserializer);
+
+  @protected
+  Difficulty sse_decode_difficulty(SseDeserializer deserializer);
 
   @protected
   double sse_decode_f_32(SseDeserializer deserializer);
@@ -1267,6 +1273,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_devices(Devices self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_difficulty(Difficulty self, SseSerializer serializer);
 
   @protected
   void sse_encode_f_32(double self, SseSerializer serializer);

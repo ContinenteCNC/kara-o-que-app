@@ -2,7 +2,7 @@
 
 use crate::api::online::{self, UploadStatus};
 use crate::api::recordings::voice_settings;
-use crate::api::settings::{Number, Toggle, curve_gap};
+use crate::api::settings::{Difficulty, Number, Toggle, curve_gap, gauge_scale, level};
 use crate::api::stage::{
     AudioStatus, Frame, LineView, NoteKind, NoteView, OriginalVoice, Outcome, Place, Saved,
     SongView,
@@ -18,6 +18,7 @@ use koq_audio::monitor::{LiveFx, MonitorControl};
 use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
 use koq_audio::record::BackgroundRecorder;
 use koq_audio::worker::{MicBlock, MicWorker};
+use koq_core::momentum::Mode;
 use koq_core::score::Scorer;
 use koq_core::summary::Summary;
 use koq_core::ultrastar::{Kind, Song, SongError};
@@ -164,6 +165,9 @@ struct Opened {
     show_original: bool,
     show_needle: bool,
     show_momentum: bool,
+    gauge_scale: f64,
+    /// Não muda no meio da música, e fica guardada com a sessão.
+    mode: Mode,
     has_vocal: bool,
     volumes: (f64, f64),
     microphone: String,
@@ -479,8 +483,10 @@ impl Running {
             show_original: o.show_original,
             show_needle: o.show_needle,
             show_momentum: o.show_momentum,
-            momentum_steps: koq_core::momentum::RULES.steps.to_vec(),
-            cover_steps: koq_core::momentum::RULES.cover.to_vec(),
+            gauge_scale: o.gauge_scale,
+            difficulty: Difficulty::of(o.mode.level),
+            momentum_steps: o.mode.rules().steps.to_vec(),
+            cover_steps: o.mode.rules().cover.to_vec(),
             exercise: koq_core::scale::is_exercise(&o.song),
             guest: o.guest,
             green_hits: Toggle::GreenHits.read(&d.config),
@@ -546,7 +552,7 @@ impl Running {
         let ended = |l: &Range<usize>| song.notes[l.end - 1].end < t;
         let line = song.lines.partition_point(ended).checked_sub(1);
         let notes = line.map(|l| &song.lines[l]);
-        let momentum = scorer.momentum(t);
+        let momentum = scorer.momentum(t, o.mode.rules());
         Frame {
             t,
             playing,
@@ -583,7 +589,7 @@ impl Running {
                 d.db.top(o.board(), 6)?,
                 best.flatten(),
                 o.singer
-                    .map(|u| d.db.best_momentum(u, o.board()))
+                    .map(|u| d.db.best_momentum(u, o.board(), o.mode.rules()))
                     .transpose()?
                     .flatten(),
                 d.singer_name(o.singer)?,
@@ -598,7 +604,7 @@ impl Running {
         let points = i64::from(score.points);
         // Em outro tom ou andamento a nota fica só no histórico (decisão do dono, 0.12.1).
         let eligible = completed && v.seeks == 0 && original && !o.guest;
-        let momentum = v.live.scorer.momentum(f64::INFINITY);
+        let momentum = v.live.scorer.momentum(f64::INFINITY, o.mode.rules());
         let counts = eligible && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
@@ -735,7 +741,16 @@ fn start(
         loopback: options.loopback,
         ..audio_options(options.output.clone())?
     };
-    let (settings, mut volumes, delay_ms, show_original, show_needle, show_momentum) = {
+    let (
+        settings,
+        mut volumes,
+        delay_ms,
+        show_original,
+        show_needle,
+        show_momentum,
+        gauge_scale,
+        mode,
+    ) = {
         let d = data()?;
         let c = &d.config;
         let default = Settings::default();
@@ -758,6 +773,8 @@ fn start(
             Toggle::ShowOriginal.read(c),
             Toggle::ShowNeedle.read(c),
             Toggle::ShowMomentum.read(c),
+            gauge_scale(c),
+            Mode::now(level(c)),
         )
     };
     let guest = singer.is_some() && data()?.db.guest_id()? == singer;
@@ -817,6 +834,8 @@ fn start(
         show_original,
         show_needle,
         show_momentum,
+        gauge_scale,
+        mode,
         delay_ms,
         health: Mutex::new(health),
         mic_rate: engine.in_rate,
@@ -1322,6 +1341,7 @@ impl Thread {
         meta.speed = s.speed.map(|v| v as u32);
         meta.fold_octave = Some(any_octave);
         meta.mic_delay_ms = Some(self.latency_ms.round());
+        meta.gauge_mode = Some(o.mode.code());
         meta.karaoke_version = Some(koq_core::VERSION.into());
         meta.recipe = Some(recordings::Recipe::of(
             &o.song,
@@ -1354,6 +1374,7 @@ impl Thread {
         let curve = SungCurve {
             start_s: first,
             any_octave,
+            mode: o.mode,
             points: (lock(&o.view).live.points(f64::MIN, f64::MAX))
                 .map(|p| (p.t, p.pitch))
                 .collect(),

@@ -9,6 +9,8 @@ import 'online.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'settings.dart';
+
 // These functions are ignored because they are not marked as `pub`: `nothing`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Stage>>
@@ -157,10 +159,10 @@ class Frame {
   final int points;
   final int golden;
 
-  /// Embalo: sobe 1 a cada caixa acertada, e uma errada desce um nível inteiro. Não muda a nota.
+  /// Embalo: sobe 1 a cada caixa acertada e cai a cada errada, conforme a dificuldade. Não muda a nota.
   final int momentum;
 
-  /// Quanto das últimas caixas foi cantado no tom, de 0 a 1; `NaN` = nenhuma ainda.
+  /// Quanto das últimas caixas foi cantado no tom, de 0 a 1; `NaN` = ainda são poucas.
   final double cover;
   final int jumps;
   final double levelDb;
@@ -607,6 +609,12 @@ class SongView {
   /// Os mostradores de embalo e de cobertura aparecem.
   final bool showMomentum;
 
+  /// Em que dificuldade: a de agora ao cantar, a de quem cantou ao ouvir.
+  final Difficulty difficulty;
+
+  /// Tamanho deles (1 = médio).
+  final double gaugeScale;
+
   /// Caixas a partir das quais o medidor passa a aquecendo, embalado e pegando fogo.
   final Uint32List momentumSteps;
 
@@ -684,6 +692,8 @@ class SongView {
     required this.showOriginal,
     required this.showNeedle,
     required this.showMomentum,
+    required this.difficulty,
+    required this.gaugeScale,
     required this.momentumSteps,
     required this.coverSteps,
     required this.exercise,
@@ -732,6 +742,8 @@ class SongView {
       showOriginal.hashCode ^
       showNeedle.hashCode ^
       showMomentum.hashCode ^
+      difficulty.hashCode ^
+      gaugeScale.hashCode ^
       momentumSteps.hashCode ^
       coverSteps.hashCode ^
       exercise.hashCode ^
@@ -782,6 +794,8 @@ class SongView {
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
           showMomentum == other.showMomentum &&
+          difficulty == other.difficulty &&
+          gaugeScale == other.gaugeScale &&
           momentumSteps == other.momentumSteps &&
           coverSteps == other.coverSteps &&
           exercise == other.exercise &&

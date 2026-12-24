@@ -208,10 +208,7 @@ class NotesPainter extends CustomPainter {
       lastPitch = pitch;
       if (t >= cut) break;
     }
-    if (song.showMomentum &&
-        Heat.of(f.momentum, song.momentumSteps) == Heat.fire) {
-      _trail(canvas, f, x, y);
-    }
+    if (song.showMomentum) _trail(canvas, f, x, y);
     // Curva branca, como no Karaokê 1.x.
     final line = Paint()
       ..color = Palco.text
@@ -267,13 +264,19 @@ class NotesPainter extends CustomPainter {
     }
   }
 
-  /// Rastro de fogo da voz, por baixo da curva: ela continua inteira e legível.
-  static void _trail(
+  /// Rastro do embalo, por baixo da curva: faíscas, depois também fumaça, depois fogo. Nasce forte na ponta e esmaece
+  /// ao longo dela.
+  void _trail(
     Canvas canvas,
     Frame f,
     double Function(double) x,
     double Function(double) y,
   ) {
+    final steps = song.momentumSteps;
+    final heat = Heat.of(f.momentum, steps);
+    if (heat == Heat.cold) return;
+    // Quanto falta para o fogo: a fumaça engrossa.
+    final near = ((f.momentum - steps[1]) / (steps[2] - steps[1])).clamp(0, 1);
     const lasts = .9;
     for (var i = 0; i < f.curveT.length; i++) {
       final t = f.curveT[i], pitch = f.curvePitch[i];
@@ -281,17 +284,30 @@ class NotesPainter extends CustomPainter {
       if (age < 0 || age > 1 || pitch.isNaN) continue;
       // O mesmo ponto da voz tem sempre a mesma sorte, em qualquer quadro.
       final luck = (t * 60).round();
-      final sway = math.sin(f.t * 11 + luck * .9) * 4 * age;
-      canvas.drawCircle(
-        Offset(x(t) + sway, y(pitch) - 26 * age * (.5 + scatter(luck))),
-        3 + 9 * (1 - age),
-        Paint()
-          ..color = Color.lerp(
-            const Color(0xFFFFC23D),
-            const Color(0xFFE8301C),
-            math.min(1, age * 1.6),
-          )!.withValues(alpha: .42 * (1 - age)),
-      );
+      if (heat == Heat.fire) {
+        final sway = math.sin(f.t * 11 + luck * .9) * 4 * age;
+        canvas.drawCircle(
+          Offset(x(t) + sway, y(pitch) - 26 * age * (.5 + scatter(luck))),
+          3 + 9 * (1 - age),
+          Paint()
+            ..color = Color.lerp(
+              const Color(0xFFFFC23D),
+              const Color(0xFFE8301C),
+              math.min(1, age * 1.6),
+            )!.withValues(alpha: .42 * (1 - age)),
+        );
+      } else if (heat == Heat.hot && luck.isEven) {
+        canvas.drawCircle(
+          Offset(
+            x(t) + (scatter(luck) - .5) * 16 * age,
+            y(pitch) - 46 * age * (.5 + scatter(luck + 2)),
+          ),
+          5 + 3 * near + 9 * age,
+          Paint()
+            ..color = const Color(0xFFB8BECC)
+                .withValues(alpha: (.12 + .16 * near) * (1 - age)),
+        );
+      }
       if (luck % 4 != 0) continue;
       canvas.drawCircle(
         Offset(

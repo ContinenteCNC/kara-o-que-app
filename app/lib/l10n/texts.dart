@@ -2543,8 +2543,68 @@ abstract class Texts {
   /// No description provided for @showMomentumHint.
   ///
   /// In pt, this message translates to:
-  /// **'Embalo sobe a cada caixa acertada, e um erro desce um nível. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota'**
+  /// **'Embalo sobe a cada caixa acertada e cai a cada erro. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota'**
   String get showMomentumHint;
+
+  /// No description provided for @difficulty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dificuldade dos mostradores'**
+  String get difficulty;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fácil'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In pt, this message translates to:
+  /// **'Médio'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Difícil'**
+  String get difficultyHard;
+
+  /// No description provided for @difficultyHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vale a partir da próxima música e fica guardada com a sessão. Quanto mais difícil, mais afinação para subir e mais se perde num erro. Não muda a nota'**
+  String get difficultyHint;
+
+  /// No description provided for @gaugeSize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho dos mostradores'**
+  String get gaugeSize;
+
+  /// No description provided for @gaugeSizeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vale ao cantar e ao ouvir gravações'**
+  String get gaugeSizeHint;
+
+  /// No description provided for @gaugeSmall.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pequeno'**
+  String get gaugeSmall;
+
+  /// No description provided for @gaugeMedium.
+  ///
+  /// In pt, this message translates to:
+  /// **'Médio'**
+  String get gaugeMedium;
+
+  /// No description provided for @gaugeLarge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Grande'**
+  String get gaugeLarge;
 
   /// No description provided for @momentumCold.
   ///

@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/stage.dart';
 import '../theme.dart';
+import 'momentum.dart';
 import 'song_view.dart';
 import 'stage_painters.dart';
 
@@ -33,16 +34,22 @@ class VideoStage extends StatelessWidget {
           SizedBox(height: 84, child: _header(song)),
           Expanded(
             flex: 43,
-            child: RepaintBoundary(
-              child: CustomPaint(
-                size: Size.infinite,
-                painter: NotesPainter(
-                  song,
-                  frame,
-                  original: original,
-                  greenHits: song.greenHits,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                RepaintBoundary(
+                  child: CustomPaint(
+                    painter: NotesPainter(
+                      song,
+                      frame,
+                      original: original,
+                      greenHits: song.greenHits,
+                    ),
+                  ),
                 ),
-              ),
+                if (song.showMomentum)
+                  Positioned(right: 24, top: 8, child: Gauges(song, frame)),
+              ],
             ),
           ),
           Expanded(
