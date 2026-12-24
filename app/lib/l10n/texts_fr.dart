@@ -1389,6 +1389,39 @@ class TextsFr extends Texts {
       'De -1 à +1 demi-ton du centre de la note ; P bascule pendant la chanson. Ne change pas le score';
 
   @override
+  String get cover => 'Cobertura';
+
+  @override
+  String get showMomentum => 'Mostrar os mostradores de embalo e cobertura';
+
+  @override
+  String get showMomentumHint =>
+      'Embalo sobe a cada caixa acertada, e um erro desce um nível. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota';
+
+  @override
+  String get momentumCold => 'Frio';
+
+  @override
+  String get momentumWarm => 'Aquecendo';
+
+  @override
+  String get momentumHot => 'Embalado';
+
+  @override
+  String get momentumFire => 'Pegando fogo!';
+
+  @override
+  String bestMomentum(String count, String level) {
+    return 'Maior embalo: $count ($level)';
+  }
+
+  @override
+  String get momentumRecord => 'Recorde pessoal!';
+
+  @override
+  String get perfectRun => 'Sem errar nenhuma caixa!';
+
+  @override
   String get diagQuiet => 'Trop faible';
 
   @override

@@ -209,6 +209,7 @@ class SettingsView {
   final bool fullScreen;
   final bool showOriginal;
   final bool showNeedle;
+  final bool showMomentum;
   final bool monitor;
   final double monitorDb;
 
@@ -255,6 +256,7 @@ class SettingsView {
     required this.fullScreen,
     required this.showOriginal,
     required this.showNeedle,
+    required this.showMomentum,
     required this.monitor,
     required this.monitorDb,
     required this.youtubeParallel,
@@ -293,6 +295,7 @@ class SettingsView {
       fullScreen.hashCode ^
       showOriginal.hashCode ^
       showNeedle.hashCode ^
+      showMomentum.hashCode ^
       monitor.hashCode ^
       monitorDb.hashCode ^
       youtubeParallel.hashCode ^
@@ -333,6 +336,7 @@ class SettingsView {
           fullScreen == other.fullScreen &&
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
+          showMomentum == other.showMomentum &&
           monitor == other.monitor &&
           monitorDb == other.monitorDb &&
           youtubeParallel == other.youtubeParallel &&
@@ -394,6 +398,9 @@ enum Toggle {
 
   /// O ponteiro de afinação começa à mostra.
   showNeedle,
+
+  /// Os mostradores de embalo e de cobertura aparecem na tela de canto.
+  showMomentum,
 
   /// Retorno da voz ao vivo pela saída do programa.
   monitor,

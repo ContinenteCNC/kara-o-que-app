@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../src/rust/api/stage.dart';
 import '../theme.dart';
+import 'momentum.dart';
 
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
@@ -207,6 +208,10 @@ class NotesPainter extends CustomPainter {
       lastPitch = pitch;
       if (t >= cut) break;
     }
+    if (song.showMomentum &&
+        Heat.of(f.momentum, song.momentumSteps) == Heat.fire) {
+      _trail(canvas, f, x, y);
+    }
     // Curva branca, como no Karaokê 1.x.
     final line = Paint()
       ..color = Palco.text
@@ -258,6 +263,43 @@ class NotesPainter extends CustomPainter {
         Offset(x(lastT), y(lastPitch!)),
         6,
         Paint()..color = Palco.text,
+      );
+    }
+  }
+
+  /// Rastro de fogo da voz, por baixo da curva: ela continua inteira e legível.
+  static void _trail(
+    Canvas canvas,
+    Frame f,
+    double Function(double) x,
+    double Function(double) y,
+  ) {
+    const lasts = .9;
+    for (var i = 0; i < f.curveT.length; i++) {
+      final t = f.curveT[i], pitch = f.curvePitch[i];
+      final age = (f.t - t) / lasts;
+      if (age < 0 || age > 1 || pitch.isNaN) continue;
+      // O mesmo ponto da voz tem sempre a mesma sorte, em qualquer quadro.
+      final luck = (t * 60).round();
+      final sway = math.sin(f.t * 11 + luck * .9) * 4 * age;
+      canvas.drawCircle(
+        Offset(x(t) + sway, y(pitch) - 26 * age * (.5 + scatter(luck))),
+        3 + 9 * (1 - age),
+        Paint()
+          ..color = Color.lerp(
+            const Color(0xFFFFC23D),
+            const Color(0xFFE8301C),
+            math.min(1, age * 1.6),
+          )!.withValues(alpha: .42 * (1 - age)),
+      );
+      if (luck % 4 != 0) continue;
+      canvas.drawCircle(
+        Offset(
+          x(t) + (scatter(luck + 3) - .5) * 40 * age,
+          y(pitch) - 85 * age * (.4 + scatter(luck + 5)),
+        ),
+        2.4 * (1 - age) + .4,
+        Paint()..color = const Color(0xFFFFD98A).withValues(alpha: 1 - age),
       );
     }
   }

@@ -8,6 +8,7 @@ import '../src/rust/api/stage.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'momentum.dart';
 import 'scores.dart';
 
 class ResultScreen extends StatelessWidget {
@@ -190,6 +191,8 @@ class ResultScreen extends StatelessWidget {
           _bar(tr.notesInTune, outcome.precision, Palco.turquoise),
           if (golden > 0) _bar(tr.golden, outcome.golden / golden, Palco.amber),
           _bar(tr.partSung, outcome.coverage, Palco.turquoise),
+          if (open.view case final v? when v.showMomentum)
+            _momentum(v.momentumSteps),
           const Spacer(),
           Wrap(
             spacing: 12,
@@ -271,6 +274,39 @@ class ResultScreen extends StatelessWidget {
                 ],
               ),
             ),
+        ],
+      ),
+    );
+  }
+
+  /// O maior embalo a que chegou, e o que ele tem de especial.
+  Widget _momentum(List<int> steps) {
+    final heat = Heat.of(outcome.momentum, steps);
+    final special = [
+      if (outcome.perfect) tr.perfectRun,
+      if (outcome.momentumRecord) tr.momentumRecord,
+    ].join(' · ');
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Row(
+        spacing: 8,
+        children: [
+          Icon(
+            Icons.local_fire_department_rounded,
+            size: 22,
+            color: heat.color,
+          ),
+          Text(
+            tr.bestMomentum('${outcome.momentum}', heat.label),
+            style: inter(14, weight: FontWeight.w600),
+          ),
+          Flexible(
+            child: Text(
+              special,
+              overflow: TextOverflow.ellipsis,
+              style: inter(14, weight: FontWeight.w700, color: Palco.amber),
+            ),
+          ),
         ],
       ),
     );

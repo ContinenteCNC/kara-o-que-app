@@ -156,6 +156,12 @@ class Frame {
   final bool recordFailed;
   final int points;
   final int golden;
+
+  /// Embalo: sobe 1 a cada caixa acertada, e uma errada desce um nível inteiro. Não muda a nota.
+  final int momentum;
+
+  /// Quanto das últimas caixas foi cantado no tom, de 0 a 1; `NaN` = nenhuma ainda.
+  final double cover;
   final int jumps;
   final double levelDb;
 
@@ -193,6 +199,8 @@ class Frame {
     required this.recordFailed,
     required this.points,
     required this.golden,
+    required this.momentum,
+    required this.cover,
     required this.jumps,
     required this.levelDb,
     required this.clipping,
@@ -218,6 +226,8 @@ class Frame {
       recordFailed.hashCode ^
       points.hashCode ^
       golden.hashCode ^
+      momentum.hashCode ^
+      cover.hashCode ^
       jumps.hashCode ^
       levelDb.hashCode ^
       clipping.hashCode ^
@@ -245,6 +255,8 @@ class Frame {
           recordFailed == other.recordFailed &&
           points == other.points &&
           golden == other.golden &&
+          momentum == other.momentum &&
+          cover == other.cover &&
           jumps == other.jumps &&
           levelDb == other.levelDb &&
           clipping == other.clipping &&
@@ -394,6 +406,13 @@ class Outcome {
   final String? bestLine;
   final double bestLinePrecision;
 
+  /// Maior embalo a que chegou, e se passou o do cantor nesta música.
+  final int momentum;
+  final bool momentumRecord;
+
+  /// Cantou a música inteira sem errar nenhuma caixa.
+  final bool perfect;
+
   /// Desvio médio nas notas acertadas, em centésimos de semitom.
   final int? cents;
   final double seconds;
@@ -425,6 +444,9 @@ class Outcome {
     required this.goldenPoints,
     this.bestLine,
     required this.bestLinePrecision,
+    required this.momentum,
+    required this.momentumRecord,
+    required this.perfect,
     this.cents,
     required this.seconds,
     required this.speed,
@@ -449,6 +471,9 @@ class Outcome {
       goldenPoints.hashCode ^
       bestLine.hashCode ^
       bestLinePrecision.hashCode ^
+      momentum.hashCode ^
+      momentumRecord.hashCode ^
+      perfect.hashCode ^
       cents.hashCode ^
       seconds.hashCode ^
       speed.hashCode ^
@@ -475,6 +500,9 @@ class Outcome {
           goldenPoints == other.goldenPoints &&
           bestLine == other.bestLine &&
           bestLinePrecision == other.bestLinePrecision &&
+          momentum == other.momentum &&
+          momentumRecord == other.momentumRecord &&
+          perfect == other.perfect &&
           cents == other.cents &&
           seconds == other.seconds &&
           speed == other.speed &&
@@ -576,6 +604,12 @@ class SongView {
   /// O ponteiro de afinação começa à mostra.
   final bool showNeedle;
 
+  /// Os mostradores de embalo e de cobertura aparecem.
+  final bool showMomentum;
+
+  /// Caixas a partir das quais o medidor passa a aquecendo, embalado e pegando fogo.
+  final Uint32List momentumSteps;
+
   /// Escala de treino feita pelo programa.
   final bool exercise;
 
@@ -646,6 +680,8 @@ class SongView {
     required this.voiceWave,
     required this.showOriginal,
     required this.showNeedle,
+    required this.showMomentum,
+    required this.momentumSteps,
     required this.exercise,
     required this.guest,
     required this.greenHits,
@@ -691,6 +727,8 @@ class SongView {
       voiceWave.hashCode ^
       showOriginal.hashCode ^
       showNeedle.hashCode ^
+      showMomentum.hashCode ^
+      momentumSteps.hashCode ^
       exercise.hashCode ^
       guest.hashCode ^
       greenHits.hashCode ^
@@ -738,6 +776,8 @@ class SongView {
           voiceWave == other.voiceWave &&
           showOriginal == other.showOriginal &&
           showNeedle == other.showNeedle &&
+          showMomentum == other.showMomentum &&
+          momentumSteps == other.momentumSteps &&
           exercise == other.exercise &&
           guest == other.guest &&
           greenHits == other.greenHits &&

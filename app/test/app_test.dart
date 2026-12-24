@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
 import 'package:kara_o_que/online.dart';
 import 'package:kara_o_que/rows.dart';
+import 'package:kara_o_que/screens/momentum.dart';
 import 'package:kara_o_que/screens/scores.dart';
 import 'package:kara_o_que/screens/settings.dart';
 import 'package:kara_o_que/screens/sing.dart';
@@ -467,6 +468,7 @@ class _Rust extends Fake implements RustLibApi {
     fullScreen: false,
     showOriginal: true,
     showNeedle: true,
+    showMomentum: true,
     greenHits: true,
     curveGap: 0,
     monitor: false,
@@ -989,6 +991,8 @@ class _Stage extends Fake implements Stage {
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
     showNeedle: true,
+    showMomentum: showMomentum,
+    momentumSteps: Uint32List.fromList([4, 10, 16]),
     exercise: false,
     greenHits: true,
     curveGap: 0,
@@ -1026,6 +1030,8 @@ class _Stage extends Fake implements Stage {
     recordFailed: false,
     points: 4380,
     golden: 1,
+    momentum: momentum,
+    cover: cover,
     jumps: jumps,
     levelDb: -25,
     clipping: false,
@@ -1039,6 +1045,11 @@ class _Stage extends Fake implements Stage {
     linePrecision: .8,
     lines: Float32List.fromList([.9, double.nan]),
   );
+
+  /// Embalo de agora, e o medidor ligado em Configurações.
+  int momentum = 0;
+  double cover = double.nan;
+  bool showMomentum = true;
 
   /// Curva da voz das imagens do README.
   Float32List? demoT, demoPitch;
@@ -1079,6 +1090,9 @@ class _Stage extends Fake implements Stage {
     goldenPoints: 800,
     bestLine: 'Quando a luz',
     bestLinePrecision: .98,
+    momentum: 18,
+    momentumRecord: true,
+    perfect: false,
     cents: 18,
     seconds: 20,
     recorded: recorded,
@@ -2849,6 +2863,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'tira 1');
     expect(find.text('Ana'), findsNothing);
+  });
+
+  testWidgets('medidor de embalo: sobe, cai e aparece no resultado', (
+    tester,
+  ) async {
+    await sing(tester);
+    expect(find.byType(Gauges), findsOneWidget);
+    // Cada nível desenha os seus efeitos; a queda solta fumaça, e um pulo não.
+    for (final (t, count) in [
+      (2.0, 1),
+      (2.5, 4),
+      (3.0, 10),
+      (3.5, 16),
+      (3.6, 40),
+      (3.9, 10),
+      (4.2, 4),
+      (9.0, 0),
+    ]) {
+      rust.stage
+        ..t = t
+        ..momentum = count;
+      await tester.pump(const Duration(milliseconds: 16));
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(tester.takeException(), isNull);
+    }
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('Maior embalo: 18 (Pegando fogo!)'), findsOneWidget);
+    expect(find.text('Recorde pessoal!'), findsOneWidget);
+    expect(Heat.of(3, [4, 10, 16]), Heat.cold);
+    expect(Heat.of(15, [4, 10, 16]), Heat.hot);
+  });
+
+  testWidgets('medidor de embalo desligado some do canto e do resultado', (
+    tester,
+  ) async {
+    rust.stage.showMomentum = false;
+    await sing(tester);
+    expect(find.byType(Gauges), findsNothing);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.textContaining('Maior embalo'), findsNothing);
   });
 
   testWidgets('tudo cabe na tela em todos os idiomas', (tester) async {

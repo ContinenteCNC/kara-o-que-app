@@ -1,6 +1,7 @@
 //! Nota de 0 a 10000: tempo acertado sobre o tempo de todas as notas (dourada vale o dobro),
 //! igual a precisão × cobertura. Mesmas regras do `karaoke.py`.
 
+use crate::momentum::{Momentum, RULES};
 use crate::pitch::semitones;
 use crate::ultrastar::Song;
 use std::ops::Range;
@@ -33,6 +34,9 @@ pub struct Golden {
     /// Pontos que vieram delas, já dentro da nota.
     pub points: u32,
 }
+
+/// Uma caixa só entra no embalo se a voz foi ouvida em pelo menos esta parte dela: a pulada não é erro.
+const JUDGED: f64 = 0.5;
 
 /// O que um quadro de voz virou, para a curva na tela.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -232,6 +236,20 @@ impl Scorer {
         })
     }
 
+    /// Embalo no ponto `t` da música, contando só as caixas que já terminaram e por onde a voz passou.
+    /// Depois de um pulo para trás, volta ao que era naquele ponto.
+    pub fn momentum(&self, t: f64) -> Momentum {
+        let t = self.last.map_or(t, |l| l.min(t));
+        let sung = self.targets.iter().take_while(|n| n.end <= t);
+        Momentum::of(
+            &RULES,
+            sung.filter_map(|n| {
+                let full = (n.end - n.start) * n.weight;
+                (full > 0.0 && n.total >= JUDGED * full).then(|| n.got / full)
+            }),
+        )
+    }
+
     pub fn score(&self) -> Score {
         let got: f64 = self.targets.iter().map(|n| n.got).sum();
         let total: f64 = self.targets.iter().map(|n| n.total).sum();
@@ -349,6 +367,29 @@ mod tests {
         sing(&mut s, 1.5, 2.4, |_| None);
         assert!(s.line(&(0..2)).unwrap() > 0.99);
         assert_eq!(s.line(&(2..4)), Some(0.0));
+    }
+
+    #[test]
+    fn momentum_counts_finished_boxes_and_follows_seeks() {
+        let mut s = Scorer::new(&song(), true);
+        sing(&mut s, 0.0, 1.5, right);
+        // A 2ª caixa ainda está no meio.
+        assert_eq!(s.momentum(1.5).count, 1);
+        sing(&mut s, 1.5, 2.0, right);
+        sing(&mut s, 2.0, 3.0, |_| None);
+        let m = s.momentum(3.0);
+        assert_eq!((m.count, m.peak, m.misses), (0, 2, 1));
+        // Pulo para trás: a caixa errada ainda não foi cantada de novo.
+        s.seek(2.0);
+        assert_eq!(s.momentum(2.0).count, 2);
+        sing(&mut s, 2.0, 3.1, right);
+        assert!(s.momentum(3.1).perfect());
+        // Pulou as duas primeiras: não são erros.
+        s.restart();
+        s.seek(2.0);
+        sing(&mut s, 2.0, 3.1, right);
+        assert_eq!(s.momentum(3.1).count, 1);
+        assert!(s.momentum(3.1).perfect());
     }
 
     #[test]

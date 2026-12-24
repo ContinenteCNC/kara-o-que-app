@@ -374,3 +374,14 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   Trabalho novo que não possa ser cortado: pôr em `_busyWith`.
 - A janela aparece sozinha uma vez por versão (`updates.told` no config.json); depois, só a linha na barra lateral.
 - Testar: abrir o programa com `KOQ_AS_VERSION=0.1.0`, que finge uma versão antiga.
+
+## Mostradores de embalo e cobertura (0.25.0, pedido do dono 2026-12-24)
+- `koq_core::momentum`: tudo o que uma dificuldade futura mudaria está em `RULES` (parte da caixa que vale como acerto,
+  degraus, níveis que um erro desce). A tolerância da nota (±0,5) nunca muda por causa dele. Só mostra: não dá pontos.
+- DECIDIDO pelo dono: um erro desce UM NÍVEL (o contador cai para o começo do nível de baixo), não zera nem tira só 1.
+- `Scorer::momentum(t)` reconta do zero a cada quadro, só com as caixas já terminadas: um pulo para trás desfaz sozinho.
+  Recorde pessoal = `Db::best_momentum`, recontado pelos resumos já salvos (nada novo no banco).
+- Medido no histórico (9 sessões de uma música de 283 caixas, notas 1943 a 5610; 27 de escalas): com os degraus 5/15/30
+  ninguém chega ao fogo; com 4/10/16 e 10% da caixa, 8 de 9 chegam (e 23 de 27 nas escalas); com 20% ou mais, ninguém.
+- Cobertura = média das últimas `RECENT` (8) caixas; dois mostradores (`Gauges`), nunca fundidos num só: pedido do dono.
+- A animação (`screens/momentum.dart`) anda com o tempo da música, então para na pausa. Não aparece nas gravações nem no vídeo.

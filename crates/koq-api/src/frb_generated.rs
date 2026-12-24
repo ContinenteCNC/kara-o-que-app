@@ -5938,6 +5938,8 @@ impl SseDecode for crate::api::stage::Frame {
         let mut var_recordFailed = <bool>::sse_decode(deserializer);
         let mut var_points = <u32>::sse_decode(deserializer);
         let mut var_golden = <u32>::sse_decode(deserializer);
+        let mut var_momentum = <u32>::sse_decode(deserializer);
+        let mut var_cover = <f64>::sse_decode(deserializer);
         let mut var_jumps = <u32>::sse_decode(deserializer);
         let mut var_levelDb = <f64>::sse_decode(deserializer);
         let mut var_clipping = <bool>::sse_decode(deserializer);
@@ -5960,6 +5962,8 @@ impl SseDecode for crate::api::stage::Frame {
             record_failed: var_recordFailed,
             points: var_points,
             golden: var_golden,
+            momentum: var_momentum,
+            cover: var_cover,
             jumps: var_jumps,
             level_db: var_levelDb,
             clipping: var_clipping,
@@ -6166,6 +6170,18 @@ impl SseDecode for Vec<i64> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<i64>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<u32>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -6622,6 +6638,9 @@ impl SseDecode for crate::api::stage::Outcome {
         let mut var_goldenPoints = <u32>::sse_decode(deserializer);
         let mut var_bestLine = <Option<String>>::sse_decode(deserializer);
         let mut var_bestLinePrecision = <f64>::sse_decode(deserializer);
+        let mut var_momentum = <u32>::sse_decode(deserializer);
+        let mut var_momentumRecord = <bool>::sse_decode(deserializer);
+        let mut var_perfect = <bool>::sse_decode(deserializer);
         let mut var_cents = <Option<u32>>::sse_decode(deserializer);
         let mut var_seconds = <f64>::sse_decode(deserializer);
         let mut var_speed = <u32>::sse_decode(deserializer);
@@ -6643,6 +6662,9 @@ impl SseDecode for crate::api::stage::Outcome {
             golden_points: var_goldenPoints,
             best_line: var_bestLine,
             best_line_precision: var_bestLinePrecision,
+            momentum: var_momentum,
+            momentum_record: var_momentumRecord,
+            perfect: var_perfect,
             cents: var_cents,
             seconds: var_seconds,
             speed: var_speed,
@@ -7097,6 +7119,7 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_fullScreen = <bool>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
         let mut var_showNeedle = <bool>::sse_decode(deserializer);
+        let mut var_showMomentum = <bool>::sse_decode(deserializer);
         let mut var_monitor = <bool>::sse_decode(deserializer);
         let mut var_monitorDb = <f64>::sse_decode(deserializer);
         let mut var_youtubeParallel = <f64>::sse_decode(deserializer);
@@ -7132,6 +7155,7 @@ impl SseDecode for crate::api::settings::SettingsView {
             full_screen: var_fullScreen,
             show_original: var_showOriginal,
             show_needle: var_showNeedle,
+            show_momentum: var_showMomentum,
             monitor: var_monitor,
             monitor_db: var_monitorDb,
             youtube_parallel: var_youtubeParallel,
@@ -7321,6 +7345,8 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_voiceWave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
         let mut var_showNeedle = <bool>::sse_decode(deserializer);
+        let mut var_showMomentum = <bool>::sse_decode(deserializer);
+        let mut var_momentumSteps = <Vec<u32>>::sse_decode(deserializer);
         let mut var_exercise = <bool>::sse_decode(deserializer);
         let mut var_guest = <bool>::sse_decode(deserializer);
         let mut var_greenHits = <bool>::sse_decode(deserializer);
@@ -7363,6 +7389,8 @@ impl SseDecode for crate::api::stage::SongView {
             voice_wave: var_voiceWave,
             show_original: var_showOriginal,
             show_needle: var_showNeedle,
+            show_momentum: var_showMomentum,
+            momentum_steps: var_momentumSteps,
             exercise: var_exercise,
             guest: var_guest,
             green_hits: var_greenHits,
@@ -7417,10 +7445,11 @@ impl SseDecode for crate::api::settings::Toggle {
             3 => crate::api::settings::Toggle::FullScreen,
             4 => crate::api::settings::Toggle::ShowOriginal,
             5 => crate::api::settings::Toggle::ShowNeedle,
-            6 => crate::api::settings::Toggle::Monitor,
-            7 => crate::api::settings::Toggle::GreenHits,
-            8 => crate::api::settings::Toggle::AutoUpload,
-            9 => crate::api::settings::Toggle::UsdbAutoPrepare,
+            6 => crate::api::settings::Toggle::ShowMomentum,
+            7 => crate::api::settings::Toggle::Monitor,
+            8 => crate::api::settings::Toggle::GreenHits,
+            9 => crate::api::settings::Toggle::AutoUpload,
+            10 => crate::api::settings::Toggle::UsdbAutoPrepare,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -8185,6 +8214,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Frame {
             self.record_failed.into_into_dart().into_dart(),
             self.points.into_into_dart().into_dart(),
             self.golden.into_into_dart().into_dart(),
+            self.momentum.into_into_dart().into_dart(),
+            self.cover.into_into_dart().into_dart(),
             self.jumps.into_into_dart().into_dart(),
             self.level_db.into_into_dart().into_dart(),
             self.clipping.into_into_dart().into_dart(),
@@ -8464,6 +8495,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Outcome {
             self.golden_points.into_into_dart().into_dart(),
             self.best_line.into_into_dart().into_dart(),
             self.best_line_precision.into_into_dart().into_dart(),
+            self.momentum.into_into_dart().into_dart(),
+            self.momentum_record.into_into_dart().into_dart(),
+            self.perfect.into_into_dart().into_dart(),
             self.cents.into_into_dart().into_dart(),
             self.seconds.into_into_dart().into_dart(),
             self.speed.into_into_dart().into_dart(),
@@ -9010,6 +9044,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.full_screen.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
             self.show_needle.into_into_dart().into_dart(),
+            self.show_momentum.into_into_dart().into_dart(),
             self.monitor.into_into_dart().into_dart(),
             self.monitor_db.into_into_dart().into_dart(),
             self.youtube_parallel.into_into_dart().into_dart(),
@@ -9243,6 +9278,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.voice_wave.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
             self.show_needle.into_into_dart().into_dart(),
+            self.show_momentum.into_into_dart().into_dart(),
+            self.momentum_steps.into_into_dart().into_dart(),
             self.exercise.into_into_dart().into_dart(),
             self.guest.into_into_dart().into_dart(),
             self.green_hits.into_into_dart().into_dart(),
@@ -9309,10 +9346,11 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
             Self::FullScreen => 3.into_dart(),
             Self::ShowOriginal => 4.into_dart(),
             Self::ShowNeedle => 5.into_dart(),
-            Self::Monitor => 6.into_dart(),
-            Self::GreenHits => 7.into_dart(),
-            Self::AutoUpload => 8.into_dart(),
-            Self::UsdbAutoPrepare => 9.into_dart(),
+            Self::ShowMomentum => 6.into_dart(),
+            Self::Monitor => 7.into_dart(),
+            Self::GreenHits => 8.into_dart(),
+            Self::AutoUpload => 9.into_dart(),
+            Self::UsdbAutoPrepare => 10.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -9911,6 +9949,8 @@ impl SseEncode for crate::api::stage::Frame {
         <bool>::sse_encode(self.record_failed, serializer);
         <u32>::sse_encode(self.points, serializer);
         <u32>::sse_encode(self.golden, serializer);
+        <u32>::sse_encode(self.momentum, serializer);
+        <f64>::sse_encode(self.cover, serializer);
         <u32>::sse_encode(self.jumps, serializer);
         <f64>::sse_encode(self.level_db, serializer);
         <bool>::sse_encode(self.clipping, serializer);
@@ -10081,6 +10121,16 @@ impl SseEncode for Vec<i64> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <i64>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <u32>::sse_encode(item, serializer);
         }
     }
 }
@@ -10467,6 +10517,9 @@ impl SseEncode for crate::api::stage::Outcome {
         <u32>::sse_encode(self.golden_points, serializer);
         <Option<String>>::sse_encode(self.best_line, serializer);
         <f64>::sse_encode(self.best_line_precision, serializer);
+        <u32>::sse_encode(self.momentum, serializer);
+        <bool>::sse_encode(self.momentum_record, serializer);
+        <bool>::sse_encode(self.perfect, serializer);
         <Option<u32>>::sse_encode(self.cents, serializer);
         <f64>::sse_encode(self.seconds, serializer);
         <u32>::sse_encode(self.speed, serializer);
@@ -10841,6 +10894,7 @@ impl SseEncode for crate::api::settings::SettingsView {
         <bool>::sse_encode(self.full_screen, serializer);
         <bool>::sse_encode(self.show_original, serializer);
         <bool>::sse_encode(self.show_needle, serializer);
+        <bool>::sse_encode(self.show_momentum, serializer);
         <bool>::sse_encode(self.monitor, serializer);
         <f64>::sse_encode(self.monitor_db, serializer);
         <f64>::sse_encode(self.youtube_parallel, serializer);
@@ -10990,6 +11044,8 @@ impl SseEncode for crate::api::stage::SongView {
         <Vec<f32>>::sse_encode(self.voice_wave, serializer);
         <bool>::sse_encode(self.show_original, serializer);
         <bool>::sse_encode(self.show_needle, serializer);
+        <bool>::sse_encode(self.show_momentum, serializer);
+        <Vec<u32>>::sse_encode(self.momentum_steps, serializer);
         <bool>::sse_encode(self.exercise, serializer);
         <bool>::sse_encode(self.guest, serializer);
         <bool>::sse_encode(self.green_hits, serializer);
@@ -11038,10 +11094,11 @@ impl SseEncode for crate::api::settings::Toggle {
                 crate::api::settings::Toggle::FullScreen => 3,
                 crate::api::settings::Toggle::ShowOriginal => 4,
                 crate::api::settings::Toggle::ShowNeedle => 5,
-                crate::api::settings::Toggle::Monitor => 6,
-                crate::api::settings::Toggle::GreenHits => 7,
-                crate::api::settings::Toggle::AutoUpload => 8,
-                crate::api::settings::Toggle::UsdbAutoPrepare => 9,
+                crate::api::settings::Toggle::ShowMomentum => 6,
+                crate::api::settings::Toggle::Monitor => 7,
+                crate::api::settings::Toggle::GreenHits => 8,
+                crate::api::settings::Toggle::AutoUpload => 9,
+                crate::api::settings::Toggle::UsdbAutoPrepare => 10,
                 _ => {
                     unimplemented!("");
                 }

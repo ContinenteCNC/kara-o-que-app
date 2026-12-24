@@ -1,6 +1,7 @@
 //! Cantores, sessões e recordes num SQLite com as mesmas tabelas do Karaokê 1.x (`profiles.py`).
 
 use crate::{Result, StoreError, now, song_key};
+use koq_core::momentum::{Momentum, RULES};
 use rusqlite::{Connection, OptionalExtension, Row, params};
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
@@ -913,6 +914,26 @@ impl Db {
         )?)
     }
 
+    /// O maior embalo do cantor nas sessões da música que valem no placar, recontado pelo resumo de cada uma.
+    pub fn best_momentum(&self, user: i64, song: SongRef) -> Result<Option<u32>> {
+        let mut q = self.sql.prepare(&format!(
+            "SELECT s.summary FROM sessions s WHERE s.user_id = ?3 AND s.summary IS NOT NULL \
+             AND {SONG} AND {COUNTS}"
+        ))?;
+        let rows = q.query_map(params![song.hash, song_key(song.txt)?, user], |r| {
+            r.get::<_, String>(0)
+        })?;
+        let mut best = None;
+        for text in rows {
+            if let Some(s) = crate::summary::from_json(&text?) {
+                best = best.max(Some(
+                    Momentum::of(&RULES, s.notes.iter().map(|n| n.hit)).peak,
+                ));
+            }
+        }
+        Ok(best)
+    }
+
     /// A melhor sessão de cada cantor na música, da maior nota para a menor.
     pub fn top(&self, song: SongRef, n: usize) -> Result<Vec<Record>> {
         let mut q = self.sql.prepare(&format!(
@@ -1211,6 +1232,49 @@ mod tests {
         let all = db.history(None, Some(song.txt)).unwrap();
         assert_eq!((all.len(), all[0].score), (7, Some(9800)));
         assert_eq!(db.history(Some(b.id), None).unwrap().len(), 3);
+    }
+
+    #[test]
+    fn best_momentum_comes_from_the_summaries_that_count() {
+        let db = db();
+        let ana = db.add_user("Ana").unwrap();
+        let song = SongRef {
+            txt: Path::new("a.txt"),
+            hash: None,
+        };
+        assert_eq!(db.best_momentum(ana.id, song).unwrap(), None);
+        let sung = |hits: &[f64], transpose| {
+            let summary = koq_core::summary::Summary {
+                song_hash: String::new(),
+                points: 5000,
+                precision: 0.5,
+                coverage: 1.0,
+                golden_hit: 0,
+                golden_total: 0,
+                tone: 0,
+                any_octave: true,
+                tolerance: 0.5,
+                elapsed_s: 60.0,
+                notes: (hits.iter())
+                    .map(|h| koq_core::score::NoteResult {
+                        hit: *h,
+                        offset: None,
+                    })
+                    .collect(),
+            };
+            let s = Session {
+                summary: Some(crate::summary::to_json(&summary)),
+                calc: CALC,
+                transpose,
+                ..session(&ana, "a.txt", "2026-12-24T10:00:00", 5000)
+            };
+            db.add_session(&s).unwrap();
+        };
+        sung(&[1.0, 1.0, 1.0, 0.0, 1.0], 0);
+        sung(&[1.0, 0.0], 0);
+        // Outro tom fica fora do placar, e do recorde.
+        sung(&[1.0; 9], -2);
+        assert_eq!(db.best_momentum(ana.id, song).unwrap(), Some(3));
     }
 
     #[test]

@@ -13,6 +13,7 @@ import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'diagnostics.dart';
+import 'momentum.dart';
 import 'song_view.dart';
 import 'stage_painters.dart';
 
@@ -457,6 +458,9 @@ class _SingScreenState extends State<SingScreen>
     ),
   );
 
+  /// Onde começa o que aparece no canto de cima, à esquerda dos mostradores.
+  double get _corner => _song.showMomentum ? Gauges.size.width + 40 : 32;
+
   Widget _notes() => Stack(
     fit: StackFit.expand,
     children: [
@@ -534,9 +538,11 @@ class _SingScreenState extends State<SingScreen>
             (n) => CustomPaint(painter: NeedlePainter(n.$1, on: n.$2)),
           ),
         ),
+      if (_song.showMomentum)
+        Positioned(right: 24, top: 8, child: Gauges(_song, _frame)),
       if (_diagnostics)
         Positioned(
-          right: 32,
+          right: _corner,
           top: 10,
           child: Diagnostics(
             song: _song,
@@ -564,7 +570,7 @@ class _SingScreenState extends State<SingScreen>
         ),
       if (_hint != null)
         Positioned(
-          right: _diagnostics ? 448 : 32,
+          right: _corner + (_diagnostics ? 416 : 0),
           top: 10,
           child: Hint(_hint!),
         ),

@@ -81,6 +81,8 @@ pub enum Toggle {
     ShowOriginal,
     /// O ponteiro de afinação começa à mostra.
     ShowNeedle,
+    /// Os mostradores de embalo e de cobertura aparecem na tela de canto.
+    ShowMomentum,
     /// Retorno da voz ao vivo pela saída do programa.
     Monitor,
     /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
@@ -100,7 +102,8 @@ impl Toggle {
             Self::SameVolume => ("audio", "same_volume", true),
             Self::FullScreen => ("ui", "fullscreen", false),
             Self::ShowOriginal => ("start", "show_orig", true),
-            Self::ShowNeedle => ("start", "show_needle", true),
+            Self::ShowNeedle => ("start", "show_needle", false),
+            Self::ShowMomentum => ("start", "show_momentum", true),
             Self::Monitor => ("monitor", "on", false),
             Self::GreenHits => ("ui", "green_hits", true),
             Self::AutoUpload => ("online", "auto_send", false),
@@ -179,6 +182,7 @@ pub struct SettingsView {
     pub full_screen: bool,
     pub show_original: bool,
     pub show_needle: bool,
+    pub show_momentum: bool,
     pub monitor: bool,
     pub monitor_db: f64,
     /// Ver [`Number::YoutubeParallel`].
@@ -231,6 +235,7 @@ pub fn settings() -> Result<SettingsView, AppError> {
         full_screen: Toggle::FullScreen.read(c),
         show_original: Toggle::ShowOriginal.read(c),
         show_needle: Toggle::ShowNeedle.read(c),
+        show_momentum: Toggle::ShowMomentum.read(c),
         monitor: Toggle::Monitor.read(c),
         monitor_db: Number::MonitorDb.read(c),
         youtube_parallel: youtube_parallel(c) as f64,

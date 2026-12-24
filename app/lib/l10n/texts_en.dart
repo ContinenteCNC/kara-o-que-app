@@ -1377,6 +1377,39 @@ class TextsEn extends Texts {
       'From -1 to +1 semitone off the note\'s center; P switches during the song. Does not change the score';
 
   @override
+  String get cover => 'Coverage';
+
+  @override
+  String get showMomentum => 'Show the momentum and coverage gauges';
+
+  @override
+  String get showMomentumHint =>
+      'Momentum rises with every box you hit, and a miss drops one level. Coverage is how much of the latest boxes you sang in tune. They do not change the score';
+
+  @override
+  String get momentumCold => 'Cold';
+
+  @override
+  String get momentumWarm => 'Warming up';
+
+  @override
+  String get momentumHot => 'On a roll';
+
+  @override
+  String get momentumFire => 'On fire!';
+
+  @override
+  String bestMomentum(String count, String level) {
+    return 'Best momentum: $count ($level)';
+  }
+
+  @override
+  String get momentumRecord => 'Personal best!';
+
+  @override
+  String get perfectRun => 'Not a single box missed!';
+
+  @override
   String get diagQuiet => 'Too quiet';
 
   @override

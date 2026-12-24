@@ -765,6 +765,26 @@
   "needleHidden": "Ponteiro de afinação escondido",
   "showNeedle": "Mostrar o ponteiro de afinação",
   "showNeedleHint": "De -1 a +1 semitom do centro da nota; P muda durante a música. Não muda a nota",
+  "cover": "Cobertura",
+  "showMomentum": "Mostrar os mostradores de embalo e cobertura",
+  "showMomentumHint": "Embalo sobe a cada caixa acertada, e um erro desce um nível. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota",
+  "momentumCold": "Frio",
+  "momentumWarm": "Aquecendo",
+  "momentumHot": "Embalado",
+  "momentumFire": "Pegando fogo!",
+  "bestMomentum": "Maior embalo: {count} ({level})",
+  "@bestMomentum": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "momentumRecord": "Recorde pessoal!",
+  "perfectRun": "Sem errar nenhuma caixa!",
   "diagQuiet": "Volume baixo",
   "diagNoise": "Pouco periódico",
   "diagVoice": "Com tom",

@@ -163,6 +163,7 @@ struct Opened {
     original: Original,
     show_original: bool,
     show_needle: bool,
+    show_momentum: bool,
     has_vocal: bool,
     volumes: (f64, f64),
     microphone: String,
@@ -477,6 +478,8 @@ impl Running {
             voice_wave: timed.waves[1].clone(),
             show_original: o.show_original,
             show_needle: o.show_needle,
+            show_momentum: o.show_momentum,
+            momentum_steps: koq_core::momentum::RULES.steps.to_vec(),
             exercise: koq_core::scale::is_exercise(&o.song),
             guest: o.guest,
             green_hits: Toggle::GreenHits.read(&d.config),
@@ -542,6 +545,7 @@ impl Running {
         let ended = |l: &Range<usize>| song.notes[l.end - 1].end < t;
         let line = song.lines.partition_point(ended).checked_sub(1);
         let notes = line.map(|l| &song.lines[l]);
+        let momentum = scorer.momentum(t);
         Frame {
             t,
             playing,
@@ -552,6 +556,8 @@ impl Running {
             record_failed: v.record_failed,
             points: scorer.score().points,
             golden: scorer.golden().hit,
+            momentum: momentum.count,
+            cover: momentum.cover.unwrap_or(f64::NAN),
             jumps: v.seeks,
             level_db: v.live.level_db(),
             clipping,
@@ -569,12 +575,16 @@ impl Running {
 
     pub fn outcome(&self) -> Result<Outcome, AppError> {
         let o = &self.opened;
-        let (mut places, previous_best, name) = {
+        let (mut places, previous_best, best_momentum, name) = {
             let d = data()?;
             let best = o.singer.map(|u| d.db.best(u, o.board())).transpose()?;
             (
                 d.db.top(o.board(), 6)?,
                 best.flatten(),
+                o.singer
+                    .map(|u| d.db.best_momentum(u, o.board()))
+                    .transpose()?
+                    .flatten(),
                 d.singer_name(o.singer)?,
             )
         };
@@ -586,11 +596,9 @@ impl Running {
         let completed = o.completed(&v);
         let points = i64::from(score.points);
         // Em outro tom ou andamento a nota fica só no histórico (decisão do dono, 0.12.1).
-        let counts = completed
-            && v.seeks == 0
-            && original
-            && !o.guest
-            && previous_best.is_none_or(|b| points > b);
+        let eligible = completed && v.seeks == 0 && original && !o.guest;
+        let momentum = v.live.scorer.momentum(f64::INFINITY);
+        let counts = eligible && previous_best.is_none_or(|b| points > b);
         let mut now = None;
         if let Some(user_name) = name.filter(|_| counts) {
             places.retain(|p| p.user_name != user_name);
@@ -636,6 +644,11 @@ impl Running {
             golden_points: golden.points,
             best_line: best_line.map(|l| words(l.1)),
             best_line_precision: best_line.map_or(0.0, |l| l.0),
+            momentum: momentum.peak,
+            momentum_record: eligible
+                && momentum.peak > 0
+                && best_momentum.is_none_or(|b| momentum.peak > b),
+            perfect: completed && v.seeks == 0 && momentum.perfect(),
             cents: v.live.deviation().map(|d| (d * 100.0).round() as u32),
             seconds: o.timed().seconds,
             speed,
@@ -721,7 +734,7 @@ fn start(
         loopback: options.loopback,
         ..audio_options(options.output.clone())?
     };
-    let (settings, mut volumes, delay_ms, show_original, show_needle) = {
+    let (settings, mut volumes, delay_ms, show_original, show_needle, show_momentum) = {
         let d = data()?;
         let c = &d.config;
         let default = Settings::default();
@@ -743,6 +756,7 @@ fn start(
             delay,
             Toggle::ShowOriginal.read(c),
             Toggle::ShowNeedle.read(c),
+            Toggle::ShowMomentum.read(c),
         )
     };
     let guest = singer.is_some() && data()?.db.guest_id()? == singer;
@@ -801,6 +815,7 @@ fn start(
         original: Original::default(),
         show_original,
         show_needle,
+        show_momentum,
         delay_ms,
         health: Mutex::new(health),
         mic_rate: engine.in_rate,

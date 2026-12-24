@@ -5,6 +5,7 @@
 
 pub mod conv;
 pub mod fx;
+pub mod momentum;
 pub mod noise;
 pub mod pitch;
 pub mod scale;

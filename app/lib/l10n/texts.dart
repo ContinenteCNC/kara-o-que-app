@@ -2528,6 +2528,66 @@ abstract class Texts {
   /// **'De -1 a +1 semitom do centro da nota; P muda durante a música. Não muda a nota'**
   String get showNeedleHint;
 
+  /// No description provided for @cover.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cobertura'**
+  String get cover;
+
+  /// No description provided for @showMomentum.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar os mostradores de embalo e cobertura'**
+  String get showMomentum;
+
+  /// No description provided for @showMomentumHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Embalo sobe a cada caixa acertada, e um erro desce um nível. Cobertura é quanto das últimas caixas você cantou no tom. Não mudam a nota'**
+  String get showMomentumHint;
+
+  /// No description provided for @momentumCold.
+  ///
+  /// In pt, this message translates to:
+  /// **'Frio'**
+  String get momentumCold;
+
+  /// No description provided for @momentumWarm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aquecendo'**
+  String get momentumWarm;
+
+  /// No description provided for @momentumHot.
+  ///
+  /// In pt, this message translates to:
+  /// **'Embalado'**
+  String get momentumHot;
+
+  /// No description provided for @momentumFire.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pegando fogo!'**
+  String get momentumFire;
+
+  /// No description provided for @bestMomentum.
+  ///
+  /// In pt, this message translates to:
+  /// **'Maior embalo: {count} ({level})'**
+  String bestMomentum(String count, String level);
+
+  /// No description provided for @momentumRecord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recorde pessoal!'**
+  String get momentumRecord;
+
+  /// No description provided for @perfectRun.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem errar nenhuma caixa!'**
+  String get perfectRun;
+
   /// No description provided for @diagQuiet.
   ///
   /// In pt, this message translates to:

@@ -50,6 +50,10 @@ pub struct SongView {
     pub show_original: bool,
     /// O ponteiro de afinação começa à mostra.
     pub show_needle: bool,
+    /// Os mostradores de embalo e de cobertura aparecem.
+    pub show_momentum: bool,
+    /// Caixas a partir das quais o medidor passa a aquecendo, embalado e pegando fogo.
+    pub momentum_steps: Vec<u32>,
     /// Escala de treino feita pelo programa.
     pub exercise: bool,
     /// Cantando como convidado: a nota fica só no histórico.
@@ -138,6 +142,10 @@ pub struct Frame {
     pub record_failed: bool,
     pub points: u32,
     pub golden: u32,
+    /// Embalo: sobe 1 a cada caixa acertada, e uma errada desce um nível inteiro. Não muda a nota.
+    pub momentum: u32,
+    /// Quanto das últimas caixas foi cantado no tom, de 0 a 1; `NaN` = nenhuma ainda.
+    pub cover: f64,
     pub jumps: u32,
     pub level_db: f64,
     /// O microfone estourou há pouco (meio segundo).
@@ -184,6 +192,11 @@ pub struct Outcome {
     /// Frase mais afinada e a precisão dela.
     pub best_line: Option<String>,
     pub best_line_precision: f64,
+    /// Maior embalo a que chegou, e se passou o do cantor nesta música.
+    pub momentum: u32,
+    pub momentum_record: bool,
+    /// Cantou a música inteira sem errar nenhuma caixa.
+    pub perfect: bool,
     /// Desvio médio nas notas acertadas, em centésimos de semitom.
     pub cents: Option<u32>,
     pub seconds: f64,
