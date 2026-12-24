@@ -232,7 +232,7 @@ impl Scorer {
                 full if full > 0.0 => (n.got / full).clamp(0.0, 1.0),
                 _ => 0.0,
             },
-            offset: (n.voiced > 0.0).then(|| n.offset / n.voiced),
+            offset: (n.voiced > 0.0).then_some(n.offset / n.voiced),
         })
     }
 
@@ -245,7 +245,7 @@ impl Scorer {
             rules,
             sung.filter_map(|n| {
                 let full = (n.end - n.start) * n.weight;
-                (full > 0.0 && n.total >= JUDGED * full).then(|| n.got / full)
+                (full > 0.0 && n.total >= JUDGED * full).then_some(n.got / full)
             }),
         )
     }
@@ -285,7 +285,7 @@ impl Scorer {
     pub fn line(&self, notes: &Range<usize>) -> Option<f64> {
         let line = self.targets.iter().filter(|n| notes.contains(&n.note));
         let (got, total) = line.fold((0.0, 0.0), |s, n| (s.0 + n.got, s.1 + n.total));
-        (total > 0.0).then(|| got / total)
+        (total > 0.0).then_some(got / total)
     }
 }
 

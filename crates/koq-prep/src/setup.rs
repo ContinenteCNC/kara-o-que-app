@@ -292,7 +292,7 @@ impl Job {
                 let missing = self.bytes.saturating_sub(all) as f64;
                 *lock(state) = State::Downloading {
                     done: (all as f64 / self.bytes as f64).min(1.0),
-                    left: (spent > 3.0 && came > 0.0).then(|| missing * spent / came),
+                    left: (spent > 3.0 && came > 0.0).then_some(missing * spent / came),
                 };
             };
             let size = || std::fs::metadata(&to).map_or(0, |m| m.len());
