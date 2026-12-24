@@ -108,6 +108,8 @@ pub enum State {
     },
     /// Baixado e conferido, esperando [`Setup::open`].
     Ready,
+    /// Abrindo o instalador do UVR: a janela ainda não apareceu (o antivírus lê o arquivo antes).
+    Opening,
     /// A janela do instalador do UVR está aberta.
     Installing,
     Done,
@@ -152,7 +154,7 @@ impl Setup {
 
     fn with(
         job: Job,
-        run: impl Fn(&Path) -> std::io::Result<()> + Send + 'static,
+        run: impl Fn(&Path, &dyn Fn()) -> std::io::Result<()> + Send + 'static,
         installed: impl Fn() -> bool + Send + 'static,
     ) -> Self {
         let first = State::Downloading {
@@ -203,7 +205,7 @@ impl Job {
         state: &Mutex<State>,
         cancel: &AtomicBool,
         open: &AtomicBool,
-        run: impl Fn(&Path) -> std::io::Result<()>,
+        run: impl Fn(&Path, &dyn Fn()) -> std::io::Result<()>,
         installed: impl Fn() -> bool,
     ) -> Result<(), PrepError> {
         let folder = self.folder()?;
@@ -215,8 +217,9 @@ impl Job {
                 }
                 std::thread::sleep(Duration::from_millis(100));
             }
-            *lock(state) = State::Installing;
-            run(&folder.join(&self.files[0].0))?;
+            *lock(state) = State::Opening;
+            let shown = || *lock(state) = State::Installing;
+            run(&folder.join(&self.files[0].0), &shown)?;
             if installed() {
                 Ok(())
             } else {
@@ -397,9 +400,11 @@ mod tests {
         let (job, folder) = job(&d);
         let opened = Arc::new(AtomicBool::new(false));
         let (seen, found) = (opened.clone(), opened.clone());
-        let run = move |exe: &Path| {
+        let run = move |exe: &Path, shown: &dyn Fn()| {
             assert!(exe.ends_with("a.exe") && exe.with_file_name("a-1.bin").is_file());
             seen.store(true, Relaxed);
+            shown();
+            std::thread::sleep(Duration::from_millis(300));
             Ok(())
         };
         let setup = Setup::with(job, run, move || found.load(Relaxed));
@@ -407,6 +412,7 @@ mod tests {
         std::thread::sleep(Duration::from_millis(200));
         assert!(!opened.load(Relaxed) && setup.running());
         setup.open();
+        wait(&setup, |s| *s == State::Installing);
         wait(&setup, |s| *s == State::Done);
         assert!(!folder.exists());
     }
@@ -415,7 +421,7 @@ mod tests {
     fn keeps_the_files_when_the_window_is_closed_early() {
         let d = Folder::new("setup-closed");
         let (job, folder) = job(&d);
-        let setup = Setup::with(job, |_| Ok(()), || false);
+        let setup = Setup::with(job, |_, _| Ok(()), || false);
         wait(&setup, |s| *s == State::Ready);
         setup.open();
         let end = wait(&setup, |_| !setup.running());
@@ -427,7 +433,7 @@ mod tests {
     fn cancelling_removes_the_files() {
         let d = Folder::new("setup-cancel");
         let (job, folder) = job(&d);
-        let setup = Setup::with(job, |_| panic!("não era para abrir"), || false);
+        let setup = Setup::with(job, |_, _| panic!("não era para abrir"), || false);
         wait(&setup, |s| *s == State::Ready);
         setup.cancel();
         let end = wait(&setup, |_| !setup.running());

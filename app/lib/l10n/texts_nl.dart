@@ -2823,7 +2823,17 @@ class TextsNl extends Texts {
   String get uvrReady => 'Baixado. O instalador do UVR já vai abrir.';
 
   @override
+  String get uvrOpening =>
+      'Abrindo o instalador do UVR. A janela dele pode levar até um minuto para aparecer.';
+
+  @override
   String get uvrInstalling => 'Siga a janela do instalador do UVR.';
+
+  @override
+  String get uvrInstallingShow => 'Clique aqui se ela não estiver à vista.';
+
+  @override
+  String get uvrShow => 'Mostrar o instalador';
 
   @override
   String get uvrDone => 'O Ultimate Vocal Remover 6 foi instalado.';

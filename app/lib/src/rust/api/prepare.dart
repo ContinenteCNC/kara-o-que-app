@@ -63,6 +63,9 @@ UvrSetupStatus? uvrSetupStatus() =>
 /// Abre a janela do instalador do UVR, se já estiver baixado.
 void openUvrSetup() => RustLib.instance.api.crateApiPrepareOpenUvrSetup();
 
+/// Traz a janela do instalador do UVR para a frente; `false` = ela não está aberta.
+bool showUvrSetup() => RustLib.instance.api.crateApiPrepareShowUvrSetup();
+
 /// Para o download e apaga o que veio.
 void cancelUvrSetup() => RustLib.instance.api.crateApiPrepareCancelUvrSetup();
 
@@ -354,6 +357,9 @@ enum UvrSetupState {
 
   /// Baixado, esperando `open_uvr_setup`.
   ready,
+
+  /// Abrindo o instalador do UVR: a janela pode levar até um minuto.
+  opening,
 
   /// A janela do instalador do UVR está aberta.
   installing,

@@ -347,6 +347,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   fim guardam o download; "Parar o download" apaga. `startup()` limpa a sobra quando o UVR aparece.
 - Só `_checkUvr` (home.dart) chama `open_uvr_setup`, e nunca cantando. Mensagem nova que dependa do UVR: `UvrButton` ou
   `installUvr` (`screens/uvr_setup.dart`), com `needsUvr(erro)`; `uvrInstalled` avisa quem está na tela.
+- A janela do instalador demora (29 s medidos com 1,7 GB: provavelmente o antivírus): `Opening` até ela aparecer, `Installing`
+  depois. `installer_to_front` a acha pelos processos filhos (a janela do Inno é de um `.tmp`) e a traz para a frente.
 - Testar num PC que já tem o UVR: abrir o programa com `KOQ_NO_UVR=1`. `cargo run --release -p koq-prep --example uvr_setup --
   PASTA` mostra a placa e a versão, baixa a menor (333 MB), confere e apaga, sem abrir o instalador.
 

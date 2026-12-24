@@ -10,7 +10,7 @@ mod window;
 
 pub use devices::devices_revision;
 pub use graphics::graphics_cards;
-pub use installer::run_installer;
+pub use installer::{installer_to_front, run_installer};
 #[cfg(windows)]
 pub use pipe::Pipe;
 pub use process::Tool;

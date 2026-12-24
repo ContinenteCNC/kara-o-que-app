@@ -2800,7 +2800,17 @@ class TextsEn extends Texts {
   String get uvrReady => 'Downloaded. The UVR installer is about to open.';
 
   @override
+  String get uvrOpening =>
+      'Opening the UVR installer. Its window may take up to a minute to appear.';
+
+  @override
   String get uvrInstalling => 'Follow the UVR installer window.';
+
+  @override
+  String get uvrInstallingShow => 'Click here if you can\'t see it.';
+
+  @override
+  String get uvrShow => 'Show the installer';
 
   @override
   String get uvrDone => 'Ultimate Vocal Remover 6 was installed.';

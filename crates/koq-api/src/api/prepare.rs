@@ -456,6 +456,8 @@ pub enum UvrSetupState {
     Downloading,
     /// Baixado, esperando `open_uvr_setup`.
     Ready,
+    /// Abrindo o instalador do UVR: a janela pode levar até um minuto.
+    Opening,
     /// A janela do instalador do UVR está aberta.
     Installing,
     Done,
@@ -477,6 +479,7 @@ pub fn uvr_setup_status() -> Option<UvrSetupStatus> {
     let (state, done, seconds_left, error) = match now {
         setup::State::Downloading { done, left } => (UvrSetupState::Downloading, done, left, None),
         setup::State::Ready => (UvrSetupState::Ready, 1.0, None, None),
+        setup::State::Opening => (UvrSetupState::Opening, 1.0, None, None),
         setup::State::Installing => (UvrSetupState::Installing, 1.0, None, None),
         setup::State::Done => (UvrSetupState::Done, 1.0, None, None),
         setup::State::Failed(PrepError::Cancelled) => return None,
@@ -496,6 +499,12 @@ pub fn open_uvr_setup() {
     if let Some(s) = &*lock(&UVR_SETUP) {
         s.open();
     }
+}
+
+/// Traz a janela do instalador do UVR para a frente; `false` = ela não está aberta.
+#[flutter_rust_bridge::frb(sync)]
+pub fn show_uvr_setup() -> bool {
+    koq_platform::installer_to_front()
 }
 
 /// Para o download e apaga o que veio.

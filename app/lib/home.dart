@@ -906,8 +906,19 @@ class _Sidebar extends StatelessWidget {
         if (uvrSetupLine(uvr) case final line?)
           InkWell(
             canRequestFocus: false,
-            onTap: () => installUvr(context),
-            child: _progress(tr.uvrLine, line),
+            // Com a janela do UVR aberta, o clique a traz para a frente.
+            onTap: () {
+              if (uvr?.state == UvrSetupState.installing && showUvrSetup()) {
+                return;
+              }
+              installUvr(context);
+            },
+            child: _progress(
+              tr.uvrLine,
+              uvr?.state == UvrSetupState.installing
+                  ? '$line ${tr.uvrInstallingShow}'
+                  : line,
+            ),
           ),
         if (_usdbLine() case final line?) _progress(tr.usdbQueueTitle, line),
         if (singer != null)

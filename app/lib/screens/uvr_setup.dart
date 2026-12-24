@@ -68,6 +68,7 @@ String? uvrSetupLine(UvrSetupStatus? s) => switch (s?.state) {
     if (s.secondsLeft case final l?) prepLeft(l),
   ].join(' · '),
   UvrSetupState.ready => tr.uvrReady,
+  UvrSetupState.opening => tr.uvrOpening,
   UvrSetupState.installing => tr.uvrInstalling,
   _ => null,
 };
@@ -148,6 +149,8 @@ class _UvrSetupState extends State<_UvrSetup> {
     final state = status?.state;
     final done = state == UvrSetupState.done;
     final line = uvrSetupLine(status);
+    final downloaded =
+        state == UvrSetupState.opening || state == UvrSetupState.installing;
     final offer = _offer;
     return AlertDialog(
       backgroundColor: Palco.surface,
@@ -161,7 +164,7 @@ class _UvrSetupState extends State<_UvrSetup> {
           children: done
               ? [_text(tr.uvrDone, color: Palco.good)]
               : line != null
-              ? _progress(status!, line)
+              ? _progress(status!, line, downloaded)
               : offer == null
               ? [if (_error case final e?) _failure(e)]
               : _choose(offer, _error ?? status?.error),
@@ -177,8 +180,9 @@ class _UvrSetupState extends State<_UvrSetup> {
           )
         else if (line != null) ...[
           // Com a janela do UVR aberta, quem cancela é ela.
-          if (state != UvrSetupState.installing)
-            StageButton(tr.uvrStop, onPressed: cancelUvrSetup),
+          if (!downloaded) StageButton(tr.uvrStop, onPressed: cancelUvrSetup),
+          if (state == UvrSetupState.installing)
+            StageButton(tr.uvrShow, onPressed: showUvrSetup),
           StageButton(
             tr.uvrHide,
             primary: true,
@@ -213,17 +217,18 @@ class _UvrSetupState extends State<_UvrSetup> {
     return _text('$title. $detail', color: Palco.bad);
   }
 
-  List<Widget> _progress(UvrSetupStatus status, String line) => [
-    LinearProgressIndicator(
-      value: status.state == UvrSetupState.installing ? null : status.done,
-      minHeight: 8,
-      borderRadius: BorderRadius.circular(4),
-      color: Palco.turquoise,
-      backgroundColor: Palco.veil(.06),
-    ),
-    _text(line, color: Palco.turquoise),
-    if (status.state != UvrSetupState.installing) _text(tr.uvrDownloadingHint),
-  ];
+  List<Widget> _progress(UvrSetupStatus status, String line, bool downloaded) =>
+      [
+        LinearProgressIndicator(
+          value: downloaded ? null : status.done,
+          minHeight: 8,
+          borderRadius: BorderRadius.circular(4),
+          color: Palco.turquoise,
+          backgroundColor: Palco.veil(.06),
+        ),
+        _text(line, color: Palco.turquoise),
+        if (!downloaded) _text(tr.uvrDownloadingHint),
+      ];
 
   List<Widget> _choose(UvrOffer offer, Object? error) => [
     if (error != null) _failure(error) else _text(tr.uvrInstallWhy),

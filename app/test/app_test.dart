@@ -120,7 +120,13 @@ class _Rust extends Fake implements RustLibApi {
   @override
   void crateApiPrepareOpenUvrSetup() {
     asked.add('abrir UVR');
-    uvrSetup = const UvrSetupStatus(state: UvrSetupState.installing, done: 1);
+    uvrSetup = const UvrSetupStatus(state: UvrSetupState.opening, done: 1);
+  }
+
+  @override
+  bool crateApiPrepareShowUvrSetup() {
+    asked.add('mostrar UVR');
+    return true;
   }
 
   @override
@@ -1787,9 +1793,29 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(rust.asked.last, 'abrir UVR');
     await tester.pump(const Duration(seconds: 1));
+    // Enquanto a janela do UVR não aparece, diz que demora; depois, o clique a traz para a frente.
+    expect(find.textContaining('Abrindo o instalador do UVR'), findsOneWidget);
     await tester.tap(find.text('Instalação do UVR'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     expect(find.text('Parar o download'), findsNothing);
+    await tester.tap(find.text('Esconder'));
+    rust.uvrSetup = const UvrSetupStatus(
+      state: UvrSetupState.installing,
+      done: 1,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Instalação do UVR'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.asked.last, 'mostrar UVR');
+    expect(find.text('Instalar o Ultimate Vocal Remover 6'), findsNothing);
+    await tester.tap(find.text('Biblioteca'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text('Adicionar músicas'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text('Instalar o UVR'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.text('Mostrar o instalador'), findsOneWidget);
 
     // A janela do UVR fechou antes do fim: diz o que houve e deixa tentar de novo.
     rust.uvrSetup = const UvrSetupStatus(

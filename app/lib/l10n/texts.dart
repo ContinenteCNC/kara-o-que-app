@@ -4992,11 +4992,29 @@ abstract class Texts {
   /// **'Baixado. O instalador do UVR já vai abrir.'**
   String get uvrReady;
 
+  /// No description provided for @uvrOpening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo o instalador do UVR. A janela dele pode levar até um minuto para aparecer.'**
+  String get uvrOpening;
+
   /// No description provided for @uvrInstalling.
   ///
   /// In pt, this message translates to:
   /// **'Siga a janela do instalador do UVR.'**
   String get uvrInstalling;
+
+  /// No description provided for @uvrInstallingShow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clique aqui se ela não estiver à vista.'**
+  String get uvrInstallingShow;
+
+  /// No description provided for @uvrShow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar o instalador'**
+  String get uvrShow;
 
   /// No description provided for @uvrDone.
   ///

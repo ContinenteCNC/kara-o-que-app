@@ -9,6 +9,9 @@ pub fn set_full_screen(on: bool) {
 }
 
 #[cfg(windows)]
+pub use windows_window::own_window;
+
+#[cfg(windows)]
 mod windows_window {
     use std::sync::Mutex;
     use windows::Win32::Foundation::{HWND, LPARAM};
@@ -27,7 +30,7 @@ mod windows_window {
     static BEFORE: Mutex<Option<WINDOWPLACEMENT>> = Mutex::new(None);
 
     /// A primeira janela visível deste processo.
-    fn own_window() -> Option<HWND> {
+    pub fn own_window() -> Option<HWND> {
         unsafe extern "system" fn look(window: HWND, found: LPARAM) -> BOOL {
             let mut process = 0;
             // SAFETY: `found` aponta para o HWND de `own_window`, vivo durante a enumeração.

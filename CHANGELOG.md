@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.23.1 (2026-12-23)
+
+- Instalar o UVR: depois do download, o programa avisa que a janela do instalador pode levar até um minuto (o Windows examina
+  o arquivo antes; 29 s medidos). Quando ela aparece, vem para a frente, e clicar em "Instalação do UVR" na barra lateral a
+  traz de volta (o dono não a viu no teste).
+
 ## 0.23.0 (2026-12-23)
 
 - Junta a 0.21.0 (exportar vídeo) e a 0.22.0 (instalar o UVR). Exportar vídeo sem o UVR agora também mostra o botão
