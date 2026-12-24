@@ -44,13 +44,10 @@ double scatter(num n) {
 ///
 /// Toda a animação anda com o tempo da música: em pausa, ela para junto.
 class Gauges extends StatefulWidget {
-  const Gauges(this.song, this.frame, {super.key, this.framed = true});
+  const Gauges(this.song, this.frame, {super.key});
 
   final SongView song;
   final ValueListenable<Frame> frame;
-
-  /// Com moldura de painel de carro; sem ela, os mostradores ficam soltos.
-  final bool framed;
 
   static const size = Size(284, 164);
 
@@ -79,7 +76,7 @@ class _GaugesState extends State<Gauges> {
   Widget build(BuildContext context) => RepaintBoundary(
     child: CustomPaint(
       size: Gauges.size,
-      painter: _GaugesPainter(_motion, widget.frame, framed: widget.framed),
+      painter: _GaugesPainter(_motion, widget.frame),
     ),
   );
 }
@@ -141,14 +138,10 @@ class _Motion {
 }
 
 class _GaugesPainter extends CustomPainter {
-  _GaugesPainter(
-    this.motion,
-    ValueListenable<Frame> frame, {
-    required this.framed,
-  }) : super(repaint: frame);
+  _GaugesPainter(this.motion, ValueListenable<Frame> frame)
+    : super(repaint: frame);
 
   final _Motion motion;
-  final bool framed;
 
   /// O arco vai de -[_sweep] a +[_sweep] em volta do topo (radianos).
   static const _sweep = math.pi * .7;
@@ -189,31 +182,24 @@ class _GaugesPainter extends CustomPainter {
       Heat.fire => 1.3,
       _ => 0.0,
     };
-    final middle = size.height - (framed ? 74 : 80);
+    final middle = size.height - 74;
     final left = Offset(70, middle), right = Offset(size.width - 70, middle);
-    final center = left.translate(
-      shake * math.sin(t * 61),
-      shake * math.sin(t * 47 + 1),
-    );
 
-    if (framed) {
-      // Com moldura, as chamas saem por trás dela.
-      if (heat == Heat.fire) _flames(canvas, left, _face + 5, t);
-      _cowl(canvas, size, left, right);
-    }
+    // As chamas saem por trás da moldura.
+    if (heat == Heat.fire) _flames(canvas, left, _face + 5, t);
+    _cowl(canvas, size, left, right);
 
     _dial(
       canvas,
-      framed ? left : center,
+      left,
       place: m.needle,
       zones: [for (final h in Heat.values) (h.index / 4, h.color)],
       number: '${m.count}',
       name: heat.label,
       color: heat.color,
       dim: heat == Heat.cold,
-      fire: heat == Heat.fire,
       pulse: pulse,
-      wobble: framed ? .012 * shake * math.sin(t * 61) : 0,
+      wobble: .012 * shake * math.sin(t * 61),
     );
     final cover = m.cover.isNaN ? null : m.coverNeedle;
     final quality = switch (m.coverNeedle) {
@@ -233,7 +219,7 @@ class _GaugesPainter extends CustomPainter {
     );
 
     if (heat.index >= Heat.hot.index) {
-      _sparks(canvas, framed ? left : center, t, heat);
+      _sparks(canvas, left, t, heat);
     }
     if (smoke >= 0 && smoke < 1) {
       for (var i = 0; i < 7; i++) {
@@ -308,40 +294,30 @@ class _GaugesPainter extends CustomPainter {
     required bool dim,
     double pulse = 0,
     double wobble = 0,
-    bool fire = false,
   }) {
     final disc = Rect.fromCircle(center: center, radius: _face);
-    if (framed) {
-      canvas
-        ..drawCircle(
-          center,
-          _face,
-          Paint()
-            ..shader = const RadialGradient(
-              colors: [Color(0xFF1A2238), Color(0xFF080C17)],
-            ).createShader(disc),
-        )
-        // Aro metálico: claro em cima, escuro embaixo.
-        ..drawCircle(
-          center,
-          _face,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 4
-            ..shader = const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFFE6EAF2), Color(0xFF6B758E), Color(0xFF2B344C)],
-            ).createShader(disc),
-        );
-    } else {
-      canvas.drawCircle(
+    canvas
+      ..drawCircle(
         center,
         _face,
-        Paint()..color = Palco.background.withValues(alpha: .72),
+        Paint()
+          ..shader = const RadialGradient(
+            colors: [Color(0xFF1A2238), Color(0xFF080C17)],
+          ).createShader(disc),
+      )
+      // Aro metálico: claro em cima, escuro embaixo.
+      ..drawCircle(
+        center,
+        _face,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4
+          ..shader = const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFE6EAF2), Color(0xFF6B758E), Color(0xFF2B344C)],
+          ).createShader(disc),
       );
-      if (fire) _flames(canvas, center, _radius + 3, motion.t);
-    }
     if (pulse > .02) {
       canvas.drawCircle(
         center,
@@ -361,8 +337,8 @@ class _GaugesPainter extends CustomPainter {
       final length = whole * (to - from) - 2 * gap;
       final paint = Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = framed ? 5 : 8
-        ..color = zone.withValues(alpha: framed ? .38 : .22);
+        ..strokeWidth = 5
+        ..color = zone.withValues(alpha: .38);
       canvas.drawArc(arc, a, length, false, paint);
       final filled = ((place - from) / (to - from)).clamp(0.0, 1.0) * length;
       if (filled > 0) {
@@ -370,61 +346,46 @@ class _GaugesPainter extends CustomPainter {
       }
     }
 
-    if (framed) {
-      for (var i = 0; i <= 20; i++) {
-        final long = i % 5 == 0;
-        canvas.drawLine(
-          _at(center, i / 20, _radius - (long ? 12 : 8)),
-          _at(center, i / 20, _radius - 4),
-          Paint()
-            ..color = Palco.veil(long ? .75 : .3)
-            ..strokeWidth = long ? 2 : 1,
-        );
-      }
-      // Ponteiro de carro: fino na ponta, com o eixo no centro.
-      final tip = _at(center, place + wobble, _radius + 1);
-      final way = (tip - center) / (tip - center).distance;
-      final side = Offset(-way.dy, way.dx) * 3.2;
-      final back = center - way * 9;
-      canvas
-        ..drawPath(
-          Path()
-            ..moveTo(back.dx + side.dx, back.dy + side.dy)
-            ..lineTo(tip.dx, tip.dy)
-            ..lineTo(back.dx - side.dx, back.dy - side.dy)
-            ..close(),
-          Paint()..color = Palco.coral,
-        )
-        ..drawCircle(center, 7, Paint()..color = const Color(0xFF3A4560))
-        ..drawCircle(center, 3, Paint()..color = const Color(0xFF0B101D));
-    } else {
+    for (var i = 0; i <= 20; i++) {
+      final long = i % 5 == 0;
       canvas.drawLine(
-        _at(center, place, _radius - 14),
-        _at(center, place, _radius + 7),
+        _at(center, i / 20, _radius - (long ? 12 : 8)),
+        _at(center, i / 20, _radius - 4),
         Paint()
-          ..color = Palco.text
-          ..strokeWidth = 4
-          ..strokeCap = StrokeCap.round,
+          ..color = Palco.veil(long ? .75 : .3)
+          ..strokeWidth = long ? 2 : 1,
       );
     }
+    // Ponteiro de carro: fino na ponta, com o eixo no centro.
+    final tip = _at(center, place + wobble, _radius + 1);
+    final way = (tip - center) / (tip - center).distance;
+    final side = Offset(-way.dy, way.dx) * 3.2;
+    final back = center - way * 9;
+    canvas
+      ..drawPath(
+        Path()
+          ..moveTo(back.dx + side.dx, back.dy + side.dy)
+          ..lineTo(tip.dx, tip.dy)
+          ..lineTo(back.dx - side.dx, back.dy - side.dy)
+          ..close(),
+        Paint()..color = Palco.coral,
+      )
+      ..drawCircle(center, 7, Paint()..color = const Color(0xFF3A4560))
+      ..drawCircle(center, 3, Paint()..color = const Color(0xFF0B101D));
 
-    final value = _text(
-      number,
-      framed ? 21 : 27,
-      dim ? Palco.secondary : Palco.text,
-    );
+    final value = _text(number, 21, dim ? Palco.secondary : Palco.text);
     canvas
       ..save()
-      ..translate(center.dx, center.dy + (framed ? 23 : 0))
+      ..translate(center.dx, center.dy + 23)
       ..scale(1 + .28 * pulse);
     value.paint(canvas, Offset(-value.width / 2, -value.height / 2));
     canvas.restore();
     // Encolhe o que não couber dentro do aro.
-    final label = _text(name, framed ? 10.5 : 13, color);
-    final fit = framed ? math.min(1.0, 66 / label.width) : 1.0;
+    final label = _text(name, 10.5, color);
+    final fit = math.min(1.0, 66 / label.width);
     canvas
       ..save()
-      ..translate(center.dx, center.dy + (framed ? 43 : _face + 10))
+      ..translate(center.dx, center.dy + 43)
       ..scale(fit);
     label.paint(canvas, Offset(-label.width / 2, -label.height / 2));
     canvas.restore();
@@ -477,7 +438,7 @@ class _GaugesPainter extends CustomPainter {
 
   /// Faíscas que saem da ponta do ponteiro.
   void _sparks(Canvas canvas, Offset center, double t, Heat heat) {
-    final edge = framed ? _face : _radius;
+    final edge = _face;
     final n = heat == Heat.fire ? 14 : 9;
     for (var i = 0; i < n; i++) {
       final life = t * 1.4 + i / n;
@@ -504,6 +465,5 @@ class _GaugesPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GaugesPainter old) =>
-      old.motion != motion || old.framed != framed;
+  bool shouldRepaint(_GaugesPainter old) => old.motion != motion;
 }
