@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.27.2 (2026-12-25)
+
+- "Quem vai cantar?" por último e a seção "Músicas" nos 10 idiomas; READMEs e imagens atualizados.
+
 ## 0.27.1 (2026-12-25)
 
 - "Cantar" e "Biblioteca" viraram uma seção só, "Músicas", a primeira da barra lateral e a que abre com o programa (pedido do

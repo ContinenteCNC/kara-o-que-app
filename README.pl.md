@@ -26,7 +26,7 @@ W zwykłych grach karaoke każda nuta to tak albo nie: trafiłeś w ramkę albo 
 - 🎙️ **Nagrywaj swój głos** i odsłuchuj go z podkładem, z pogłosem, korektorem i kompresorem. Eksport do MP3 lub WAV. Możesz też wyeksportować **wideo** MP4 z krzywą, tekstem i rosnącym wynikiem.
 - 🎚️ **Zmień tonację** (od -6 do +6 półtonów) i **tempo** (od 50% do 150%) piosenki, razem lub osobno, żeby ćwiczyć albo dopasować ją do głosu.
 - 🔊 **Ta sama głośność dla każdej piosenki** i **odsłuch głosu na żywo** w głośnikach.
-- 🎹 **Gamy do ćwiczeń**: program tworzy gamy (durową, molowe, pentatoniki, chromatyczną i skale modalne) od dowolnego dźwięku i w dowolnej oktawie, grane na nagranym fortepianie koncertowym, i dodaje je do Biblioteki jak piosenki. Wyniki liczą się w rankingu lokalnym i światowym.
+- 🎹 **Gamy do ćwiczeń**: program tworzy gamy (durową, molowe, pentatoniki, chromatyczną i skale modalne) od dowolnego dźwięku i w dowolnej oktawie, grane na nagranym fortepianie koncertowym, i dodaje je do twoich piosenek. Wyniki liczą się w rankingu lokalnym i światowym.
 - ✂️ **Nowe piosenki**: oddziela głos od podkładu za pomocą [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Wszystko klawiaturą lub myszą**, w 10 językach: portugalskim, angielskim, hiszpańskim, francuskim, niemieckim, włoskim, niderlandzkim, polskim, rosyjskim i ukraińskim.
 
@@ -43,7 +43,7 @@ Przegląd wszystkiego, co robi program, w kolejności, w jakiej będzie ci potrz
 ### 1. Instalacja i uruchomienie
 
 1. Uruchom `Kara-o-que-Setup.exe`. Zapyta o język, zainstaluje się w folderze użytkownika (bez uprawnień administratora) i zaproponuje instalację **Ultimate Vocal Remover (UVR)**. UVR jest opcjonalny, ale bez niego program nie zmieni tonacji ani nie oddzieli głosu w nowych piosenkach. Instalator sam proponuje wersję pasującą do twojej karty graficznej.
-2. Ekran startowy ma pięć sekcji: **Śpiewaj**, **Biblioteka**, **Nagrania**, **Wyniki** i **Ustawienia**. `Ctrl+1` do `Ctrl+5` przechodzą do każdej z nich z dowolnego ekranu. `F11` włącza i wyłącza pełny ekran. **Zamknij program** jest na dole paska bocznego.
+2. Ekran startowy ma cztery sekcje: **Piosenki**, **Nagrania**, **Wyniki** i **Ustawienia**. `Ctrl+1` do `Ctrl+4` przechodzą do każdej z nich z dowolnego ekranu. `F11` włącza i wyłącza pełny ekran. **Zamknij program** jest na dole paska bocznego.
 3. Używaj słuchawek. Przy głośnikach mikrofon słyszy muzykę i detektor się myli.
 4. Gdy wyjdzie nowa wersja, program powie o tym po otwarciu. Kliknij **Pobierz i zainstaluj**: pobierze instalator, sprawdzi go i otworzy. Twoje piosenki, wyniki, nagrania i ustawienia zostaną bez zmian.
 
@@ -52,7 +52,7 @@ Przegląd wszystkiego, co robi program, w kolejności, w jakiej będzie ci potrz
 Program czyta piosenki w formacie **UltraStar Deluxe**: jeden folder na piosenkę, z plikiem `.txt` (nuty i tekst) i dźwiękiem, który wskazuje.
 
 1. W **Ustawienia > Piosenki i separacja > Folder piosenek** wybierz folder z piosenkami. Podfoldery też się liczą, a folderów może być kilka.
-2. W **Bibliotece** każda piosenka pokazuje swój stan:
+2. W sekcji **Piosenki** każda piosenka pokazuje swój stan:
    - **Gotowa**: ma piosenkę, oddzielony głos i podkład.
    - **Bez oddzielonego głosu**: można ją śpiewać, ale bez krzywej oryginalnego głosu i bez ściszania wokalu.
    - **Bez dźwięku** lub **Błąd w .txt**: brakuje pliku audio albo `.txt` ma błąd (komunikat podaje wiersz).
@@ -60,7 +60,7 @@ Program czyta piosenki w formacie **UltraStar Deluxe**: jeden folder na piosenk�
 
 Nie masz jeszcze piosenek? Zobacz krok 10.
 
-![Biblioteka: lista piosenek ze stanem każdej z nich](docs/img/tutorial-en/02-escolher-musica.png)
+![Piosenki: lista ze stanem każdej z nich](docs/img/tutorial-en/02-escolher-musica.png)
 
 ### 3. Jednorazowe ustawienie dźwięku
 
@@ -79,21 +79,9 @@ W **Ustawienia > Mikrofon i wykrywanie**:
 - **Akceptuj każdą oktawę**: ta sama nuta oktawę wyżej lub niżej też się liczy (domyślnie włączone, jak w UltraStar). Przydatne, gdy głos w piosence leży w innej skali niż twój.
 - **Surowość wykrywania**: dla zaawansowanych. Wyższa dokładniej śledzi głos, z większą liczbą błędów oktawy. Domyślnie 0,15.
 
-### 4. Kto śpiewa?
+### 4. Wybór piosenki i przygotowanie
 
-Po wybraniu **Śpiewaj** pierwszy ekran pyta, kto śpiewa. Każdy **użytkownik** ma własne wyniki, rekordy i nagrania.
-
-- **N** tworzy **użytkownika lokalnego**: istnieje tylko na tym komputerze, nie potrzebuje internetu ani e-maila.
-- **E** (*Zaloguj się kontem*) i **C** (*Utwórz konto*) używają konta **rankingu światowego**. Użytkownik przyjmuje publiczną nazwę konta, a jego wyniki mogą trafiać do wspólnej tabeli. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto.
-- Prawy przycisk myszy na użytkowniku (lub klawisz **Menu**) otwiera opcje: **Zaloguj się na konto** (użytkownik lokalny przechodzi do trybu online i zachowuje całą historię), **Wyloguj** i **Zmień nazwę**.
-- Na karcie zielona chmurka oznacza połączone konto. Szara, przekreślona chmurka oznacza, że użytkownik ma konto, ale nikt nie jest na nie zalogowany na tym komputerze: wyniki czekają w kolejce do następnego logowania.
-- Aby usunąć użytkownika z listy, użyj **Ustawienia > Użytkownicy**. Jego wyniki i nagrania zostają, a dodanie tej samej nazwy przywraca wszystko.
-
-![Kto śpiewa? Użytkownicy lokalni i użytkownik z kontem (zielona chmurka)](docs/img/tutorial-en/01-usuarios.png)
-
-### 5. Wybór piosenki i przygotowanie
-
-Po użytkowniku przychodzi piosenka i ekran **Przed śpiewaniem**. `Tab` przechodzi między polami, a `←` `→` ustawiają:
+Wybierz piosenkę w sekcji **Piosenki** (`Enter` lub kliknięcie), a pojawi się ekran **Przed śpiewaniem**. `Tab` przechodzi między polami, a `←` `→` ustawiają:
 
 - **Tonacja**: od -6 do +6 półtonów, żeby piosenka pasowała do głosu (`+` i `−` też ją zmieniają). Nuty przesuwają się razem z nią. Za pierwszym razem w nowej tonacji UVR potrzebuje około minuty na przygotowanie dźwięku; potem jest zapamiętany. Program pamięta tonację każdego użytkownika dla każdej piosenki.
 - **Tempo**: od 50% do 150% oryginału, co 5 (`,` i `.` też je zmieniają), bez zmiany tonacji. Tonację i tempo można zmienić jednocześnie. Tekst, nuty i wynik nadążają za piosenką. Jak przy tonacji, pierwszy raz trwa około minuty.
@@ -102,9 +90,21 @@ Po użytkowniku przychodzi piosenka i ekran **Przed śpiewaniem**. `Tab` przecho
 - **Muzyka** i **Oryginalny głos**: głośność każdego na starcie. Cichy oryginalny głos służy za przewodnika.
 - **Słysz mój głos w głośniku**: odsłuch głosu na żywo przez wyjście programu, z efektami z **Głos i efekty**. Wyłącz, jeśli twój mikrofon ma własny odsłuch.
 
-`Enter` zaczyna. `Esc` wraca do wyboru piosenki.
+`Enter` przechodzi do wyboru, kto śpiewa. `Esc` wraca do wyboru piosenki.
 
 ![Przed śpiewaniem: nagrywanie, odsłuch, tonacja i głośności](docs/img/tutorial-en/03-antes-de-cantar.png)
+
+### 5. Kto śpiewa?
+
+Po **Dalej** ostatni ekran przed śpiewaniem pyta przy każdej piosence, kto śpiewa. Osoba, która śpiewała ostatnio, jest już wybrana: `Enter` lub kliknięcie użytkownika zaczyna piosenkę. `Esc` wraca do ekranu **Przed śpiewaniem**. Każdy **użytkownik** ma własne wyniki, rekordy i nagrania.
+
+- **N** tworzy **użytkownika lokalnego**: istnieje tylko na tym komputerze, nie potrzebuje internetu ani e-maila.
+- **E** (*Zaloguj się kontem*) i **C** (*Utwórz konto*) używają konta **rankingu światowego**. Użytkownik przyjmuje publiczną nazwę konta, a jego wyniki mogą trafiać do wspólnej tabeli. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto.
+- Prawy przycisk myszy na użytkowniku (lub klawisz **Menu**) otwiera opcje: **Zaloguj się na konto** (użytkownik lokalny przechodzi do trybu online i zachowuje całą historię), **Wyloguj** i **Zmień nazwę**.
+- Na karcie zielona chmurka oznacza połączone konto. Szara, przekreślona chmurka oznacza, że użytkownik ma konto, ale nikt nie jest na nie zalogowany na tym komputerze: wyniki czekają w kolejce do następnego logowania.
+- Aby usunąć użytkownika z listy, użyj **Ustawienia > Użytkownicy**. Jego wyniki i nagrania zostają, a dodanie tej samej nazwy przywraca wszystko.
+
+![Kto śpiewa? Użytkownicy lokalni i użytkownik z kontem (zielona chmurka)](docs/img/tutorial-en/01-usuarios.png)
 
 ### 6. Śpiewanie
 
@@ -174,7 +174,7 @@ W sekcji **Nagrania** (lub `Enter` na wierszu Historii):
 
 ### 10. Nowe piosenki
 
-W **Biblioteka > Dodaj piosenki** (`Ctrl+N`):
+W **Piosenki > Dodaj piosenki** (`Ctrl+N`):
 
 1. **B** szuka w [USDB](https://usdb.animux.de/), stronie z nutami i tekstami UltraStar, bez wychodzenia z programu (wymaga darmowego konta na stronie; można je założyć w programie). **U** otwiera stronę w przeglądarce, jeśli wolisz pobrać `.txt` tam.
 2. **P** otwiera **folder wejściowy**. Umieść tam `.txt`.
@@ -196,7 +196,7 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 
 ![Ustawienia > Piosenki i separacja: foldery, UVR i konto YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Gamy do ćwiczeń**: w **Biblioteka > Utwórz gamę** (`Ctrl+E`) wybierasz gamę (durową, molową naturalną, harmoniczną lub melodyczną, pentatonikę durową lub molową, chromatyczną albo skale dorycką, frygijską, lidyjską, miksolidyjską i lokrycką), tonikę, oktawę, zakres (1 lub 2 oktawy), kierunek (w górę, w dół albo w górę i w dół), długość każdej nuty, odstęp między nutami, powtórzenia i dźwięk: **Fortepian** ([Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) Alexandra Holma, CC-BY 3.0, nastrojony przez program w stroju równomiernie temperowanym) lub **Syntetyczny**. Ekran pokazuje nuty i łączny czas. **C** ją tworzy: program zapisuje `.txt` UltraStar i dźwięk w `Gamy do ćwiczeń`, w twoim folderze piosenek, i otwiera gamę do śpiewania. Gama z tymi samymi nutami i czasami nie jest tworzona ponownie: otwiera się istniejąca. Wyniki na gamach liczą się w rankingu lokalnym i mogą trafić do światowego, jak w każdej piosence.
+**Gamy do ćwiczeń**: w **Piosenki > Utwórz gamę** (`Ctrl+E`) wybierasz gamę (durową, molową naturalną, harmoniczną lub melodyczną, pentatonikę durową lub molową, chromatyczną albo skale dorycką, frygijską, lidyjską, miksolidyjską i lokrycką), tonikę, oktawę, zakres (1 lub 2 oktawy), kierunek (w górę, w dół albo w górę i w dół), długość każdej nuty, odstęp między nutami, powtórzenia i dźwięk: **Fortepian** ([Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) Alexandra Holma, CC-BY 3.0, nastrojony przez program w stroju równomiernie temperowanym) lub **Syntetyczny**. Ekran pokazuje nuty i łączny czas. **C** ją tworzy: program zapisuje `.txt` UltraStar i dźwięk w `Gamy do ćwiczeń`, w twoim folderze piosenek, i otwiera gamę do śpiewania. Gama z tymi samymi nutami i czasami nie jest tworzona ponownie: otwiera się istniejąca. Wyniki na gamach liczą się w rankingu lokalnym i mogą trafić do światowego, jak w każdej piosence.
 
 ### 11. Ustawienia po kolei
 

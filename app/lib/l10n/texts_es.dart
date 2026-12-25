@@ -10,7 +10,7 @@ class TextsEs extends Texts {
   TextsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get sectionLibrary => 'Biblioteca';
+  String get sectionLibrary => 'Canciones';
 
   @override
   String get sectionRecordings => 'Grabaciones';
@@ -141,7 +141,7 @@ class TextsEs extends Texts {
   String get keySingAgain => 'cantar de nuevo';
 
   @override
-  String get keyToLibrary => 'volver a la Biblioteca';
+  String get keyToLibrary => 'volver a las canciones';
 
   @override
   String get keySaveAndBack => 'guardar y volver';
@@ -347,7 +347,7 @@ class TextsEs extends Texts {
       'Acerca el auricular al micrófono, sube el volumen e inténtalo de nuevo.';
 
   @override
-  String get songRecord => 'Recorde da música';
+  String get songRecord => 'Récord de la canción';
 
   @override
   String get goldenNotes => 'Notas doradas';
@@ -572,7 +572,7 @@ class TextsEs extends Texts {
   String get partSung => 'Parte cantada';
 
   @override
-  String get toLibrary => 'Volver a la Biblioteca';
+  String get toLibrary => 'Volver a las canciones';
 
   @override
   String get saveOn => 'Guardar en el marcador';
@@ -2168,7 +2168,7 @@ class TextsEs extends Texts {
 
   @override
   String get scaleIntro =>
-      'El programa toca la escala con un piano y la añade a la Biblioteca como una canción. Las puntuaciones cuentan en las clasificaciones, como las de cualquier canción.';
+      'El programa toca la escala con un piano y la añade a tus canciones. Las puntuaciones cuentan en las clasificaciones, como las de cualquier canción.';
 
   @override
   String get scaleKind => 'Escala';
@@ -2284,7 +2284,7 @@ class TextsEs extends Texts {
   String get scaleCreating => 'Creando la escala...';
 
   @override
-  String get scaleCreated => 'Escala añadida a la Biblioteca';
+  String get scaleCreated => 'Escala creada, ya está en Canciones';
 
   @override
   String get scaleExisted => 'Esta escala ya existía: abriéndola';
@@ -2394,7 +2394,7 @@ class TextsEs extends Texts {
   String get usdbHave => 'ya descargada';
 
   @override
-  String get usdbSameName => 'Mismo nombre en la biblioteca';
+  String get usdbSameName => 'Mismo nombre en tus canciones';
 
   @override
   String get usdbSameNameTip =>
@@ -2501,14 +2501,14 @@ class TextsEs extends Texts {
 
   @override
   String get usdbAutoPrepareHint =>
-      'Vale para las descargadas del USDB y para los .txt puestos en la carpeta de entrada: el programa descarga el audio de YouTube, separa la voz y pone la canción en la biblioteca, una por vez. Una canción que falló no se reintenta sola.';
+      'Vale para las descargadas del USDB y para los .txt puestos en la carpeta de entrada: el programa descarga el audio de YouTube, separa la voz y la añade a tus canciones, una por vez. Una canción que falló no se reintenta sola.';
 
   @override
   String get usdbSingReady => 'Lista para cantar';
 
   @override
   String usdbSingReadyTell(String title) {
-    return '$title está lista para cantar, en la biblioteca.';
+    return '$title está lista para cantar, en Canciones.';
   }
 
   @override
@@ -2726,7 +2726,7 @@ class TextsEs extends Texts {
   String get hearLoading => 'Descargando la sesión…';
 
   @override
-  String get hearScale => 'Creando esta escala en tu biblioteca…';
+  String get hearScale => 'Creando esta escala en tus canciones…';
 
   @override
   String get hearMissing => 'No tienes esta canción';
@@ -2750,7 +2750,7 @@ class TextsEs extends Texts {
 
   @override
   String get fetchHint =>
-      'La sesión se abre sola cuando la canción esté lista. Si cierras, la canción sigue preparándose y va a la Biblioteca.';
+      'La sesión se abre sola cuando la canción esté lista. Si cierras, la canción sigue preparándose y va a Canciones.';
 
   @override
   String get fetchOther =>

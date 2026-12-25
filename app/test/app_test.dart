@@ -1372,7 +1372,6 @@ void main() {
           have: UsdbHave.no,
         ),
       ];
-      await key(tester, LogicalKeyboardKey.enter);
       await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
       await key(tester, LogicalKeyboardKey.keyN);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
@@ -3105,6 +3104,14 @@ void main() {
     for (final (language, _) in languages) {
       setLanguage(language);
       await start(tester);
+      // Da música a "Quem vai cantar?", com tom e andamento mudados à vista.
+      await key(tester, LogicalKeyboardKey.enter);
+      expect(tester.takeException(), isNull, reason: language);
+      await key(tester, LogicalKeyboardKey.numpadAdd);
+      await key(tester, LogicalKeyboardKey.comma);
+      await key(tester, LogicalKeyboardKey.enter);
+      expect(find.text(tr.whoSings), findsOneWidget, reason: language);
+      expect(tester.takeException(), isNull, reason: language);
       for (final digit in [
         LogicalKeyboardKey.digit1,
         LogicalKeyboardKey.digit2,

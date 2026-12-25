@@ -26,7 +26,7 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 - 🎙️ **Enregistrez votre voix** et réécoutez-la avec l'instrumental, avec réverbération, égaliseur et compresseur. Export en MP3 ou WAV. Ou exportez une **vidéo** MP4 avec la courbe, les paroles et le score qui monte.
 - 🎚️ **Changez la tonalité** (de -6 à +6 demi-tons) et le **tempo** (de 50 % à 150 %) de la chanson, ensemble ou séparément, pour vous entraîner ou l'adapter à votre voix.
 - 🔊 **Même volume pour toutes les chansons** et **retour de votre voix dans les enceintes**, en direct.
-- 🎹 **Gammes d’entraînement** : le programme crée des gammes (majeure, mineures, pentatoniques, chromatique et modes) dans n’importe quelle tonalité et octave, jouées sur un piano à queue enregistré, et les ajoute à la Bibliothèque comme des chansons. Les scores comptent dans le classement local et mondial.
+- 🎹 **Gammes d’entraînement** : le programme crée des gammes (majeure, mineures, pentatoniques, chromatique et modes) dans n’importe quelle tonalité et octave, jouées sur un piano à queue enregistré, et les ajoute à vos chansons. Les scores comptent dans le classement local et mondial.
 - ✂️ **Nouvelles chansons** : sépare la voix de l'instrumental avec [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Tout au clavier ou à la souris**, en 10 langues : portugais, anglais, espagnol, français, allemand, italien, néerlandais, polonais, russe et ukrainien.
 
@@ -43,7 +43,7 @@ Un tour de tout ce que fait le programme, dans l’ordre où vous en aurez besoi
 ### 1. Installer et ouvrir
 
 1. Lancez `Kara-o-que-Setup.exe`. Il demande la langue, s’installe dans votre dossier utilisateur (sans droits d’administrateur) et propose d’installer **Ultimate Vocal Remover (UVR)**. UVR est facultatif, mais sans lui le programme ne change pas la tonalité et ne sépare pas la voix des nouvelles chansons. L’installateur suggère la bonne version pour votre carte graphique.
-2. L’écran d’accueil a cinq sections : **Chanter**, **Bibliothèque**, **Enregistrements**, **Scores** et **Réglages**. `Ctrl+1` à `Ctrl+5` mènent à chacune depuis n’importe quel écran. `F11` active et désactive le plein écran. **Fermer le programme** se trouve en bas de la barre latérale.
+2. L’écran d’accueil a quatre sections : **Chansons**, **Enregistrements**, **Scores** et **Réglages**. `Ctrl+1` à `Ctrl+4` mènent à chacune depuis n’importe quel écran. `F11` active et désactive le plein écran. **Fermer le programme** se trouve en bas de la barre latérale.
 3. Utilisez un casque. Avec des enceintes, le micro entend la musique et le détecteur se trompe.
 4. Quand une nouvelle version sort, le programme vous prévient à l’ouverture. Cliquez sur **Télécharger et installer** : il télécharge, vérifie et ouvre l’installateur. Vos chansons, scores, enregistrements et réglages restent tels quels.
 
@@ -52,7 +52,7 @@ Un tour de tout ce que fait le programme, dans l’ordre où vous en aurez besoi
 Le programme lit les chansons au format **UltraStar Deluxe** : un dossier par chanson, avec le `.txt` (notes et paroles) et l’audio qu’il indique.
 
 1. Dans **Réglages > Chansons et séparation > Dossier des chansons**, choisissez le dossier où sont vos chansons. Les sous-dossiers sont inclus, et vous pouvez avoir plusieurs dossiers.
-2. Dans la **Bibliothèque**, chaque chanson indique son état :
+2. Dans **Chansons**, chaque chanson indique son état :
    - **Prête** : elle a la chanson, la voix séparée et l’instrumental.
    - **Sans voix séparée** : on peut la chanter, mais sans la courbe de la voix originale et sans baisser la voix.
    - **Sans audio** ou **Erreur dans le .txt** : le fichier audio manque ou le `.txt` contient une erreur (le message indique la ligne).
@@ -60,7 +60,7 @@ Le programme lit les chansons au format **UltraStar Deluxe** : un dossier par ch
 
 Pas encore de chansons ? Voyez l’étape 10.
 
-![Bibliothèque : la liste des chansons avec l’état de chacune](docs/img/tutorial-en/02-escolher-musica.png)
+![Chansons : la liste avec l’état de chacune](docs/img/tutorial-en/02-escolher-musica.png)
 
 ### 3. Régler le son une fois
 
@@ -79,21 +79,9 @@ Dans **Réglages > Micro et détection** :
 - **Accepter n’importe quelle octave** : chanter la même note une octave plus haut ou plus bas compte aussi (activé par défaut, comme dans UltraStar). Utile quand la voix de la chanson n’est pas dans le même registre que la vôtre.
 - **Rigueur de la détection** : avancé. Plus haut suit mieux la voix, avec plus d’erreurs d’octave. La valeur par défaut est 0,15.
 
-### 4. Qui chante ?
+### 4. Choisir la chanson et se préparer
 
-Quand vous choisissez **Chanter**, le premier écran demande qui chante. Chaque **utilisateur** a ses scores, ses records et ses enregistrements.
-
-- **N** crée un **utilisateur local** : il n’existe que sur cet ordinateur et n’a besoin ni d’internet ni d’email.
-- **E** (*Se connecter avec un compte*) et **C** (*Créer un compte*) utilisent un compte du **classement mondial**. L’utilisateur prend le nom d’utilisateur public du compte, et ses scores peuvent aller au classement de tout le monde. Plusieurs personnes peuvent être chacune dans son compte sur le même ordinateur.
-- Un clic droit sur un utilisateur (ou la touche **Menu**) ouvre les options : **Se connecter à un compte** (un utilisateur local passe en ligne et garde tout son historique), **Se déconnecter** et **Renommer**.
-- Sur la carte, le nuage vert signifie compte connecté. Le nuage gris barré signifie que l’utilisateur a un compte mais que personne n’y est connecté sur cet ordinateur : les scores attendent dans la file jusqu’à la prochaine connexion.
-- Pour retirer un utilisateur de la liste, passez par **Réglages > Utilisateurs**. Ses scores et enregistrements sont gardés, et ajouter le même nom ramène tout.
-
-![Qui chante ? Utilisateurs locaux et un utilisateur avec compte (nuage vert)](docs/img/tutorial-en/01-usuarios.png)
-
-### 5. Choisir la chanson et se préparer
-
-Après l’utilisateur viennent la chanson et l’écran **Avant de chanter**. `Tab` passe d’un champ à l’autre et `←` `→` règlent :
+Choisissez la chanson dans **Chansons** (`Entrée` ou un clic) et l’écran **Avant de chanter** apparaît. `Tab` passe d’un champ à l’autre et `←` `→` règlent :
 
 - **Tonalité** : de -6 à +6 demi-tons, pour que la chanson tienne dans votre voix (`+` et `−` la changent aussi). Les notes montent ou descendent avec elle. La première fois dans une nouvelle tonalité, UVR met environ une minute à préparer l’audio ; ensuite c’est gardé. Le programme retient la tonalité de chaque utilisateur pour chaque chanson.
 - **Tempo** : de 50 % à 150 % de l’original, par pas de 5 (`,` et `.` le changent aussi), sans changer la tonalité. Tonalité et tempo peuvent changer en même temps. Paroles, notes et score suivent la chanson. Comme pour la tonalité, la première fois prend environ une minute.
@@ -102,9 +90,21 @@ Après l’utilisateur viennent la chanson et l’écran **Avant de chanter**. `
 - **Musique** et **Voix originale** : le volume de chacune au départ. La voix originale, basse, sert de guide.
 - **Entendre ma voix dans l’enceinte** : retour en direct de votre voix par la sortie du programme, avec les effets de **Voix et effets**. Désactivez-le si votre micro a déjà son propre retour.
 
-`Entrée` commence. `Échap` revient pour changer de chanson.
+`Entrée` passe au choix de qui chante. `Échap` revient pour changer de chanson.
 
 ![Avant de chanter : enregistrer, retour, tonalité et volumes](docs/img/tutorial-en/03-antes-de-cantar.png)
+
+### 5. Qui chante ?
+
+Après **Continuer**, le dernier écran avant le chant demande qui chante, à chaque chanson. La dernière personne à avoir chanté est déjà choisie : `Entrée` ou un clic sur un utilisateur lance la chanson. `Échap` revient à **Avant de chanter**. Chaque **utilisateur** a ses scores, ses records et ses enregistrements.
+
+- **N** crée un **utilisateur local** : il n’existe que sur cet ordinateur et n’a besoin ni d’internet ni d’email.
+- **E** (*Se connecter avec un compte*) et **C** (*Créer un compte*) utilisent un compte du **classement mondial**. L’utilisateur prend le nom d’utilisateur public du compte, et ses scores peuvent aller au classement de tout le monde. Plusieurs personnes peuvent être chacune dans son compte sur le même ordinateur.
+- Un clic droit sur un utilisateur (ou la touche **Menu**) ouvre les options : **Se connecter à un compte** (un utilisateur local passe en ligne et garde tout son historique), **Se déconnecter** et **Renommer**.
+- Sur la carte, le nuage vert signifie compte connecté. Le nuage gris barré signifie que l’utilisateur a un compte mais que personne n’y est connecté sur cet ordinateur : les scores attendent dans la file jusqu’à la prochaine connexion.
+- Pour retirer un utilisateur de la liste, passez par **Réglages > Utilisateurs**. Ses scores et enregistrements sont gardés, et ajouter le même nom ramène tout.
+
+![Qui chante ? Utilisateurs locaux et un utilisateur avec compte (nuage vert)](docs/img/tutorial-en/01-usuarios.png)
 
 ### 6. En chantant
 
@@ -174,7 +174,7 @@ Dans la section **Enregistrements** (ou avec `Entrée` sur une ligne de l’Hist
 
 ### 10. Nouvelles chansons
 
-Dans **Bibliothèque > Ajouter des chansons** (`Ctrl+N`) :
+Dans **Chansons > Ajouter des chansons** (`Ctrl+N`) :
 
 1. **B** cherche dans [USDB](https://usdb.animux.de/), le site des notes et paroles UltraStar, sans quitter le programme (compte gratuit du site nécessaire ; on peut le créer depuis le programme). **U** ouvre le site dans le navigateur, si vous préférez y télécharger le `.txt`.
 2. **P** ouvre le **dossier d’entrée**. Mettez-y le `.txt`.
@@ -196,7 +196,7 @@ Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouv
 
 ![Réglages > Chansons et séparation : dossiers, UVR et compte YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Gammes d’entraînement** : dans **Bibliothèque > Créer une gamme** (`Ctrl+E`), choisissez la gamme (majeure, mineure naturelle, harmonique ou mélodique, pentatonique majeure ou mineure, chromatique, ou les modes dorien, phrygien, lydien, mixolydien et locrien), la tonique, l’octave, l’étendue (1 ou 2 octaves), le sens (montante, descendante, ou monte et descend), la durée de chaque note, l’espace entre les notes, les répétitions et le son : **Piano** (le [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) d’Alexander Holm, CC-BY 3.0, accordé par le programme au tempérament égal) ou **Synthétique**. L’écran montre les notes et la durée totale. **C** la crée : le programme écrit le `.txt` UltraStar et l’audio dans `Gammes d’entraînement`, dans votre dossier de chansons, et ouvre la gamme pour chanter. Une gamme avec les mêmes notes et durées n’est pas recréée : celle qui existe s’ouvre. Les scores sur une gamme comptent dans le classement local et peuvent aller au classement mondial, comme pour toute chanson.
+**Gammes d’entraînement** : dans **Chansons > Créer une gamme** (`Ctrl+E`), choisissez la gamme (majeure, mineure naturelle, harmonique ou mélodique, pentatonique majeure ou mineure, chromatique, ou les modes dorien, phrygien, lydien, mixolydien et locrien), la tonique, l’octave, l’étendue (1 ou 2 octaves), le sens (montante, descendante, ou monte et descend), la durée de chaque note, l’espace entre les notes, les répétitions et le son : **Piano** (le [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) d’Alexander Holm, CC-BY 3.0, accordé par le programme au tempérament égal) ou **Synthétique**. L’écran montre les notes et la durée totale. **C** la crée : le programme écrit le `.txt` UltraStar et l’audio dans `Gammes d’entraînement`, dans votre dossier de chansons, et ouvre la gamme pour chanter. Une gamme avec les mêmes notes et durées n’est pas recréée : celle qui existe s’ouvre. Les scores sur une gamme comptent dans le classement local et peuvent aller au classement mondial, comme pour toute chanson.
 
 ### 11. Les réglages, un par un
 

@@ -10,7 +10,7 @@ class TextsNl extends Texts {
   TextsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get sectionLibrary => 'Bibliotheek';
+  String get sectionLibrary => 'Nummers';
 
   @override
   String get sectionRecordings => 'Opnames';
@@ -141,7 +141,7 @@ class TextsNl extends Texts {
   String get keySingAgain => 'opnieuw zingen';
 
   @override
-  String get keyToLibrary => 'terug naar de Bibliotheek';
+  String get keyToLibrary => 'terug naar de nummers';
 
   @override
   String get keySaveAndBack => 'opslaan en terug';
@@ -350,7 +350,7 @@ class TextsNl extends Texts {
       'Houd de koptelefoon tegen de microfoon, zet het volume hoger en probeer het opnieuw.';
 
   @override
-  String get songRecord => 'Recorde da música';
+  String get songRecord => 'Record van het nummer';
 
   @override
   String get goldenNotes => 'Gouden noten';
@@ -575,7 +575,7 @@ class TextsNl extends Texts {
   String get partSung => 'Gezongen deel';
 
   @override
-  String get toLibrary => 'Terug naar de Bibliotheek';
+  String get toLibrary => 'Terug naar de nummers';
 
   @override
   String get saveOn => 'Op het scorebord opslaan';
@@ -2179,7 +2179,7 @@ class TextsNl extends Texts {
 
   @override
   String get scaleIntro =>
-      'Het programma speelt de toonladder op een piano en zet hem in de Bibliotheek als een nummer. De scores tellen mee in de ranglijsten, zoals bij elk nummer.';
+      'Het programma speelt de toonladder op een piano en zet hem bij je nummers. De scores tellen mee in de ranglijsten, zoals bij elk nummer.';
 
   @override
   String get scaleKind => 'Toonladder';
@@ -2296,7 +2296,7 @@ class TextsNl extends Texts {
   String get scaleCreating => 'Toonladder maken...';
 
   @override
-  String get scaleCreated => 'Toonladder toegevoegd aan de Bibliotheek';
+  String get scaleCreated => 'Toonladder gemaakt, hij staat bij Nummers';
 
   @override
   String get scaleExisted => 'Deze toonladder bestond al: wordt geopend';
@@ -2406,7 +2406,7 @@ class TextsNl extends Texts {
   String get usdbHave => 'al gedownload';
 
   @override
-  String get usdbSameName => 'Zelfde naam in bibliotheek';
+  String get usdbSameName => 'Zelfde naam bij je nummers';
 
   @override
   String get usdbSameNameTip =>
@@ -2513,14 +2513,14 @@ class TextsNl extends Texts {
 
   @override
   String get usdbAutoPrepareHint =>
-      'Geldt voor nummers uit de USDB en voor .txt in de invoermap: het programma downloadt de YouTube-audio, scheidt de stem en zet het nummer in de bibliotheek, één tegelijk. Een mislukt nummer wordt niet vanzelf opnieuw geprobeerd.';
+      'Geldt voor nummers uit de USDB en voor .txt in de invoermap: het programma downloadt de YouTube-audio, scheidt de stem en zet het bij je nummers, één tegelijk. Een mislukt nummer wordt niet vanzelf opnieuw geprobeerd.';
 
   @override
   String get usdbSingReady => 'Klaar om te zingen';
 
   @override
   String usdbSingReadyTell(String title) {
-    return '$title is klaar om te zingen, in de bibliotheek.';
+    return '$title is klaar om te zingen, bij Nummers.';
   }
 
   @override
@@ -2736,7 +2736,7 @@ class TextsNl extends Texts {
   String get hearLoading => 'Sessie downloaden…';
 
   @override
-  String get hearScale => 'Deze toonladder wordt in je bibliotheek gemaakt…';
+  String get hearScale => 'Deze toonladder wordt bij je nummers gemaakt…';
 
   @override
   String get hearMissing => 'Je hebt dit nummer niet';
@@ -2760,7 +2760,7 @@ class TextsNl extends Texts {
 
   @override
   String get fetchHint =>
-      'De sessie gaat vanzelf open als het nummer klaar is. Als je sluit, gaat het voorbereiden door en komt het nummer in de Bibliotheek.';
+      'De sessie gaat vanzelf open als het nummer klaar is. Als je sluit, gaat het voorbereiden door en komt het nummer bij Nummers.';
 
   @override
   String get fetchOther =>

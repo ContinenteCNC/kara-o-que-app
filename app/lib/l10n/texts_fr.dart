@@ -10,7 +10,7 @@ class TextsFr extends Texts {
   TextsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get sectionLibrary => 'Bibliothèque';
+  String get sectionLibrary => 'Chansons';
 
   @override
   String get sectionRecordings => 'Enregistrements';
@@ -141,7 +141,7 @@ class TextsFr extends Texts {
   String get keySingAgain => 'rechanter';
 
   @override
-  String get keyToLibrary => 'retour à la Bibliothèque';
+  String get keyToLibrary => 'retour aux chansons';
 
   @override
   String get keySaveAndBack => 'enregistrer et revenir';
@@ -349,7 +349,7 @@ class TextsFr extends Texts {
       'Collez l’écouteur contre le micro, montez le volume et réessayez.';
 
   @override
-  String get songRecord => 'Recorde da música';
+  String get songRecord => 'Record de la chanson';
 
   @override
   String get goldenNotes => 'Notes dorées';
@@ -575,7 +575,7 @@ class TextsFr extends Texts {
   String get partSung => 'Partie chantée';
 
   @override
-  String get toLibrary => 'Retour à la Bibliothèque';
+  String get toLibrary => 'Retour aux chansons';
 
   @override
   String get saveOn => 'Enregistrer au classement';
@@ -2176,7 +2176,7 @@ class TextsFr extends Texts {
 
   @override
   String get scaleIntro =>
-      'Le programme joue la gamme au piano et l’ajoute à la Bibliothèque comme une chanson. Les scores comptent dans les classements, comme pour toute chanson.';
+      'Le programme joue la gamme au piano et l’ajoute à vos chansons. Les scores comptent dans les classements, comme pour toute chanson.';
 
   @override
   String get scaleKind => 'Gamme';
@@ -2292,7 +2292,7 @@ class TextsFr extends Texts {
   String get scaleCreating => 'Création de la gamme...';
 
   @override
-  String get scaleCreated => 'Gamme ajoutée à la Bibliothèque';
+  String get scaleCreated => 'Gamme créée, elle est dans Chansons';
 
   @override
   String get scaleExisted => 'Cette gamme existait déjà : ouverture';
@@ -2402,7 +2402,7 @@ class TextsFr extends Texts {
   String get usdbHave => 'déjà téléchargée';
 
   @override
-  String get usdbSameName => 'Même nom dans la bibliothèque';
+  String get usdbSameName => 'Même nom dans vos chansons';
 
   @override
   String get usdbSameNameTip =>
@@ -2510,14 +2510,14 @@ class TextsFr extends Texts {
 
   @override
   String get usdbAutoPrepareHint =>
-      'Vaut pour les chansons téléchargées depuis l\'USDB et les .txt mis dans le dossier d\'entrée : le programme télécharge l\'audio YouTube, sépare la voix et met la chanson dans la bibliothèque, une à la fois. Une chanson en échec n\'est pas réessayée seule.';
+      'Vaut pour les chansons téléchargées depuis l\'USDB et les .txt mis dans le dossier d\'entrée : le programme télécharge l\'audio YouTube, sépare la voix et l\'ajoute à vos chansons, une à la fois. Une chanson en échec n\'est pas réessayée seule.';
 
   @override
   String get usdbSingReady => 'Prête à chanter';
 
   @override
   String usdbSingReadyTell(String title) {
-    return '$title est prête à chanter, dans la bibliothèque.';
+    return '$title est prête à chanter, dans Chansons.';
   }
 
   @override
@@ -2734,7 +2734,7 @@ class TextsFr extends Texts {
   String get hearLoading => 'Téléchargement de la session…';
 
   @override
-  String get hearScale => 'Création de cette gamme dans votre bibliothèque…';
+  String get hearScale => 'Création de cette gamme dans vos chansons…';
 
   @override
   String get hearMissing => 'Vous n’avez pas cette chanson';
@@ -2758,7 +2758,7 @@ class TextsFr extends Texts {
 
   @override
   String get fetchHint =>
-      'La session s’ouvre toute seule quand la chanson est prête. Si vous fermez, la préparation continue et la chanson va dans la Bibliothèque.';
+      'La session s’ouvre toute seule quand la chanson est prête. Si vous fermez, la préparation continue et la chanson va dans Chansons.';
 
   @override
   String get fetchOther =>

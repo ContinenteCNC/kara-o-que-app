@@ -26,7 +26,7 @@ En los karaokes de siempre, cada nota es un sí o un no: diste en la caja o no. 
 - 🎙️ **Graba tu voz** y escúchala después con el instrumental, con reverberación, ecualizador y compresor. Exporta a MP3 o WAV. O exporta un **vídeo** MP4 con la curva, la letra y la puntuación subiendo.
 - 🎚️ **Cambia el tono** (de -6 a +6 semitonos) y el **tempo** (del 50% al 150%) de la canción, juntos o por separado, para practicar o encajar con tu voz.
 - 🔊 **Mismo volumen en todas las canciones** y **retorno de tu voz por los altavoces**, en vivo.
-- 🎹 **Escalas de práctica**: el programa genera escalas (mayor, menores, pentatónicas, cromática y modos) en cualquier tónica y octava, tocadas con un piano de cola grabado, y las añade a la Biblioteca como canciones. Las notas cuentan en la clasificación local y en la mundial.
+- 🎹 **Escalas de práctica**: el programa genera escalas (mayor, menores, pentatónicas, cromática y modos) en cualquier tónica y octava, tocadas con un piano de cola grabado, y las añade a tus canciones. Las notas cuentan en la clasificación local y en la mundial.
 - ✂️ **Canciones nuevas**: separa la voz del instrumental con [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Todo con teclado o ratón**, en 10 idiomas: portugués, inglés, español, francés, alemán, italiano, neerlandés, polaco, ruso y ucraniano.
 
@@ -43,7 +43,7 @@ Un recorrido por todo lo que hace el programa, en el orden en que lo vas a neces
 ### 1. Instalar y abrir
 
 1. Ejecuta `Kara-o-que-Setup.exe`. Pregunta el idioma, instala en tu carpeta de usuario (sin pedir administrador) y ofrece instalar **Ultimate Vocal Remover (UVR)**. UVR es opcional, pero sin él el programa no cambia el tono ni separa la voz de canciones nuevas. El instalador ya sugiere la versión adecuada para tu tarjeta gráfica.
-2. La pantalla inicial tiene cinco secciones: **Cantar**, **Biblioteca**, **Grabaciones**, **Puntuaciones** y **Ajustes**. `Ctrl+1` a `Ctrl+5` saltan a cada una desde cualquier pantalla. `F11` activa y desactiva la pantalla completa. **Cerrar el programa** está al final de la barra lateral.
+2. La pantalla inicial tiene cuatro secciones: **Canciones**, **Grabaciones**, **Puntuaciones** y **Ajustes**. `Ctrl+1` a `Ctrl+4` saltan a cada una desde cualquier pantalla. `F11` activa y desactiva la pantalla completa. **Cerrar el programa** está al final de la barra lateral.
 3. Usa auriculares. Con altavoces, el micrófono oye la música y el detector se confunde.
 4. Cuando sale una versión nueva, el programa avisa al abrirse. Haz clic en **Descargar e instalar**: descarga, comprueba y abre el instalador. Tus canciones, puntuaciones, grabaciones y ajustes se quedan como están.
 
@@ -52,7 +52,7 @@ Un recorrido por todo lo que hace el programa, en el orden en que lo vas a neces
 El programa lee canciones en el formato de **UltraStar Deluxe**: una carpeta por canción, con el `.txt` (notas y letra) y el audio que indica.
 
 1. En **Ajustes > Canciones y separación > Carpeta de canciones**, elige la carpeta donde están tus canciones. Las subcarpetas también cuentan, y puedes tener varias carpetas.
-2. En la **Biblioteca**, cada canción muestra su estado:
+2. En **Canciones**, cada canción muestra su estado:
    - **Lista**: tiene la canción, la voz separada y el instrumental.
    - **Sin voz separada**: puedes cantarla, pero sin la curva de la voz original y sin bajar la voz.
    - **Sin audio** o **Error en el .txt**: falta el archivo de audio o el `.txt` tiene un error (el mensaje indica la línea).
@@ -60,7 +60,7 @@ El programa lee canciones en el formato de **UltraStar Deluxe**: una carpeta por
 
 ¿Todavía no tienes canciones? Mira el paso 10.
 
-![Biblioteca: la lista de canciones con el estado de cada una](docs/img/tutorial-en/02-escolher-musica.png)
+![Canciones: la lista con el estado de cada una](docs/img/tutorial-en/02-escolher-musica.png)
 
 ### 3. Ajustar el audio una vez
 
@@ -79,21 +79,9 @@ En **Ajustes > Micrófono y detección**:
 - **Aceptar cualquier octava**: cantar la misma nota una octava más arriba o más abajo también vale (activado por defecto, como en UltraStar). Útil cuando la voz de la canción está en otro registro que la tuya.
 - **Rigor de la detección**: avanzado. Más alto sigue más la voz, con más errores de octava. El valor por defecto es 0,15.
 
-### 4. ¿Quién canta?
+### 4. Elegir la canción y prepararse
 
-Al elegir **Cantar**, la primera pantalla pregunta quién canta. Cada **usuario** tiene sus notas, récords y grabaciones.
-
-- **N** crea un **usuario local**: solo existe en este ordenador, no necesita internet ni email.
-- **E** (*Entrar con una cuenta*) y **C** (*Crear cuenta*) usan una cuenta de la **clasificación mundial**. El usuario toma el nombre de usuario público de la cuenta, y sus notas pueden ir a la clasificación de todos. Varias personas pueden estar, cada una, en su cuenta en el mismo ordenador.
-- Clic derecho en un usuario (o la tecla **Menú**) abre las opciones: **Entrar en una cuenta** (un usuario local pasa a estar en línea y conserva todo su historial), **Salir** y **Renombrar**.
-- En la tarjeta, la nube verde significa cuenta conectada. La nube gris tachada significa que el usuario tiene cuenta, pero nadie ha entrado en ella en este ordenador: las notas esperan en la cola hasta que alguien vuelva a entrar.
-- Para quitar un usuario de la lista, usa **Ajustes > Usuarios**. Sus notas y grabaciones se conservan, y registrar el mismo nombre lo recupera todo.
-
-![¿Quién canta? Usuarios locales y un usuario con cuenta (nube verde)](docs/img/tutorial-en/01-usuarios.png)
-
-### 5. Elegir la canción y prepararse
-
-Después del usuario vienen la canción y la pantalla **Antes de cantar**. `Tab` pasa de un campo a otro y `←` `→` ajustan:
+Elige la canción en **Canciones** (`Enter` o un clic) y aparece la pantalla **Antes de cantar**. `Tab` pasa de un campo a otro y `←` `→` ajustan:
 
 - **Tono**: de -6 a +6 semitonos, para que la canción encaje en tu voz (`+` y `−` también lo cambian). Las notas suben o bajan con él. La primera vez en un tono nuevo, UVR tarda alrededor de un minuto en preparar el audio; después queda guardado. El programa recuerda el tono de cada usuario en cada canción.
 - **Tempo**: del 50% al 150% del original, de 5 en 5 (`,` y `.` también lo cambian), sin cambiar el tono. Se pueden cambiar tono y tempo a la vez. Letra, notas y puntuación siguen a la canción. Como con el tono, la primera vez tarda cerca de un minuto en prepararse.
@@ -102,9 +90,21 @@ Después del usuario vienen la canción y la pantalla **Antes de cantar**. `Tab`
 - **Música** y **Voz original**: el volumen de cada una al empezar. La voz original bajita sirve de guía.
 - **Oír mi voz en el altavoz**: retorno en directo de tu voz por la salida del programa, con los efectos de **Voz y efectos**. Desactívalo si tu micrófono ya tiene retorno propio.
 
-`Enter` empieza. `Esc` vuelve para cambiar la canción.
+`Enter` sigue a la elección de quién canta. `Esc` vuelve para cambiar la canción.
 
 ![Antes de cantar: grabar, retorno, tono y volúmenes](docs/img/tutorial-en/03-antes-de-cantar.png)
+
+### 5. ¿Quién canta?
+
+Después de **Continuar**, la última pantalla antes de cantar pregunta quién canta, en cada canción. Quien cantó por última vez ya aparece elegido: `Enter` o un clic en un usuario empieza la canción. `Esc` vuelve a **Antes de cantar**. Cada **usuario** tiene sus notas, récords y grabaciones.
+
+- **N** crea un **usuario local**: solo existe en este ordenador, no necesita internet ni email.
+- **E** (*Entrar con una cuenta*) y **C** (*Crear cuenta*) usan una cuenta de la **clasificación mundial**. El usuario toma el nombre de usuario público de la cuenta, y sus notas pueden ir a la clasificación de todos. Varias personas pueden estar, cada una, en su cuenta en el mismo ordenador.
+- Clic derecho en un usuario (o la tecla **Menú**) abre las opciones: **Entrar en una cuenta** (un usuario local pasa a estar en línea y conserva todo su historial), **Salir** y **Renombrar**.
+- En la tarjeta, la nube verde significa cuenta conectada. La nube gris tachada significa que el usuario tiene cuenta, pero nadie ha entrado en ella en este ordenador: las notas esperan en la cola hasta que alguien vuelva a entrar.
+- Para quitar un usuario de la lista, usa **Ajustes > Usuarios**. Sus notas y grabaciones se conservan, y registrar el mismo nombre lo recupera todo.
+
+![¿Quién canta? Usuarios locales y un usuario con cuenta (nube verde)](docs/img/tutorial-en/01-usuarios.png)
 
 ### 6. Cantando
 
@@ -174,7 +174,7 @@ En la sección **Grabaciones** (o con `Enter` en una línea del Historial):
 
 ### 10. Canciones nuevas
 
-En **Biblioteca > Añadir canciones** (`Ctrl+N`):
+En **Canciones > Añadir canciones** (`Ctrl+N`):
 
 1. **B** busca en [USDB](https://usdb.animux.de/), el sitio con las notas y letras de UltraStar, dentro del programa (necesita una cuenta gratuita del sitio; se puede crear desde el programa). **U** abre el sitio en el navegador, si prefieres descargar el `.txt` allí.
 2. **P** abre la **carpeta de entrada**. Pon el `.txt` allí.
@@ -196,7 +196,7 @@ En **Ajustes > Canciones y separación > Modelo de separación** puedes cambiar 
 
 ![Ajustes > Canciones y separación: carpetas, UVR y cuenta de YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Escalas de práctica**: en **Biblioteca > Crear escala** (`Ctrl+E`) eliges la escala (mayor, menor natural, armónica o melódica, pentatónica mayor o menor, cromática, o los modos dórico, frigio, lidio, mixolidio y locrio), la tónica, la octava, la extensión (1 o 2 octavas), el sentido (sube, baja o sube y baja), la duración de cada nota, el espacio entre notas, las repeticiones y el sonido: **Piano** (el [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) de Alexander Holm, CC-BY 3.0, afinado por el programa en temperamento igual) o **Sintetizado**. La pantalla muestra las notas y la duración total. **C** la crea: el programa escribe el `.txt` de UltraStar y el audio en `Escalas de práctica`, dentro de tu carpeta de canciones, y abre la escala para cantar. Una escala con las mismas notas y tiempos no se crea de nuevo: se abre la que ya existe. Las notas en escalas cuentan en la clasificación local y pueden ir a la mundial, como las de cualquier canción.
+**Escalas de práctica**: en **Canciones > Crear escala** (`Ctrl+E`) eliges la escala (mayor, menor natural, armónica o melódica, pentatónica mayor o menor, cromática, o los modos dórico, frigio, lidio, mixolidio y locrio), la tónica, la octava, la extensión (1 o 2 octavas), el sentido (sube, baja o sube y baja), la duración de cada nota, el espacio entre notas, las repeticiones y el sonido: **Piano** (el [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) de Alexander Holm, CC-BY 3.0, afinado por el programa en temperamento igual) o **Sintetizado**. La pantalla muestra las notas y la duración total. **C** la crea: el programa escribe el `.txt` de UltraStar y el audio en `Escalas de práctica`, dentro de tu carpeta de canciones, y abre la escala para cantar. Una escala con las mismas notas y tiempos no se crea de nuevo: se abre la que ya existe. Las notas en escalas cuentan en la clasificación local y pueden ir a la mundial, como las de cualquier canción.
 
 ### 11. Los ajustes, uno por uno
 

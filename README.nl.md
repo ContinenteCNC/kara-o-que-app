@@ -26,7 +26,7 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 - 🎙️ **Neem je stem op** en luister terug met de instrumentale versie, met galm, EQ en compressor. Exporteer naar MP3 of WAV. Of exporteer een MP4-**video** met de curve, de tekst en de oplopende score.
 - 🎚️ **Verander de toonsoort** (-6 tot +6 halve tonen) en het **tempo** (50% tot 150%) van het nummer, samen of apart, om te oefenen of zodat het bij je stem past.
 - 🔊 **Hetzelfde volume voor elk nummer** en **je stem live meeluisteren** via de luidsprekers.
-- 🎹 **Oefentoonladders**: het programma maakt toonladders (majeur, mineur, pentatonisch, chromatisch en kerktoonladders) in elke toonsoort en elk octaaf, gespeeld op een opgenomen vleugel, en zet ze als nummers in de Bibliotheek. De scores tellen mee in de lokale ranglijst en de wereldranglijst.
+- 🎹 **Oefentoonladders**: het programma maakt toonladders (majeur, mineur, pentatonisch, chromatisch en kerktoonladders) in elke toonsoort en elk octaaf, gespeeld op een opgenomen vleugel, en zet ze bij je nummers. De scores tellen mee in de lokale ranglijst en de wereldranglijst.
 - ✂️ **Nieuwe nummers**: scheidt de stem van de instrumentale versie met [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Alles met toetsenbord of muis**, in 10 talen: Portugees, Engels, Spaans, Frans, Duits, Italiaans, Nederlands, Pools, Russisch en Oekraïens.
 
@@ -43,7 +43,7 @@ Een rondleiding door alles wat het programma doet, in de volgorde waarin je het 
 ### 1. Installeren en openen
 
 1. Start `Kara-o-que-Setup.exe`. Het vraagt de taal, installeert in je gebruikersmap (zonder beheerdersrechten) en biedt aan **Ultimate Vocal Remover (UVR)** te installeren. UVR is optioneel, maar zonder UVR kan het programma de toonsoort niet veranderen en de stem van nieuwe nummers niet scheiden. Het installatieprogramma stelt de juiste versie voor je videokaart voor.
-2. Het startscherm heeft vijf onderdelen: **Zingen**, **Bibliotheek**, **Opnames**, **Scores** en **Instellingen**. `Ctrl+1` tot `Ctrl+5` springen er vanuit elk scherm naartoe. `F11` zet volledig scherm aan en uit. **Programma sluiten** staat onderaan de zijbalk.
+2. Het startscherm heeft vier onderdelen: **Nummers**, **Opnames**, **Scores** en **Instellingen**. `Ctrl+1` tot `Ctrl+4` springen er vanuit elk scherm naartoe. `F11` zet volledig scherm aan en uit. **Programma sluiten** staat onderaan de zijbalk.
 3. Gebruik een koptelefoon. Met luidsprekers hoort de microfoon de muziek en raakt de detectie in de war.
 4. Als er een nieuwe versie is, meldt het programma dat bij het openen. Klik op **Downloaden en installeren**: het downloadt, controleert en opent het installatieprogramma. Je nummers, scores, opnamen en instellingen blijven zoals ze zijn.
 
@@ -52,7 +52,7 @@ Een rondleiding door alles wat het programma doet, in de volgorde waarin je het 
 Het programma leest nummers in het formaat van **UltraStar Deluxe**: één map per nummer, met de `.txt` (noten en tekst) en de audio waarnaar die verwijst.
 
 1. Kies in **Instellingen > Nummers en scheiding > Map met nummers** de map met je nummers. Submappen tellen mee, en je kunt meerdere mappen hebben.
-2. In de **Bibliotheek** toont elk nummer zijn status:
+2. Bij **Nummers** toont elk nummer zijn status:
    - **Klaar**: het heeft het nummer, de losse stem en de instrumentale versie.
    - **Zonder losse stem**: je kunt het zingen, maar zonder de curve van de originele stem en zonder de stem zachter te zetten.
    - **Zonder geluid** of **Fout in de .txt**: het audiobestand ontbreekt of de `.txt` bevat een fout (de melding noemt de regel).
@@ -60,7 +60,7 @@ Het programma leest nummers in het formaat van **UltraStar Deluxe**: één map p
 
 Nog geen nummers? Zie stap 10.
 
-![Bibliotheek: de lijst met nummers en de status van elk](docs/img/tutorial-en/02-escolher-musica.png)
+![Nummers: de lijst en de status van elk](docs/img/tutorial-en/02-escolher-musica.png)
 
 ### 3. Het geluid één keer instellen
 
@@ -79,21 +79,9 @@ In **Instellingen > Microfoon en detectie**:
 - **Elk octaaf accepteren**: dezelfde noot een octaaf hoger of lager zingen telt ook (standaard aan, zoals in UltraStar). Handig als de stem van het nummer in een ander bereik ligt dan de jouwe.
 - **Strengheid van de detectie**: voor gevorderden. Hoger volgt de stem nauwer, met meer octaaffouten. De standaard is 0,15.
 
-### 4. Wie zingt er?
+### 4. Het nummer kiezen en je voorbereiden
 
-Als je **Zingen** kiest, vraagt het eerste scherm wie er zingt. Elke **gebruiker** heeft eigen scores, records en opnames.
-
-- **N** maakt een **lokale gebruiker**: die bestaat alleen op deze computer en heeft geen internet of e-mail nodig.
-- **E** (*Inloggen met een account*) en **C** (*Account maken*) gebruiken een account van de **wereldranglijst**. De gebruiker krijgt de openbare gebruikersnaam van het account, en zijn scores kunnen naar het scorebord van iedereen. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde computer.
-- Rechtsklik op een gebruiker (of de **Menu**-toets) opent de opties: **Inloggen op een account** (een lokale gebruiker gaat online en houdt zijn hele geschiedenis), **Uitloggen** en **Hernoemen**.
-- Op de kaart betekent de groene wolk: account verbonden. De grijze, doorgestreepte wolk betekent dat de gebruiker een account heeft, maar dat niemand er op deze computer op is ingelogd: de scores wachten in de wachtrij tot iemand weer inlogt.
-- Een gebruiker uit de lijst halen gaat via **Instellingen > Gebruikers**. Zijn scores en opnames blijven bewaard, en dezelfde naam opnieuw toevoegen haalt alles terug.
-
-![Wie zingt er? Lokale gebruikers en een gebruiker met account (groene wolk)](docs/img/tutorial-en/01-usuarios.png)
-
-### 5. Het nummer kiezen en je voorbereiden
-
-Na de gebruiker komen het nummer en het scherm **Voor het zingen**. `Tab` gaat naar het volgende veld en `←` `→` stellen in:
+Kies het nummer bij **Nummers** (`Enter` of een klik) en het scherm **Voor het zingen** verschijnt. `Tab` gaat naar het volgende veld en `←` `→` stellen in:
 
 - **Toonsoort**: -6 tot +6 halve tonen, zodat het nummer bij je stem past (`+` en `−` veranderen hem ook). De noten gaan mee omhoog of omlaag. De eerste keer in een nieuwe toonsoort heeft UVR ongeveer een minuut nodig om de audio voor te bereiden; daarna wordt die bewaard. Het programma onthoudt de toonsoort van elke gebruiker per nummer.
 - **Tempo**: 50% tot 150% van het origineel, in stappen van 5 (`,` en `.` veranderen het ook), zonder de toonsoort te veranderen. Toonsoort en tempo kunnen tegelijk veranderen. Tekst, noten en score volgen het nummer. Net als bij de toonsoort duurt de eerste keer ongeveer een minuut.
@@ -102,9 +90,21 @@ Na de gebruiker komen het nummer en het scherm **Voor het zingen**. `Tab` gaat n
 - **Muziek** en **Originele stem**: het volume van elk bij de start. De zachte originele stem dient als gids.
 - **Mijn stem in de luidspreker horen**: live meeluisteren van je stem via de uitgang van het programma, met de effecten uit **Stem en effecten**. Zet het uit als je microfoon al zelf kan meeluisteren.
 
-`Enter` begint. `Esc` gaat terug om een ander nummer te kiezen.
+`Enter` gaat verder naar de keuze wie er zingt. `Esc` gaat terug om een ander nummer te kiezen.
 
 ![Voor het zingen: opnemen, meeluisteren, toonsoort en volumes](docs/img/tutorial-en/03-antes-de-cantar.png)
+
+### 5. Wie zingt er?
+
+Na **Doorgaan** vraagt het laatste scherm voor het zingen bij elk nummer wie er zingt. Wie het laatst zong, is al gekozen: `Enter` of een klik op een gebruiker start het nummer. `Esc` gaat terug naar **Voor het zingen**. Elke **gebruiker** heeft eigen scores, records en opnames.
+
+- **N** maakt een **lokale gebruiker**: die bestaat alleen op deze computer en heeft geen internet of e-mail nodig.
+- **E** (*Inloggen met een account*) en **C** (*Account maken*) gebruiken een account van de **wereldranglijst**. De gebruiker krijgt de openbare gebruikersnaam van het account, en zijn scores kunnen naar het scorebord van iedereen. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde computer.
+- Rechtsklik op een gebruiker (of de **Menu**-toets) opent de opties: **Inloggen op een account** (een lokale gebruiker gaat online en houdt zijn hele geschiedenis), **Uitloggen** en **Hernoemen**.
+- Op de kaart betekent de groene wolk: account verbonden. De grijze, doorgestreepte wolk betekent dat de gebruiker een account heeft, maar dat niemand er op deze computer op is ingelogd: de scores wachten in de wachtrij tot iemand weer inlogt.
+- Een gebruiker uit de lijst halen gaat via **Instellingen > Gebruikers**. Zijn scores en opnames blijven bewaard, en dezelfde naam opnieuw toevoegen haalt alles terug.
+
+![Wie zingt er? Lokale gebruikers en een gebruiker met account (groene wolk)](docs/img/tutorial-en/01-usuarios.png)
 
 ### 6. Tijdens het zingen
 
@@ -174,7 +174,7 @@ In het onderdeel **Opnames** (of met `Enter` op een regel van de Geschiedenis):
 
 ### 10. Nieuwe nummers
 
-In **Bibliotheek > Nummers toevoegen** (`Ctrl+N`):
+In **Nummers > Nummers toevoegen** (`Ctrl+N`):
 
 1. **B** zoekt in [USDB](https://usdb.animux.de/), de site met noten en teksten voor UltraStar, binnen het programma (gratis account van de site nodig; je kunt het in het programma aanmaken). **U** opent de site in de browser, als je de `.txt` liever daar downloadt.
 2. **P** opent de **invoermap**. Zet de `.txt` daarin.
@@ -196,7 +196,7 @@ In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-mode
 
 ![Instellingen > Nummers en scheiding: mappen, UVR en YouTube-account](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Oefentoonladders**: in **Bibliotheek > Toonladder maken** (`Ctrl+E`) kies je de toonladder (majeur, natuurlijk, harmonisch of melodisch mineur, majeur- of mineur-pentatonisch, chromatisch, of de modi Dorisch, Frygisch, Lydisch, Mixolydisch en Locrisch), de grondtoon, het octaaf, de omvang (1 of 2 octaven), de richting (omhoog, omlaag, of omhoog en omlaag), de duur van elke noot, de ruimte tussen noten, de herhalingen en de klank: **Piano** (de [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) van Alexander Holm, CC-BY 3.0, door het programma gelijkzwevend gestemd) of **Synthetisch**. Het scherm toont de noten en de totale duur. **C** maakt hem: het programma schrijft de UltraStar-`.txt` en de audio naar `Oefentoonladders` in je nummermap en opent de toonladder om te zingen. Een toonladder met dezelfde noten en tijden wordt niet opnieuw gemaakt: de bestaande gaat open. Scores op toonladders tellen mee in het lokale scorebord en kunnen naar de wereldranglijst, zoals bij elk nummer.
+**Oefentoonladders**: in **Nummers > Toonladder maken** (`Ctrl+E`) kies je de toonladder (majeur, natuurlijk, harmonisch of melodisch mineur, majeur- of mineur-pentatonisch, chromatisch, of de modi Dorisch, Frygisch, Lydisch, Mixolydisch en Locrisch), de grondtoon, het octaaf, de omvang (1 of 2 octaven), de richting (omhoog, omlaag, of omhoog en omlaag), de duur van elke noot, de ruimte tussen noten, de herhalingen en de klank: **Piano** (de [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) van Alexander Holm, CC-BY 3.0, door het programma gelijkzwevend gestemd) of **Synthetisch**. Het scherm toont de noten en de totale duur. **C** maakt hem: het programma schrijft de UltraStar-`.txt` en de audio naar `Oefentoonladders` in je nummermap en opent de toonladder om te zingen. Een toonladder met dezelfde noten en tijden wordt niet opnieuw gemaakt: de bestaande gaat open. Scores op toonladders tellen mee in het lokale scorebord en kunnen naar de wereldranglijst, zoals bij elk nummer.
 
 ### 11. De instellingen, een voor een
 

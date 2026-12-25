@@ -26,7 +26,7 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 - 🎙️ **Record your voice** and play it back with the instrumental, with reverb, EQ and compressor. Export to MP3 or WAV. Or export an MP4 **video** with the curve, the lyrics and the score going up.
 - 🎚️ **Change the key** (-6 to +6 semitones) and the **tempo** (50% to 150%) of the song, together or separately, to practice or fit your voice.
 - 🔊 **Same loudness for every song** and **live monitoring of your voice** through the speakers.
-- 🎹 **Practice scales**: the program generates scales (major, minors, pentatonics, chromatic and modes) in any key and octave, played on a recorded grand piano, and adds them to the Library as songs. Scores count on the local and world rankings.
+- 🎹 **Practice scales**: the program generates scales (major, minors, pentatonics, chromatic and modes) in any key and octave, played on a recorded grand piano, and adds them to your songs. Scores count on the local and world rankings.
 - ✂️ **New songs**: splits the voice from the instrumental with [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
 - ⌨️ **Everything by keyboard or mouse**, in 10 languages: Portuguese, English, Spanish, French, German, Italian, Dutch, Polish, Russian and Ukrainian.
 
@@ -43,7 +43,7 @@ A tour of everything the program does, in the order you will need it. Everything
 ### 1. Install and open
 
 1. Run `Kara-o-que-Setup.exe`. It asks for the language, installs into your user folder (no administrator rights) and offers to install **Ultimate Vocal Remover (UVR)**. UVR is optional, but without it the program can't change the key or split the voice of new songs. The installer suggests the right version for your graphics card.
-2. The main screen has five sections: **Sing**, **Library**, **Recordings**, **Scores** and **Settings**. `Ctrl+1` to `Ctrl+5` jump to each of them from any screen. `F11` toggles full screen. **Close the program** is at the bottom of the sidebar.
+2. The main screen has four sections: **Songs**, **Recordings**, **Scores** and **Settings**. `Ctrl+1` to `Ctrl+4` jump to each of them from any screen. `F11` toggles full screen. **Close the program** is at the bottom of the sidebar.
 3. Use headphones. With speakers, the microphone hears the music and the detector gets confused.
 4. When a new version comes out, the program tells you when it opens. Click **Download and install**: it downloads, checks and opens the installer. Your songs, scores, recordings and settings stay as they are.
 
@@ -52,7 +52,7 @@ A tour of everything the program does, in the order you will need it. Everything
 The program reads songs in the **UltraStar Deluxe** format: one folder per song, with the `.txt` (notes and lyrics) and the audio it points to.
 
 1. In **Settings > Songs and separation > Songs folder**, pick the folder where your songs are. Subfolders are included, and you can have several folders.
-2. In the **Library**, each song shows its state:
+2. In **Songs**, each song shows its state:
    - **Ready**: it has the song, the separate vocals and the instrumental.
    - **No separate vocals**: you can sing it, but without the original voice curve and without turning the vocals down.
    - **No audio** or **Error in the .txt**: the audio file is missing or the `.txt` has an error (the message gives the line).
@@ -60,7 +60,7 @@ The program reads songs in the **UltraStar Deluxe** format: one folder per song,
 
 No songs yet? See step 10.
 
-![Library: the song list with the state of each one](docs/img/tutorial-en/02-escolher-musica.png)
+![Songs: the list with the state of each one](docs/img/tutorial-en/02-escolher-musica.png)
 
 ### 3. Set up the audio once
 
@@ -79,21 +79,9 @@ In **Settings > Microphone and detection**:
 - **Accept any octave**: singing the same note an octave higher or lower also counts (on by default, as in UltraStar). Useful when the song's voice is in a different range from yours.
 - **Detection strictness**: advanced. Higher follows the voice more closely, with more octave errors. The default is 0.15.
 
-### 4. Who is singing?
+### 4. Pick the song and get ready
 
-When you choose **Sing**, the first screen asks who is singing. Each **user** has their own scores, records and recordings.
-
-- **N** creates a **local user**: it only exists on this computer and needs no internet or email.
-- **E** (*Sign in with an account*) and **C** (*Create account*) use a **world ranking** account. The user takes the account's public username, and their scores can go to everyone's scoreboard. Several people can each be signed in to their own account on the same computer.
-- Right-click a user (or press the **Menu** key) for the options: **Sign in to an account** (a local user goes online and keeps all their history), **Sign out** and **Rename**.
-- On the card, a green cloud means the account is connected. A grey, crossed-out cloud means the user has an account but nobody is signed in to it on this computer: scores wait in the queue until someone signs in again.
-- To remove a user from the list, use **Settings > Users**. Their scores and recordings are kept, and adding the same name brings everything back.
-
-![Who is singing? Local users and a user with an account (green cloud)](docs/img/tutorial-en/01-usuarios.png)
-
-### 5. Pick the song and get ready
-
-After the user comes the song and the **Before you sing** screen. `Tab` moves between fields and `←` `→` adjust them:
+Pick the song in **Songs** (`Enter` or a click) and the **Before you sing** screen appears. `Tab` moves between fields and `←` `→` adjust them:
 
 - **Key**: -6 to +6 semitones, so the song fits your voice (`+` and `−` change it too). The notes move with it. The first time in a new key, UVR takes about a minute to prepare the audio; after that it is kept. The program remembers each user's key for each song.
 - **Tempo**: 50% to 150% of the original, in steps of 5 (`,` and `.` change it too), without changing the key. Key and tempo can change at the same time. Lyrics, notes and score follow the song. As with the key, the first time takes about a minute to prepare.
@@ -102,9 +90,21 @@ After the user comes the song and the **Before you sing** screen. `Tab` moves be
 - **Music** and **Original voice**: the volume of each at the start. The original voice, kept low, works as a guide.
 - **Hear my voice on the speaker**: live monitoring of your voice through the program's output, with the **Voice and effects** settings. Turn it off if your microphone already has its own monitoring.
 
-`Enter` starts. `Esc` goes back to change the song.
+`Enter` goes on to choosing who is singing. `Esc` goes back to change the song.
 
 ![Before you sing: record, monitoring, key and volumes](docs/img/tutorial-en/03-antes-de-cantar.png)
+
+### 5. Who is singing?
+
+After **Continue**, the last screen before singing asks who is singing, for every song. Whoever sang last is already selected: `Enter` or a click on a user starts the song. `Esc` goes back to **Before you sing**. Each **user** has their own scores, records and recordings.
+
+- **N** creates a **local user**: it only exists on this computer and needs no internet or email.
+- **E** (*Sign in with an account*) and **C** (*Create account*) use a **world ranking** account. The user takes the account's public username, and their scores can go to everyone's scoreboard. Several people can each be signed in to their own account on the same computer.
+- Right-click a user (or press the **Menu** key) for the options: **Sign in to an account** (a local user goes online and keeps all their history), **Sign out** and **Rename**.
+- On the card, a green cloud means the account is connected. A grey, crossed-out cloud means the user has an account but nobody is signed in to it on this computer: scores wait in the queue until someone signs in again.
+- To remove a user from the list, use **Settings > Users**. Their scores and recordings are kept, and adding the same name brings everything back.
+
+![Who is singing? Local users and a user with an account (green cloud)](docs/img/tutorial-en/01-usuarios.png)
 
 ### 6. Singing
 
@@ -174,7 +174,7 @@ In the **Recordings** section (or with `Enter` on a History line):
 
 ### 10. New songs
 
-In **Library > Add songs** (`Ctrl+N`):
+In **Songs > Add songs** (`Ctrl+N`):
 
 1. **B** searches [USDB](https://usdb.animux.de/), the site with UltraStar notes and lyrics, inside the program (it needs a free account on the site; you can create one from the program). **U** opens the site in the browser, if you prefer to download the `.txt` there.
 2. **P** opens the **input folder**. Put the `.txt` there.
@@ -196,7 +196,7 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 
 ![Settings > Songs and separation: folders, UVR and YouTube account](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Practice scales**: in **Library > Create scale** (`Ctrl+E`), choose the scale (major, natural, harmonic or melodic minor, major or minor pentatonic, chromatic, or the Dorian, Phrygian, Lydian, Mixolydian and Locrian modes), the key, the octave, the range (1 or 2 octaves), the direction (up, down, or up and down), the length of each note, the gap between notes, the repetitions and the sound: **Piano** (the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC-BY 3.0, tuned by the program to equal temperament) or **Synthesized**. The screen shows the notes and the total length. **C** creates it: the program writes the UltraStar `.txt` and the audio to `Practice scales` inside your songs folder and opens the scale to sing. A scale with the same notes and timing is not created again: the existing one opens. Scores on a scale count on the local ranking and can go to the world one, like any song.
+**Practice scales**: in **Songs > Create scale** (`Ctrl+E`), choose the scale (major, natural, harmonic or melodic minor, major or minor pentatonic, chromatic, or the Dorian, Phrygian, Lydian, Mixolydian and Locrian modes), the key, the octave, the range (1 or 2 octaves), the direction (up, down, or up and down), the length of each note, the gap between notes, the repetitions and the sound: **Piano** (the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC-BY 3.0, tuned by the program to equal temperament) or **Synthesized**. The screen shows the notes and the total length. **C** creates it: the program writes the UltraStar `.txt` and the audio to `Practice scales` inside your songs folder and opens the scale to sing. A scale with the same notes and timing is not created again: the existing one opens. Scores on a scale count on the local ranking and can go to the world one, like any song.
 
 ### 11. Settings, one by one
 

@@ -10,7 +10,7 @@ class TextsDe extends Texts {
   TextsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get sectionLibrary => 'Bibliothek';
+  String get sectionLibrary => 'Lieder';
 
   @override
   String get sectionRecordings => 'Aufnahmen';
@@ -141,7 +141,7 @@ class TextsDe extends Texts {
   String get keySingAgain => 'nochmal singen';
 
   @override
-  String get keyToLibrary => 'zurück zur Bibliothek';
+  String get keyToLibrary => 'zurück zu den Liedern';
 
   @override
   String get keySaveAndBack => 'speichern und zurück';
@@ -348,7 +348,7 @@ class TextsDe extends Texts {
       'Halte den Kopfhörer ans Mikrofon, dreh lauter und versuche es erneut.';
 
   @override
-  String get songRecord => 'Recorde da música';
+  String get songRecord => 'Liedrekord';
 
   @override
   String get goldenNotes => 'Goldene Noten';
@@ -573,7 +573,7 @@ class TextsDe extends Texts {
   String get partSung => 'Gesungener Teil';
 
   @override
-  String get toLibrary => 'Zurück zur Bibliothek';
+  String get toLibrary => 'Zurück zu den Liedern';
 
   @override
   String get saveOn => 'In der Wertung speichern';
@@ -2178,7 +2178,7 @@ class TextsDe extends Texts {
 
   @override
   String get scaleIntro =>
-      'Das Programm spielt die Tonleiter auf einem Klavier und fügt sie der Bibliothek als Lied hinzu. Die Punkte zählen in den Ranglisten wie bei jedem Lied.';
+      'Das Programm spielt die Tonleiter auf einem Klavier und fügt sie deinen Liedern hinzu. Die Punkte zählen in den Ranglisten wie bei jedem Lied.';
 
   @override
   String get scaleKind => 'Tonleiter';
@@ -2295,7 +2295,7 @@ class TextsDe extends Texts {
   String get scaleCreating => 'Tonleiter wird erstellt...';
 
   @override
-  String get scaleCreated => 'Tonleiter zur Bibliothek hinzugefügt';
+  String get scaleCreated => 'Tonleiter erstellt, sie steht unter Lieder';
 
   @override
   String get scaleExisted => 'Diese Tonleiter gab es schon: sie wird geöffnet';
@@ -2405,7 +2405,7 @@ class TextsDe extends Texts {
   String get usdbHave => 'bereits heruntergeladen';
 
   @override
-  String get usdbSameName => 'Gleicher Name in der Bibliothek';
+  String get usdbSameName => 'Gleicher Name bei deinen Liedern';
 
   @override
   String get usdbSameNameTip =>
@@ -2513,14 +2513,14 @@ class TextsDe extends Texts {
 
   @override
   String get usdbAutoPrepareHint =>
-      'Gilt für Lieder aus der USDB und für .txt im Eingangsordner: Das Programm lädt den YouTube-Ton, trennt die Stimme und legt das Lied in die Bibliothek, eins nach dem anderen. Ein fehlgeschlagenes Lied wird nicht von selbst wiederholt.';
+      'Gilt für Lieder aus der USDB und für .txt im Eingangsordner: Das Programm lädt den YouTube-Ton, trennt die Stimme und fügt es deinen Liedern hinzu, eins nach dem anderen. Ein fehlgeschlagenes Lied wird nicht von selbst wiederholt.';
 
   @override
   String get usdbSingReady => 'Bereit zum Singen';
 
   @override
   String usdbSingReadyTell(String title) {
-    return '$title ist bereit zum Singen, in der Bibliothek.';
+    return '$title ist bereit zum Singen, unter Lieder.';
   }
 
   @override
@@ -2737,7 +2737,7 @@ class TextsDe extends Texts {
   String get hearLoading => 'Sitzung wird heruntergeladen…';
 
   @override
-  String get hearScale => 'Diese Tonleiter wird in deiner Bibliothek erstellt…';
+  String get hearScale => 'Diese Tonleiter wird bei deinen Liedern erstellt…';
 
   @override
   String get hearMissing => 'Du hast dieses Lied nicht';
@@ -2761,7 +2761,7 @@ class TextsDe extends Texts {
 
   @override
   String get fetchHint =>
-      'Die Sitzung öffnet sich von selbst, sobald das Lied fertig ist. Wenn du schließt, wird es weiter vorbereitet und kommt in die Bibliothek.';
+      'Die Sitzung öffnet sich von selbst, sobald das Lied fertig ist. Wenn du schließt, wird es weiter vorbereitet und erscheint unter Lieder.';
 
   @override
   String get fetchOther =>

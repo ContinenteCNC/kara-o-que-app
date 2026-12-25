@@ -10,7 +10,7 @@ class TextsRu extends Texts {
   TextsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get sectionLibrary => 'Библиотека';
+  String get sectionLibrary => 'Песни';
 
   @override
   String get sectionRecordings => 'Записи';
@@ -141,7 +141,7 @@ class TextsRu extends Texts {
   String get keySingAgain => 'спеть снова';
 
   @override
-  String get keyToLibrary => 'назад в Библиотеку';
+  String get keyToLibrary => 'назад к песням';
 
   @override
   String get keySaveAndBack => 'сохранить и вернуться';
@@ -345,7 +345,7 @@ class TextsRu extends Texts {
       'Приложи наушник к микрофону, сделай громче и попробуй снова.';
 
   @override
-  String get songRecord => 'Recorde da música';
+  String get songRecord => 'Рекорд песни';
 
   @override
   String get goldenNotes => 'Золотые ноты';
@@ -571,7 +571,7 @@ class TextsRu extends Texts {
   String get partSung => 'Спетая часть';
 
   @override
-  String get toLibrary => 'Назад в Библиотеку';
+  String get toLibrary => 'Назад к песням';
 
   @override
   String get saveOn => 'Сохранить в таблицу';
@@ -2164,7 +2164,7 @@ class TextsRu extends Texts {
 
   @override
   String get scaleIntro =>
-      'Программа играет гамму на фортепиано и добавляет её в Библиотеку как песню. Результаты идут в рейтинги, как у любой песни.';
+      'Программа играет гамму на фортепиано и добавляет её к вашим песням. Результаты идут в рейтинги, как у любой песни.';
 
   @override
   String get scaleKind => 'Гамма';
@@ -2280,7 +2280,7 @@ class TextsRu extends Texts {
   String get scaleCreating => 'Создаём гамму...';
 
   @override
-  String get scaleCreated => 'Гамма добавлена в Библиотеку';
+  String get scaleCreated => 'Гамма создана, она в разделе «Песни»';
 
   @override
   String get scaleExisted => 'Такая гамма уже есть: открываем её';
@@ -2390,7 +2390,7 @@ class TextsRu extends Texts {
   String get usdbHave => 'уже скачана';
 
   @override
-  String get usdbSameName => 'То же название в библиотеке';
+  String get usdbSameName => 'То же название среди ваших песен';
 
   @override
   String get usdbSameNameTip =>
@@ -2497,14 +2497,14 @@ class TextsRu extends Texts {
 
   @override
   String get usdbAutoPrepareHint =>
-      'Для песен из USDB и файлов .txt во входной папке: программа скачивает звук с YouTube, отделяет голос и добавляет песню в библиотеку, по одной. Песня с ошибкой сама не повторяется.';
+      'Для песен из USDB и файлов .txt во входной папке: программа скачивает звук с YouTube, отделяет голос и добавляет песню к вашим, по одной. Песня с ошибкой сама не повторяется.';
 
   @override
   String get usdbSingReady => 'Готова к пению';
 
   @override
   String usdbSingReadyTell(String title) {
-    return '$title: готова к пению, в библиотеке.';
+    return '$title: готова к пению, в разделе «Песни».';
   }
 
   @override
@@ -2721,7 +2721,7 @@ class TextsRu extends Texts {
   String get hearLoading => 'Загрузка сессии…';
 
   @override
-  String get hearScale => 'Эта гамма создаётся в вашей библиотеке…';
+  String get hearScale => 'Эта гамма создаётся среди ваших песен…';
 
   @override
   String get hearMissing => 'У вас нет этой песни';
@@ -2745,7 +2745,7 @@ class TextsRu extends Texts {
 
   @override
   String get fetchHint =>
-      'Сессия откроется сама, когда песня будет готова. Если закрыть окно, подготовка продолжится, и песня попадёт в Библиотеку.';
+      'Сессия откроется сама, когда песня будет готова. Если закрыть окно, подготовка продолжится, и песня попадёт в раздел «Песни».';
 
   @override
   String get fetchOther =>

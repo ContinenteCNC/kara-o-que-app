@@ -10,7 +10,7 @@ class TextsUk extends Texts {
   TextsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get sectionLibrary => 'Бібліотека';
+  String get sectionLibrary => 'Пісні';
 
   @override
   String get sectionRecordings => 'Записи';
@@ -141,7 +141,7 @@ class TextsUk extends Texts {
   String get keySingAgain => 'заспівати знову';
 
   @override
-  String get keyToLibrary => 'назад до Бібліотеки';
+  String get keyToLibrary => 'назад до пісень';
 
   @override
   String get keySaveAndBack => 'зберегти й повернутися';
@@ -346,7 +346,7 @@ class TextsUk extends Texts {
       'Приклади навушник до мікрофона, зроби гучніше і спробуй знову.';
 
   @override
-  String get songRecord => 'Recorde da música';
+  String get songRecord => 'Рекорд пісні';
 
   @override
   String get goldenNotes => 'Золоті ноти';
@@ -573,7 +573,7 @@ class TextsUk extends Texts {
   String get partSung => 'Заспівана частина';
 
   @override
-  String get toLibrary => 'Назад до Бібліотеки';
+  String get toLibrary => 'Назад до пісень';
 
   @override
   String get saveOn => 'Зберегти в таблицю';
@@ -2165,7 +2165,7 @@ class TextsUk extends Texts {
 
   @override
   String get scaleIntro =>
-      'Програма грає гаму на фортепіано і додає її до Бібліотеки як пісню. Результати йдуть до рейтингів, як у будь-якої пісні.';
+      'Програма грає гаму на фортепіано і додає її до ваших пісень. Результати йдуть до рейтингів, як у будь-якої пісні.';
 
   @override
   String get scaleKind => 'Гама';
@@ -2281,7 +2281,7 @@ class TextsUk extends Texts {
   String get scaleCreating => 'Створюємо гаму...';
 
   @override
-  String get scaleCreated => 'Гаму додано до Бібліотеки';
+  String get scaleCreated => 'Гаму створено, вона в розділі «Пісні»';
 
   @override
   String get scaleExisted => 'Така гама вже є: відкриваємо її';
@@ -2391,7 +2391,7 @@ class TextsUk extends Texts {
   String get usdbHave => 'уже завантажена';
 
   @override
-  String get usdbSameName => 'Та сама назва в бібліотеці';
+  String get usdbSameName => 'Та сама назва серед ваших пісень';
 
   @override
   String get usdbSameNameTip =>
@@ -2498,14 +2498,14 @@ class TextsUk extends Texts {
 
   @override
   String get usdbAutoPrepareHint =>
-      'Для пісень з USDB і файлів .txt у вхідній теці: програма завантажує звук з YouTube, відокремлює голос і додає пісню до бібліотеки, по одній. Пісня з помилкою сама не повторюється.';
+      'Для пісень з USDB і файлів .txt у вхідній теці: програма завантажує звук з YouTube, відокремлює голос і додає пісню до ваших, по одній. Пісня з помилкою сама не повторюється.';
 
   @override
   String get usdbSingReady => 'Готова до співу';
 
   @override
   String usdbSingReadyTell(String title) {
-    return '$title: готова до співу, у бібліотеці.';
+    return '$title: готова до співу, у розділі «Пісні».';
   }
 
   @override
@@ -2722,7 +2722,7 @@ class TextsUk extends Texts {
   String get hearLoading => 'Завантаження сесії…';
 
   @override
-  String get hearScale => 'Ця гама створюється у вашій бібліотеці…';
+  String get hearScale => 'Ця гама створюється серед ваших пісень…';
 
   @override
   String get hearMissing => 'У вас немає цієї пісні';
@@ -2746,7 +2746,7 @@ class TextsUk extends Texts {
 
   @override
   String get fetchHint =>
-      'Сесія відкриється сама, коли пісня буде готова. Якщо закрити вікно, підготовка триватиме, і пісня потрапить до Бібліотеки.';
+      'Сесія відкриється сама, коли пісня буде готова. Якщо закрити вікно, підготовка триватиме, і пісня потрапить до розділу «Пісні».';
 
   @override
   String get fetchOther =>
