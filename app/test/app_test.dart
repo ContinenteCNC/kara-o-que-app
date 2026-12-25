@@ -964,6 +964,15 @@ class _Stage extends Fake implements Stage {
     done.add(speed == 100 ? 'tone $tone' : 'tone $tone speed $speed');
   }
 
+  /// Quem foi escolhido logo antes de cantar.
+  int? singer;
+
+  @override
+  Future<void> setSinger({int? singer}) async {
+    this.singer = singer;
+    done.add('singer');
+  }
+
   @override
   Future<void> reconnect() async {
     done.add('reconnect');
@@ -1243,14 +1252,14 @@ void main() {
     }
   }
 
-  /// Do cantor ao canto, só com Enter.
+  /// Da música ao canto, só com Enter; quem canta é a última pergunta.
   Future<void> sing(WidgetTester tester, {bool check = true}) async {
     await start(tester);
     for (var i = 0; i < 3; i++) {
       await key(tester, LogicalKeyboardKey.enter);
     }
     if (!check) return;
-    expect(rust.stage.done, ['volumes 1.0 0.0', 'sing false']);
+    expect(rust.stage.done, ['singer', 'volumes 1.0 0.0', 'sing false']);
     expect(find.text('4.380'), findsOneWidget);
   }
 
@@ -1415,7 +1424,7 @@ void main() {
     }
   }, skip: Platform.environment['KOQ_SHOTS'] == null);
 
-  testWidgets('do cantor ao resultado só com o teclado', (tester) async {
+  testWidgets('da música ao resultado só com o teclado', (tester) async {
     await sing(tester);
     rust.stage.t = 6.2;
     await tester.pump();
@@ -1453,6 +1462,58 @@ void main() {
     },
   );
 
+  testWidgets('quem canta é a última pergunta, em toda música', (tester) async {
+    await start(tester);
+    // O programa abre na lista de músicas, sem perguntar quem canta.
+    expect(find.text('Quem vai cantar?'), findsNothing);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Quem vai cantar?'), findsNothing);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Quem vai cantar?'), findsOneWidget);
+    expect(rust.stage.done, isEmpty);
+    // Esc volta às opções, com a música ainda aberta.
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Quem vai cantar?'), findsNothing);
+    expect(find.text('Gravar minha voz'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    // Outro usuário, que não o último: um clique no cartão e já canta.
+    final other = rust.all.lastWhere((s) => !s.guest);
+    await tester.tap(find.text(other.name).last);
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(rust.stage.singer, other.id);
+    expect(find.byType(SingScreen), findsOneWidget);
+    expect(rust.opened, 1);
+    // Na música seguinte pergunta de novo, com quem cantou por último já escolhido.
+    await key(tester, LogicalKeyboardKey.escape);
+    await key(tester, LogicalKeyboardKey.keyD);
+    for (var i = 0; i < 2; i++) {
+      await key(tester, LogicalKeyboardKey.enter);
+    }
+    expect(find.text('Quem vai cantar?'), findsOneWidget);
+    rust.stage.singer = null;
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.stage.singer, other.id);
+  });
+
+  testWidgets(
+    'aparelho que muda em "Quem vai cantar?": reabre e pergunta de novo',
+    (tester) async {
+      await start(tester);
+      for (var i = 0; i < 2; i++) {
+        await key(tester, LogicalKeyboardKey.enter);
+      }
+      rust.stage.lost = true;
+      rust.revision = BigInt.one;
+      await tester.pump(const Duration(seconds: 1));
+      rust.stage.lost = false;
+      await key(tester, LogicalKeyboardKey.shiftLeft);
+      expect(rust.opened, 2);
+      expect(find.text('Quem vai cantar?'), findsOneWidget);
+      await key(tester, LogicalKeyboardKey.enter);
+      expect(find.byType(SingScreen), findsOneWidget);
+    },
+  );
+
   testWidgets('Esc no canto pergunta; a tecla segurada não responde', (
     tester,
   ) async {
@@ -1481,7 +1542,6 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await key(tester, LogicalKeyboardKey.enter);
     expect(find.text('Todas  3'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'LUZ mar');
     await tester.pump();
@@ -1496,7 +1556,6 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await key(tester, LogicalKeyboardKey.enter);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
@@ -1545,7 +1604,6 @@ void main() {
 
   testWidgets('USDB: entrar, buscar, baixar e sair', (tester) async {
     await start(tester);
-    await key(tester, LogicalKeyboardKey.enter);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
@@ -1649,7 +1707,6 @@ void main() {
     rust.usdbAuto = true;
     rust.usdbUser = 'maria';
     await start(tester);
-    await key(tester, LogicalKeyboardKey.enter);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
@@ -1780,7 +1837,6 @@ void main() {
 
   testWidgets('USDB: criar conta só depois de 5 s no termo', (tester) async {
     await start(tester);
-    await key(tester, LogicalKeyboardKey.enter);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
@@ -1804,7 +1860,6 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await key(tester, LogicalKeyboardKey.enter);
     expect(find.text('Criar escala'), findsOneWidget);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyE);
@@ -1832,7 +1887,6 @@ void main() {
     for (final (language, _) in languages) {
       setLanguage(language);
       await start(tester);
-      await key(tester, LogicalKeyboardKey.enter);
       await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
       await key(tester, LogicalKeyboardKey.keyE);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
@@ -1856,7 +1910,6 @@ void main() {
   ) async {
     rust.hasUvr = false;
     await start(tester);
-    await key(tester, LogicalKeyboardKey.enter);
     await tester.tap(find.text('Adicionar músicas'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     expect(find.text('Falta o Ultimate Vocal Remover'), findsOneWidget);
@@ -1940,7 +1993,6 @@ void main() {
   ) async {
     rust.hasUvr = false;
     await start(tester);
-    await key(tester, LogicalKeyboardKey.enter);
     await key(tester, LogicalKeyboardKey.enter);
     await tester.ensureVisible(find.text('Instalar o UVR'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
@@ -2156,11 +2208,11 @@ void main() {
       );
     }
 
-    await shot('01-usuarios');
-    await key(tester, LogicalKeyboardKey.enter);
     await shot('02-escolher-musica');
     await key(tester, LogicalKeyboardKey.enter);
     await shot('03-antes-de-cantar');
+    await key(tester, LogicalKeyboardKey.enter);
+    await shot('01-usuarios');
     await go(tester, LogicalKeyboardKey.digit2);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
@@ -2191,21 +2243,30 @@ void main() {
   testWidgets('o tom lembrado é preparado antes de cantar', (tester) async {
     rust.stage.rememberedTone = 1;
     await start(tester);
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < 1; i++) {
       await key(tester, LogicalKeyboardKey.enter);
     }
     expect(find.text('+1 semitom'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.numpadAdd);
     expect(find.text('+2 semitons'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.enter);
-    expect(rust.stage.done, ['tone 2', 'volumes 1.0 0.0', 'sing false']);
+    // O tom fica pronto antes da última pergunta, que o mostra.
+    expect(rust.stage.done, ['tone 2']);
+    expect(find.textContaining('Tom: +2 semitons.'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.stage.done, [
+      'tone 2',
+      'singer',
+      'volumes 1.0 0.0',
+      'sing false',
+    ]);
   });
 
   testWidgets('andamento mudado: preparado junto com o tom e fora do placar', (
     tester,
   ) async {
     await start(tester);
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < 1; i++) {
       await key(tester, LogicalKeyboardKey.enter);
     }
     expect(find.text('Andamento'), findsOneWidget);
@@ -2215,8 +2276,10 @@ void main() {
     expect(find.text('80%'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.numpadAdd);
     await key(tester, LogicalKeyboardKey.enter);
+    await key(tester, LogicalKeyboardKey.enter);
     expect(rust.stage.done, [
       'tone 1 speed 80',
+      'singer',
       'volumes 1.0 0.0',
       'sing false',
     ]);
@@ -2704,6 +2767,9 @@ void main() {
     expect(find.byType(Switch), findsNothing);
     expect(find.text('Sair'), findsNothing);
     await go(tester, LogicalKeyboardKey.digit1);
+    for (var i = 0; i < 2; i++) {
+      await key(tester, LogicalKeyboardKey.enter);
+    }
     // Entrar e criar conta ficam no cartão "Novo usuário" (e nas teclas E e C), sem botões no rodapé.
     expect(find.text('Entrar com uma conta'), findsNothing);
     expect(find.text('Criar conta'), findsNothing);
@@ -2742,6 +2808,9 @@ void main() {
     ];
     addTearDown(() => Online.instance.accounts.value = const []);
     await start(tester);
+    for (var i = 0; i < 2; i++) {
+      await key(tester, LogicalKeyboardKey.enter);
+    }
     // O usuário com conta tem a nuvem no cartão.
     expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
     await go(tester, LogicalKeyboardKey.digit5);
@@ -2756,6 +2825,12 @@ void main() {
     expect(find.text('bia'), findsOneWidget);
     expect(find.textContaining('b@x.y'), findsOneWidget);
     expect(find.text('Editar conta'), findsOneWidget);
+    // Entrar com outra conta sem precisar escolher uma música antes.
+    await tester.tap(find.text('Novo usuário'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('várias pessoas podem ficar'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
     // O convidado vem primeiro e não tem botão; cada um dos outros pode sair.
     final guest = tester.getTopLeft(find.text('Convidado').last).dy;
     expect(guest < tester.getTopLeft(find.text('bia')).dy, isTrue);
@@ -2817,6 +2892,9 @@ void main() {
 
   testWidgets('esqueci a senha fica na janela de entrar', (tester) async {
     await start(tester);
+    for (var i = 0; i < 2; i++) {
+      await key(tester, LogicalKeyboardKey.enter);
+    }
     await key(tester, LogicalKeyboardKey.keyE);
     await tester.enterText(find.byType(TextField).first, 'lia@example.com');
     await tester.tap(find.text('Esqueci a senha'));
@@ -3087,6 +3165,9 @@ void main() {
 
   testWidgets('cadastro escolhe o país da bandeira', (tester) async {
     await start(tester);
+    for (var i = 0; i < 2; i++) {
+      await key(tester, LogicalKeyboardKey.enter);
+    }
     await key(tester, LogicalKeyboardKey.keyC);
     expect(find.text('País'), findsOneWidget);
     await tester.tap(find.text('País'));
@@ -3104,6 +3185,9 @@ void main() {
   ) async {
     rust.all = [];
     await start(tester);
+    for (var i = 0; i < 2; i++) {
+      await key(tester, LogicalKeyboardKey.enter);
+    }
     expect(find.text('Trazer meus dados'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyN);
     expect(find.textContaining('várias pessoas podem ficar'), findsOneWidget);
@@ -3149,7 +3233,7 @@ void main() {
     expect((Avatar.initials('lia'), Avatar.initials('Tio Zé')), ('LI', 'TZ'));
   });
 
-  testWidgets('com o retorno ligado, o Cantar inteiro recebe o clique', (
+  testWidgets('com o retorno ligado, o Continuar inteiro recebe o clique', (
     tester,
   ) async {
     rust.stage.monitor = true;
@@ -3160,15 +3244,16 @@ void main() {
     await tester.pumpWidget(const KaraOQueApp());
     await tester.pumpAndSettle();
     await key(tester, LogicalKeyboardKey.enter);
-    await key(tester, LogicalKeyboardKey.enter);
     expect(tester.takeException(), isNull);
     final button = find.ancestor(
-      of: find.text('Cantar').last,
+      of: find.text('Continuar').last,
       matching: find.byType(InkWell),
     );
     final r = tester.getRect(button.first);
     await tester.tapAt(Offset(r.center.dx, r.bottom - 2));
-    await tester.pump();
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    expect(find.text('Quem vai cantar?'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
     expect(rust.stage.done, contains('sing false'));
     // G desce o volume da voz na caixa (100% -> 80%), Shift+G volta.
     await key(tester, LogicalKeyboardKey.keyG);
@@ -3219,7 +3304,6 @@ void main() {
     await tester.pumpWidget(const KaraOQueApp());
     await tester.pumpAndSettle();
     await key(tester, LogicalKeyboardKey.enter);
-    await key(tester, LogicalKeyboardKey.enter);
     final row = find.ancestor(
       of: find.text('Voz de um arquivo no lugar do microfone (teste)'),
       matching: find.byType(Row),
@@ -3230,8 +3314,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(rust.stage.done, contains(r'voz D:\teste\voz.wav'));
     expect(find.text('voz.wav'), findsOneWidget);
-    await tester.tap(find.text('Cantar').last);
-    await tester.pump();
+    await tester.tap(find.text('Continuar').last);
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    await key(tester, LogicalKeyboardKey.enter);
     expect(find.text('Teste: voz de voz.wav (não salva)'), findsOneWidget);
     expect(rust.stage.done, contains('sing false'));
     await key(tester, LogicalKeyboardKey.keyG);

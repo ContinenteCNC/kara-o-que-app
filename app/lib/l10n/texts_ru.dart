@@ -111,6 +111,9 @@ class TextsRu extends Texts {
   String get keyRecord => 'записывать';
 
   @override
+  String get keyContinue => 'продолжить';
+
+  @override
   String get keySing => 'петь';
 
   @override
@@ -154,9 +157,6 @@ class TextsRu extends Texts {
 
   @override
   String get keyChooseSinger => 'выбрать пользователя';
-
-  @override
-  String get keyContinue => 'продолжить';
 
   @override
   String get keyNewSinger => 'новый пользователь';
@@ -351,10 +351,7 @@ class TextsRu extends Texts {
       'Приложи наушник к микрофону, сделай громче и попробуй снова.';
 
   @override
-  String get singer => 'Пользователь';
-
-  @override
-  String get yourRecord => 'Твой рекорд';
+  String get songRecord => 'Recorde da música';
 
   @override
   String get goldenNotes => 'Золотые ноты';
@@ -732,16 +729,9 @@ class TextsRu extends Texts {
   String get whoSings => 'Кто поёт?';
 
   @override
-  String get whoSingsHint =>
-      'Выберите, кто будет петь. Каждый пользуется своей учётной записью, и на этом компьютере несколько учётных записей могут быть в системе одновременно. Чтобы петь без учётной записи, выберите Гостя.';
-
-  @override
   String toSing(String title, String artist) {
     return 'Чтобы спеть $title, $artist.';
   }
-
-  @override
-  String get chooseSong => 'Выбери песню';
 
   @override
   String sessions(int n) {

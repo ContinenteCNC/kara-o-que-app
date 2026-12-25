@@ -111,6 +111,9 @@ class TextsNl extends Texts {
   String get keyRecord => 'opnemen';
 
   @override
+  String get keyContinue => 'doorgaan';
+
+  @override
   String get keySing => 'zingen';
 
   @override
@@ -154,9 +157,6 @@ class TextsNl extends Texts {
 
   @override
   String get keyChooseSinger => 'gebruiker kiezen';
-
-  @override
-  String get keyContinue => 'doorgaan';
 
   @override
   String get keyNewSinger => 'nieuwe gebruiker';
@@ -356,10 +356,7 @@ class TextsNl extends Texts {
       'Houd de koptelefoon tegen de microfoon, zet het volume hoger en probeer het opnieuw.';
 
   @override
-  String get singer => 'Gebruiker';
-
-  @override
-  String get yourRecord => 'Jouw record';
+  String get songRecord => 'Recorde da música';
 
   @override
   String get goldenNotes => 'Gouden noten';
@@ -736,16 +733,9 @@ class TextsNl extends Texts {
   String get whoSings => 'Wie zingt er?';
 
   @override
-  String get whoSingsHint =>
-      'Kies wie er zingt. Iedereen gebruikt een eigen account, en meerdere accounts kunnen tegelijk ingelogd blijven op deze computer. Om zonder account te zingen, kies Gast.';
-
-  @override
   String toSing(String title, String artist) {
     return 'Om $title van $artist te zingen.';
   }
-
-  @override
-  String get chooseSong => 'Kies een nummer';
 
   @override
   String sessions(int n) {

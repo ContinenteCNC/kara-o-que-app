@@ -17,6 +17,7 @@ import 'momentum.dart';
 import 'account.dart';
 import 'online.dart';
 import 'share.dart' show askAutoVoice;
+import 'singers.dart' show newUser;
 import 'uvr_setup.dart';
 
 enum _Category {
@@ -502,6 +503,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (p.guest) _singerRow(p),
       for (final p in _singers)
         if (!p.guest) _singerRow(p),
+      // A tela "Quem vai cantar?" só aparece com uma música aberta: aqui dá para entrar sem ela.
+      Align(
+        alignment: Alignment.centerLeft,
+        child: StageButton(
+          tr.newSinger,
+          icon: Icons.add_rounded,
+          onPressed: () async {
+            await newUser(context, _singers);
+            await _load();
+          },
+        ),
+      ),
     ],
   };
 

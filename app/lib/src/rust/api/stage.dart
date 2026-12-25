@@ -52,6 +52,9 @@ abstract class Stage implements RustOpaqueInterface {
   /// Liga ou desliga o retorno da voz ao vivo e acerta o volume (dB). Fica salvo.
   Future<void> setMonitor({required bool on_, required double gainDb});
 
+  /// Quem vai cantar: escolhido por último, com a música aberta e o tom pronto.
+  Future<void> setSinger({PlatformInt64? singer});
+
   /// Muda o tom (-6 a 6 semitons) e o andamento (50 a 150% do original, de 5 em 5) juntos, e descarta
   /// o que foi cantado. Notas e tempos mudam: pedir [`Self::view`] de novo. Demora na primeira vez: ver
   /// `busy_progress` e `cancel_busy`.

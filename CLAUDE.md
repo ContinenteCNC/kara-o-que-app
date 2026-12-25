@@ -409,3 +409,10 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Em Buscar no USDB a fila começa recolhida a cada visita (`_queueOpen`), com o resumo em uma linha (`queueNow`, o mesmo da
   barra lateral). Fila bloqueada, falha do preparo e "Instalar o UVR" aparecem mesmo recolhida.
 - "Fechar o programa" na barra lateral chama `closeProgram`, o mesmo caminho do X da janela (`onExitRequested`).
+
+## Quem vai cantar por último (0.27.0, pedido do dono 2026-12-25)
+- Ordem: música, "Antes de cantar", "Quem vai cantar?" (`OpenSong.choosing`), canto. A seção Cantar abre a mesma lista da
+  Biblioteca, com os passos. O tom é preparado ANTES da escolha (`_prepareTone`): nada demora entre ela e o canto.
+- `Stage.open` recebe quem cantou por último (só para o tom lembrado) e `Stage.setSinger` troca para o escolhido; o tom é
+  guardado no nome dele em `sing`. `OpenSong.singer` só existe depois da escolha: não usar em "Antes de cantar".
+- "Cantar de novo" não pergunta: é a mesma pessoa.

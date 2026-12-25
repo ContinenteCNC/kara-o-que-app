@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../home.dart';
+import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/recordings.dart' show busyProgress, cancelBusy;
 import '../src/rust/api/settings.dart' show pickAudioFile;
@@ -167,13 +168,13 @@ class _BeforeScreenState extends State<BeforeScreen> {
           ('+ −', tr.keyTone),
           (', .', tr.keySpeed),
           ('G', tr.keyRecord),
-          ('Enter', tr.keySing),
+          ('Enter', tr.keyContinue),
           ('Esc', tr.keyChangeSong),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Steps(3),
+            const Steps(2),
             const SizedBox(height: 22),
             Expanded(
               child: Row(
@@ -200,7 +201,7 @@ class _BeforeScreenState extends State<BeforeScreen> {
   }
 
   Widget _song() {
-    final OpenSong(:card, :view, :singer) = widget.open;
+    final OpenSong(:card, :view) = widget.open;
     final bpm = view == null || view.bpm <= 0
         ? ''
         : ' · ${view.bpm.round()} BPM';
@@ -218,7 +219,6 @@ class _BeforeScreenState extends State<BeforeScreen> {
         ),
       ],
     );
-    final best = view?.best;
     return Panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -256,12 +256,13 @@ class _BeforeScreenState extends State<BeforeScreen> {
             style: inter(14, color: Palco.secondary),
           ),
           const SizedBox(height: 16),
-          fact(tr.singer, singer.name),
-          const SizedBox(height: 8),
+          // O de quem canta só depois de escolher quem é: aqui vai o primeiro lugar da música.
           fact(
-            tr.yourRecord,
-            best == null ? '–' : points(best),
-            best == null ? Palco.text : Palco.amber,
+            tr.songRecord,
+            card.record == null
+                ? '–'
+                : [points(card.record!), ?card.recordBy].join(' · '),
+            card.record == null ? Palco.text : Palco.amber,
           ),
           const SizedBox(height: 8),
           fact(tr.goldenNotes, view == null ? '' : '${view.golden}'),
@@ -312,13 +313,6 @@ class _BeforeScreenState extends State<BeforeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(tr.step3, style: sora(22, FontWeight.w700)),
-                if (view.guest) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    tr.guestOffBoard,
-                    style: inter(13, color: Palco.secondary),
-                  ),
-                ],
                 const SizedBox(height: 24),
                 // Enter canta de qualquer campo; nos botões, aciona o botão.
                 CallbackShortcuts(
@@ -361,7 +355,7 @@ class _BeforeScreenState extends State<BeforeScreen> {
                                             '$delete',
                                           )
                                         : !open.record &&
-                                              open.singer.account != null
+                                              Online.instance.available
                                         ? tr.recordNeeded
                                         : tr.recordHint,
                                     style: inter(
@@ -498,8 +492,8 @@ class _BeforeScreenState extends State<BeforeScreen> {
               onPressed: widget.onBack,
             ),
             StageButton(
-              tr.sectionSing,
-              icon: Icons.play_arrow_rounded,
+              tr.goOn,
+              icon: Icons.chevron_right_rounded,
               primary: true,
               autofocus: true,
               onPressed: widget.onSing,

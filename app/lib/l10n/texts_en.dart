@@ -111,6 +111,9 @@ class TextsEn extends Texts {
   String get keyRecord => 'record';
 
   @override
+  String get keyContinue => 'continue';
+
+  @override
   String get keySing => 'sing';
 
   @override
@@ -154,9 +157,6 @@ class TextsEn extends Texts {
 
   @override
   String get keyChooseSinger => 'choose user';
-
-  @override
-  String get keyContinue => 'continue';
 
   @override
   String get keyNewSinger => 'new user';
@@ -352,10 +352,7 @@ class TextsEn extends Texts {
       'Hold the headphone against the microphone, turn the volume up and try again.';
 
   @override
-  String get singer => 'User';
-
-  @override
-  String get yourRecord => 'Your record';
+  String get songRecord => 'Song record';
 
   @override
   String get goldenNotes => 'Golden notes';
@@ -730,16 +727,9 @@ class TextsEn extends Texts {
   String get whoSings => 'Who is singing?';
 
   @override
-  String get whoSingsHint =>
-      'Choose who will sing. Each person uses their own account, and several accounts can stay signed in at the same time on this computer. To sing without an account, choose Guest.';
-
-  @override
   String toSing(String title, String artist) {
     return 'To sing $title, by $artist.';
   }
-
-  @override
-  String get chooseSong => 'Choose a song';
 
   @override
   String sessions(int n) {

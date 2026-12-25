@@ -40,6 +40,7 @@
   "keyCalibrate": "calibrar",
   "keyNextField": "próximo campo",
   "keyRecord": "gravar",
+  "keyContinue": "continuar",
   "keySing": "cantar",
   "keyTone": "tom",
   "keySpeed": "andamento",
@@ -55,7 +56,6 @@
   "keyLouder": "aumenta o volume",
   "keyStop": "parar",
   "keyChooseSinger": "escolher usuário",
-  "keyContinue": "continuar",
   "keyNewSinger": "novo usuário",
   "keySections": "seções",
   "music": "Música",
@@ -163,8 +163,7 @@
   },
   "errNotHeard": "O microfone não ouviu os sons",
   "errNotHeardDo": "Encoste o fone no microfone, aumente o volume e tente de novo.",
-  "singer": "Usuário",
-  "yourRecord": "Seu recorde",
+  "songRecord": "Recorde da música",
   "goldenNotes": "Notas douradas",
   "openingSong": "Abrindo a música…",
   "recordMyVoice": "Gravar minha voz",
@@ -409,7 +408,6 @@
   "saveAndLeave": "Salvar e sair",
   "restart": "Recomeçar",
   "whoSings": "Quem vai cantar?",
-  "whoSingsHint": "Escolha quem vai cantar. Cada pessoa usa a própria conta, e várias contas podem ficar conectadas ao mesmo tempo neste computador. Para cantar sem conta, escolha o Convidado.",
   "toSing": "Para cantar {title}, de {artist}.",
   "@toSing": {
     "placeholders": {
@@ -421,7 +419,6 @@
       }
     }
   },
-  "chooseSong": "Escolher música",
   "sessions": "{n, plural, =0{Nunca cantou} =1{1 sessão} other{{n} sessões}}",
   "@sessions": {
     "placeholders": {

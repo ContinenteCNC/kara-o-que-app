@@ -274,7 +274,7 @@ class Steps extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     spacing: 12,
     children: [
-      for (final (i, label) in [tr.step1, tr.step2, tr.step3].indexed) ...[
+      for (final (i, label) in [tr.step2, tr.step3, tr.step1].indexed) ...[
         if (i > 0) Container(width: 28, height: 1, color: Palco.veil(.18)),
         CircleAvatar(
           radius: 11,

@@ -56,10 +56,15 @@ enum Section {
 
 /// Uma música aberta para cantar.
 class OpenSong {
-  OpenSong(this.card, this.singer);
+  OpenSong(this.card);
 
   final SongCard card;
-  final Singer singer;
+
+  /// Escolhido por último, logo antes de cantar: só existe depois de "Quem vai cantar?".
+  late Singer singer;
+
+  /// Na tela "Quem vai cantar?", com a música e o tom já prontos.
+  bool choosing = false;
   Stage? stage;
   SongView? view;
   Object? error;
@@ -112,10 +117,9 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   Section _section = Section.sing;
-  Singer? _singer;
 
-  /// Escolhida na biblioteca antes do cantor.
-  SongCard? _waiting;
+  /// Quem cantou por último: já vem escolhido na próxima música.
+  Singer? _singer;
   OpenSong? _open;
 
   /// Gravação aberta: a deste PC (o `.json` dela) ou a sessão de outra pessoa.
@@ -454,7 +458,6 @@ class _HomeState extends State<Home> {
     setState(() {
       _section = section;
       _playing = null;
-      _waiting = null;
     });
   }
 
@@ -615,19 +618,10 @@ class _HomeState extends State<Home> {
   }
 
   Future<void> _pick(SongCard card) async {
-    final singer = _singer;
-    if (singer == null) {
-      setState(() {
-        _waiting = card;
-        _section = Section.sing;
-      });
-      return;
-    }
     _closeSong();
-    final open = OpenSong(card, singer);
+    final open = OpenSong(card);
     setState(() {
       _open = open;
-      _waiting = null;
       _section = Section.sing;
     });
     await _load(open);
@@ -647,10 +641,9 @@ class _HomeState extends State<Home> {
       old.dispose();
     }
     try {
-      final stage = await Stage.open(
-        txt: open.card.txt,
-        singer: open.singer.id,
-      );
+      // O tom lembrado é o de quem cantou por último; quem vai cantar é escolhido depois (`setSinger`).
+      final singer = _singer?.id ?? (await singers()).last;
+      final stage = await Stage.open(txt: open.card.txt, singer: singer);
       final view = await stage.view();
       if (!mounted || _open != open) {
         await stage.close();
@@ -677,9 +670,36 @@ class _HomeState extends State<Home> {
     }
   }
 
-  Future<void> _singNow() async {
+  /// "Continuar" em Antes de cantar: prepara o tom e pergunta quem canta, para nada demorar depois da escolha.
+  Future<void> _choose() async {
     final open = _open!;
-    if (open.preparing || open.view == null) return;
+    if (!await _prepareTone(open) || !mounted || _open != open) return;
+    setState(() => open.choosing = true);
+  }
+
+  /// A última coisa antes do canto.
+  Future<void> _singAs(Singer singer) async {
+    final open = _open!;
+    final stage = open.stage;
+    if (stage == null || !open.choosing) return;
+    try {
+      await stage.setSinger(singer: singer.id);
+    } catch (e) {
+      if (mounted) _tell(problemText(e).$1);
+      return;
+    }
+    // Um aparelho caiu enquanto isso: a música está reabrindo, e a escolha volta a aparecer depois.
+    if (!mounted || _open != open || open.stage != stage || !open.choosing) {
+      return;
+    }
+    _singer = open.singer = singer;
+    open.choosing = false;
+    await _singNow();
+  }
+
+  /// Deixa a música no tom e no andamento escolhidos; falso = não deu, foi cancelado ou ela ainda não abriu.
+  Future<bool> _prepareTone(OpenSong open) async {
+    if (open.preparing || open.view == null) return false;
     bool changed() =>
         open.tone != open.loadedTone || open.speed != open.loadedSpeed;
     if (changed()) {
@@ -695,10 +715,16 @@ class _HomeState extends State<Home> {
         final (title, detail) = problemText(e);
         if (mounted) _tell('$title. $detail');
       }
-      if (!mounted) return;
+      if (!mounted) return false;
       setState(() => open.preparing = false);
-      if (changed()) return;
+      if (changed()) return false;
     }
+    return true;
+  }
+
+  Future<void> _singNow() async {
+    final open = _open!;
+    if (!await _prepareTone(open) || !mounted) return;
     open.stage!.setVolumes(music: open.music, vocal: open.vocal);
     open.stage!.sing(record: open.record);
     setState(() {
@@ -794,9 +820,22 @@ class _HomeState extends State<Home> {
           onLibrary: () => _go(Section.library),
         );
       }
+      // Reabrindo por causa de um aparelho, ou com o tom a refazer: quem mostra isso é a tela de antes.
+      final ready =
+          open.view != null &&
+          open.tone == open.loadedTone &&
+          open.speed == open.loadedSpeed;
+      if (open.choosing && ready) {
+        return SingersScreen(
+          current: _singer,
+          open: open,
+          onPick: _singAs,
+          onBack: () => setState(() => open.choosing = false),
+        );
+      }
       return BeforeScreen(
         open: open,
-        onSing: _singNow,
+        onSing: _choose,
         onRetry: () => _load(open),
         onBack: () => _go(Section.library),
       );
@@ -810,23 +849,17 @@ class _HomeState extends State<Home> {
     }
     void home() => _go(Section.sing);
     return switch (_section) {
-      Section.sing => SingersScreen(
-        current: _singer,
-        song: _waiting,
-        onPick: (singer) {
-          setState(() => _singer = singer);
-          final waiting = _waiting;
-          if (waiting != null) {
-            _pick(waiting);
-          } else {
-            _go(Section.library);
-          }
-        },
+      // Cantar começa pela música: a mesma lista da Biblioteca, com os passos à vista.
+      Section.sing => LibraryScreen(
+        key: const ValueKey(Section.sing),
+        onPick: _pick,
+        steps: true,
+        onBack: () {},
       ),
       Section.library => LibraryScreen(
+        key: const ValueKey(Section.library),
         onPick: _pick,
-        steps: _singer != null,
-        onBack: () => _go(Section.sing),
+        onBack: home,
       ),
       Section.recordings => RecordingsScreen(
         singer: _singer?.name,

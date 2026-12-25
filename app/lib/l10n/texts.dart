@@ -308,6 +308,12 @@ abstract class Texts {
   /// **'gravar'**
   String get keyRecord;
 
+  /// No description provided for @keyContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'continuar'**
+  String get keyContinue;
+
   /// No description provided for @keySing.
   ///
   /// In pt, this message translates to:
@@ -397,12 +403,6 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'escolher usuário'**
   String get keyChooseSinger;
-
-  /// No description provided for @keyContinue.
-  ///
-  /// In pt, this message translates to:
-  /// **'continuar'**
-  String get keyContinue;
 
   /// No description provided for @keyNewSinger.
   ///
@@ -752,17 +752,11 @@ abstract class Texts {
   /// **'Encoste o fone no microfone, aumente o volume e tente de novo.'**
   String get errNotHeardDo;
 
-  /// No description provided for @singer.
+  /// No description provided for @songRecord.
   ///
   /// In pt, this message translates to:
-  /// **'Usuário'**
-  String get singer;
-
-  /// No description provided for @yourRecord.
-  ///
-  /// In pt, this message translates to:
-  /// **'Seu recorde'**
-  String get yourRecord;
+  /// **'Recorde da música'**
+  String get songRecord;
 
   /// No description provided for @goldenNotes.
   ///
@@ -1406,23 +1400,11 @@ abstract class Texts {
   /// **'Quem vai cantar?'**
   String get whoSings;
 
-  /// No description provided for @whoSingsHint.
-  ///
-  /// In pt, this message translates to:
-  /// **'Escolha quem vai cantar. Cada pessoa usa a própria conta, e várias contas podem ficar conectadas ao mesmo tempo neste computador. Para cantar sem conta, escolha o Convidado.'**
-  String get whoSingsHint;
-
   /// No description provided for @toSing.
   ///
   /// In pt, this message translates to:
   /// **'Para cantar {title}, de {artist}.'**
   String toSing(String title, String artist);
-
-  /// No description provided for @chooseSong.
-  ///
-  /// In pt, this message translates to:
-  /// **'Escolher música'**
-  String get chooseSong;
 
   /// No description provided for @sessions.
   ///

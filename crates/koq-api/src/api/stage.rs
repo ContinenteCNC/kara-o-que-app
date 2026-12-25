@@ -290,6 +290,11 @@ impl Stage {
         self.0.set_monitor(on, gain_db)
     }
 
+    /// Quem vai cantar: escolhido por último, com a música aberta e o tom pronto.
+    pub fn set_singer(&self, singer: Option<i64>) -> Result<(), AppError> {
+        self.0.set_singer(singer)
+    }
+
     /// Teste: a voz de um arquivo (que começa junto com a música) no lugar do microfone; `None` volta ao
     /// microfone. Com o arquivo, não grava nem salva a sessão.
     pub fn set_voice_input(&self, path: Option<String>) -> Result<(), AppError> {

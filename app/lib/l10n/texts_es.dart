@@ -111,6 +111,9 @@ class TextsEs extends Texts {
   String get keyRecord => 'grabar';
 
   @override
+  String get keyContinue => 'continuar';
+
+  @override
   String get keySing => 'cantar';
 
   @override
@@ -154,9 +157,6 @@ class TextsEs extends Texts {
 
   @override
   String get keyChooseSinger => 'elegir usuario';
-
-  @override
-  String get keyContinue => 'continuar';
 
   @override
   String get keyNewSinger => 'nuevo usuario';
@@ -353,10 +353,7 @@ class TextsEs extends Texts {
       'Acerca el auricular al micrófono, sube el volumen e inténtalo de nuevo.';
 
   @override
-  String get singer => 'Usuario';
-
-  @override
-  String get yourRecord => 'Tu récord';
+  String get songRecord => 'Recorde da música';
 
   @override
   String get goldenNotes => 'Notas doradas';
@@ -733,16 +730,9 @@ class TextsEs extends Texts {
   String get whoSings => '¿Quién canta?';
 
   @override
-  String get whoSingsHint =>
-      'Elige quién va a cantar. Cada persona usa su propia cuenta, y varias cuentas pueden seguir conectadas a la vez en este ordenador. Para cantar sin cuenta, elige Invitado.';
-
-  @override
   String toSing(String title, String artist) {
     return 'Para cantar $title, de $artist.';
   }
-
-  @override
-  String get chooseSong => 'Elige una canción';
 
   @override
   String sessions(int n) {

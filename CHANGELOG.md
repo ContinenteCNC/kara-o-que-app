@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.27.0 (2026-12-25)
+
+- "Quem vai cantar?" passou a ser a última tela antes do canto (pedido do dono): primeiro a música, depois "Antes de cantar",
+  e só então o usuário. Aparece em toda música, com quem cantou por último já escolhido (Enter canta); "Cantar de novo" no
+  resultado segue com a mesma pessoa. O tom é preparado antes dela, para o canto abrir logo depois da escolha.
+- "Antes de cantar" mostra o recorde da música, porque ainda não se sabe quem canta; o tom lembrado é o de quem cantou por último,
+  e "Quem vai cantar?" avisa quando ele não é o original.
+- "Novo usuário" também em Configurações > Usuários: dá para entrar numa conta sem escolher uma música antes.
+
 ## 0.26.1 (2026-12-24)
 
 - Fila do USDB recolhida e "Fechar o programa" nos 10 idiomas; READMEs atualizados.

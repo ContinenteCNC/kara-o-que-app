@@ -53,7 +53,7 @@ class LibraryScreen extends StatefulWidget {
 
   final void Function(SongCard) onPick;
 
-  /// Cantor já escolhido: a lista é o passo 2 de Cantar.
+  /// Aberta por Cantar: a lista é o passo 1.
   final bool steps;
   final VoidCallback onBack;
 
@@ -251,12 +251,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ('Ctrl+F', tr.keySearch),
           ('Ctrl+N', tr.keyAddSongs),
           ('Ctrl+E', tr.keyCreateScale),
-          ('Esc', tr.keyBack),
+          if (!widget.steps) ('Esc', tr.keyBack),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (widget.steps) ...[const Steps(2), const SizedBox(height: 22)],
+            if (widget.steps) ...[const Steps(1), const SizedBox(height: 22)],
             Row(
               children: [
                 Expanded(

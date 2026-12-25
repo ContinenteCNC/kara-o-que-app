@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../home.dart';
 import '../online.dart';
 import '../src/rust/api/library.dart';
 import 'online.dart';
@@ -8,19 +9,38 @@ import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
+/// Novo usuário = entrar numa conta ou criar uma. Só sem o placar online configurado (compilação de
+/// teste) o usuário pode ser só um nome neste PC. Devolve o usuário; `null` = desistiu.
+Future<int?> newUser(BuildContext context, List<Singer> users) async {
+  if (!Online.instance.available) {
+    return showDialog<int>(
+      context: context,
+      builder: (_) => const _NewSinger(),
+    );
+  }
+  final create = await showDialog<bool>(
+    context: context,
+    builder: (_) => const _NewUser(),
+  );
+  if (create == null || !context.mounted) return null;
+  return signInAndLink(context, users: users, create: create);
+}
+
 class SingersScreen extends StatefulWidget {
   const SingersScreen({
     super.key,
     required this.current,
-    required this.song,
+    required this.open,
     required this.onPick,
+    required this.onBack,
   });
 
   final Singer? current;
 
-  /// Música já escolhida, esperando o cantor.
-  final SongCard? song;
+  /// A música que espera quem vai cantar: escolher um usuário já começa o canto.
+  final OpenSong open;
   final void Function(Singer) onPick;
+  final VoidCallback onBack;
 
   @override
   State<SingersScreen> createState() => _SingersScreenState();
@@ -70,22 +90,9 @@ class _SingersScreenState extends State<SingersScreen> {
     if (singer != null) widget.onPick(singer);
   }
 
-  /// Novo usuário = entrar numa conta ou criar uma. Só sem o placar online configurado (compilação de
-  /// teste) o usuário pode ser só um nome neste PC.
   Future<void> _add() async {
-    if (!Online.instance.available) {
-      final id = await showDialog<int>(
-        context: context,
-        builder: (_) => const _NewSinger(),
-      );
-      if (id != null) await _load(select: id);
-      return;
-    }
-    final create = await showDialog<bool>(
-      context: context,
-      builder: (_) => const _NewUser(),
-    );
-    if (create != null && mounted) await _account(create: create);
+    final id = await newUser(context, _data?.all ?? const []);
+    if (id != null) await _load(select: id);
   }
 
   /// Entrar com uma conta (ou criar uma): o usuário dela aparece já escolhido.
@@ -148,9 +155,11 @@ class _SingersScreenState extends State<SingersScreen> {
     }
     final data = _data;
     if (data == null) return const SizedBox.expand();
-    final song = widget.song;
+    final OpenSong(:card, :tone, :speed) = widget.open;
     return CallbackShortcuts(
       bindings: {
+        const SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false):
+            widget.onBack,
         const SingleActivator(LogicalKeyboardKey.keyN, includeRepeats: false):
             _add,
         if (Online.instance.available) ...{
@@ -172,26 +181,30 @@ class _SingersScreenState extends State<SingersScreen> {
       child: StagePage(
         keys: [
           ('← → ↑ ↓', tr.keyChooseSinger),
-          ('Enter', tr.keyContinue),
+          ('Enter', tr.keySing),
           ('N', tr.keyNewSinger),
           if (Online.instance.available) ...[
             ('E', tr.keySignIn),
             ('C', tr.keySignUp),
           ],
           ('Menu', tr.keyUserMenu),
-          ('Ctrl+1–5', tr.keySections),
+          ('Esc', tr.keyBack),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Steps(1),
+            const Steps(3),
             const SizedBox(height: 22),
             Text(tr.whoSings, style: sora(40, FontWeight.w800)),
             const SizedBox(height: 10),
             Text(
-              song == null
-                  ? tr.whoSingsHint
-                  : tr.toSing(song.title, song.artist),
+              [
+                tr.toSing(card.title, card.artist),
+                // O tom veio de quem cantou por último: quem canta agora precisa ver.
+                if (tone != 0)
+                  '${tr.tone}: ${tone.abs() == 1 ? tr.toneValueOne(signed(tone)) : tr.toneValue(signed(tone))}.',
+                if (speed != 100) '${tr.speed}: ${tr.speedValue('$speed')}.',
+              ].join(' '),
               style: inter(15, color: Palco.secondary),
             ),
             const SizedBox(height: 22),
@@ -220,7 +233,13 @@ class _SingersScreenState extends State<SingersScreen> {
               children: [
                 const Spacer(),
                 StageButton(
-                  song == null ? tr.chooseSong : tr.goOn,
+                  tr.back,
+                  icon: Icons.chevron_left_rounded,
+                  onPressed: widget.onBack,
+                ),
+                StageButton(
+                  tr.sectionSing,
+                  icon: Icons.play_arrow_rounded,
                   primary: true,
                   onPressed: _selected == null ? null : _continue,
                 ),

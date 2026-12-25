@@ -156,9 +156,8 @@ struct Opened {
     /// [`koq_core::summary::song_hash`] de `song`: a música no placar.
     hash: String,
     files: Files,
-    singer: Option<i64>,
-    /// O cantor é o convidado: só no histórico, nunca em placar.
-    guest: bool,
+    /// Quem canta e se é o convidado (só no histórico, nunca em placar). Escolhido por último, logo antes de cantar.
+    singer: Mutex<(Option<i64>, bool)>,
     /// Troca com o andamento.
     timed: Mutex<Arc<Timed>>,
     original: Original,
@@ -191,6 +190,14 @@ struct Opened {
 }
 
 impl Opened {
+    fn singer(&self) -> Option<i64> {
+        lock(&self.singer).0
+    }
+
+    fn guest(&self) -> bool {
+        lock(&self.singer).1
+    }
+
     /// A música no placar: por hash das notas, valendo de qualquer pasta.
     fn board(&self) -> SongRef<'_> {
         SongRef {
@@ -219,6 +226,12 @@ pub struct Running {
     stalls: Mutex<Vec<(f64, f64)>>,
     orders: Mutex<Option<Sender<Order>>>,
     thread: Mutex<Option<JoinHandle<()>>>,
+}
+
+/// O cantor e se ele é o convidado.
+fn with_guest(singer: Option<i64>) -> Result<(Option<i64>, bool), AppError> {
+    let guest = singer.is_some() && data()?.db.guest_id()? == singer;
+    Ok((singer, guest))
 }
 
 impl Running {
@@ -382,6 +395,13 @@ impl Running {
         Ok(())
     }
 
+    /// Quem vai cantar, escolhido com a música já aberta. Só entre uma tentativa e outra.
+    pub fn set_singer(&self, singer: Option<i64>) -> Result<(), AppError> {
+        let singer = with_guest(singer)?;
+        *lock(&self.opened.singer) = singer;
+        Ok(())
+    }
+
     pub fn save(&self, ranked: bool) -> Result<Saved, AppError> {
         if lock(&self.opened.voice_in).is_some() {
             // Teste com a voz de um arquivo: nada vai para o histórico nem para o placar.
@@ -457,14 +477,14 @@ impl Running {
         let can_change_tone = tracks::can_change_tone();
         let (monitor, monitor_db) = (monitor_on(), monitor_db());
         let d = data()?;
-        let best = o.singer.map(|u| d.db.best(u, o.board())).transpose()?;
+        let best = o.singer().map(|u| d.db.best(u, o.board())).transpose()?;
         let timed = o.timed();
         let incoming = timed.seconds * f64::from(MAX_RATE) * FLAC_BYTES;
         let (max_mb, victims) = d.cleanup(incoming as u64);
         let loaded_tone = o.tone.load(Relaxed);
         let (low, high) = o.song.range().unwrap_or((0, 12));
         let (notes, lines) = sheet(&timed.song, loaded_tone);
-        let tone = d.db.song_tone(o.singer, &o.txt)? as i32;
+        let tone = d.db.song_tone(o.singer(), &o.txt)? as i32;
         Ok(SongView {
             artist: o.tag("ARTIST"),
             title: o.tag("TITLE"),
@@ -488,7 +508,7 @@ impl Running {
             momentum_steps: o.mode.rules().steps.to_vec(),
             cover_steps: o.mode.rules().cover.to_vec(),
             exercise: koq_core::scale::is_exercise(&o.song),
-            guest: o.guest,
+            guest: o.guest(),
             green_hits: Toggle::GreenHits.read(&d.config),
             curve_gap: curve_gap(&d.config),
             monitor,
@@ -584,15 +604,15 @@ impl Running {
         let o = &self.opened;
         let (mut places, previous_best, best_momentum, name) = {
             let d = data()?;
-            let best = o.singer.map(|u| d.db.best(u, o.board())).transpose()?;
+            let best = o.singer().map(|u| d.db.best(u, o.board())).transpose()?;
             (
                 d.db.top(o.board(), 6)?,
                 best.flatten(),
-                o.singer
+                o.singer()
                     .map(|u| d.db.best_momentum(u, o.board(), o.mode.rules()))
                     .transpose()?
                     .flatten(),
-                d.singer_name(o.singer)?,
+                d.singer_name(o.singer())?,
             )
         };
         let original = o.tone.load(Relaxed) == 0 && o.speed.load(Relaxed) == tone::NORMAL;
@@ -603,7 +623,7 @@ impl Running {
         let completed = o.completed(&v);
         let points = i64::from(score.points);
         // Em outro tom ou andamento a nota fica só no histórico (decisão do dono, 0.12.1).
-        let eligible = completed && v.seeks == 0 && original && !o.guest;
+        let eligible = completed && v.seeks == 0 && original && !o.guest();
         let momentum = v.live.scorer.momentum(f64::INFINITY, o.mode.rules());
         let counts = eligible && previous_best.is_none_or(|b| points > b);
         let mut now = None;
@@ -661,7 +681,7 @@ impl Running {
             speed,
             changed: !original,
             exercise,
-            guest: o.guest,
+            guest: o.guest(),
             recorded: v.recording,
             previous_best,
             places: places.collect(),
@@ -777,7 +797,7 @@ fn start(
             Mode::now(level(c)),
         )
     };
-    let guest = singer.is_some() && data()?.db.guest_id()? == singer;
+    let singer = with_guest(singer)?;
     let (mut engine, worker, fallback) = open_audio(chosen)?;
     let rate = engine.out_rate;
     let (music, vocal) = files.playable().ok_or(Problem::MusicMissing)?;
@@ -855,8 +875,7 @@ fn start(
         hash: koq_core::summary::song_hash(&song),
         song,
         files,
-        singer,
-        guest,
+        singer: Mutex::new(singer),
     });
     let playing = Playing {
         instrumental,
@@ -1068,7 +1087,7 @@ impl Thread {
         if let Ok(d) = data() {
             // Se não der para lembrar, canta assim mesmo.
             let tone = i64::from(o.tone.load(Relaxed));
-            let _ = d.db.set_song_tone(o.singer, &o.txt, tone);
+            let _ = d.db.set_song_tone(o.singer(), &o.txt, tone);
         }
         // O Windows informa a sua parte do atraso; o resto é dos conversores, do ar e do rádio.
         let (out_ms, in_ms) = self.engine.timing.reported_ms();
@@ -1252,7 +1271,7 @@ impl Thread {
         }
         let round = |v: f64| (v * 10_000.0).round() / 10_000.0;
         let mut session = Session {
-            user_id: o.singer,
+            user_id: o.singer(),
             song_txt: o.txt.to_string_lossy().into_owned(),
             artist: o.tag("ARTIST"),
             title: o.tag("TITLE"),
@@ -1263,7 +1282,7 @@ impl Thread {
             calc: CALC,
             completed,
             // Convidado: só no histórico, nunca no placar (pedido do dono, 0.16).
-            ranked: ranked && !o.guest,
+            ranked: ranked && !o.guest(),
             // Escala de treino: vale nos placares como qualquer música (pedido do dono, 0.19.1).
             exercise: koq_core::scale::is_exercise(&o.song),
             seeks: i64::from(jumps),
@@ -1287,7 +1306,7 @@ impl Thread {
         // Vale para o placar mundial e o resumo confere: vai sozinha, com a voz, só se a conta autorizou o envio
         // automático; senão espera a pessoa escolher ("Enviar ao placar mundial").
         let ready = online::status_of(&session, &linked) == UploadStatus::Ready;
-        let account = d.db.account(o.singer)?;
+        let account = d.db.account(o.singer())?;
         let auto = match &account {
             Some(a) => d.db.auto_voice(&a.id)? == Some(true),
             None => false,
@@ -1296,7 +1315,7 @@ impl Thread {
             (session.upload, session.shared) = (Some(Upload::Pending), true);
         }
         let id = d.db.add_session(&session)?;
-        d.db.set_last_user(o.singer)?;
+        d.db.set_last_user(o.singer())?;
         session.id = id;
         let upload = online::status_of(&session, &linked);
         result.map(|removed| Saved {
@@ -1356,7 +1375,7 @@ impl Thread {
         }
         let folder = {
             let d = data()?;
-            meta.user = d.singer_name(o.singer)?;
+            meta.user = d.singer_name(o.singer())?;
             recordings::folder(&d.config, &d.dir)
         };
         let saved = recordings::save(&folder, meta, |p| {
