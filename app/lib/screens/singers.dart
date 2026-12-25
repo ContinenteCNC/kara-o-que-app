@@ -238,7 +238,7 @@ class _SingersScreenState extends State<SingersScreen> {
                   onPressed: widget.onBack,
                 ),
                 StageButton(
-                  tr.sectionSing,
+                  tr.sing,
                   icon: Icons.play_arrow_rounded,
                   primary: true,
                   onPressed: _selected == null ? null : _continue,

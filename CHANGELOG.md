@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.27.1 (2026-12-25)
+
+- "Cantar" e "Biblioteca" viraram uma seção só, "Músicas", a primeira da barra lateral e a que abre com o programa (pedido do
+  dono): as duas abriam a mesma lista. Os atalhos das outras descem um número: Gravações Ctrl+2, Placar Ctrl+3,
+  Configurações Ctrl+4.
+
 ## 0.27.0 (2026-12-25)
 
 - "Quem vai cantar?" passou a ser a última tela antes do canto (pedido do dono): primeiro a música, depois "Antes de cantar",

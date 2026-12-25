@@ -44,18 +44,9 @@ extension on SongCard {
 }
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({
-    super.key,
-    required this.onPick,
-    required this.onBack,
-    this.steps = false,
-  });
+  const LibraryScreen({super.key, required this.onPick});
 
   final void Function(SongCard) onPick;
-
-  /// Aberta por Cantar: a lista é o passo 1.
-  final bool steps;
-  final VoidCallback onBack;
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
@@ -176,12 +167,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   void _escape() {
-    if (_search.text.isEmpty) {
-      widget.onBack();
-    } else {
-      _search.clear();
-      setState(_refresh);
-    }
+    if (_search.text.isEmpty) return;
+    _search.clear();
+    setState(_refresh);
   }
 
   void _add() => setState(() => _adding = true);
@@ -251,12 +239,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ('Ctrl+F', tr.keySearch),
           ('Ctrl+N', tr.keyAddSongs),
           ('Ctrl+E', tr.keyCreateScale),
-          if (!widget.steps) ('Esc', tr.keyBack),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (widget.steps) ...[const Steps(1), const SizedBox(height: 22)],
+            const Steps(1),
+            const SizedBox(height: 22),
             Row(
               children: [
                 Expanded(

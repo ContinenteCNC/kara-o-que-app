@@ -1,6 +1,5 @@
 {
   "@@locale": "ru",
-  "sectionSing": "Петь",
   "sectionLibrary": "Библиотека",
   "sectionRecordings": "Записи",
   "sectionScores": "Очки",
@@ -50,7 +49,6 @@
   "keyStop": "остановить",
   "keyChooseSinger": "выбрать пользователя",
   "keyNewSinger": "новый пользователь",
-  "keySections": "разделы",
   "music": "Музыка",
   "originalVoice": "Оригинальный голос",
   "yourVoice": "Твой голос",

@@ -1,6 +1,5 @@
 {
   "@@locale": "uk",
-  "sectionSing": "Співати",
   "sectionLibrary": "Бібліотека",
   "sectionRecordings": "Записи",
   "sectionScores": "Бали",
@@ -50,7 +49,6 @@
   "keyStop": "зупинити",
   "keyChooseSinger": "вибрати користувача",
   "keyNewSinger": "новий користувач",
-  "keySections": "розділи",
   "music": "Музика",
   "originalVoice": "Оригінальний голос",
   "yourVoice": "Твій голос",

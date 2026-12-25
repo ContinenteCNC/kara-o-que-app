@@ -110,16 +110,10 @@ abstract class Texts {
     Locale('uk'),
   ];
 
-  /// No description provided for @sectionSing.
-  ///
-  /// In pt, this message translates to:
-  /// **'Cantar'**
-  String get sectionSing;
-
   /// No description provided for @sectionLibrary.
   ///
   /// In pt, this message translates to:
-  /// **'Biblioteca'**
+  /// **'Músicas'**
   String get sectionLibrary;
 
   /// No description provided for @sectionRecordings.
@@ -377,7 +371,7 @@ abstract class Texts {
   /// No description provided for @keyToLibrary.
   ///
   /// In pt, this message translates to:
-  /// **'voltar à Biblioteca'**
+  /// **'voltar às músicas'**
   String get keyToLibrary;
 
   /// No description provided for @keySaveAndBack.
@@ -409,12 +403,6 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'novo usuário'**
   String get keyNewSinger;
-
-  /// No description provided for @keySections.
-  ///
-  /// In pt, this message translates to:
-  /// **'seções'**
-  String get keySections;
 
   /// No description provided for @music.
   ///
@@ -1121,7 +1109,7 @@ abstract class Texts {
   /// No description provided for @toLibrary.
   ///
   /// In pt, this message translates to:
-  /// **'Voltar à Biblioteca'**
+  /// **'Voltar às músicas'**
   String get toLibrary;
 
   /// No description provided for @saveOn.
@@ -3873,7 +3861,7 @@ abstract class Texts {
   /// No description provided for @scaleIntro.
   ///
   /// In pt, this message translates to:
-  /// **'O programa toca a escala com um piano e ela entra na Biblioteca como uma música. As notas valem nos placares, como as de qualquer música.'**
+  /// **'O programa toca a escala com um piano e ela entra na lista de músicas. As notas valem nos placares, como as de qualquer música.'**
   String get scaleIntro;
 
   /// No description provided for @scaleKind.
@@ -4089,7 +4077,7 @@ abstract class Texts {
   /// No description provided for @scaleCreated.
   ///
   /// In pt, this message translates to:
-  /// **'Escala criada na Biblioteca'**
+  /// **'Escala criada, já está em Músicas'**
   String get scaleCreated;
 
   /// No description provided for @scaleExisted.
@@ -4287,7 +4275,7 @@ abstract class Texts {
   /// No description provided for @usdbSameName.
   ///
   /// In pt, this message translates to:
-  /// **'Mesmo nome na biblioteca'**
+  /// **'Mesmo nome nas suas músicas'**
   String get usdbSameName;
 
   /// No description provided for @usdbSameNameTip.
@@ -4473,7 +4461,7 @@ abstract class Texts {
   /// No description provided for @usdbAutoPrepareHint.
   ///
   /// In pt, this message translates to:
-  /// **'Vale para as baixadas do USDB e para os .txt postos na pasta \"Para baixar\": o programa baixa o áudio do YouTube, separa a voz e põe a música na biblioteca, uma de cada vez. Música que falhou não é tentada de novo sozinha.'**
+  /// **'Vale para as baixadas do USDB e para os .txt postos na pasta \"Para baixar\": o programa baixa o áudio do YouTube, separa a voz e põe a música na lista, uma de cada vez. Música que falhou não é tentada de novo sozinha.'**
   String get usdbAutoPrepareHint;
 
   /// No description provided for @usdbSingReady.
@@ -4485,7 +4473,7 @@ abstract class Texts {
   /// No description provided for @usdbSingReadyTell.
   ///
   /// In pt, this message translates to:
-  /// **'{title} está pronta para cantar, na biblioteca.'**
+  /// **'{title} está pronta para cantar, em Músicas.'**
   String usdbSingReadyTell(String title);
 
   /// No description provided for @usdbQueueTitle.
@@ -4863,7 +4851,7 @@ abstract class Texts {
   /// No description provided for @hearScale.
   ///
   /// In pt, this message translates to:
-  /// **'Criando esta escala na sua biblioteca…'**
+  /// **'Criando esta escala nas suas músicas…'**
   String get hearScale;
 
   /// No description provided for @hearMissing.
@@ -4905,7 +4893,7 @@ abstract class Texts {
   /// No description provided for @fetchHint.
   ///
   /// In pt, this message translates to:
-  /// **'A sessão abre sozinha quando a música ficar pronta. Se você fechar, ela continua sendo preparada e vai para a Biblioteca.'**
+  /// **'A sessão abre sozinha quando a música ficar pronta. Se você fechar, ela continua sendo preparada e vai para Músicas.'**
   String get fetchHint;
 
   /// No description provided for @fetchOther.

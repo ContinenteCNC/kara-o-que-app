@@ -35,7 +35,6 @@ import 'theme.dart';
 import 'widgets.dart';
 
 enum Section {
-  sing(Icons.mic_none_rounded),
   library(Icons.library_music_outlined),
   recordings(Icons.album_outlined),
   scores(Icons.emoji_events_outlined),
@@ -46,7 +45,6 @@ enum Section {
   final IconData icon;
 
   String get label => switch (this) {
-    sing => tr.sectionSing,
     library => tr.sectionLibrary,
     recordings => tr.sectionRecordings,
     scores => tr.sectionScores,
@@ -116,7 +114,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  Section _section = Section.sing;
+  Section _section = Section.library;
 
   /// Quem cantou por último: já vem escolhido na próxima música.
   Singer? _singer;
@@ -622,7 +620,7 @@ class _HomeState extends State<Home> {
     final open = OpenSong(card);
     setState(() {
       _open = open;
-      _section = Section.sing;
+      _section = Section.library;
     });
     await _load(open);
   }
@@ -847,20 +845,10 @@ class _HomeState extends State<Home> {
         onBack: () => setState(() => _playing = null),
       );
     }
-    void home() => _go(Section.sing);
+    void home() => _go(Section.library);
     return switch (_section) {
-      // Cantar começa pela música: a mesma lista da Biblioteca, com os passos à vista.
-      Section.sing => LibraryScreen(
-        key: const ValueKey(Section.sing),
-        onPick: _pick,
-        steps: true,
-        onBack: () {},
-      ),
-      Section.library => LibraryScreen(
-        key: const ValueKey(Section.library),
-        onPick: _pick,
-        onBack: home,
-      ),
+      // Cantar começa pela música: não há uma seção à parte para isso (pedido do dono, 0.27.1).
+      Section.library => LibraryScreen(onPick: _pick),
       Section.recordings => RecordingsScreen(
         singer: _singer?.name,
         onOpen: _play,
@@ -904,7 +892,7 @@ class _HomeState extends State<Home> {
           body: Row(
             children: [
               _Sidebar(
-                current: open != null ? Section.sing : _section,
+                current: open != null ? Section.library : _section,
                 singer: _singer,
                 onGo: _go,
                 usdb: _usdb,

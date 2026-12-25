@@ -1,6 +1,5 @@
 {
   "@@locale": "nl",
-  "sectionSing": "Zingen",
   "sectionLibrary": "Bibliotheek",
   "sectionRecordings": "Opnames",
   "sectionScores": "Scores",
@@ -50,7 +49,6 @@
   "keyStop": "stoppen",
   "keyChooseSinger": "gebruiker kiezen",
   "keyNewSinger": "nieuwe gebruiker",
-  "keySections": "onderdelen",
   "music": "Muziek",
   "originalVoice": "Originele stem",
   "yourVoice": "Jouw stem",

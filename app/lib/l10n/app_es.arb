@@ -1,6 +1,5 @@
 {
   "@@locale": "es",
-  "sectionSing": "Cantar",
   "sectionLibrary": "Biblioteca",
   "sectionRecordings": "Grabaciones",
   "sectionScores": "Puntuaciones",
@@ -50,7 +49,6 @@
   "keyStop": "parar",
   "keyChooseSinger": "elegir usuario",
   "keyNewSinger": "nuevo usuario",
-  "keySections": "secciones",
   "music": "Música",
   "originalVoice": "Voz original",
   "yourVoice": "Tu voz",

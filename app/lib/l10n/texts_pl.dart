@@ -10,9 +10,6 @@ class TextsPl extends Texts {
   TextsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get sectionSing => 'Śpiewaj';
-
-  @override
   String get sectionLibrary => 'Biblioteka';
 
   @override
@@ -160,9 +157,6 @@ class TextsPl extends Texts {
 
   @override
   String get keyNewSinger => 'nowy użytkownik';
-
-  @override
-  String get keySections => 'sekcje';
 
   @override
   String get music => 'Muzyka';

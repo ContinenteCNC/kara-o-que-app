@@ -10,9 +10,6 @@ class TextsEs extends Texts {
   TextsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get sectionSing => 'Cantar';
-
-  @override
   String get sectionLibrary => 'Biblioteca';
 
   @override
@@ -160,9 +157,6 @@ class TextsEs extends Texts {
 
   @override
   String get keyNewSinger => 'nuevo usuario';
-
-  @override
-  String get keySections => 'secciones';
 
   @override
   String get music => 'Música';

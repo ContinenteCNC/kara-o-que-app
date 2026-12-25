@@ -10,10 +10,7 @@ class TextsEn extends Texts {
   TextsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get sectionSing => 'Sing';
-
-  @override
-  String get sectionLibrary => 'Library';
+  String get sectionLibrary => 'Songs';
 
   @override
   String get sectionRecordings => 'Recordings';
@@ -144,7 +141,7 @@ class TextsEn extends Texts {
   String get keySingAgain => 'sing again';
 
   @override
-  String get keyToLibrary => 'back to the Library';
+  String get keyToLibrary => 'back to the songs';
 
   @override
   String get keySaveAndBack => 'save and go back';
@@ -160,9 +157,6 @@ class TextsEn extends Texts {
 
   @override
   String get keyNewSinger => 'new user';
-
-  @override
-  String get keySections => 'sections';
 
   @override
   String get music => 'Music';
@@ -576,7 +570,7 @@ class TextsEn extends Texts {
   String get partSung => 'Part sung';
 
   @override
-  String get toLibrary => 'Back to the Library';
+  String get toLibrary => 'Back to the songs';
 
   @override
   String get saveOn => 'Save on the scoreboard';
@@ -2165,7 +2159,7 @@ class TextsEn extends Texts {
 
   @override
   String get scaleIntro =>
-      'The program plays the scale on a piano and adds it to the Library as a song. Scores count on the rankings, like any song.';
+      'The program plays the scale on a piano and adds it to your songs. Scores count on the rankings, like any song.';
 
   @override
   String get scaleKind => 'Scale';
@@ -2280,7 +2274,7 @@ class TextsEn extends Texts {
   String get scaleCreating => 'Creating the scale...';
 
   @override
-  String get scaleCreated => 'Scale added to the Library';
+  String get scaleCreated => 'Scale added to Songs';
 
   @override
   String get scaleExisted => 'This scale already existed: opening it';
@@ -2390,7 +2384,7 @@ class TextsEn extends Texts {
   String get usdbHave => 'already downloaded';
 
   @override
-  String get usdbSameName => 'Same name in library';
+  String get usdbSameName => 'Same name in your songs';
 
   @override
   String get usdbSameNameTip =>
@@ -2496,14 +2490,14 @@ class TextsEn extends Texts {
 
   @override
   String get usdbAutoPrepareHint =>
-      'Covers songs downloaded from USDB and .txt files put in the \"To download\" folder: the program downloads the YouTube audio, separates the voice and puts the song in the library, one at a time. A song that failed is not retried on its own.';
+      'Covers songs downloaded from USDB and .txt files put in the \"To download\" folder: the program downloads the YouTube audio, separates the voice and adds it to your songs, one at a time. A song that failed is not retried on its own.';
 
   @override
   String get usdbSingReady => 'Ready to sing';
 
   @override
   String usdbSingReadyTell(String title) {
-    return '$title is ready to sing, in the library.';
+    return '$title is ready to sing, in Songs.';
   }
 
   @override
@@ -2720,7 +2714,7 @@ class TextsEn extends Texts {
   String get hearLoading => 'Downloading the session…';
 
   @override
-  String get hearScale => 'Creating this scale in your library…';
+  String get hearScale => 'Creating this scale in your songs…';
 
   @override
   String get hearMissing => 'You don\'t have this song';
@@ -2744,7 +2738,7 @@ class TextsEn extends Texts {
 
   @override
   String get fetchHint =>
-      'The session opens by itself when the song is ready. If you close this, the song keeps being prepared and goes to your Library.';
+      'The session opens by itself when the song is ready. If you close this, the song keeps being prepared and goes to Songs.';
 
   @override
   String get fetchOther =>

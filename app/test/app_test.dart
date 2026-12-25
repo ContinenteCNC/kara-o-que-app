@@ -1442,7 +1442,7 @@ void main() {
     expect(rust.stage.done.last, 'save true');
     expect(find.text('Nota salva.'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.escape);
-    expect(find.text('Biblioteca'), findsWidgets);
+    expect(find.text('Músicas'), findsWidgets);
     expect(rust.stage.done.where((d) => d.startsWith('save')).length, 1);
     expect(rust.stage.done.last, 'close');
   });
@@ -1535,7 +1535,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.escape);
     await key(tester, LogicalKeyboardKey.keyD);
     expect(rust.stage.done, contains('discard'));
-    expect(find.text('Biblioteca'), findsWidgets);
+    expect(find.text('Músicas'), findsWidgets);
   });
 
   testWidgets('a busca filtra, e uma música sem áudio não abre', (
@@ -1599,7 +1599,7 @@ void main() {
     expect(rust.asked.last, 'parar');
     rust.prep = null;
     await key(tester, LogicalKeyboardKey.escape);
-    expect(find.text('Biblioteca'), findsWidgets);
+    expect(find.text('Músicas'), findsWidgets);
   });
 
   testWidgets('USDB: entrar, buscar, baixar e sair', (tester) async {
@@ -1630,7 +1630,7 @@ void main() {
     expect(find.text('3 músicas encontradas'), findsOneWidget);
     // Já baixada (mesmo número): marcada e sem download. Mesmo nome: só o aviso.
     expect(find.text('já baixada'), findsOneWidget);
-    expect(find.text('Mesmo nome na biblioteca'), findsOneWidget);
+    expect(find.text('Mesmo nome nas suas músicas'), findsOneWidget);
     await tester.tap(find.text('Canção Três'));
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'usdb buscar banda||p0');
@@ -1880,7 +1880,7 @@ void main() {
     expect(rust.asked.last, 'escala Escalas de treino | $title | 12');
     // A escala nova abre sozinha, como uma música.
     expect(rust.opened, 1);
-    expect(find.text('Escala criada na Biblioteca'), findsOneWidget);
+    expect(find.text('Escala criada, já está em Músicas'), findsOneWidget);
   });
 
   testWidgets('a tela de escala cabe em todos os idiomas', (tester) async {
@@ -1960,7 +1960,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.shiftLeft);
     expect(rust.asked.last, 'mostrar UVR');
     expect(find.text('Instalar o Ultimate Vocal Remover 6'), findsNothing);
-    await tester.tap(find.text('Biblioteca'));
+    await tester.tap(find.text('Músicas'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     await tester.tap(find.text('Adicionar músicas'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
@@ -2213,26 +2213,26 @@ void main() {
     await shot('03-antes-de-cantar');
     await key(tester, LogicalKeyboardKey.enter);
     await shot('01-usuarios');
-    await go(tester, LogicalKeyboardKey.digit2);
+    await go(tester, LogicalKeyboardKey.digit1);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
     await shot('05-adicionar-musicas');
     await key(tester, LogicalKeyboardKey.escape);
-    await go(tester, LogicalKeyboardKey.digit3);
+    await go(tester, LogicalKeyboardKey.digit2);
     await shot('06-gravacoes');
     rust.playback._stage.showOff();
     await key(tester, LogicalKeyboardKey.enter);
     await shot('07-ouvir-gravacao');
     await key(tester, LogicalKeyboardKey.escape);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await shot('08-placar-recordes');
     await key(tester, LogicalKeyboardKey.tab);
     await shot('10-placar-online');
     await key(tester, LogicalKeyboardKey.tab);
     await shot('09-placar-historico');
     await key(tester, LogicalKeyboardKey.tab);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await shot('11-configuracoes-audio');
     for (var i = 0; i < 5; i++) {
       await key(tester, LogicalKeyboardKey.arrowDown);
@@ -2324,7 +2324,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit3);
+    await go(tester, LogicalKeyboardKey.digit2);
     expect(find.text('Mar de Setembro'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.arrowRight);
     expect(find.text('Mar de Setembro'), findsNothing);
@@ -2365,7 +2365,7 @@ void main() {
   testWidgets('exportar vídeo sem o UVR: a mensagem instala', (tester) async {
     rust.playback.noVideoTool = true;
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit3);
+    await go(tester, LogicalKeyboardKey.digit2);
     await key(tester, LogicalKeyboardKey.enter);
     await key(tester, LogicalKeyboardKey.keyE);
     await tester.tap(find.byIcon(Icons.chevron_left_rounded).first);
@@ -2397,7 +2397,7 @@ void main() {
       rust.playback.noVideoTool = true;
       rust.uvrSetup = null;
       await start(tester);
-      await go(tester, LogicalKeyboardKey.digit3);
+      await go(tester, LogicalKeyboardKey.digit2);
       await key(tester, LogicalKeyboardKey.enter);
       await key(tester, LogicalKeyboardKey.keyE);
       await tester.tap(find.byIcon(Icons.chevron_left_rounded).first);
@@ -2427,7 +2427,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit3);
+    await go(tester, LogicalKeyboardKey.digit2);
     await key(tester, LogicalKeyboardKey.enter);
     await key(tester, LogicalKeyboardKey.keyE);
     await tester.tap(find.byIcon(Icons.chevron_left_rounded).first);
@@ -2493,7 +2493,7 @@ void main() {
     }
 
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit3);
+    await go(tester, LogicalKeyboardKey.digit2);
     expect(find.text('Não abre'), findsNothing);
     // Noutro lugar da biblioteca: abre direto.
     rust.lost['3.json'] = song(txt: 'b.txt');
@@ -2559,7 +2559,7 @@ void main() {
 
   testWidgets('placar e histórico', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     expect(find.textContaining('tom +2'), findsOneWidget);
     // Abas na ordem Histórico, Local, Mundial; o Tab anda para a direita e volta ao começo.
     expect(
@@ -2592,7 +2592,7 @@ void main() {
 
   testWidgets('aba Mundial do placar: geral, filtro e top', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     // Recordes: O abre o placar mundial da música escolhida (Luz de Neon).
     await key(tester, LogicalKeyboardKey.keyO);
     expect(find.text('2 pessoas'), findsOneWidget);
@@ -2632,7 +2632,7 @@ void main() {
     await tester.tap(find.text('Enviar nota e voz'));
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'envia 7');
-    // Deu certo: volta à Biblioteca, com o aviso.
+    // Deu certo: volta a Músicas, com o aviso.
     expect(
       find.text('Na fila do placar mundial: vai quando houver internet'),
       findsOneWidget,
@@ -2718,7 +2718,7 @@ void main() {
     // No Histórico, a nuvem cortada, com a mesma explicação.
     await tester.pumpWidget(const SizedBox());
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.tab);
     expect(find.byIcon(Icons.cloud_off_outlined), findsOneWidget);
@@ -2758,7 +2758,7 @@ void main() {
 
   testWidgets('placar mundial sem conta: tudo opcional', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     // Antes de Usuários, a última categoria: o que vale para todos; entrar fica na tela de usuários.
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
@@ -2813,7 +2813,7 @@ void main() {
     }
     // O usuário com conta tem a nuvem no cartão.
     expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     // Editar e sair ficam só em Usuários.
@@ -2859,7 +2859,7 @@ void main() {
     ];
     addTearDown(() => Online.instance.accounts.value = const []);
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await tester.tap(find.text('Usuários'));
@@ -2908,7 +2908,7 @@ void main() {
 
   testWidgets('conta do YouTube: avisa antes de ligar', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await tester.tap(find.text('Músicas e separação'));
     await tester.pumpAndSettle();
     expect(find.text('Conta do YouTube'), findsOneWidget);
@@ -2958,7 +2958,7 @@ void main() {
 
   testWidgets('configurações só com o teclado', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     expect(find.text('desligado'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.arrowDown);
     expect(find.text('Sensibilidade do microfone'), findsOneWidget);
@@ -3037,7 +3037,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit3);
+    await go(tester, LogicalKeyboardKey.digit2);
     for (final scale in [.7, 1.0, 1.4]) {
       rust.playback._stage
         ..gaugeScale = scale
@@ -3062,7 +3062,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await tester.tap(find.text('Volumes ao abrir'));
     await tester.pumpAndSettle();
     Future<void> next(String label) async {
@@ -3106,10 +3106,10 @@ void main() {
       setLanguage(language);
       await start(tester);
       for (final digit in [
+        LogicalKeyboardKey.digit1,
         LogicalKeyboardKey.digit2,
         LogicalKeyboardKey.digit3,
         LogicalKeyboardKey.digit4,
-        LogicalKeyboardKey.digit5,
       ]) {
         await go(tester, digit);
         expect(tester.takeException(), isNull);
@@ -3145,7 +3145,7 @@ void main() {
 
   testWidgets('Ko-fi discreto em Aparência e idioma', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     for (var i = 0; i < 6; i++) {
       await key(tester, LogicalKeyboardKey.arrowDown);
     }
@@ -3208,7 +3208,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.arrowDown);
     await key(tester, LogicalKeyboardKey.arrowDown);
     expect(find.text('Ouvir minha voz com os efeitos'), findsOneWidget);
@@ -3331,7 +3331,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(find.byTooltip('Ouvir esta sessão'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
@@ -3378,7 +3378,7 @@ void main() {
       ..songOfHash = null
       ..heardScale = true;
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.keyO);
     await tester.tap(find.byTooltip('Ouvir esta sessão').first);
     for (var i = 0; i < 12; i++) {
@@ -3402,7 +3402,7 @@ void main() {
       ..two = true
       ..usdb = 777;
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.keyO);
     // Duas pessoas: pergunta de quem.
     await key(tester, LogicalKeyboardKey.keyO);
@@ -3454,7 +3454,7 @@ void main() {
       ..fetching = [item(UsdbItemState.downloading)];
     board.usdb = 777;
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.keyO);
     Future<void> download() async {
       await tester.tap(find.byTooltip('Ouvir esta sessão').first);
@@ -3518,7 +3518,7 @@ void main() {
 
   testWidgets('enviar pelo Histórico pede autorização', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.tab);
     // O Enter cai no "Cancelar": sem autorizar, não vai nada.
@@ -3540,7 +3540,7 @@ void main() {
     rust.upload = UploadStatus.noRecording;
     await tester.pumpWidget(const SizedBox());
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(find.textContaining('Sem gravação: a nota só vai'), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
@@ -3548,7 +3548,7 @@ void main() {
 
   testWidgets('tirar do placar mundial só as próprias sessões', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.keyO);
     // Ninguém com login: nada a tirar.
     expect(find.text('ze_voz'), findsOneWidget);
@@ -3561,7 +3561,7 @@ void main() {
     addTearDown(() => accounts.value = const []);
     board.two = true;
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit3);
     // Só na linha da Lia, e o Enter cai no "Cancelar".
     expect(find.text('ze_voz'), findsOneWidget);
     expect(find.text('Tirar'), findsOneWidget);
@@ -3659,7 +3659,7 @@ void main() {
     accounts.value = const [OnlineAccount('u-1', 'bia', 'velho@x.y')];
     addTearDown(() => accounts.value = const []);
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await tester.tap(find.text('Usuários'));

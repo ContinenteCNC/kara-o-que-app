@@ -10,9 +10,6 @@ class TextsUk extends Texts {
   TextsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get sectionSing => 'Співати';
-
-  @override
   String get sectionLibrary => 'Бібліотека';
 
   @override
@@ -160,9 +157,6 @@ class TextsUk extends Texts {
 
   @override
   String get keyNewSinger => 'новий користувач';
-
-  @override
-  String get keySections => 'розділи';
 
   @override
   String get music => 'Музика';
