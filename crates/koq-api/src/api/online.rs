@@ -51,6 +51,10 @@ pub enum UploadStatus {
 }
 
 pub(crate) fn status_of(s: &Session, linked: &[i64]) -> UploadStatus {
+    // A nota do YIN saiu do placar mundial na 0.30, mesmo a que já tinha sido enviada.
+    if s.calc != koq_store::db::CALC {
+        return UploadStatus::NotEligible;
+    }
     match s.upload {
         // Sem `shared`, é de antes da 0.20: foi (ou ia) sem a voz e não vale mais.
         Some(State::Sent) if s.shared => return UploadStatus::Sent,
@@ -404,6 +408,13 @@ mod tests {
             ..full.clone()
         };
         assert_eq!(status_of(&cut, &[1]), UploadStatus::NotEligible);
+        let before_swiftf0 = Session {
+            calc: CALC - 1,
+            upload: Some(State::Sent),
+            shared: true,
+            ..full.clone()
+        };
+        assert_eq!(status_of(&before_swiftf0, &[1]), UploadStatus::NotEligible);
         let nobody = Session {
             user_id: None,
             ..full.clone()

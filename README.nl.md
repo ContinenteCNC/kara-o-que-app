@@ -79,7 +79,6 @@ In **Instellingen > Microfoon en detectie**:
 
 - **Gevoeligheid van de microfoon**: het minimale volume dat als stem telt. Verdwijnt de curve als je zacht zingt, verlaag hem dan; verschijnt hij bij geluid in de kamer, verhoog hem.
 - **Elk octaaf accepteren**: dezelfde noot een octaaf hoger of lager zingen telt ook (standaard aan, zoals in UltraStar). Handig als de stem van het nummer in een ander bereik ligt dan de jouwe.
-- **Strengheid van de detectie**: voor gevorderden. Hoger volgt de stem nauwer, met meer octaaffouten. De standaard is 0,15.
 
 ### 4. Het nummer kiezen en je voorbereiden
 
@@ -205,7 +204,7 @@ In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-mode
 | Categorie | Wat erin zit |
 | --- | --- |
 | **Geluid** | Microfoon, geluidsuitgang, geluid kalibreren, hetzelfde volume voor alle nummers. |
-| **Microfoon en detectie** | Gevoeligheid, elk octaaf accepteren, strengheid van de detectie. |
+| **Microfoon en detectie** | Gevoeligheid, elk octaaf accepteren. |
 | **Stem en effecten** | Meeluisteren van de stem in de luidspreker en het volume daarvan; galm (kleine kamer, podium of kerk), equalizer (lage, midden- en hoge tonen), compressie, laag gerommel wegsnijden en het volume van de opgenomen stem. Gelden voor live meeluisteren en voor het beluisteren en exporteren van opnames. |
 | **Startvolumes** | De volumes van muziek, originele stem en je stem bij het begin van het zingen en bij het beluisteren van opnames; de originele curve en de naald tonen; meters voor vaart en dekking, met moeilijkheid en grootte; treffers in groen; korte gaten in de curve overbruggen. |
 | **Opnames** | Beginnen met opnemen aan, maximale ruimte, map voor opnames en exportmap. |
@@ -249,7 +248,7 @@ Het installatieprogramma komt uit `installer\build.ps1` (vereist [Inno Setup 6](
 
 | Onderdeel | Wat het doet |
 | --- | --- |
-| `crates/koq-core` | UltraStar, toonhoogtedetectie (YIN), score, stemeffecten. Geen I/O. |
+| `crates/koq-core` | UltraStar, toonhoogtedetectie (SwiftF0), score, stemeffecten. Geen I/O. |
 | `crates/koq-audio` | Audio-engine (WASAPI), opnemen, live meeluisteren, latentie. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decoderen en luidheid, SQLite-database en opnames, nieuwe nummers. |
 | `crates/koq-api` | Het enige deel dat Flutter ziet ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |

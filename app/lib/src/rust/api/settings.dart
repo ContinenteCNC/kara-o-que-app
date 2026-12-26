@@ -174,9 +174,6 @@ enum Number {
   /// Volume mínimo para haver voz (dB).
   gateDb,
 
-  /// Rigor da detecção: limiar do YIN.
-  threshold,
-
   /// Compensação de atraso (ms).
   delayMs,
 
@@ -205,7 +202,6 @@ enum Number {
 
 class SettingsView {
   final double gateDb;
-  final double threshold;
   final double delayMs;
 
   /// Quando a compensação foi medida; `None` = ajustada à mão ou nunca.
@@ -217,12 +213,6 @@ class SettingsView {
   final double playbackMusic;
   final double playbackVocal;
   final bool anyOctave;
-
-  /// Ver [`Toggle::SwiftF0`].
-  final bool swiftF0;
-
-  /// Ver [`Toggle::CompareDetectors`].
-  final bool compareDetectors;
   final bool record;
   final bool sameVolume;
   final bool fullScreen;
@@ -263,7 +253,6 @@ class SettingsView {
 
   const SettingsView({
     required this.gateDb,
-    required this.threshold,
     required this.delayMs,
     this.calibratedAt,
     required this.maxMb,
@@ -273,8 +262,6 @@ class SettingsView {
     required this.playbackMusic,
     required this.playbackVocal,
     required this.anyOctave,
-    required this.swiftF0,
-    required this.compareDetectors,
     required this.record,
     required this.sameVolume,
     required this.fullScreen,
@@ -305,7 +292,6 @@ class SettingsView {
   @override
   int get hashCode =>
       gateDb.hashCode ^
-      threshold.hashCode ^
       delayMs.hashCode ^
       calibratedAt.hashCode ^
       maxMb.hashCode ^
@@ -315,8 +301,6 @@ class SettingsView {
       playbackMusic.hashCode ^
       playbackVocal.hashCode ^
       anyOctave.hashCode ^
-      swiftF0.hashCode ^
-      compareDetectors.hashCode ^
       record.hashCode ^
       sameVolume.hashCode ^
       fullScreen.hashCode ^
@@ -349,7 +333,6 @@ class SettingsView {
       other is SettingsView &&
           runtimeType == other.runtimeType &&
           gateDb == other.gateDb &&
-          threshold == other.threshold &&
           delayMs == other.delayMs &&
           calibratedAt == other.calibratedAt &&
           maxMb == other.maxMb &&
@@ -359,8 +342,6 @@ class SettingsView {
           playbackMusic == other.playbackMusic &&
           playbackVocal == other.playbackVocal &&
           anyOctave == other.anyOctave &&
-          swiftF0 == other.swiftF0 &&
-          compareDetectors == other.compareDetectors &&
           record == other.record &&
           sameVolume == other.sameVolume &&
           fullScreen == other.fullScreen &&
@@ -418,12 +399,6 @@ class Startup {
 
 enum Toggle {
   anyOctave,
-
-  /// EM TESTE: o SwiftF0 mede a voz no lugar do YIN, da próxima música que abrir em diante.
-  swiftF0,
-
-  /// EM TESTE: o YIN e o SwiftF0 ouvem a mesma voz e as duas curvas aparecem.
-  compareDetectors,
 
   /// A gravação começa ligada.
   record,

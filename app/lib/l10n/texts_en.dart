@@ -1235,48 +1235,6 @@ class TextsEn extends Texts {
       'Singing the same note lower or higher also counts';
 
   @override
-  String get swiftF0 => 'SwiftF0 detector (testing)';
-
-  @override
-  String get swiftF0Hint =>
-      'Measures your voice with a neural network: fewer gaps and octave jumps, and more processor use. Applies from the next song. With it, the score stays only in the history';
-
-  @override
-  String get trialOffBoard =>
-      'Detector being tested: only in the history, off the ranking';
-
-  @override
-  String get compareDetectors => 'Compare YIN and SwiftF0 (testing)';
-
-  @override
-  String get compareDetectorsHint =>
-      'Both hear the same voice, from the microphone or a file, and both curves are shown with the score of each. Applies from the next song; the score stays only in the history';
-
-  @override
-  String get keySplit => 'together or apart';
-
-  @override
-  String get curvesTogether => 'Curves together';
-
-  @override
-  String get curvesApart => 'One panel for each detector';
-
-  @override
-  String compareOffBoard(String yin, String swift) {
-    return 'YIN $yin · SwiftF0 $swift · only in the history';
-  }
-
-  @override
-  String get onlySwiftF0 => 'only SwiftF0 found it';
-
-  @override
-  String get strictness => 'Detection strictness';
-
-  @override
-  String get strictnessHint =>
-      'Advanced. Higher follows the voice more, with more mistakes. The default is 0.15.';
-
-  @override
   String get whenSinging => 'WHEN SINGING';
 
   @override
@@ -1866,7 +1824,6 @@ class TextsEn extends Texts {
 
   @override
   String detectionParams(
-    String detector,
     String yin,
     String gate,
     String window,
@@ -1877,7 +1834,7 @@ class TextsEn extends Texts {
     String delay,
     String fold,
   ) {
-    return '$detector $yin · minimum volume $gate dB · window $window · $low–$high Hz · $rate/s · hit ±$tol · delay $delay ms · octave folding $fold';
+    return 'SwiftF0 $yin · minimum volume $gate dB · window $window · $low–$high Hz · $rate/s · hit ±$tol · delay $delay ms · octave folding $fold';
   }
 
   @override

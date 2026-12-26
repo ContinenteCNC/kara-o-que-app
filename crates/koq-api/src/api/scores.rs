@@ -25,7 +25,7 @@ pub struct SessionCard {
     pub ranked: bool,
     /// Cantou menos de 80% da música.
     pub practice: bool,
-    /// Nota da conta antiga do 1.x, que não se compara com as de hoje.
+    /// Nota de uma conta antiga (o YIN, até a 0.29, ou o 1.x), que não se compara com as de hoje.
     pub old_count: bool,
     /// Gravação que ainda existe.
     pub recording: Option<String>,

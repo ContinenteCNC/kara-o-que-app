@@ -1245,48 +1245,6 @@ class TextsNl extends Texts {
   String get anyOctaveHint => 'Dezelfde noot lager of hoger zingen telt ook';
 
   @override
-  String get swiftF0 => 'Detector SwiftF0 (em teste)';
-
-  @override
-  String get swiftF0Hint =>
-      'Mede a voz por uma rede neural: menos falhas e saltos de oitava, e usa mais o processador. Vale a partir da próxima música. Com ele a nota fica só no histórico';
-
-  @override
-  String get trialOffBoard =>
-      'Detector em teste: fica só no histórico, fora do placar';
-
-  @override
-  String get compareDetectors => 'Comparar YIN e SwiftF0 (em teste)';
-
-  @override
-  String get compareDetectorsHint =>
-      'Os dois ouvem a mesma voz, do microfone ou de um arquivo, e as duas curvas aparecem com a nota de cada um. Vale a partir da próxima música; a nota fica só no histórico';
-
-  @override
-  String get keySplit => 'juntas ou separadas';
-
-  @override
-  String get curvesTogether => 'Curvas juntas';
-
-  @override
-  String get curvesApart => 'Um painel para cada detector';
-
-  @override
-  String compareOffBoard(String yin, String swift) {
-    return 'YIN $yin · SwiftF0 $swift · só no histórico';
-  }
-
-  @override
-  String get onlySwiftF0 => 'só o SwiftF0 achou';
-
-  @override
-  String get strictness => 'Strengheid van de detectie';
-
-  @override
-  String get strictnessHint =>
-      'Geavanceerd. Hoger volgt de stem meer, met meer fouten. Standaard is 0,15.';
-
-  @override
   String get whenSinging => 'BIJ HET ZINGEN';
 
   @override
@@ -1881,7 +1839,6 @@ class TextsNl extends Texts {
 
   @override
   String detectionParams(
-    String detector,
     String yin,
     String gate,
     String window,
@@ -1892,7 +1849,7 @@ class TextsNl extends Texts {
     String delay,
     String fold,
   ) {
-    return '$detector $yin · minimaal volume $gate dB · venster $window · $low–$high Hz · $rate/s · raak ±$tol · vertraging $delay ms · octaaf $fold';
+    return 'SwiftF0 $yin · minimaal volume $gate dB · venster $window · $low–$high Hz · $rate/s · raak ±$tol · vertraging $delay ms · octaaf $fold';
   }
 
   @override

@@ -5,7 +5,6 @@ use super::{AppError, Problem};
 use crate::data::{DELAY_MS, GATE_DB, MAX_MB, data};
 use crate::mic::Mic;
 use koq_core::momentum::Level;
-use koq_core::pitch::THRESHOLD;
 use koq_store::config::Config;
 use koq_store::{recordings, songs};
 use std::path::{Path, PathBuf};
@@ -14,8 +13,6 @@ use std::path::{Path, PathBuf};
 pub enum Number {
     /// Volume mínimo para haver voz (dB).
     GateDb,
-    /// Rigor da detecção: limiar do YIN.
-    Threshold,
     /// Compensação de atraso (ms).
     DelayMs,
     /// Limite de espaço das gravações novas (MB).
@@ -53,7 +50,6 @@ impl Number {
     pub(crate) fn key(self) -> (&'static str, &'static str, f64) {
         match self {
             Self::GateDb => ("mic", "gate_db", GATE_DB),
-            Self::Threshold => ("mic", "yin", THRESHOLD),
             Self::DelayMs => ("mic", "delay_ms", DELAY_MS),
             Self::MaxMb => ("recordings", "max_mb", MAX_MB),
             Self::SingMusic => ("start", "sing_instrumental", 1.0),
@@ -77,10 +73,6 @@ impl Number {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Toggle {
     AnyOctave,
-    /// EM TESTE: o SwiftF0 mede a voz no lugar do YIN, da próxima música que abrir em diante.
-    SwiftF0,
-    /// EM TESTE: o YIN e o SwiftF0 ouvem a mesma voz e as duas curvas aparecem.
-    CompareDetectors,
     /// A gravação começa ligada.
     Record,
     SameVolume,
@@ -103,8 +95,6 @@ impl Toggle {
     fn key(self) -> (&'static str, &'static str, bool) {
         match self {
             Self::AnyOctave => ("score", "fold_octave", true),
-            Self::SwiftF0 => ("mic", "swiftf0", false),
-            Self::CompareDetectors => ("mic", "compare", false),
             Self::Record => ("start", "record", true),
             Self::SameVolume => ("audio", "same_volume", true),
             Self::FullScreen => ("ui", "fullscreen", false),
@@ -216,7 +206,6 @@ pub(crate) fn curve_gap(c: &Config) -> f64 {
 
 pub struct SettingsView {
     pub gate_db: f64,
-    pub threshold: f64,
     pub delay_ms: f64,
     /// Quando a compensação foi medida; `None` = ajustada à mão ou nunca.
     pub calibrated_at: Option<String>,
@@ -227,10 +216,6 @@ pub struct SettingsView {
     pub playback_music: f64,
     pub playback_vocal: f64,
     pub any_octave: bool,
-    /// Ver [`Toggle::SwiftF0`].
-    pub swift_f0: bool,
-    /// Ver [`Toggle::CompareDetectors`].
-    pub compare_detectors: bool,
     pub record: bool,
     pub same_volume: bool,
     pub full_screen: bool,
@@ -276,7 +261,6 @@ pub fn settings() -> Result<SettingsView, AppError> {
     let used: u64 = recordings::list(&[&folder]).iter().map(|r| r.bytes).sum();
     Ok(SettingsView {
         gate_db: Number::GateDb.read(c),
-        threshold: Number::Threshold.read(c),
         delay_ms: Number::DelayMs.read(c),
         calibrated_at: c.get("mic", "calibrated_at"),
         max_mb: Number::MaxMb.read(c),
@@ -286,8 +270,6 @@ pub fn settings() -> Result<SettingsView, AppError> {
         playback_music: Number::PlaybackMusic.read(c),
         playback_vocal: Number::PlaybackVocal.read(c),
         any_octave: Toggle::AnyOctave.read(c),
-        swift_f0: Toggle::SwiftF0.read(c),
-        compare_detectors: Toggle::CompareDetectors.read(c),
         record: Toggle::Record.read(c),
         same_volume: Toggle::SameVolume.read(c),
         full_screen: Toggle::FullScreen.read(c),

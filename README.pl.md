@@ -79,7 +79,6 @@ W **Ustawienia > Mikrofon i wykrywanie**:
 
 - **Czułość mikrofonu**: minimalna głośność, która liczy się jako głos. Jeśli krzywa znika, gdy śpiewasz cicho, zmniejsz ją; jeśli pojawia się przy hałasie w pokoju, zwiększ.
 - **Akceptuj każdą oktawę**: ta sama nuta oktawę wyżej lub niżej też się liczy (domyślnie włączone, jak w UltraStar). Przydatne, gdy głos w piosence leży w innej skali niż twój.
-- **Surowość wykrywania**: dla zaawansowanych. Wyższa dokładniej śledzi głos, z większą liczbą błędów oktawy. Domyślnie 0,15.
 
 ### 4. Wybór piosenki i przygotowanie
 
@@ -205,7 +204,7 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 | Kategoria | Co zawiera |
 | --- | --- |
 | **Dźwięk** | Mikrofon, wyjście audio, kalibracja dźwięku, ta sama głośność dla wszystkich piosenek. |
-| **Mikrofon i wykrywanie** | Czułość, akceptuj każdą oktawę, surowość wykrywania. |
+| **Mikrofon i wykrywanie** | Czułość, akceptuj każdą oktawę. |
 | **Głos i efekty** | Odsłuch głosu w głośniku i jego głośność; pogłos (mały pokój, scena lub kościół), korektor (basy, środek, soprany), kompresja, wycięcie niskiego dudnienia i głośność nagranego głosu. Działają przy odsłuchu na żywo oraz przy odsłuchu i eksporcie nagrań. |
 | **Głośności startowe** | Głośności muzyki, oryginalnego głosu i twojego głosu na początku śpiewania i przy odsłuchu nagrań; pokazywanie oryginalnej krzywej i wskazówki; wskaźniki rozpędu i pokrycia, z trudnością i rozmiarem; trafienia na zielono; łączenie krótkich przerw krzywej. |
 | **Nagrania** | Zaczynanie z włączonym nagrywaniem, maksymalne miejsce, foldery nagrań i eksportu. |
@@ -249,7 +248,7 @@ Instalator powstaje z `installer\build.ps1` (wymaga [Inno Setup 6](https://jrsof
 
 | Część | Co robi |
 | --- | --- |
-| `crates/koq-core` | UltraStar, wykrywanie wysokości (YIN), punktacja, efekty głosu. Bez I/O. |
+| `crates/koq-core` | UltraStar, wykrywanie wysokości (SwiftF0), punktacja, efekty głosu. Bez I/O. |
 | `crates/koq-audio` | Silnik dźwięku (WASAPI), nagrywanie, odsłuch na żywo, opóźnienie. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Dekodowanie i głośność, baza SQLite i nagrania, nowe piosenki. |
 | `crates/koq-api` | Jedyna część widoczna dla Fluttera ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |

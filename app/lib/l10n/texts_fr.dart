@@ -1246,48 +1246,6 @@ class TextsFr extends Texts {
       'Chanter la même note plus grave ou plus aiguë compte aussi';
 
   @override
-  String get swiftF0 => 'Detector SwiftF0 (em teste)';
-
-  @override
-  String get swiftF0Hint =>
-      'Mede a voz por uma rede neural: menos falhas e saltos de oitava, e usa mais o processador. Vale a partir da próxima música. Com ele a nota fica só no histórico';
-
-  @override
-  String get trialOffBoard =>
-      'Detector em teste: fica só no histórico, fora do placar';
-
-  @override
-  String get compareDetectors => 'Comparar YIN e SwiftF0 (em teste)';
-
-  @override
-  String get compareDetectorsHint =>
-      'Os dois ouvem a mesma voz, do microfone ou de um arquivo, e as duas curvas aparecem com a nota de cada um. Vale a partir da próxima música; a nota fica só no histórico';
-
-  @override
-  String get keySplit => 'juntas ou separadas';
-
-  @override
-  String get curvesTogether => 'Curvas juntas';
-
-  @override
-  String get curvesApart => 'Um painel para cada detector';
-
-  @override
-  String compareOffBoard(String yin, String swift) {
-    return 'YIN $yin · SwiftF0 $swift · só no histórico';
-  }
-
-  @override
-  String get onlySwiftF0 => 'só o SwiftF0 achou';
-
-  @override
-  String get strictness => 'Rigueur de la détection';
-
-  @override
-  String get strictnessHint =>
-      'Avancé. Plus haut suit davantage la voix, avec plus d’erreurs. La valeur par défaut est 0,15.';
-
-  @override
   String get whenSinging => 'EN CHANTANT';
 
   @override
@@ -1879,7 +1837,6 @@ class TextsFr extends Texts {
 
   @override
   String detectionParams(
-    String detector,
     String yin,
     String gate,
     String window,
@@ -1890,7 +1847,7 @@ class TextsFr extends Texts {
     String delay,
     String fold,
   ) {
-    return '$detector $yin · volume minimal $gate dB · fenêtre $window · $low–$high Hz · $rate/s · réussite ±$tol · délai $delay ms · octave $fold';
+    return 'SwiftF0 $yin · volume minimal $gate dB · fenêtre $window · $low–$high Hz · $rate/s · réussite ±$tol · délai $delay ms · octave $fold';
   }
 
   @override

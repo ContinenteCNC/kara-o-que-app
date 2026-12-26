@@ -79,7 +79,6 @@ In **Impostazioni > Microfono e rilevamento**:
 
 - **Sensibilità del microfono**: il volume minimo che conta come voce. Se la curva sparisce quando canti piano, abbassala; se compare con il rumore della stanza, alzala.
 - **Accetta qualsiasi ottava**: cantare la stessa nota un'ottava sopra o sotto vale lo stesso (attivo di default, come in UltraStar). Utile quando la voce della canzone è in un registro diverso dal tuo.
-- **Rigore del rilevamento**: avanzato. Più alto segue meglio la voce, con più errori di ottava. Il valore predefinito è 0,15.
 
 ### 4. Scegliere la canzone e prepararsi
 
@@ -205,7 +204,7 @@ In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambia
 | Categoria | Cosa contiene |
 | --- | --- |
 | **Audio** | Microfono, uscita audio, calibra audio, stesso volume per tutte le canzoni. |
-| **Microfono e rilevamento** | Sensibilità, accetta qualsiasi ottava, rigore del rilevamento. |
+| **Microfono e rilevamento** | Sensibilità, accetta qualsiasi ottava. |
 | **Voce ed effetti** | Ascolto della voce nella cassa e il suo volume; riverbero (stanza piccola, palco o chiesa), equalizzatore (bassi, medi, acuti), compressione, taglia il rimbombo grave e il volume della voce registrata. Valgono per l'ascolto dal vivo e per ascoltare ed esportare le registrazioni. |
 | **Volumi iniziali** | I volumi di musica, voce originale e tua voce all'inizio del canto e all'ascolto delle registrazioni; mostrare la curva originale e la lancetta; indicatori di slancio e copertura, con difficoltà e dimensione; note prese in verde; unire i buchi brevi della curva. |
 | **Registrazioni** | Iniziare con la registrazione attiva, spazio massimo, cartelle delle registrazioni e di esportazione. |
@@ -249,7 +248,7 @@ L'installer nasce da `installer\build.ps1` (serve [Inno Setup 6](https://jrsoftw
 
 | Parte | Cosa fa |
 | --- | --- |
-| `crates/koq-core` | UltraStar, rilevamento dell'altezza (YIN), punteggio, effetti voce. Senza I/O. |
+| `crates/koq-core` | UltraStar, rilevamento dell'altezza (SwiftF0), punteggio, effetti voce. Senza I/O. |
 | `crates/koq-audio` | Motore audio (WASAPI), registrazione, ascolto dal vivo, latenza. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decodifica e volume, database SQLite e registrazioni, canzoni nuove. |
 | `crates/koq-api` | L'unica parte che Flutter vede ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |

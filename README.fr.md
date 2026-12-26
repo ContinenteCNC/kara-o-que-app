@@ -79,7 +79,6 @@ Dans **Réglages > Micro et détection** :
 
 - **Sensibilité du micro** : le volume minimal qui compte comme voix. Si la courbe disparaît quand vous chantez doucement, baissez-la ; si elle apparaît avec le bruit de la pièce, montez-la.
 - **Accepter n’importe quelle octave** : chanter la même note une octave plus haut ou plus bas compte aussi (activé par défaut, comme dans UltraStar). Utile quand la voix de la chanson n’est pas dans le même registre que la vôtre.
-- **Rigueur de la détection** : avancé. Plus haut suit mieux la voix, avec plus d’erreurs d’octave. La valeur par défaut est 0,15.
 
 ### 4. Choisir la chanson et se préparer
 
@@ -205,7 +204,7 @@ Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouv
 | Catégorie | Ce qu’elle contient |
 | --- | --- |
 | **Audio** | Micro, sortie audio, calibrer le son, même volume pour toutes les chansons. |
-| **Micro et détection** | Sensibilité, accepter n’importe quelle octave, rigueur de la détection. |
+| **Micro et détection** | Sensibilité, accepter n’importe quelle octave. |
 | **Voix et effets** | Retour de la voix dans l’enceinte et son volume ; réverbération (petite salle, scène ou église), égaliseur (graves, médiums, aigus), compression, couper le grondement grave et le volume de la voix enregistrée. Valables pour le retour en direct et pour l’écoute et l’export des enregistrements. |
 | **Volumes de départ** | Les volumes de la musique, de la voix originale et de votre voix au début du chant et à l’écoute des enregistrements ; afficher la courbe originale et l’aiguille ; cadrans d’élan et de couverture, avec leur difficulté et leur taille ; réussites en vert ; relier les courts trous de la courbe. |
 | **Enregistrements** | Commencer avec l’enregistrement activé, espace maximal, dossiers des enregistrements et d’export. |
@@ -249,7 +248,7 @@ L'installateur sort de `installer\build.ps1` (nécessite [Inno Setup 6](https://
 
 | Partie | Rôle |
 | --- | --- |
-| `crates/koq-core` | UltraStar, détection de hauteur (YIN), score, effets de voix. Sans E/S. |
+| `crates/koq-core` | UltraStar, détection de hauteur (SwiftF0), score, effets de voix. Sans E/S. |
 | `crates/koq-audio` | Moteur audio (WASAPI), enregistrement, retour en direct, latence. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Décodage et volume, base SQLite et enregistrements, nouvelles chansons. |
 | `crates/koq-api` | La seule partie visible par Flutter ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |

@@ -406,10 +406,8 @@ impl Session {
             gate_db: 0.0,
             threshold: 0.0,
             tolerance: koq_core::score::TOLERANCE,
-            swift_f0: false,
-            compare: false,
             window: koq_core::pitch::WINDOW as u32,
-            analyses: koq_audio::live::FPS,
+            analyses: FPS,
             min_hz: koq_core::pitch::MIN_HZ,
             max_hz: koq_core::pitch::MAX_HZ,
             any_octave: true,
@@ -503,7 +501,7 @@ impl Session {
             (d.config.get("mic", "gate_db"), d.config.get("mic", "yin"))
         });
         let gate = gate.map_or(default.gate, |db: f64| 10f64.powf(db / 20.0));
-        let threshold = threshold.unwrap_or(default.threshold);
+        let threshold = threshold.unwrap_or(pitch::THRESHOLD);
         // O arquivo descontou uma latência; a nota, o atraso que valia ao cantar.
         let late = m.mic_delay_ms.unwrap_or(m.latency_applied_ms) - m.latency_applied_ms;
         let rate = f64::from(self.rate);
@@ -590,10 +588,6 @@ impl Session {
             hz: None,
             curve_t,
             curve_pitch,
-            rival_t: Vec::new(),
-            rival_pitch: Vec::new(),
-            rival_hits: Vec::new(),
-            rival_points: 0,
             hits,
             line: None,
             line_points: 0,

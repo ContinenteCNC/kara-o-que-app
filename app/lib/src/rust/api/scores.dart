@@ -43,7 +43,7 @@ class SessionCard {
   /// Cantou menos de 80% da música.
   final bool practice;
 
-  /// Nota da conta antiga do 1.x, que não se compara com as de hoje.
+  /// Nota de uma conta antiga (o YIN, até a 0.29, ou o 1.x), que não se compara com as de hoje.
   final bool oldCount;
 
   /// Gravação que ainda existe.

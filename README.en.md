@@ -79,7 +79,6 @@ In **Settings > Microphone and detection**:
 
 - **Microphone sensitivity**: the minimum volume that counts as voice. If the curve disappears when you sing softly, lower it; if it shows up with room noise, raise it.
 - **Accept any octave**: singing the same note an octave higher or lower also counts (on by default, as in UltraStar). Useful when the song's voice is in a different range from yours.
-- **Detection strictness**: advanced. Higher follows the voice more closely, with more octave errors. The default is 0.15.
 
 ### 4. Pick the song and get ready
 
@@ -205,7 +204,7 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 | Category | What it has |
 | --- | --- |
 | **Audio** | Microphone, audio output, calibrate audio, same volume for every song. |
-| **Microphone and detection** | Sensitivity, accept any octave, detection strictness. |
+| **Microphone and detection** | Sensitivity, accept any octave. |
 | **Voice and effects** | Voice monitoring on the speaker and its volume; reverb (small room, stage or church), EQ (bass, mids, treble), compression, cut low rumble and the recorded voice volume. They apply to live monitoring and to playing and exporting recordings. |
 | **Starting volumes** | The volumes of music, original voice and your voice when singing starts and when playing recordings; show the original curve and the needle; momentum and coverage gauges, with their difficulty and size; hits in green; bridge short gaps in the curve. |
 | **Recordings** | Start with recording on, maximum space, recordings and export folders. |
@@ -249,7 +248,7 @@ The installer comes from `installer\build.ps1` (needs [Inno Setup 6](https://jrs
 
 | Part | What it does |
 | --- | --- |
-| `crates/koq-core` | UltraStar, pitch detection (YIN), scoring, voice effects. No I/O. |
+| `crates/koq-core` | UltraStar, pitch detection (SwiftF0), scoring, voice effects. No I/O. |
 | `crates/koq-audio` | Audio engine (WASAPI), recording, live monitoring, latency. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decoding and loudness, SQLite database and recordings, new songs. |
 | `crates/koq-api` | The only part Flutter sees ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |

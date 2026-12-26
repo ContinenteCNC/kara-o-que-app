@@ -79,7 +79,6 @@ Em **Configurações > Microfone e detecção**:
 
 - **Sensibilidade do microfone**: o volume mínimo para contar como voz. Se a curva some quando você canta baixo, diminua; se ela aparece com ruído da sala, aumente.
 - **Aceitar qualquer oitava**: cantar a mesma nota uma oitava acima ou abaixo também vale (ligado por padrão, como no UltraStar). Útil quando a voz da música é de outro registro que o seu.
-- **Rigor da detecção**: avançado. Mais alto acompanha mais a voz, com mais erros de oitava. O padrão é 0,15.
 
 ### 4. Escolher a música e se preparar
 
@@ -205,7 +204,7 @@ Em **Configurações > Músicas e separação > Modelo de separação** dá para
 | Categoria | O que tem |
 | --- | --- |
 | **Áudio** | Microfone, saída de som, calibrar áudio, mesmo volume em todas as músicas. |
-| **Microfone e detecção** | Sensibilidade, aceitar qualquer oitava, rigor da detecção. |
+| **Microfone e detecção** | Sensibilidade, aceitar qualquer oitava. |
 | **Voz e efeitos** | Retorno da voz na caixa e o volume dele; reverberação (sala, palco ou igreja), equalizador (graves, médios, agudos), compressão, cortar ruído grave e o volume da voz gravada. Valem para o retorno ao vivo e para ouvir e exportar gravações. |
 | **Volumes ao abrir** | Os volumes de música, voz original e sua voz ao começar a cantar e ao ouvir gravações; mostrar a curva original e o ponteiro; mostradores de embalo e cobertura, com a dificuldade e o tamanho; acertos em verde; ligar falhas curtas da curva. |
 | **Gravações** | Começar com a gravação ligada, espaço máximo, pasta das gravações e das exportações. |
@@ -249,7 +248,7 @@ O instalador sai de `installer\build.ps1` (precisa do [Inno Setup 6](https://jrs
 
 | Parte | O que faz |
 | --- | --- |
-| `crates/koq-core` | UltraStar, detecção de altura (YIN), pontuação, efeitos de voz. Sem E/S. |
+| `crates/koq-core` | UltraStar, detecção de altura (SwiftF0), pontuação, efeitos de voz. Sem E/S. |
 | `crates/koq-audio` | Motor de áudio (WASAPI), gravação, retorno ao vivo, latência. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decodificação e volume, banco SQLite e gravações, músicas novas. |
 | `crates/koq-api` | A única parte que o Flutter enxerga ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |

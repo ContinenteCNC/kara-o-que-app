@@ -6071,10 +6071,6 @@ impl SseDecode for crate::api::stage::Frame {
         let mut var_hz = <Option<f64>>::sse_decode(deserializer);
         let mut var_curveT = <Vec<f32>>::sse_decode(deserializer);
         let mut var_curvePitch = <Vec<f32>>::sse_decode(deserializer);
-        let mut var_rivalT = <Vec<f32>>::sse_decode(deserializer);
-        let mut var_rivalPitch = <Vec<f32>>::sse_decode(deserializer);
-        let mut var_rivalHits = <Vec<f32>>::sse_decode(deserializer);
-        let mut var_rivalPoints = <u32>::sse_decode(deserializer);
         let mut var_hits = <Vec<f32>>::sse_decode(deserializer);
         let mut var_line = <Option<u32>>::sse_decode(deserializer);
         let mut var_linePoints = <u32>::sse_decode(deserializer);
@@ -6099,10 +6095,6 @@ impl SseDecode for crate::api::stage::Frame {
             hz: var_hz,
             curve_t: var_curveT,
             curve_pitch: var_curvePitch,
-            rival_t: var_rivalT,
-            rival_pitch: var_rivalPitch,
-            rival_hits: var_rivalHits,
-            rival_points: var_rivalPoints,
             hits: var_hits,
             line: var_line,
             line_points: var_linePoints,
@@ -6550,18 +6542,17 @@ impl SseDecode for crate::api::settings::Number {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
             0 => crate::api::settings::Number::GateDb,
-            1 => crate::api::settings::Number::Threshold,
-            2 => crate::api::settings::Number::DelayMs,
-            3 => crate::api::settings::Number::MaxMb,
-            4 => crate::api::settings::Number::SingMusic,
-            5 => crate::api::settings::Number::SingVocal,
-            6 => crate::api::settings::Number::PlaybackVoice,
-            7 => crate::api::settings::Number::PlaybackMusic,
-            8 => crate::api::settings::Number::PlaybackVocal,
-            9 => crate::api::settings::Number::MonitorDb,
-            10 => crate::api::settings::Number::CurveGap,
-            11 => crate::api::settings::Number::GaugeScale,
-            12 => crate::api::settings::Number::YoutubeParallel,
+            1 => crate::api::settings::Number::DelayMs,
+            2 => crate::api::settings::Number::MaxMb,
+            3 => crate::api::settings::Number::SingMusic,
+            4 => crate::api::settings::Number::SingVocal,
+            5 => crate::api::settings::Number::PlaybackVoice,
+            6 => crate::api::settings::Number::PlaybackMusic,
+            7 => crate::api::settings::Number::PlaybackVocal,
+            8 => crate::api::settings::Number::MonitorDb,
+            9 => crate::api::settings::Number::CurveGap,
+            10 => crate::api::settings::Number::GaugeScale,
+            11 => crate::api::settings::Number::YoutubeParallel,
             _ => unreachable!("Invalid variant for Number: {}", inner),
         };
     }
@@ -6781,8 +6772,6 @@ impl SseDecode for crate::api::stage::Outcome {
         let mut var_changed = <bool>::sse_decode(deserializer);
         let mut var_exercise = <bool>::sse_decode(deserializer);
         let mut var_guest = <bool>::sse_decode(deserializer);
-        let mut var_trial = <bool>::sse_decode(deserializer);
-        let mut var_rivalPoints = <Option<u32>>::sse_decode(deserializer);
         let mut var_recorded = <bool>::sse_decode(deserializer);
         let mut var_previousBest = <Option<i64>>::sse_decode(deserializer);
         let mut var_places = <Vec<crate::api::stage::Place>>::sse_decode(deserializer);
@@ -6807,8 +6796,6 @@ impl SseDecode for crate::api::stage::Outcome {
             changed: var_changed,
             exercise: var_exercise,
             guest: var_guest,
-            trial: var_trial,
-            rival_points: var_rivalPoints,
             recorded: var_recorded,
             previous_best: var_previousBest,
             places: var_places,
@@ -7242,7 +7229,6 @@ impl SseDecode for crate::api::settings::SettingsView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_gateDb = <f64>::sse_decode(deserializer);
-        let mut var_threshold = <f64>::sse_decode(deserializer);
         let mut var_delayMs = <f64>::sse_decode(deserializer);
         let mut var_calibratedAt = <Option<String>>::sse_decode(deserializer);
         let mut var_maxMb = <f64>::sse_decode(deserializer);
@@ -7252,8 +7238,6 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_playbackMusic = <f64>::sse_decode(deserializer);
         let mut var_playbackVocal = <f64>::sse_decode(deserializer);
         let mut var_anyOctave = <bool>::sse_decode(deserializer);
-        let mut var_swiftF0 = <bool>::sse_decode(deserializer);
-        let mut var_compareDetectors = <bool>::sse_decode(deserializer);
         let mut var_record = <bool>::sse_decode(deserializer);
         let mut var_sameVolume = <bool>::sse_decode(deserializer);
         let mut var_fullScreen = <bool>::sse_decode(deserializer);
@@ -7281,7 +7265,6 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_version = <String>::sse_decode(deserializer);
         return crate::api::settings::SettingsView {
             gate_db: var_gateDb,
-            threshold: var_threshold,
             delay_ms: var_delayMs,
             calibrated_at: var_calibratedAt,
             max_mb: var_maxMb,
@@ -7291,8 +7274,6 @@ impl SseDecode for crate::api::settings::SettingsView {
             playback_music: var_playbackMusic,
             playback_vocal: var_playbackVocal,
             any_octave: var_anyOctave,
-            swift_f0: var_swiftF0,
-            compare_detectors: var_compareDetectors,
             record: var_record,
             same_volume: var_sameVolume,
             full_screen: var_fullScreen,
@@ -7504,8 +7485,6 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_gateDb = <f64>::sse_decode(deserializer);
         let mut var_threshold = <f64>::sse_decode(deserializer);
         let mut var_tolerance = <f64>::sse_decode(deserializer);
-        let mut var_swiftF0 = <bool>::sse_decode(deserializer);
-        let mut var_compare = <bool>::sse_decode(deserializer);
         let mut var_window = <u32>::sse_decode(deserializer);
         let mut var_analyses = <f64>::sse_decode(deserializer);
         let mut var_minHz = <f64>::sse_decode(deserializer);
@@ -7553,8 +7532,6 @@ impl SseDecode for crate::api::stage::SongView {
             gate_db: var_gateDb,
             threshold: var_threshold,
             tolerance: var_tolerance,
-            swift_f0: var_swiftF0,
-            compare: var_compare,
             window: var_window,
             analyses: var_analyses,
             min_hz: var_minHz,
@@ -7594,17 +7571,15 @@ impl SseDecode for crate::api::settings::Toggle {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
             0 => crate::api::settings::Toggle::AnyOctave,
-            1 => crate::api::settings::Toggle::SwiftF0,
-            2 => crate::api::settings::Toggle::CompareDetectors,
-            3 => crate::api::settings::Toggle::Record,
-            4 => crate::api::settings::Toggle::SameVolume,
-            5 => crate::api::settings::Toggle::FullScreen,
-            6 => crate::api::settings::Toggle::ShowOriginal,
-            7 => crate::api::settings::Toggle::ShowNeedle,
-            8 => crate::api::settings::Toggle::ShowMomentum,
-            9 => crate::api::settings::Toggle::Monitor,
-            10 => crate::api::settings::Toggle::GreenHits,
-            11 => crate::api::settings::Toggle::UsdbAutoPrepare,
+            1 => crate::api::settings::Toggle::Record,
+            2 => crate::api::settings::Toggle::SameVolume,
+            3 => crate::api::settings::Toggle::FullScreen,
+            4 => crate::api::settings::Toggle::ShowOriginal,
+            5 => crate::api::settings::Toggle::ShowNeedle,
+            6 => crate::api::settings::Toggle::ShowMomentum,
+            7 => crate::api::settings::Toggle::Monitor,
+            8 => crate::api::settings::Toggle::GreenHits,
+            9 => crate::api::settings::Toggle::UsdbAutoPrepare,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -8403,10 +8378,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Frame {
             self.hz.into_into_dart().into_dart(),
             self.curve_t.into_into_dart().into_dart(),
             self.curve_pitch.into_into_dart().into_dart(),
-            self.rival_t.into_into_dart().into_dart(),
-            self.rival_pitch.into_into_dart().into_dart(),
-            self.rival_hits.into_into_dart().into_dart(),
-            self.rival_points.into_into_dart().into_dart(),
             self.hits.into_into_dart().into_dart(),
             self.line.into_into_dart().into_dart(),
             self.line_points.into_into_dart().into_dart(),
@@ -8615,18 +8586,17 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Number {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::GateDb => 0.into_dart(),
-            Self::Threshold => 1.into_dart(),
-            Self::DelayMs => 2.into_dart(),
-            Self::MaxMb => 3.into_dart(),
-            Self::SingMusic => 4.into_dart(),
-            Self::SingVocal => 5.into_dart(),
-            Self::PlaybackVoice => 6.into_dart(),
-            Self::PlaybackMusic => 7.into_dart(),
-            Self::PlaybackVocal => 8.into_dart(),
-            Self::MonitorDb => 9.into_dart(),
-            Self::CurveGap => 10.into_dart(),
-            Self::GaugeScale => 11.into_dart(),
-            Self::YoutubeParallel => 12.into_dart(),
+            Self::DelayMs => 1.into_dart(),
+            Self::MaxMb => 2.into_dart(),
+            Self::SingMusic => 3.into_dart(),
+            Self::SingVocal => 4.into_dart(),
+            Self::PlaybackVoice => 5.into_dart(),
+            Self::PlaybackMusic => 6.into_dart(),
+            Self::PlaybackVocal => 7.into_dart(),
+            Self::MonitorDb => 8.into_dart(),
+            Self::CurveGap => 9.into_dart(),
+            Self::GaugeScale => 10.into_dart(),
+            Self::YoutubeParallel => 11.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -8689,8 +8659,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::Outcome {
             self.changed.into_into_dart().into_dart(),
             self.exercise.into_into_dart().into_dart(),
             self.guest.into_into_dart().into_dart(),
-            self.trial.into_into_dart().into_dart(),
-            self.rival_points.into_into_dart().into_dart(),
             self.recorded.into_into_dart().into_dart(),
             self.previous_best.into_into_dart().into_dart(),
             self.places.into_into_dart().into_dart(),
@@ -9216,7 +9184,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.gate_db.into_into_dart().into_dart(),
-            self.threshold.into_into_dart().into_dart(),
             self.delay_ms.into_into_dart().into_dart(),
             self.calibrated_at.into_into_dart().into_dart(),
             self.max_mb.into_into_dart().into_dart(),
@@ -9226,8 +9193,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.playback_music.into_into_dart().into_dart(),
             self.playback_vocal.into_into_dart().into_dart(),
             self.any_octave.into_into_dart().into_dart(),
-            self.swift_f0.into_into_dart().into_dart(),
-            self.compare_detectors.into_into_dart().into_dart(),
             self.record.into_into_dart().into_dart(),
             self.same_volume.into_into_dart().into_dart(),
             self.full_screen.into_into_dart().into_dart(),
@@ -9483,8 +9448,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.gate_db.into_into_dart().into_dart(),
             self.threshold.into_into_dart().into_dart(),
             self.tolerance.into_into_dart().into_dart(),
-            self.swift_f0.into_into_dart().into_dart(),
-            self.compare.into_into_dart().into_dart(),
             self.window.into_into_dart().into_dart(),
             self.analyses.into_into_dart().into_dart(),
             self.min_hz.into_into_dart().into_dart(),
@@ -9536,17 +9499,15 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::AnyOctave => 0.into_dart(),
-            Self::SwiftF0 => 1.into_dart(),
-            Self::CompareDetectors => 2.into_dart(),
-            Self::Record => 3.into_dart(),
-            Self::SameVolume => 4.into_dart(),
-            Self::FullScreen => 5.into_dart(),
-            Self::ShowOriginal => 6.into_dart(),
-            Self::ShowNeedle => 7.into_dart(),
-            Self::ShowMomentum => 8.into_dart(),
-            Self::Monitor => 9.into_dart(),
-            Self::GreenHits => 10.into_dart(),
-            Self::UsdbAutoPrepare => 11.into_dart(),
+            Self::Record => 1.into_dart(),
+            Self::SameVolume => 2.into_dart(),
+            Self::FullScreen => 3.into_dart(),
+            Self::ShowOriginal => 4.into_dart(),
+            Self::ShowNeedle => 5.into_dart(),
+            Self::ShowMomentum => 6.into_dart(),
+            Self::Monitor => 7.into_dart(),
+            Self::GreenHits => 8.into_dart(),
+            Self::UsdbAutoPrepare => 9.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -10171,10 +10132,6 @@ impl SseEncode for crate::api::stage::Frame {
         <Option<f64>>::sse_encode(self.hz, serializer);
         <Vec<f32>>::sse_encode(self.curve_t, serializer);
         <Vec<f32>>::sse_encode(self.curve_pitch, serializer);
-        <Vec<f32>>::sse_encode(self.rival_t, serializer);
-        <Vec<f32>>::sse_encode(self.rival_pitch, serializer);
-        <Vec<f32>>::sse_encode(self.rival_hits, serializer);
-        <u32>::sse_encode(self.rival_points, serializer);
         <Vec<f32>>::sse_encode(self.hits, serializer);
         <Option<u32>>::sse_encode(self.line, serializer);
         <u32>::sse_encode(self.line_points, serializer);
@@ -10537,18 +10494,17 @@ impl SseEncode for crate::api::settings::Number {
         <i32>::sse_encode(
             match self {
                 crate::api::settings::Number::GateDb => 0,
-                crate::api::settings::Number::Threshold => 1,
-                crate::api::settings::Number::DelayMs => 2,
-                crate::api::settings::Number::MaxMb => 3,
-                crate::api::settings::Number::SingMusic => 4,
-                crate::api::settings::Number::SingVocal => 5,
-                crate::api::settings::Number::PlaybackVoice => 6,
-                crate::api::settings::Number::PlaybackMusic => 7,
-                crate::api::settings::Number::PlaybackVocal => 8,
-                crate::api::settings::Number::MonitorDb => 9,
-                crate::api::settings::Number::CurveGap => 10,
-                crate::api::settings::Number::GaugeScale => 11,
-                crate::api::settings::Number::YoutubeParallel => 12,
+                crate::api::settings::Number::DelayMs => 1,
+                crate::api::settings::Number::MaxMb => 2,
+                crate::api::settings::Number::SingMusic => 3,
+                crate::api::settings::Number::SingVocal => 4,
+                crate::api::settings::Number::PlaybackVoice => 5,
+                crate::api::settings::Number::PlaybackMusic => 6,
+                crate::api::settings::Number::PlaybackVocal => 7,
+                crate::api::settings::Number::MonitorDb => 8,
+                crate::api::settings::Number::CurveGap => 9,
+                crate::api::settings::Number::GaugeScale => 10,
+                crate::api::settings::Number::YoutubeParallel => 11,
                 _ => {
                     unimplemented!("");
                 }
@@ -10744,8 +10700,6 @@ impl SseEncode for crate::api::stage::Outcome {
         <bool>::sse_encode(self.changed, serializer);
         <bool>::sse_encode(self.exercise, serializer);
         <bool>::sse_encode(self.guest, serializer);
-        <bool>::sse_encode(self.trial, serializer);
-        <Option<u32>>::sse_encode(self.rival_points, serializer);
         <bool>::sse_encode(self.recorded, serializer);
         <Option<i64>>::sse_encode(self.previous_best, serializer);
         <Vec<crate::api::stage::Place>>::sse_encode(self.places, serializer);
@@ -11099,7 +11053,6 @@ impl SseEncode for crate::api::settings::SettingsView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <f64>::sse_encode(self.gate_db, serializer);
-        <f64>::sse_encode(self.threshold, serializer);
         <f64>::sse_encode(self.delay_ms, serializer);
         <Option<String>>::sse_encode(self.calibrated_at, serializer);
         <f64>::sse_encode(self.max_mb, serializer);
@@ -11109,8 +11062,6 @@ impl SseEncode for crate::api::settings::SettingsView {
         <f64>::sse_encode(self.playback_music, serializer);
         <f64>::sse_encode(self.playback_vocal, serializer);
         <bool>::sse_encode(self.any_octave, serializer);
-        <bool>::sse_encode(self.swift_f0, serializer);
-        <bool>::sse_encode(self.compare_detectors, serializer);
         <bool>::sse_encode(self.record, serializer);
         <bool>::sse_encode(self.same_volume, serializer);
         <bool>::sse_encode(self.full_screen, serializer);
@@ -11282,8 +11233,6 @@ impl SseEncode for crate::api::stage::SongView {
         <f64>::sse_encode(self.gate_db, serializer);
         <f64>::sse_encode(self.threshold, serializer);
         <f64>::sse_encode(self.tolerance, serializer);
-        <bool>::sse_encode(self.swift_f0, serializer);
-        <bool>::sse_encode(self.compare, serializer);
         <u32>::sse_encode(self.window, serializer);
         <f64>::sse_encode(self.analyses, serializer);
         <f64>::sse_encode(self.min_hz, serializer);
@@ -11317,17 +11266,15 @@ impl SseEncode for crate::api::settings::Toggle {
         <i32>::sse_encode(
             match self {
                 crate::api::settings::Toggle::AnyOctave => 0,
-                crate::api::settings::Toggle::SwiftF0 => 1,
-                crate::api::settings::Toggle::CompareDetectors => 2,
-                crate::api::settings::Toggle::Record => 3,
-                crate::api::settings::Toggle::SameVolume => 4,
-                crate::api::settings::Toggle::FullScreen => 5,
-                crate::api::settings::Toggle::ShowOriginal => 6,
-                crate::api::settings::Toggle::ShowNeedle => 7,
-                crate::api::settings::Toggle::ShowMomentum => 8,
-                crate::api::settings::Toggle::Monitor => 9,
-                crate::api::settings::Toggle::GreenHits => 10,
-                crate::api::settings::Toggle::UsdbAutoPrepare => 11,
+                crate::api::settings::Toggle::Record => 1,
+                crate::api::settings::Toggle::SameVolume => 2,
+                crate::api::settings::Toggle::FullScreen => 3,
+                crate::api::settings::Toggle::ShowOriginal => 4,
+                crate::api::settings::Toggle::ShowNeedle => 5,
+                crate::api::settings::Toggle::ShowMomentum => 6,
+                crate::api::settings::Toggle::Monitor => 7,
+                crate::api::settings::Toggle::GreenHits => 8,
+                crate::api::settings::Toggle::UsdbAutoPrepare => 9,
                 _ => {
                     unimplemented!("");
                 }

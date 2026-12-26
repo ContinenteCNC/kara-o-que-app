@@ -79,7 +79,6 @@ Unter **Einstellungen > Mikrofon und Erkennung**:
 
 - **Mikrofonempfindlichkeit**: die Mindestlautstärke, die als Stimme zählt. Verschwindet die Kurve beim leisen Singen, senke sie; erscheint sie mit Raumgeräuschen, erhöhe sie.
 - **Jede Oktave akzeptieren**: dieselbe Note eine Oktave höher oder tiefer zählt auch (standardmäßig an, wie bei UltraStar). Nützlich, wenn die Stimme des Lieds in einer anderen Lage liegt als deine.
-- **Strenge der Erkennung**: für Fortgeschrittene. Höher folgt der Stimme genauer, mit mehr Oktavfehlern. Standard ist 0,15.
 
 ### 4. Lied wählen und vorbereiten
 
@@ -205,7 +204,7 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 | Kategorie | Was sie enthält |
 | --- | --- |
 | **Audio** | Mikrofon, Audioausgabe, Audio kalibrieren, gleiche Lautstärke für alle Lieder. |
-| **Mikrofon und Erkennung** | Empfindlichkeit, jede Oktave akzeptieren, Strenge der Erkennung. |
+| **Mikrofon und Erkennung** | Empfindlichkeit, jede Oktave akzeptieren. |
 | **Stimme und Effekte** | Mithören der Stimme im Lautsprecher und seine Lautstärke; Hall (kleiner Raum, Bühne oder Kirche), Equalizer (Bässe, Mitten, Höhen), Kompression, tiefes Brummen abschneiden und Lautstärke der aufgenommenen Stimme. Gilt fürs Live-Mithören und fürs Anhören und Exportieren von Aufnahmen. |
 | **Start-Lautstärken** | Lautstärken von Musik, Originalstimme und deiner Stimme beim Singen und beim Anhören; Originalkurve und Nadel zeigen; Anzeigen für Schwung und Abdeckung, mit Schwierigkeit und Größe; Treffer in Grün; kurze Lücken der Kurve überbrücken. |
 | **Aufnahmen** | Mit eingeschalteter Aufnahme beginnen, maximaler Platz, Aufnahme- und Exportordner. |
@@ -249,7 +248,7 @@ Der Installer entsteht mit `installer\build.ps1` (braucht [Inno Setup 6](https:/
 
 | Teil | Aufgabe |
 | --- | --- |
-| `crates/koq-core` | UltraStar, Tonhöhenerkennung (YIN), Bewertung, Stimmeffekte. Keine Ein-/Ausgabe. |
+| `crates/koq-core` | UltraStar, Tonhöhenerkennung (SwiftF0), Bewertung, Stimmeffekte. Keine Ein-/Ausgabe. |
 | `crates/koq-audio` | Audio-Engine (WASAPI), Aufnahme, Live-Monitoring, Latenz. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Dekodierung und Lautheit, SQLite-Datenbank und Aufnahmen, neue Songs. |
 | `crates/koq-api` | Der einzige Teil, den Flutter sieht ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |

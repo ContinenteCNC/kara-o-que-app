@@ -439,21 +439,17 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   0,10 a 0,14 s, passando pelo `onExitRequested`.
 - O instalador espera em `WaitForApp` (`kara-o-que.iss`) até 15 s e só encerra à força o que travou ou ficou sem janela.
 
-## Detector SwiftF0 (0.29.0, EM TESTE no branch teste-swiftf0, pedido do dono 2026-12-26)
+## Detector SwiftF0 (0.30.0, decidido pelo dono 2026-12-26)
+- DECIDIDO pelo dono, depois de comparar cantando: o SwiftF0 no lugar do YIN no microfone, para todos e sem opção. O YIN fica na
+  curva da voz original, nas gravações sem `.curva` e no `koq score`/`compare_python.py`.
 - `koq-core/swiftf0.rs`: a rede do SwiftF0 0.3.0 refeita em Rust, em fluxo, sem ONNX Runtime. Pesos em
   `koq-core/swiftf0/weights.bin`, tirados do `model.onnx` por `scripts/swiftf0_weights.py`. Conferido contra o ONNX Runtime
   (0 diferenças de voz, menos de 0,4 cent; o teste `same_numbers_as_the_original_network` guarda alguns valores).
 - 2 quadros à frente (32 ms), confiança 0,7 e ganho automático só para a rede. Mais quadros acertam um pouco mais e atrasam.
-- `Live` com `Detector::SwiftF0`: cada leitura é de 3 passos antes; o ponto da música daquela hora fica em `Swift::pending`.
-  Os pontos são marcados 24 ms depois do centro, como os do YIN, para a nota comparar os mesmos instantes.
-- `mic.swiftf0` (Toggle::SwiftF0, padrão false) vale da próxima música aberta. `Opened.trial`: sessão com `ranked` falso
-  (só no histórico) e `"detector": "swiftf0"` no JSON da gravação. A voz original e a curva refeita de gravação sem
-  `.curva` continuam com o YIN.
-- Para valer nos placares: um detector só para todos e `CALC` novo, porque as notas mudam (média +261 pontos em 17 gravações).
-- 0.29.1 (pedido do dono): `mic.compare` (Toggle::CompareDetectors) liga `Settings.compare`: o `Live` do YIN leva dentro outro
-  `Live`, com o SwiftF0 (`rival`), que recebe os mesmos blocos. `Frame.rival_*` e `Outcome.rival_points` são dele. Na tela, `T`
-  alterna curvas juntas e dois painéis; ponteiro e mostradores começam escondidos, porque mostram um só. O teste
-  `comparing_changes_nothing_in_either_detector` garante que cada um dá o mesmo que daria sozinho.
-- 0.29.2 (pedido do dono): comparando, a curva do SwiftF0 fica laranja onde o YIN não achou altura; laranja apagado fora das notas.
-- DECIDIDO pelo dono (2026-12-26): trocar o YIN pelo SwiftF0 para todos, sem opção; os placares recomeçam, gravações e histórico
-  ficam. O chiado no fim das frases aparece na curva de propósito: não filtrar nem subir a confiança para escondê-lo.
+- Cada leitura é de 3 passos antes; o ponto da música daquela hora fica em `Swift::pending`. Os pontos são marcados 24 ms depois
+  do centro (`MARK_S`), como os do YIN, porque o atraso do microfone de cada PC foi acertado assim.
+- DECIDIDO pelo dono: o chiado no fim das frases aparece na curva de propósito. Não filtrar nem subir a confiança para escondê-lo.
+- `CALC` 3 (YIN = 2): os placares recomeçaram; gravações e histórico ficam ("Cálculo antigo"). As notas mudam: +261 pontos em
+  média em 17 gravações. No servidor, `20261226060000_swiftf0.sql` (só na hora do Release) apaga as notas de antes da 0.30 e
+  recusa as de programas antigos (`hint` `version`); os arquivos soltos somem no próximo envio de cada conta (`_sweep`).
+- O modo de comparar YIN e SwiftF0 só existe no branch `teste-swiftf0` (0.29.2).

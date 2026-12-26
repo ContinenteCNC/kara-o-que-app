@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.30.0 (em teste, branch swiftf0)
+
+- A voz ao vivo é medida pelo SwiftF0, no lugar do YIN, para todos e sem opção (decisão do dono, depois de comparar os dois
+  cantando). A curva da voz original continua com o YIN.
+- Os placares local e mundial recomeçam, porque a nota sai de outra conta: as de antes ficam no histórico como "Cálculo antigo".
+  As gravações ficam. No mundial, `supabase/migrations/20261226060000_swiftf0.sql` apaga as notas de antes, na hora do Release.
+- Sai de Configurações o "Rigor da detecção", que só valia para o YIN, e saem as opções de teste da 0.29.
+
 ## 0.29.2 (em teste, branch teste-swiftf0)
 
 - Comparar YIN e SwiftF0: a curva do SwiftF0 fica laranja onde o YIN não achou altura (pedido do dono), e laranja apagado quando

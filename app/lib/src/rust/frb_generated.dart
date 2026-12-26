@@ -5503,8 +5503,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Frame dco_decode_frame(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 27)
-      throw Exception('unexpected arr length: expect 27 but see ${arr.length}');
+    if (arr.length != 23)
+      throw Exception('unexpected arr length: expect 23 but see ${arr.length}');
     return Frame(
       t: dco_decode_f_64(arr[0]),
       playing: dco_decode_bool(arr[1]),
@@ -5524,15 +5524,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       hz: dco_decode_opt_box_autoadd_f_64(arr[15]),
       curveT: dco_decode_list_prim_f_32_strict(arr[16]),
       curvePitch: dco_decode_list_prim_f_32_strict(arr[17]),
-      rivalT: dco_decode_list_prim_f_32_strict(arr[18]),
-      rivalPitch: dco_decode_list_prim_f_32_strict(arr[19]),
-      rivalHits: dco_decode_list_prim_f_32_strict(arr[20]),
-      rivalPoints: dco_decode_u_32(arr[21]),
-      hits: dco_decode_list_prim_f_32_strict(arr[22]),
-      line: dco_decode_opt_box_autoadd_u_32(arr[23]),
-      linePoints: dco_decode_u_32(arr[24]),
-      linePrecision: dco_decode_f_64(arr[25]),
-      lines: dco_decode_list_prim_f_32_strict(arr[26]),
+      hits: dco_decode_list_prim_f_32_strict(arr[18]),
+      line: dco_decode_opt_box_autoadd_u_32(arr[19]),
+      linePoints: dco_decode_u_32(arr[20]),
+      linePrecision: dco_decode_f_64(arr[21]),
+      lines: dco_decode_list_prim_f_32_strict(arr[22]),
     );
   }
 
@@ -5919,8 +5915,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Outcome dco_decode_outcome(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 25)
-      throw Exception('unexpected arr length: expect 25 but see ${arr.length}');
+    if (arr.length != 23)
+      throw Exception('unexpected arr length: expect 23 but see ${arr.length}');
     return Outcome(
       points: dco_decode_u_32(arr[0]),
       precision: dco_decode_f_64(arr[1]),
@@ -5942,11 +5938,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       changed: dco_decode_bool(arr[17]),
       exercise: dco_decode_bool(arr[18]),
       guest: dco_decode_bool(arr[19]),
-      trial: dco_decode_bool(arr[20]),
-      rivalPoints: dco_decode_opt_box_autoadd_u_32(arr[21]),
-      recorded: dco_decode_bool(arr[22]),
-      previousBest: dco_decode_opt_box_autoadd_i_64(arr[23]),
-      places: dco_decode_list_place(arr[24]),
+      recorded: dco_decode_bool(arr[20]),
+      previousBest: dco_decode_opt_box_autoadd_i_64(arr[21]),
+      places: dco_decode_list_place(arr[22]),
     );
   }
 
@@ -6225,47 +6219,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SettingsView dco_decode_settings_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 38)
-      throw Exception('unexpected arr length: expect 38 but see ${arr.length}');
+    if (arr.length != 35)
+      throw Exception('unexpected arr length: expect 35 but see ${arr.length}');
     return SettingsView(
       gateDb: dco_decode_f_64(arr[0]),
-      threshold: dco_decode_f_64(arr[1]),
-      delayMs: dco_decode_f_64(arr[2]),
-      calibratedAt: dco_decode_opt_String(arr[3]),
-      maxMb: dco_decode_f_64(arr[4]),
-      singMusic: dco_decode_f_64(arr[5]),
-      singVocal: dco_decode_f_64(arr[6]),
-      playbackVoice: dco_decode_f_64(arr[7]),
-      playbackMusic: dco_decode_f_64(arr[8]),
-      playbackVocal: dco_decode_f_64(arr[9]),
-      anyOctave: dco_decode_bool(arr[10]),
-      swiftF0: dco_decode_bool(arr[11]),
-      compareDetectors: dco_decode_bool(arr[12]),
-      record: dco_decode_bool(arr[13]),
-      sameVolume: dco_decode_bool(arr[14]),
-      fullScreen: dco_decode_bool(arr[15]),
-      showOriginal: dco_decode_bool(arr[16]),
-      showNeedle: dco_decode_bool(arr[17]),
-      showMomentum: dco_decode_bool(arr[18]),
-      difficulty: dco_decode_difficulty(arr[19]),
-      gaugeScale: dco_decode_f_64(arr[20]),
-      monitor: dco_decode_bool(arr[21]),
-      monitorDb: dco_decode_f_64(arr[22]),
-      youtubeParallel: dco_decode_f_64(arr[23]),
-      greenHits: dco_decode_bool(arr[24]),
-      usdbAutoPrepare: dco_decode_bool(arr[25]),
-      curveGap: dco_decode_f_64(arr[26]),
-      microphone: dco_decode_opt_String(arr[27]),
-      output: dco_decode_opt_String(arr[28]),
-      language: dco_decode_opt_String(arr[29]),
-      exportFolder: dco_decode_String(arr[30]),
-      recordingsFolder: dco_decode_String(arr[31]),
-      youtubeCookies: dco_decode_opt_String(arr[32]),
-      cookiesFile: dco_decode_opt_String(arr[33]),
-      usedMb: dco_decode_f_64(arr[34]),
-      songFolders: dco_decode_list_String(arr[35]),
-      uvr: dco_decode_opt_String(arr[36]),
-      version: dco_decode_String(arr[37]),
+      delayMs: dco_decode_f_64(arr[1]),
+      calibratedAt: dco_decode_opt_String(arr[2]),
+      maxMb: dco_decode_f_64(arr[3]),
+      singMusic: dco_decode_f_64(arr[4]),
+      singVocal: dco_decode_f_64(arr[5]),
+      playbackVoice: dco_decode_f_64(arr[6]),
+      playbackMusic: dco_decode_f_64(arr[7]),
+      playbackVocal: dco_decode_f_64(arr[8]),
+      anyOctave: dco_decode_bool(arr[9]),
+      record: dco_decode_bool(arr[10]),
+      sameVolume: dco_decode_bool(arr[11]),
+      fullScreen: dco_decode_bool(arr[12]),
+      showOriginal: dco_decode_bool(arr[13]),
+      showNeedle: dco_decode_bool(arr[14]),
+      showMomentum: dco_decode_bool(arr[15]),
+      difficulty: dco_decode_difficulty(arr[16]),
+      gaugeScale: dco_decode_f_64(arr[17]),
+      monitor: dco_decode_bool(arr[18]),
+      monitorDb: dco_decode_f_64(arr[19]),
+      youtubeParallel: dco_decode_f_64(arr[20]),
+      greenHits: dco_decode_bool(arr[21]),
+      usdbAutoPrepare: dco_decode_bool(arr[22]),
+      curveGap: dco_decode_f_64(arr[23]),
+      microphone: dco_decode_opt_String(arr[24]),
+      output: dco_decode_opt_String(arr[25]),
+      language: dco_decode_opt_String(arr[26]),
+      exportFolder: dco_decode_String(arr[27]),
+      recordingsFolder: dco_decode_String(arr[28]),
+      youtubeCookies: dco_decode_opt_String(arr[29]),
+      cookiesFile: dco_decode_opt_String(arr[30]),
+      usedMb: dco_decode_f_64(arr[31]),
+      songFolders: dco_decode_list_String(arr[32]),
+      uvr: dco_decode_opt_String(arr[33]),
+      version: dco_decode_String(arr[34]),
     );
   }
 
@@ -6380,8 +6371,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SongView dco_decode_song_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 48)
-      throw Exception('unexpected arr length: expect 48 but see ${arr.length}');
+    if (arr.length != 46)
+      throw Exception('unexpected arr length: expect 46 but see ${arr.length}');
     return SongView(
       artist: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
@@ -6414,23 +6405,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       gateDb: dco_decode_f_64(arr[28]),
       threshold: dco_decode_f_64(arr[29]),
       tolerance: dco_decode_f_64(arr[30]),
-      swiftF0: dco_decode_bool(arr[31]),
-      compare: dco_decode_bool(arr[32]),
-      window: dco_decode_u_32(arr[33]),
-      analyses: dco_decode_f_64(arr[34]),
-      minHz: dco_decode_f_64(arr[35]),
-      maxHz: dco_decode_f_64(arr[36]),
-      anyOctave: dco_decode_bool(arr[37]),
-      hasVocal: dco_decode_bool(arr[38]),
-      musicVolume: dco_decode_f_64(arr[39]),
-      vocalVolume: dco_decode_f_64(arr[40]),
-      record: dco_decode_bool(arr[41]),
-      best: dco_decode_opt_box_autoadd_i_64(arr[42]),
-      microphone: dco_decode_String(arr[43]),
-      output: dco_decode_String(arr[44]),
-      fallback: dco_decode_bool(arr[45]),
-      recordingsToDelete: dco_decode_u_32(arr[46]),
-      recordingsMaxMb: dco_decode_f_64(arr[47]),
+      window: dco_decode_u_32(arr[31]),
+      analyses: dco_decode_f_64(arr[32]),
+      minHz: dco_decode_f_64(arr[33]),
+      maxHz: dco_decode_f_64(arr[34]),
+      anyOctave: dco_decode_bool(arr[35]),
+      hasVocal: dco_decode_bool(arr[36]),
+      musicVolume: dco_decode_f_64(arr[37]),
+      vocalVolume: dco_decode_f_64(arr[38]),
+      record: dco_decode_bool(arr[39]),
+      best: dco_decode_opt_box_autoadd_i_64(arr[40]),
+      microphone: dco_decode_String(arr[41]),
+      output: dco_decode_String(arr[42]),
+      fallback: dco_decode_bool(arr[43]),
+      recordingsToDelete: dco_decode_u_32(arr[44]),
+      recordingsMaxMb: dco_decode_f_64(arr[45]),
     );
   }
 
@@ -7068,10 +7057,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_hz = sse_decode_opt_box_autoadd_f_64(deserializer);
     var var_curveT = sse_decode_list_prim_f_32_strict(deserializer);
     var var_curvePitch = sse_decode_list_prim_f_32_strict(deserializer);
-    var var_rivalT = sse_decode_list_prim_f_32_strict(deserializer);
-    var var_rivalPitch = sse_decode_list_prim_f_32_strict(deserializer);
-    var var_rivalHits = sse_decode_list_prim_f_32_strict(deserializer);
-    var var_rivalPoints = sse_decode_u_32(deserializer);
     var var_hits = sse_decode_list_prim_f_32_strict(deserializer);
     var var_line = sse_decode_opt_box_autoadd_u_32(deserializer);
     var var_linePoints = sse_decode_u_32(deserializer);
@@ -7096,10 +7081,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       hz: var_hz,
       curveT: var_curveT,
       curvePitch: var_curvePitch,
-      rivalT: var_rivalT,
-      rivalPitch: var_rivalPitch,
-      rivalHits: var_rivalHits,
-      rivalPoints: var_rivalPoints,
       hits: var_hits,
       line: var_line,
       linePoints: var_linePoints,
@@ -7716,8 +7697,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_changed = sse_decode_bool(deserializer);
     var var_exercise = sse_decode_bool(deserializer);
     var var_guest = sse_decode_bool(deserializer);
-    var var_trial = sse_decode_bool(deserializer);
-    var var_rivalPoints = sse_decode_opt_box_autoadd_u_32(deserializer);
     var var_recorded = sse_decode_bool(deserializer);
     var var_previousBest = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_places = sse_decode_list_place(deserializer);
@@ -7742,8 +7721,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       changed: var_changed,
       exercise: var_exercise,
       guest: var_guest,
-      trial: var_trial,
-      rivalPoints: var_rivalPoints,
       recorded: var_recorded,
       previousBest: var_previousBest,
       places: var_places,
@@ -8055,7 +8032,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SettingsView sse_decode_settings_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_gateDb = sse_decode_f_64(deserializer);
-    var var_threshold = sse_decode_f_64(deserializer);
     var var_delayMs = sse_decode_f_64(deserializer);
     var var_calibratedAt = sse_decode_opt_String(deserializer);
     var var_maxMb = sse_decode_f_64(deserializer);
@@ -8065,8 +8041,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_playbackMusic = sse_decode_f_64(deserializer);
     var var_playbackVocal = sse_decode_f_64(deserializer);
     var var_anyOctave = sse_decode_bool(deserializer);
-    var var_swiftF0 = sse_decode_bool(deserializer);
-    var var_compareDetectors = sse_decode_bool(deserializer);
     var var_record = sse_decode_bool(deserializer);
     var var_sameVolume = sse_decode_bool(deserializer);
     var var_fullScreen = sse_decode_bool(deserializer);
@@ -8094,7 +8068,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_version = sse_decode_String(deserializer);
     return SettingsView(
       gateDb: var_gateDb,
-      threshold: var_threshold,
       delayMs: var_delayMs,
       calibratedAt: var_calibratedAt,
       maxMb: var_maxMb,
@@ -8104,8 +8077,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       playbackMusic: var_playbackMusic,
       playbackVocal: var_playbackVocal,
       anyOctave: var_anyOctave,
-      swiftF0: var_swiftF0,
-      compareDetectors: var_compareDetectors,
       record: var_record,
       sameVolume: var_sameVolume,
       fullScreen: var_fullScreen,
@@ -8287,8 +8258,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_gateDb = sse_decode_f_64(deserializer);
     var var_threshold = sse_decode_f_64(deserializer);
     var var_tolerance = sse_decode_f_64(deserializer);
-    var var_swiftF0 = sse_decode_bool(deserializer);
-    var var_compare = sse_decode_bool(deserializer);
     var var_window = sse_decode_u_32(deserializer);
     var var_analyses = sse_decode_f_64(deserializer);
     var var_minHz = sse_decode_f_64(deserializer);
@@ -8336,8 +8305,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       gateDb: var_gateDb,
       threshold: var_threshold,
       tolerance: var_tolerance,
-      swiftF0: var_swiftF0,
-      compare: var_compare,
       window: var_window,
       analyses: var_analyses,
       minHz: var_minHz,
@@ -9045,10 +9012,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_box_autoadd_f_64(self.hz, serializer);
     sse_encode_list_prim_f_32_strict(self.curveT, serializer);
     sse_encode_list_prim_f_32_strict(self.curvePitch, serializer);
-    sse_encode_list_prim_f_32_strict(self.rivalT, serializer);
-    sse_encode_list_prim_f_32_strict(self.rivalPitch, serializer);
-    sse_encode_list_prim_f_32_strict(self.rivalHits, serializer);
-    sse_encode_u_32(self.rivalPoints, serializer);
     sse_encode_list_prim_f_32_strict(self.hits, serializer);
     sse_encode_opt_box_autoadd_u_32(self.line, serializer);
     sse_encode_u_32(self.linePoints, serializer);
@@ -9631,8 +9594,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.changed, serializer);
     sse_encode_bool(self.exercise, serializer);
     sse_encode_bool(self.guest, serializer);
-    sse_encode_bool(self.trial, serializer);
-    sse_encode_opt_box_autoadd_u_32(self.rivalPoints, serializer);
     sse_encode_bool(self.recorded, serializer);
     sse_encode_opt_box_autoadd_i_64(self.previousBest, serializer);
     sse_encode_list_place(self.places, serializer);
@@ -9848,7 +9809,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_settings_view(SettingsView self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self.gateDb, serializer);
-    sse_encode_f_64(self.threshold, serializer);
     sse_encode_f_64(self.delayMs, serializer);
     sse_encode_opt_String(self.calibratedAt, serializer);
     sse_encode_f_64(self.maxMb, serializer);
@@ -9858,8 +9818,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_f_64(self.playbackMusic, serializer);
     sse_encode_f_64(self.playbackVocal, serializer);
     sse_encode_bool(self.anyOctave, serializer);
-    sse_encode_bool(self.swiftF0, serializer);
-    sse_encode_bool(self.compareDetectors, serializer);
     sse_encode_bool(self.record, serializer);
     sse_encode_bool(self.sameVolume, serializer);
     sse_encode_bool(self.fullScreen, serializer);
@@ -9998,8 +9956,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_f_64(self.gateDb, serializer);
     sse_encode_f_64(self.threshold, serializer);
     sse_encode_f_64(self.tolerance, serializer);
-    sse_encode_bool(self.swiftF0, serializer);
-    sse_encode_bool(self.compare, serializer);
     sse_encode_u_32(self.window, serializer);
     sse_encode_f_64(self.analyses, serializer);
     sse_encode_f_64(self.minHz, serializer);

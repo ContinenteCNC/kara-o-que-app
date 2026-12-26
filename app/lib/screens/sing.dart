@@ -67,9 +67,6 @@ class _SingScreenState extends State<SingScreen>
   int _needleNote = 0;
   bool _diagnostics = false;
 
-  /// Comparando os detectores: um painel para cada um, em vez das curvas juntas (tecla T).
-  bool _apart = false;
-
   /// Tempo sem quadro novo que já se percebe.
   static const _stallMs = 100;
   Duration _lastTick = Duration.zero;
@@ -241,11 +238,6 @@ class _SingScreenState extends State<SingScreen>
     final s = _song;
     String n(double v, [int d = 2]) => decimal(v, d);
     return tr.detectionParams(
-      s.compare
-          ? 'YIN + SwiftF0'
-          : s.swiftF0
-          ? 'SwiftF0'
-          : 'YIN',
       n(s.threshold),
       '${s.gateDb.round()}',
       '${s.window}',
@@ -287,10 +279,6 @@ class _SingScreenState extends State<SingScreen>
       LogicalKeyboardKey.keyL => () {
         setState(() => _greenHits = !_greenHits);
         unawaited(_show(_greenHits ? tr.greenHitsOn : tr.greenHitsOff));
-      },
-      LogicalKeyboardKey.keyT when _song.compare => () {
-        setState(() => _apart = !_apart);
-        unawaited(_show(_apart ? tr.curvesApart : tr.curvesTogether));
       },
       LogicalKeyboardKey.keyG when _voiceFile != null => () {
         _voiceVolume = volumeStep(_voiceVolume);
@@ -344,7 +332,6 @@ class _SingScreenState extends State<SingScreen>
               ('G', tr.keyMonitor),
               ('L', tr.keyGreenHits),
               ('Shift', tr.keyLouder),
-              if (_song.compare) ('T', tr.keySplit),
               ('D', tr.keyDiagnostics),
               ('Esc', tr.keyStop),
             ]),
@@ -424,7 +411,7 @@ class _SingScreenState extends State<SingScreen>
                   spacing: 8,
                   children: [
                     LevelBars(l.$1 * 10 + 5, clipping: l.$2),
-                    // Verde: passou no volume mínimo e no rigor da detecção (há altura).
+                    // Verde: passou no volume mínimo e a rede tem confiança (há altura).
                     Tooltip(
                       message: tr.voiceHeard,
                       // Sem animação: troca de cor no mesmo quadro (o CircleAvatar desbota).
@@ -443,104 +430,28 @@ class _SingScreenState extends State<SingScreen>
             ],
           ),
         ),
-        if (_song.compare)
-          _bothPoints()
-        else
-          SizedBox(
-            width: 150,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  tr.pointsCaps,
-                  style: inter(
-                    11,
-                    weight: FontWeight.w600,
-                    color: Palco.secondary,
-                  ),
-                ),
-                _watch(
-                  (f) => f.points,
-                  (p) => Text(
-                    points(p),
-                    style: sora(34, FontWeight.w800).copyWith(height: 1.1),
-                  ),
-                ),
-              ],
-            ),
-          ),
-      ],
-    ),
-  );
-
-  /// Legenda das curvas, com a nota de cada detector.
-  Widget _bothPoints() {
-    Widget row(String name, Color color, int Function(Frame) pick) => Row(
-      spacing: 8,
-      children: [
-        Container(
-          width: 18,
-          height: 5,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(3),
-          ),
-        ),
-        Expanded(
-          child: Text(name, style: inter(13, weight: FontWeight.w600)),
-        ),
-        _watch(
-          pick,
-          (p) => Text(
-            points(p),
-            style: sora(24, FontWeight.w800).copyWith(height: 1.2),
-          ),
-        ),
-      ],
-    );
-    return SizedBox(
-      width: 190,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          row('YIN', yinColor, (f) => f.points),
-          row('SwiftF0', swiftF0Color, (f) => f.rivalPoints),
-          Row(
-            spacing: 8,
+        SizedBox(
+          width: 150,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Container(width: 18, height: 4, color: onlySwiftF0Color),
-              Text(tr.onlySwiftF0, style: inter(11, color: Palco.secondary)),
+              Text(
+                tr.pointsCaps,
+                style: inter(
+                  11,
+                  weight: FontWeight.w600,
+                  color: Palco.secondary,
+                ),
+              ),
+              _watch(
+                (f) => f.points,
+                (p) => Text(
+                  points(p),
+                  style: sora(34, FontWeight.w800).copyWith(height: 1.1),
+                ),
+              ),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _curves([Voices voices = Voices.both]) => RepaintBoundary(
-    child: CustomPaint(
-      painter: NotesPainter(
-        _song,
-        _frame,
-        original: _showOriginal ? _original : null,
-        greenHits: _greenHits,
-        voices: voices,
-      ),
-    ),
-  );
-
-  Widget _panel(Voices voices, String name, Color color) => Expanded(
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        _curves(voices),
-        Positioned(
-          right: 32,
-          bottom: 8,
-          child: Text(
-            name,
-            style: inter(14, weight: FontWeight.w700, color: color),
           ),
         ),
       ],
@@ -554,16 +465,16 @@ class _SingScreenState extends State<SingScreen>
     fit: StackFit.expand,
     children: [
       Positioned.fill(
-        child: _song.compare && _apart
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _panel(Voices.main, 'YIN', yinColor),
-                  Container(height: 2, color: Palco.veil(.2)),
-                  _panel(Voices.rival, 'SwiftF0', swiftF0Color),
-                ],
-              )
-            : _curves(),
+        child: RepaintBoundary(
+          child: CustomPaint(
+            painter: NotesPainter(
+              _song,
+              _frame,
+              original: _showOriginal ? _original : null,
+              greenHits: _greenHits,
+            ),
+          ),
+        ),
       ),
       if (_song.golden > 0)
         Positioned(

@@ -10,8 +10,9 @@ use unicode_normalization::UnicodeNormalization;
 use unicode_normalization::char::is_combining_mark;
 
 pub const MAX_NAME: usize = 30;
-/// Versão da conta da nota. 1 = antiga (só as notas por onde passou): não entra nos recordes.
-pub const CALC: i64 = 2;
+/// Versão da conta da nota; só a de hoje entra nos recordes. 1 = só as notas por onde passou; 2 = voz medida pelo YIN
+/// (até a 0.29); 3 = pelo SwiftF0.
+pub const CALC: i64 = 3;
 /// Cantou menos que isto das notas: é treino.
 pub const PRACTICE_COVERAGE: f64 = 0.80;
 const SCHEMA_VERSION: i64 = 1;
@@ -270,7 +271,7 @@ pub struct Record {
 const ORIGINAL: &str = "s.transpose = 0 AND COALESCE(s.speed, 100) = 100";
 /// O que entra no recorde: completa, no ranking, na conta atual e no tom e andamento originais.
 /// O convidado nunca entra (pedido do dono, 0.16): nem nas sessões antigas dele.
-const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 2 AND s.score IS NOT NULL \
+const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 3 AND s.score IS NOT NULL \
     AND s.transpose = 0 AND COALESCE(s.speed, 100) = 100 \
     AND COALESCE(s.user_id, 0) NOT IN \
         (SELECT CAST(value AS INTEGER) FROM settings WHERE key = 'guest_user')";
@@ -533,10 +534,10 @@ impl Db {
 
     /// Sessões esperando envio da conta, da mais antiga para a mais nova.
     pub fn pending_uploads(&self, account: &str) -> Result<Vec<Session>> {
-        // Uma sessão em outro tom que já estava na fila (antes da 0.12.1) não sai mais.
+        // Não saem mais: em outro tom (na fila desde antes da 0.12.1) ou com a nota do YIN (antes da 0.30).
         let mut q = self.sql.prepare(&format!(
             "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
-             WHERE s.upload = 'pending' AND s.shared = 1 AND u.account = ?1 AND {ORIGINAL} \
+             WHERE s.upload = 'pending' AND s.calc = {CALC} AND s.shared = 1 AND u.account = ?1 AND {ORIGINAL} \
              ORDER BY s.started_at, s.id"
         ))?;
         let rows = q.query_map([account], Session::read)?;
@@ -1058,7 +1059,7 @@ mod tests {
         let changes: [fn(&mut Session); 10] = [
             |s| s.transpose = 2,
             |s| s.speed = Some(80),
-            |s| s.calc = 1,
+            |s| s.calc = CALC - 1,
             |s| s.score = None,
             |s| s.completed = false,
             |s| s.ranked = false,

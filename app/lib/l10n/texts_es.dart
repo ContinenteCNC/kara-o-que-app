@@ -1240,48 +1240,6 @@ class TextsEs extends Texts {
       'Cantar la misma nota más grave o más aguda también cuenta';
 
   @override
-  String get swiftF0 => 'Detector SwiftF0 (em teste)';
-
-  @override
-  String get swiftF0Hint =>
-      'Mede a voz por uma rede neural: menos falhas e saltos de oitava, e usa mais o processador. Vale a partir da próxima música. Com ele a nota fica só no histórico';
-
-  @override
-  String get trialOffBoard =>
-      'Detector em teste: fica só no histórico, fora do placar';
-
-  @override
-  String get compareDetectors => 'Comparar YIN e SwiftF0 (em teste)';
-
-  @override
-  String get compareDetectorsHint =>
-      'Os dois ouvem a mesma voz, do microfone ou de um arquivo, e as duas curvas aparecem com a nota de cada um. Vale a partir da próxima música; a nota fica só no histórico';
-
-  @override
-  String get keySplit => 'juntas ou separadas';
-
-  @override
-  String get curvesTogether => 'Curvas juntas';
-
-  @override
-  String get curvesApart => 'Um painel para cada detector';
-
-  @override
-  String compareOffBoard(String yin, String swift) {
-    return 'YIN $yin · SwiftF0 $swift · só no histórico';
-  }
-
-  @override
-  String get onlySwiftF0 => 'só o SwiftF0 achou';
-
-  @override
-  String get strictness => 'Rigor de la detección';
-
-  @override
-  String get strictnessHint =>
-      'Avanzado. Más alto sigue más la voz, con más errores. El predeterminado es 0,15.';
-
-  @override
   String get whenSinging => 'AL CANTAR';
 
   @override
@@ -1870,7 +1828,6 @@ class TextsEs extends Texts {
 
   @override
   String detectionParams(
-    String detector,
     String yin,
     String gate,
     String window,
@@ -1881,7 +1838,7 @@ class TextsEs extends Texts {
     String delay,
     String fold,
   ) {
-    return '$detector $yin · volumen mínimo $gate dB · ventana $window · $low–$high Hz · $rate/s · acierto ±$tol · retardo $delay ms · octava $fold';
+    return 'SwiftF0 $yin · volumen mínimo $gate dB · ventana $window · $low–$high Hz · $rate/s · acierto ±$tol · retardo $delay ms · octava $fold';
   }
 
   @override

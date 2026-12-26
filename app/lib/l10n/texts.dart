@@ -2276,78 +2276,6 @@ abstract class Texts {
   /// **'Cantar a mesma nota mais grave ou mais aguda também vale'**
   String get anyOctaveHint;
 
-  /// No description provided for @swiftF0.
-  ///
-  /// In pt, this message translates to:
-  /// **'Detector SwiftF0 (em teste)'**
-  String get swiftF0;
-
-  /// No description provided for @swiftF0Hint.
-  ///
-  /// In pt, this message translates to:
-  /// **'Mede a voz por uma rede neural: menos falhas e saltos de oitava, e usa mais o processador. Vale a partir da próxima música. Com ele a nota fica só no histórico'**
-  String get swiftF0Hint;
-
-  /// No description provided for @trialOffBoard.
-  ///
-  /// In pt, this message translates to:
-  /// **'Detector em teste: fica só no histórico, fora do placar'**
-  String get trialOffBoard;
-
-  /// No description provided for @compareDetectors.
-  ///
-  /// In pt, this message translates to:
-  /// **'Comparar YIN e SwiftF0 (em teste)'**
-  String get compareDetectors;
-
-  /// No description provided for @compareDetectorsHint.
-  ///
-  /// In pt, this message translates to:
-  /// **'Os dois ouvem a mesma voz, do microfone ou de um arquivo, e as duas curvas aparecem com a nota de cada um. Vale a partir da próxima música; a nota fica só no histórico'**
-  String get compareDetectorsHint;
-
-  /// No description provided for @keySplit.
-  ///
-  /// In pt, this message translates to:
-  /// **'juntas ou separadas'**
-  String get keySplit;
-
-  /// No description provided for @curvesTogether.
-  ///
-  /// In pt, this message translates to:
-  /// **'Curvas juntas'**
-  String get curvesTogether;
-
-  /// No description provided for @curvesApart.
-  ///
-  /// In pt, this message translates to:
-  /// **'Um painel para cada detector'**
-  String get curvesApart;
-
-  /// No description provided for @compareOffBoard.
-  ///
-  /// In pt, this message translates to:
-  /// **'YIN {yin} · SwiftF0 {swift} · só no histórico'**
-  String compareOffBoard(String yin, String swift);
-
-  /// No description provided for @onlySwiftF0.
-  ///
-  /// In pt, this message translates to:
-  /// **'só o SwiftF0 achou'**
-  String get onlySwiftF0;
-
-  /// No description provided for @strictness.
-  ///
-  /// In pt, this message translates to:
-  /// **'Rigor da detecção'**
-  String get strictness;
-
-  /// No description provided for @strictnessHint.
-  ///
-  /// In pt, this message translates to:
-  /// **'Avançado. Mais alto acompanha mais a voz, com mais erros. O padrão é 0,15.'**
-  String get strictnessHint;
-
   /// No description provided for @whenSinging.
   ///
   /// In pt, this message translates to:
@@ -3377,9 +3305,8 @@ abstract class Texts {
   /// No description provided for @detectionParams.
   ///
   /// In pt, this message translates to:
-  /// **'{detector} {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}'**
+  /// **'SwiftF0 {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}'**
   String detectionParams(
-    String detector,
     String yin,
     String gate,
     String window,

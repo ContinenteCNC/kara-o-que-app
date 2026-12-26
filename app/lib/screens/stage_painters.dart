@@ -7,24 +7,10 @@ import '../src/rust/api/stage.dart';
 import '../theme.dart';
 import 'momentum.dart';
 
-/// Comparando os detectores: a curva do YIN (a principal), a do SwiftF0 ou as duas.
-enum Voices { main, rival, both }
-
-const yinColor = Palco.text;
-const swiftF0Color = Color(0xFF00D5FF);
-
-/// A curva do SwiftF0 onde o YIN não achou altura.
-const onlySwiftF0Color = Color(0xFFFF8A1F);
-
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
-  NotesPainter(
-    this.song,
-    this.frame, {
-    this.original,
-    this.greenHits = false,
-    this.voices = Voices.both,
-  }) : super(repaint: frame) {
+  NotesPainter(this.song, this.frame, {this.original, this.greenHits = false})
+    : super(repaint: frame) {
     // Uma faixa por semitom e dois semitons de folga em cima e embaixo, como no Karaokê 1.x.
     _low = song.low - 2.5;
     _high = song.high + 2.5;
@@ -39,9 +25,6 @@ class NotesPainter extends CustomPainter {
   /// Acertos em verde (tecla L), como no Karaokê 1.x: caixa acertada verde e a curva verde por cima
   /// dela, branca no resto; 5 px, sem contorno. Desligado: a mesma caixa verde e a curva toda branca com contorno.
   final bool greenHits;
-
-  /// Comparando os detectores (`song.compare`): de quem é a curva deste painel.
-  final Voices voices;
   late final double _low;
   late final double _high;
 
@@ -99,9 +82,7 @@ class NotesPainter extends CustomPainter {
     }
 
     // Nome de cada semitom à esquerda, como no Karaokê 1.x (0 = C4).
-    // Num painel baixo eles ficariam uns sobre os outros: só um sim, um não.
     for (var p = _low.ceil(); p <= _high.floor(); p++) {
-      if (perSemitone < 13 && p.isOdd) continue;
       final label = _label(p);
       label.paint(canvas, Offset(6, y(p.toDouble()) - label.height / 2));
     }
@@ -152,17 +133,9 @@ class NotesPainter extends CustomPainter {
 
     // Caixa acertada: o mesmo verde nos dois modos (0.10.9, pedido do dono).
     final hit = Paint()..color = const Color(0xFF5AEB82);
-    // Com as duas curvas juntas, o verde seria de qual delas? Só aparece nos painéis separados.
-    final hits = !song.compare
-        ? f.hits
-        : switch (voices) {
-            Voices.main => f.hits,
-            Voices.rival => f.rivalHits,
-            Voices.both => const <double>[],
-          };
-    for (var i = 0; i + 2 < hits.length; i += 3) {
-      final n = song.notes[hits[i].toInt()];
-      canvas.drawRRect(box(hits[i + 1], hits[i + 2], n.pitch, 2), hit);
+    for (var i = 0; i + 2 < f.hits.length; i += 3) {
+      final n = song.notes[f.hits[i].toInt()];
+      canvas.drawRRect(box(f.hits[i + 1], f.hits[i + 2], n.pitch, 2), hit);
     }
 
     if (original case final o?) {
@@ -184,29 +157,15 @@ class NotesPainter extends CustomPainter {
       canvas.drawPath(
         path,
         Paint()
-          // Comparando, o laranja é de onde só o SwiftF0 achou altura.
-          ..color = song.compare ? Palco.secondary : Palco.original
+          ..color = Palco.original
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.5
           ..strokeJoin = StrokeJoin.round,
       );
     }
 
-    final now = size.width * nowAt;
-    final dash = Paint()
-      ..color = Palco.text.withValues(alpha: .35)
-      ..strokeWidth = 2;
-    void present() {
-      for (var top = 0.0; top < size.height; top += 10) {
-        canvas.drawLine(Offset(now, top), Offset(now, top + 4), dash);
-      }
-    }
-
-    if (song.compare) {
-      _compared(canvas, f, x, y);
-      present();
-      return;
-    }
+    final curve = Path(), green = Path();
+    double? lastT, lastPitch;
     bool inHit(double t) {
       for (var i = 0; i + 2 < f.hits.length; i += 3) {
         if (t >= f.hits[i + 1] && t <= f.hits[i + 2]) return true;
@@ -214,15 +173,41 @@ class NotesPainter extends CustomPainter {
       return false;
     }
 
-    final ([curve, green], tip) = _trace(
-      f,
-      f.curveT,
-      f.curvePitch,
-      2,
-      (t) => greenHits && inHit(t) ? 1 : 0,
-      x,
-      y,
-    );
+    // Os pontos chegam em rajadas (de 0 a 3 por quadro de tela; a ponta oscila uns ±15 ms em volta
+    // do agora). A curva vai só até um instante que anda junto com a música, um pouco antes do
+    // agora: a ponta desliza em vez de pular.
+    final cut = f.t - _settle;
+    // Falha = tempo sem altura entre dois pontos com altura: a distância entre eles menos um passo da
+    // análise. Até `song.curveGap` a linha passa por cima; 0 = quebra em toda falha, como no Karaokê 1.x.
+    final step = song.analyses > 0 ? 1 / song.analyses : 1 / 60;
+    final maxApart = song.curveGap + step * 1.5;
+    for (var i = 0; i < f.curveT.length; i++) {
+      var t = f.curveT[i].toDouble(), pitch = f.curvePitch[i].toDouble();
+      if (pitch.isNaN) continue;
+      if (t > cut) {
+        if (lastT == null || lastT >= cut || t - lastT > maxApart) break;
+        // Último pedaço: até o corte, no meio do caminho entre os dois pontos.
+        pitch = lastPitch! + (pitch - lastPitch) * (cut - lastT) / (t - lastT);
+        t = cut;
+      }
+      final joined =
+          lastT != null &&
+          t - lastT <= maxApart &&
+          (pitch - lastPitch!).abs() < _jump;
+      if (joined && greenHits && inHit(t)) {
+        green
+          ..moveTo(x(lastT), y(lastPitch))
+          ..lineTo(x(t), y(pitch));
+        curve.moveTo(x(t), y(pitch));
+      } else if (joined) {
+        curve.lineTo(x(t), y(pitch));
+      } else {
+        curve.moveTo(x(t), y(pitch));
+      }
+      lastT = t;
+      lastPitch = pitch;
+      if (t >= cut) break;
+    }
     if (song.showMomentum) _trail(canvas, f, x, y);
     // Curva branca, como no Karaokê 1.x.
     final line = Paint()
@@ -262,156 +247,21 @@ class NotesPainter extends CustomPainter {
         ..drawPath(curve, Paint.from(line)..strokeWidth = 3.5);
     }
 
-    present();
-    if (tip != null) _tip(canvas, f, tip, x, y, Palco.text);
-  }
-
-  /// A voz chega um pouco depois do som: uma bolinha pequena na ponta da curva, como no 1.x.
-  void _tip(
-    Canvas canvas,
-    Frame f,
-    (double, double) tip,
-    double Function(double) x,
-    double Function(double) y,
-    Color color,
-  ) {
-    if (f.t - tip.$1 >= .3) return;
-    canvas.drawCircle(Offset(x(tip.$1), y(tip.$2)), 6, Paint()..color = color);
-  }
-
-  /// As curvas dos dois detectores, ou só a deste painel. Juntas, a do YIN é uma faixa larga e a do SwiftF0, um fio
-  /// por dentro dela: onde concordam, as duas continuam à vista.
-  void _compared(
-    Canvas canvas,
-    Frame f,
-    double Function(double) x,
-    double Function(double) y,
-  ) {
-    final together = voices == Voices.both;
-    void draw(
-      List<double> t,
-      List<double> pitch,
-      List<Color> colors,
-      int Function(double) part,
-      double width,
-    ) {
-      final (parts, tip) = _trace(f, t, pitch, colors.length, part, x, y);
-      final line = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round;
-      for (final path in parts) {
-        canvas.drawPath(
-          path,
-          Paint.from(line)
-            ..strokeWidth = width + 2.5
-            ..color = Palco.background.withValues(alpha: .8),
-        );
-      }
-      for (final (i, path) in parts.indexed) {
-        canvas.drawPath(
-          path,
-          Paint.from(line)
-            ..strokeWidth = width
-            ..color = colors[i],
-        );
-      }
-      if (tip != null) _tip(canvas, f, tip, x, y, colors[part(tip.$1)]);
+    final now = size.width * nowAt;
+    final dash = Paint()
+      ..color = Palco.text.withValues(alpha: .35)
+      ..strokeWidth = 2;
+    for (var top = 0.0; top < size.height; top += 10) {
+      canvas.drawLine(Offset(now, top), Offset(now, top + 4), dash);
     }
-
-    // Só o SwiftF0 achou altura: laranja. Fora de qualquer nota, onde pode ser um engano dele, laranja apagado.
-    int only(double t) {
-      if (_heardAt(f.curveT, f.curvePitch, t)) return 0;
-      return song.notes.any((n) => n.start <= t && t <= n.end) ? 1 : 2;
-    }
-
-    if (voices != Voices.rival) {
-      draw(
-        f.curveT,
-        f.curvePitch,
-        const [yinColor],
-        (_) => 0,
-        together ? 8 : 3.5,
+    // A voz chega um pouco depois do som: uma bolinha branca pequena na ponta da curva, como no 1.x.
+    if (lastT != null && f.t - lastT < .3) {
+      canvas.drawCircle(
+        Offset(x(lastT), y(lastPitch!)),
+        6,
+        Paint()..color = Palco.text,
       );
     }
-    if (voices != Voices.main) {
-      draw(
-        f.rivalT,
-        f.rivalPitch,
-        [
-          swiftF0Color,
-          onlySwiftF0Color,
-          onlySwiftF0Color.withValues(alpha: .5),
-        ],
-        only,
-        together ? 3 : 3.5,
-      );
-    }
-  }
-
-  /// O ponto mais próximo de `t` tem altura? Sem nenhum ponto por perto não dá para dizer que falhou.
-  static bool _heardAt(List<double> ts, List<double> pitches, double t) {
-    var low = 0, high = ts.length;
-    while (low < high) {
-      final middle = (low + high) ~/ 2;
-      ts[middle] < t ? low = middle + 1 : high = middle;
-    }
-    if (low == ts.length || (low > 0 && t - ts[low - 1] < ts[low] - t)) low--;
-    if (low < 0 || (ts[low] - t).abs() > .03) return true;
-    return !pitches[low].isNaN;
-  }
-
-  /// A curva em `count` partes, conforme `part` do instante, e a ponta (instante e altura).
-  (List<Path>, (double, double)?) _trace(
-    Frame f,
-    List<double> ts,
-    List<double> pitches,
-    int count,
-    int Function(double) part,
-    double Function(double) x,
-    double Function(double) y,
-  ) {
-    final paths = [for (var i = 0; i < count; i++) Path()];
-    final curve = paths.first;
-    double? lastT, lastPitch;
-
-    // Os pontos chegam em rajadas (de 0 a 3 por quadro de tela; a ponta oscila uns ±15 ms em volta
-    // do agora). A curva vai só até um instante que anda junto com a música, um pouco antes do
-    // agora: a ponta desliza em vez de pular.
-    final cut = f.t - _settle;
-    // Falha = tempo sem altura entre dois pontos com altura: a distância entre eles menos um passo da
-    // análise. Até `song.curveGap` a linha passa por cima; 0 = quebra em toda falha, como no Karaokê 1.x.
-    final step = song.analyses > 0 ? 1 / song.analyses : 1 / 60;
-    final maxApart = song.curveGap + step * 1.5;
-    for (var i = 0; i < ts.length; i++) {
-      var t = ts[i], pitch = pitches[i];
-      if (pitch.isNaN) continue;
-      if (t > cut) {
-        if (lastT == null || lastT >= cut || t - lastT > maxApart) break;
-        // Último pedaço: até o corte, no meio do caminho entre os dois pontos.
-        pitch = lastPitch! + (pitch - lastPitch) * (cut - lastT) / (t - lastT);
-        t = cut;
-      }
-      final joined =
-          lastT != null &&
-          t - lastT <= maxApart &&
-          (pitch - lastPitch!).abs() < _jump;
-      final at = joined ? part(t) : 0;
-      if (at > 0) {
-        paths[at]
-          ..moveTo(x(lastT!), y(lastPitch!))
-          ..lineTo(x(t), y(pitch));
-        curve.moveTo(x(t), y(pitch));
-      } else if (joined) {
-        curve.lineTo(x(t), y(pitch));
-      } else {
-        curve.moveTo(x(t), y(pitch));
-      }
-      lastT = t;
-      lastPitch = pitch;
-      if (t >= cut) break;
-    }
-    return (paths, lastT == null ? null : (lastT, lastPitch!));
   }
 
   /// Rastro do embalo, por baixo da curva: faíscas, depois também fumaça, depois fogo. Nasce forte na ponta e esmaece
@@ -472,10 +322,7 @@ class NotesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(NotesPainter old) =>
-      old.song != song ||
-      old.frame != frame ||
-      old.original != original ||
-      old.voices != voices;
+      old.song != song || old.frame != frame || old.original != original;
 }
 
 /// Forma de onda da música com a da voz por cima, a precisão de cada frase e o ponto atual.
