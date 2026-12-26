@@ -406,6 +406,7 @@ impl Session {
             gate_db: 0.0,
             threshold: 0.0,
             tolerance: koq_core::score::TOLERANCE,
+            swift_f0: false,
             window: koq_core::pitch::WINDOW as u32,
             analyses: koq_audio::live::FPS,
             min_hz: koq_core::pitch::MIN_HZ,

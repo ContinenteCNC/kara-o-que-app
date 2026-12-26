@@ -698,6 +698,9 @@
   "sensitivityHint": "Volume mínimo para contar como voz. Mais baixo ouve sons mais fracos.",
   "anyOctave": "Aceitar qualquer oitava",
   "anyOctaveHint": "Cantar a mesma nota mais grave ou mais aguda também vale",
+  "swiftF0": "Detector SwiftF0 (em teste)",
+  "swiftF0Hint": "Mede a voz por uma rede neural: menos falhas e saltos de oitava, e usa mais o processador. Vale a partir da próxima música. Com ele a nota fica só no histórico",
+  "trialOffBoard": "Detector em teste: fica só no histórico, fora do placar",
   "strictness": "Rigor da detecção",
   "strictnessHint": "Avançado. Mais alto acompanha mais a voz, com mais erros. O padrão é 0,15.",
   "whenSinging": "AO CANTAR",
@@ -1064,11 +1067,14 @@
   "greenHitsHint": "A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música",
   "curveGap": "Ligar falhas curtas da curva",
   "curveGapHint": "Falha da detecção até este tamanho é ligada por cima; 0 = a curva quebra em toda falha. Não muda a nota",
-  "detectionParams": "YIN {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}",
+  "detectionParams": "{detector} {yin} · volume mínimo {gate} dB · janela {window} · {low}–{high} Hz · {rate}/s · acerto ±{tol} · atraso {delay} ms · dobra de oitava {fold}",
   "foldOn": "ligada",
   "foldOff": "desligada",
   "@detectionParams": {
     "placeholders": {
+      "detector": {
+        "type": "String"
+      },
       "yin": {
         "type": "String"
       },

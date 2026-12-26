@@ -77,6 +77,8 @@ impl Number {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Toggle {
     AnyOctave,
+    /// EM TESTE: o SwiftF0 mede a voz no lugar do YIN, da próxima música que abrir em diante.
+    SwiftF0,
     /// A gravação começa ligada.
     Record,
     SameVolume,
@@ -99,6 +101,7 @@ impl Toggle {
     fn key(self) -> (&'static str, &'static str, bool) {
         match self {
             Self::AnyOctave => ("score", "fold_octave", true),
+            Self::SwiftF0 => ("mic", "swiftf0", false),
             Self::Record => ("start", "record", true),
             Self::SameVolume => ("audio", "same_volume", true),
             Self::FullScreen => ("ui", "fullscreen", false),
@@ -221,6 +224,8 @@ pub struct SettingsView {
     pub playback_music: f64,
     pub playback_vocal: f64,
     pub any_octave: bool,
+    /// Ver [`Toggle::SwiftF0`].
+    pub swift_f0: bool,
     pub record: bool,
     pub same_volume: bool,
     pub full_screen: bool,
@@ -276,6 +281,7 @@ pub fn settings() -> Result<SettingsView, AppError> {
         playback_music: Number::PlaybackMusic.read(c),
         playback_vocal: Number::PlaybackVocal.read(c),
         any_octave: Toggle::AnyOctave.read(c),
+        swift_f0: Toggle::SwiftF0.read(c),
         record: Toggle::Record.read(c),
         same_volume: Toggle::SameVolume.read(c),
         full_screen: Toggle::FullScreen.read(c),

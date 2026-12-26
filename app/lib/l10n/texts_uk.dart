@@ -1240,6 +1240,17 @@ class TextsUk extends Texts {
   String get anyOctaveHint => 'Та сама нота нижче чи вище теж зараховується';
 
   @override
+  String get swiftF0 => 'Detector SwiftF0 (em teste)';
+
+  @override
+  String get swiftF0Hint =>
+      'Mede a voz por uma rede neural: menos falhas e saltos de oitava, e usa mais o processador. Vale a partir da próxima música. Com ele a nota fica só no histórico';
+
+  @override
+  String get trialOffBoard =>
+      'Detector em teste: fica só no histórico, fora do placar';
+
+  @override
   String get strictness => 'Суворість розпізнавання';
 
   @override
@@ -1834,6 +1845,7 @@ class TextsUk extends Texts {
 
   @override
   String detectionParams(
+    String detector,
     String yin,
     String gate,
     String window,
@@ -1844,7 +1856,7 @@ class TextsUk extends Texts {
     String delay,
     String fold,
   ) {
-    return 'YIN $yin · мін. гучність $gate дБ · вікно $window · $low–$high Гц · $rate/с · влучання ±$tol · затримка $delay мс · октава $fold';
+    return '$detector $yin · мін. гучність $gate дБ · вікно $window · $low–$high Гц · $rate/с · влучання ±$tol · затримка $delay мс · октава $fold';
   }
 
   @override

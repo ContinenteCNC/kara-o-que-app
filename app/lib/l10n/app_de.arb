@@ -576,7 +576,7 @@
   "greenHitsHint": "Kasten und Kurve werden grün, wo du triffst; aus: nur der Kasten wird grün, die Kurve bleibt weiß. L schaltet während des Lieds um",
   "curveGap": "Kurze Lücken der Kurve überbrücken",
   "curveGapHint": "Erkennungslücken bis zu dieser Länge werden überbrückt; 0 = die Kurve bricht bei jeder Lücke ab. Ändert die Punktzahl nicht",
-  "detectionParams": "YIN {yin} · Mindestlautstärke {gate} dB · Fenster {window} · {low}–{high} Hz · {rate}/s · Treffer ±{tol} · Verzögerung {delay} ms · Oktave {fold}",
+  "detectionParams": "{detector} {yin} · Mindestlautstärke {gate} dB · Fenster {window} · {low}–{high} Hz · {rate}/s · Treffer ±{tol} · Verzögerung {delay} ms · Oktave {fold}",
   "foldOn": "an",
   "foldOff": "aus",
   "catOnline": "Weltrangliste",

@@ -438,3 +438,15 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   falha o segura 3,5 a 5,2 s (6 de 6 medidas). `closeProgram` manda WM_CLOSE (`koq_platform::close_window`), o caminho do X:
   0,10 a 0,14 s, passando pelo `onExitRequested`.
 - O instalador espera em `WaitForApp` (`kara-o-que.iss`) até 15 s e só encerra à força o que travou ou ficou sem janela.
+
+## Detector SwiftF0 (0.29.0, EM TESTE no branch teste-swiftf0, pedido do dono 2026-12-26)
+- `koq-core/swiftf0.rs`: a rede do SwiftF0 0.3.0 refeita em Rust, em fluxo, sem ONNX Runtime. Pesos em
+  `koq-core/swiftf0/weights.bin`, tirados do `model.onnx` por `scripts/swiftf0_weights.py`. Conferido contra o ONNX Runtime
+  (0 diferenças de voz, menos de 0,4 cent; o teste `same_numbers_as_the_original_network` guarda alguns valores).
+- 2 quadros à frente (32 ms), confiança 0,7 e ganho automático só para a rede. Mais quadros acertam um pouco mais e atrasam.
+- `Live` com `Detector::SwiftF0`: cada leitura é de 3 passos antes; o ponto da música daquela hora fica em `Swift::pending`.
+  Os pontos são marcados 24 ms depois do centro, como os do YIN, para a nota comparar os mesmos instantes.
+- `mic.swiftf0` (Toggle::SwiftF0, padrão false) vale da próxima música aberta. `Opened.trial`: sessão com `ranked` falso
+  (só no histórico) e `"detector": "swiftf0"` no JSON da gravação. A voz original e a curva refeita de gravação sem
+  `.curva` continuam com o YIN.
+- Para valer nos placares: um detector só para todos e `CALC` novo, porque as notas mudam (média +261 pontos em 17 gravações).

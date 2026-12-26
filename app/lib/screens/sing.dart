@@ -238,6 +238,7 @@ class _SingScreenState extends State<SingScreen>
     final s = _song;
     String n(double v, [int d = 2]) => decimal(v, d);
     return tr.detectionParams(
+      s.swiftF0 ? 'SwiftF0' : 'YIN',
       n(s.threshold),
       '${s.gateDb.round()}',
       '${s.window}',

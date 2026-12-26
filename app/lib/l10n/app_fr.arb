@@ -576,7 +576,7 @@
   "greenHitsHint": "La case et la courbe deviennent vertes là où vous êtes juste ; désactivé, seule la case devient verte et la courbe reste blanche. L bascule pendant la chanson",
   "curveGap": "Relier les courts trous de la courbe",
   "curveGapHint": "Les trous de détection jusqu'à cette durée sont reliés ; 0 = la courbe se coupe à chaque trou. Ne change pas le score",
-  "detectionParams": "YIN {yin} · volume minimal {gate} dB · fenêtre {window} · {low}–{high} Hz · {rate}/s · réussite ±{tol} · délai {delay} ms · octave {fold}",
+  "detectionParams": "{detector} {yin} · volume minimal {gate} dB · fenêtre {window} · {low}–{high} Hz · {rate}/s · réussite ±{tol} · délai {delay} ms · octave {fold}",
   "foldOn": "oui",
   "foldOff": "non",
   "catOnline": "Classement mondial",

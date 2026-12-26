@@ -576,7 +576,7 @@
   "greenHitsHint": "Pole i krzywa robią się zielone tam, gdzie trafiasz; wyłączone: tylko pole robi się zielone, krzywa zostaje biała. L przełącza w trakcie piosenki",
   "curveGap": "Łącz krótkie przerwy krzywej",
   "curveGapHint": "Przerwy w wykrywaniu do tej długości są łączone; 0 = krzywa przerywa się przy każdej przerwie. Nie zmienia wyniku",
-  "detectionParams": "YIN {yin} · min. głośność {gate} dB · okno {window} · {low}–{high} Hz · {rate}/s · trafienie ±{tol} · opóźnienie {delay} ms · oktawa {fold}",
+  "detectionParams": "{detector} {yin} · min. głośność {gate} dB · okno {window} · {low}–{high} Hz · {rate}/s · trafienie ±{tol} · opóźnienie {delay} ms · oktawa {fold}",
   "foldOn": "tak",
   "foldOff": "nie",
   "catOnline": "Ranking światowy",

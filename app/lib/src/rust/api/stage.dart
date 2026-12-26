@@ -433,6 +433,9 @@ class Outcome {
 
   /// Convidado: a nota fica só no histórico, fora do placar.
   final bool guest;
+
+  /// Cantado com o detector em teste: a nota fica só no histórico.
+  final bool trial;
   final bool recorded;
   final PlatformInt64? previousBest;
   final List<Place> places;
@@ -458,6 +461,7 @@ class Outcome {
     required this.changed,
     required this.exercise,
     required this.guest,
+    required this.trial,
     required this.recorded,
     this.previousBest,
     required this.places,
@@ -485,6 +489,7 @@ class Outcome {
       changed.hashCode ^
       exercise.hashCode ^
       guest.hashCode ^
+      trial.hashCode ^
       recorded.hashCode ^
       previousBest.hashCode ^
       places.hashCode;
@@ -514,6 +519,7 @@ class Outcome {
           changed == other.changed &&
           exercise == other.exercise &&
           guest == other.guest &&
+          trial == other.trial &&
           recorded == other.recorded &&
           previousBest == other.previousBest &&
           places == other.places;
@@ -650,6 +656,9 @@ class SongView {
   /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
   final double tolerance;
 
+  /// A voz é medida pelo SwiftF0 (em teste), e não pelo YIN.
+  final bool swiftF0;
+
   /// Para conferir a detecção: amostras por análise, análises por segundo, faixa (Hz) e dobra de oitava.
   final int window;
   final double analyses;
@@ -709,6 +718,7 @@ class SongView {
     required this.gateDb,
     required this.threshold,
     required this.tolerance,
+    required this.swiftF0,
     required this.window,
     required this.analyses,
     required this.minHz,
@@ -759,6 +769,7 @@ class SongView {
       gateDb.hashCode ^
       threshold.hashCode ^
       tolerance.hashCode ^
+      swiftF0.hashCode ^
       window.hashCode ^
       analyses.hashCode ^
       minHz.hashCode ^
@@ -811,6 +822,7 @@ class SongView {
           gateDb == other.gateDb &&
           threshold == other.threshold &&
           tolerance == other.tolerance &&
+          swiftF0 == other.swiftF0 &&
           window == other.window &&
           analyses == other.analyses &&
           minHz == other.minHz &&

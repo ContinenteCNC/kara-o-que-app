@@ -21,6 +21,11 @@ https://archive.org/details/SalamanderGrandPianoV3 (FLAC de https://github.com/s
 Alteradas: uma camada de intensidade, 29 notas, mono, cortadas em 5 s (detalhes em `crates/koq-media/piano/README.md`).
 Texto: `Salamander-CC-BY-3.0.md`.
 
+## SwiftF0 (detector de afinação, em teste)
+
+SwiftF0 0.3.0, de Lars Nieradzik (MIT). Fonte: https://github.com/lars76/swift-f0. Os pesos do modelo, sem alterações, estão em
+`crates/koq-core/swiftf0/weights.bin`; as contas foram refeitas em Rust. Texto: `SwiftF0-MIT.md`.
+
 ## Fontes Inter e Sora
 
 SIL Open Font License 1.1. Textos: `Inter-OFL.md` e `Sora-OFL.md`.

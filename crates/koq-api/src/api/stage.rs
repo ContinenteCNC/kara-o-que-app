@@ -79,6 +79,8 @@ pub struct SongView {
     pub threshold: f64,
     /// Distância máxima até a nota para acertar (semitons): a caixa tem o dobro de altura.
     pub tolerance: f64,
+    /// A voz é medida pelo SwiftF0 (em teste), e não pelo YIN.
+    pub swift_f0: bool,
     /// Para conferir a detecção: amostras por análise, análises por segundo, faixa (Hz) e dobra de oitava.
     pub window: u32,
     pub analyses: f64,
@@ -215,6 +217,8 @@ pub struct Outcome {
     pub exercise: bool,
     /// Convidado: a nota fica só no histórico, fora do placar.
     pub guest: bool,
+    /// Cantado com o detector em teste: a nota fica só no histórico.
+    pub trial: bool,
     pub recorded: bool,
     pub previous_best: Option<i64>,
     pub places: Vec<Place>,

@@ -670,6 +670,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       value: s.anyOctave,
       onChanged: (on) => _switch(Toggle.anyOctave, on),
     ),
+    SwitchRow(
+      tr.swiftF0,
+      hint: tr.swiftF0Hint,
+      value: s.swiftF0,
+      onChanged: (on) => _switch(Toggle.swiftF0, on),
+    ),
     NumberRow(
       tr.strictness,
       hint: tr.strictnessHint,

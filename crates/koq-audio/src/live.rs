@@ -1,8 +1,9 @@
 //! Voz ao vivo: cada pedaço do microfone vira pontos da curva e nota, no ponto da música em que foi cantado.
 
 use crate::worker::MicBlock;
-use koq_core::pitch::{THRESHOLD, WINDOW, Yin, rms};
+use koq_core::pitch::{MAX_HZ, MIN_HZ, THRESHOLD, WINDOW, Yin, rms};
 use koq_core::score::Scorer;
+use koq_core::swiftf0::{self, SwiftF0};
 use koq_core::ultrastar::Song;
 use std::collections::VecDeque;
 
@@ -16,8 +17,18 @@ const SEEK_BACK: f64 = 0.02;
 /// Depois de recomeçar, a voz só volta a valer quando chega ao primeiro segundo da música.
 const RESTARTED: f64 = 1.0;
 
+/// Quem acha a altura da voz.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Detector {
+    #[default]
+    Yin,
+    /// EM TESTE: a nota sai diferente da do YIN, então não vai a placar nenhum.
+    SwiftF0,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct Settings {
+    pub detector: Detector,
     /// Volume mínimo (RMS) para considerar que há voz.
     pub gate: f64,
     /// Limiar do YIN.
@@ -28,6 +39,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            detector: Detector::default(),
             gate: 10f64.powf(-50.0 / 20.0),
             threshold: THRESHOLD,
             any_octave: true,
@@ -45,6 +57,37 @@ pub struct Point {
     pub hit: bool,
 }
 
+/// Onde fica, no canto, o meio da voz que o YIN mede: este tanto antes do fim da janela (s). Os pontos do
+/// SwiftF0, que têm centro exato, são marcados com a mesma folga, para a nota comparar os mesmos instantes.
+const YIN_CENTRE: f64 = 0.024;
+
+/// O SwiftF0 e o que ele ainda vai responder: ponto da música e volume de cada leitura.
+struct Swift {
+    detector: SwiftF0,
+    pending: VecDeque<(Option<f64>, f64)>,
+    window: usize,
+}
+
+impl Swift {
+    fn new(rate: u32) -> Self {
+        Self {
+            detector: SwiftF0::new(rate),
+            pending: vec![(None, 0.0); swiftf0::BEHIND].into(),
+            window: swiftf0::window(rate),
+        }
+    }
+
+    fn reset(&mut self) {
+        self.detector.reset();
+        self.forget();
+    }
+
+    /// As leituras a caminho são de um trecho que não vale mais.
+    fn forget(&mut self) {
+        self.pending.iter_mut().for_each(|p| p.0 = None);
+    }
+}
+
 /// Daqui para cima a amostra está no máximo da escala: o som foi cortado.
 const FULL: f32 = 0.999;
 
@@ -52,6 +95,8 @@ pub struct Live {
     pub scorer: Scorer,
     settings: Settings,
     yin: Yin,
+    /// Só quando é ele que mede.
+    swift: Option<Swift>,
     window: VecDeque<f64>,
     frame: Vec<f64>,
     /// Amostras do microfone entre duas análises, e quantas faltam para a próxima.
@@ -82,6 +127,7 @@ impl Live {
             scorer: Scorer::new(song, settings.any_octave),
             settings,
             yin: Yin::new(mic_rate, window),
+            swift: (settings.detector == Detector::SwiftF0).then(|| Swift::new(mic_rate)),
             window: vec![0.0; window].into(),
             frame: vec![0.0; window],
             hop,
@@ -103,7 +149,7 @@ impl Live {
     pub fn feed(&mut self, b: &MicBlock) -> bool {
         if self.next_index.is_some_and(|n| n != b.index) {
             // Faltou áudio: a janela não pode emendar dois trechos diferentes.
-            self.window.iter_mut().for_each(|s| *s = 0.0);
+            self.silence();
         }
         self.next_index = Some(b.index + b.samples.len() as u64);
         if self.restarting
@@ -117,27 +163,71 @@ impl Live {
             self.peak.1 += u32::from(s.abs() >= FULL);
             self.window.pop_front();
             self.window.push_back(f64::from(*s));
+            let at = b.music.map(|(p, step)| p + step * (k + 1) as f64);
+            let at = at.map(|a| a / self.music_rate);
+            if let Some(swift) = &mut self.swift {
+                if let Some(r) = swift.detector.push(*s) {
+                    self.read(r, at);
+                }
+                continue;
+            }
             self.left -= 1;
             if self.left == 0 {
                 self.left = self.hop;
-                let at = b.music.map(|(p, step)| p + step * (k + 1) as f64);
-                self.analyze(at.map(|a| a / self.music_rate));
+                self.analyze(at);
             }
         }
         !self.restarting
     }
 
-    fn analyze(&mut self, t: Option<f64>) {
+    /// A voz de antes não emenda com a que vem.
+    fn silence(&mut self) {
+        self.window.iter_mut().for_each(|s| *s = 0.0);
+        if let Some(s) = &mut self.swift {
+            s.reset();
+        }
+    }
+
+    /// Volume da janela, que fica em `frame`.
+    fn measure(&mut self) {
         for (f, w) in self.frame.iter_mut().zip(&self.window) {
             *f = *w;
         }
         self.level = rms(&self.frame);
+    }
+
+    /// Leitura do SwiftF0. Ela é de um quadro de antes, no ponto da música guardado naquela hora; `now` é o
+    /// ponto da música agora.
+    fn read(&mut self, r: swiftf0::Reading, now: Option<f64>) {
+        self.measure();
+        let now = now.filter(|_| !self.restarting);
+        let Some(swift) = &mut self.swift else { return };
+        swift.pending.push_back((now, self.level));
+        let at = swift.pending.pop_front().and_then(|p| p.0);
+        // O volume é o da janela em volta do quadro, que acaba uma leitura depois do centro dele.
+        let level = swift.pending.front().map_or(0.0, |p| p.1);
+        self.heard = if level > self.settings.gate {
+            let voiced = r.confidence >= swiftf0::CONFIDENCE;
+            (1.0 - r.confidence, voiced.then_some(r.hz))
+        } else {
+            (f64::NAN, None)
+        };
+        self.mark(at.map(|t| t - swiftf0::DELAY_S + YIN_CENTRE));
+    }
+
+    fn analyze(&mut self, t: Option<f64>) {
+        self.measure();
         self.heard = if self.level > self.settings.gate {
             let d = self.yin.detect(&self.frame, self.settings.threshold);
             (d.cmin, d.hz)
         } else {
             (f64::NAN, None)
         };
+        self.mark(t);
+    }
+
+    /// O que foi ouvido vira ponto da curva e nota em `t`.
+    fn mark(&mut self, t: Option<f64>) {
         let Some(t) = t.filter(|_| !self.restarting) else {
             return;
         };
@@ -169,6 +259,9 @@ impl Live {
         self.points.clear();
         self.last = None;
         self.restarting = true;
+        if let Some(s) = &mut self.swift {
+            s.forget();
+        }
         self.peak = (0.0, 0);
         self.jumps = 0;
         self.deviation = (0.0, 0);
@@ -181,7 +274,7 @@ impl Live {
         self.points.retain(|p| p.t < t);
         self.last = None;
         self.next_index = None;
-        self.window.iter_mut().for_each(|s| *s = 0.0);
+        self.silence();
     }
 
     /// Recomeçou e ainda não chegou voz do começo da música.
@@ -212,14 +305,30 @@ impl Live {
         self.heard
     }
 
-    /// Volume mínimo (dB) e limiar de periodicidade.
+    /// Análises por segundo, amostras do microfone que cada uma olha e a faixa (Hz).
+    pub fn analyses(&self) -> (f64, usize, (f64, f64)) {
+        match &self.swift {
+            None => (FPS, self.yin.window(), (MIN_HZ, MAX_HZ)),
+            Some(s) => (
+                1.0 / swiftf0::HOP_S,
+                s.window,
+                (swiftf0::MIN_HZ, swiftf0::MAX_HZ),
+            ),
+        }
+    }
+
     /// Dobra de oitava ligada.
     pub fn any_octave(&self) -> bool {
         self.settings.any_octave
     }
 
+    /// Volume mínimo (dB) e limiar de periodicidade.
     pub fn limits(&self) -> (f64, f64) {
-        (20.0 * self.settings.gate.log10(), self.settings.threshold)
+        let threshold = match self.settings.detector {
+            Detector::Yin => self.settings.threshold,
+            Detector::SwiftF0 => 1.0 - swiftf0::CONFIDENCE,
+        };
+        (20.0 * self.settings.gate.log10(), threshold)
     }
 
     /// Quantas vezes o cantor pulou para outro ponto.
@@ -257,7 +366,10 @@ mod tests {
             let samples: Vec<f32> = (0..480)
                 .map(|k| {
                     let t = (*index + k) as f64 / rate;
-                    (t * 440.0 * std::f64::consts::TAU).sin() as f32 * 0.3
+                    // Com harmônicos, como uma voz: um seno puro o SwiftF0 não toma por canto.
+                    let p = t * 440.0 * std::f64::consts::TAU;
+                    let wave = (1..=8).map(|h| (p * f64::from(h)).sin() / f64::from(h));
+                    wave.sum::<f64>() as f32 * 0.2
                 })
                 .collect();
             kept = live.feed(&MicBlock {
@@ -310,5 +422,63 @@ mod tests {
         assert!(sing(&mut live, &mut i, 0.0, 2.0));
         assert_eq!(live.jumps(), 0);
         assert!((live.scorer.score().coverage - 2.0 / 9.0).abs() < 0.01);
+    }
+
+    fn swift() -> Live {
+        let settings = Settings {
+            detector: Detector::SwiftF0,
+            ..Settings::default()
+        };
+        Live::new(&song(), settings, RATE, RATE)
+    }
+
+    #[test]
+    fn swiftf0_scores_the_same_notes() {
+        let mut live = swift();
+        let mut i = 0;
+        sing(&mut live, &mut i, 0.0, 8.2);
+        assert!(
+            live.scorer.score().points > 9850,
+            "{:?}",
+            live.scorer.score()
+        );
+        assert_eq!((live.scorer.golden().hit, live.jumps()), (1, 0));
+        assert!(live.deviation().unwrap() < 0.1);
+        assert!((62..=63).contains(&live.points(2.0, 3.0).count()));
+    }
+
+    /// Cada leitura do SwiftF0 cai no ponto da música em que foi cantada, e não no de quando saiu.
+    #[test]
+    fn swiftf0_marks_the_moment_it_was_sung() {
+        let mut live = swift();
+        let mut i = 0;
+        let silence = [0.0; 480];
+        for b in 0..200 {
+            live.feed(&MicBlock {
+                index: i,
+                samples: &silence,
+                music: Some((f64::from(b * 480), 1.0)),
+            });
+            i += 480;
+        }
+        sing(&mut live, &mut i, 2.0, 3.0);
+        let first = live.points(0.0, 9.0).find(|p| p.pitch.is_some());
+        let error = first.unwrap().t - YIN_CENTRE - 2.0;
+        assert!(error.abs() < 0.025, "{error}");
+    }
+
+    #[test]
+    fn swiftf0_forgets_what_came_before_a_restart_or_a_jump() {
+        let mut live = swift();
+        let mut i = 0;
+        sing(&mut live, &mut i, 0.0, 5.0);
+        live.restart();
+        assert!(!sing(&mut live, &mut i, 5.0, 5.2));
+        assert!(sing(&mut live, &mut i, 0.0, 2.0));
+        assert_eq!(live.jumps(), 0);
+        assert!(live.points(2.1, 9.0).next().is_none());
+        sing(&mut live, &mut i, 1.0, 1.5);
+        assert_eq!(live.jumps(), 1);
+        assert!(live.points(1.6, 9.0).next().is_none());
     }
 }

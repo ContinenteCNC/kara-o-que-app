@@ -1235,6 +1235,17 @@ class TextsEn extends Texts {
       'Singing the same note lower or higher also counts';
 
   @override
+  String get swiftF0 => 'SwiftF0 detector (testing)';
+
+  @override
+  String get swiftF0Hint =>
+      'Measures your voice with a neural network: fewer gaps and octave jumps, and more processor use. Applies from the next song. With it, the score stays only in the history';
+
+  @override
+  String get trialOffBoard =>
+      'Detector being tested: only in the history, off the ranking';
+
+  @override
   String get strictness => 'Detection strictness';
 
   @override
@@ -1831,6 +1842,7 @@ class TextsEn extends Texts {
 
   @override
   String detectionParams(
+    String detector,
     String yin,
     String gate,
     String window,
@@ -1841,7 +1853,7 @@ class TextsEn extends Texts {
     String delay,
     String fold,
   ) {
-    return 'YIN $yin · minimum volume $gate dB · window $window · $low–$high Hz · $rate/s · hit ±$tol · delay $delay ms · octave folding $fold';
+    return '$detector $yin · minimum volume $gate dB · window $window · $low–$high Hz · $rate/s · hit ±$tol · delay $delay ms · octave folding $fold';
   }
 
   @override

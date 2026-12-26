@@ -461,6 +461,7 @@ class _Rust extends Fake implements RustLibApi {
     playbackMusic: 1,
     playbackVocal: 0,
     anyOctave: true,
+    swiftF0: false,
     record: false,
     sameVolume: true,
     fullScreen: false,
@@ -941,6 +942,9 @@ class _Stage extends Fake implements Stage {
   bool playing = false;
   bool ended = false;
   int jumps = 0;
+
+  /// Cantando com o SwiftF0, em teste.
+  bool trial = false;
   bool lost = false;
   int rememberedTone = 0;
 
@@ -1015,6 +1019,7 @@ class _Stage extends Fake implements Stage {
     voiceFile: null,
     gateDb: -50,
     threshold: .15,
+    swiftF0: trial,
     tolerance: .5,
     window: 2048,
     analyses: 60,
@@ -1122,6 +1127,7 @@ class _Stage extends Fake implements Stage {
   @override
   Future<Outcome> outcome() async => Outcome(
     guest: false,
+    trial: trial,
     points: 9215,
     precision: .92,
     coverage: 1,
@@ -2291,6 +2297,22 @@ void main() {
     );
     expect(find.text('Salvar no placar'), findsNothing);
     expect(find.text('Salvar fora do placar'), findsNothing);
+  });
+
+  testWidgets('detector em teste: a nota fica só no histórico', (tester) async {
+    rust.stage.trial = true;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(
+      find.text('Detector em teste: fica só no histórico, fora do placar'),
+      findsOneWidget,
+    );
+    expect(find.text('Salvar no placar'), findsNothing);
   });
 
   testWidgets('o microfone que cai e volta continua a música em pausa', (

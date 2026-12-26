@@ -12,6 +12,7 @@ pub mod scale;
 pub mod score;
 pub mod sha256;
 pub mod summary;
+pub mod swiftf0;
 pub mod ultrastar;
 
 /// Versão do programa, única para todo o workspace.

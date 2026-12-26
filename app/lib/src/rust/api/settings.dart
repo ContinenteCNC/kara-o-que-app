@@ -217,6 +217,9 @@ class SettingsView {
   final double playbackMusic;
   final double playbackVocal;
   final bool anyOctave;
+
+  /// Ver [`Toggle::SwiftF0`].
+  final bool swiftF0;
   final bool record;
   final bool sameVolume;
   final bool fullScreen;
@@ -267,6 +270,7 @@ class SettingsView {
     required this.playbackMusic,
     required this.playbackVocal,
     required this.anyOctave,
+    required this.swiftF0,
     required this.record,
     required this.sameVolume,
     required this.fullScreen,
@@ -307,6 +311,7 @@ class SettingsView {
       playbackMusic.hashCode ^
       playbackVocal.hashCode ^
       anyOctave.hashCode ^
+      swiftF0.hashCode ^
       record.hashCode ^
       sameVolume.hashCode ^
       fullScreen.hashCode ^
@@ -349,6 +354,7 @@ class SettingsView {
           playbackMusic == other.playbackMusic &&
           playbackVocal == other.playbackVocal &&
           anyOctave == other.anyOctave &&
+          swiftF0 == other.swiftF0 &&
           record == other.record &&
           sameVolume == other.sameVolume &&
           fullScreen == other.fullScreen &&
@@ -406,6 +412,9 @@ class Startup {
 
 enum Toggle {
   anyOctave,
+
+  /// EM TESTE: o SwiftF0 mede a voz no lugar do YIN, da próxima música que abrir em diante.
+  swiftF0,
 
   /// A gravação começa ligada.
   record,

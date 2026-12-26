@@ -1233,6 +1233,17 @@ class TextsPt extends Texts {
       'Cantar a mesma nota mais grave ou mais aguda também vale';
 
   @override
+  String get swiftF0 => 'Detector SwiftF0 (em teste)';
+
+  @override
+  String get swiftF0Hint =>
+      'Mede a voz por uma rede neural: menos falhas e saltos de oitava, e usa mais o processador. Vale a partir da próxima música. Com ele a nota fica só no histórico';
+
+  @override
+  String get trialOffBoard =>
+      'Detector em teste: fica só no histórico, fora do placar';
+
+  @override
   String get strictness => 'Rigor da detecção';
 
   @override
@@ -1827,6 +1838,7 @@ class TextsPt extends Texts {
 
   @override
   String detectionParams(
+    String detector,
     String yin,
     String gate,
     String window,
@@ -1837,7 +1849,7 @@ class TextsPt extends Texts {
     String delay,
     String fold,
   ) {
-    return 'YIN $yin · volume mínimo $gate dB · janela $window · $low–$high Hz · $rate/s · acerto ±$tol · atraso $delay ms · dobra de oitava $fold';
+    return '$detector $yin · volume mínimo $gate dB · janela $window · $low–$high Hz · $rate/s · acerto ±$tol · atraso $delay ms · dobra de oitava $fold';
   }
 
   @override

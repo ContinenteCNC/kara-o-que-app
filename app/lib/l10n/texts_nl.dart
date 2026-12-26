@@ -1245,6 +1245,17 @@ class TextsNl extends Texts {
   String get anyOctaveHint => 'Dezelfde noot lager of hoger zingen telt ook';
 
   @override
+  String get swiftF0 => 'Detector SwiftF0 (em teste)';
+
+  @override
+  String get swiftF0Hint =>
+      'Mede a voz por uma rede neural: menos falhas e saltos de oitava, e usa mais o processador. Vale a partir da próxima música. Com ele a nota fica só no histórico';
+
+  @override
+  String get trialOffBoard =>
+      'Detector em teste: fica só no histórico, fora do placar';
+
+  @override
   String get strictness => 'Strengheid van de detectie';
 
   @override
@@ -1846,6 +1857,7 @@ class TextsNl extends Texts {
 
   @override
   String detectionParams(
+    String detector,
     String yin,
     String gate,
     String window,
@@ -1856,7 +1868,7 @@ class TextsNl extends Texts {
     String delay,
     String fold,
   ) {
-    return 'YIN $yin · minimaal volume $gate dB · venster $window · $low–$high Hz · $rate/s · raak ±$tol · vertraging $delay ms · octaaf $fold';
+    return '$detector $yin · minimaal volume $gate dB · venster $window · $low–$high Hz · $rate/s · raak ±$tol · vertraging $delay ms · octaaf $fold';
   }
 
   @override

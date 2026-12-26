@@ -13,7 +13,7 @@ use crate::original::Original;
 use crate::tracks::{self, Loaded};
 use koq_audio::engine::{self, AudioError, Engine, Timing};
 use koq_audio::faults::{Fault, Faults};
-use koq_audio::live::{Live, Settings};
+use koq_audio::live::{Detector, Live, Settings};
 use koq_audio::monitor::{LiveFx, MonitorControl};
 use koq_audio::output::{Command, OutputShared, Song as Playing, Track};
 use koq_audio::record::BackgroundRecorder;
@@ -182,6 +182,8 @@ struct Opened {
     sound: Mutex<(Arc<OutputShared>, [f32; 2])>,
     /// Retorno ao vivo; troca com os dispositivos. `None` = teste em laço, sem retorno.
     monitor: Mutex<Option<MonitorControl>>,
+    /// Cantando com o detector em teste (SwiftF0): a nota fica só no histórico.
+    trial: bool,
     /// Troca quando os dispositivos são reabertos.
     health: Mutex<(Arc<Timing>, Arc<Faults>)>,
     view: Mutex<View>,
@@ -473,6 +475,7 @@ impl Running {
             let live = &lock(&o.view).live;
             (live.scorer.golden().total, live.limits(), live.any_octave())
         };
+        let (analyses, window, (min_hz, max_hz)) = lock(&o.view).live.analyses();
         // Antes de `data`: ela também consulta as configurações.
         let can_change_tone = tracks::can_change_tone();
         let (monitor, monitor_db) = (monitor_on(), monitor_db());
@@ -517,11 +520,11 @@ impl Running {
             gate_db,
             threshold,
             tolerance: koq_core::score::TOLERANCE,
-            window: (koq_core::pitch::WINDOW as f64 * (f64::from(o.mic_rate) / 48_000.0).max(1.0))
-                as u32,
-            analyses: koq_audio::live::FPS,
-            min_hz: koq_core::pitch::MIN_HZ,
-            max_hz: koq_core::pitch::MAX_HZ,
+            swift_f0: o.trial,
+            window: window as u32,
+            analyses,
+            min_hz,
+            max_hz,
             any_octave,
             has_vocal: o.has_vocal,
             music_volume: o.volumes.0,
@@ -623,7 +626,7 @@ impl Running {
         let completed = o.completed(&v);
         let points = i64::from(score.points);
         // Em outro tom ou andamento a nota fica só no histórico (decisão do dono, 0.12.1).
-        let eligible = completed && v.seeks == 0 && original && !o.guest();
+        let eligible = completed && v.seeks == 0 && original && !o.guest() && !o.trial;
         let momentum = v.live.scorer.momentum(f64::INFINITY, o.mode.rules());
         let counts = eligible && previous_best.is_none_or(|b| points > b);
         let mut now = None;
@@ -682,6 +685,7 @@ impl Running {
             changed: !original,
             exercise,
             guest: o.guest(),
+            trial: o.trial,
             recorded: v.recording,
             previous_best,
             places: places.collect(),
@@ -780,6 +784,11 @@ fn start(
             v.clamp(0.0, 1.0)
         };
         let settings = Settings {
+            detector: if Toggle::SwiftF0.read(c) {
+                Detector::SwiftF0
+            } else {
+                Detector::Yin
+            },
             gate: gate.unwrap_or(default.gate),
             threshold: c.get("mic", "yin").unwrap_or(default.threshold),
             any_octave: c.get("score", "fold_octave").unwrap_or(default.any_octave),
@@ -857,6 +866,7 @@ fn start(
         gauge_scale,
         mode,
         delay_ms,
+        trial: settings.detector == Detector::SwiftF0,
         health: Mutex::new(health),
         mic_rate: engine.in_rate,
         has_vocal: vocal.is_some(),
@@ -1282,7 +1292,8 @@ impl Thread {
             calc: CALC,
             completed,
             // Convidado: só no histórico, nunca no placar (pedido do dono, 0.16).
-            ranked: ranked && !o.guest(),
+            // SwiftF0 em teste: a nota sai de outra conta e não se compara com as do placar.
+            ranked: ranked && !o.guest() && !o.trial,
             // Escala de treino: vale nos placares como qualquer música (pedido do dono, 0.19.1).
             exercise: koq_core::scale::is_exercise(&o.song),
             seeks: i64::from(jumps),
@@ -1367,6 +1378,9 @@ impl Thread {
             ("output_device", &o.output),
         ] {
             meta.other.insert(key.into(), value.into());
+        }
+        if o.trial {
+            meta.other.insert("detector".into(), "swiftf0".into());
         }
         let folder = {
             let d = data()?;

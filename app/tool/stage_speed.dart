@@ -74,6 +74,7 @@ SongView _song({required bool on}) => SongView(
   monitorDb: 0,
   gateDb: -50,
   threshold: .15,
+  swiftF0: false,
   tolerance: .5,
   window: 2048,
   analyses: 60,

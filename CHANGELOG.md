@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.29.0 (em teste, branch teste-swiftf0)
+
+- Configurações > Microfone: chave "Detector SwiftF0 (em teste)", desligada (pedido do dono, para comparar cantando). Ligada, a
+  voz ao vivo é medida pela rede SwiftF0 no lugar do YIN, da próxima música em diante. A nota fica só no histórico, fora do
+  placar local e do mundial, porque sai de outra conta; a curva da voz original continua com o YIN.
+- O SwiftF0 foi refeito em Rust (`koq-core/swiftf0.rs`), sem ONNX Runtime: 2 quadros à frente (32 ms), confiança 0,7 e
+  ganho automático antes da rede, que erra mais com voz baixa.
+
 ## 0.28.2 (2026-12-26)
 
 - Pastas padrão em `Documentos\Kara-o-que`, e não mais `Documentos\Karaoke`, o nome do 1.x (pedido do dono).
