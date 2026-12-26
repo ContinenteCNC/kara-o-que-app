@@ -1,6 +1,6 @@
 [package]
 name = "koq-store"
-description = "Banco, configurações e importação do Karaokê 1.x"
+description = "Banco, configurações, gravações e músicas do Kara-o-que?"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
