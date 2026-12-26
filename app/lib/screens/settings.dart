@@ -676,6 +676,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       value: s.swiftF0,
       onChanged: (on) => _switch(Toggle.swiftF0, on),
     ),
+    SwitchRow(
+      tr.compareDetectors,
+      hint: tr.compareDetectorsHint,
+      value: s.compareDetectors,
+      onChanged: (on) => _switch(Toggle.compareDetectors, on),
+    ),
     NumberRow(
       tr.strictness,
       hint: tr.strictnessHint,

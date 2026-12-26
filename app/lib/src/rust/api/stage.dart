@@ -183,6 +183,12 @@ class Frame {
   final Float32List curveT;
   final Float32List curvePitch;
 
+  /// O mesmo do SwiftF0, quando se comparam os dois: curva, trechos acertados e nota.
+  final Float32List rivalT;
+  final Float32List rivalPitch;
+  final Float32List rivalHits;
+  final int rivalPoints;
+
   /// Trechos acertados, de três em três: número da nota, começo e fim (s).
   final Float32List hits;
 
@@ -213,6 +219,10 @@ class Frame {
     this.hz,
     required this.curveT,
     required this.curvePitch,
+    required this.rivalT,
+    required this.rivalPitch,
+    required this.rivalHits,
+    required this.rivalPoints,
     required this.hits,
     this.line,
     required this.linePoints,
@@ -240,6 +250,10 @@ class Frame {
       hz.hashCode ^
       curveT.hashCode ^
       curvePitch.hashCode ^
+      rivalT.hashCode ^
+      rivalPitch.hashCode ^
+      rivalHits.hashCode ^
+      rivalPoints.hashCode ^
       hits.hashCode ^
       line.hashCode ^
       linePoints.hashCode ^
@@ -269,6 +283,10 @@ class Frame {
           hz == other.hz &&
           curveT == other.curveT &&
           curvePitch == other.curvePitch &&
+          rivalT == other.rivalT &&
+          rivalPitch == other.rivalPitch &&
+          rivalHits == other.rivalHits &&
+          rivalPoints == other.rivalPoints &&
           hits == other.hits &&
           line == other.line &&
           linePoints == other.linePoints &&
@@ -436,6 +454,9 @@ class Outcome {
 
   /// Cantado com o detector em teste: a nota fica só no histórico.
   final bool trial;
+
+  /// Comparando os detectores: a nota pelo SwiftF0 (`points` é a do YIN).
+  final int? rivalPoints;
   final bool recorded;
   final PlatformInt64? previousBest;
   final List<Place> places;
@@ -462,6 +483,7 @@ class Outcome {
     required this.exercise,
     required this.guest,
     required this.trial,
+    this.rivalPoints,
     required this.recorded,
     this.previousBest,
     required this.places,
@@ -490,6 +512,7 @@ class Outcome {
       exercise.hashCode ^
       guest.hashCode ^
       trial.hashCode ^
+      rivalPoints.hashCode ^
       recorded.hashCode ^
       previousBest.hashCode ^
       places.hashCode;
@@ -520,6 +543,7 @@ class Outcome {
           exercise == other.exercise &&
           guest == other.guest &&
           trial == other.trial &&
+          rivalPoints == other.rivalPoints &&
           recorded == other.recorded &&
           previousBest == other.previousBest &&
           places == other.places;
@@ -659,6 +683,9 @@ class SongView {
   /// A voz é medida pelo SwiftF0 (em teste), e não pelo YIN.
   final bool swiftF0;
 
+  /// Os dois detectores ouvem a mesma voz: a curva principal é a do YIN, e `rival_*` do [`Frame`] é a do SwiftF0.
+  final bool compare;
+
   /// Para conferir a detecção: amostras por análise, análises por segundo, faixa (Hz) e dobra de oitava.
   final int window;
   final double analyses;
@@ -719,6 +746,7 @@ class SongView {
     required this.threshold,
     required this.tolerance,
     required this.swiftF0,
+    required this.compare,
     required this.window,
     required this.analyses,
     required this.minHz,
@@ -770,6 +798,7 @@ class SongView {
       threshold.hashCode ^
       tolerance.hashCode ^
       swiftF0.hashCode ^
+      compare.hashCode ^
       window.hashCode ^
       analyses.hashCode ^
       minHz.hashCode ^
@@ -823,6 +852,7 @@ class SongView {
           threshold == other.threshold &&
           tolerance == other.tolerance &&
           swiftF0 == other.swiftF0 &&
+          compare == other.compare &&
           window == other.window &&
           analyses == other.analyses &&
           minHz == other.minHz &&

@@ -220,6 +220,9 @@ class SettingsView {
 
   /// Ver [`Toggle::SwiftF0`].
   final bool swiftF0;
+
+  /// Ver [`Toggle::CompareDetectors`].
+  final bool compareDetectors;
   final bool record;
   final bool sameVolume;
   final bool fullScreen;
@@ -271,6 +274,7 @@ class SettingsView {
     required this.playbackVocal,
     required this.anyOctave,
     required this.swiftF0,
+    required this.compareDetectors,
     required this.record,
     required this.sameVolume,
     required this.fullScreen,
@@ -312,6 +316,7 @@ class SettingsView {
       playbackVocal.hashCode ^
       anyOctave.hashCode ^
       swiftF0.hashCode ^
+      compareDetectors.hashCode ^
       record.hashCode ^
       sameVolume.hashCode ^
       fullScreen.hashCode ^
@@ -355,6 +360,7 @@ class SettingsView {
           playbackVocal == other.playbackVocal &&
           anyOctave == other.anyOctave &&
           swiftF0 == other.swiftF0 &&
+          compareDetectors == other.compareDetectors &&
           record == other.record &&
           sameVolume == other.sameVolume &&
           fullScreen == other.fullScreen &&
@@ -415,6 +421,9 @@ enum Toggle {
 
   /// EM TESTE: o SwiftF0 mede a voz no lugar do YIN, da próxima música que abrir em diante.
   swiftF0,
+
+  /// EM TESTE: o YIN e o SwiftF0 ouvem a mesma voz e as duas curvas aparecem.
+  compareDetectors,
 
   /// A gravação começa ligada.
   record,

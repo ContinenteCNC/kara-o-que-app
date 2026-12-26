@@ -81,6 +81,8 @@ pub struct SongView {
     pub tolerance: f64,
     /// A voz é medida pelo SwiftF0 (em teste), e não pelo YIN.
     pub swift_f0: bool,
+    /// Os dois detectores ouvem a mesma voz: a curva principal é a do YIN, e `rival_*` do [`Frame`] é a do SwiftF0.
+    pub compare: bool,
     /// Para conferir a detecção: amostras por análise, análises por segundo, faixa (Hz) e dobra de oitava.
     pub window: u32,
     pub analyses: f64,
@@ -166,6 +168,11 @@ pub struct Frame {
     /// Curva da voz no trecho pedido; `NaN` = sem voz.
     pub curve_t: Vec<f32>,
     pub curve_pitch: Vec<f32>,
+    /// O mesmo do SwiftF0, quando se comparam os dois: curva, trechos acertados e nota.
+    pub rival_t: Vec<f32>,
+    pub rival_pitch: Vec<f32>,
+    pub rival_hits: Vec<f32>,
+    pub rival_points: u32,
     /// Trechos acertados, de três em três: número da nota, começo e fim (s).
     pub hits: Vec<f32>,
     /// Última frase terminada, com os pontos e a precisão dela (0 a 1).
@@ -219,6 +226,8 @@ pub struct Outcome {
     pub guest: bool,
     /// Cantado com o detector em teste: a nota fica só no histórico.
     pub trial: bool,
+    /// Comparando os detectores: a nota pelo SwiftF0 (`points` é a do YIN).
+    pub rival_points: Option<u32>,
     pub recorded: bool,
     pub previous_best: Option<i64>,
     pub places: Vec<Place>,

@@ -462,6 +462,7 @@ class _Rust extends Fake implements RustLibApi {
     playbackVocal: 0,
     anyOctave: true,
     swiftF0: false,
+    compareDetectors: false,
     record: false,
     sameVolume: true,
     fullScreen: false,
@@ -945,6 +946,10 @@ class _Stage extends Fake implements Stage {
 
   /// Cantando com o SwiftF0, em teste.
   bool trial = false;
+
+  /// Comparando os dois detectores: a curva do SwiftF0, nos instantes e nas alturas dela.
+  bool compare = false;
+  Float32List? rivalT, rivalPitch;
   bool lost = false;
   int rememberedTone = 0;
 
@@ -1019,7 +1024,8 @@ class _Stage extends Fake implements Stage {
     voiceFile: null,
     gateDb: -50,
     threshold: .15,
-    swiftF0: trial,
+    swiftF0: trial && !compare,
+    compare: compare,
     tolerance: .5,
     window: 2048,
     analyses: 60,
@@ -1058,6 +1064,10 @@ class _Stage extends Fake implements Stage {
     hz: 220,
     curveT: demoT ?? Float32List.fromList([2, 2.1, 2.2]),
     curvePitch: demoPitch ?? Float32List.fromList([0, .2, double.nan]),
+    rivalT: rivalT ?? Float32List(0),
+    rivalPitch: rivalPitch ?? Float32List(0),
+    rivalHits: Float32List(0),
+    rivalPoints: compare ? 4510 : 0,
     hits: Float32List.fromList([0, 2, 2.2]),
     line: t > 5.8 ? 0 : null,
     linePoints: 240,
@@ -1128,6 +1138,7 @@ class _Stage extends Fake implements Stage {
   Future<Outcome> outcome() async => Outcome(
     guest: false,
     trial: trial,
+    rivalPoints: compare ? 9340 : null,
     points: 9215,
     precision: .92,
     coverage: 1,
@@ -2310,6 +2321,37 @@ void main() {
     }
     expect(
       find.text('Detector em teste: fica só no histórico, fora do placar'),
+      findsOneWidget,
+    );
+    expect(find.text('Salvar no placar'), findsNothing);
+  });
+
+  testWidgets('comparar os detectores: duas notas, painéis e resultado', (
+    tester,
+  ) async {
+    rust.stage
+      ..compare = true
+      ..trial = true
+      ..showNeedle = false
+      ..showMomentum = false;
+    await sing(tester);
+    expect(find.text('4.510'), findsOneWidget);
+    // O nome só na legenda; em dois painéis, também em cada um.
+    expect(find.text('SwiftF0'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyT);
+    expect(find.text('Um painel para cada detector'), findsOneWidget);
+    expect(find.text('SwiftF0'), findsNWidgets(2));
+    await key(tester, LogicalKeyboardKey.keyT);
+    expect(find.text('SwiftF0'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(
+      find.text('YIN 9.215 · SwiftF0 9.340 · só no histórico'),
       findsOneWidget,
     );
     expect(find.text('Salvar no placar'), findsNothing);

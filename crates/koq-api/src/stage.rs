@@ -182,8 +182,9 @@ struct Opened {
     sound: Mutex<(Arc<OutputShared>, [f32; 2])>,
     /// Retorno ao vivo; troca com os dispositivos. `None` = teste em laço, sem retorno.
     monitor: Mutex<Option<MonitorControl>>,
-    /// Cantando com o detector em teste (SwiftF0): a nota fica só no histórico.
+    /// Cantando com o detector em teste (SwiftF0) ou comparando os dois: a nota fica só no histórico.
     trial: bool,
+    compare: bool,
     /// Troca quando os dispositivos são reabertos.
     health: Mutex<(Arc<Timing>, Arc<Faults>)>,
     view: Mutex<View>,
@@ -520,7 +521,8 @@ impl Running {
             gate_db,
             threshold,
             tolerance: koq_core::score::TOLERANCE,
-            swift_f0: o.trial,
+            swift_f0: o.trial && !o.compare,
+            compare: o.compare,
             window: window as u32,
             analyses,
             min_hz,
@@ -559,17 +561,10 @@ impl Running {
         let since = at.elapsed().as_secs_f64().min(MAX_GUESS);
         let t = if playing { t + since } else { t };
         let (from, to) = (t - before, t + after);
-        let (mut curve_t, mut curve_pitch) = (Vec::new(), Vec::new());
-        for p in v.live.points(from, to) {
-            curve_t.push(p.t as f32);
-            curve_pitch.push(p.pitch.map_or(f32::NAN, |p| p as f32));
-        }
-        let mut hits = Vec::new();
-        for (note, parts) in scorer.hits() {
-            for (a, b) in parts.iter().filter(|h| h.1 > from && h.0 < to) {
-                hits.extend([note as f32, *a as f32, *b as f32]);
-            }
-        }
+        let (curve_t, curve_pitch, hits) = drawn(&v.live, from, to);
+        let rival = v.live.rival();
+        let (rival_t, rival_pitch, rival_hits) =
+            rival.map_or_else(Default::default, |r| drawn(r, from, to));
         let timed = o.timed();
         let song = &timed.song;
         let ended = |l: &Range<usize>| song.notes[l.end - 1].end < t;
@@ -595,6 +590,10 @@ impl Running {
             hz: v.live.heard().1,
             curve_t,
             curve_pitch,
+            rival_t,
+            rival_pitch,
+            rival_hits,
+            rival_points: rival.map_or(0, |r| r.scorer.score().points),
             hits,
             line: line.map(|l| l as u32),
             line_points: notes.map_or(0, |l| scorer.line_points(l)),
@@ -686,11 +685,27 @@ impl Running {
             exercise,
             guest: o.guest(),
             trial: o.trial,
+            rival_points: v.live.rival().map(|r| r.scorer.score().points),
             recorded: v.recording,
             previous_best,
             places: places.collect(),
         })
     }
+}
+
+/// Curva (instantes e alturas) e trechos acertados entre dois instantes, como o [`Frame`] leva.
+fn drawn(live: &Live, from: f64, to: f64) -> (Vec<f32>, Vec<f32>, Vec<f32>) {
+    let points = live.points(from, to);
+    let (t, pitch) = points
+        .map(|p| (p.t as f32, p.pitch.map_or(f32::NAN, |p| p as f32)))
+        .unzip();
+    let mut hits = Vec::new();
+    for (note, parts) in live.scorer.hits() {
+        for (a, b) in parts.iter().filter(|h| h.1 > from && h.0 < to) {
+            hits.extend([note as f32, *a as f32, *b as f32]);
+        }
+    }
+    (t, pitch, hits)
 }
 
 /// Precisão de cada frase; `NaN` = ainda não passou por ela.
@@ -783,8 +798,10 @@ fn start(
             let v: f64 = c.get("start", key).unwrap_or(default);
             v.clamp(0.0, 1.0)
         };
+        let compare = Toggle::CompareDetectors.read(c);
         let settings = Settings {
-            detector: if Toggle::SwiftF0.read(c) {
+            // Comparando, o principal é sempre o YIN, para as cores não trocarem.
+            detector: if Toggle::SwiftF0.read(c) && !compare {
                 Detector::SwiftF0
             } else {
                 Detector::Yin
@@ -792,6 +809,7 @@ fn start(
             gate: gate.unwrap_or(default.gate),
             threshold: c.get("mic", "yin").unwrap_or(default.threshold),
             any_octave: c.get("score", "fold_octave").unwrap_or(default.any_octave),
+            compare,
         };
         let volumes = (volume("sing_instrumental", 1.0), volume("sing_vocal", 0.0));
         let delay = c.get("mic", "delay_ms").unwrap_or(DELAY_MS);
@@ -800,8 +818,9 @@ fn start(
             volumes,
             delay,
             Toggle::ShowOriginal.read(c),
-            Toggle::ShowNeedle.read(c),
-            Toggle::ShowMomentum.read(c),
+            // Os dois mostram um detector só: comparando, atrapalham.
+            Toggle::ShowNeedle.read(c) && !compare,
+            Toggle::ShowMomentum.read(c) && !compare,
             gauge_scale(c),
             Mode::now(level(c)),
         )
@@ -866,7 +885,8 @@ fn start(
         gauge_scale,
         mode,
         delay_ms,
-        trial: settings.detector == Detector::SwiftF0,
+        trial: settings.compare || settings.detector == Detector::SwiftF0,
+        compare: settings.compare,
         health: Mutex::new(health),
         mic_rate: engine.in_rate,
         has_vocal: vocal.is_some(),
@@ -1380,7 +1400,8 @@ impl Thread {
             meta.other.insert(key.into(), value.into());
         }
         if o.trial {
-            meta.other.insert("detector".into(), "swiftf0".into());
+            let detector = if o.compare { "yin+swiftf0" } else { "swiftf0" };
+            meta.other.insert("detector".into(), detector.into());
         }
         let folder = {
             let d = data()?;

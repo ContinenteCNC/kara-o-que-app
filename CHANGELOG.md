@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.29.1 (em teste, branch teste-swiftf0)
+
+- Configurações > Microfone: "Comparar YIN e SwiftF0 (em teste)" (pedido do dono). Os dois detectores ouvem a mesma voz ao mesmo
+  tempo, do microfone ou de um arquivo, cada um com os blocos, o atraso e os limiares que tem sozinho. As duas curvas
+  aparecem juntas, com a nota de cada um; `T` separa em dois painéis. A nota fica só no histórico.
+
 ## 0.29.0 (em teste, branch teste-swiftf0)
 
 - Configurações > Microfone: chave "Detector SwiftF0 (em teste)", desligada (pedido do dono, para comparar cantando). Ligada, a

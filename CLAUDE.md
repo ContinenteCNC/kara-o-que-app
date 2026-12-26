@@ -450,3 +450,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   (só no histórico) e `"detector": "swiftf0"` no JSON da gravação. A voz original e a curva refeita de gravação sem
   `.curva` continuam com o YIN.
 - Para valer nos placares: um detector só para todos e `CALC` novo, porque as notas mudam (média +261 pontos em 17 gravações).
+- 0.29.1 (pedido do dono): `mic.compare` (Toggle::CompareDetectors) liga `Settings.compare`: o `Live` do YIN leva dentro outro
+  `Live`, com o SwiftF0 (`rival`), que recebe os mesmos blocos. `Frame.rival_*` e `Outcome.rival_points` são dele. Na tela, `T`
+  alterna curvas juntas e dois painéis; ponteiro e mostradores começam escondidos, porque mostram um só. O teste
+  `comparing_changes_nothing_in_either_detector` garante que cada um dá o mesmo que daria sozinho.

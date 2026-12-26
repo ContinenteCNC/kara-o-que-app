@@ -2294,6 +2294,42 @@ abstract class Texts {
   /// **'Detector em teste: fica só no histórico, fora do placar'**
   String get trialOffBoard;
 
+  /// No description provided for @compareDetectors.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comparar YIN e SwiftF0 (em teste)'**
+  String get compareDetectors;
+
+  /// No description provided for @compareDetectorsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os dois ouvem a mesma voz, do microfone ou de um arquivo, e as duas curvas aparecem com a nota de cada um. Vale a partir da próxima música; a nota fica só no histórico'**
+  String get compareDetectorsHint;
+
+  /// No description provided for @keySplit.
+  ///
+  /// In pt, this message translates to:
+  /// **'juntas ou separadas'**
+  String get keySplit;
+
+  /// No description provided for @curvesTogether.
+  ///
+  /// In pt, this message translates to:
+  /// **'Curvas juntas'**
+  String get curvesTogether;
+
+  /// No description provided for @curvesApart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um painel para cada detector'**
+  String get curvesApart;
+
+  /// No description provided for @compareOffBoard.
+  ///
+  /// In pt, this message translates to:
+  /// **'YIN {yin} · SwiftF0 {swift} · só no histórico'**
+  String compareOffBoard(String yin, String swift);
+
   /// No description provided for @strictness.
   ///
   /// In pt, this message translates to:

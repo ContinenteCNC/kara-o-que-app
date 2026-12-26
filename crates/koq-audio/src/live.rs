@@ -26,6 +26,15 @@ pub enum Detector {
     SwiftF0,
 }
 
+impl Detector {
+    fn other(self) -> Self {
+        match self {
+            Self::Yin => Self::SwiftF0,
+            Self::SwiftF0 => Self::Yin,
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct Settings {
     pub detector: Detector,
@@ -34,6 +43,8 @@ pub struct Settings {
     /// Limiar do YIN.
     pub threshold: f64,
     pub any_octave: bool,
+    /// Comparar: o outro detector ouve a mesma voz, com a curva e a nota dele ([`Live::rival`]).
+    pub compare: bool,
 }
 
 impl Default for Settings {
@@ -43,6 +54,7 @@ impl Default for Settings {
             gate: 10f64.powf(-50.0 / 20.0),
             threshold: THRESHOLD,
             any_octave: true,
+            compare: false,
         }
     }
 }
@@ -97,6 +109,7 @@ pub struct Live {
     yin: Yin,
     /// Só quando é ele que mede.
     swift: Option<Swift>,
+    rival: Option<Box<Live>>,
     window: VecDeque<f64>,
     frame: Vec<f64>,
     /// Amostras do microfone entre duas análises, e quantas faltam para a próxima.
@@ -128,6 +141,14 @@ impl Live {
             settings,
             yin: Yin::new(mic_rate, window),
             swift: (settings.detector == Detector::SwiftF0).then(|| Swift::new(mic_rate)),
+            rival: settings.compare.then(|| {
+                let other = Settings {
+                    detector: settings.detector.other(),
+                    compare: false,
+                    ..settings
+                };
+                Box::new(Self::new(song, other, mic_rate, music_rate))
+            }),
             window: vec![0.0; window].into(),
             frame: vec![0.0; window],
             hop,
@@ -147,6 +168,9 @@ impl Live {
 
     /// Devolve `false` se o pedaço ainda é de antes do recomeço e não deve ser gravado.
     pub fn feed(&mut self, b: &MicBlock) -> bool {
+        if let Some(r) = &mut self.rival {
+            r.feed(b);
+        }
         if self.next_index.is_some_and(|n| n != b.index) {
             // Faltou áudio: a janela não pode emendar dois trechos diferentes.
             self.silence();
@@ -255,6 +279,9 @@ impl Live {
 
     /// Começa a música de novo, do zero.
     pub fn restart(&mut self) {
+        if let Some(r) = &mut self.rival {
+            r.restart();
+        }
         self.scorer.restart();
         self.points.clear();
         self.last = None;
@@ -270,11 +297,20 @@ impl Live {
     /// Um dispositivo caiu e voltou, e a música continua de `t`: não conta como pulo, e o que já foi
     /// cantado não é refeito.
     pub fn resume(&mut self, t: f64) {
+        if let Some(r) = &mut self.rival {
+            r.resume(t);
+        }
         self.scorer.resume(t);
         self.points.retain(|p| p.t < t);
         self.last = None;
         self.next_index = None;
         self.silence();
+    }
+
+    /// O outro detector, quando se comparam os dois. Ele recebe os mesmos pedaços da voz e responde no tempo dele,
+    /// como sozinho.
+    pub fn rival(&self) -> Option<&Live> {
+        self.rival.as_deref()
     }
 
     /// Recomeçou e ainda não chegou voz do começo da música.
@@ -480,5 +516,36 @@ mod tests {
         sing(&mut live, &mut i, 1.0, 1.5);
         assert_eq!(live.jumps(), 1);
         assert!(live.points(1.6, 9.0).next().is_none());
+    }
+
+    /// Comparando, cada detector dá os mesmos pontos e a mesma nota que daria sozinho, também depois de
+    /// áudio perdido, de um pulo e de recomeçar.
+    #[test]
+    fn comparing_changes_nothing_in_either_detector() {
+        let run = |detector, compare| {
+            let settings = Settings {
+                detector,
+                compare,
+                ..Settings::default()
+            };
+            let mut live = Live::new(&song(), settings, RATE, RATE);
+            let mut i = 0;
+            sing(&mut live, &mut i, 0.0, 3.0);
+            live.restart();
+            sing(&mut live, &mut i, 0.0, 3.0);
+            i += 4800;
+            sing(&mut live, &mut i, 3.1, 6.0);
+            sing(&mut live, &mut i, 5.0, 7.0);
+            live
+        };
+        let seen = |l: &Live| {
+            let points = l.points(-1.0, 99.0).map(|p| (p.t, p.pitch));
+            (points.collect::<Vec<_>>(), l.scorer.score().points)
+        };
+        let both = run(Detector::Yin, true);
+        assert_eq!(seen(&both), seen(&run(Detector::Yin, false)));
+        let alone = run(Detector::SwiftF0, false);
+        assert_eq!(seen(both.rival().unwrap()), seen(&alone));
+        assert!(alone.rival().is_none());
     }
 }

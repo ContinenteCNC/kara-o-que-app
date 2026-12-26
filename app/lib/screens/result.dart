@@ -111,6 +111,13 @@ class ResultScreen extends StatelessWidget {
     if (outcome.guest) {
       return (tr.guestOffBoard, Palco.secondary, Icons.person_outline_rounded);
     }
+    if (outcome.rivalPoints case final rival?) {
+      return (
+        tr.compareOffBoard(points(outcome.points), points(rival)),
+        Palco.secondary,
+        Icons.science_outlined,
+      );
+    }
     if (outcome.trial) {
       return (tr.trialOffBoard, Palco.secondary, Icons.science_outlined);
     }

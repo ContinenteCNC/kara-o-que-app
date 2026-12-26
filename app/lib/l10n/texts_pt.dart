@@ -1244,6 +1244,27 @@ class TextsPt extends Texts {
       'Detector em teste: fica só no histórico, fora do placar';
 
   @override
+  String get compareDetectors => 'Comparar YIN e SwiftF0 (em teste)';
+
+  @override
+  String get compareDetectorsHint =>
+      'Os dois ouvem a mesma voz, do microfone ou de um arquivo, e as duas curvas aparecem com a nota de cada um. Vale a partir da próxima música; a nota fica só no histórico';
+
+  @override
+  String get keySplit => 'juntas ou separadas';
+
+  @override
+  String get curvesTogether => 'Curvas juntas';
+
+  @override
+  String get curvesApart => 'Um painel para cada detector';
+
+  @override
+  String compareOffBoard(String yin, String swift) {
+    return 'YIN $yin · SwiftF0 $swift · só no histórico';
+  }
+
+  @override
   String get strictness => 'Rigor da detecção';
 
   @override
