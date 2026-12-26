@@ -2,6 +2,8 @@
 
 # 🎤 Kara-o-que?
 
+<a href="https://github.com/ContinenteCNC/kara-o-que-app/releases/latest/download/Kara-o-que-Setup.exe"><img src="docs/img/baixar-pl.png" width="560" alt="Pobierz tutaj Kara-o-que? dla Windows"></a>
+
 **Karaoke, które pokazuje twój głos takim, jaki jest naprawdę: jako ciągłą krzywą, a nie tylko „w ramce albo obok”.**
 
 Odtwarza piosenki UltraStar Deluxe · Rust + Flutter · Windows · Darmowe i otwarte
@@ -98,9 +100,9 @@ Wybierz piosenkę w sekcji **Piosenki** (`Enter` lub kliknięcie), a pojawi się
 
 Po **Dalej** ostatni ekran przed śpiewaniem pyta przy każdej piosence, kto śpiewa. Osoba, która śpiewała ostatnio, jest już wybrana: `Enter` lub kliknięcie użytkownika zaczyna piosenkę. `Esc` wraca do ekranu **Przed śpiewaniem**. Każdy **użytkownik** ma własne wyniki, rekordy i nagrania.
 
-- **N** tworzy **użytkownika lokalnego**: istnieje tylko na tym komputerze, nie potrzebuje internetu ani e-maila.
+- **N** (*Nowy użytkownik*) prosi o konto: zaloguj się na istniejące albo utwórz nowe. Aby śpiewać bez konta, wybierz **Gościa**, który zawsze jest na liście: jego wyniki zostają tylko w historii.
 - **E** (*Zaloguj się kontem*) i **C** (*Utwórz konto*) używają konta **rankingu światowego**. Użytkownik przyjmuje publiczną nazwę konta, a jego wyniki mogą trafiać do wspólnej tabeli. Na jednym komputerze kilka osób może być zalogowanych, każda na swoje konto.
-- Prawy przycisk myszy na użytkowniku (lub klawisz **Menu**) otwiera opcje: **Zaloguj się na konto** (użytkownik lokalny przechodzi do trybu online i zachowuje całą historię), **Wyloguj** i **Zmień nazwę**.
+- Prawy przycisk myszy na użytkowniku (lub klawisz **Menu**) otwiera opcje: **Zaloguj się na konto** (użytkownik lokalny przechodzi do trybu online i zachowuje całą historię) i **Zmień nazwę**.
 - Na karcie zielona chmurka oznacza połączone konto. Szara, przekreślona chmurka oznacza, że użytkownik ma konto, ale nikt nie jest na nie zalogowany na tym komputerze: wyniki czekają w kolejce do następnego logowania.
 - Aby usunąć użytkownika z listy, użyj **Ustawienia > Użytkownicy**. Jego wyniki i nagrania zostają, a dodanie tej samej nazwy przywraca wszystko.
 
@@ -209,7 +211,7 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 | **Nagrania** | Zaczynanie z włączonym nagrywaniem, maksymalne miejsce, foldery nagrań i eksportu. |
 | **Piosenki i separacja** | Foldery piosenek, UVR i model separacji, konto YouTube. |
 | **Wygląd i język** | Język (10 do wyboru lub język Windows), pełny ekran, wersja. |
-| **Ranking światowy** | Automatyczne wysyłanie wszystkich wyników (domyślnie wyłączone) i konta zalogowane na tym komputerze, z kolejką każdego z nich. |
+| **Ranking światowy** | Automatyczne wysyłanie wszystkich wyników, jeden przełącznik dla wszystkich kont (domyślnie wyłączone), i kolejka wysyłania. |
 | **Użytkownicy** | Lista użytkowników, aby usunąć tych, których już nie używasz. |
 
 ### 12. Gdzie są twoje dane

@@ -173,7 +173,6 @@
   "discard": "Abandonner",
   "singAgain": "Rechanter",
   "saving": "Enregistrement…",
-  "savingWait": "La session est encore en cours d’enregistrement. Réessayez dans un instant.",
   "savedBoth": "Score et enregistrement sauvegardés.",
   "savedScore": "Score sauvegardé.",
   "saveBothHint": "Sauvegarder garde le score et l’enregistrement de votre voix.",
@@ -857,19 +856,6 @@
   "uploadNoRecording": "Pas d’enregistrement : un score ne va au classement mondial qu’avec la voix. Activez « Enregistrer ma voix » avant de chanter",
   "uploadNoCurve": "Enregistrée avant la version 0.20, sans la courbe qui accompagne la voix : impossible de l’envoyer",
   "recordNeeded": "Sans enregistrement, le score ne peut pas aller au classement mondial",
-  "onlineAutoSendOf": "Envoyer automatiquement les sessions de {name}",
-  "@onlineAutoSendOf": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceAsk": "Envoyer automatiquement les sessions de {name}, avec la voix ?",
-  "@autoVoiceAsk": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceDetail": "Chaque nouveau score qui compte part au classement mondial avec la voix enregistrée, sans redemander. Toute personne ayant un compte pourra l’écouter. Seule la personne à qui appartient la voix doit l’autoriser. Vous pouvez désactiver l’envoi dans Réglages > Classement mondial et retirer une session dans Scores > Mondial.",
   "autoVoiceYes": "Autoriser",
   "autoVoiceSettings": "Régler l’envoi automatique",
   "withdrawWho": "Retirer quelle session ?",

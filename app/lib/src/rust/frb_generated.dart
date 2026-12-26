@@ -289,7 +289,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiSettingsAddSongFolder({required String path});
 
-  Future<bool?> crateApiOnlineAutoVoice({required String account});
+  Future<bool> crateApiOnlineAutoVoice();
 
   double? crateApiRecordingsBusyProgress();
 
@@ -438,10 +438,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<List<SeparationModel>> crateApiPrepareSeparationModels();
 
-  Future<void> crateApiOnlineSetAutoVoice({
-    required String account,
-    required bool on_,
-  });
+  Future<void> crateApiOnlineSetAutoVoice({required bool on_});
 
   Future<void> crateApiSettingsSetChoice({
     required Choice which,
@@ -2307,12 +2304,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "add_song_folder", argNames: ["path"]);
 
   @override
-  Future<bool?> crateApiOnlineAutoVoice({required String account}) {
+  Future<bool> crateApiOnlineAutoVoice() {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_String(account, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -2321,18 +2317,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_bool,
+          decodeSuccessData: sse_decode_bool,
           decodeErrorData: sse_decode_app_error,
         ),
         constMeta: kCrateApiOnlineAutoVoiceConstMeta,
-        argValues: [account],
+        argValues: [],
         apiImpl: this,
       ),
     );
   }
 
   TaskConstMeta get kCrateApiOnlineAutoVoiceConstMeta =>
-      const TaskConstMeta(debugName: "auto_voice", argNames: ["account"]);
+      const TaskConstMeta(debugName: "auto_voice", argNames: []);
 
   @override
   double? crateApiRecordingsBusyProgress() {
@@ -3867,15 +3863,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "separation_models", argNames: []);
 
   @override
-  Future<void> crateApiOnlineSetAutoVoice({
-    required String account,
-    required bool on_,
-  }) {
+  Future<void> crateApiOnlineSetAutoVoice({required bool on_}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_String(account, serializer);
           sse_encode_bool(on_, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
@@ -3889,16 +3881,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: sse_decode_app_error,
         ),
         constMeta: kCrateApiOnlineSetAutoVoiceConstMeta,
-        argValues: [account, on_],
+        argValues: [on_],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiOnlineSetAutoVoiceConstMeta => const TaskConstMeta(
-    debugName: "set_auto_voice",
-    argNames: ["account", "on_"],
-  );
+  TaskConstMeta get kCrateApiOnlineSetAutoVoiceConstMeta =>
+      const TaskConstMeta(debugName: "set_auto_voice", argNames: ["on_"]);
 
   @override
   Future<void> crateApiSettingsSetChoice({
@@ -5334,12 +5324,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  bool dco_decode_box_autoadd_bool(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw as bool;
-  }
-
-  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as double;
@@ -5809,12 +5793,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  bool? dco_decode_opt_box_autoadd_bool(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw == null ? null : dco_decode_box_autoadd_bool(raw);
-  }
-
-  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
@@ -6217,8 +6195,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SettingsView dco_decode_settings_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 37)
-      throw Exception('unexpected arr length: expect 37 but see ${arr.length}');
+    if (arr.length != 36)
+      throw Exception('unexpected arr length: expect 36 but see ${arr.length}');
     return SettingsView(
       gateDb: dco_decode_f_64(arr[0]),
       threshold: dco_decode_f_64(arr[1]),
@@ -6243,20 +6221,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       monitorDb: dco_decode_f_64(arr[20]),
       youtubeParallel: dco_decode_f_64(arr[21]),
       greenHits: dco_decode_bool(arr[22]),
-      autoUpload: dco_decode_bool(arr[23]),
-      usdbAutoPrepare: dco_decode_bool(arr[24]),
-      curveGap: dco_decode_f_64(arr[25]),
-      microphone: dco_decode_opt_String(arr[26]),
-      output: dco_decode_opt_String(arr[27]),
-      language: dco_decode_opt_String(arr[28]),
-      exportFolder: dco_decode_String(arr[29]),
-      recordingsFolder: dco_decode_String(arr[30]),
-      youtubeCookies: dco_decode_opt_String(arr[31]),
-      cookiesFile: dco_decode_opt_String(arr[32]),
-      usedMb: dco_decode_f_64(arr[33]),
-      songFolders: dco_decode_list_String(arr[34]),
-      uvr: dco_decode_opt_String(arr[35]),
-      version: dco_decode_String(arr[36]),
+      usdbAutoPrepare: dco_decode_bool(arr[23]),
+      curveGap: dco_decode_f_64(arr[24]),
+      microphone: dco_decode_opt_String(arr[25]),
+      output: dco_decode_opt_String(arr[26]),
+      language: dco_decode_opt_String(arr[27]),
+      exportFolder: dco_decode_String(arr[28]),
+      recordingsFolder: dco_decode_String(arr[29]),
+      youtubeCookies: dco_decode_opt_String(arr[30]),
+      cookiesFile: dco_decode_opt_String(arr[31]),
+      usedMb: dco_decode_f_64(arr[32]),
+      songFolders: dco_decode_list_String(arr[33]),
+      uvr: dco_decode_opt_String(arr[34]),
+      version: dco_decode_String(arr[35]),
     );
   }
 
@@ -6873,12 +6850,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   AppError sse_decode_box_autoadd_app_error(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_app_error(deserializer));
-  }
-
-  @protected
-  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return (sse_decode_bool(deserializer));
   }
 
   @protected
@@ -7503,17 +7474,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    if (sse_decode_bool(deserializer)) {
-      return (sse_decode_box_autoadd_bool(deserializer));
-    } else {
-      return null;
-    }
-  }
-
-  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -8071,7 +8031,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_monitorDb = sse_decode_f_64(deserializer);
     var var_youtubeParallel = sse_decode_f_64(deserializer);
     var var_greenHits = sse_decode_bool(deserializer);
-    var var_autoUpload = sse_decode_bool(deserializer);
     var var_usdbAutoPrepare = sse_decode_bool(deserializer);
     var var_curveGap = sse_decode_f_64(deserializer);
     var var_microphone = sse_decode_opt_String(deserializer);
@@ -8109,7 +8068,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       monitorDb: var_monitorDb,
       youtubeParallel: var_youtubeParallel,
       greenHits: var_greenHits,
-      autoUpload: var_autoUpload,
       usdbAutoPrepare: var_usdbAutoPrepare,
       curveGap: var_curveGap,
       microphone: var_microphone,
@@ -8829,12 +8787,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_bool(self, serializer);
-  }
-
-  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self, serializer);
@@ -9424,16 +9376,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    sse_encode_bool(self != null, serializer);
-    if (self != null) {
-      sse_encode_box_autoadd_bool(self, serializer);
-    }
-  }
-
-  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -9868,7 +9810,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_f_64(self.monitorDb, serializer);
     sse_encode_f_64(self.youtubeParallel, serializer);
     sse_encode_bool(self.greenHits, serializer);
-    sse_encode_bool(self.autoUpload, serializer);
     sse_encode_bool(self.usdbAutoPrepare, serializer);
     sse_encode_f_64(self.curveGap, serializer);
     sse_encode_opt_String(self.microphone, serializer);

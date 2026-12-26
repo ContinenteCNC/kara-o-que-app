@@ -506,6 +506,36 @@ abstract class Texts {
   /// **'Todos'**
   String get everyone;
 
+  /// No description provided for @singerPicked.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário: {name} ({count})'**
+  String singerPicked(String name, String count);
+
+  /// No description provided for @singerSearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar usuário'**
+  String get singerSearch;
+
+  /// No description provided for @singerNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum usuário com esse nome'**
+  String get singerNotFound;
+
+  /// No description provided for @singersAway.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não estão mais em Usuários'**
+  String get singersAway;
+
+  /// No description provided for @keySingerList.
+  ///
+  /// In pt, this message translates to:
+  /// **'lista de usuários'**
+  String get keySingerList;
+
   /// No description provided for @noSinger.
   ///
   /// In pt, this message translates to:
@@ -1147,12 +1177,6 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Salvando…'**
   String get saving;
-
-  /// No description provided for @savingWait.
-  ///
-  /// In pt, this message translates to:
-  /// **'Ainda salvando a sessão. Tente de novo em instantes.'**
-  String get savingWait;
 
   /// No description provided for @savedBoth.
   ///
@@ -4980,23 +5004,17 @@ abstract class Texts {
   /// **'Sem gravar, a nota não pode ir ao placar mundial'**
   String get recordNeeded;
 
-  /// No description provided for @onlineAutoSendOf.
+  /// No description provided for @autoVoiceAskAll.
   ///
   /// In pt, this message translates to:
-  /// **'Enviar sozinho as sessões de {name}'**
-  String onlineAutoSendOf(Object name);
+  /// **'Enviar sozinho as sessões de todas as contas, com a voz?'**
+  String get autoVoiceAskAll;
 
-  /// No description provided for @autoVoiceAsk.
+  /// No description provided for @autoVoiceDetailAll.
   ///
   /// In pt, this message translates to:
-  /// **'Enviar sozinho as sessões de {name}, com a voz?'**
-  String autoVoiceAsk(Object name);
-
-  /// No description provided for @autoVoiceDetail.
-  ///
-  /// In pt, this message translates to:
-  /// **'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.'**
-  String get autoVoiceDetail;
+  /// **'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.'**
+  String get autoVoiceDetailAll;
 
   /// No description provided for @autoVoiceYes.
   ///

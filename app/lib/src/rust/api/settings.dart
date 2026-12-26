@@ -9,7 +9,7 @@ import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `curve_gap`, `gauge_scale`, `installer_language`, `key`, `key`, `key`, `level`, `of`, `read`, `read`, `read`, `shown`, `uvr_pending`, `youtube_parallel`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Vale a partir da próxima música que abrir: no meio de uma, ela não muda.
 Future<void> setDifficulty({required Difficulty which}) =>
@@ -230,7 +230,6 @@ class SettingsView {
   /// Ver [`Number::YoutubeParallel`].
   final double youtubeParallel;
   final bool greenHits;
-  final bool autoUpload;
 
   /// Ver [`Toggle::UsdbAutoPrepare`].
   final bool usdbAutoPrepare;
@@ -277,7 +276,6 @@ class SettingsView {
     required this.monitorDb,
     required this.youtubeParallel,
     required this.greenHits,
-    required this.autoUpload,
     required this.usdbAutoPrepare,
     required this.curveGap,
     this.microphone,
@@ -318,7 +316,6 @@ class SettingsView {
       monitorDb.hashCode ^
       youtubeParallel.hashCode ^
       greenHits.hashCode ^
-      autoUpload.hashCode ^
       usdbAutoPrepare.hashCode ^
       curveGap.hashCode ^
       microphone.hashCode ^
@@ -361,7 +358,6 @@ class SettingsView {
           monitorDb == other.monitorDb &&
           youtubeParallel == other.youtubeParallel &&
           greenHits == other.greenHits &&
-          autoUpload == other.autoUpload &&
           usdbAutoPrepare == other.usdbAutoPrepare &&
           curveGap == other.curveGap &&
           microphone == other.microphone &&
@@ -427,10 +423,6 @@ enum Toggle {
 
   /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
   greenHits,
-
-  /// Envio automático de antes da 0.20, que não levava a voz: quem o tinha ligado é perguntado uma vez, por conta
-  /// ([`super::online::auto_voice`]).
-  autoUpload,
 
   /// Música baixada do USDB já é preparada (áudio do YouTube e separação da voz), sem clicar em Preparar.
   usdbAutoPrepare,

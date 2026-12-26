@@ -31,7 +31,7 @@ use crate::api::recordings::*;
 use crate::api::settings::*;
 use crate::api::stage::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
+use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
 use flutter_rust_bridge::{Handler, IntoIntoDart};
 
 // Section: boilerplate
@@ -2575,11 +2575,10 @@ fn wire__crate__api__online__auto_voice_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_account = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, crate::api::AppError>((move || {
-                    let output_ok = crate::api::online::auto_voice(api_account)?;
+                    let output_ok = crate::api::online::auto_voice()?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -4398,12 +4397,11 @@ fn wire__crate__api__online__set_auto_voice_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_account = <String>::sse_decode(&mut deserializer);
             let api_on = <bool>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, crate::api::AppError>((move || {
-                    let output_ok = crate::api::online::set_auto_voice(api_account, api_on)?;
+                    let output_ok = crate::api::online::set_auto_voice(api_on)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -6554,17 +6552,6 @@ impl SseDecode for Option<crate::api::AppError> {
     }
 }
 
-impl SseDecode for Option<bool> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<bool>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
 impl SseDecode for Option<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -7236,7 +7223,6 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_monitorDb = <f64>::sse_decode(deserializer);
         let mut var_youtubeParallel = <f64>::sse_decode(deserializer);
         let mut var_greenHits = <bool>::sse_decode(deserializer);
-        let mut var_autoUpload = <bool>::sse_decode(deserializer);
         let mut var_usdbAutoPrepare = <bool>::sse_decode(deserializer);
         let mut var_curveGap = <f64>::sse_decode(deserializer);
         let mut var_microphone = <Option<String>>::sse_decode(deserializer);
@@ -7274,7 +7260,6 @@ impl SseDecode for crate::api::settings::SettingsView {
             monitor_db: var_monitorDb,
             youtube_parallel: var_youtubeParallel,
             green_hits: var_greenHits,
-            auto_upload: var_autoUpload,
             usdb_auto_prepare: var_usdbAutoPrepare,
             curve_gap: var_curveGap,
             microphone: var_microphone,
@@ -7568,8 +7553,7 @@ impl SseDecode for crate::api::settings::Toggle {
             6 => crate::api::settings::Toggle::ShowMomentum,
             7 => crate::api::settings::Toggle::Monitor,
             8 => crate::api::settings::Toggle::GreenHits,
-            9 => crate::api::settings::Toggle::AutoUpload,
-            10 => crate::api::settings::Toggle::UsdbAutoPrepare,
+            9 => crate::api::settings::Toggle::UsdbAutoPrepare,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -9196,7 +9180,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.monitor_db.into_into_dart().into_dart(),
             self.youtube_parallel.into_into_dart().into_dart(),
             self.green_hits.into_into_dart().into_dart(),
-            self.auto_upload.into_into_dart().into_dart(),
             self.usdb_auto_prepare.into_into_dart().into_dart(),
             self.curve_gap.into_into_dart().into_dart(),
             self.microphone.into_into_dart().into_dart(),
@@ -9499,8 +9482,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
             Self::ShowMomentum => 6.into_dart(),
             Self::Monitor => 7.into_dart(),
             Self::GreenHits => 8.into_dart(),
-            Self::AutoUpload => 9.into_dart(),
-            Self::UsdbAutoPrepare => 10.into_dart(),
+            Self::UsdbAutoPrepare => 9.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -10528,16 +10510,6 @@ impl SseEncode for Option<crate::api::AppError> {
     }
 }
 
-impl SseEncode for Option<bool> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <bool>::sse_encode(value, serializer);
-        }
-    }
-}
-
 impl SseEncode for Option<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -11079,7 +11051,6 @@ impl SseEncode for crate::api::settings::SettingsView {
         <f64>::sse_encode(self.monitor_db, serializer);
         <f64>::sse_encode(self.youtube_parallel, serializer);
         <bool>::sse_encode(self.green_hits, serializer);
-        <bool>::sse_encode(self.auto_upload, serializer);
         <bool>::sse_encode(self.usdb_auto_prepare, serializer);
         <f64>::sse_encode(self.curve_gap, serializer);
         <Option<String>>::sse_encode(self.microphone, serializer);
@@ -11280,8 +11251,7 @@ impl SseEncode for crate::api::settings::Toggle {
                 crate::api::settings::Toggle::ShowMomentum => 6,
                 crate::api::settings::Toggle::Monitor => 7,
                 crate::api::settings::Toggle::GreenHits => 8,
-                crate::api::settings::Toggle::AutoUpload => 9,
-                crate::api::settings::Toggle::UsdbAutoPrepare => 10,
+                crate::api::settings::Toggle::UsdbAutoPrepare => 9,
                 _ => {
                     unimplemented!("");
                 }
@@ -11618,7 +11588,7 @@ mod io {
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
     };
-    use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
+    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
     // Section: boilerplate
@@ -11701,7 +11671,7 @@ mod web {
     };
     use flutter_rust_bridge::for_generated::wasm_bindgen;
     use flutter_rust_bridge::for_generated::wasm_bindgen::prelude::*;
-    use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
+    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
     // Section: boilerplate

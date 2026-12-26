@@ -77,11 +77,11 @@ Future<bool> withdrawOnline(
   }
 }
 
-/// A autorização, por conta, para mandar sozinho toda nota que vale, com a voz.
-Future<bool> askAutoVoice(BuildContext context, String username) => confirm(
+/// A autorização, de todas as contas deste PC, para mandar sozinho toda nota que vale, com a voz.
+Future<bool> askAutoVoice(BuildContext context) => confirm(
   context,
-  title: tr.autoVoiceAsk(username),
-  detail: tr.autoVoiceDetail,
+  title: tr.autoVoiceAskAll,
+  detail: tr.autoVoiceDetailAll,
   yes: tr.autoVoiceYes,
 );
 
@@ -168,8 +168,12 @@ Future<({String? txt})?> _bring(
   required bool english,
 }) async {
   if (scale != null) {
-    tell(context, tr.hearScale);
-    return (txt: (await writeScale(scale, remember: false)).txt);
+    final created = await whileSaving(
+      context,
+      tr.hearScale,
+      writeScale(scale, remember: false),
+    );
+    return (txt: created.txt);
   }
   // Sem saber as notas, não daria para conferir se a versão baixada é a mesma.
   final known = hash != null && usdb != null;

@@ -210,6 +210,23 @@ class TextsPl extends Texts {
   String get everyone => 'Wszyscy';
 
   @override
+  String singerPicked(String name, String count) {
+    return 'Usuário: $name ($count)';
+  }
+
+  @override
+  String get singerSearch => 'Buscar usuário';
+
+  @override
+  String get singerNotFound => 'Nenhum usuário com esse nome';
+
+  @override
+  String get singersAway => 'Não estão mais em Usuários';
+
+  @override
+  String get keySingerList => 'lista de usuários';
+
+  @override
   String get noSinger => 'Bez użytkownika';
 
   @override
@@ -592,10 +609,6 @@ class TextsPl extends Texts {
 
   @override
   String get saving => 'Zapisywanie…';
-
-  @override
-  String get savingWait =>
-      'Sesja jest jeszcze zapisywana. Spróbuj ponownie za chwilę.';
 
   @override
   String get savedBoth => 'Wynik i nagranie zapisane.';
@@ -2798,18 +2811,12 @@ class TextsPl extends Texts {
       'Bez nagrania wynik nie może trafić do rankingu światowego';
 
   @override
-  String onlineAutoSendOf(Object name) {
-    return 'Wysyłaj sesje automatycznie: $name';
-  }
+  String get autoVoiceAskAll =>
+      'Enviar sozinho as sessões de todas as contas, com a voz?';
 
   @override
-  String autoVoiceAsk(Object name) {
-    return 'Wysyłać sesje automatycznie, z głosem? ($name)';
-  }
-
-  @override
-  String get autoVoiceDetail =>
-      'Każdy nowy wynik liczący się do rekordu trafi do rankingu światowego razem z nagranym głosem, bez ponownego pytania. Każdy, kto ma konto, będzie mógł posłuchać. Zgodę powinna dać tylko osoba, do której należy głos. Możesz to wyłączyć w Ustawienia > Ranking światowy i usunąć sesję w Wyniki > Świat.';
+  String get autoVoiceDetailAll =>
+      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
 
   @override
   String get autoVoiceYes => 'Zezwól';

@@ -210,6 +210,23 @@ class TextsPt extends Texts {
   String get everyone => 'Todos';
 
   @override
+  String singerPicked(String name, String count) {
+    return 'Usuário: $name ($count)';
+  }
+
+  @override
+  String get singerSearch => 'Buscar usuário';
+
+  @override
+  String get singerNotFound => 'Nenhum usuário com esse nome';
+
+  @override
+  String get singersAway => 'Não estão mais em Usuários';
+
+  @override
+  String get keySingerList => 'lista de usuários';
+
+  @override
   String get noSinger => 'Sem usuário';
 
   @override
@@ -589,10 +606,6 @@ class TextsPt extends Texts {
 
   @override
   String get saving => 'Salvando…';
-
-  @override
-  String get savingWait =>
-      'Ainda salvando a sessão. Tente de novo em instantes.';
 
   @override
   String get savedBoth => 'Nota e gravação salvas.';
@@ -2785,18 +2798,12 @@ class TextsPt extends Texts {
   String get recordNeeded => 'Sem gravar, a nota não pode ir ao placar mundial';
 
   @override
-  String onlineAutoSendOf(Object name) {
-    return 'Enviar sozinho as sessões de $name';
-  }
+  String get autoVoiceAskAll =>
+      'Enviar sozinho as sessões de todas as contas, com a voz?';
 
   @override
-  String autoVoiceAsk(Object name) {
-    return 'Enviar sozinho as sessões de $name, com a voz?';
-  }
-
-  @override
-  String get autoVoiceDetail =>
-      'Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
+  String get autoVoiceDetailAll =>
+      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
 
   @override
   String get autoVoiceYes => 'Autorizar';

@@ -173,7 +173,6 @@
   "discard": "Odrzuć",
   "singAgain": "Zaśpiewaj ponownie",
   "saving": "Zapisywanie…",
-  "savingWait": "Sesja jest jeszcze zapisywana. Spróbuj ponownie za chwilę.",
   "savedBoth": "Wynik i nagranie zapisane.",
   "savedScore": "Wynik zapisany.",
   "saveBothHint": "Zapis zachowuje wynik i nagranie twojego głosu.",
@@ -857,19 +856,6 @@
   "uploadNoRecording": "Brak nagrania: wynik trafia do rankingu światowego tylko razem z głosem. Włącz „Nagrywaj mój głos” przed śpiewaniem",
   "uploadNoCurve": "Nagrana przed wersją 0.20, bez krzywej, która idzie z głosem: nie można jej wysłać",
   "recordNeeded": "Bez nagrania wynik nie może trafić do rankingu światowego",
-  "onlineAutoSendOf": "Wysyłaj sesje automatycznie: {name}",
-  "@onlineAutoSendOf": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceAsk": "Wysyłać sesje automatycznie, z głosem? ({name})",
-  "@autoVoiceAsk": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceDetail": "Każdy nowy wynik liczący się do rekordu trafi do rankingu światowego razem z nagranym głosem, bez ponownego pytania. Każdy, kto ma konto, będzie mógł posłuchać. Zgodę powinna dać tylko osoba, do której należy głos. Możesz to wyłączyć w Ustawienia > Ranking światowy i usunąć sesję w Wyniki > Świat.",
   "autoVoiceYes": "Zezwól",
   "autoVoiceSettings": "Ustaw automatyczne wysyłanie",
   "withdrawWho": "Którą sesję usunąć?",

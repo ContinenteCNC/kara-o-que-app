@@ -210,6 +210,23 @@ class TextsEn extends Texts {
   String get everyone => 'Everyone';
 
   @override
+  String singerPicked(String name, String count) {
+    return 'User: $name ($count)';
+  }
+
+  @override
+  String get singerSearch => 'Find a user';
+
+  @override
+  String get singerNotFound => 'No user with that name';
+
+  @override
+  String get singersAway => 'No longer in Users';
+
+  @override
+  String get keySingerList => 'user list';
+
+  @override
   String get noSinger => 'No user';
 
   @override
@@ -589,9 +606,6 @@ class TextsEn extends Texts {
 
   @override
   String get saving => 'Saving…';
-
-  @override
-  String get savingWait => 'Still saving the session. Try again in a moment.';
 
   @override
   String get savedBoth => 'Score and recording saved.';
@@ -2789,18 +2803,12 @@ class TextsEn extends Texts {
       'Without a recording, the score can\'t go to the world ranking';
 
   @override
-  String onlineAutoSendOf(Object name) {
-    return 'Send $name\'s sessions automatically';
-  }
+  String get autoVoiceAskAll =>
+      'Send every account\'s sessions automatically, with the voice?';
 
   @override
-  String autoVoiceAsk(Object name) {
-    return 'Send $name\'s sessions automatically, with the voice?';
-  }
-
-  @override
-  String get autoVoiceDetail =>
-      'Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only the owner of the voice should allow this. You can turn it off in Settings > World ranking and remove a session in Scores > World.';
+  String get autoVoiceDetailAll =>
+      'This applies to every account on this computer, including ones that sign in later. Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only turn it on if everyone who sings here agrees. You can turn it off in Settings > World ranking and remove a session in Scores > World.';
 
   @override
   String get autoVoiceYes => 'Allow';

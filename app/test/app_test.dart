@@ -69,8 +69,7 @@ class _Rust extends Fake implements RustLibApi {
           points: points,
         ),
   ];
-  final auto = <String, bool>{};
-  bool oldAuto = false;
+  bool auto = false;
   String? songOfHash = 'a';
   BigInt revision = BigInt.zero;
   List<String> microphones = ['Microfone USB'];
@@ -455,7 +454,6 @@ class _Rust extends Fake implements RustLibApi {
     threshold: .15,
     delayMs: 67,
     calibratedAt: '2026-12-17T21:30:00',
-    autoUpload: oldAuto,
     maxMb: 2000,
     singMusic: 1,
     singVocal: 0,
@@ -577,14 +575,11 @@ class _Rust extends Fake implements RustLibApi {
       songOfHash;
 
   @override
-  Future<bool?> crateApiOnlineAutoVoice({required String account}) async =>
-      auto[account];
+  Future<bool> crateApiOnlineAutoVoice() async => auto;
 
   @override
-  Future<void> crateApiOnlineSetAutoVoice({
-    required String account,
-    required bool on_,
-  }) async => auto[account] = on_;
+  Future<void> crateApiOnlineSetAutoVoice({required bool on_}) async =>
+      auto = on_;
 
   @override
   double? crateApiRecordingsBusyProgress() => .4;
@@ -728,7 +723,7 @@ class _Rust extends Fake implements RustLibApi {
 
 RecordingCard _recording(
   String json,
-  String singer,
+  String? singer,
   String title, {
   Problem? problem,
 }) => RecordingCard(
@@ -2319,6 +2314,81 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
+  testWidgets('usuários: um botão com lista, busca e contagem', (tester) async {
+    rust
+      ..all = [
+        for (final (i, n) in ['Zeca', 'Bia', 'Ana'].indexed)
+          Singer(id: i, name: n, sessions: 1, guest: false),
+      ]
+      ..recordings = [
+        _recording('1.json', 'Ana', 'Uma'),
+        _recording('2.json', 'Bia', 'Duas'),
+        _recording('3.json', 'Zeca', 'Três'),
+        _recording('4.json', 'Zeca', 'Quatro'),
+        _recording('5.json', 'Antigo', 'Cinco'),
+        _recording('6.json', null, 'Seis'),
+      ];
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit2);
+    await tester.tap(find.text('Usuário: Todos (6)'));
+    await tester.pumpAndSettle();
+    // Todos, quem cantou por último, os outros em ordem, e à parte quem saiu e as sem usuário.
+    double y(String text) => tester.getTopLeft(find.text(text).last).dy;
+    final order = [
+      'Todos',
+      'Zeca',
+      'Ana',
+      'Bia',
+      'Não estão mais em Usuários',
+      'Antigo',
+      'Sem usuário',
+    ].map(y).toList();
+    expect(order, [...order]..sort());
+    await tester.enterText(find.byType(TextField), 'an');
+    await tester.pump();
+    expect(find.text('Sem usuário').hitTestable(), findsNothing);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Usuário: Antigo (1)'), findsOneWidget);
+    expect(find.text('Cinco'), findsOneWidget);
+    expect(find.text('Uma'), findsNothing);
+    // Tecla U; Esc fecha só a lista.
+    await key(tester, LogicalKeyboardKey.keyU);
+    expect(find.byType(TextField), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Usuário: Antigo (1)'), findsOneWidget);
+    // As setas trocam sem abrir a lista.
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    expect(find.text('Usuário: Sem usuário (1)'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    await key(tester, LogicalKeyboardKey.arrowRight);
+    expect(find.text('Usuário: Zeca (2)'), findsOneWidget);
+  });
+
+  testWidgets('usuários: 100 nomes cabem, e as setas rolam a lista', (
+    tester,
+  ) async {
+    String name(int i) => 'Pessoa ${'$i'.padLeft(3, '0')}';
+    rust
+      ..all = [
+        for (var i = 0; i < 100; i++)
+          Singer(id: i, name: name(i), sessions: 1, guest: false),
+      ]
+      ..recordings = [
+        for (var i = 0; i < 100; i++) _recording('$i.json', name(i), 'Uma $i'),
+      ];
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit2);
+    await key(tester, LogicalKeyboardKey.keyU);
+    expect(tester.takeException(), isNull);
+    // Para cima, do primeiro ao último.
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text(name(99)).hitTestable(), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Usuário: ${name(99)} (1)'), findsOneWidget);
+  });
+
   testWidgets('gravações: filtro, ouvir, efeitos, exportar e apagar', (
     tester,
   ) async {
@@ -2640,20 +2710,9 @@ void main() {
     expect(find.text('Cantar de novo'), findsNothing);
   });
 
-  testWidgets('salvando: o botão de enviar já está lá, em cinza', (
+  testWidgets('salvando: só a roda, até o resultado voltar pronto', (
     tester,
   ) async {
-    rust.all = [
-      const Singer(
-        id: 1,
-        name: 'Ana',
-        sessions: 12,
-        best: 8940,
-        guest: false,
-        account: 'u-1',
-      ),
-      ...rust.all.skip(1),
-    ];
     rust.stage
       ..saveUpload = UploadStatus.ready
       ..recorded = true
@@ -2665,24 +2724,32 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    final button = find.widgetWithText(StageButton, 'Enviar ao placar mundial');
-    bool dimmed() => tester.widget<StageButton>(button).dimmed;
     await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
     await tester.pump(const Duration(milliseconds: 100));
-    // Na hora, no lugar definitivo.
     expect(find.text('Salvando…'), findsOneWidget);
-    expect(dimmed(), isTrue);
-    final at = tester.getRect(button);
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyO);
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(find.textContaining('Ainda salvando'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    // Nem o resultado nem a barra lateral: nada para clicar, e nenhuma tecla passa.
+    expect(find.text('Cantar de novo'), findsNothing);
+    expect(find.text('Configurações'), findsNothing);
+    for (final k in [
+      LogicalKeyboardKey.keyS,
+      LogicalKeyboardKey.keyO,
+      LogicalKeyboardKey.keyC,
+      LogicalKeyboardKey.escape,
+    ]) {
+      await tester.sendKeyEvent(k);
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('Salvando…'), findsOneWidget);
     await tester.pump(const Duration(seconds: 2));
-    await tester.pump();
-    expect(dimmed(), isFalse);
-    expect(tester.getRect(button), at);
+    await tester.pumpAndSettle();
     expect(find.text('Salvando…'), findsNothing);
+    final send = find.widgetWithText(StageButton, 'Enviar ao placar mundial');
+    expect(tester.widget<StageButton>(send).dimmed, isFalse);
     expect(rust.stage.done.where((d) => d.startsWith('save')), ['save true']);
+    // O teclado volta para o resultado.
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Mar de Setembro'), findsOneWidget);
   });
 
   testWidgets('nota maior no placar mundial: o botão cinza explica', (
@@ -2817,7 +2884,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.arrowUp);
     // Editar e sair ficam só em Usuários.
     expect(find.text('Sair'), findsNothing);
-    expect(find.text('Enviar sozinho as sessões de bia'), findsOneWidget);
+    expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
     await tester.tap(find.text('Usuários'));
     await tester.pumpAndSettle();
@@ -3611,23 +3678,6 @@ void main() {
     await key(tester, LogicalKeyboardKey.keyS);
   }
 
-  testWidgets('envio automático de antes da voz: pergunta uma vez por conta', (
-    tester,
-  ) async {
-    rust
-      ..oldAuto = true
-      ..stage.saveUpload = UploadStatus.ready;
-    await resultOfBia(tester);
-    expect(
-      find.text('Enviar sozinho as sessões de bia, com a voz?'),
-      findsOneWidget,
-    );
-    await tester.tap(find.text('Cancelar'));
-    await tester.pumpAndSettle();
-    expect(rust.auto, {'u-1': false});
-    expect(rust.asked.where((a) => a.startsWith('envia')), isEmpty);
-  });
-
   testWidgets('sessão enviada sozinha: avisa e leva à opção', (tester) async {
     rust
       ..upload = UploadStatus.sent
@@ -3636,17 +3686,17 @@ void main() {
     expect(find.text('Enviada ao placar mundial'), findsOneWidget);
     expect(find.text('Tirar do placar mundial'), findsNothing);
     await key(tester, LogicalKeyboardKey.keyA);
-    // Abre direto a opção, uma por conta; ligar pede a autorização e liga a gravação.
-    expect(find.text('Enviar sozinho as sessões de bia'), findsOneWidget);
+    // Abre direto a opção, uma só para todas as contas; ligar pede a autorização e liga a gravação.
+    expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     await key(tester, LogicalKeyboardKey.enter);
-    expect(rust.auto, isEmpty);
+    expect(rust.auto, isFalse);
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Autorizar'));
     await tester.pumpAndSettle();
-    expect(rust.auto, {'u-1': true});
+    expect(rust.auto, isTrue);
     expect(rust.asked.last, 'record true');
     expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
   });

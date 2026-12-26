@@ -210,6 +210,23 @@ class TextsFr extends Texts {
   String get everyone => 'Tous';
 
   @override
+  String singerPicked(String name, String count) {
+    return 'Usuário: $name ($count)';
+  }
+
+  @override
+  String get singerSearch => 'Buscar usuário';
+
+  @override
+  String get singerNotFound => 'Nenhum usuário com esse nome';
+
+  @override
+  String get singersAway => 'Não estão mais em Usuários';
+
+  @override
+  String get keySingerList => 'lista de usuários';
+
+  @override
   String get noSinger => 'Sans utilisateur';
 
   @override
@@ -594,10 +611,6 @@ class TextsFr extends Texts {
 
   @override
   String get saving => 'Enregistrement…';
-
-  @override
-  String get savingWait =>
-      'La session est encore en cours d’enregistrement. Réessayez dans un instant.';
 
   @override
   String get savedBoth => 'Score et enregistrement sauvegardés.';
@@ -2810,18 +2823,12 @@ class TextsFr extends Texts {
       'Sans enregistrement, le score ne peut pas aller au classement mondial';
 
   @override
-  String onlineAutoSendOf(Object name) {
-    return 'Envoyer automatiquement les sessions de $name';
-  }
+  String get autoVoiceAskAll =>
+      'Enviar sozinho as sessões de todas as contas, com a voz?';
 
   @override
-  String autoVoiceAsk(Object name) {
-    return 'Envoyer automatiquement les sessions de $name, avec la voix ?';
-  }
-
-  @override
-  String get autoVoiceDetail =>
-      'Chaque nouveau score qui compte part au classement mondial avec la voix enregistrée, sans redemander. Toute personne ayant un compte pourra l’écouter. Seule la personne à qui appartient la voix doit l’autoriser. Vous pouvez désactiver l’envoi dans Réglages > Classement mondial et retirer une session dans Scores > Mondial.';
+  String get autoVoiceDetailAll =>
+      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
 
   @override
   String get autoVoiceYes => 'Autoriser';

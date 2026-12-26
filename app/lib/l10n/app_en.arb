@@ -66,6 +66,21 @@
   "start": "Start",
   "repeat": "Repeat",
   "everyone": "Everyone",
+  "singerPicked": "User: {name} ({count})",
+  "@singerPicked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "singerSearch": "Find a user",
+  "singerNotFound": "No user with that name",
+  "singersAway": "No longer in Users",
+  "keySingerList": "user list",
   "noSinger": "No user",
   "toneShort": "key {tone}",
   "audioIsBack": "Audio is back. Press Space to continue.",
@@ -173,7 +188,6 @@
   "discard": "Discard",
   "singAgain": "Sing again",
   "saving": "Saving…",
-  "savingWait": "Still saving the session. Try again in a moment.",
   "savedBoth": "Score and recording saved.",
   "savedScore": "Score saved.",
   "saveBothHint": "Saving keeps the score and the recording of your voice.",
@@ -857,19 +871,8 @@
   "uploadNoRecording": "No recording: a score only goes to the world ranking together with the voice. Turn on \"Record my voice\" before singing",
   "uploadNoCurve": "Recorded before version 0.20, without the curve that goes with the voice: it can't be sent",
   "recordNeeded": "Without a recording, the score can't go to the world ranking",
-  "onlineAutoSendOf": "Send {name}'s sessions automatically",
-  "@onlineAutoSendOf": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceAsk": "Send {name}'s sessions automatically, with the voice?",
-  "@autoVoiceAsk": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceDetail": "Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only the owner of the voice should allow this. You can turn it off in Settings > World ranking and remove a session in Scores > World.",
+  "autoVoiceAskAll": "Send every account's sessions automatically, with the voice?",
+  "autoVoiceDetailAll": "This applies to every account on this computer, including ones that sign in later. Every new record-eligible score goes to the world ranking together with the recorded voice, without asking again. Anyone with an account will be able to listen. Only turn it on if everyone who sings here agrees. You can turn it off in Settings > World ranking and remove a session in Scores > World.",
   "autoVoiceYes": "Allow",
   "autoVoiceSettings": "Automatic sending settings",
   "withdrawWho": "Remove which session?",

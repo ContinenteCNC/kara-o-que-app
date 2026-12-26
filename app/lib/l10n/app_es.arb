@@ -173,7 +173,6 @@
   "discard": "Descartar",
   "singAgain": "Cantar de nuevo",
   "saving": "Guardando…",
-  "savingWait": "La sesión aún se está guardando. Inténtalo de nuevo en un momento.",
   "savedBoth": "Puntuación y grabación guardadas.",
   "savedScore": "Puntuación guardada.",
   "saveBothHint": "Al guardar se conservan la puntuación y la grabación de tu voz.",
@@ -857,19 +856,6 @@
   "uploadNoRecording": "Sin grabación: la nota solo va a la clasificación mundial junto con la voz. Activa \"Grabar mi voz\" antes de cantar",
   "uploadNoCurve": "Grabada antes de la versión 0.20, sin la curva que va con la voz: no se puede enviar",
   "recordNeeded": "Sin grabar, la nota no puede ir a la clasificación mundial",
-  "onlineAutoSendOf": "Enviar solas las sesiones de {name}",
-  "@onlineAutoSendOf": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceAsk": "¿Enviar solas las sesiones de {name}, con la voz?",
-  "@autoVoiceAsk": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceDetail": "Toda nota nueva que vale récord va a la clasificación mundial junto con la voz grabada, sin volver a preguntar. Quien tenga una cuenta podrá escucharla. Solo debe autorizarlo la persona dueña de la voz. Puedes desactivarlo en Ajustes > Clasificación mundial y quitar una sesión en Puntuaciones > Mundial.",
   "autoVoiceYes": "Autorizar",
   "autoVoiceSettings": "Ajustar el envío automático",
   "withdrawWho": "¿Qué sesión quitar?",

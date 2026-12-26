@@ -2,6 +2,8 @@
 
 # 🎤 Kara-o-que?
 
+<a href="https://github.com/ContinenteCNC/kara-o-que-app/releases/latest/download/Kara-o-que-Setup.exe"><img src="docs/img/baixar-it.png" width="560" alt="Scarica qui Kara-o-que? per Windows"></a>
+
 **Il karaoke che mostra la tua voce com'è davvero: una curva continua, non solo "dentro o fuori dal riquadro".**
 
 Compatibile con le canzoni di UltraStar Deluxe · Rust + Flutter · Windows · Gratuito e open source
@@ -98,9 +100,9 @@ Scegli la canzone in **Canzoni** (`Invio` o un clic) e appare la schermata **Pri
 
 Dopo **Continua**, l'ultima schermata prima del canto chiede chi canta, a ogni canzone. Chi ha cantato per ultimo è già selezionato: `Invio` o un clic su un utente fa partire la canzone. `Esc` torna a **Prima di cantare**. Ogni **utente** ha i suoi punteggi, record e registrazioni.
 
-- **N** crea un **utente locale**: esiste solo su questo computer e non ha bisogno di internet né di email.
+- **N** (*Nuovo utente*) chiede un account: accedi a uno esistente o creane uno. Per cantare senza account usa l'**Ospite**, sempre nell'elenco: i suoi punteggi restano solo nella cronologia.
 - **E** (*Accedi con un account*) e **C** (*Crea account*) usano un account della **classifica mondiale**. L'utente prende il nome utente pubblico dell'account, e i suoi punteggi possono andare nella classifica di tutti. Più persone possono stare, ciascuna nel proprio account, sullo stesso computer.
-- Il clic destro su un utente (o il tasto **Menu**) apre le opzioni: **Accedi a un account** (un utente locale va online e tiene tutta la sua cronologia), **Esci** e **Rinomina**.
+- Il clic destro su un utente (o il tasto **Menu**) apre le opzioni: **Accedi a un account** (un utente locale va online e tiene tutta la sua cronologia) e **Rinomina**.
 - Sulla scheda, la nuvola verde vuol dire account collegato. La nuvola grigia barrata vuol dire che l'utente ha un account ma nessuno vi ha fatto l'accesso su questo computer: i punteggi aspettano in coda fino al prossimo accesso.
 - Per togliere un utente dall'elenco, usa **Impostazioni > Utenti**. I suoi punteggi e registrazioni restano, e aggiungere lo stesso nome recupera tutto.
 
@@ -209,7 +211,7 @@ In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambia
 | **Registrazioni** | Iniziare con la registrazione attiva, spazio massimo, cartelle delle registrazioni e di esportazione. |
 | **Canzoni e separazione** | Cartelle delle canzoni, UVR e modello di separazione, account YouTube. |
 | **Aspetto e lingua** | Lingua (10 scelte o quella di Windows), schermo intero, versione. |
-| **Classifica mondiale** | Invia tutti i punteggi automaticamente (spento di default) e gli account collegati su questo computer, con la coda di ciascuno. |
+| **Classifica mondiale** | Invia tutti i punteggi automaticamente, un solo interruttore per tutti gli account (spento di default), e la coda di invio. |
 | **Utenti** | L'elenco degli utenti, per togliere quelli che non usi più. |
 
 ### 12. Dove stanno i tuoi dati

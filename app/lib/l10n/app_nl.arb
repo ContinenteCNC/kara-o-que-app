@@ -173,7 +173,6 @@
   "discard": "Weggooien",
   "singAgain": "Opnieuw zingen",
   "saving": "Opslaan…",
-  "savingWait": "De sessie wordt nog opgeslagen. Probeer het zo opnieuw.",
   "savedBoth": "Score en opname opgeslagen.",
   "savedScore": "Score opgeslagen.",
   "saveBothHint": "Opslaan bewaart de score en de opname van je stem.",
@@ -857,19 +856,6 @@
   "uploadNoRecording": "Geen opname: een score gaat alleen samen met de stem naar de wereldranglijst. Zet \"Mijn stem opnemen\" aan voor je zingt",
   "uploadNoCurve": "Opgenomen vóór versie 0.20, zonder de curve die bij de stem hoort: ze kan niet worden verstuurd",
   "recordNeeded": "Zonder opname kan de score niet naar de wereldranglijst",
-  "onlineAutoSendOf": "Sessies van {name} vanzelf versturen",
-  "@onlineAutoSendOf": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceAsk": "Sessies van {name} vanzelf versturen, met de stem?",
-  "@autoVoiceAsk": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceDetail": "Elke nieuwe score die meetelt gaat samen met de opgenomen stem naar de wereldranglijst, zonder opnieuw te vragen. Iedereen met een account kan ernaar luisteren. Alleen de eigenaar van de stem hoort dit toe te staan. Je kunt het uitzetten in Instellingen > Wereldranglijst en een sessie weghalen in Scores > Wereld.",
   "autoVoiceYes": "Toestaan",
   "autoVoiceSettings": "Automatisch versturen instellen",
   "withdrawWho": "Welke sessie weghalen?",

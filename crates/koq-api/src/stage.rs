@@ -1303,15 +1303,10 @@ impl Thread {
         // A nota é guardada mesmo que a gravação falhe.
         let d = data()?;
         let linked = d.db.linked_users()?;
-        // Vale para o placar mundial e o resumo confere: vai sozinha, com a voz, só se a conta autorizou o envio
-        // automático; senão espera a pessoa escolher ("Enviar ao placar mundial").
+        // Vale para o placar mundial e o resumo confere: vai sozinha, com a voz, só com o envio automático
+        // ligado; senão espera a pessoa escolher ("Enviar ao placar mundial").
         let ready = online::status_of(&session, &linked) == UploadStatus::Ready;
-        let account = d.db.account(o.singer())?;
-        let auto = match &account {
-            Some(a) => d.db.auto_voice(&a.id)? == Some(true),
-            None => false,
-        };
-        if ready && auto && summary.check(&o.song).is_ok() {
+        if ready && d.db.auto_voice()? && summary.check(&o.song).is_ok() {
             (session.upload, session.shared) = (Some(Upload::Pending), true);
         }
         let id = d.db.add_session(&session)?;

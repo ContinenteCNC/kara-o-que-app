@@ -210,6 +210,23 @@ class TextsUk extends Texts {
   String get everyone => 'Усі';
 
   @override
+  String singerPicked(String name, String count) {
+    return 'Usuário: $name ($count)';
+  }
+
+  @override
+  String get singerSearch => 'Buscar usuário';
+
+  @override
+  String get singerNotFound => 'Nenhum usuário com esse nome';
+
+  @override
+  String get singersAway => 'Não estão mais em Usuários';
+
+  @override
+  String get keySingerList => 'lista de usuários';
+
+  @override
   String get noSinger => 'Без користувача';
 
   @override
@@ -592,9 +609,6 @@ class TextsUk extends Texts {
 
   @override
   String get saving => 'Збереження…';
-
-  @override
-  String get savingWait => 'Сесія ще зберігається. Спробуйте знову за мить.';
 
   @override
   String get savedBoth => 'Бали й запис збережено.';
@@ -2797,18 +2811,12 @@ class TextsUk extends Texts {
       'Без запису результат не може потрапити до світового рейтингу';
 
   @override
-  String onlineAutoSendOf(Object name) {
-    return 'Надсилати сесії автоматично: $name';
-  }
+  String get autoVoiceAskAll =>
+      'Enviar sozinho as sessões de todas as contas, com a voz?';
 
   @override
-  String autoVoiceAsk(Object name) {
-    return 'Надсилати сесії автоматично, з голосом? ($name)';
-  }
-
-  @override
-  String get autoVoiceDetail =>
-      'Кожен новий заліковий результат ітиме до світового рейтингу разом із записом голосу, без повторного запитання. Послухати зможе кожен, хто має обліковий запис. Дозволяти має лише той, кому належить голос. Вимкнути можна в Налаштування > Світовий рейтинг, а прибрати сесію в Бали > Світ.';
+  String get autoVoiceDetailAll =>
+      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
 
   @override
   String get autoVoiceYes => 'Дозволити';

@@ -1,5 +1,17 @@
 # Histórico
 
+## 0.28.0 (2026-12-26)
+
+- Tela de "Salvando…": ao salvar a sessão (no resultado, saindo dele ou parando no meio da música) e ao criar uma escala, uma
+  tela vazia com uma roda cobre o programa até terminar; o resultado volta já com tudo no lugar (pedido do dono).
+- Placar mundial: um interruptor só para o envio automático, de todas as contas, no lugar de um por usuário (pedido do dono).
+  Começa ligado apenas se todas as contas deste PC já tinham autorizado; ligar pede a autorização, que vale para todas.
+- Gravações e Placar > Histórico: a fila de usuários virou um botão com lista (pedido do dono). Todos, quem cantou por último e os
+  outros em ordem alfabética, com quantas são de cada um; busca pelo nome; à parte, quem não está mais em Usuários e as sem
+  usuário. `U` abre a lista; `←` `→` continuam trocando sem abri-la.
+- READMEs: botão grande "Baixe aqui" no início, que já baixa o instalador da última versão (pedido do dono); a tecla N não cria
+  mais usuário sem conta desde a 0.15.
+
 ## 0.27.2 (2026-12-25)
 
 - "Quem vai cantar?" por último e a seção "Músicas" nos 10 idiomas; READMEs e imagens atualizados.

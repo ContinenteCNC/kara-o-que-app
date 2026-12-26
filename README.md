@@ -2,6 +2,8 @@
 
 # 🎤 Kara-o-que?
 
+<a href="https://github.com/ContinenteCNC/kara-o-que-app/releases/latest/download/Kara-o-que-Setup.exe"><img src="docs/img/baixar-pt.png" width="560" alt="Baixe aqui o Kara-o-que? para Windows"></a>
+
 **O karaokê que mostra a sua voz como ela é: uma curva contínua, não só "dentro ou fora da caixa".**
 
 Compatível com as músicas do UltraStar Deluxe · Rust + Flutter · Windows · Grátis e de código aberto
@@ -98,9 +100,9 @@ Escolha a música em **Músicas** (`Enter` ou um clique) e aparece a tela **Ante
 
 Depois de **Continuar**, a última tela antes do canto pergunta quem vai cantar, em toda música. Quem cantou por último já vem escolhido: `Enter` ou um clique no usuário começa a música. `Esc` volta para **Antes de cantar**. Cada **usuário** tem as suas notas, recordes e gravações.
 
-- **N** cria um **usuário local**: só existe neste computador, não precisa de internet nem de email.
+- **N** (*Novo usuário*) pede uma conta: entre numa que já existe ou crie uma. Para cantar sem conta, use o **Convidado**, que está sempre na lista: as notas dele ficam só no histórico.
 - **E** (*Entrar com uma conta*) e **C** (*Criar conta*) usam uma conta do **placar mundial**. O usuário passa a ter o nome de usuário público da conta, e as notas dele podem ir para o placar de todo mundo. Várias pessoas podem estar, cada uma, na sua conta no mesmo computador.
-- Clique direito num usuário (ou a tecla **Menu**) abre as opções: **Entrar numa conta** (um usuário local passa a ser online e mantém todo o histórico), **Sair da conta** e **Renomear**.
+- Clique direito num usuário (ou a tecla **Menu**) abre as opções: **Entrar numa conta** (um usuário local passa a ser online e mantém todo o histórico) e **Renomear**.
 - No cartão, a nuvem verde quer dizer conta conectada. A nuvem cinza cortada quer dizer que o usuário tem conta, mas ninguém entrou nela neste computador: as notas esperam na fila até alguém entrar de novo.
 - Para tirar um usuário da lista, use **Configurações > Usuários**. As notas e gravações dele ficam guardadas, e cadastrar o mesmo nome traz tudo de volta.
 
@@ -209,7 +211,7 @@ Em **Configurações > Músicas e separação > Modelo de separação** dá para
 | **Gravações** | Começar com a gravação ligada, espaço máximo, pasta das gravações e das exportações. |
 | **Músicas e separação** | Pastas de músicas, UVR e modelo de separação, conta do YouTube. |
 | **Aparência e idioma** | Idioma (10 opções ou o do Windows), tela cheia, versão. |
-| **Placar mundial** | Enviar todas as notas sozinho (desligado por padrão) e as contas com login neste computador, com a fila de cada uma. |
+| **Placar mundial** | Enviar todas as notas sozinho, um interruptor para todas as contas (desligado por padrão), e a fila de envio. |
 | **Usuários** | A lista dos usuários, para tirar quem não usa mais. |
 
 ### 12. Onde ficam os seus dados

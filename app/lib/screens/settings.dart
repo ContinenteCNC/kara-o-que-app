@@ -145,15 +145,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _load() async {
     try {
-      final accounts = Online.instance.accounts.value;
-      final auto = {
-        for (final a in accounts) a.id: await autoVoice(account: a.id) ?? false,
-      };
-      final (s, devs, people, voice) = await (
+      final (s, devs, people, voice, auto) = await (
         settings(),
         devices(),
         singers(),
         voiceSettings(),
+        autoVoice(),
       ).wait;
       if (!mounted) return;
       setState(() {
@@ -518,12 +515,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ],
   };
 
-  /// Contas que autorizaram o envio automático, com a voz.
-  Map<String, bool> _auto = const {};
+  /// O envio automático, com a voz, de todas as contas.
+  bool _auto = false;
 
-  Future<void> _setAuto(OnlineAccount a, bool on) async {
-    if (on && !await askAutoVoice(context, a.username)) return;
-    await _do(setAutoVoice(account: a.id, on_: on));
+  Future<void> _setAuto(bool on) async {
+    if (on && !await askAutoVoice(context)) return;
+    await _do(setAutoVoice(on_: on));
     // Sem gravação a nota não vai.
     if (on) await _do(setSwitch(which: Toggle.record, on_: true));
     await _load();

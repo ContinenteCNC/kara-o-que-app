@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'src/rust/api.dart';
@@ -419,6 +421,37 @@ class Notice extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Tempo mínimo da tela de [whileSaving]: menos que isso seria só um piscar.
+const _savingAtLeast = Duration(milliseconds: 500);
+
+/// Cobre o programa inteiro com a roda e [text] até [job] terminar, e devolve o que ele devolver (ou falha com ele).
+/// Para tudo o que leva tempo para salvar (pedido do dono, 0.28.0); nenhuma tecla nem clique passa enquanto isso.
+Future<T> whileSaving<T>(
+  BuildContext context,
+  String text,
+  Future<T> job,
+) async {
+  final navigator = Navigator.of(context, rootNavigator: true);
+  final cover = PageRouteBuilder<void>(
+    transitionDuration: Duration.zero,
+    reverseTransitionDuration: Duration.zero,
+    pageBuilder: (_, _, _) => PopScope(
+      canPop: false,
+      child: Scaffold(
+        body: Focus(autofocus: true, child: Notice(text, busy: true)),
+      ),
+    ),
+  );
+  unawaited(navigator.push(cover));
+  final least = Future<void>.delayed(_savingAtLeast);
+  try {
+    return await job;
+  } finally {
+    await least;
+    if (cover.isActive) navigator.removeRoute(cover);
+  }
 }
 
 /// Aviso passageiro embaixo da tela.

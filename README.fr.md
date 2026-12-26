@@ -2,6 +2,8 @@
 
 # 🎤 Kara-o-que?
 
+<a href="https://github.com/ContinenteCNC/kara-o-que-app/releases/latest/download/Kara-o-que-Setup.exe"><img src="docs/img/baixar-fr.png" width="560" alt="Télécharger Kara-o-que? pour Windows ici"></a>
+
 **Le karaoké qui montre votre voix telle qu'elle est : une courbe continue, pas seulement "dans la case ou à côté".**
 
 Compatible avec les chansons d'UltraStar Deluxe · Rust + Flutter · Windows · Gratuit et open source
@@ -98,9 +100,9 @@ Choisissez la chanson dans **Chansons** (`Entrée` ou un clic) et l’écran **A
 
 Après **Continuer**, le dernier écran avant le chant demande qui chante, à chaque chanson. La dernière personne à avoir chanté est déjà choisie : `Entrée` ou un clic sur un utilisateur lance la chanson. `Échap` revient à **Avant de chanter**. Chaque **utilisateur** a ses scores, ses records et ses enregistrements.
 
-- **N** crée un **utilisateur local** : il n’existe que sur cet ordinateur et n’a besoin ni d’internet ni d’email.
+- **N** (*Nouvel utilisateur*) demande un compte : connectez-vous à un compte existant ou créez-en un. Pour chanter sans compte, utilisez l’**Invité**, toujours dans la liste : ses scores restent seulement dans l’historique.
 - **E** (*Se connecter avec un compte*) et **C** (*Créer un compte*) utilisent un compte du **classement mondial**. L’utilisateur prend le nom d’utilisateur public du compte, et ses scores peuvent aller au classement de tout le monde. Plusieurs personnes peuvent être chacune dans son compte sur le même ordinateur.
-- Un clic droit sur un utilisateur (ou la touche **Menu**) ouvre les options : **Se connecter à un compte** (un utilisateur local passe en ligne et garde tout son historique), **Se déconnecter** et **Renommer**.
+- Un clic droit sur un utilisateur (ou la touche **Menu**) ouvre les options : **Se connecter à un compte** (un utilisateur local passe en ligne et garde tout son historique) et **Renommer**.
 - Sur la carte, le nuage vert signifie compte connecté. Le nuage gris barré signifie que l’utilisateur a un compte mais que personne n’y est connecté sur cet ordinateur : les scores attendent dans la file jusqu’à la prochaine connexion.
 - Pour retirer un utilisateur de la liste, passez par **Réglages > Utilisateurs**. Ses scores et enregistrements sont gardés, et ajouter le même nom ramène tout.
 
@@ -209,7 +211,7 @@ Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouv
 | **Enregistrements** | Commencer avec l’enregistrement activé, espace maximal, dossiers des enregistrements et d’export. |
 | **Chansons et séparation** | Dossiers de chansons, UVR et modèle de séparation, compte YouTube. |
 | **Apparence et langue** | Langue (10 choix ou celle de Windows), plein écran, version. |
-| **Classement mondial** | Envoyer tous les scores automatiquement (désactivé par défaut) et les comptes connectés sur cet ordinateur, avec la file de chacun. |
+| **Classement mondial** | Envoyer tous les scores automatiquement, un seul interrupteur pour tous les comptes (désactivé par défaut), et la file d’envoi. |
 | **Utilisateurs** | La liste des utilisateurs, pour retirer ceux que vous n’utilisez plus. |
 
 ### 12. Où sont vos données

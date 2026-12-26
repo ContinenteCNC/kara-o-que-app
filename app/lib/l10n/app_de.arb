@@ -173,7 +173,6 @@
   "discard": "Verwerfen",
   "singAgain": "Nochmal singen",
   "saving": "Wird gespeichert…",
-  "savingWait": "Die Sitzung wird noch gespeichert. Versuch es gleich noch einmal.",
   "savedBoth": "Punkte und Aufnahme gespeichert.",
   "savedScore": "Punkte gespeichert.",
   "saveBothHint": "Speichern behält die Punkte und die Aufnahme deiner Stimme.",
@@ -857,19 +856,6 @@
   "uploadNoRecording": "Keine Aufnahme: Punkte gehen nur zusammen mit der Stimme in die Weltrangliste. Schalte vor dem Singen „Meine Stimme aufnehmen“ ein",
   "uploadNoCurve": "Vor Version 0.20 aufgenommen, ohne die Kurve, die zur Stimme gehört: Sie kann nicht gesendet werden",
   "recordNeeded": "Ohne Aufnahme können die Punkte nicht in die Weltrangliste",
-  "onlineAutoSendOf": "Sitzungen von {name} automatisch senden",
-  "@onlineAutoSendOf": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceAsk": "Sitzungen von {name} automatisch senden, mit der Stimme?",
-  "@autoVoiceAsk": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceDetail": "Jedes neue rekordfähige Ergebnis geht mit der aufgenommenen Stimme in die Weltrangliste, ohne erneut zu fragen. Wer ein Konto hat, kann sie anhören. Nur wem die Stimme gehört, sollte das erlauben. Du kannst es unter Einstellungen > Weltrangliste ausschalten und eine Sitzung unter Punkte > Welt entfernen.",
   "autoVoiceYes": "Erlauben",
   "autoVoiceSettings": "Automatisches Senden einstellen",
   "withdrawWho": "Welche Sitzung entfernen?",

@@ -88,7 +88,8 @@ voice of the sessions you send to the world ranking (below).
 - **Program version** and the screen language (the latter only to pick the language of the confirmation email).
 
 By default a session only goes when you choose it ("Send to the world ranking", on the result screen or in History). If
-you allow automatic sending in your account, every new record-eligible score goes with the voice, without asking again. You
+automatic sending is turned on (one switch for every account on the computer, in Settings > World ranking), every new
+record-eligible score goes with the voice, without asking again. You
 can withdraw a session at any time: the score, the voice and the curve leave the server right away, but people who already
 listened may have kept a copy.
 

@@ -2,6 +2,8 @@
 
 # 🎤 Kara-o-que?
 
+<a href="https://github.com/ContinenteCNC/kara-o-que-app/releases/latest/download/Kara-o-que-Setup.exe"><img src="docs/img/baixar-en.png" width="560" alt="Download Kara-o-que? for Windows here"></a>
+
 **The karaoke that shows your voice as it really is: a continuous curve, not just "inside or outside the box".**
 
 Plays UltraStar Deluxe songs · Rust + Flutter · Windows · Free and open source
@@ -98,9 +100,9 @@ Pick the song in **Songs** (`Enter` or a click) and the **Before you sing** scre
 
 After **Continue**, the last screen before singing asks who is singing, for every song. Whoever sang last is already selected: `Enter` or a click on a user starts the song. `Esc` goes back to **Before you sing**. Each **user** has their own scores, records and recordings.
 
-- **N** creates a **local user**: it only exists on this computer and needs no internet or email.
+- **N** (*New user*) asks for an account: sign in to an existing one or create one. To sing without an account, use the **Guest**, always in the list: their scores stay in the history only.
 - **E** (*Sign in with an account*) and **C** (*Create account*) use a **world ranking** account. The user takes the account's public username, and their scores can go to everyone's scoreboard. Several people can each be signed in to their own account on the same computer.
-- Right-click a user (or press the **Menu** key) for the options: **Sign in to an account** (a local user goes online and keeps all their history), **Sign out** and **Rename**.
+- Right-click a user (or press the **Menu** key) for the options: **Sign in to an account** (a local user goes online and keeps all their history) and **Rename**.
 - On the card, a green cloud means the account is connected. A grey, crossed-out cloud means the user has an account but nobody is signed in to it on this computer: scores wait in the queue until someone signs in again.
 - To remove a user from the list, use **Settings > Users**. Their scores and recordings are kept, and adding the same name brings everything back.
 
@@ -209,7 +211,7 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 | **Recordings** | Start with recording on, maximum space, recordings and export folders. |
 | **Songs and separation** | Songs folders, UVR and separation model, YouTube account. |
 | **Look and language** | Language (10 options or the Windows one), full screen, version. |
-| **World ranking** | Send every score automatically (off by default) and the accounts signed in on this computer, with the queue of each. |
+| **World ranking** | Send every score automatically, one switch for every account (off by default), and the sending queue. |
 | **Users** | The list of users, to remove the ones you no longer use. |
 
 ### 12. Where your data lives

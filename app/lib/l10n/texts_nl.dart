@@ -210,6 +210,23 @@ class TextsNl extends Texts {
   String get everyone => 'Iedereen';
 
   @override
+  String singerPicked(String name, String count) {
+    return 'Usuário: $name ($count)';
+  }
+
+  @override
+  String get singerSearch => 'Buscar usuário';
+
+  @override
+  String get singerNotFound => 'Nenhum usuário com esse nome';
+
+  @override
+  String get singersAway => 'Não estão mais em Usuários';
+
+  @override
+  String get keySingerList => 'lista de usuários';
+
+  @override
   String get noSinger => 'Zonder gebruiker';
 
   @override
@@ -594,10 +611,6 @@ class TextsNl extends Texts {
 
   @override
   String get saving => 'Opslaan…';
-
-  @override
-  String get savingWait =>
-      'De sessie wordt nog opgeslagen. Probeer het zo opnieuw.';
 
   @override
   String get savedBoth => 'Score en opname opgeslagen.';
@@ -2812,18 +2825,12 @@ class TextsNl extends Texts {
       'Zonder opname kan de score niet naar de wereldranglijst';
 
   @override
-  String onlineAutoSendOf(Object name) {
-    return 'Sessies van $name vanzelf versturen';
-  }
+  String get autoVoiceAskAll =>
+      'Enviar sozinho as sessões de todas as contas, com a voz?';
 
   @override
-  String autoVoiceAsk(Object name) {
-    return 'Sessies van $name vanzelf versturen, met de stem?';
-  }
-
-  @override
-  String get autoVoiceDetail =>
-      'Elke nieuwe score die meetelt gaat samen met de opgenomen stem naar de wereldranglijst, zonder opnieuw te vragen. Iedereen met een account kan ernaar luisteren. Alleen de eigenaar van de stem hoort dit toe te staan. Je kunt het uitzetten in Instellingen > Wereldranglijst en een sessie weghalen in Scores > Wereld.';
+  String get autoVoiceDetailAll =>
+      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
 
   @override
   String get autoVoiceYes => 'Toestaan';

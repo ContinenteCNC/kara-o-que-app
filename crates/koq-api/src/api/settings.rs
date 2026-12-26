@@ -91,9 +91,6 @@ pub enum Toggle {
     Monitor,
     /// Acertos em verde: caixa acertada e curva verdes por cima dela (tecla L).
     GreenHits,
-    /// Envio automático de antes da 0.20, que não levava a voz: quem o tinha ligado é perguntado uma vez, por conta
-    /// ([`super::online::auto_voice`]).
-    AutoUpload,
     /// Música baixada do USDB já é preparada (áudio do YouTube e separação da voz), sem clicar em Preparar.
     UsdbAutoPrepare,
 }
@@ -110,7 +107,6 @@ impl Toggle {
             Self::ShowMomentum => ("start", "show_momentum", true),
             Self::Monitor => ("monitor", "on", false),
             Self::GreenHits => ("ui", "green_hits", true),
-            Self::AutoUpload => ("online", "auto_send", false),
             Self::UsdbAutoPrepare => ("newsongs", "auto_prepare", true),
         }
     }
@@ -239,7 +235,6 @@ pub struct SettingsView {
     /// Ver [`Number::YoutubeParallel`].
     pub youtube_parallel: f64,
     pub green_hits: bool,
-    pub auto_upload: bool,
     /// Ver [`Toggle::UsdbAutoPrepare`].
     pub usdb_auto_prepare: bool,
     pub curve_gap: f64,
@@ -293,7 +288,6 @@ pub fn settings() -> Result<SettingsView, AppError> {
         monitor_db: Number::MonitorDb.read(c),
         youtube_parallel: youtube_parallel(c) as f64,
         green_hits: Toggle::GreenHits.read(c),
-        auto_upload: Toggle::AutoUpload.read(c),
         usdb_auto_prepare: Toggle::UsdbAutoPrepare.read(c),
         curve_gap: curve_gap(c),
         microphone: Choice::Microphone.read(c),

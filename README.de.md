@@ -2,6 +2,8 @@
 
 # 🎤 Kara-o-que?
 
+<a href="https://github.com/ContinenteCNC/kara-o-que-app/releases/latest/download/Kara-o-que-Setup.exe"><img src="docs/img/baixar-de.png" width="560" alt="Kara-o-que? für Windows hier herunterladen"></a>
+
 **Das Karaoke, das deine Stimme zeigt, wie sie wirklich ist: als durchgehende Kurve, nicht nur "in der Box oder daneben".**
 
 Spielt UltraStar-Deluxe-Songs · Rust + Flutter · Windows · Kostenlos und quelloffen
@@ -98,9 +100,9 @@ Wähle das Lied unter **Lieder** (`Enter` oder ein Klick), dann erscheint der Bi
 
 Nach **Weiter** fragt der letzte Bildschirm vor dem Singen bei jedem Lied, wer singt. Wer zuletzt gesungen hat, ist schon ausgewählt: `Enter` oder ein Klick auf einen Benutzer startet das Lied. `Esc` geht zurück zu **Vor dem Singen**. Jeder **Benutzer** hat eigene Punkte, Rekorde und Aufnahmen.
 
-- **N** legt einen **lokalen Benutzer** an: Er existiert nur auf diesem Computer und braucht weder Internet noch E-Mail.
+- **N** (*Neuer Benutzer*) fragt nach einem Konto: Melde dich bei einem bestehenden an oder erstelle eins. Zum Singen ohne Konto gibt es den **Gast**, der immer in der Liste steht: Seine Punkte bleiben nur im Verlauf.
 - **E** (*Mit einem Konto anmelden*) und **C** (*Konto erstellen*) nutzen ein Konto der **Weltrangliste**. Der Benutzer übernimmt den öffentlichen Benutzernamen des Kontos, und seine Punkte können in die Rangliste aller. Mehrere Personen können auf demselben Computer jeweils in ihrem eigenen Konto angemeldet sein.
-- Rechtsklick auf einen Benutzer (oder die **Menü**-Taste) öffnet die Optionen: **In einem Konto anmelden** (ein lokaler Benutzer geht online und behält seinen ganzen Verlauf), **Abmelden** und **Umbenennen**.
+- Rechtsklick auf einen Benutzer (oder die **Menü**-Taste) öffnet die Optionen: **In einem Konto anmelden** (ein lokaler Benutzer geht online und behält seinen ganzen Verlauf) und **Umbenennen**.
 - Auf der Karte bedeutet die grüne Wolke: Konto verbunden. Die graue, durchgestrichene Wolke bedeutet: Der Benutzer hat ein Konto, aber niemand ist auf diesem Computer angemeldet; die Punkte warten in der Warteschlange bis zur nächsten Anmeldung.
 - Einen Benutzer aus der Liste nehmen geht unter **Einstellungen > Benutzer**. Seine Punkte und Aufnahmen bleiben erhalten, und derselbe Name holt alles zurück.
 
@@ -209,7 +211,7 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 | **Aufnahmen** | Mit eingeschalteter Aufnahme beginnen, maximaler Platz, Aufnahme- und Exportordner. |
 | **Lieder und Trennung** | Liederordner, UVR und Trennungsmodell, YouTube-Konto. |
 | **Aussehen und Sprache** | Sprache (10 zur Wahl oder die von Windows), Vollbild, Version. |
-| **Weltrangliste** | Alle Punkte automatisch senden (standardmäßig aus) und die auf diesem Computer angemeldeten Konten, mit der Warteschlange jedes Kontos. |
+| **Weltrangliste** | Alle Punkte automatisch senden, ein Schalter für alle Konten (standardmäßig aus), und die Warteschlange. |
 | **Benutzer** | Die Liste der Benutzer, um nicht mehr genutzte zu entfernen. |
 
 ### 12. Wo deine Daten liegen

@@ -2,6 +2,8 @@
 
 # 🎤 Kara-o-que?
 
+<a href="https://github.com/ContinenteCNC/kara-o-que-app/releases/latest/download/Kara-o-que-Setup.exe"><img src="docs/img/baixar-es.png" width="560" alt="Descarga aquí Kara-o-que? para Windows"></a>
+
 **El karaoke que muestra tu voz como es: una curva continua, no solo "dentro o fuera de la caja".**
 
 Compatible con las canciones de UltraStar Deluxe · Rust + Flutter · Windows · Gratis y de código abierto
@@ -98,9 +100,9 @@ Elige la canción en **Canciones** (`Enter` o un clic) y aparece la pantalla **A
 
 Después de **Continuar**, la última pantalla antes de cantar pregunta quién canta, en cada canción. Quien cantó por última vez ya aparece elegido: `Enter` o un clic en un usuario empieza la canción. `Esc` vuelve a **Antes de cantar**. Cada **usuario** tiene sus notas, récords y grabaciones.
 
-- **N** crea un **usuario local**: solo existe en este ordenador, no necesita internet ni email.
+- **N** (*Nuevo usuario*) pide una cuenta: entra en una que ya existe o crea una. Para cantar sin cuenta, usa el **Invitado**, que está siempre en la lista: sus notas quedan solo en el historial.
 - **E** (*Entrar con una cuenta*) y **C** (*Crear cuenta*) usan una cuenta de la **clasificación mundial**. El usuario toma el nombre de usuario público de la cuenta, y sus notas pueden ir a la clasificación de todos. Varias personas pueden estar, cada una, en su cuenta en el mismo ordenador.
-- Clic derecho en un usuario (o la tecla **Menú**) abre las opciones: **Entrar en una cuenta** (un usuario local pasa a estar en línea y conserva todo su historial), **Salir** y **Renombrar**.
+- Clic derecho en un usuario (o la tecla **Menú**) abre las opciones: **Entrar en una cuenta** (un usuario local pasa a estar en línea y conserva todo su historial) y **Renombrar**.
 - En la tarjeta, la nube verde significa cuenta conectada. La nube gris tachada significa que el usuario tiene cuenta, pero nadie ha entrado en ella en este ordenador: las notas esperan en la cola hasta que alguien vuelva a entrar.
 - Para quitar un usuario de la lista, usa **Ajustes > Usuarios**. Sus notas y grabaciones se conservan, y registrar el mismo nombre lo recupera todo.
 
@@ -209,7 +211,7 @@ En **Ajustes > Canciones y separación > Modelo de separación** puedes cambiar 
 | **Grabaciones** | Empezar con la grabación activada, espacio máximo, carpetas de grabaciones y de exportación. |
 | **Canciones y separación** | Carpetas de canciones, UVR y modelo de separación, cuenta de YouTube. |
 | **Apariencia e idioma** | Idioma (10 opciones o el de Windows), pantalla completa, versión. |
-| **Clasificación mundial** | Enviar todas las notas solas (desactivado por defecto) y las cuentas con sesión en este ordenador, con la cola de cada una. |
+| **Clasificación mundial** | Enviar todas las notas solas, un interruptor para todas las cuentas (desactivado por defecto), y la cola de envío. |
 | **Usuarios** | La lista de usuarios, para quitar los que ya no usas. |
 
 ### 12. Dónde están tus datos

@@ -11,8 +11,8 @@ import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'online_board.dart';
-import 'recordings.dart';
 import 'share.dart';
+import 'singer_filter.dart';
 
 class ScoresScreen extends StatefulWidget {
   const ScoresScreen({
@@ -55,6 +55,8 @@ class _ScoresScreenState extends State<ScoresScreen> {
 
   List<SongCard> _songs = const [];
   List<SessionCard>? _sessions;
+  Singers _users = const Singers(all: []);
+  final _picker = GlobalKey<SingerPickerState>();
 
   /// Sessões que não entrariam no placar mundial: a pessoa já tem lá esta nota, igual ou maior, na música.
   Map<int, int> _better = const {};
@@ -75,7 +77,11 @@ class _ScoresScreenState extends State<ScoresScreen> {
 
   Future<void> _load() async {
     try {
-      final (songs, sessions) = await (listSongs(), listSessions()).wait;
+      final (songs, sessions, users) = await (
+        listSongs(),
+        listSessions(),
+        singers(),
+      ).wait;
       if (!mounted) return;
       setState(() {
         _songs = [
@@ -83,6 +89,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
             if (s.record != null) s,
         ];
         _sessions = sessions;
+        _users = users;
         _localHashes = {for (final s in songs.songs) ?s.hash};
         if (_song >= _songs.length) _song = 0;
         if (!sessions.any((s) => _filter.accepts(s.singer))) {
@@ -118,10 +125,11 @@ class _ScoresScreenState extends State<ScoresScreen> {
 
   void _turn(int by) {
     if (!_history) return;
-    final options = SingerFilter.options(_sessions!.map((s) => s.singer));
-    final at = options.indexWhere((o) => o.$1 == _filter);
-    _pick(options[(at + by) % options.length].$1);
+    _pick(singerBeside(_options, _filter, by));
   }
+
+  List<SingerOption> get _options =>
+      singerOptions(_sessions!.map((s) => s.singer), _users);
 
   void _pick(SingerFilter f) => setState(() {
     _filter = f;
@@ -192,6 +200,8 @@ class _ScoresScreenState extends State<ScoresScreen> {
         on(LogicalKeyboardKey.tab): toggle,
         on(LogicalKeyboardKey.arrowLeft): () => _turn(-1),
         on(LogicalKeyboardKey.arrowRight): () => _turn(1),
+        // Só existe no Histórico.
+        on(LogicalKeyboardKey.keyU): () => _picker.currentState?.open(),
         on(LogicalKeyboardKey.keyO): () {
           if (_view == _View.records) return _seeOnline();
           // Se não der para enviar, diz o porquê.
@@ -220,6 +230,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
           ],
           if (_history) ...[
             ('← →', tr.keySinger),
+            ('U', tr.keySingerList),
             ('Enter', tr.keyListenRecording),
             if (_canSend) ('O', tr.keySendOnline),
           ],
@@ -247,8 +258,9 @@ class _ScoresScreenState extends State<ScoresScreen> {
             ),
             const SizedBox(height: 16),
             if (_history && sessions.isNotEmpty) ...[
-              Chips(
-                SingerFilter.options(sessions.map((s) => s.singer)),
+              SingerPicker(
+                key: _picker,
+                _options,
                 value: _filter,
                 onChanged: _pick,
               ),

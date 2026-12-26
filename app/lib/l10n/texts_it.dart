@@ -210,6 +210,23 @@ class TextsIt extends Texts {
   String get everyone => 'Tutti';
 
   @override
+  String singerPicked(String name, String count) {
+    return 'Usuário: $name ($count)';
+  }
+
+  @override
+  String get singerSearch => 'Buscar usuário';
+
+  @override
+  String get singerNotFound => 'Nenhum usuário com esse nome';
+
+  @override
+  String get singersAway => 'Não estão mais em Usuários';
+
+  @override
+  String get keySingerList => 'lista de usuários';
+
+  @override
   String get noSinger => 'Senza utente';
 
   @override
@@ -592,10 +609,6 @@ class TextsIt extends Texts {
 
   @override
   String get saving => 'Salvataggio…';
-
-  @override
-  String get savingWait =>
-      'La sessione si sta ancora salvando. Riprova tra un momento.';
 
   @override
   String get savedBoth => 'Punteggio e registrazione salvati.';
@@ -2806,18 +2819,12 @@ class TextsIt extends Texts {
       'Senza registrare, il punteggio non può andare alla classifica mondiale';
 
   @override
-  String onlineAutoSendOf(Object name) {
-    return 'Invia da sole le sessioni di $name';
-  }
+  String get autoVoiceAskAll =>
+      'Enviar sozinho as sessões de todas as contas, com a voz?';
 
   @override
-  String autoVoiceAsk(Object name) {
-    return 'Inviare da sole le sessioni di $name, con la voce?';
-  }
-
-  @override
-  String get autoVoiceDetail =>
-      'Ogni nuovo punteggio valido va alla classifica mondiale insieme alla voce registrata, senza chiedere di nuovo. Chi ha un account potrà ascoltarla. Deve autorizzarlo solo la persona a cui appartiene la voce. Puoi spegnerlo in Impostazioni > Classifica mondiale e togliere una sessione in Punteggi > Mondiale.';
+  String get autoVoiceDetailAll =>
+      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
 
   @override
   String get autoVoiceYes => 'Autorizza';

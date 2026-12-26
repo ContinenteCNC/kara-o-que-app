@@ -210,6 +210,23 @@ class TextsRu extends Texts {
   String get everyone => 'Все';
 
   @override
+  String singerPicked(String name, String count) {
+    return 'Usuário: $name ($count)';
+  }
+
+  @override
+  String get singerSearch => 'Buscar usuário';
+
+  @override
+  String get singerNotFound => 'Nenhum usuário com esse nome';
+
+  @override
+  String get singersAway => 'Não estão mais em Usuários';
+
+  @override
+  String get keySingerList => 'lista de usuários';
+
+  @override
   String get noSinger => 'Без пользователя';
 
   @override
@@ -590,10 +607,6 @@ class TextsRu extends Texts {
 
   @override
   String get saving => 'Сохранение…';
-
-  @override
-  String get savingWait =>
-      'Сессия ещё сохраняется. Попробуйте снова через мгновение.';
 
   @override
   String get savedBoth => 'Очки и запись сохранены.';
@@ -2796,18 +2809,12 @@ class TextsRu extends Texts {
       'Без записи результат не может попасть в мировой рейтинг';
 
   @override
-  String onlineAutoSendOf(Object name) {
-    return 'Отправлять сессии автоматически: $name';
-  }
+  String get autoVoiceAskAll =>
+      'Enviar sozinho as sessões de todas as contas, com a voz?';
 
   @override
-  String autoVoiceAsk(Object name) {
-    return 'Отправлять сессии автоматически, с голосом? ($name)';
-  }
-
-  @override
-  String get autoVoiceDetail =>
-      'Каждый новый зачётный результат будет уходить в мировой рейтинг вместе с записью голоса, без повторного вопроса. Послушать сможет любой, у кого есть учётная запись. Разрешать должен только тот, кому принадлежит голос. Отключить можно в Настройки > Мировой рейтинг, а убрать сессию в Очки > Мир.';
+  String get autoVoiceDetailAll =>
+      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
 
   @override
   String get autoVoiceYes => 'Разрешить';

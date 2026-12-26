@@ -132,7 +132,11 @@ class _ScaleScreenState extends State<ScaleScreen> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final created = await writeScale(_r, remember: true);
+      final created = await whileSaving(
+        context,
+        tr.scaleCreating,
+        writeScale(_r, remember: true),
+      );
       if (!mounted) return;
       tell(context, created.existed ? tr.scaleExisted : tr.scaleCreated);
       widget.onDone(created.txt);

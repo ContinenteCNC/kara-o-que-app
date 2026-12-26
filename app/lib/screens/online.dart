@@ -113,8 +113,8 @@ Future<int?> linkTo(
 /// na tela de usuários.
 List<Widget> onlineRows(
   BuildContext context, {
-  required Map<String, bool> auto,
-  required void Function(OnlineAccount account, bool on) onAuto,
+  required bool auto,
+  required ValueChanged<bool> onAuto,
   required VoidCallback changed,
 }) {
   final online = Online.instance;
@@ -125,14 +125,14 @@ List<Widget> onlineRows(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Text(tr.onlineIntro, style: inter(14, color: Palco.secondary)),
     ),
-    // Cada pessoa autoriza a própria voz.
-    for (final (i, a) in online.accounts.value.indexed)
+    // Um só para todas as contas (pedido do dono, 0.28.0).
+    if (online.accounts.value.isNotEmpty)
       SwitchRow(
-        tr.onlineAutoSendOf(a.username),
+        tr.onlineAutoSend,
         hint: tr.onlineAutoSendHint,
-        value: auto[a.id] ?? false,
-        onChanged: (on) => onAuto(a, on),
-        autofocus: i == 0,
+        value: auto,
+        onChanged: onAuto,
+        autofocus: true,
       ),
     ActionRow(
       tr.onlineQueue,

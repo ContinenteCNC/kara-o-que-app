@@ -2,8 +2,8 @@
 //! (pacote `supabase`, Dart puro); aqui só o que é do banco local.
 //!
 //! A nota só vai com a voz de quem cantou, e com autorização (pedido do dono, 0.20). Por padrão nada vai sozinho: a
-//! pessoa escolhe a sessão ("Enviar ao placar mundial", no resultado e no histórico). Quem autoriza o envio automático
-//! na sua conta tem toda sessão que vale na fila ao ser salva.
+//! pessoa escolhe a sessão ("Enviar ao placar mundial", no resultado e no histórico). Com o envio automático
+//! autorizado, um só para todas as contas, toda sessão que vale entra na fila ao ser salva.
 
 use super::{AppError, Problem};
 use crate::data::data;
@@ -235,13 +235,13 @@ pub fn score_withdrawn(remote: i64) -> Result<(), AppError> {
     Ok(data()?.db.clear_remote(&[remote])?)
 }
 
-/// A conta autorizou mandar sozinho toda nota que vale, com a voz? `None` = ainda não respondeu.
-pub fn auto_voice(account: String) -> Result<Option<bool>, AppError> {
-    Ok(data()?.db.auto_voice(&account)?)
+/// Mandar sozinho toda nota que vale, com a voz: um só para todas as contas deste PC.
+pub fn auto_voice() -> Result<bool, AppError> {
+    Ok(data()?.db.auto_voice()?)
 }
 
-pub fn set_auto_voice(account: String, on: bool) -> Result<(), AppError> {
-    Ok(data()?.db.set_auto_voice(&account, on)?)
+pub fn set_auto_voice(on: bool) -> Result<(), AppError> {
+    Ok(data()?.db.set_auto_voice(on)?)
 }
 
 /// O servidor recusou de vez (`code` = o `hint` do erro). Falta de rede NÃO chama isto: a nota fica na fila.

@@ -173,7 +173,6 @@
   "discard": "Scarta",
   "singAgain": "Canta di nuovo",
   "saving": "Salvataggio…",
-  "savingWait": "La sessione si sta ancora salvando. Riprova tra un momento.",
   "savedBoth": "Punteggio e registrazione salvati.",
   "savedScore": "Punteggio salvato.",
   "saveBothHint": "Salvare conserva il punteggio e la registrazione della tua voce.",
@@ -857,19 +856,6 @@
   "uploadNoRecording": "Senza registrazione: il punteggio va alla classifica mondiale solo insieme alla voce. Attiva «Registra la mia voce» prima di cantare",
   "uploadNoCurve": "Registrata prima della versione 0.20, senza la curva che accompagna la voce: non si può inviare",
   "recordNeeded": "Senza registrare, il punteggio non può andare alla classifica mondiale",
-  "onlineAutoSendOf": "Invia da sole le sessioni di {name}",
-  "@onlineAutoSendOf": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceAsk": "Inviare da sole le sessioni di {name}, con la voce?",
-  "@autoVoiceAsk": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceDetail": "Ogni nuovo punteggio valido va alla classifica mondiale insieme alla voce registrata, senza chiedere di nuovo. Chi ha un account potrà ascoltarla. Deve autorizzarlo solo la persona a cui appartiene la voce. Puoi spegnerlo in Impostazioni > Classifica mondiale e togliere una sessione in Punteggi > Mondiale.",
   "autoVoiceYes": "Autorizza",
   "autoVoiceSettings": "Regola l’invio automatico",
   "withdrawWho": "Quale sessione togliere?",

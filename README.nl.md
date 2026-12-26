@@ -2,6 +2,8 @@
 
 # 🎤 Kara-o-que?
 
+<a href="https://github.com/ContinenteCNC/kara-o-que-app/releases/latest/download/Kara-o-que-Setup.exe"><img src="docs/img/baixar-nl.png" width="560" alt="Download Kara-o-que? voor Windows hier"></a>
+
 **De karaoke die je stem laat zien zoals hij echt is: als een doorlopende curve, niet alleen "in het vakje of ernaast".**
 
 Speelt UltraStar Deluxe-nummers · Rust + Flutter · Windows · Gratis en open source
@@ -98,9 +100,9 @@ Kies het nummer bij **Nummers** (`Enter` of een klik) en het scherm **Voor het z
 
 Na **Doorgaan** vraagt het laatste scherm voor het zingen bij elk nummer wie er zingt. Wie het laatst zong, is al gekozen: `Enter` of een klik op een gebruiker start het nummer. `Esc` gaat terug naar **Voor het zingen**. Elke **gebruiker** heeft eigen scores, records en opnames.
 
-- **N** maakt een **lokale gebruiker**: die bestaat alleen op deze computer en heeft geen internet of e-mail nodig.
+- **N** (*Nieuwe gebruiker*) vraagt om een account: log in op een bestaand account of maak er een. Zonder account zingen kan met de **Gast**, die altijd in de lijst staat: die scores blijven alleen in de geschiedenis.
 - **E** (*Inloggen met een account*) en **C** (*Account maken*) gebruiken een account van de **wereldranglijst**. De gebruiker krijgt de openbare gebruikersnaam van het account, en zijn scores kunnen naar het scorebord van iedereen. Meerdere mensen kunnen elk op hun eigen account ingelogd zijn op dezelfde computer.
-- Rechtsklik op een gebruiker (of de **Menu**-toets) opent de opties: **Inloggen op een account** (een lokale gebruiker gaat online en houdt zijn hele geschiedenis), **Uitloggen** en **Hernoemen**.
+- Rechtsklik op een gebruiker (of de **Menu**-toets) opent de opties: **Inloggen op een account** (een lokale gebruiker gaat online en houdt zijn hele geschiedenis) en **Hernoemen**.
 - Op de kaart betekent de groene wolk: account verbonden. De grijze, doorgestreepte wolk betekent dat de gebruiker een account heeft, maar dat niemand er op deze computer op is ingelogd: de scores wachten in de wachtrij tot iemand weer inlogt.
 - Een gebruiker uit de lijst halen gaat via **Instellingen > Gebruikers**. Zijn scores en opnames blijven bewaard, en dezelfde naam opnieuw toevoegen haalt alles terug.
 
@@ -209,7 +211,7 @@ In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-mode
 | **Opnames** | Beginnen met opnemen aan, maximale ruimte, map voor opnames en exportmap. |
 | **Nummers en scheiding** | Mappen met nummers, UVR en scheidingsmodel, YouTube-account. |
 | **Uiterlijk en taal** | Taal (10 keuzes of die van Windows), volledig scherm, versie. |
-| **Wereldranglijst** | Alle scores automatisch versturen (standaard uit) en de accounts die op deze computer zijn ingelogd, met de wachtrij van elk. |
+| **Wereldranglijst** | Alle scores automatisch versturen, één schakelaar voor alle accounts (standaard uit), en de wachtrij. |
 | **Gebruikers** | De lijst met gebruikers, om weg te halen wie je niet meer gebruikt. |
 
 ### 12. Waar je gegevens staan

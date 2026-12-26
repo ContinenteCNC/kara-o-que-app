@@ -45,12 +45,9 @@ class ResultScreen extends StatelessWidget {
   /// "Salvar no placar" e "Salvar fora do placar".
   bool get _choose => _jumped && !_offBoard;
 
-  /// O botão de enviar; enquanto a sessão é salva, em cinza.
-  bool get _canSend =>
-      open.saved &&
-      (open.saving ? open.maySend : open.upload == UploadStatus.ready);
+  bool get _canSend => open.saved && open.upload == UploadStatus.ready;
 
-  bool get _dimSend => open.saving || open.better != null;
+  bool get _dimSend => open.better != null;
 
   bool get _autoSent =>
       open.saved &&
@@ -224,7 +221,6 @@ class ResultScreen extends StatelessWidget {
               if (_canSend)
                 Tooltip(
                   message: switch (open.better) {
-                    _ when open.saving => tr.savingWait,
                     final better? => tr.shareBetter(points(better)),
                     null => '',
                   },
@@ -241,17 +237,12 @@ class ResultScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            open.saving
-                ? tr.saving
-                : saved
+            saved
                 ? (outcome.recorded ? tr.savedBoth : tr.savedScore)
                 : (outcome.recorded ? tr.saveBothHint : tr.saveScoreHint),
             style: inter(13, color: Palco.secondary),
           ),
-          if (saved && !open.saving ? _onlineLine() : null case (
-            final text,
-            final color,
-          ))
+          if (saved ? _onlineLine() : null case (final text, final color))
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Row(

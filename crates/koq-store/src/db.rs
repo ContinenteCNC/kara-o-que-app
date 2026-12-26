@@ -643,23 +643,39 @@ impl Db {
         Ok(())
     }
 
-    /// A conta autorizou mandar sozinho as notas com a voz? `None` = ainda não respondeu.
-    pub fn auto_voice(&self, account: &str) -> Result<Option<bool>> {
+    /// Mandar sozinho as notas com a voz, em todas as contas deste PC. Até a 0.27 era uma escolha por conta
+    /// (`auto_voice:<conta>`): na primeira leitura, só começa ligado se TODAS as contas ligadas já tinham autorizado.
+    pub fn auto_voice(&self) -> Result<bool> {
+        if let Some(on) = self.flag("auto_voice")? {
+            return Ok(on);
+        }
+        let accounts = self.accounts()?;
+        let mut on = !accounts.is_empty();
+        for a in accounts.values() {
+            on &= self.flag(&format!("auto_voice:{}", a.id))? == Some(true);
+        }
+        self.set_auto_voice(on)?;
+        Ok(on)
+    }
+
+    pub fn set_auto_voice(&self, on: bool) -> Result<()> {
+        self.set_flag("auto_voice", on)
+    }
+
+    fn flag(&self, key: &str) -> Result<Option<bool>> {
         let value: Option<String> = self
             .sql
-            .query_row(
-                "SELECT value FROM settings WHERE key = ?1",
-                [format!("auto_voice:{account}")],
-                |r| r.get(0),
-            )
+            .query_row("SELECT value FROM settings WHERE key = ?1", [key], |r| {
+                r.get(0)
+            })
             .optional()?;
         Ok(value.map(|v| v == "1"))
     }
 
-    pub fn set_auto_voice(&self, account: &str, on: bool) -> Result<()> {
+    fn set_flag(&self, key: &str, on: bool) -> Result<()> {
         self.sql.execute(
             "INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)",
-            params![format!("auto_voice:{account}"), if on { "1" } else { "0" }],
+            params![key, if on { "1" } else { "0" }],
         )?;
         Ok(())
     }
@@ -1396,10 +1412,6 @@ mod tests {
         db.clear_remote(&[17]).unwrap();
         let cleared = db.session(first).unwrap().unwrap();
         assert!(cleared.upload.is_none() && !cleared.shared);
-        assert_eq!(db.auto_voice("u-1").unwrap(), None);
-        db.set_auto_voice("u-1", true).unwrap();
-        assert_eq!(db.auto_voice("u-1").unwrap(), Some(true));
-        assert_eq!(db.auto_voice("u-2").unwrap(), None);
         assert!(db.session(999).unwrap().is_none());
         db.link_account(b.id, None).unwrap();
         assert_eq!(db.user_of_account("u-1").unwrap(), None);
@@ -1536,5 +1548,33 @@ mod tests {
         )
         .unwrap();
         assert!(matches!(Db::prepare(sql), Err(StoreError::NewerDatabase)));
+    }
+
+    #[test]
+    fn one_automatic_sending_only_starts_on_if_every_account_had_agreed() {
+        // As escolhas por conta da 0.27, e com o que o interruptor único começa.
+        for (old, starts) in [
+            (vec![], false),
+            (vec![Some(true)], true),
+            (vec![Some(true), Some(true)], true),
+            (vec![Some(true), Some(false)], false),
+            (vec![Some(true), None], false),
+        ] {
+            let db = Db::prepare(Connection::open_in_memory().unwrap()).unwrap();
+            for (i, choice) in old.iter().enumerate() {
+                let user = db.add_user(&format!("pessoa {i}")).unwrap();
+                let account = Account {
+                    id: format!("u-{i}"),
+                    username: format!("pessoa_{i}"),
+                };
+                db.link_account(user.id, Some(&account)).unwrap();
+                if let Some(on) = choice {
+                    db.set_flag(&format!("auto_voice:u-{i}"), *on).unwrap();
+                }
+            }
+            assert_eq!(db.auto_voice().unwrap(), starts, "{old:?}");
+            db.set_auto_voice(!starts).unwrap();
+            assert_eq!(db.auto_voice().unwrap(), !starts);
+        }
     }
 }

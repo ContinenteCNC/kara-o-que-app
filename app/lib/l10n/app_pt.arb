@@ -73,6 +73,21 @@
   "start": "Começar",
   "repeat": "Repetir",
   "everyone": "Todos",
+  "singerPicked": "Usuário: {name} ({count})",
+  "@singerPicked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "singerSearch": "Buscar usuário",
+  "singerNotFound": "Nenhum usuário com esse nome",
+  "singersAway": "Não estão mais em Usuários",
+  "keySingerList": "lista de usuários",
   "noSinger": "Sem usuário",
   "toneShort": "tom {tone}",
   "@toneShort": {
@@ -339,7 +354,6 @@
   "discard": "Descartar",
   "singAgain": "Cantar de novo",
   "saving": "Salvando…",
-  "savingWait": "Ainda salvando a sessão. Tente de novo em instantes.",
   "savedBoth": "Nota e gravação salvas.",
   "savedScore": "Nota salva.",
   "saveBothHint": "Salvar guarda a nota e a gravação da sua voz.",
@@ -1549,19 +1563,8 @@
   "uploadNoRecording": "Sem gravação: a nota só vai ao placar mundial junto com a voz. Ligue \"Gravar minha voz\" antes de cantar",
   "uploadNoCurve": "Gravada antes da versão 0.20, sem a curva que vai com a voz: não dá para enviá-la",
   "recordNeeded": "Sem gravar, a nota não pode ir ao placar mundial",
-  "onlineAutoSendOf": "Enviar sozinho as sessões de {name}",
-  "@onlineAutoSendOf": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceAsk": "Enviar sozinho as sessões de {name}, com a voz?",
-  "@autoVoiceAsk": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "autoVoiceDetail": "Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só quem é dono da voz deve autorizar. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.",
+  "autoVoiceAskAll": "Enviar sozinho as sessões de todas as contas, com a voz?",
+  "autoVoiceDetailAll": "Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.",
   "autoVoiceYes": "Autorizar",
   "autoVoiceSettings": "Ajustar o envio automático",
   "withdrawWho": "Tirar qual sessão?",

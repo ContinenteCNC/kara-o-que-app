@@ -319,8 +319,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   (`.curva`, `koq_store::curve`, ao lado do FLAC em toda gravação desde a 0.20). Nunca a música nem o `.txt`. Nada é
   recalculado ao ouvir.
 - `sessions.shared` = a pessoa autorizou a voz. `sent` ou `pending` sem `shared` é de antes da 0.20 e volta a `Ready`,
-  `NoCurve` ou `NoRecording`. Envio automático por conta: `settings` `auto_voice:<conta>` (sem valor = ainda não
-  perguntado); `online.auto_send` só diz quem o tinha antes da 0.20.
+  `NoCurve` ou `NoRecording`. Envio automático: ver a 0.28.0.
 - SQL `20261223200000_shared_sessions.sql`: bucket privado `sessoes` (`<conta>/<código>.mp3|.curva`). `submit_session`
   exige os dois arquivos e apaga as outras notas da pessoa na música; `withdraw_score`; `session_check` antes de enviar;
   total de 900 MB (`sessions_limit`, ~400 sessões de 4 min); ouvir pede login. `20261223210000_voice_required.sql` (só no
@@ -416,3 +415,13 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `Stage.open` recebe quem cantou por último (só para o tom lembrado) e `Stage.setSinger` troca para o escolhido; o tom é
   guardado no nome dele em `sing`. `OpenSong.singer` só existe depois da escolha: não usar em "Antes de cantar".
 - "Cantar de novo" não pergunta: é a mesma pessoa.
+
+## Salvando, envio automático único e lista de usuários (0.28.0, pedidos do dono 2026-12-25 e 26)
+- `whileSaving` (`widgets.dart`) cobre o programa com a roda enquanto algo é salvo, no mínimo 0,5 s. Tudo o que demora para salvar
+  passa por ela; o que já tem barra de andamento (exportar, preparar) não.
+- Envio automático: UM interruptor para todas as contas (`settings` `auto_voice`, `Db::auto_voice`). Na primeira leitura
+  começa ligado só se TODAS as contas ligadas tinham autorizado na 0.27 (`auto_voice:<conta>`).
+- Filtro por usuário em Gravações e Histórico = `SingerPicker` (`screens/singer_filter.dart`). `Chips` é só para poucas opções
+  fixas.
+- Botões "Baixe aqui" dos READMEs: `docs/img/baixar-<lang>.png`, feitos por `scripts/download_buttons.mjs`. O link
+  `releases/latest/download/Kara-o-que-Setup.exe` depende do nome exato do anexo do Release.

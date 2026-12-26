@@ -3,50 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../rows.dart';
 import '../src/rust/api.dart';
+import '../src/rust/api/library.dart';
 import '../src/rust/api/recordings.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
-
-/// Filtro por cantor: todos, um deles, ou as sessões sem cantor.
-sealed class SingerFilter {
-  const SingerFilter();
-
-  /// Opções para esta lista de cantores (`null` = sem cantor).
-  static List<(SingerFilter, String)> options(Iterable<String?> singers) {
-    final names = singers.whereType<String>().toSet().toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return [
-      (const Everyone(), tr.everyone),
-      for (final n in names) (OneSinger(n), n),
-      if (singers.contains(null)) (const OneSinger(null), tr.noSinger),
-    ];
-  }
-
-  bool accepts(String? singer);
-}
-
-class Everyone extends SingerFilter {
-  const Everyone();
-
-  @override
-  bool accepts(String? singer) => true;
-}
-
-class OneSinger extends SingerFilter {
-  const OneSinger(this.name);
-
-  final String? name;
-
-  @override
-  bool accepts(String? singer) => singer == name;
-
-  @override
-  bool operator ==(Object other) => other is OneSinger && other.name == name;
-
-  @override
-  int get hashCode => name.hashCode;
-}
+import 'singer_filter.dart';
 
 class RecordingsScreen extends StatefulWidget {
   const RecordingsScreen({
@@ -71,6 +33,8 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
   static String? _lastJson;
 
   List<RecordingCard>? _all;
+  Singers _users = const Singers(all: []);
+  final _picker = GlobalKey<SingerPickerState>();
   Object? _error;
   late SingerFilter _filter =
       _lastFilter ??
@@ -90,10 +54,11 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
 
   Future<void> _load() async {
     try {
-      final all = await listRecordings();
+      final (all, users) = await (listRecordings(), singers()).wait;
       if (!mounted) return;
       setState(() {
         _all = all;
+        _users = users;
         if (!all.any((r) => _filter.accepts(r.singer))) {
           _filter = const Everyone();
         }
@@ -110,11 +75,10 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
     _selected = 0;
   });
 
-  void _turn(int by) {
-    final options = SingerFilter.options(_all!.map((r) => r.singer));
-    final at = options.indexWhere((o) => o.$1 == _filter);
-    _pick(options[(at + by) % options.length].$1);
-  }
+  List<SingerOption> get _options =>
+      singerOptions(_all!.map((r) => r.singer), _users);
+
+  void _turn(int by) => _pick(singerBeside(_options, _filter, by));
 
   void _open(int i) {
     final r = _shown[i];
@@ -167,6 +131,7 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
       bindings: {
         on(LogicalKeyboardKey.arrowLeft): () => _turn(-1),
         on(LogicalKeyboardKey.arrowRight): () => _turn(1),
+        on(LogicalKeyboardKey.keyU): () => _picker.currentState?.open(),
         on(LogicalKeyboardKey.delete): _delete,
         on(LogicalKeyboardKey.escape): widget.onBack,
       },
@@ -174,6 +139,7 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
         keys: [
           ('↑ ↓', tr.keyChoose),
           ('← →', tr.keySinger),
+          ('U', tr.keySingerList),
           ('Enter', tr.keyListen),
           ('Delete', tr.keyDelete),
           ('Esc', tr.keyBack),
@@ -184,8 +150,9 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
             Text(tr.sectionRecordings, style: sora(36, FontWeight.w800)),
             const SizedBox(height: 16),
             if (all.isNotEmpty)
-              Chips(
-                SingerFilter.options(all.map((r) => r.singer)),
+              SingerPicker(
+                key: _picker,
+                _options,
                 value: _filter,
                 onChanged: _pick,
               ),
