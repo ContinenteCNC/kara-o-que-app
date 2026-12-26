@@ -10,7 +10,7 @@
   escondida (pedido do dono). As antigas ficam onde estão e continuam na lista, fora do limite de espaço.
 - Atualizar pelo aviso: o programa fecha na hora (antes caía com erro ao fechar e levava 5 s, e o instalador o achava ainda
   aberto; "Fechar o programa" na barra lateral tinha a mesma falha). O instalador também espera por ele, mostrando "Fechando o
-  Kara-o-que...", e o encerra se travar.
+  Kara-o-que..." nos 10 idiomas, e o encerra se travar.
 
 ## 0.28.1 (2026-12-26)
 
