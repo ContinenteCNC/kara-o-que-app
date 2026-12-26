@@ -425,3 +425,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   fixas.
 - Botões "Baixe aqui" dos READMEs: `docs/img/baixar-<lang>.png`, feitos por `scripts/download_buttons.mjs`. O link
   `releases/latest/download/Kara-o-que-Setup.exe` depende do nome exato do anexo do Release.
+
+## Pasta Documentos (0.28.2, pedido do dono 2026-12-25)
+- Sempre por `koq_platform::documents_folder` (o Windows informa; a do dono fica no D:), nunca `%USERPROFILE%\Documents`.
+  Exceção: a pasta padrão de músicas continua na antiga enquanto houver um `.txt` lá (`default_folder` em `songs.rs`).

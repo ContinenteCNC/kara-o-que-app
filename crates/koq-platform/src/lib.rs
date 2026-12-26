@@ -73,6 +73,27 @@ pub fn uvr_folder(_chosen: Option<PathBuf>) -> Option<PathBuf> {
     None
 }
 
+/// Pasta Documentos da pessoa, onde quer que ela esteja (outro disco, OneDrive). `None` = o sistema não disse.
+pub fn documents_folder() -> Option<PathBuf> {
+    #[cfg(windows)]
+    {
+        use std::os::windows::ffi::OsStringExt;
+        use windows::Win32::System::Com::CoTaskMemFree;
+        use windows::Win32::UI::Shell::{
+            FOLDERID_Documents, KF_FLAG_DEFAULT, SHGetKnownFolderPath,
+        };
+        // SAFETY: o texto que o Windows devolve termina em zero; é copiado antes de ser liberado, uma vez só.
+        unsafe {
+            let text = SHGetKnownFolderPath(&FOLDERID_Documents, KF_FLAG_DEFAULT, None).ok()?;
+            let path = std::ffi::OsString::from_wide(text.as_wide());
+            CoTaskMemFree(Some(text.0.cast()));
+            Some(path.into())
+        }
+    }
+    #[cfg(not(windows))]
+    None
+}
+
 /// Mostra um arquivo, já selecionado, no gerenciador de arquivos.
 pub fn reveal(path: &Path) {
     #[cfg(windows)]
@@ -126,6 +147,11 @@ mod tests {
         drop(tool);
         assert!(start.elapsed().as_secs() < 5);
         assert!(super::free_space(&std::env::temp_dir()).is_some());
+    }
+
+    #[test]
+    fn windows_says_where_documents_is() {
+        assert!(super::documents_folder().unwrap().is_absolute());
     }
 
     #[test]

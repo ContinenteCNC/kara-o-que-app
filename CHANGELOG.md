@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.28.2 (2026-12-26)
+
+- Pasta padrão das exportações e das músicas: agora na pasta Documentos que o Windows informa, mesmo em outro disco (antes,
+  sempre no perfil do usuário, no C:). A pasta escolhida em Configurações continua valendo, o que já foi exportado fica onde
+  está, e quem tem músicas na pasta padrão antiga continua com ela.
+
 ## 0.28.1 (2026-12-26)
 
 - "Salvando…", envio automático único e lista de usuários nos 10 idiomas.

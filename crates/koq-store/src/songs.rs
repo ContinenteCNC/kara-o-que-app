@@ -91,16 +91,46 @@ pub fn folders(config: &Config) -> Vec<PathBuf> {
     }
 }
 
-/// `Documentos/Karaoke/Músicas`, a mesma do 1.x instalado.
+/// `Documentos/Karaoke/Músicas`. Até a 0.28.1 era sempre `%USERPROFILE%\Documents\Karaoke\Músicas`: quem tem
+/// músicas lá continua com ela.
 fn default_folder() -> PathBuf {
-    documents().join("Músicas")
+    let old = profile_documents().join("Karaoke").join("Músicas");
+    if has_songs(&old) {
+        old
+    } else {
+        documents().join("Músicas")
+    }
 }
 
-/// `Documentos/Karaoke`.
+/// `Documentos/Karaoke`, na pasta Documentos que o Windows informa.
 pub fn documents() -> PathBuf {
+    koq_platform::documents_folder()
+        .unwrap_or_else(profile_documents)
+        .join("Karaoke")
+}
+
+fn profile_documents() -> PathBuf {
     let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME"));
-    let home = PathBuf::from(home.unwrap_or_default());
-    home.join("Documents").join("Karaoke")
+    PathBuf::from(home.unwrap_or_default()).join("Documents")
+}
+
+/// Há algum `.txt` na pasta ou nas subpastas, também nas de entrada ("Para baixar").
+fn has_songs(root: &Path) -> bool {
+    let mut pending = vec![root.to_path_buf()];
+    while let Some(dir) = pending.pop() {
+        for e in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
+            if e.file_type().is_ok_and(|t| t.is_dir()) {
+                pending.push(e.path());
+            } else if e
+                .path()
+                .extension()
+                .is_some_and(|x| x.eq_ignore_ascii_case("txt"))
+            {
+                return true;
+            }
+        }
+    }
+    false
 }
 
 /// Todas as músicas das pastas, com as subpastas, por artista e título.
@@ -208,6 +238,18 @@ fn lyrics(song: &Song) -> String {
 mod tests {
     use super::*;
     use crate::tests::Folder;
+
+    #[test]
+    fn an_old_folder_only_counts_with_songs() {
+        let f = Folder::new("old-songs");
+        assert!(!has_songs(&f.path.join("nao-existe")));
+        let inbox = f.path.join("Para baixar").join("a");
+        std::fs::create_dir_all(&inbox).unwrap();
+        std::fs::write(inbox.join("capa.jpg"), "").unwrap();
+        assert!(!has_songs(&f.path));
+        std::fs::write(inbox.join("a.TXT"), "").unwrap();
+        assert!(has_songs(&f.path));
+    }
 
     #[test]
     fn finds_songs_and_ignores_the_rest() {
