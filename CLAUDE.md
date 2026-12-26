@@ -78,7 +78,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 ## Dados: decisões e medidas (2026-12-17)
 - Pasta de dados `%APPDATA%\Kara-o-que` (`KOQ_DATA` troca; testes DEVEM usar, ou `--data`). A do 1.x é só lida.
 - Gravações do 1.x ficam onde estão (`recordings.old_dirs` no config.json), sem copiar (disco C quase cheio). As
-  novas vão para `recordings.dir` (padrão: pasta de dados), e o limite de espaço só vale para elas.
+  novas vão para `recordings.dir` (padrão: ver "Pasta Documentos"), e o limite de espaço só vale para elas.
 - FLAC das gravações: no máximo 48 kHz. O flacenc 0.5.1 declara o último bloco como o menor do arquivo, e o symphonia
   0.6.1 não abre; `flac.rs` corrige o cabeçalho.
 - No JSON, o nosso `segments` soma a latência informada, como o 1.x: no FLAC a voz está `latency_applied_samples` antes.
@@ -429,6 +429,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 ## Pasta Documentos (0.28.2, pedido do dono 2026-12-25)
 - Sempre por `koq_platform::documents_folder` (o Windows informa; a do dono fica no D:), nunca `%USERPROFILE%\Documents`.
   Exceção: a pasta padrão de músicas continua na antiga enquanto houver um `.txt` lá (`default_folder` em `songs.rs`).
+- Gravações novas: `Documentos\Karaoke\Gravações` (`recordings::folder`), a não ser com `KOQ_DATA` ou `--data`, que as deixam na
+  pasta de dados. O padrão até a 0.28.1 (`<dados>/recordings`) entra sozinho em `old_folders`, sem mover nada.
 
 ## Fechar o programa (0.28.2, pedido do dono 2026-12-26)
 - Nunca `exitApplication` no Windows: derruba o programa na `flutter_windows.dll` (Flutter 3.50.3, 0xc0000005) e o registro da

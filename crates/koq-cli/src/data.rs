@@ -89,7 +89,7 @@ pub fn top(args: &Args) -> Res {
 pub fn list(args: &Args) -> Res {
     let config = config(args);
     let mut folders = vec![recordings::folder(&config, &data(args))];
-    folders.extend(recordings::old_folders(&config));
+    folders.extend(recordings::old_folders(&config, &data(args)));
     let all = recordings::list(&folders);
     for r in recordings::of(all, None, args.get("user").as_deref()) {
         print_recording(&r);

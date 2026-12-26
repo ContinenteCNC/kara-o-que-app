@@ -50,9 +50,15 @@ pub fn data_dir() -> PathBuf {
 }
 
 fn folder(variable: &str, name: &str) -> PathBuf {
-    if let Some(d) = std::env::var_os(variable) {
-        return d.into();
-    }
+    std::env::var_os(variable).map_or_else(|| own_folder(name), PathBuf::from)
+}
+
+/// `dir` é a pasta de dados de verdade, e não uma de teste (`KOQ_DATA`, `--data`).
+pub(crate) fn is_standard(dir: &Path) -> bool {
+    dir == own_folder("Kara-o-que")
+}
+
+fn own_folder(name: &str) -> PathBuf {
     match std::env::var_os("APPDATA") {
         Some(base) => PathBuf::from(base).join(name),
         None => std::env::home_dir()

@@ -6,6 +6,7 @@ use serde::de::DeserializeOwned;
 use serde_json::{Map, Value};
 use std::path::{Path, PathBuf};
 
+#[derive(Clone)]
 pub struct Config {
     path: PathBuf,
     pub(crate) map: Map<String, Value>,

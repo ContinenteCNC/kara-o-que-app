@@ -5,6 +5,8 @@
 - Pasta padrão das exportações e das músicas: agora na pasta Documentos que o Windows informa, mesmo em outro disco (antes,
   sempre no perfil do usuário, no C:). A pasta escolhida em Configurações continua valendo, o que já foi exportado fica onde
   está, e quem tem músicas na pasta padrão antiga continua com ela.
+- Pasta padrão das gravações novas: `Documentos\Karaoke\Gravações`, ao lado de `Exportadas` e `Músicas`, em vez de uma pasta
+  escondida (pedido do dono). As antigas ficam onde estão e continuam na lista, fora do limite de espaço.
 - Atualizar pelo aviso: o programa fecha na hora (antes caía com erro ao fechar e levava 5 s, e o instalador o achava ainda
   aberto; "Fechar o programa" na barra lateral tinha a mesma falha). O instalador também espera por ele, mostrando "Fechando o
   Kara-o-que...", e o encerra se travar.

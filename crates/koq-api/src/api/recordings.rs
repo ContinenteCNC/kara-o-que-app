@@ -43,19 +43,15 @@ fn problem(p: store::Problem) -> Problem {
 
 /// Todas, da mais nova para a mais antiga, com as do Karaokê 1.x.
 pub fn list_recordings() -> Result<Vec<RecordingCard>, AppError> {
-    let (own, old) = {
+    let (config, dir) = {
         let d = data()?;
-        (
-            store::folder(&d.config, &d.dir),
-            store::old_folders(&d.config),
-        )
+        (d.config.clone(), d.dir.clone())
     };
-    let mut folders = old;
-    folders.insert(0, own.clone());
+    let mut folders = store::old_folders(&config, &dir);
+    folders.insert(0, store::folder(&config, &dir));
     let mut all = store::list(&folders);
     for r in &mut all {
-        // As do 1.x são só lidas.
-        if r.meta.recipe.is_none() && r.json.starts_with(&own) {
+        if r.meta.recipe.is_none() && store::is_ours(&r.json, &config, &dir) {
             fill_recipe(r);
         }
     }

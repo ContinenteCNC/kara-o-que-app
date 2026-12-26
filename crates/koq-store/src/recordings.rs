@@ -331,15 +331,37 @@ impl Recording {
     }
 }
 
-/// Pasta das gravações novas.
+/// Pasta das gravações novas: a escolhida em Configurações ou `Documentos/Karaoke/Gravações`. Com uma pasta de dados de
+/// teste, fica dentro dela: um teste nunca grava na Documentos de verdade.
 pub fn folder(config: &Config, data_dir: &Path) -> PathBuf {
-    let dir: Option<PathBuf> = config.get("recordings", "dir");
-    data_dir.join(dir.unwrap_or_else(|| "recordings".into()))
+    match config.get::<PathBuf>("recordings", "dir") {
+        Some(dir) => data_dir.join(dir),
+        None if crate::is_standard(data_dir) => crate::songs::documents().join("Gravações"),
+        None => first_folder(data_dir),
+    }
 }
 
-/// Pastas do Karaokê 1.x: as gravações são ouvidas lá, e o limite de espaço não vale para elas.
-pub fn old_folders(config: &Config) -> Vec<PathBuf> {
-    config.get("recordings", "old_dirs").unwrap_or_default()
+/// O padrão até a 0.28.1.
+fn first_folder(data_dir: &Path) -> PathBuf {
+    data_dir.join("recordings")
+}
+
+/// Pastas de antes (do Karaokê 1.x, as trocadas em Configurações e o padrão até a 0.28.1): as gravações são ouvidas lá, e
+/// o limite de espaço não vale para elas.
+pub fn old_folders(config: &Config, data_dir: &Path) -> Vec<PathBuf> {
+    let mut old: Vec<PathBuf> = config.get("recordings", "old_dirs").unwrap_or_default();
+    let first = first_folder(data_dir);
+    if !old.contains(&first) && first.is_dir() {
+        old.push(first);
+    }
+    let now = folder(config, data_dir);
+    old.retain(|f| *f != now);
+    old
+}
+
+/// Gravação que este programa pode completar; as do 1.x são só lidas.
+pub fn is_ours(json: &Path, config: &Config, data_dir: &Path) -> bool {
+    json.starts_with(folder(config, data_dir)) || json.starts_with(first_folder(data_dir))
 }
 
 /// Gravações das pastas dadas, da mais nova para a mais antiga. Arquivo que não é nosso é ignorado.
@@ -488,6 +510,33 @@ mod tests {
         assert_eq!(again.problem(), None);
         assert_eq!(again.meta.recipe, r.meta.recipe);
         assert_eq!(again.meta.user.as_deref(), Some("Ana"));
+    }
+
+    #[test]
+    fn new_recordings_go_to_documents_and_the_old_ones_stay_listed() {
+        let dir = Folder::new("recordings-folders");
+        let d = &dir.path;
+        let mut c = Config::open(&d.join("config.json"));
+        // Pasta de dados de teste: tudo dentro dela.
+        let first = d.join("recordings");
+        assert_eq!(folder(&c, d), first);
+        std::fs::create_dir_all(&first).unwrap();
+        assert!(old_folders(&c, d).is_empty());
+        // A de verdade: Documentos.
+        let real = crate::own_folder("Kara-o-que");
+        assert_eq!(
+            folder(&c, &real),
+            crate::songs::documents().join("Gravações")
+        );
+        // Com outra pasta escolhida, a de antes continua na lista, uma vez só, e ainda é nossa.
+        let chosen = d.join("outra");
+        c.set("recordings", "dir", &chosen).unwrap();
+        assert_eq!(folder(&c, d), chosen);
+        assert_eq!(old_folders(&c, d), std::slice::from_ref(&first));
+        c.set("recordings", "old_dirs", [&first, &chosen]).unwrap();
+        assert_eq!(old_folders(&c, d), std::slice::from_ref(&first));
+        assert!(is_ours(&first.join("a.json"), &c, d));
+        assert!(!is_ours(&d.join("do 1.x").join("a.json"), &c, d));
     }
 
     #[test]

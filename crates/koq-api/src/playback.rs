@@ -151,12 +151,12 @@ impl Session {
             }
             // Outra cópia pode começar noutro ponto (outro `#GAP`).
             late = recipe.map_or(0.0, |r| start_of(&song) - r.start_s);
-            let own = {
+            let ours = {
                 let d = data()?;
-                recordings::folder(&d.config, &d.dir)
+                recordings::is_ours(json, &d.config, &d.dir)
             };
             // Da próxima vez ela já abre sozinha. As do 1.x são só lidas.
-            if late.abs() < 0.001 && json.starts_with(own) {
+            if late.abs() < 0.001 && ours {
                 let _ = r.save_meta();
             }
             song

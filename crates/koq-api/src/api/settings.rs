@@ -389,7 +389,7 @@ pub fn set_choice(which: Choice, value: Option<String>) -> Result<(), AppError> 
     if which == Choice::RecordingsFolder {
         // As que já existem continuam na lista, na pasta em que estão.
         let now = recordings::folder(&d.config, &d.dir);
-        let mut old = recordings::old_folders(&d.config);
+        let mut old = recordings::old_folders(&d.config, &d.dir);
         let next = value.as_ref().map(PathBuf::from);
         old.retain(|f| Some(f) != next.as_ref());
         if Some(&now) != next.as_ref() && !old.contains(&now) && now.is_dir() {
