@@ -211,20 +211,20 @@ class TextsPl extends Texts {
 
   @override
   String singerPicked(String name, String count) {
-    return 'Usuário: $name ($count)';
+    return 'Użytkownik: $name ($count)';
   }
 
   @override
-  String get singerSearch => 'Buscar usuário';
+  String get singerSearch => 'Szukaj użytkownika';
 
   @override
-  String get singerNotFound => 'Nenhum usuário com esse nome';
+  String get singerNotFound => 'Brak użytkownika o tej nazwie';
 
   @override
-  String get singersAway => 'Não estão mais em Usuários';
+  String get singersAway => 'Nie ma ich już w Użytkownikach';
 
   @override
-  String get keySingerList => 'lista de usuários';
+  String get keySingerList => 'lista użytkowników';
 
   @override
   String get noSinger => 'Bez użytkownika';
@@ -2812,11 +2812,11 @@ class TextsPl extends Texts {
 
   @override
   String get autoVoiceAskAll =>
-      'Enviar sozinho as sessões de todas as contas, com a voz?';
+      'Wysyłać automatycznie sesje wszystkich kont, z głosem?';
 
   @override
   String get autoVoiceDetailAll =>
-      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
+      'Dotyczy wszystkich kont na tym komputerze, także tych, które zalogują się później. Każdy nowy wynik liczący się do rekordu trafia do rankingu światowego razem z nagranym głosem, bez ponownego pytania. Każdy, kto ma konto, będzie mógł go posłuchać. Włącz tylko wtedy, gdy zgadzają się wszyscy, którzy tu śpiewają. Możesz to wyłączyć w Ustawienia > Ranking światowy, a sesję usunąć w Wyniki > Świat.';
 
   @override
   String get autoVoiceYes => 'Zezwól';

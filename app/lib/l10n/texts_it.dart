@@ -211,20 +211,20 @@ class TextsIt extends Texts {
 
   @override
   String singerPicked(String name, String count) {
-    return 'Usuário: $name ($count)';
+    return 'Utente: $name ($count)';
   }
 
   @override
-  String get singerSearch => 'Buscar usuário';
+  String get singerSearch => 'Cerca utente';
 
   @override
-  String get singerNotFound => 'Nenhum usuário com esse nome';
+  String get singerNotFound => 'Nessun utente con questo nome';
 
   @override
-  String get singersAway => 'Não estão mais em Usuários';
+  String get singersAway => 'Non più in Utenti';
 
   @override
-  String get keySingerList => 'lista de usuários';
+  String get keySingerList => 'elenco utenti';
 
   @override
   String get noSinger => 'Senza utente';
@@ -2820,11 +2820,11 @@ class TextsIt extends Texts {
 
   @override
   String get autoVoiceAskAll =>
-      'Enviar sozinho as sessões de todas as contas, com a voz?';
+      'Inviare da sole le sessioni di tutti gli account, con la voce?';
 
   @override
   String get autoVoiceDetailAll =>
-      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
+      'Vale per tutti gli account di questo computer, anche quelli che entreranno dopo. Ogni nuovo punteggio valido va alla classifica mondiale insieme alla voce registrata, senza chiedere di nuovo. Chi ha un account potrà ascoltarla. Attivalo solo se tutti quelli che cantano qui sono d’accordo. Puoi spegnerlo in Impostazioni > Classifica mondiale e togliere una sessione in Punteggi > Mondiale.';
 
   @override
   String get autoVoiceYes => 'Autorizza';

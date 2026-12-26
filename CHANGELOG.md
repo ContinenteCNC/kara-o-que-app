@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.28.1 (2026-12-26)
+
+- "Salvando…", envio automático único e lista de usuários nos 10 idiomas.
+
 ## 0.28.0 (2026-12-26)
 
 - Tela de "Salvando…": ao salvar a sessão (no resultado, saindo dele ou parando no meio da música) e ao criar uma escala, uma

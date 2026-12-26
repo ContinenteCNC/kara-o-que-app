@@ -211,20 +211,20 @@ class TextsUk extends Texts {
 
   @override
   String singerPicked(String name, String count) {
-    return 'Usuário: $name ($count)';
+    return 'Користувач: $name ($count)';
   }
 
   @override
-  String get singerSearch => 'Buscar usuário';
+  String get singerSearch => 'Знайти користувача';
 
   @override
-  String get singerNotFound => 'Nenhum usuário com esse nome';
+  String get singerNotFound => 'Немає користувача з таким іменем';
 
   @override
-  String get singersAway => 'Não estão mais em Usuários';
+  String get singersAway => 'Більше немає в розділі «Користувачі»';
 
   @override
-  String get keySingerList => 'lista de usuários';
+  String get keySingerList => 'список користувачів';
 
   @override
   String get noSinger => 'Без користувача';
@@ -2812,11 +2812,11 @@ class TextsUk extends Texts {
 
   @override
   String get autoVoiceAskAll =>
-      'Enviar sozinho as sessões de todas as contas, com a voz?';
+      'Надсилати сесії всіх облікових записів автоматично, разом із голосом?';
 
   @override
   String get autoVoiceDetailAll =>
-      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
+      'Діє для всіх облікових записів на цьому комп’ютері, зокрема тих, що увійдуть пізніше. Кожен новий заліковий результат потрапляє до світового рейтингу разом із записаним голосом, без повторного запитання. Послухати зможе кожен, хто має обліковий запис. Вмикайте, лише якщо згодні всі, хто тут співає. Вимкнути можна в Налаштування > Світовий рейтинг, а прибрати сесію в Бали > Світ.';
 
   @override
   String get autoVoiceYes => 'Дозволити';

@@ -211,20 +211,20 @@ class TextsNl extends Texts {
 
   @override
   String singerPicked(String name, String count) {
-    return 'Usuário: $name ($count)';
+    return 'Gebruiker: $name ($count)';
   }
 
   @override
-  String get singerSearch => 'Buscar usuário';
+  String get singerSearch => 'Gebruiker zoeken';
 
   @override
-  String get singerNotFound => 'Nenhum usuário com esse nome';
+  String get singerNotFound => 'Geen gebruiker met die naam';
 
   @override
-  String get singersAway => 'Não estão mais em Usuários';
+  String get singersAway => 'Niet meer in Gebruikers';
 
   @override
-  String get keySingerList => 'lista de usuários';
+  String get keySingerList => 'gebruikerslijst';
 
   @override
   String get noSinger => 'Zonder gebruiker';
@@ -2826,11 +2826,11 @@ class TextsNl extends Texts {
 
   @override
   String get autoVoiceAskAll =>
-      'Enviar sozinho as sessões de todas as contas, com a voz?';
+      'Sessies van alle accounts automatisch versturen, met de stem?';
 
   @override
   String get autoVoiceDetailAll =>
-      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
+      'Geldt voor alle accounts op deze computer, ook die later inloggen. Elke nieuwe score die meetelt gaat samen met de opgenomen stem naar de wereldranglijst, zonder opnieuw te vragen. Iedereen met een account kan ernaar luisteren. Zet dit alleen aan als iedereen die hier zingt het goedvindt. Je kunt het uitzetten in Instellingen > Wereldranglijst en een sessie weghalen in Scores > Wereld.';
 
   @override
   String get autoVoiceYes => 'Toestaan';

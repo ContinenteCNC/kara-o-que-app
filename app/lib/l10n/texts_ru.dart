@@ -211,20 +211,20 @@ class TextsRu extends Texts {
 
   @override
   String singerPicked(String name, String count) {
-    return 'Usuário: $name ($count)';
+    return 'Пользователь: $name ($count)';
   }
 
   @override
-  String get singerSearch => 'Buscar usuário';
+  String get singerSearch => 'Найти пользователя';
 
   @override
-  String get singerNotFound => 'Nenhum usuário com esse nome';
+  String get singerNotFound => 'Нет пользователя с таким именем';
 
   @override
-  String get singersAway => 'Não estão mais em Usuários';
+  String get singersAway => 'Больше нет в разделе «Пользователи»';
 
   @override
-  String get keySingerList => 'lista de usuários';
+  String get keySingerList => 'список пользователей';
 
   @override
   String get noSinger => 'Без пользователя';
@@ -2810,11 +2810,11 @@ class TextsRu extends Texts {
 
   @override
   String get autoVoiceAskAll =>
-      'Enviar sozinho as sessões de todas as contas, com a voz?';
+      'Отправлять сессии всех аккаунтов автоматически, вместе с голосом?';
 
   @override
   String get autoVoiceDetailAll =>
-      'Vale para todas as contas deste computador, inclusive as que entrarem depois. Toda nota nova que vale recorde vai ao placar mundial junto com a voz gravada, sem perguntar de novo. Quem tiver uma conta poderá ouvir. Só ligue se todos que cantam aqui concordam. Você pode desligar em Configurações > Placar mundial e tirar uma sessão em Placar > Mundial.';
+      'Действует для всех аккаунтов на этом компьютере, включая те, что войдут позже. Каждый новый зачётный результат попадает в мировой рейтинг вместе с записанным голосом, без повторного вопроса. Послушать сможет любой, у кого есть аккаунт. Включайте, только если согласны все, кто здесь поёт. Отключить можно в Настройки > Мировой рейтинг, а убрать сессию в Очки > Мир.';
 
   @override
   String get autoVoiceYes => 'Разрешить';
