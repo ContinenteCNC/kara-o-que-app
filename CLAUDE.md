@@ -454,3 +454,6 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   `Live`, com o SwiftF0 (`rival`), que recebe os mesmos blocos. `Frame.rival_*` e `Outcome.rival_points` são dele. Na tela, `T`
   alterna curvas juntas e dois painéis; ponteiro e mostradores começam escondidos, porque mostram um só. O teste
   `comparing_changes_nothing_in_either_detector` garante que cada um dá o mesmo que daria sozinho.
+- 0.29.2 (pedido do dono): comparando, a curva do SwiftF0 fica laranja onde o YIN não achou altura; laranja apagado fora das notas.
+- DECIDIDO pelo dono (2026-12-26): trocar o YIN pelo SwiftF0 para todos, sem opção; os placares recomeçam, gravações e histórico
+  ficam. O chiado no fim das frases aparece na curva de propósito: não filtrar nem subir a confiança para escondê-lo.

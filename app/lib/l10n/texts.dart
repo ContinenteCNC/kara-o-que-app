@@ -2330,6 +2330,12 @@ abstract class Texts {
   /// **'YIN {yin} · SwiftF0 {swift} · só no histórico'**
   String compareOffBoard(String yin, String swift);
 
+  /// No description provided for @onlySwiftF0.
+  ///
+  /// In pt, this message translates to:
+  /// **'só o SwiftF0 achou'**
+  String get onlySwiftF0;
+
   /// No description provided for @strictness.
   ///
   /// In pt, this message translates to:

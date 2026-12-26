@@ -13,6 +13,9 @@ enum Voices { main, rival, both }
 const yinColor = Palco.text;
 const swiftF0Color = Color(0xFF00D5FF);
 
+/// A curva do SwiftF0 onde o YIN não achou altura.
+const onlySwiftF0Color = Color(0xFFFF8A1F);
+
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
   NotesPainter(
@@ -181,7 +184,8 @@ class NotesPainter extends CustomPainter {
       canvas.drawPath(
         path,
         Paint()
-          ..color = Palco.original
+          // Comparando, o laranja é de onde só o SwiftF0 achou altura.
+          ..color = song.compare ? Palco.secondary : Palco.original
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.5
           ..strokeJoin = StrokeJoin.round,
@@ -203,11 +207,19 @@ class NotesPainter extends CustomPainter {
       present();
       return;
     }
-    final (curve, green, tip) = _trace(
+    bool inHit(double t) {
+      for (var i = 0; i + 2 < f.hits.length; i += 3) {
+        if (t >= f.hits[i + 1] && t <= f.hits[i + 2]) return true;
+      }
+      return false;
+    }
+
+    final ([curve, green], tip) = _trace(
       f,
       f.curveT,
       f.curvePitch,
-      greenHits ? f.hits : const [],
+      2,
+      (t) => greenHits && inHit(t) ? 1 : 0,
       x,
       y,
     );
@@ -276,53 +288,92 @@ class NotesPainter extends CustomPainter {
     double Function(double) y,
   ) {
     final together = voices == Voices.both;
-    void draw(List<double> t, List<double> pitch, Color color, double width) {
-      final (curve, _, tip) = _trace(f, t, pitch, const [], x, y);
+    void draw(
+      List<double> t,
+      List<double> pitch,
+      List<Color> colors,
+      int Function(double) part,
+      double width,
+    ) {
+      final (parts, tip) = _trace(f, t, pitch, colors.length, part, x, y);
       final line = Paint()
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round;
-      canvas
-        ..drawPath(
-          curve,
+      for (final path in parts) {
+        canvas.drawPath(
+          path,
           Paint.from(line)
             ..strokeWidth = width + 2.5
             ..color = Palco.background.withValues(alpha: .8),
-        )
-        ..drawPath(
-          curve,
+        );
+      }
+      for (final (i, path) in parts.indexed) {
+        canvas.drawPath(
+          path,
           Paint.from(line)
             ..strokeWidth = width
-            ..color = color,
+            ..color = colors[i],
         );
-      if (tip != null) _tip(canvas, f, tip, x, y, color);
+      }
+      if (tip != null) _tip(canvas, f, tip, x, y, colors[part(tip.$1)]);
+    }
+
+    // Só o SwiftF0 achou altura: laranja. Fora de qualquer nota, onde pode ser um engano dele, laranja apagado.
+    int only(double t) {
+      if (_heardAt(f.curveT, f.curvePitch, t)) return 0;
+      return song.notes.any((n) => n.start <= t && t <= n.end) ? 1 : 2;
     }
 
     if (voices != Voices.rival) {
-      draw(f.curveT, f.curvePitch, yinColor, together ? 8 : 3.5);
+      draw(
+        f.curveT,
+        f.curvePitch,
+        const [yinColor],
+        (_) => 0,
+        together ? 8 : 3.5,
+      );
     }
     if (voices != Voices.main) {
-      draw(f.rivalT, f.rivalPitch, swiftF0Color, together ? 3 : 3.5);
+      draw(
+        f.rivalT,
+        f.rivalPitch,
+        [
+          swiftF0Color,
+          onlySwiftF0Color,
+          onlySwiftF0Color.withValues(alpha: .5),
+        ],
+        only,
+        together ? 3 : 3.5,
+      );
     }
   }
 
-  /// A curva, a parte dela dentro de `hits` e a ponta (instante e altura).
-  (Path, Path, (double, double)?) _trace(
+  /// O ponto mais próximo de `t` tem altura? Sem nenhum ponto por perto não dá para dizer que falhou.
+  static bool _heardAt(List<double> ts, List<double> pitches, double t) {
+    var low = 0, high = ts.length;
+    while (low < high) {
+      final middle = (low + high) ~/ 2;
+      ts[middle] < t ? low = middle + 1 : high = middle;
+    }
+    if (low == ts.length || (low > 0 && t - ts[low - 1] < ts[low] - t)) low--;
+    if (low < 0 || (ts[low] - t).abs() > .03) return true;
+    return !pitches[low].isNaN;
+  }
+
+  /// A curva em `count` partes, conforme `part` do instante, e a ponta (instante e altura).
+  (List<Path>, (double, double)?) _trace(
     Frame f,
     List<double> ts,
     List<double> pitches,
-    List<double> hits,
+    int count,
+    int Function(double) part,
     double Function(double) x,
     double Function(double) y,
   ) {
-    final curve = Path(), green = Path();
+    final paths = [for (var i = 0; i < count; i++) Path()];
+    final curve = paths.first;
     double? lastT, lastPitch;
-    bool inHit(double t) {
-      for (var i = 0; i + 2 < hits.length; i += 3) {
-        if (t >= hits[i + 1] && t <= hits[i + 2]) return true;
-      }
-      return false;
-    }
 
     // Os pontos chegam em rajadas (de 0 a 3 por quadro de tela; a ponta oscila uns ±15 ms em volta
     // do agora). A curva vai só até um instante que anda junto com a música, um pouco antes do
@@ -345,9 +396,10 @@ class NotesPainter extends CustomPainter {
           lastT != null &&
           t - lastT <= maxApart &&
           (pitch - lastPitch!).abs() < _jump;
-      if (joined && inHit(t)) {
-        green
-          ..moveTo(x(lastT), y(lastPitch))
+      final at = joined ? part(t) : 0;
+      if (at > 0) {
+        paths[at]
+          ..moveTo(x(lastT!), y(lastPitch!))
           ..lineTo(x(t), y(pitch));
         curve.moveTo(x(t), y(pitch));
       } else if (joined) {
@@ -359,7 +411,7 @@ class NotesPainter extends CustomPainter {
       lastPitch = pitch;
       if (t >= cut) break;
     }
-    return (curve, green, lastT == null ? null : (lastT, lastPitch!));
+    return (paths, lastT == null ? null : (lastT, lastPitch!));
   }
 
   /// Rastro do embalo, por baixo da curva: faíscas, depois também fumaça, depois fogo. Nasce forte na ponta e esmaece

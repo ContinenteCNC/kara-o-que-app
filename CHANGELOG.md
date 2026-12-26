@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.29.2 (em teste, branch teste-swiftf0)
+
+- Comparar YIN e SwiftF0: a curva do SwiftF0 fica laranja onde o YIN não achou altura (pedido do dono), e laranja apagado quando
+  isso é fora de qualquer nota. Nesse modo a curva da voz original é cinza, para não confundir.
+
 ## 0.29.1 (em teste, branch teste-swiftf0)
 
 - Configurações > Microfone: "Comparar YIN e SwiftF0 (em teste)" (pedido do dono). Os dois detectores ouvem a mesma voz ao mesmo

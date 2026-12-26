@@ -1278,6 +1278,9 @@ class TextsDe extends Texts {
   }
 
   @override
+  String get onlySwiftF0 => 'só o SwiftF0 achou';
+
+  @override
   String get strictness => 'Strenge der Erkennung';
 
   @override

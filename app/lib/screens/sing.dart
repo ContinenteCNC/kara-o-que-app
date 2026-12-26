@@ -506,6 +506,13 @@ class _SingScreenState extends State<SingScreen>
         children: [
           row('YIN', yinColor, (f) => f.points),
           row('SwiftF0', swiftF0Color, (f) => f.rivalPoints),
+          Row(
+            spacing: 8,
+            children: [
+              Container(width: 18, height: 4, color: onlySwiftF0Color),
+              Text(tr.onlySwiftF0, style: inter(11, color: Palco.secondary)),
+            ],
+          ),
         ],
       ),
     );

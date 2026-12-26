@@ -1272,6 +1272,9 @@ class TextsUk extends Texts {
   }
 
   @override
+  String get onlySwiftF0 => 'só o SwiftF0 achou';
+
+  @override
   String get strictness => 'Суворість розпізнавання';
 
   @override

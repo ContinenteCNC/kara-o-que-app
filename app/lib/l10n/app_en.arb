@@ -422,6 +422,7 @@
   "curvesTogether": "Curves together",
   "curvesApart": "One panel for each detector",
   "compareOffBoard": "YIN {yin} · SwiftF0 {swift} · only in the history",
+  "onlySwiftF0": "only SwiftF0 found it",
   "strictness": "Detection strictness",
   "strictnessHint": "Advanced. Higher follows the voice more, with more mistakes. The default is 0.15.",
   "whenSinging": "WHEN SINGING",

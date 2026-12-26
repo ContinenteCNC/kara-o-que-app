@@ -717,6 +717,7 @@
       }
     }
   },
+  "onlySwiftF0": "só o SwiftF0 achou",
   "strictness": "Rigor da detecção",
   "strictnessHint": "Avançado. Mais alto acompanha mais a voz, com mais erros. O padrão é 0,15.",
   "whenSinging": "AO CANTAR",

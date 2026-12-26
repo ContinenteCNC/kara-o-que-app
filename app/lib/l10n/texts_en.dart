@@ -1267,6 +1267,9 @@ class TextsEn extends Texts {
   }
 
   @override
+  String get onlySwiftF0 => 'only SwiftF0 found it';
+
+  @override
   String get strictness => 'Detection strictness';
 
   @override
