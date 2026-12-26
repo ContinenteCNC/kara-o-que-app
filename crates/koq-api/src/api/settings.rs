@@ -504,6 +504,12 @@ pub fn set_full_screen(on: bool) {
     koq_platform::set_full_screen(on);
 }
 
+/// Fecha a janela como o X dela. `false` = não há janela (fora do Windows).
+#[flutter_rust_bridge::frb(sync)]
+pub fn close_window() -> bool {
+    koq_platform::close_window()
+}
+
 pub struct Calibration {
     /// Ida e volta (ms): o valor para a compensação de atraso.
     pub ms: f64,

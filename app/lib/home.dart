@@ -131,12 +131,15 @@ class _HomeState extends State<Home> {
       onResume: () => unawaited(Online.instance.refreshEmails()),
       onExitRequested: () async {
         if (prepStatus()?.running ?? false) {
-          final close = await confirm(
-            context,
-            title: tr.prepRunningExit,
-            detail: tr.prepRunningExitDo,
-            yes: tr.closeAnyway,
-          );
+          // Com o instalador da versão nova à vista não há o que perguntar: a fila continua na próxima abertura.
+          final close =
+              _leaving ||
+              await confirm(
+                context,
+                title: tr.prepRunningExit,
+                detail: tr.prepRunningExitDo,
+                yes: tr.closeAnyway,
+              );
           if (!close) return AppExitResponse.cancel;
           stopPreparing();
         }

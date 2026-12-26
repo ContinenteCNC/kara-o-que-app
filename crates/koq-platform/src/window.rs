@@ -8,21 +8,29 @@ pub fn set_full_screen(on: bool) {
     let _ = on;
 }
 
+/// Fecha a janela do programa como o X dela, passando por quem guarda o que falta. `false` = não há janela.
+pub fn close_window() -> bool {
+    #[cfg(windows)]
+    return windows_window::close();
+    #[cfg(not(windows))]
+    false
+}
+
 #[cfg(windows)]
 pub use windows_window::own_window;
 
 #[cfg(windows)]
 mod windows_window {
     use std::sync::Mutex;
-    use windows::Win32::Foundation::{HWND, LPARAM};
+    use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
     use windows::Win32::Graphics::Gdi::{
         GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromWindow,
     };
     use windows::Win32::UI::WindowsAndMessaging::{
         EnumWindows, GWL_STYLE, GetWindowLongPtrW, GetWindowPlacement, GetWindowThreadProcessId,
-        HWND_TOP, IsWindowVisible, SWP_FRAMECHANGED, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSIZE,
-        SWP_NOZORDER, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, WINDOWPLACEMENT,
-        WS_OVERLAPPEDWINDOW,
+        HWND_TOP, IsWindowVisible, PostMessageW, SWP_FRAMECHANGED, SWP_NOMOVE, SWP_NOOWNERZORDER,
+        SWP_NOSIZE, SWP_NOZORDER, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos,
+        WINDOWPLACEMENT, WM_CLOSE, WS_OVERLAPPEDWINDOW,
     };
     use windows::core::{BOOL, Error, Result};
 
@@ -47,6 +55,14 @@ mod windows_window {
         // SAFETY: `look` só usa o ponteiro durante esta chamada. Parar no meio devolve erro, de propósito.
         let _ = unsafe { EnumWindows(Some(look), LPARAM(&raw mut found as isize)) };
         (!found.is_invalid()).then_some(found)
+    }
+
+    pub fn close() -> bool {
+        let window = own_window();
+        // SAFETY: só põe um aviso na fila da nossa janela.
+        window.is_some_and(|w| unsafe {
+            PostMessageW(Some(w), WM_CLOSE, WPARAM(0), LPARAM(0)).is_ok()
+        })
     }
 
     pub fn set(on: bool) -> Result<()> {

@@ -6,15 +6,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../src/rust/api/app.dart';
 import '../src/rust/api/prepare.dart';
+import '../src/rust/api/settings.dart' show closeWindow;
 import '../src/rust/api/update.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'add_songs.dart' show prepLeft;
 
-/// Fecha o programa pelo caminho normal, que antes guarda o que falta. Os testes a trocam.
-Future<void> Function() closeProgram = () =>
-    ServicesBinding.instance.exitApplication(AppExitType.cancelable);
+/// Fecha o programa pelo caminho do X da janela, que antes guarda o que falta. Os testes a trocam.
+/// No Windows, `exitApplication` derruba o programa (falha na `flutter_windows.dll` 3.50.3) e ele leva 5 s para sair.
+Future<void> Function() closeProgram = () async {
+  if (!closeWindow()) {
+    await ServicesBinding.instance.exitApplication(AppExitType.cancelable);
+  }
+};
 
 /// O pé em que a versão nova está, em uma linha.
 String updateLine(UvrSetupStatus? s) => switch (s?.state) {

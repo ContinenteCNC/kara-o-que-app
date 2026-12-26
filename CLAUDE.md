@@ -429,3 +429,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 ## Pasta Documentos (0.28.2, pedido do dono 2026-12-25)
 - Sempre por `koq_platform::documents_folder` (o Windows informa; a do dono fica no D:), nunca `%USERPROFILE%\Documents`.
   Exceção: a pasta padrão de músicas continua na antiga enquanto houver um `.txt` lá (`default_folder` em `songs.rs`).
+
+## Fechar o programa (0.28.2, pedido do dono 2026-12-26)
+- Nunca `exitApplication` no Windows: derruba o programa na `flutter_windows.dll` (Flutter 3.50.3, 0xc0000005) e o registro da
+  falha o segura 3,5 a 5,2 s (6 de 6 medidas). `closeProgram` manda WM_CLOSE (`koq_platform::close_window`), o caminho do X:
+  0,10 a 0,14 s, passando pelo `onExitRequested`.
+- O instalador espera em `WaitForApp` (`kara-o-que.iss`) até 15 s e só encerra à força o que travou ou ficou sem janela.

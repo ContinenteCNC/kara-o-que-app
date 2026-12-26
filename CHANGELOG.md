@@ -5,6 +5,9 @@
 - Pasta padrão das exportações e das músicas: agora na pasta Documentos que o Windows informa, mesmo em outro disco (antes,
   sempre no perfil do usuário, no C:). A pasta escolhida em Configurações continua valendo, o que já foi exportado fica onde
   está, e quem tem músicas na pasta padrão antiga continua com ela.
+- Atualizar pelo aviso: o programa fecha na hora (antes caía com erro ao fechar e levava 5 s, e o instalador o achava ainda
+  aberto; "Fechar o programa" na barra lateral tinha a mesma falha). O instalador também espera por ele, mostrando "Fechando o
+  Kara-o-que...", e o encerra se travar.
 
 ## 0.28.1 (2026-12-26)
 

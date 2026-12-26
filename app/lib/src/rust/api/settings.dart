@@ -77,6 +77,9 @@ BigInt devicesRevision() =>
 Future<void> setFullScreen({required bool on_}) =>
     RustLib.instance.api.crateApiSettingsSetFullScreen(on_: on_);
 
+/// Fecha a janela como o X dela. `false` = não há janela (fora do Windows).
+bool closeWindow() => RustLib.instance.api.crateApiSettingsCloseWindow();
+
 /// Usa o valor medido como compensação de atraso.
 Future<void> useCalibration({required double ms}) =>
     RustLib.instance.api.crateApiSettingsUseCalibration(ms: ms);

@@ -15,7 +15,7 @@ pub use installer::{installer_to_front, run_installer};
 pub use pipe::Pipe;
 pub use process::Tool;
 use std::path::{Path, PathBuf};
-pub use window::set_full_screen;
+pub use window::{close_window, set_full_screen};
 
 /// Pede ao Windows a prioridade "Pro Audio" (MMCSS) para a thread atual, até ela terminar. O cpal não
 /// pede nada por padrão, e com a feature `realtime` pede só a classe "Audio".

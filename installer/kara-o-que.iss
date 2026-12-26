@@ -99,6 +99,11 @@ ptbr.UvrUnfinished=a instalação do UVR não foi concluída
 en.UvrUnfinished=the UVR installation was not completed
 ptbr.UvrMissing=O Ultimate Vocal Remover 6 não foi instalado:%n%1%n%nO Kara-o-que será instalado normalmente e vai mostrar onde baixar o UVR.
 en.UvrMissing=Ultimate Vocal Remover 6 was not installed:%n%1%n%nKara-o-que will be installed normally and will show where to download UVR.
+; sem prefixo = em todos os idiomas que nao tem a sua
+AppClosing=Closing Kara-o-que...
+ptbr.AppClosing=Fechando o Kara-o-que...
+AppClosingSub=The new version is installed next.
+ptbr.AppClosingSub=Em seguida a versão nova é instalada.
 es.LangCode=es
 es.UvrTitle=Ultimate Vocal Remover 6 (opcional)
 es.UvrSub=Programa gratuito que separa la voz del instrumental
@@ -315,6 +320,10 @@ var
   UvrDownload: TDownloadWizardPage;
   UvrWait: TOutputProgressWizardPage;
   UvrTried: Boolean;
+  AppWait: TOutputProgressWizardPage;
+
+function IsHungAppWindow(Wnd: HWND): BOOL;
+  external 'IsHungAppWindow@user32.dll stdcall';
 
 function UvrInRoot(Root: Integer): Boolean;
 var
@@ -424,6 +433,8 @@ begin
   UvrDownload.ShowBaseNameInsteadOfUrl := True;
   UvrWait := CreateOutputProgressPage(CustomMessage('UvrInst'),
     CustomMessage('UvrInstSub'));
+  AppWait := CreateOutputProgressPage(CustomMessage('AppClosing'),
+    CustomMessage('AppClosingSub'));
 
   Y := AddText(CustomMessage('UvrWhy'), 0) + ScaleY(8);
   UvrCheck := TNewCheckBox.Create(UvrPage);
@@ -555,12 +566,81 @@ begin
     Result := CustomMessage('UvrUnfinished');
 end;
 
-function NextButtonClick(CurPageID: Integer): Boolean;
+{ Os processos do programa instalado nesta pasta (nunca outra copia dele). End_ = encerra todos. }
+function AppProcesses(End_: Boolean): Integer;
+var
+  Locator, Service, List, One: Variant;
+  Path: String;
+  I: Integer;
+begin
+  Result := 0;
+  Path := ExpandConstant('{app}\kara_o_que.exe');
+  StringChangeEx(Path, '\', '\\', True);
+  StringChangeEx(Path, '''', '\''', True);
+  try
+    Locator := CreateOleObject('WbemScripting.SWbemLocator');
+    Service := Locator.ConnectServer('.', 'root\CIMV2');
+    List := Service.ExecQuery('SELECT * FROM Win32_Process WHERE ExecutablePath = ''' + Path + '''');
+    Result := List.Count;
+    if End_ then
+      for I := 0 to Result - 1 do
+      begin
+        One := List.ItemIndex(I);
+        One.Terminate();
+      end;
+  except
+    Log('Programa aberto: ' + GetExceptionMessage);
+  end;
+end;
+
+{ Espera o processo do programa terminar (o tempo e so o limite), para nao cair na pagina que pede para
+  fecha-lo. Numa atualizacao quem abriu este instalador foi ele, e as versoes ate a 0.28.1 levam uns 5 s para sair. Aos 3 s, pede como o X da janela, que guarda o que falta.
+  Aos 15 s, encerra so se ele estiver travado ou sem janela: com a janela viva, alguem pode estar cantando, e
+  a pagina normal do Inno Setup pergunta. }
+procedure WaitForApp;
+var
+  I: Integer;
+  Window: HWND;
+begin
+  if AppProcesses(False) = 0 then
+    Exit;
+  AppWait.SetText('', '');
+  AppWait.Show;
+  try
+    for I := 1 to 60 do
+    begin
+      AppWait.SetProgress(I, 60);
+      Sleep(250);
+      if AppProcesses(False) = 0 then
+        Exit;
+      Window := FindWindowByWindowName('Kara-o-que?');
+      if (I = 12) and (Window <> 0) then
+        PostMessage(Window, $0010, 0, 0);
+    end;
+    Window := FindWindowByWindowName('Kara-o-que?');
+    if (Window = 0) or IsHungAppWindow(Window) then
+    begin
+      Log('Programa travado ao fechar: encerrado');
+      AppProcesses(True);
+      { segue so quando o processo saiu mesmo; se nem assim, sobra a pagina do Inno Setup }
+      for I := 1 to 20 do
+      begin
+        if AppProcesses(False) = 0 then
+          Exit;
+        Sleep(250);
+      end;
+      Log('O programa continua aberto');
+    end;
+  finally
+    AppWait.Hide;
+  end;
+end;
+
+procedure OfferUvr;
 var
   Why: String;
 begin
-  Result := True;
-  if (CurPageID <> wpReady) or UvrTried or not WantUvr then
+  if UvrTried or not WantUvr then
     Exit;
   UvrTried := True;
   Why := GetUvr;
@@ -570,6 +650,15 @@ begin
     MsgBox(FmtMessage(CustomMessage('UvrMissing'), [Why]),
       mbInformation, MB_OK);
   end;
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if CurPageID <> wpReady then
+    Exit;
+  OfferUvr;
+  WaitForApp;
 end;
 
 { Idioma inicial do programa (koq-api, startup); o escolhido em Configuracoes manda sobre ele.
