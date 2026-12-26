@@ -310,7 +310,7 @@ Name: "{autodesktop}\Kara-o-que"; Filename: "{app}\kara_o_que.exe"; Tasks: deskt
 Filename: "{app}\kara_o_que.exe"; Description: "{cm:LaunchProgram,Kara-o-que}"; Flags: nowait postinstall skipifsilent
 
 ; Desinstalar tira so o programa. Cantores, notas e configuracoes (%APPDATA%\Kara-o-que), gravacoes e
-; musicas (Documentos\Karaoke) ficam.
+; musicas (Documentos\Kara-o-que) ficam.
 
 [Code]
 var

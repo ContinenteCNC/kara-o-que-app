@@ -428,8 +428,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 
 ## Pasta Documentos (0.28.2, pedido do dono 2026-12-25)
 - Sempre por `koq_platform::documents_folder` (o Windows informa; a do dono fica no D:), nunca `%USERPROFILE%\Documents`.
+  O programa usa `Documentos\Kara-o-que` (`Músicas`, `Gravações`, `Exportadas`); até a 0.28.1 era `Documentos\Karaoke`, do 1.x.
   Exceção: a pasta padrão de músicas continua na antiga enquanto houver um `.txt` lá (`default_folder` em `songs.rs`).
-- Gravações novas: `Documentos\Karaoke\Gravações` (`recordings::folder`), a não ser com `KOQ_DATA` ou `--data`, que as deixam na
+- Gravações novas: `Documentos\Kara-o-que\Gravações` (`recordings::folder`), a não ser com `KOQ_DATA` ou `--data`, que as deixam na
   pasta de dados. O padrão até a 0.28.1 (`<dados>/recordings`) entra sozinho em `old_folders`, sem mover nada.
 
 ## Fechar o programa (0.28.2, pedido do dono 2026-12-26)

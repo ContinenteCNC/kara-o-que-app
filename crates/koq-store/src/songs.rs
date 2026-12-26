@@ -91,24 +91,31 @@ pub fn folders(config: &Config) -> Vec<PathBuf> {
     }
 }
 
-/// `Documentos/Karaoke/Músicas`. Até a 0.28.1 era sempre `%USERPROFILE%\Documents\Karaoke\Músicas`: quem tem
-/// músicas lá continua com ela.
+/// `Documentos/Kara-o-que/Músicas`. Quem tem músicas numa pasta padrão de antes continua com ela.
 fn default_folder() -> PathBuf {
-    let old = profile_documents().join("Karaoke").join("Músicas");
-    if has_songs(&old) {
-        old
-    } else {
-        documents().join("Músicas")
-    }
+    let old = [profile_documents(), system_documents()].map(|d| d.join("Karaoke"));
+    first_with_songs(old.map(|d| d.join("Músicas"))).unwrap_or_else(|| documents().join("Músicas"))
 }
 
-/// `Documentos/Karaoke`, na pasta Documentos que o Windows informa.
+fn first_with_songs(folders: impl IntoIterator<Item = PathBuf>) -> Option<PathBuf> {
+    folders.into_iter().find(|f| has_songs(f))
+}
+
+/// `Documentos/Kara-o-que`, na pasta Documentos que o Windows informa.
 pub fn documents() -> PathBuf {
-    koq_platform::documents_folder()
-        .unwrap_or_else(profile_documents)
-        .join("Karaoke")
+    system_documents().join("Kara-o-que")
 }
 
+/// `Documentos/Karaoke`, o nome do 1.x, usado até a 0.28.1.
+pub(crate) fn old_documents() -> PathBuf {
+    system_documents().join("Karaoke")
+}
+
+fn system_documents() -> PathBuf {
+    koq_platform::documents_folder().unwrap_or_else(profile_documents)
+}
+
+/// Onde a Documentos ficava sempre, para o programa, até a 0.28.1.
 fn profile_documents() -> PathBuf {
     let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME"));
     PathBuf::from(home.unwrap_or_default()).join("Documents")
@@ -249,6 +256,11 @@ mod tests {
         assert!(!has_songs(&f.path));
         std::fs::write(inbox.join("a.TXT"), "").unwrap();
         assert!(has_songs(&f.path));
+        // A primeira que tem músicas; sem nenhuma, vale a pasta nova.
+        let empty = f.path.join("vazia");
+        let both = [empty.clone(), f.path.clone()];
+        assert_eq!(first_with_songs(both), Some(f.path.clone()));
+        assert_eq!(first_with_songs([empty]), None);
     }
 
     #[test]

@@ -331,7 +331,7 @@ impl Recording {
     }
 }
 
-/// Pasta das gravações novas: a escolhida em Configurações ou `Documentos/Karaoke/Gravações`. Com uma pasta de dados de
+/// Pasta das gravações novas: a escolhida em Configurações ou `Documentos/Kara-o-que/Gravações`. Com uma pasta de dados de
 /// teste, fica dentro dela: um teste nunca grava na Documentos de verdade.
 pub fn folder(config: &Config, data_dir: &Path) -> PathBuf {
     match config.get::<PathBuf>("recordings", "dir") {
@@ -346,13 +346,24 @@ fn first_folder(data_dir: &Path) -> PathBuf {
     data_dir.join("recordings")
 }
 
+/// Os padrões de antes que existem: o até a 0.28.1 e o de um instalador de teste da 0.28.2.
+fn earlier_folders(data_dir: &Path) -> Vec<PathBuf> {
+    let mut all = vec![first_folder(data_dir)];
+    if crate::is_standard(data_dir) {
+        all.push(crate::songs::old_documents().join("Gravações"));
+    }
+    all.retain(|f| f.is_dir());
+    all
+}
+
 /// Pastas de antes (do Karaokê 1.x, as trocadas em Configurações e o padrão até a 0.28.1): as gravações são ouvidas lá, e
 /// o limite de espaço não vale para elas.
 pub fn old_folders(config: &Config, data_dir: &Path) -> Vec<PathBuf> {
     let mut old: Vec<PathBuf> = config.get("recordings", "old_dirs").unwrap_or_default();
-    let first = first_folder(data_dir);
-    if !old.contains(&first) && first.is_dir() {
-        old.push(first);
+    for f in earlier_folders(data_dir) {
+        if !old.contains(&f) {
+            old.push(f);
+        }
     }
     let now = folder(config, data_dir);
     old.retain(|f| *f != now);
@@ -361,7 +372,8 @@ pub fn old_folders(config: &Config, data_dir: &Path) -> Vec<PathBuf> {
 
 /// Gravação que este programa pode completar; as do 1.x são só lidas.
 pub fn is_ours(json: &Path, config: &Config, data_dir: &Path) -> bool {
-    json.starts_with(folder(config, data_dir)) || json.starts_with(first_folder(data_dir))
+    let earlier = earlier_folders(data_dir);
+    json.starts_with(folder(config, data_dir)) || earlier.iter().any(|f| json.starts_with(f))
 }
 
 /// Gravações das pastas dadas, da mais nova para a mais antiga. Arquivo que não é nosso é ignorado.
