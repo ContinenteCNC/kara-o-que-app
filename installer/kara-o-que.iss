@@ -322,8 +322,14 @@ var
   UvrTried: Boolean;
   AppWait: TOutputProgressWizardPage;
 
-function IsHungAppWindow(Wnd: HWND): BOOL;
-  external 'IsHungAppWindow@user32.dll stdcall';
+function FindWindowEx(Parent, After: HWND; ClassName: Cardinal; Title: String): HWND;
+  external 'FindWindowExW@user32.dll stdcall';
+function GetWindowThreadProcessId(Wnd: HWND; var Process: Cardinal): Cardinal;
+  external 'GetWindowThreadProcessId@user32.dll stdcall';
+function SendMessageTimeout(Wnd: HWND; Msg, W, L, Flags, Timeout: Cardinal; var Res: Cardinal): Integer;
+  external 'SendMessageTimeoutW@user32.dll stdcall';
+function GetTickCount: Cardinal;
+  external 'GetTickCount@kernel32.dll stdcall';
 
 function UvrInRoot(Root: Integer): Boolean;
 var
@@ -566,11 +572,34 @@ begin
     Result := CustomMessage('UvrUnfinished');
 end;
 
-{ Os processos do programa instalado nesta pasta (nunca outra copia dele). End_ = encerra todos. }
-function AppProcesses(End_: Boolean): Integer;
+const
+  JustCount = 0;
+  AskToClose = 1;
+  EndStuck = 2;
+
+{ A janela do programa que e deste processo: outra copia aberta tem o mesmo titulo. 0 = nenhuma. }
+function WindowOf(Process: Cardinal): HWND;
+var
+  Owner: Cardinal;
+begin
+  Result := 0;
+  repeat
+    Result := FindWindowEx(0, Result, 0, 'Kara-o-que?');
+    Owner := 0;
+    if Result <> 0 then
+      GetWindowThreadProcessId(Result, Owner);
+  until (Result = 0) or (Owner = Process);
+end;
+
+{ Quantos processos do programa instalado nesta pasta (nunca outra copia dele) estao abertos.
+  AskToClose: pede a cada um, como o X da janela. EndStuck: encerra os que nao tem janela ou nao respondem
+  (IsHungAppWindow nao serve: medido, nao percebe um processo suspenso). }
+function AppProcesses(What: Integer): Integer;
 var
   Locator, Service, List, One: Variant;
   Path: String;
+  Process, Answer: Cardinal;
+  Window: HWND;
   I: Integer;
 begin
   Result := 0;
@@ -582,55 +611,63 @@ begin
     Service := Locator.ConnectServer('.', 'root\CIMV2');
     List := Service.ExecQuery('SELECT * FROM Win32_Process WHERE ExecutablePath = ''' + Path + '''');
     Result := List.Count;
-    if End_ then
+    if What <> JustCount then
       for I := 0 to Result - 1 do
       begin
         One := List.ItemIndex(I);
-        One.Terminate();
+        Process := One.ProcessId;
+        Window := WindowOf(Process);
+        if What = AskToClose then
+        begin
+          if Window <> 0 then
+            PostMessage(Window, $0010, 0, 0);
+        end
+        else if (Window = 0) or (SendMessageTimeout(Window, 0, 0, 0, 2, 2000, Answer) = 0) then
+        begin
+          Log('Programa travado ao fechar: encerrado');
+          One.Terminate();
+        end;
       end;
   except
     Log('Programa aberto: ' + GetExceptionMessage);
   end;
 end;
 
-{ Espera o processo do programa terminar (o tempo e so o limite), para nao cair na pagina que pede para
-  fecha-lo. Numa atualizacao quem abriu este instalador foi ele, e as versoes ate a 0.28.1 levam uns 5 s para sair. Aos 3 s, pede como o X da janela, que guarda o que falta.
-  Aos 15 s, encerra so se ele estiver travado ou sem janela: com a janela viva, alguem pode estar cantando, e
-  a pagina normal do Inno Setup pergunta. }
-procedure WaitForApp;
+{ Segue assim que os processos terminam; Limit (ms) e so o maximo. False = ainda ha algum aberto. }
+function AppGone(Limit: Cardinal): Boolean;
 var
-  I: Integer;
-  Window: HWND;
+  Start, Spent: Cardinal;
 begin
-  if AppProcesses(False) = 0 then
+  Start := GetTickCount;
+  repeat
+    Result := AppProcesses(JustCount) = 0;
+    if Result then
+      Exit;
+    AppWait.SetProgress(0, 1);
+    Sleep(200);
+    Spent := GetTickCount - Start;
+  until Spent >= Limit;
+end;
+
+{ Espera o programa terminar, para nao cair na pagina que pede para fecha-lo. Numa atualizacao quem abriu este
+  instalador foi ele, e as versoes ate a 0.28.1 levam uns 5 s para sair. Aos 3 s, pede como o X da janela, que
+  guarda o que falta. Aos 15 s, encerra so o que travou: com a janela viva, alguem pode estar cantando, e a
+  pagina normal do Inno Setup pergunta. }
+procedure WaitForApp;
+begin
+  if AppProcesses(JustCount) = 0 then
     Exit;
   AppWait.SetText('', '');
   AppWait.Show;
   try
-    for I := 1 to 60 do
-    begin
-      AppWait.SetProgress(I, 60);
-      Sleep(250);
-      if AppProcesses(False) = 0 then
-        Exit;
-      Window := FindWindowByWindowName('Kara-o-que?');
-      if (I = 12) and (Window <> 0) then
-        PostMessage(Window, $0010, 0, 0);
-    end;
-    Window := FindWindowByWindowName('Kara-o-que?');
-    if (Window = 0) or IsHungAppWindow(Window) then
-    begin
-      Log('Programa travado ao fechar: encerrado');
-      AppProcesses(True);
-      { segue so quando o processo saiu mesmo; se nem assim, sobra a pagina do Inno Setup }
-      for I := 1 to 20 do
-      begin
-        if AppProcesses(False) = 0 then
-          Exit;
-        Sleep(250);
-      end;
+    if AppGone(3000) then
+      Exit;
+    AppProcesses(AskToClose);
+    if AppGone(12000) then
+      Exit;
+    AppProcesses(EndStuck);
+    if not AppGone(5000) then
       Log('O programa continua aberto');
-    end;
   finally
     AppWait.Hide;
   end;
