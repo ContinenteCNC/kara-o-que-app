@@ -1,5 +1,6 @@
 //! Curva da voz original pelo YIN e pelo SwiftF0, contra as notas do `.txt`. Só mostra números; nada é salvo.
 //! `cargo run --release -p koq-cli --example original_curve -- PASTA [QUANTAS]`
+//! Uma música de cada artista, espalhadas pela lista.
 
 use koq_core::pitch::{Curve, GATE, THRESHOLD};
 use koq_core::ultrastar::Song;
@@ -53,14 +54,54 @@ fn measure(name: &str, c: &Curve, song: &Song, seconds: f64) {
     );
 }
 
+/// Onde as duas têm altura dentro de uma nota: % de acerto de cada uma. Depois, % de acerto da segunda onde só ela tem.
+fn together(yin: &Curve, swift: &Curve, song: &Song) {
+    let (mut both, mut first, mut second, mut alone, mut right) = (0u32, 0u32, 0u32, 0u32, 0u32);
+    for (i, p) in swift.pitch.iter().enumerate() {
+        let t = i as f64 * swift.hop_s;
+        let note = song
+            .notes
+            .iter()
+            .find(|n| n.kind.pitched() && (n.start..n.end).contains(&t));
+        let (Some(note), false) = (note, p.is_nan()) else {
+            continue;
+        };
+        let hit = |p: f32| {
+            let error = f64::from(p) - f64::from(note.pitch);
+            u32::from((error - 12.0 * (error / 12.0).round()).abs() <= 0.5)
+        };
+        let other = yin.pitch.get((t / yin.hop_s).round() as usize);
+        if let Some(other) = other.filter(|p| !p.is_nan()) {
+            both += 1;
+            first += hit(*other);
+            second += hit(*p);
+        } else {
+            alone += 1;
+            right += hit(*p);
+        }
+    }
+    let part = |n: u32, of: u32| 100.0 * f64::from(n) / f64::from(of.max(1));
+    println!(
+        "  onde os dois têm altura: YIN {:.1}, SwiftF0 {:.1}; onde só o SwiftF0 tem: {:.1}",
+        part(first, both),
+        part(second, both),
+        part(right, alone),
+    );
+}
+
 fn main() {
     let mut args = std::env::args().skip(1);
     let folder = args.next().expect("qual pasta de músicas?");
     let most = args
         .next()
-        .map_or(usize::MAX, |n| n.parse().expect("quantas?"));
+        .map_or(usize::MAX, |n| n.parse().expect("quantas?"))
+        .max(1);
     let mut done = 0;
-    for entry in songs::scan(&[folder.into()]) {
+    let mut all = songs::scan(&[folder.into()]);
+    let mut seen = std::collections::HashSet::new();
+    all.retain(|e| seen.insert(e.artist.to_lowercase()));
+    let step = (all.len() / most).max(1);
+    for entry in all.into_iter().step_by(step) {
         let Some(song) = std::fs::read(&entry.txt)
             .ok()
             .and_then(|b| Song::parse(&b).ok())
@@ -88,6 +129,7 @@ fn main() {
         let from = Instant::now();
         let swift = Curve::of_voice(&mono, RATE, GATE);
         measure("SwiftF0", &swift, &song, from.elapsed().as_secs_f64());
+        together(&yin, &swift, &song);
         if done == most {
             break;
         }
