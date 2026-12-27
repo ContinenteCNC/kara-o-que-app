@@ -2742,6 +2742,28 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   });
 
+  testWidgets(
+    'evolução logo depois da troca do detector: quase só notas antigas',
+    (tester) async {
+      for (final now in [null, 5100]) {
+        rust.progress = [
+          for (final (i, points) in [4200, 4900, 4600, 5600].indexed)
+            _point(i + 1, points, apart: Apart.oldCount),
+          if (now != null) _point(5, now),
+        ];
+        await start(tester);
+        await go(tester, LogicalKeyboardKey.digit3);
+        await key(tester, LogicalKeyboardKey.keyE);
+        expect(tester.takeException(), isNull);
+        expect(
+          find.text(now == null ? tr.apartOldCount : tr.evolutionCounts),
+          findsOneWidget,
+        );
+        await tester.pumpWidget(const SizedBox());
+      }
+    },
+  );
+
   testWidgets('clicar num ponto da evolução abre a gravação', (tester) async {
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit3);
