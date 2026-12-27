@@ -10,6 +10,9 @@
   continuam mudando o andamento.
 - Busca em Músicas: primeiro as que têm o texto no título, depois no artista e por último as achadas só pela letra, com o trecho
   embaixo do artista (pedido do dono).
+- A curva da voz original sai do SwiftF0, o detector do microfone, no lugar do YIN (pedido do dono). Vale para todas as músicas, sem
+  separar a voz de novo.
+- Ao ouvir uma gravação, a curva e os acertos são os medidos enquanto a pessoa cantava, e não uma nova análise pelo YIN.
 
 ## 0.32.2 (2026-12-27)
 

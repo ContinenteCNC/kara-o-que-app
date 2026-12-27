@@ -7,7 +7,7 @@ O Python segue sendo o programa de uso até a etapa 7. As decisões já medidas 
 O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda em português.
 
 ## Estrutura
-- `crates/koq-core`: UltraStar, YIN, pontuação, efeitos de voz. Só números entram e saem.
+- `crates/koq-core`: UltraStar, SwiftF0, YIN, pontuação, efeitos de voz. Só números entram e saem.
 - `crates/koq-audio`: motor de áudio, gravação, latência. `koq-media`: decodificação, LUFS, tom.
 - `crates/koq-store`: SQLite, config.json, gravações. `koq-prep`: baixar e separar músicas.
 - `crates/koq-usdb`: conta, busca e download do `.txt` no USDB. Todo o HTML do site em `site.rs` ([S] = a confirmar).
@@ -440,8 +440,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - O instalador espera em `WaitForApp` (`kara-o-que.iss`) até 15 s e só encerra à força o que travou ou ficou sem janela.
 
 ## Detector SwiftF0 (0.32.0, decidido pelo dono 2026-12-26)
-- DECIDIDO pelo dono, depois de comparar cantando: o SwiftF0 no lugar do YIN no microfone, para todos e sem opção. O YIN fica na
-  curva da voz original, nas gravações sem `.curva` e no `koq score`/`compare_python.py`.
+- DECIDIDO pelo dono, depois de comparar cantando: o SwiftF0 no lugar do YIN no microfone, para todos e sem opção. O YIN fica nas
+  gravações sem `.curva` (cantadas com ele) e no `koq curve`/`koq score`/`compare_python.py`. Na voz original, ver a 0.33.0.
 - `koq-core/swiftf0.rs`: a rede do SwiftF0 0.3.0 refeita em Rust, em fluxo, sem ONNX Runtime. Pesos em
   `koq-core/swiftf0/weights.bin`, tirados do `model.onnx` por `scripts/swiftf0_weights.py`. Conferido contra o ONNX Runtime
   (0 diferenças de voz, menos de 0,4 cent; o teste `same_numbers_as_the_original_network` guarda alguns valores).
@@ -479,4 +479,9 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `Db::forgive_skipped_rests` (ao listar as músicas) refaz a conta das sessões da 0.32 pelos `segments` do JSON
   (`Meta::rests_skipped`). Só as salvas com `ranked`: quem escolheu "fora do placar" fica fora.
 - O ponteiro de afinação foi removido de propósito; `start.show_needle` num config.json antigo é ignorado.
+- Curva da voz original pelo SwiftF0 (`Curve::of_voice`, `swiftf0::read_all`): a rede vê 7 quadros para cada lado, sem alisar nem
+  tirar trecho curto (o dono quer ver o que a voz faz). Nada fica em disco: ela sai do vocal a cada música aberta. Contra o gabarito
+  exato (212 s, voz limpa / de festa): furos 11,2 -> 8,3% / 33,0 -> 16,4%; oitava errada 1,5 -> 0% / 4,8 -> 0%; altura onde não há nota
+  0 -> 0% / 1,6 -> 12,9%. Medir em músicas: `cargo run --release -p koq-cli --example original_curve -- PASTA [QUANTAS]`.
+- Ouvir uma gravação daqui usa a `.curva` para tudo (até a 0.32 só o embalo; a curva e a nota eram refeitas pelo YIN).
 - Busca (`_Match` em `library.dart`): começo do título, palavra do título, título ou artista, só a letra (com a frase achada).
