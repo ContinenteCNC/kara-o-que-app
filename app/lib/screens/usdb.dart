@@ -393,6 +393,7 @@ class _UsdbScreenState extends State<UsdbScreen> {
           if (state?.user != null) ('Enter', tr.usdbFind),
           ('Esc', tr.keyBack),
         ],
+        taps: {if (_busy == null) 'Enter': _search},
         child: body,
       ),
     );

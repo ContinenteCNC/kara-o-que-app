@@ -452,5 +452,6 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   lado por mais de 3 desvios (e do piso `Measure.floor`). Só para pior, e nunca nas 2 primeiras (começo do aprendizado).
 - Cor do acerto: `hitColor` em `stage_painters.dart`, ponto a ponto, sem média no tempo (0.31.1, pedido do dono). Só mostra: nunca mexe na nota.
 - O menu lateral diz "Cantar" (`sectionSing`); o título da tela continua "Músicas".
-- READMEs (pedido do dono): NUNCA citar atalhos de teclado; orientar por botões e cliques. O que só existe por tecla é descrito sem dizer
-  como se faz.
+- Nada só pelo teclado (0.31.2, pedido do dono): `KeyHints` é clicável e aperta a tecla por `pressKey`, pelo mesmo caminho do foco.
+  Tecla nova no rodapé funciona sozinha; com nome novo, pôr em `KeyHints._named`.
+- READMEs (pedido do dono): NUNCA citar atalhos de teclado; orientar por botões e cliques ("no rodapé, clique em ...").

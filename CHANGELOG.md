@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.31.2 (2026-12-27)
+
+- O rodapé de cada tela agora é clicável: cada comando funciona com um clique, como com a tecla. Os volumes ganharam − e +.
+  Exportar, apagar uma gravação e voltar à lista só existiam pelo teclado (pedido do dono).
+- README em português sem atalhos de teclado, explicando pelos botões e cliques.
+
 ## 0.31.1 (2026-12-27)
 
 - Cores do acerto sem filtro no tempo: a cor segue cada ponto da voz (antes, a média de 0,1 s; pedido do dono).
