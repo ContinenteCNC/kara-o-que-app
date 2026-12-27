@@ -395,6 +395,10 @@ class Outcome {
   final double precision;
   final double coverage;
 
+  /// Para a evolução: ver [`super::scores::ProgressPoint`].
+  final double? distance;
+  final double? sung;
+
   /// Chegou ao fim.
   final bool completed;
 
@@ -441,6 +445,8 @@ class Outcome {
     required this.points,
     required this.precision,
     required this.coverage,
+    this.distance,
+    this.sung,
     required this.completed,
     required this.jumps,
     required this.practice,
@@ -468,6 +474,8 @@ class Outcome {
       points.hashCode ^
       precision.hashCode ^
       coverage.hashCode ^
+      distance.hashCode ^
+      sung.hashCode ^
       completed.hashCode ^
       jumps.hashCode ^
       practice.hashCode ^
@@ -497,6 +505,8 @@ class Outcome {
           points == other.points &&
           precision == other.precision &&
           coverage == other.coverage &&
+          distance == other.distance &&
+          sung == other.sung &&
           completed == other.completed &&
           jumps == other.jumps &&
           practice == other.practice &&

@@ -1,8 +1,8 @@
--- PARA A HORA DO RELEASE da 0.30, não para o teste. APAGA, sem volta, as notas do placar mundial feitas até a 0.29, com a
--- voz medida pelo YIN: a partir da 0.30 quem mede é o SwiftF0, e as notas não se comparam (decisão do dono, 2026-12-26:
--- recomeçar do zero). Contas, gravações e histórico de cada computador não mudam. As notas já enviadas pela 0.30 ficam.
+-- PARA A HORA DO RELEASE da 0.32, não para o teste. APAGA, sem volta, as notas do placar mundial feitas até a 0.31, com a
+-- voz medida pelo YIN: a partir da 0.32 quem mede é o SwiftF0, e as notas não se comparam (decisão do dono, 2026-12-26:
+-- recomeçar do zero). Contas, gravações e histórico de cada computador não mudam. As notas já enviadas pela 0.32 ficam.
 --
--- Depois disto, os programas até a 0.29 não enviam mais notas: elas aparecem como "não aceita". Continuam vendo o placar.
+-- Depois disto, os programas até a 0.31 não enviam mais notas: elas aparecem como "não aceita". Continuam vendo o placar.
 -- Os arquivos das vozes apagadas saem do Storage no próximo envio de cada pessoa.
 --
 -- Aplicar: painel do Supabase > SQL Editor > colar este arquivo inteiro > Run. Pode rodar de novo.
@@ -16,7 +16,7 @@ language sql
 immutable
 set search_path = ''
 as $$
-    select coalesce(string_to_array(substring(program from '^\d{1,4}\.\d{1,4}'), '.')::int[] >= array[0, 30], false);
+    select coalesce(string_to_array(substring(program from '^\d{1,4}\.\d{1,4}'), '.')::int[] >= array[0, 32], false);
 $$;
 
 create or replace function public.refuse_old_program()

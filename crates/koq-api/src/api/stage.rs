@@ -187,6 +187,9 @@ pub struct Outcome {
     pub points: u32,
     pub precision: f64,
     pub coverage: f64,
+    /// Para a evolução: ver [`super::scores::ProgressPoint`].
+    pub distance: Option<f64>,
+    pub sung: Option<f64>,
     /// Chegou ao fim.
     pub completed: bool,
     /// Pulou trechos: só entra no placar se o cantor quiser.

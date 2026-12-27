@@ -7,6 +7,27 @@ import '../src/rust/api/stage.dart';
 import '../theme.dart';
 import 'momentum.dart';
 
+/// Do laranja, na borda da caixa, ao verde a [_centered] ou menos do centro (pedido do dono, 0.31.0). Só mostra: a nota
+/// não muda. Passa pelo amarelo, pela matiz: misturar as duas cores direto daria um verde sujo no meio.
+Color hitColor(double distance, double tolerance) {
+  final part = (distance - _centered) / (tolerance - _centered);
+  return _hitColors[(part.clamp(0, 1) * (_hitColors.length - 1)).round()];
+}
+
+/// Semitons.
+const _centered = .1;
+final _hitColors = [
+  for (var i = 0; i <= 128; i++)
+    HSVColor.lerp(
+      HSVColor.fromColor(const Color(0xFF5AEB82)),
+      HSVColor.fromColor(const Color(0xFFFF7A2F)),
+      i / 128,
+    )!.toColor(),
+];
+
+/// Quanto da curva entra na cor de cada ponto (s, para cada lado): sem isto o vibrato faria a cor piscar.
+const _colorSpan = .05;
+
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
   NotesPainter(this.song, this.frame, {this.original, this.greenHits = false})
@@ -22,8 +43,8 @@ class NotesPainter extends CustomPainter {
   /// Curva da voz original; `null` = escondida.
   final OriginalVoice? original;
 
-  /// Acertos em verde (tecla L), como no Karaokê 1.x: caixa acertada verde e a curva verde por cima
-  /// dela, branca no resto; 5 px, sem contorno. Desligado: a mesma caixa verde e a curva toda branca com contorno.
+  /// Cores do acerto (tecla L): a caixa e a curva por cima dela vão do laranja ao verde ([hitColor]), a curva branca no
+  /// resto; 5 px, sem contorno. Desligado: a caixa acertada toda verde e a curva toda branca com contorno.
   final bool greenHits;
   late final double _low;
   late final double _high;
@@ -131,11 +152,12 @@ class NotesPainter extends CustomPainter {
         );
     }
 
-    // Caixa acertada: o mesmo verde nos dois modos (0.10.9, pedido do dono).
-    final hit = Paint()..color = const Color(0xFF5AEB82);
     for (var i = 0; i + 2 < f.hits.length; i += 3) {
       final n = song.notes[f.hits[i].toInt()];
-      canvas.drawRRect(box(f.hits[i + 1], f.hits[i + 2], n.pitch, 2), hit);
+      final (a, b) = (f.hits[i + 1], f.hits[i + 2]);
+      final hit = Paint()..color = _hitColors.first;
+      if (greenHits) hit.shader = _shade(f, a, b, n.pitch, x);
+      canvas.drawRRect(box(a, b, n.pitch, 2), hit);
     }
 
     if (original case final o?) {
@@ -164,13 +186,17 @@ class NotesPainter extends CustomPainter {
       );
     }
 
-    final curve = Path(), green = Path();
+    final curve = Path();
+    final colored = <(Offset, Offset, Color)>[];
     double? lastT, lastPitch;
-    bool inHit(double t) {
+    // A nota acertada em `t`.
+    int? hitAt(double t) {
       for (var i = 0; i + 2 < f.hits.length; i += 3) {
-        if (t >= f.hits[i + 1] && t <= f.hits[i + 2]) return true;
+        if (t >= f.hits[i + 1] && t <= f.hits[i + 2]) {
+          return song.notes[f.hits[i].toInt()].pitch;
+        }
       }
-      return false;
+      return null;
     }
 
     // Os pontos chegam em rajadas (de 0 a 3 por quadro de tela; a ponta oscila uns ±15 ms em volta
@@ -194,10 +220,14 @@ class NotesPainter extends CustomPainter {
           lastT != null &&
           t - lastT <= maxApart &&
           (pitch - lastPitch!).abs() < _jump;
-      if (joined && greenHits && inHit(t)) {
-        green
-          ..moveTo(x(lastT), y(lastPitch))
-          ..lineTo(x(t), y(pitch));
+      final note = joined && greenHits ? hitAt(t) : null;
+      if (note != null) {
+        final color = hitColor(_distance(f, i, note), song.tolerance);
+        colored.add((
+          Offset(x(lastT!), y(lastPitch!)),
+          Offset(x(t), y(pitch)),
+          Color.lerp(color, Colors.white, .3)!,
+        ));
         curve.moveTo(x(t), y(pitch));
       } else if (joined) {
         curve.lineTo(x(t), y(pitch));
@@ -216,19 +246,16 @@ class NotesPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     if (greenHits) {
-      canvas
-        ..drawPath(
-          curve,
-          Paint.from(line)
-            ..strokeWidth = 5
-            ..color = const Color(0xFFF5F5FA),
-        )
-        ..drawPath(
-          green,
-          Paint.from(line)
-            ..strokeWidth = 5
-            ..color = const Color(0xFF78FF96),
-        );
+      canvas.drawPath(
+        curve,
+        Paint.from(line)
+          ..strokeWidth = 5
+          ..color = const Color(0xFFF5F5FA),
+      );
+      final stroke = Paint.from(line)..strokeWidth = 5;
+      for (final (from, to, color) in colored) {
+        canvas.drawLine(from, to, stroke..color = color);
+      }
     } else {
       canvas
         ..drawPath(
@@ -262,6 +289,60 @@ class NotesPainter extends CustomPainter {
         Paint()..color = Palco.text,
       );
     }
+  }
+
+  /// Distância entre a voz e a nota em volta do ponto [i] da curva (semitons). A média é com sinal: um vibrato em torno do
+  /// centro fica perto do verde.
+  double _distance(Frame f, int i, int note) {
+    var (sum, count) = (0.0, 0);
+    void add(int k) {
+      final off = f.curvePitch[k] - note;
+      // Fora da caixa já é outra nota, ou o caminho até ela.
+      if (off.isNaN || off.abs() > 2 * song.tolerance) return;
+      sum += off;
+      count++;
+    }
+
+    final t = f.curveT[i];
+    add(i);
+    for (var k = i - 1; k >= 0 && t - f.curveT[k] <= _colorSpan; k--) {
+      add(k);
+    }
+    final last = f.curveT.length;
+    for (var k = i + 1; k < last && f.curveT[k] - t <= _colorSpan; k++) {
+      add(k);
+    }
+    return count == 0 ? song.tolerance : (sum / count).abs();
+  }
+
+  /// As cores de um trecho acertado, de [a] a [b] s, ponto a ponto da curva. `null` = nenhum ponto dele à vista.
+  Shader? _shade(
+    Frame f,
+    double a,
+    double b,
+    int note,
+    double Function(double) x,
+  ) {
+    final left = x(a), width = x(b) - left;
+    if (width <= 0) return null;
+    final colors = <Color>[], stops = <double>[];
+    for (var i = 0; i < f.curveT.length; i++) {
+      final t = f.curveT[i];
+      if (t < a) continue;
+      if (t > b) break;
+      if (f.curvePitch[i].isNaN) continue;
+      colors.add(hitColor(_distance(f, i, note), song.tolerance));
+      stops.add(((x(t) - left) / width).clamp(0, 1));
+    }
+    if (colors.isEmpty) return null;
+    if (colors.length == 1) {
+      colors.add(colors.first);
+      stops.add(1);
+    }
+    return LinearGradient(
+      colors: colors,
+      stops: stops,
+    ).createShader(Rect.fromLTWH(left, 0, width, 1));
   }
 
   /// Rastro do embalo, por baixo da curva: faíscas, depois também fumaça, depois fogo. Nasce forte na ponta e esmaece
@@ -322,7 +403,10 @@ class NotesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(NotesPainter old) =>
-      old.song != song || old.frame != frame || old.original != original;
+      old.song != song ||
+      old.frame != frame ||
+      old.original != original ||
+      old.greenHits != greenHits;
 }
 
 /// Forma de onda da música com a da voz por cima, a precisão de cada frase e o ponto atual.

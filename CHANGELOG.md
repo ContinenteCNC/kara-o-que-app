@@ -1,12 +1,26 @@
 # Histórico
 
-## 0.30.0 (em teste, branch swiftf0)
+## 0.32.0 (em teste, branch swiftf0)
 
 - A voz ao vivo é medida pelo SwiftF0, no lugar do YIN, para todos e sem opção (decisão do dono, depois de comparar os dois
   cantando). A curva da voz original continua com o YIN.
-- Os placares local e mundial recomeçam, porque a nota sai de outra conta: as de antes ficam no histórico como "Cálculo antigo".
-  As gravações ficam. No mundial, `supabase/migrations/20261226060000_swiftf0.sql` apaga as notas de antes, na hora do Release.
+- Os placares local e mundial recomeçam, porque a nota sai de outra conta. As de antes ficam no Histórico em cinza, como "Cálculo
+  antigo", e fora da linha da Evolução. As gravações ficam. No mundial, `supabase/migrations/20261226060000_swiftf0.sql` apaga
+  as notas de antes, na hora do Release.
 - Sai de Configurações o "Rigor da detecção", que só valia para o YIN, e saem as opções de teste da 0.29.
+
+## 0.31.0 (2026-12-27)
+
+- Evolução por música (pedido do dono): botão "Evolução" (tecla E) em Placar > Local e no resultado. Um ponto por sessão, com a
+  data embaixo, o recorde destacado e uma linha de tendência; mostra a nota, a afinação (distância típica até a nota, em cents)
+  ou as notas cantadas. Clicar num ponto mostra a sessão e abre a gravação daquele dia, se ainda existir. Só entram na linha as
+  sessões que dá para comparar (música inteira, tom e andamento originais, mesma conta da nota); as outras ficam apagadas.
+- No menu lateral, "Músicas" virou "Cantar", com um microfone; a tela continua se chamando "Músicas" (pedido do dono).
+- Criar escala: "Pausa para respirar" entre as repetições, de 0,5 a 5 s (antes, sempre 1,5 s). Escalas que só mudam nisso ficam
+  no mesmo placar, local e mundial, e as notas já feitas continuam valendo (pedido do dono).
+- "Cores do acerto" (tecla L, antes "Acertos em verde"): a caixa e a linha da voz vão do verde (até 0,1 semitom da nota) ao
+  laranja (0,5), sem degraus. Só muda a cor: a nota é a mesma (pedido do dono).
+- Os números 0.29 e 0.30 foram usados em versões de teste que não foram publicadas.
 
 ## 0.29.2 (em teste, branch teste-swiftf0)
 

@@ -5,6 +5,9 @@
 //! outros 7 = dificuldade dos mostradores, [`Mode::code`]; até a 0.24 eram sempre 0), começo da primeira nota
 //! que pontua no arquivo de quem cantou (`f64`, s), quantidade de pontos (`u32`) e os pontos: instante da música
 //! (`i32`, décimos de ms) e altura (`i16`, centésimos de semitom, 0 = C4; -32768 = sem voz). ~85 KB em 4 min.
+//! Escala cantada com outra pausa entre repetições (desde a 0.29): no fim, a pausa em ms (`u32`). O hash é o mesmo da
+//! escala com a pausa padrão, então quem ouve precisa saber em que tempos ela foi cantada. Um programa de antes recusa
+//! a curva em vez de tocar fora do lugar.
 
 use koq_core::momentum::Mode;
 
@@ -12,6 +15,7 @@ const MAGIC: &[u8; 4] = b"KOQC";
 const VERSION: u8 = 1;
 const HEADER: usize = 18;
 const POINT: usize = 6;
+const REST: usize = 4;
 const SILENCE: i16 = i16::MIN;
 const TICKS: f64 = 10_000.0;
 /// O arquivo pode vir de outra pessoa pela internet: uma hora de canto, a 60 pontos por segundo.
@@ -25,6 +29,8 @@ pub struct SungCurve {
     pub any_octave: bool,
     /// A dificuldade em que foi cantada.
     pub mode: Mode,
+    /// Pausa entre repetições de uma escala ([`koq_core::scale::rest_of`]); `None` = a padrão, ou não é escala.
+    pub rest_ms: Option<u32>,
     /// (instante da música em s, semitons ou `None` = sem voz), em ordem.
     pub points: Vec<(f64, Option<f64>)>,
 }
@@ -42,6 +48,9 @@ impl SungCurve {
             let cents = pitch.map_or(SILENCE, |p| ((p * 100.0).round() as i16).max(SILENCE + 1));
             out.extend(cents.to_le_bytes());
         }
+        if let Some(rest) = self.rest_ms {
+            out.extend(rest.to_le_bytes());
+        }
         out
     }
 
@@ -53,8 +62,17 @@ impl SungCurve {
         }
         let start_s = f64::from_le_bytes(head[6..14].try_into().ok()?);
         let count = u32::from_le_bytes(head[14..18].try_into().ok()?) as usize;
-        if !(-MAX_T..=MAX_T).contains(&start_s) || count > MAX_POINTS || body.len() != count * POINT
-        {
+        if !(-MAX_T..=MAX_T).contains(&start_s) || count > MAX_POINTS {
+            return None;
+        }
+        let (body, tail) = body.split_at_checked(count * POINT)?;
+        let rest_ms = match tail.len() {
+            0 => None,
+            REST => Some(u32::from_le_bytes(tail.try_into().ok()?)),
+            _ => return None,
+        };
+        let (low, high) = koq_core::scale::REST_LIMITS_MS;
+        if rest_ms.is_some_and(|r| !(low..=high).contains(&r)) {
             return None;
         }
         let points: Vec<_> = body
@@ -73,6 +91,7 @@ impl SungCurve {
             start_s,
             any_octave: head[5] & 1 != 0,
             mode: Mode::from_code(head[5] >> 1).unwrap_or_default(),
+            rest_ms,
             points,
         })
     }
@@ -89,6 +108,7 @@ mod tests {
             start_s: 12.345,
             any_octave: true,
             mode: Mode::now(Level::Hard),
+            rest_ms: None,
             points: vec![(-0.5, None), (0.0167, Some(-3.21)), (239.9833, Some(24.0))],
         };
         let b = c.to_bytes();
@@ -97,6 +117,15 @@ mod tests {
         assert_eq!(SungCurve::from_bytes(&b[..b.len() - 1]), None);
         assert_eq!(SungCurve::from_bytes(b"KOQC"), None);
         assert_eq!(SungCurve::from_bytes(&[]), None);
+        let slow = SungCurve {
+            rest_ms: Some(3_000),
+            ..c.clone()
+        };
+        let s = slow.to_bytes();
+        assert_eq!(SungCurve::from_bytes(&s), Some(slow));
+        assert_eq!(SungCurve::from_bytes(&s[..s.len() - 1]), None);
+        let absurd = [&b[..], &90_000u32.to_le_bytes()].concat();
+        assert_eq!(SungCurve::from_bytes(&absurd), None);
         // De antes de haver dificuldade: fácil.
         let mut old = b.clone();
         old[5] = 1;

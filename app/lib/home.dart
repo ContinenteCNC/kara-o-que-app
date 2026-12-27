@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'online.dart';
 import 'rows.dart';
 import 'screens/before.dart';
+import 'screens/evolution.dart';
 import 'screens/usdb.dart' show queueNow;
 import 'screens/library.dart';
 import 'screens/playback.dart';
@@ -33,7 +34,7 @@ import 'theme.dart';
 import 'widgets.dart';
 
 enum Section {
-  library(Icons.library_music_outlined),
+  library(Icons.mic_rounded),
   recordings(Icons.album_outlined),
   scores(Icons.emoji_events_outlined),
   settings(Icons.settings_outlined);
@@ -43,7 +44,8 @@ enum Section {
   final IconData icon;
 
   String get label => switch (this) {
-    library => tr.sectionLibrary,
+    // No menu, o que se faz ali; dentro da tela o título continua "Músicas" (pedido do dono, 0.31.0).
+    library => tr.sectionSing,
     recordings => tr.sectionRecordings,
     scores => tr.sectionScores,
     settings => tr.sectionSettings,
@@ -115,6 +117,9 @@ class _HomeState extends State<Home> {
   /// Gravação aberta: a deste PC (o `.json` dela) ou a sessão de outra pessoa.
   Future<Playback> Function()? _playing;
   bool _playingShared = false;
+
+  /// A evolução das notas de uma música, por cima do Placar ou do resultado.
+  Evolution? _evolution;
   bool _hearing = false;
   final _focus = FocusScopeNode();
   late final AppLifecycleListener _lifecycle;
@@ -451,6 +456,7 @@ class _HomeState extends State<Home> {
     setState(() {
       _section = section;
       _playing = null;
+      _evolution = null;
     });
   }
 
@@ -553,7 +559,10 @@ class _HomeState extends State<Home> {
     _hearing = true;
     final open = await openRecording(context, json, english: _english);
     _hearing = false;
-    if (open == null || !mounted || _open != null) return;
+    // Da evolução aberta no resultado também se ouve: a música fica em pausa por trás.
+    if (open == null || !mounted || (_open != null && _evolution == null)) {
+      return;
+    }
     setState(() {
       _playing = open;
       _playingShared = false;
@@ -719,7 +728,32 @@ class _HomeState extends State<Home> {
     if (end != SingEnd.result) await _go(Section.library);
   }
 
+  /// A evolução a partir do resultado. Antes de salvar, a sessão que acabou de terminar aparece junto.
+  void _evolveResult(OpenSong open, Outcome outcome) => setState(() {
+    _evolution = Evolution(
+      open.card,
+      singer: open.singer.id,
+      session: open.saved ? open.session : unsaved,
+      now: open.saved ? null : pointOf(outcome, open.singer),
+    );
+  });
+
   Widget _page() {
+    if (_playing case final open?) {
+      return PlaybackScreen(
+        open: open,
+        shared: _playingShared,
+        onBack: () => setState(() => _playing = null),
+      );
+    }
+    if (_evolution case final evolution?) {
+      return EvolutionScreen(
+        key: ObjectKey(evolution),
+        of: evolution,
+        onOpen: _play,
+        onBack: () => setState(() => _evolution = null),
+      );
+    }
     final open = _open;
     if (open != null) {
       if (open.outcome case final outcome?) {
@@ -742,6 +776,10 @@ class _HomeState extends State<Home> {
             await _singNow();
           },
           onLibrary: () => _go(Section.library),
+          // O convidado pode ser qualquer pessoa: não tem evolução.
+          onEvolution: outcome.guest
+              ? null
+              : () => _evolveResult(open, outcome),
         );
       }
       // Reabrindo por causa de um aparelho, ou com o tom a refazer: quem mostra isso é a tela de antes.
@@ -764,13 +802,6 @@ class _HomeState extends State<Home> {
         onBack: () => _go(Section.library),
       );
     }
-    if (_playing case final open?) {
-      return PlaybackScreen(
-        open: open,
-        shared: _playingShared,
-        onBack: () => setState(() => _playing = null),
-      );
-    }
     void home() => _go(Section.library);
     return switch (_section) {
       // Cantar começa pela música: não há uma seção à parte para isso (pedido do dono, 0.27.1).
@@ -783,6 +814,8 @@ class _HomeState extends State<Home> {
       Section.scores => ScoresScreen(
         onOpen: _play,
         onHear: _hear,
+        onEvolution: (card) =>
+            setState(() => _evolution = Evolution(card, singer: _singer?.id)),
         onBack: home,
       ),
       Section.settings => SettingsScreen(

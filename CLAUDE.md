@@ -439,7 +439,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   0,10 a 0,14 s, passando pelo `onExitRequested`.
 - O instalador espera em `WaitForApp` (`kara-o-que.iss`) até 15 s e só encerra à força o que travou ou ficou sem janela.
 
-## Detector SwiftF0 (0.30.0, decidido pelo dono 2026-12-26)
+## Detector SwiftF0 (0.32.0, decidido pelo dono 2026-12-26)
 - DECIDIDO pelo dono, depois de comparar cantando: o SwiftF0 no lugar do YIN no microfone, para todos e sem opção. O YIN fica na
   curva da voz original, nas gravações sem `.curva` e no `koq score`/`compare_python.py`.
 - `koq-core/swiftf0.rs`: a rede do SwiftF0 0.3.0 refeita em Rust, em fluxo, sem ONNX Runtime. Pesos em
@@ -449,7 +449,19 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Cada leitura é de 3 passos antes; o ponto da música daquela hora fica em `Swift::pending`. Os pontos são marcados 24 ms depois
   do centro (`MARK_S`), como os do YIN, porque o atraso do microfone de cada PC foi acertado assim.
 - DECIDIDO pelo dono: o chiado no fim das frases aparece na curva de propósito. Não filtrar nem subir a confiança para escondê-lo.
-- `CALC` 3 (YIN = 2): os placares recomeçaram; gravações e histórico ficam ("Cálculo antigo"). As notas mudam: +261 pontos em
-  média em 17 gravações. No servidor, `20261226060000_swiftf0.sql` (só na hora do Release) apaga as notas de antes da 0.30 e
+- `CALC` 3 (YIN = 2): os placares recomeçaram; gravações e histórico ficam ("Cálculo antigo", nota em cinza, fora da linha da Evolução). As notas mudam: +261 pontos em
+  média em 17 gravações. No servidor, `20261226060000_swiftf0.sql` (só na hora do Release) apaga as notas de antes da 0.32 (a 0.31 de teste ainda era YIN) e
   recusa as de programas antigos (`hint` `version`); os arquivos soltos somem no próximo envio de cada conta (`_sweep`).
 - O modo de comparar YIN e SwiftF0 só existe no branch `teste-swiftf0` (0.29.2).
+
+## Evolução, pausa da escala e cores do acerto (0.31.0, pedidos do dono 2026-12-27)
+- `Db::progress` + `api/scores.rs` (`song_progress`, `Apart` = por que a sessão fica fora da linha) e `screens/evolution.dart`.
+  Sessões em ordem, com espaço igual (muitas caem no mesmo dia). Sessões de antes da 0.8.4 (tolerância ±0,75) e do 1.x ficam fora.
+- A precisão salva é igual à nota em música inteira, e a cobertura salva fica quase sempre em 100%: por isso o gráfico usa
+  `Summary::distance_cents` (mediana) e `sung_part`, do resumo por nota. Sessões sem resumo (antes da 0.11) só têm a nota.
+- DECIDIDO pelo dono: escalas que só mudam na pausa entre repetições ficam no MESMO placar. `summary::chart` e `elapsed_s` contam
+  como se a pausa fosse a padrão (1,5 s), então os hashes de antes não mudam e o servidor não precisou de SQL. A pausa vai em
+  `#KOQ-REST` (só quando não é a padrão), no `Recipe.rest_ms` e em 4 bytes no fim da `.curva` (o programa antigo recusa essa
+  curva em vez de tocar fora do lugar).
+- Cor do acerto: `hitColor` em `stage_painters.dart`, com média de ±0,05 s. Só mostra: nunca mexe na nota.
+- O menu lateral diz "Cantar" (`sectionSing`); o título da tela continua "Músicas".

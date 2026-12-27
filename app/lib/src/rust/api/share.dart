@@ -14,9 +14,14 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 Future<ShareFiles> shareFiles({required PlatformInt64 session}) =>
     RustLib.instance.api.crateApiShareShareFiles(session: session);
 
-/// O `.txt` da biblioteca com estas notas e com áudio, se há um.
-Future<String?> songWithHash({required String hash}) =>
-    RustLib.instance.api.crateApiShareSongWithHash(hash: hash);
+/// A pausa entre repetições de uma sessão de escala já baixada, se não é a padrão (ms).
+Future<int?> sharedRest({required PlatformInt64 score}) =>
+    RustLib.instance.api.crateApiShareSharedRest(score: score);
+
+/// O `.txt` da biblioteca com estas notas e com áudio, se há um. `rest_ms` = a pausa da escala cantada, se não é a
+/// padrão: com outra pausa a voz ficaria fora do lugar.
+Future<String?> songWithHash({required String hash, int? restMs}) =>
+    RustLib.instance.api.crateApiShareSongWithHash(hash: hash, restMs: restMs);
 
 /// Já foi baixada.
 Future<bool> hasShared({required PlatformInt64 score}) =>

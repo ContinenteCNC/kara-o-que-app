@@ -2275,10 +2275,6 @@ class TextsFr extends Texts {
   String get scaleRepeats => 'Répétitions';
 
   @override
-  String get scaleRepeatsHint =>
-      'Il y a une pause de 1,5 s entre deux répétitions';
-
-  @override
   String scaleSeconds(String s) {
     return '$s s';
   }
@@ -2974,4 +2970,86 @@ class TextsFr extends Texts {
   @override
   String get errUpdateUnfinishedDo =>
       'L’installateur s’est fermé avant la fin. Le téléchargement est conservé : réessayez.';
+
+  @override
+  String get sectionSing => 'Cantar';
+
+  @override
+  String get evolution => 'Evolução';
+
+  @override
+  String get keyEvolution => 'evolução';
+
+  @override
+  String get keyMeasure => 'medida';
+
+  @override
+  String get measurePoints => 'Nota';
+
+  @override
+  String get measureTuning => 'Afinação';
+
+  @override
+  String get measureSung => 'Notas cantadas';
+
+  @override
+  String get measurePointsHint =>
+      'A nota de cada vez que você cantou, de 0 a 10.000. A linha mostra a tendência.';
+
+  @override
+  String get measureTuningHint =>
+      'Distância típica entre a sua voz e a nota, em cents (100 = 1 semitom). Quanto mais alto no gráfico, mais perto da nota.';
+
+  @override
+  String get measureSungHint =>
+      'Em quantas notas da música a sua voz foi ouvida, afinada ou não.';
+
+  @override
+  String get evolutionNow => 'Agora, ainda não salva';
+
+  @override
+  String get evolutionUnsaved => 'Salve a sessão para guardar a gravação.';
+
+  @override
+  String get evolutionCounts => 'Entra na linha da tendência';
+
+  @override
+  String get evolutionHear => 'Ouvir a gravação';
+
+  @override
+  String get evolutionEmpty => 'Nada para mostrar ainda';
+
+  @override
+  String get evolutionEmptyDo =>
+      'Cante esta música e salve a sessão para começar o gráfico.';
+
+  @override
+  String get evolutionNoData =>
+      'As sessões desta pessoa são antigas e não guardaram esta medida.';
+
+  @override
+  String get apartIncomplete => 'Fora da linha: a música não foi até o fim';
+
+  @override
+  String get apartChanged => 'Fora da linha: outro tom ou andamento';
+
+  @override
+  String get apartOffBoard =>
+      'Fora da linha: teve pulos e ficou fora do placar';
+
+  @override
+  String get apartOldCount =>
+      'Fora da linha: a nota era calculada de outro jeito';
+
+  @override
+  String get scaleRest => 'Pausa para respirar';
+
+  @override
+  String get scaleRestHint =>
+      'Entre uma repetição e outra. Escalas que só mudam nisso ficam no mesmo placar';
+
+  @override
+  String scaleRestTitle(String s) {
+    return 'pausa $s';
+  }
 }

@@ -107,6 +107,7 @@ pub fn scale(args: &Args) -> Res {
         direction,
         note_ms: int("note-ms", 600.0)? as u32,
         gap_ms: int("gap-ms", 100.0)? as u32,
+        rest_ms: int("rest-ms", f64::from(koq_core::scale::REST_MS))? as u32,
         repeats: int("repeats", 2.0)? as u32,
     };
     let notes: Vec<String> = [

@@ -51,7 +51,7 @@ pub enum UploadStatus {
 }
 
 pub(crate) fn status_of(s: &Session, linked: &[i64]) -> UploadStatus {
-    // A nota do YIN saiu do placar mundial na 0.30, mesmo a que já tinha sido enviada.
+    // A nota do YIN saiu do placar mundial na 0.32, mesmo a que já tinha sido enviada.
     if s.calc != koq_store::db::CALC {
         return UploadStatus::NotEligible;
     }

@@ -18,9 +18,11 @@ Future<ScaleRequest> lastScale() =>
     RustLib.instance.api.crateApiExerciseLastScale();
 
 /// A escala com exatamente estas notas ([`koq_core::summary::chart`]), para quem ouve a sessão de outra pessoa sem ter a
-/// escala. O som não vai com a sessão: fica o piano. `None` = não é uma escala do programa.
-ScaleRequest? scaleOfChart({required String chart}) =>
-    RustLib.instance.api.crateApiExerciseScaleOfChart(chart: chart);
+/// escala, com a pausa em que ela foi cantada ([`super::share::shared_rest`]). O som não vai com a sessão: fica o piano. `None` = não é uma escala do programa.
+ScaleRequest? scaleOfChart({required String chart, int? restMs}) => RustLib
+    .instance
+    .api
+    .crateApiExerciseScaleOfChart(chart: chart, restMs: restMs);
 
 ScalePreview scalePreview({required ScaleRequest request}) =>
     RustLib.instance.api.crateApiExerciseScalePreview(request: request);
@@ -85,6 +87,7 @@ enum ScaleKind {
 class ScaleLimits {
   final (int, int) noteMs;
   final (int, int) gapMs;
+  final (int, int) restMs;
   final (int, int) repeats;
   final (int, int) octave;
 
@@ -94,6 +97,7 @@ class ScaleLimits {
   const ScaleLimits({
     required this.noteMs,
     required this.gapMs,
+    required this.restMs,
     required this.repeats,
     required this.octave,
     required this.stepMs,
@@ -103,6 +107,7 @@ class ScaleLimits {
   int get hashCode =>
       noteMs.hashCode ^
       gapMs.hashCode ^
+      restMs.hashCode ^
       repeats.hashCode ^
       octave.hashCode ^
       stepMs.hashCode;
@@ -114,6 +119,7 @@ class ScaleLimits {
           runtimeType == other.runtimeType &&
           noteMs == other.noteMs &&
           gapMs == other.gapMs &&
+          restMs == other.restMs &&
           repeats == other.repeats &&
           octave == other.octave &&
           stepMs == other.stepMs;
@@ -154,6 +160,9 @@ class ScaleRequest {
   final ScaleDirection direction;
   final int noteMs;
   final int gapMs;
+
+  /// Pausa entre uma repetição e a próxima (ms).
+  final int restMs;
   final int repeats;
   final ScaleSound sound;
 
@@ -165,6 +174,7 @@ class ScaleRequest {
     required this.direction,
     required this.noteMs,
     required this.gapMs,
+    required this.restMs,
     required this.repeats,
     required this.sound,
   });
@@ -178,6 +188,7 @@ class ScaleRequest {
       direction.hashCode ^
       noteMs.hashCode ^
       gapMs.hashCode ^
+      restMs.hashCode ^
       repeats.hashCode ^
       sound.hashCode;
 
@@ -193,6 +204,7 @@ class ScaleRequest {
           direction == other.direction &&
           noteMs == other.noteMs &&
           gapMs == other.gapMs &&
+          restMs == other.restMs &&
           repeats == other.repeats &&
           sound == other.sound;
 }

@@ -1796,20 +1796,20 @@ class TextsPt extends Texts {
   String get voiceFileVolume => 'Voz do arquivo';
 
   @override
-  String get keyGreenHits => 'acertos em verde';
+  String get keyGreenHits => 'cores do acerto';
 
   @override
-  String get greenHitsOn => 'Acertos em verde: ligado';
+  String get greenHitsOn => 'Cores do acerto: ligadas';
 
   @override
-  String get greenHitsOff => 'Acertos em verde: desligado';
+  String get greenHitsOff => 'Cores do acerto: desligadas';
 
   @override
-  String get greenHits => 'Acertos em verde';
+  String get greenHits => 'Cores do acerto';
 
   @override
   String get greenHitsHint =>
-      'A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música';
+      'Onde você acerta, a caixa e a curva vão do laranja (a meio semitom da nota) ao verde (a 0,1 ou menos). Desligado, a caixa fica verde e a curva é branca. A pontuação não muda. L muda durante a música';
 
   @override
   String get curveGap => 'Ligar falhas curtas da curva';
@@ -2252,10 +2252,6 @@ class TextsPt extends Texts {
 
   @override
   String get scaleRepeats => 'Repetições';
-
-  @override
-  String get scaleRepeatsHint =>
-      'Entre uma repetição e outra há uma pausa de 1,5 s';
 
   @override
   String scaleSeconds(String s) {
@@ -2949,4 +2945,86 @@ class TextsPt extends Texts {
   @override
   String get errUpdateUnfinishedDo =>
       'O instalador fechou antes do fim. O download ficou guardado: tente de novo.';
+
+  @override
+  String get sectionSing => 'Cantar';
+
+  @override
+  String get evolution => 'Evolução';
+
+  @override
+  String get keyEvolution => 'evolução';
+
+  @override
+  String get keyMeasure => 'medida';
+
+  @override
+  String get measurePoints => 'Nota';
+
+  @override
+  String get measureTuning => 'Afinação';
+
+  @override
+  String get measureSung => 'Notas cantadas';
+
+  @override
+  String get measurePointsHint =>
+      'A nota de cada vez que você cantou, de 0 a 10.000. A linha mostra a tendência.';
+
+  @override
+  String get measureTuningHint =>
+      'Distância típica entre a sua voz e a nota, em cents (100 = 1 semitom). Quanto mais alto no gráfico, mais perto da nota.';
+
+  @override
+  String get measureSungHint =>
+      'Em quantas notas da música a sua voz foi ouvida, afinada ou não.';
+
+  @override
+  String get evolutionNow => 'Agora, ainda não salva';
+
+  @override
+  String get evolutionUnsaved => 'Salve a sessão para guardar a gravação.';
+
+  @override
+  String get evolutionCounts => 'Entra na linha da tendência';
+
+  @override
+  String get evolutionHear => 'Ouvir a gravação';
+
+  @override
+  String get evolutionEmpty => 'Nada para mostrar ainda';
+
+  @override
+  String get evolutionEmptyDo =>
+      'Cante esta música e salve a sessão para começar o gráfico.';
+
+  @override
+  String get evolutionNoData =>
+      'As sessões desta pessoa são antigas e não guardaram esta medida.';
+
+  @override
+  String get apartIncomplete => 'Fora da linha: a música não foi até o fim';
+
+  @override
+  String get apartChanged => 'Fora da linha: outro tom ou andamento';
+
+  @override
+  String get apartOffBoard =>
+      'Fora da linha: teve pulos e ficou fora do placar';
+
+  @override
+  String get apartOldCount =>
+      'Fora da linha: a nota era calculada de outro jeito';
+
+  @override
+  String get scaleRest => 'Pausa para respirar';
+
+  @override
+  String get scaleRestHint =>
+      'Entre uma repetição e outra. Escalas que só mudam nisso ficam no mesmo placar';
+
+  @override
+  String scaleRestTitle(String s) {
+    return 'pausa $s';
+  }
 }

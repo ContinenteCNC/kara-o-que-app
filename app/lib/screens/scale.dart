@@ -60,9 +60,15 @@ String _title(ScaleRequest r) {
     if (r.octaves == 2) tr.scaleSpanTwo,
     r.direction.label,
     '${_seconds(r.noteMs)}s',
+    // Só quando muda: as escalas de antes continuam com o mesmo nome.
+    if (r.repeats > 1 && r.restMs != _usualRest)
+      tr.scaleRestTitle('${_seconds(r.restMs)}s'),
   ];
   return parts.join(' - ');
 }
+
+/// A pausa padrão entre repetições (ms).
+const _usualRest = 1500;
 
 String _seconds(int ms) {
   final s = (ms / 1000).toStringAsFixed(ms % 100 == 0 ? 1 : 2);
@@ -96,6 +102,7 @@ class _ScaleScreenState extends State<ScaleScreen> {
       direction: ScaleDirection.upDown,
       noteMs: 800,
       gapMs: 200,
+      restMs: _usualRest,
       repeats: 3,
       sound: ScaleSound.piano,
     );
@@ -112,6 +119,7 @@ class _ScaleScreenState extends State<ScaleScreen> {
     ScaleDirection? direction,
     int? noteMs,
     int? gapMs,
+    int? restMs,
     int? repeats,
     ScaleSound? sound,
   }) => setState(() {
@@ -123,6 +131,7 @@ class _ScaleScreenState extends State<ScaleScreen> {
       direction: direction ?? _r.direction,
       noteMs: noteMs ?? _r.noteMs,
       gapMs: gapMs ?? _r.gapMs,
+      restMs: restMs ?? _r.restMs,
       repeats: repeats ?? _r.repeats,
       sound: sound ?? _r.sound,
     );
@@ -263,7 +272,6 @@ class _ScaleScreenState extends State<ScaleScreen> {
                           ),
                           NumberRow(
                             tr.scaleRepeats,
-                            hint: tr.scaleRepeatsHint,
                             width: width,
                             value: _r.repeats.toDouble(),
                             min: l.repeats.$1.toDouble(),
@@ -272,6 +280,18 @@ class _ScaleScreenState extends State<ScaleScreen> {
                             show: (v) => '${v.round()}×',
                             onChanged: (v) => _set(repeats: v.round()),
                           ),
+                          if (_r.repeats > 1)
+                            NumberRow(
+                              tr.scaleRest,
+                              hint: tr.scaleRestHint,
+                              width: width,
+                              value: _r.restMs.toDouble(),
+                              min: l.restMs.$1.toDouble(),
+                              max: l.restMs.$2.toDouble(),
+                              step: 100,
+                              show: (v) => tr.scaleSeconds(_seconds(v.round())),
+                              onChanged: (v) => _set(restMs: v.round()),
+                            ),
                           ChoiceRow<ScaleSound>(
                             tr.scaleSound,
                             hint: _r.sound == ScaleSound.piano

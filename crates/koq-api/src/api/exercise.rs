@@ -72,6 +72,8 @@ pub struct ScaleRequest {
     pub direction: ScaleDirection,
     pub note_ms: u32,
     pub gap_ms: u32,
+    /// Pausa entre uma repetição e a próxima (ms).
+    pub rest_ms: u32,
     pub repeats: u32,
     pub sound: ScaleSound,
 }
@@ -80,6 +82,7 @@ pub struct ScaleRequest {
 pub struct ScaleLimits {
     pub note_ms: (u32, u32),
     pub gap_ms: (u32, u32),
+    pub rest_ms: (u32, u32),
     pub repeats: (u32, u32),
     pub octave: (i32, i32),
     /// Passo dos tempos (ms).
@@ -108,12 +111,13 @@ impl ScaleRequest {
             },
             note_ms: self.note_ms,
             gap_ms: self.gap_ms,
+            rest_ms: self.rest_ms,
             repeats: self.repeats,
         }
         .clamped()
     }
 
-    fn numbers(self) -> [i64; 9] {
+    fn numbers(self) -> [i64; 10] {
         let kind = KINDS.iter().position(|k| *k == self.kind).unwrap_or(0);
         let dir = DIRECTIONS.iter().position(|d| *d == self.direction);
         [
@@ -126,6 +130,7 @@ impl ScaleRequest {
             i64::from(self.gap_ms),
             i64::from(self.repeats),
             i64::from(self.sound == ScaleSound::Synth),
+            i64::from(self.rest_ms),
         ]
     }
 }
@@ -135,6 +140,7 @@ pub fn scale_limits() -> ScaleLimits {
     ScaleLimits {
         note_ms: scale::NOTE_MS,
         gap_ms: scale::GAP_MS,
+        rest_ms: scale::REST_LIMITS_MS,
         repeats: scale::REPEATS,
         octave: scale::OCTAVE,
         step_ms: scale::BEAT_MS,
@@ -152,6 +158,7 @@ pub fn last_scale() -> ScaleRequest {
         direction: ScaleDirection::UpDown,
         note_ms: 800,
         gap_ms: 200,
+        rest_ms: scale::REST_MS,
         repeats: 3,
         sound: ScaleSound::Piano,
     };
@@ -171,6 +178,8 @@ pub fn last_scale() -> ScaleRequest {
             .unwrap_or(default.direction),
         note_ms: uint(n[5]),
         gap_ms: uint(n[6]),
+        // Ajustes salvos antes da 0.29 não têm a pausa.
+        rest_ms: n.get(9).map_or(default.rest_ms, |v| uint(*v)),
         repeats: uint(n[7]),
         sound: if n.get(8) == Some(&1) {
             ScaleSound::Synth
@@ -191,6 +200,7 @@ impl ScaleRequest {
             octaves: e.octaves,
             note_ms: e.note_ms,
             gap_ms: e.gap_ms,
+            rest_ms: e.rest_ms,
             repeats: e.repeats,
             ..self
         }
@@ -198,14 +208,18 @@ impl ScaleRequest {
 }
 
 /// A escala com exatamente estas notas ([`koq_core::summary::chart`]), para quem ouve a sessão de outra pessoa sem ter a
-/// escala. O som não vai com a sessão: fica o piano. `None` = não é uma escala do programa.
+/// escala, com a pausa em que ela foi cantada ([`super::share::shared_rest`]). O som não vai com a sessão: fica o piano. `None` = não é uma escala do programa.
 #[flutter_rust_bridge::frb(sync)]
-pub fn scale_of_chart(chart: String) -> Option<ScaleRequest> {
-    scale_with_sound(&chart, None)
+pub fn scale_of_chart(chart: String, rest_ms: Option<u32>) -> Option<ScaleRequest> {
+    scale_with_sound(&chart, rest_ms, None)
 }
 
 /// `sound` = o valor da marca no `.txt`.
-pub(crate) fn scale_with_sound(chart: &str, sound: Option<&str>) -> Option<ScaleRequest> {
+pub(crate) fn scale_with_sound(
+    chart: &str,
+    rest_ms: Option<u32>,
+    sound: Option<&str>,
+) -> Option<ScaleRequest> {
     let e = scale::from_chart(chart)?;
     let kind = Scale::ALL.iter().position(|s| *s == e.scale)?;
     Some(ScaleRequest {
@@ -220,6 +234,7 @@ pub(crate) fn scale_with_sound(chart: &str, sound: Option<&str>) -> Option<Scale
         },
         note_ms: e.note_ms,
         gap_ms: e.gap_ms,
+        rest_ms: rest_ms.unwrap_or(e.rest_ms),
         repeats: e.repeats,
         sound: if sound == Some(SynthPiano.name()) {
             ScaleSound::Synth

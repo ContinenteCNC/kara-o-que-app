@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/main.dart';
 import 'package:kara_o_que/online.dart';
 import 'package:kara_o_que/rows.dart';
+import 'package:kara_o_que/screens/evolution.dart';
 import 'package:kara_o_que/screens/momentum.dart';
 import 'package:kara_o_que/screens/scores.dart';
 import 'package:kara_o_que/screens/settings.dart';
@@ -570,8 +571,10 @@ class _Rust extends Fake implements RustLibApi {
   }
 
   @override
-  Future<String?> crateApiShareSongWithHash({required String hash}) async =>
-      songOfHash;
+  Future<String?> crateApiShareSongWithHash({
+    required String hash,
+    int? restMs,
+  }) async => songOfHash;
 
   @override
   Future<bool> crateApiOnlineAutoVoice() async => auto;
@@ -642,18 +645,42 @@ class _Rust extends Fake implements RustLibApi {
   ScaleLimits crateApiExerciseScaleLimits() => const ScaleLimits(
     noteMs: (100, 4000),
     gapMs: (0, 2000),
+    restMs: (500, 5000),
     repeats: (1, 20),
     octave: (1, 6),
     stepMs: 25,
   );
 
+  /// A pausa da escala da sessão ouvida, se não é a padrão.
+  int? heardRest;
+
+  @override
+  Future<int?> crateApiShareSharedRest({required int score}) async => heardRest;
+
+  /// As sessões da música, para a evolução.
+  List<ProgressPoint> progress = [
+    for (final (i, points) in [4200, 4900, 9900, 5600, 6400, 7350].indexed)
+      _point(i + 1, points, apart: i == 2 ? Apart.oldCount : null),
+    _point(7, 8100, singer: 2),
+  ];
+
+  @override
+  Future<List<ProgressPoint>> crateApiScoresSongProgress({
+    required String txt,
+  }) async {
+    asked.add('evolução $txt');
+    return progress;
+  }
+
   /// A sessão ouvida é de uma escala.
   bool heardScale = false;
 
   @override
-  ScaleRequest? crateApiExerciseScaleOfChart({required String chart}) =>
-      heardScale
-      ? const ScaleRequest(
+  ScaleRequest? crateApiExerciseScaleOfChart({
+    required String chart,
+    int? restMs,
+  }) => heardScale
+      ? ScaleRequest(
           kind: ScaleKind.major,
           tonic: 0,
           octave: 3,
@@ -661,6 +688,7 @@ class _Rust extends Fake implements RustLibApi {
           direction: ScaleDirection.upDown,
           noteMs: 800,
           gapMs: 200,
+          restMs: restMs ?? 1500,
           repeats: 3,
           sound: ScaleSound.piano,
         )
@@ -675,6 +703,7 @@ class _Rust extends Fake implements RustLibApi {
     direction: ScaleDirection.upDown,
     noteMs: 800,
     gapMs: 200,
+    restMs: 1500,
     repeats: 3,
     sound: ScaleSound.piano,
   );
@@ -719,6 +748,20 @@ class _Rust extends Fake implements RustLibApi {
     return stage..canChangeTone = hasUvr;
   }
 }
+
+ProgressPoint _point(int id, int points, {int singer = 1, Apart? apart}) =>
+    ProgressPoint(
+      session: id,
+      singer: singer,
+      singerName: singer == 1 ? 'Ana' : 'Tio Zé',
+      startedAt: '2026-12-${10 + id ~/ 2}T21:30:00',
+      points: points,
+      distance: id == 1 ? null : 80 - points / 200,
+      sung: id == 1 ? null : .9,
+      apart: apart,
+      recording: id == 2 ? null : '$id.json',
+      recordingDeleted: id == 2,
+    );
 
 RecordingCard _recording(
   String json,
@@ -1124,6 +1167,8 @@ class _Stage extends Fake implements Stage {
     points: 9215,
     precision: .92,
     coverage: 1,
+    distance: 22,
+    sung: 1,
     completed: true,
     jumps: jumps,
     speed: speed,
@@ -1953,7 +1998,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.shiftLeft);
     expect(rust.asked.last, 'mostrar UVR');
     expect(find.text('Instalar o Ultimate Vocal Remover 6'), findsNothing);
-    await tester.tap(find.text('Músicas'));
+    await tester.tap(find.text('Cantar'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     await tester.tap(find.text('Adicionar músicas'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
@@ -2656,6 +2701,118 @@ void main() {
       findsOneWidget,
     );
     await key(tester, LogicalKeyboardKey.tab);
+  });
+
+  testWidgets('evolução pelo Placar local: medidas, usuários e ouvir', (
+    tester,
+  ) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    await key(tester, LogicalKeyboardKey.keyE);
+    expect(rust.asked, ['evolução a']);
+    expect(find.text('Usuário: Ana (6)'), findsOneWidget);
+    // Abre na última sessão.
+    expect(find.text('7.350'), findsOneWidget);
+    expect(find.text('Entra na linha da tendência'), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      await key(tester, LogicalKeyboardKey.arrowLeft);
+    }
+    expect(find.text('9.900'), findsOneWidget);
+    expect(find.textContaining('calculada de outro jeito'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked.last, 'ouve 3.json');
+    // Volta na mesma sessão; a que não tem gravação diz por quê.
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('9.900'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.arrowLeft);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('A gravação desta sessão foi apagada.'), findsWidgets);
+    expect(rust.asked.last, 'evolução a');
+    await key(tester, LogicalKeyboardKey.tab);
+    expect(find.textContaining('cents'), findsWidgets);
+    await key(tester, LogicalKeyboardKey.tab);
+    expect(find.text('90%'), findsOneWidget);
+    // Outro usuário.
+    await key(tester, LogicalKeyboardKey.keyU);
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Usuário: Tio Zé (1)'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Local'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('clicar num ponto da evolução abre a gravação', (tester) async {
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    await tester.tap(find.text('Evolução'));
+    await tester.pumpAndSettle();
+    final plot = tester.getRect(
+      find.descendant(
+        of: find.byType(EvolutionScreen),
+        matching: find.byWidgetPredicate(
+          (w) => w is CustomPaint && '${w.painter}'.contains('Evolution'),
+        ),
+      ),
+    );
+    await tester.tapAt(plot.centerRight - const Offset(48, 0));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(rust.asked.last, 'ouve 6.json');
+  });
+
+  testWidgets('evolução pelo resultado: a sessão de agora entra sem salvar', (
+    tester,
+  ) async {
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    await key(tester, LogicalKeyboardKey.space);
+    await key(tester, LogicalKeyboardKey.keyE);
+    expect(find.text('Usuário: Ana (7)'), findsOneWidget);
+    expect(find.text('Agora, ainda não salva'), findsOneWidget);
+    expect(find.text('9.215'), findsOneWidget);
+    expect(rust.stage.done, isNot(contains('save true')));
+    // Ouvir uma antiga e voltar não perde o resultado.
+    await key(tester, LogicalKeyboardKey.arrowLeft);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(rust.asked.last, 'ouve 6.json');
+    await key(tester, LogicalKeyboardKey.escape);
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Salvar'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.keyS);
+    await tester.pump(const Duration(seconds: 1));
+    expect(rust.stage.done, contains('save true'));
+  });
+
+  test('a tendência acompanha uma reta até as pontas', () {
+    final line = [for (var i = 0; i < 9; i++) 1000.0 + 250 * i];
+    for (final at in [0.0, 3.5, 8.0]) {
+      expect(trendAt(line, at), closeTo(1000 + 250 * at, 1e-6));
+    }
+    expect(trendAt([5, 5, 5], 1), closeTo(5, 1e-9));
+    // Um dia ruim não derruba a linha até ele.
+    final bad = [...line]..[4] = 0;
+    expect(trendAt(bad, 4), greaterThan(1000));
+  });
+
+  test('a cor do acerto vai do laranja ao verde sem degraus', () {
+    const green = Color(0xFF5AEB82), orange = Color(0xFFFF7A2F);
+    int far(Color a, Color b) => [
+      (a.r - b.r).abs(),
+      (a.g - b.g).abs(),
+      (a.b - b.b).abs(),
+    ].map((v) => (v * 255).round()).reduce(math.max);
+    for (final d in [0.0, .05, .1]) {
+      expect(far(hitColor(d, .5), green), lessThan(2));
+    }
+    expect(far(hitColor(.5, .5), orange), lessThan(2));
+    var last = hitColor(.1, .5);
+    for (var d = .1; d <= .5; d += .002) {
+      final now = hitColor(d, .5);
+      expect(far(now, last), lessThan(10));
+      last = now;
+    }
   });
 
   testWidgets('aba Mundial do placar: geral, filtro e top', (tester) async {

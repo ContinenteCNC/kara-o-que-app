@@ -40,7 +40,7 @@ pub struct Point {
     pub hit: bool,
 }
 
-/// O instante de cada ponto é este tanto depois do meio do quadro (s): é onde o YIN, o detector até a 0.29, os marcava,
+/// O instante de cada ponto é este tanto depois do meio do quadro (s): é onde o YIN, o detector até a 0.31, os marcava,
 /// e o atraso do microfone de cada PC foi acertado assim.
 const MARK_S: f64 = 0.024;
 

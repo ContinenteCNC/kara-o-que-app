@@ -2,6 +2,7 @@
 //!
 //! Alturas como no UltraStar: semitons, 0 = dó central (C4). O áudio é feito fora daqui (koq-media).
 
+use crate::ultrastar::Song;
 use std::fmt::Write;
 
 /// Chave do cabeçalho que marca um exercício (vale nos placares como qualquer música). O valor é o som
@@ -12,13 +13,16 @@ pub const BPM: u32 = 600;
 pub const BEAT_MS: u32 = 15_000 / BPM;
 /// Silêncio antes da primeira nota (ms).
 pub const LEAD_MS: u32 = 2_000;
-/// Pausa entre uma repetição e a próxima (ms), além do espaço entre notas.
+/// Pausa padrão entre uma repetição e a próxima (ms), além do espaço entre notas. É a do placar: ver [`rest_shift`].
 pub const REST_MS: u32 = 1_500;
+/// Chave do cabeçalho com a pausa (ms), só quando não é a padrão.
+pub const REST_TAG: &str = "KOQ-REST";
 /// Frase mais longa na tela; uma subida maior é dividida.
 const MAX_LINE: usize = 13;
 
 pub const NOTE_MS: (u32, u32) = (100, 4_000);
 pub const GAP_MS: (u32, u32) = (0, 2_000);
+pub const REST_LIMITS_MS: (u32, u32) = (500, 5_000);
 pub const REPEATS: (u32, u32) = (1, 20);
 /// Oitava da tônica (a do dó central é 4).
 pub const OCTAVE: (i32, i32) = (1, 6);
@@ -98,6 +102,8 @@ pub struct Exercise {
     pub note_ms: u32,
     /// Silêncio entre uma nota e a próxima (ms).
     pub gap_ms: u32,
+    /// Pausa entre uma repetição e a próxima (ms), além do espaço entre notas.
+    pub rest_ms: u32,
     pub repeats: u32,
 }
 
@@ -121,6 +127,7 @@ impl Exercise {
         self.octaves = self.octaves.clamp(1, 2);
         self.note_ms = beats(self.note_ms, NOTE_MS);
         self.gap_ms = beats(self.gap_ms, GAP_MS);
+        self.rest_ms = beats(self.rest_ms, REST_LIMITS_MS);
         self.repeats = self.repeats.clamp(REPEATS.0, REPEATS.1);
         self
     }
@@ -169,7 +176,7 @@ impl Exercise {
         let mut lines = Vec::new();
         for r in 0..ex.repeats {
             if r > 0 {
-                at += REST_MS;
+                at += ex.rest_ms;
             }
             for run in ex.runs() {
                 let mut line = Vec::new();
@@ -213,6 +220,10 @@ impl Exercise {
         let _ = writeln!(out, "#BPM:{BPM}");
         let _ = writeln!(out, "#GAP:{LEAD_MS}");
         let _ = writeln!(out, "#{TAG}:{}", clean(sound));
+        let ex = self.clamped();
+        if ex.repeats > 1 && ex.rest_ms != REST_MS {
+            let _ = writeln!(out, "#{REST_TAG}:{}", ex.rest_ms);
+        }
         let beat = |ms: u32| (ms - LEAD_MS) / BEAT_MS;
         for (i, line) in self.plan().iter().enumerate() {
             if i > 0 {
@@ -237,7 +248,7 @@ impl Exercise {
 }
 
 /// O exercício que dá exatamente as notas de um texto de [`crate::summary::chart`], se alguma escala dá: quem ouve a
-/// sessão de outra pessoa pode criá-la de novo, com o mesmo hash. Duas escalas podem ter as mesmas notas (a menor melódica
+/// sessão de outra pessoa pode criá-la de novo, com o mesmo hash. A pausa não está no texto: vem sempre a padrão. Duas escalas podem ter as mesmas notas (a menor melódica
 /// e a natural, descendo); vale a primeira.
 pub fn from_chart(chart: &str) -> Option<Exercise> {
     let song = crate::summary::song_from_chart(chart, 0.0, "", "")?;
@@ -259,6 +270,7 @@ pub fn from_chart(chart: &str) -> Option<Exercise> {
                     direction,
                     note_ms,
                     gap_ms,
+                    rest_ms: REST_MS,
                     repeats: 1,
                 };
                 let notes: usize = one.runs().iter().map(Vec::len).sum();
@@ -273,7 +285,7 @@ pub fn from_chart(chart: &str) -> Option<Exercise> {
                 if e != e.clamped() {
                     continue;
                 }
-                let made = crate::ultrastar::Song::parse(e.txt("", "", "", &[], "").as_bytes());
+                let made = Song::parse(e.txt("", "", "", &[], "").as_bytes());
                 if made.is_ok_and(|s| crate::summary::chart(&s) == chart) {
                     return Some(e);
                 }
@@ -284,8 +296,41 @@ pub fn from_chart(chart: &str) -> Option<Exercise> {
 }
 
 /// O `.txt` é um exercício feito aqui.
-pub fn is_exercise(song: &crate::ultrastar::Song) -> bool {
+pub fn is_exercise(song: &Song) -> bool {
     song.tag(TAG).is_some()
+}
+
+/// A pausa entre repetições de uma escala do programa, se não é a padrão (ms).
+pub fn rest_of(song: &Song) -> Option<u32> {
+    rest_shift(song).map(|(rest, _)| rest)
+}
+
+/// Escalas que só diferem na pausa entre repetições ficam no mesmo placar (pedido do dono, 0.29.0): o hash e as contas do
+/// resumo usam a pausa padrão, [`REST_MS`]. Devolve a pausa do arquivo e quantos beats cada nota anda para ficar onde
+/// estaria com a padrão. `None` = nada a mudar: música, pausa padrão ou um arquivo que não é exatamente do gerador.
+pub(crate) fn rest_shift(song: &Song) -> Option<(u32, Vec<i64>)> {
+    if !is_exercise(song) || song.tag("BPM")?.trim().parse() != Ok(BPM) {
+        return None;
+    }
+    let rest: u32 = song.tag(REST_TAG)?.trim().parse().ok()?;
+    let valid =
+        (REST_LIMITS_MS.0..=REST_LIMITS_MS.1).contains(&rest) && rest.is_multiple_of(BEAT_MS);
+    if !valid || rest == REST_MS || song.notes.iter().any(|n| !n.kind.pitched()) {
+        return None;
+    }
+    let beats = |ms: u32| i64::from(ms / BEAT_MS);
+    let mut gaps = (song.notes.windows(2)).map(|w| w[1].beat - w[0].beat - w[0].beats);
+    // Dentro de uma repetição o espaço é sempre o mesmo; entre duas, ele mais a pausa.
+    let gap = gaps.clone().next()?;
+    let (mut shift, mut out) = (0, vec![0]);
+    let ours = gaps.all(|g| {
+        if g == gap + beats(rest) {
+            shift += beats(REST_MS) - beats(rest);
+        }
+        out.push(shift);
+        g == gap || g == gap + beats(rest)
+    });
+    (ours && shift != 0).then_some((rest, out))
 }
 
 /// Divide um trecho longo em partes quase iguais de até [`MAX_LINE`] notas.
@@ -298,7 +343,7 @@ fn split(run: Vec<i32>) -> Vec<Vec<i32>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ultrastar::Song;
+    use crate::summary::{Summary, chart, chart as chart_of, song_hash};
 
     fn ex(scale: Scale, direction: Direction) -> Exercise {
         Exercise {
@@ -309,6 +354,7 @@ mod tests {
             direction,
             note_ms: 500,
             gap_ms: 100,
+            rest_ms: REST_MS,
             repeats: 1,
         }
     }
@@ -364,7 +410,7 @@ mod tests {
     fn the_notes_alone_give_the_scale_back() {
         let chart = |e: &Exercise| {
             let txt = e.txt("t", "a", "a.flac", &[], "piano");
-            crate::summary::chart(&Song::parse(txt.as_bytes()).unwrap())
+            chart_of(&Song::parse(txt.as_bytes()).unwrap())
         };
         for scale in Scale::ALL {
             for direction in [Direction::Up, Direction::Down, Direction::UpDown] {
@@ -379,6 +425,7 @@ mod tests {
                         direction,
                         note_ms: 825,
                         gap_ms,
+                        rest_ms: REST_MS,
                         repeats,
                     };
                     let found = from_chart(&chart(&e)).unwrap();
@@ -413,13 +460,14 @@ mod tests {
             octave: 9,
             note_ms: 512,
             gap_ms: 5_000,
+            rest_ms: 60_000,
             repeats: 0,
             ..ex(Scale::Major, Direction::Up)
         }
         .clamped();
         assert_eq!(
-            (e.tonic, e.octave, e.note_ms, e.gap_ms, e.repeats),
-            (11, 6, 500, 2_000, 1)
+            (e.tonic, e.octave, e.note_ms, e.gap_ms, e.rest_ms, e.repeats),
+            (11, 6, 500, 2_000, 5_000, 1)
         );
     }
 
@@ -436,6 +484,80 @@ mod tests {
         // 6 notas de 600 ms e a pausa.
         assert_eq!(lines[1][0].start_ms, LEAD_MS + 6 * 600 + REST_MS);
         assert_eq!(e.end_ms(), LEAD_MS + 12 * 600 + REST_MS - 100);
+    }
+
+    #[test]
+    fn another_rest_is_the_same_scale_on_the_board() {
+        for direction in [Direction::Up, Direction::Down, Direction::UpDown] {
+            for gap_ms in [0, 200, 1_500] {
+                let of = |rest_ms, repeats| {
+                    let e = Exercise {
+                        rest_ms,
+                        repeats,
+                        gap_ms,
+                        ..ex(Scale::Major, direction)
+                    };
+                    Song::parse(e.txt("t", "a", "a.flac", &[], "piano").as_bytes()).unwrap()
+                };
+                let standard = of(REST_MS, 4);
+                assert_eq!((standard.tag(REST_TAG), rest_of(&standard)), (None, None));
+                for rest in [500, 1_475, 3_000, 5_000] {
+                    let other = of(rest, 4);
+                    assert_ne!(other.end(), standard.end());
+                    assert_eq!(rest_of(&other), Some(rest));
+                    assert_eq!(chart(&other), chart(&standard));
+                    // Mais uma repetição já é outra escala, e com uma só não há pausa.
+                    assert_ne!(song_hash(&of(rest, 5)), song_hash(&standard));
+                    assert_eq!(rest_of(&of(rest, 1)), None);
+                    assert_eq!(chart(&of(rest, 1)), chart(&of(REST_MS, 1)));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn only_the_generator_can_hide_a_rest() {
+        let e = Exercise {
+            rest_ms: 3_000,
+            repeats: 2,
+            ..ex(Scale::Major, Direction::Up)
+        };
+        let txt = e.txt("t", "a", "a.flac", &[], "piano");
+        let rest = |t: &str| rest_of(&Song::parse(t.as_bytes()).unwrap());
+        assert_eq!(rest(&txt), Some(3_000));
+        // Sem a marca de escala, com outra pausa anotada ou com uma nota fora do lugar: vale o que está no arquivo.
+        assert_eq!(rest(&txt.replace("#KOQ-EXERCISE:piano\n", "")), None);
+        assert_eq!(rest(&txt.replace("#KOQ-REST:3000", "#KOQ-REST:2000")), None);
+        assert_eq!(rest(&txt.replace(": 24 20 2", ": 25 19 2")), None);
+    }
+
+    #[test]
+    fn a_session_with_another_rest_passes_the_ranking_check() {
+        for rest_ms in [500, 5_000] {
+            let e = Exercise {
+                rest_ms,
+                repeats: 20,
+                ..ex(Scale::Major, Direction::Up)
+            };
+            let song = Song::parse(e.txt("t", "a", "", &[], "piano").as_bytes()).unwrap();
+            let mut scorer = crate::score::Scorer::new(&song, true);
+            let mut t = 0.0;
+            while t < song.end() {
+                let p = song.notes.iter().find(|n| n.start <= t && t < n.end);
+                scorer.frame(
+                    t,
+                    p.map(|n| 440.0 * ((f64::from(n.pitch) - 9.0) / 12.0).exp2()),
+                );
+                t += 0.01;
+            }
+            let s = Summary::new(&song, &scorer, 0, song.end());
+            assert_eq!(s.check(&song), Ok(()), "{rest_ms}");
+            // O servidor só conhece a versão com a pausa padrão: o tempo tem de caber nela também.
+            let known = crate::summary::song_from_chart(&chart(&song), 0.0, "", "").unwrap();
+            assert_eq!(s.check(&known), Ok(()), "{rest_ms}");
+            let fast = Summary::new(&song, &scorer, 0, song.end() / 2.0);
+            assert!(fast.check(&song).is_err() && fast.check(&known).is_err());
+        }
     }
 
     #[test]

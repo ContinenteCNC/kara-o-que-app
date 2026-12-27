@@ -56,12 +56,21 @@ pub struct SharedSession {
     pub chart: String,
 }
 
-/// O `.txt` da biblioteca com estas notas e com áudio, se há um.
-pub fn song_with_hash(hash: String) -> Result<Option<String>, AppError> {
+/// A pausa entre repetições de uma sessão de escala já baixada, se não é a padrão (ms).
+pub fn shared_rest(score: i64) -> Result<Option<u32>, AppError> {
+    let [_, curve] = heard_files(score)?;
+    let bytes = std::fs::read(curve).map_err(|_| Problem::VoiceMissing)?;
+    Ok(koq_store::curve::SungCurve::from_bytes(&bytes).and_then(|c| c.rest_ms))
+}
+
+/// O `.txt` da biblioteca com estas notas e com áudio, se há um. `rest_ms` = a pausa da escala cantada, se não é a
+/// padrão: com outra pausa a voz ficaria fora do lugar.
+pub fn song_with_hash(hash: String, rest_ms: Option<u32>) -> Result<Option<String>, AppError> {
     let folders = songs::folders(&data()?.config);
     // O disco é lido fora da trava.
     let mut found = songs::scan(&folders).into_iter();
-    let song = found.find(|s| s.hash.as_deref() == Some(&*hash) && s.music.is_some());
+    let song = found
+        .find(|s| s.hash.as_deref() == Some(&*hash) && s.rest_ms == rest_ms && s.music.is_some());
     Ok(song.map(|s| s.txt.to_string_lossy().into_owned()))
 }
 

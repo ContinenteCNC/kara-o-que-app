@@ -20,7 +20,7 @@ use koq_audio::record::BackgroundRecorder;
 use koq_audio::worker::{MicBlock, MicWorker};
 use koq_core::momentum::Mode;
 use koq_core::score::Scorer;
-use koq_core::summary::Summary;
+use koq_core::summary::{Summary, distance_cents, sung_part};
 use koq_core::swiftf0;
 use koq_core::ultrastar::{Kind, Song, SongError};
 use koq_media::tone;
@@ -625,6 +625,7 @@ impl Running {
         let speed = o.speed.load(Relaxed);
         let v = lock(&o.view);
         let (score, golden) = (v.live.scorer.score(), v.live.scorer.golden());
+        let notes: Vec<_> = v.live.scorer.notes().collect();
         let completed = o.completed(&v);
         let points = i64::from(score.points);
         // Em outro tom ou andamento a nota fica só no histórico (decisão do dono, 0.12.1).
@@ -668,6 +669,8 @@ impl Running {
             points: score.points,
             precision: score.precision,
             coverage: score.coverage,
+            distance: distance_cents(&notes),
+            sung: sung_part(&notes),
             completed,
             jumps: v.seeks,
             practice: score.coverage < PRACTICE_COVERAGE,
@@ -1393,6 +1396,7 @@ impl Thread {
             start_s: first,
             any_octave,
             mode: o.mode,
+            rest_ms: koq_core::scale::rest_of(&o.song),
             points: (lock(&o.view).live.points(f64::MIN, f64::MAX))
                 .map(|p| (p.t, p.pitch))
                 .collect(),

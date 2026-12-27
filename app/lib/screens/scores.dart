@@ -19,6 +19,7 @@ class ScoresScreen extends StatefulWidget {
     super.key,
     required this.onOpen,
     required this.onHear,
+    required this.onEvolution,
     required this.onBack,
   });
 
@@ -26,6 +27,9 @@ class ScoresScreen extends StatefulWidget {
 
   /// Ouvir a sessão de uma nota do placar mundial (o número dela no servidor).
   final void Function(int score) onHear;
+
+  /// As notas de uma música ao longo do tempo.
+  final void Function(SongCard song) onEvolution;
   final VoidCallback onBack;
 
   @override
@@ -154,6 +158,12 @@ class _ScoresScreenState extends State<ScoresScreen> {
 
   bool _sending = false;
 
+  /// Tecla E no Local.
+  void _seeEvolution() {
+    if (_view != _View.records) return;
+    if (_songs.elementAtOrNull(_song) case final s?) widget.onEvolution(s);
+  }
+
   /// Tecla O no Local: o placar online da música escolhida.
   void _seeOnline() {
     final hash = _songs.elementAtOrNull(_song)?.hash;
@@ -207,6 +217,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
           // Se não der para enviar, diz o porquê.
           if (_selected case final s?) _send(s);
         },
+        on(LogicalKeyboardKey.keyE): _seeEvolution,
         on(LogicalKeyboardKey.escape): widget.onBack,
       },
       child: StagePage(
@@ -220,8 +231,10 @@ class _ScoresScreenState extends State<ScoresScreen> {
             },
           ),
           ('↑ ↓', tr.keyChoose),
-          if (_view == _View.records && _songs.isNotEmpty)
+          if (_view == _View.records && _songs.isNotEmpty) ...[
+            ('E', tr.keyEvolution),
             ('O', tr.keyOnlineSong),
+          ],
           if (_view == _View.online) ...[
             ('← →', tr.keyFilter),
             ('O', tr.keyHear),
@@ -329,20 +342,37 @@ class _ScoresScreenState extends State<ScoresScreen> {
         Expanded(
           flex: 2,
           child: Panel(
-            child: ListView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 14,
               children: [
-                Text(_songs[_song].title, style: sora(22, FontWeight.w700)),
-                const SizedBox(height: 14),
-                for (final (i, p) in _top.indexed)
-                  PlaceRow(
-                    place: i + 1,
-                    name: p.singer,
-                    detail: [
-                      when(p.lastAt),
-                      if (p.tone != 0) tr.toneShort(signed(p.tone)),
-                    ].join(' · '),
-                    value: p.points,
+                Expanded(
+                  child: ListView(
+                    children: [
+                      Text(
+                        _songs[_song].title,
+                        style: sora(22, FontWeight.w700),
+                      ),
+                      const SizedBox(height: 14),
+                      for (final (i, p) in _top.indexed)
+                        PlaceRow(
+                          place: i + 1,
+                          name: p.singer,
+                          detail: [
+                            when(p.lastAt),
+                            if (p.tone != 0) tr.toneShort(signed(p.tone)),
+                          ].join(' · '),
+                          value: p.points,
+                        ),
+                    ],
                   ),
+                ),
+                StageButton(
+                  tr.evolution,
+                  letter: 'E',
+                  icon: Icons.show_chart_rounded,
+                  onPressed: _seeEvolution,
+                ),
               ],
             ),
           ),
@@ -384,7 +414,11 @@ class _ScoresScreenState extends State<ScoresScreen> {
                     if (s.points case final p?) points(p) else '–',
                     if (s.tone != 0) tr.toneShort(signed(s.tone)),
                   ].join(' · '),
-                  style: inter(14, color: Palco.amber),
+                  // De outra conta, não se compara com as de hoje: apagada (pedido do dono, 0.32.0).
+                  style: inter(
+                    14,
+                    color: s.oldCount ? Palco.secondary : Palco.amber,
+                  ),
                 ),
               ),
               SizedBox(

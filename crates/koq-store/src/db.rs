@@ -11,7 +11,7 @@ use unicode_normalization::char::is_combining_mark;
 
 pub const MAX_NAME: usize = 30;
 /// Versão da conta da nota; só a de hoje entra nos recordes. 1 = só as notas por onde passou; 2 = voz medida pelo YIN
-/// (até a 0.29); 3 = pelo SwiftF0.
+/// (até a 0.31); 3 = pelo SwiftF0.
 pub const CALC: i64 = 3;
 /// Cantou menos que isto das notas: é treino.
 pub const PRACTICE_COVERAGE: f64 = 0.80;
@@ -218,6 +218,22 @@ impl Session {
             && self.coverage.is_some_and(|c| c >= PRACTICE_COVERAGE)
     }
 
+    /// A nota saiu das regras de hoje. A tolerância passou de ±0,75 para ±0,5 na 0.8.4 sem mudar o `calc`, e uma nota
+    /// de antes sai ~20% maior; o resumo a guarda desde a 0.11, e antes dele vale a versão do programa.
+    pub fn same_rules(&self) -> bool {
+        if self.calc != CALC {
+            return false;
+        }
+        if let Some(s) = self.summary.as_deref().and_then(crate::summary::from_json) {
+            return s.tolerance == koq_core::score::TOLERANCE;
+        }
+        let version = self.program_version.as_deref().unwrap_or_default();
+        let mut parts = version.split('.').map(|p| p.parse::<u32>().ok());
+        let mut part = || parts.next().flatten();
+        // 1.x em diante, sem resumo: o Karaokê em Python.
+        matches!((part(), part(), part()), (Some(0), Some(b), Some(c)) if (b, c) >= (8, 4))
+    }
+
     fn read(r: &Row) -> rusqlite::Result<Self> {
         Ok(Self {
             id: r.get("id")?,
@@ -275,6 +291,8 @@ const COUNTS: &str = "s.completed = 1 AND s.ranked = 1 AND s.calc = 3 AND s.scor
     AND s.transpose = 0 AND COALESCE(s.speed, 100) = 100 \
     AND COALESCE(s.user_id, 0) NOT IN \
         (SELECT CAST(value AS INTEGER) FROM settings WHERE key = 'guest_user')";
+const NOT_GUEST: &str = "COALESCE(s.user_id, 0) NOT IN \
+    (SELECT CAST(value AS INTEGER) FROM settings WHERE key = 'guest_user')";
 /// A música `?1` (hash, pode ser NULL) que está no arquivo `?2`. Com hash, vale toda sessão com o mesmo
 /// hash, de qualquer pasta, e as antigas deste arquivo ainda sem hash.
 const SONG: &str = "((?1 IS NOT NULL AND s.song_hash = ?1) \
@@ -534,7 +552,7 @@ impl Db {
 
     /// Sessões esperando envio da conta, da mais antiga para a mais nova.
     pub fn pending_uploads(&self, account: &str) -> Result<Vec<Session>> {
-        // Não saem mais: em outro tom (na fila desde antes da 0.12.1) ou com a nota do YIN (antes da 0.30).
+        // Não saem mais: em outro tom (na fila desde antes da 0.12.1) ou com a nota do YIN (antes da 0.32).
         let mut q = self.sql.prepare(&format!(
             "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
              WHERE s.upload = 'pending' AND s.calc = {CALC} AND s.shared = 1 AND u.account = ?1 AND {ORIGINAL} \
@@ -876,6 +894,17 @@ impl Db {
              ORDER BY s.started_at DESC, s.id DESC",
         )?;
         let rows = q.query_map(params![user, song], Session::read)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Todas as sessões de uma música com nota e com usuário, da mais antiga para a mais nova: a evolução de cada um.
+    /// O convidado fica de fora, porque pode ser qualquer pessoa.
+    pub fn progress(&self, song: SongRef) -> Result<Vec<Session>> {
+        let mut q = self.sql.prepare(&format!(
+            "SELECT s.*, u.name AS user_name FROM sessions s JOIN users u ON u.id = s.user_id \
+             WHERE {SONG} AND s.score IS NOT NULL AND {NOT_GUEST} ORDER BY s.started_at, s.id"
+        ))?;
+        let rows = q.query_map(params![song.hash, song_key(song.txt)?], Session::read)?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
@@ -1250,6 +1279,61 @@ mod tests {
         let all = db.history(None, Some(song.txt)).unwrap();
         assert_eq!((all.len(), all[0].score), (7, Some(9800)));
         assert_eq!(db.history(Some(b.id), None).unwrap().len(), 3);
+    }
+
+    #[test]
+    fn progress_is_every_session_of_the_song_in_order() {
+        let db = db();
+        let (a, b) = (db.add_user("A").unwrap(), db.add_user("B").unwrap());
+        let guest = db.guest("Convidado").unwrap();
+        let txt = "C:/Músicas/Teste.txt";
+        let add = |u: &User, at: &str, score, f: &dyn Fn(&mut Session)| {
+            let mut s = session(u, txt, at, score);
+            s.song_hash = Some("h".into());
+            f(&mut s);
+            db.add_session(&s).unwrap();
+        };
+        add(&a, "2026-12-05T10:00:00", 6000, &|_| {});
+        add(&a, "2026-12-01T10:00:00", 5000, &|s| s.completed = false);
+        // A mesma música noutra pasta.
+        add(&b, "2026-12-02T10:00:00", 8000, &|s| {
+            s.song_txt = "D:/Outra/Teste.txt".into();
+        });
+        add(&guest, "2026-12-03T10:00:00", 9000, &|_| {});
+        add(&a, "2026-12-04T10:00:00", 1, &|s| s.score = None);
+        add(&a, "2026-12-04T10:00:00", 7000, &|s| {
+            (s.song_txt, s.song_hash) = ("x.txt".into(), Some("outra".into()));
+        });
+        let song = SongRef {
+            txt: Path::new(txt),
+            hash: Some("h"),
+        };
+        let all = db.progress(song).unwrap();
+        let got: Vec<_> = (all.iter())
+            .map(|s| (s.user_name.as_deref().unwrap(), s.score.unwrap()))
+            .collect();
+        assert_eq!(got, [("A", 5000), ("B", 8000), ("A", 6000)]);
+    }
+
+    #[test]
+    fn scores_from_before_the_tolerance_change_are_apart() {
+        let of = |version: &str, calc| Session {
+            program_version: Some(version.into()),
+            calc,
+            ..Session::default()
+        };
+        for (version, same) in [
+            ("0.8.4", true),
+            ("0.10.7", true),
+            ("0.8.3", false),
+            ("0.7.12", false),
+            ("1.4.2", false),
+            ("6.0.2", false),
+            ("", false),
+        ] {
+            assert_eq!(of(version, CALC).same_rules(), same, "{version}");
+        }
+        assert!(!of("0.8.4", 1).same_rules());
     }
 
     #[test]

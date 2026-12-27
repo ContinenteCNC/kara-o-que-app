@@ -2,7 +2,7 @@
 
 use crate::flac;
 use crate::instrument::{self, Instrument, RATE};
-use koq_core::scale::{Exercise, TAG};
+use koq_core::scale::{Exercise, TAG, rest_of};
 use koq_core::summary::song_hash;
 use koq_core::ultrastar::Song;
 use std::path::{Path, PathBuf};
@@ -44,7 +44,7 @@ impl Created {
 }
 
 /// Cria `<pasta>/<título>/<título>.txt` e `.flac`. Se uma subpasta de `<pasta>` já tem um exercício com o
-/// mesmo hash e o áudio dele, devolve esse. Uma pasta com o mesmo nome e outro exercício ganha
+/// mesmo hash, a mesma pausa e o áudio dele, devolve esse. Uma pasta com o mesmo nome e outro exercício ganha
 /// " (2)", " (3)"...
 pub fn create(
     folder: &Path,
@@ -90,10 +90,10 @@ pub fn create(
     Ok(Created::New(path))
 }
 
-/// Um exercício com as mesmas notas, tempos e som, com o áudio no lugar, nas subpastas de `folder`.
+/// Um exercício com as mesmas notas, tempos (a pausa não entra no hash) e som, com o áudio no lugar, nas subpastas de `folder`.
 fn same(folder: &Path, txt: &str, sound: &str) -> Option<PathBuf> {
-    let hash = |bytes: &[u8]| Song::parse(bytes).ok().map(|s| song_hash(&s));
-    let wanted = hash(txt.as_bytes())?;
+    let of = |s: &Song| (song_hash(s), rest_of(s));
+    let wanted = of(&Song::parse(txt.as_bytes()).ok()?);
     let dirs = std::fs::read_dir(folder).ok()?.flatten();
     let files = dirs
         .filter_map(|d| std::fs::read_dir(d.path()).ok())
@@ -110,7 +110,7 @@ fn same(folder: &Path, txt: &str, sound: &str) -> Option<PathBuf> {
             .tag("MP3")
             .is_some_and(|a| p.with_file_name(a).is_file());
         let same_sound = song.tag(TAG).is_some_and(|t| t.eq_ignore_ascii_case(sound));
-        same_sound && audio && song_hash(&song) == wanted
+        same_sound && audio && of(&song) == wanted
     })
 }
 
@@ -151,6 +151,7 @@ mod tests {
             direction: Direction::UpDown,
             note_ms: 300,
             gap_ms: 0,
+            rest_ms: 1_500,
             repeats: 1,
         };
         let notes: Vec<String> = (0..12).map(|i| format!("n{i}")).collect();
@@ -189,6 +190,17 @@ mod tests {
                 .unwrap()
                 .ends_with("Ré- pentatônica- (3)")
         );
+        // Só a pausa muda: outro arquivo, no mesmo placar.
+        let slower = Exercise {
+            rest_ms: 3_000,
+            ..other
+        };
+        let third = create(&dir, &slower, &names, &SynthPiano).unwrap();
+        assert!(matches!(third, Created::New(_)));
+        let read = |p: &Path| Song::parse(&std::fs::read(p).unwrap()).unwrap();
+        let (second, third) = (read(second.path()), read(third.path()));
+        assert_eq!(song_hash(&second), song_hash(&third));
+        assert!(third.end() - second.end() > 1.4);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }
