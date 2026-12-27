@@ -112,7 +112,6 @@ Depois de **Continuar**, a última tela antes do canto pergunta quem vai cantar,
 
 - As **caixas** são as notas da música: a altura da caixa é a nota, o comprimento é a duração. Caixas **douradas** valem o dobro.
 - A **curva branca** é a sua voz, desenhada o tempo todo. Onde você acerta, a caixa e a curva mudam de cor: **verde** bem no centro da nota, passando ao **laranja** perto do limite do acerto. Use a cor para saber se está afinado. Num vibrato, as listras são normais. Para desligar, use **Cores do acerto** em **Configurações > Volumes ao abrir**.
-- O **ponteiro de afinação** mostra de -1 a +1 semitom em relação ao centro da nota: acima do centro, você está aguda; abaixo, grave. Vem desligado; ligue em **Configurações > Volumes ao abrir**.
 - Os **mostradores** no canto só animam, não mudam a nota. O **embalo** sobe a cada caixa acertada e cai a cada erro; a **cobertura** é quanto das últimas caixas você cantou no tom. Eles e a curva soltam faíscas, depois fumaça, depois fogo. No **difícil**, um erro zera o embalo. A dificuldade e o tamanho ficam em **Configurações > Volumes ao abrir**; a dificuldade fica guardada com a sessão, e quem ouve vê a mesma coisa que você viu.
 - A **curva da voz original** (quando a música tem a voz separada) mostra como o cantor original fez. Clique em **curva original**, no rodapé, para mostrar ou esconder.
 - O botão no canto de cima, à esquerda, **pausa e continua**.
@@ -133,7 +132,7 @@ No fim aparecem a nota, as douradas, a afinação média (o quanto você ficou p
 - **Cantar de novo** recomeça a mesma música, com a mesma pessoa.
 - **Evolução** mostra o gráfico das suas notas nessa música (veja o passo 8).
 
-Só contam para recorde as músicas inteiras, sem pulos e que não são treino.
+Só contam para recorde as músicas inteiras, sem pulos e que não são treino. Pular para a frente uma parte sem notas, como a introdução ou um solo, não conta como pulo.
 
 ![Resultado: nota, douradas, afinação média e placar da música](docs/img/resultado-pt.png)
 
@@ -208,7 +207,7 @@ Em **Configurações > Músicas e separação > Modelo de separação** dá para
 | **Áudio** | Microfone, saída de som, calibrar áudio, mesmo volume em todas as músicas. |
 | **Microfone e detecção** | Sensibilidade, aceitar qualquer oitava. |
 | **Voz e efeitos** | Retorno da voz na caixa e o volume dele; reverberação (sala, palco ou igreja), equalizador (graves, médios, agudos), compressão, cortar ruído grave e o volume da voz gravada. Valem para o retorno ao vivo e para ouvir e exportar gravações. |
-| **Volumes ao abrir** | Os volumes de música, voz original e sua voz ao começar a cantar e ao ouvir gravações; mostrar a curva original e o ponteiro; mostradores de embalo e cobertura, com a dificuldade e o tamanho; cores do acerto; ligar falhas curtas da curva. |
+| **Volumes ao abrir** | Os volumes de música, voz original e sua voz ao começar a cantar e ao ouvir gravações; mostrar a curva original; mostradores de embalo e cobertura, com a dificuldade e o tamanho; cores do acerto; ligar falhas curtas da curva. |
 | **Gravações** | Começar com a gravação ligada, espaço máximo, pasta das gravações e das exportações. |
 | **Músicas e separação** | Pastas de músicas, UVR e modelo de separação, conta do YouTube. |
 | **Aparência e idioma** | Idioma (10 opções ou o do Windows), tela cheia, versão. |

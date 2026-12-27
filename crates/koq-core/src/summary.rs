@@ -242,7 +242,7 @@ pub fn distance_cents(notes: &[NoteResult]) -> Option<f64> {
 /// Parte das notas em que se ouviu voz, 0 a 1. `None` = música sem notas.
 pub fn sung_part(notes: &[NoteResult]) -> Option<f64> {
     let sung = notes.iter().filter(|n| n.offset.is_some()).count();
-    (!notes.is_empty()).then(|| sung as f64 / notes.len() as f64)
+    (!notes.is_empty()).then_some(sung as f64 / notes.len() as f64)
 }
 
 #[cfg(test)]

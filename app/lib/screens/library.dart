@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -88,6 +90,9 @@ class LibraryScreen extends StatefulWidget {
 class _LibraryScreenState extends State<LibraryScreen> {
   static const _rowHeight = 60.0;
 
+  /// O que as achadas só pela letra têm a mais, para o trecho.
+  static const _foundHeight = 18.0;
+
   /// Última música escolhida: a lista volta nela.
   static String? _lastTxt;
 
@@ -151,6 +156,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
   }
 
+  /// Daqui em diante, na lista, as achadas só pela letra.
+  int _firstFound = 0;
+
+  double _heightOf(int i) =>
+      i < _firstFound ? _rowHeight : _rowHeight + _foundHeight;
+
   /// As palavras da busca, sem acentos.
   List<String> _words = const [];
 
@@ -167,6 +178,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       if (s.match(_words) case final m?) (groups[m] ??= []).add(s);
     }
     _shown = [for (final m in _Match.values) ...?groups[m]];
+    _firstFound = _shown.length - (groups[_Match.lyrics]?.length ?? 0);
     _selected = 0;
   }
 
@@ -184,8 +196,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
   void _reveal() {
     if (!_scroll.hasClients) return;
     final view = _scroll.position;
-    final top = _selected * _rowHeight;
-    final low = top + _rowHeight - view.viewportDimension;
+    final found = math.max(0, _selected - _firstFound);
+    final top = _selected * _rowHeight + found * _foundHeight;
+    final low = top + _heightOf(_selected) - view.viewportDimension;
     final to = view.pixels.clamp(low < 0 ? 0.0 : low, top);
     view.jumpTo(to.clamp(0, view.maxScrollExtent).toDouble());
   }
@@ -380,7 +393,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
           Expanded(
             child: ListView.builder(
               controller: _scroll,
-              itemExtent: _rowHeight,
+              itemExtentBuilder: (i, _) =>
+                  i < _shown.length ? _heightOf(i) : null,
               itemCount: _shown.length,
               itemBuilder: (_, i) => _row(i),
             ),

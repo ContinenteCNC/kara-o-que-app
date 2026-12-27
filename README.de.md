@@ -21,16 +21,17 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 ## Was es kann
 
 - 🎶 **Spielt deine UltraStar-Songs** (`.txt` + Audio) so, wie sie sind, auch in Unterordnern.
-- 〰️ **Durchgehende Tonhöhenkurve**, mit Stimmnadel und "Treffer in Grün", um sofort zu sehen, was gezählt hat.
+- 〰️ **Durchgehende Tonhöhenkurve**, die von Orange zu Grün wechselt, je näher du der Note kommst. So siehst du sofort, ob du richtig singst.
 - 🔥 **Anzeigen für Schwung und Abdeckung**, wie im Auto-Cockpit: Sie sprühen Funken, rauchen und fangen Feuer, wenn du triffst. Leicht, mittel oder schwer, ohne die Punkte zu ändern.
 - 🏆 **Punkte von 0 bis 10.000**, goldene Noten, Bestenliste pro Song und Verlauf jeder Person.
+- 📈 **Entwicklung pro Lied**: ein Diagramm mit jedem Mal, das du es gesungen hast, um zu sehen, wie Punkte und Intonation besser werden.
 - 🌍 **Optionale Weltrangliste**: Konto anlegen und die Ergebnisse, die du willst, an die Internet-Bestenliste senden. Dort steht nur dein Benutzername. Ohne Konto läuft alles offline. Jedes Ergebnis geht mit deiner aufgenommenen Stimme, mit deiner Erlaubnis, und wer ein Konto hat, kann die Sitzungen anderer anhören. [Datenschutz](PRIVACY.md#english).
 - 🎙️ **Nimm deine Stimme auf** und hör sie später mit dem Instrumental, mit Hall, Equalizer und Kompressor. Export als MP3 oder WAV. Oder exportiere ein MP4-**Video** mit der Kurve, dem Text und den steigenden Punkten.
 - 🎚️ **Tonart** (-6 bis +6 Halbtöne) und **Tempo** (50 % bis 150 %) des Liedes ändern, zusammen oder einzeln, zum Üben oder passend zu deiner Stimme.
 - 🔊 **Gleiche Lautstärke für alle Songs** und **deine Stimme live über die Lautsprecher**.
 - 🎹 **Übungstonleitern**: Das Programm erzeugt Tonleitern (Dur, Moll, Pentatonik, chromatisch und Kirchentonarten) in jeder Tonart und Oktave, gespielt auf einem aufgenommenen Flügel, und fügt sie deinen Liedern hinzu. Die Punkte zählen in der lokalen und der Weltrangliste.
 - ✂️ **Neue Songs**: trennt Gesang und Instrumental mit [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
-- ⌨️ **Alles mit Tastatur oder Maus**, in 10 Sprachen: Portugiesisch, Englisch, Spanisch, Französisch, Deutsch, Italienisch, Niederländisch, Polnisch, Russisch und Ukrainisch.
+- 🌐 **In 10 Sprachen**: Portugiesisch, Englisch, Spanisch, Französisch, Deutsch, Italienisch, Niederländisch, Polnisch, Russisch und Ukrainisch.
 
 ![Ergebnis: Punkte, goldene Noten, mittlere Intonation und Bestenliste des Songs](docs/img/resultado-en.png)
 
@@ -40,12 +41,12 @@ Der Windows-Installer (`Kara-o-que-Setup.exe`, ~18 MB) braucht keine Administrat
 
 ## Anleitung
 
-Ein Rundgang durch alles, was das Programm kann, in der Reihenfolge, in der du es brauchst. Alles geht mit Tastatur oder Maus; jeder Bildschirm zeigt unten seine Tasten.
+Ein Rundgang durch alles, was das Programm kann, in der Reihenfolge, in der du es brauchst. Die Fußzeile jedes Bildschirms zeigt, was dort möglich ist: einfach anklicken.
 
 ### 1. Installieren und öffnen
 
 1. Starte `Kara-o-que-Setup.exe`. Es fragt nach der Sprache, installiert in deinen Benutzerordner (ohne Administratorrechte) und bietet an, **Ultimate Vocal Remover (UVR)** zu installieren. UVR ist optional, aber ohne ihn kann das Programm weder die Tonart ändern noch die Stimme neuer Lieder trennen. Das Installationsprogramm schlägt die passende Version für deine Grafikkarte vor.
-2. Der Startbildschirm hat vier Bereiche: **Lieder**, **Aufnahmen**, **Punkte** und **Einstellungen**. `Strg+1` bis `Strg+4` springen von jedem Bildschirm aus dorthin. `F11` schaltet den Vollbildmodus um. **Programm schließen** steht unten in der Seitenleiste.
+2. Die Seitenleiste hat vier Bereiche: **Singen**, **Aufnahmen**, **Punkte** und **Einstellungen**. Ein Klick öffnet sie. **Programm schließen** steht unten in der Leiste. Den Vollbildmodus findest du unter **Einstellungen > Aussehen und Sprache**.
 3. Benutze Kopfhörer. Mit Lautsprechern hört das Mikrofon die Musik und die Erkennung kommt durcheinander.
 4. Wenn eine neue Version erscheint, sagt dir das Programm beim Öffnen Bescheid. Klicke auf **Herunterladen und installieren**: Es lädt den Installer herunter, prüft ihn und öffnet ihn. Deine Lieder, Punkte, Aufnahmen und Einstellungen bleiben, wie sie sind.
 
@@ -54,11 +55,11 @@ Ein Rundgang durch alles, was das Programm kann, in der Reihenfolge, in der du e
 Das Programm liest Lieder im Format von **UltraStar Deluxe**: ein Ordner pro Lied, mit der `.txt` (Noten und Text) und dem Audio, auf das sie zeigt.
 
 1. Wähle unter **Einstellungen > Lieder und Trennung > Liederordner** den Ordner mit deinen Liedern. Unterordner zählen mit, und du kannst mehrere Ordner haben.
-2. Unter **Lieder** zeigt jedes Lied seinen Zustand:
+2. Unter **Singen** zeigt jedes Lied seinen Zustand:
    - **Bereit**: Lied, getrennte Stimme und Instrumental sind da.
    - **Ohne getrennte Stimme**: singbar, aber ohne Kurve der Originalstimme und ohne die Stimme leiser zu stellen.
    - **Ohne Ton** oder **Fehler in der .txt**: die Audiodatei fehlt oder die `.txt` hat einen Fehler (die Meldung nennt die Zeile).
-3. `Strg+F` sucht nach Titel, Interpret oder einem Stück Liedtext. Die Filter oben zeigen **Alle**, **Bereit**, **Duette**, **Nie gesungen**, **Mit Rekord** und **Tonleitern**.
+3. Das Suchfeld oben sucht nach Titel, Interpret oder einem Stück Liedtext. Die Filter oben zeigen **Alle**, **Bereit**, **Duette**, **Nie gesungen**, **Mit Rekord** und **Tonleitern**.
 
 Noch keine Lieder? Siehe Schritt 10.
 
@@ -82,26 +83,26 @@ Unter **Einstellungen > Mikrofon und Erkennung**:
 
 ### 4. Lied wählen und vorbereiten
 
-Wähle das Lied unter **Lieder** (`Enter` oder ein Klick), dann erscheint der Bildschirm **Vor dem Singen**. `Tab` wechselt das Feld, `←` `→` stellen ein:
+Klicke unter **Singen** auf das Lied, dann erscheint der Bildschirm **Vor dem Singen**:
 
-- **Tonart**: -6 bis +6 Halbtöne, damit das Lied zu deiner Stimme passt (`+` und `−` ändern sie auch). Die Noten wandern mit. Beim ersten Mal in einer neuen Tonart braucht UVR etwa eine Minute für das Audio; danach bleibt es gespeichert. Das Programm merkt sich die Tonart jedes Benutzers für jedes Lied.
-- **Tempo**: 50 % bis 150 % des Originals, in 5er-Schritten (`,` und `.` ändern es auch), ohne die Tonart zu ändern. Tonart und Tempo lassen sich gleichzeitig ändern. Text, Noten und Punkte folgen dem Lied. Wie bei der Tonart dauert das erste Mal etwa eine Minute.
+- **Tonart**: -6 bis +6 Halbtöne, damit das Lied zu deiner Stimme passt. Die Noten wandern mit. Beim ersten Mal in einer neuen Tonart braucht UVR etwa eine Minute für das Audio; danach bleibt es gespeichert. Das Programm merkt sich die Tonart jedes Benutzers für jedes Lied.
+- **Tempo**: 50 % bis 150 % des Originals, in 5er-Schritten, ohne die Tonart zu ändern. Tonart und Tempo lassen sich gleichzeitig ändern. Text, Noten und Punkte folgen dem Lied. Wie bei der Tonart dauert das erste Mal etwa eine Minute.
 - In anderer Tonart oder anderem Tempo bleibt die Punktzahl **nur im Verlauf**, außerhalb der lokalen und der Weltrangliste: die Wertung vergleicht alle mit dem Originallied.
-- **Meine Stimme aufnehmen** (`G`): speichert deine Stimme ohne Musik zum späteren Anhören. Es gibt ein Platzlimit (unter **Einstellungen > Aufnahmen**); darüber werden die ältesten Aufnahmen gelöscht, mit Hinweis vorher.
+- **Meine Stimme aufnehmen**: speichert deine Stimme ohne Musik zum späteren Anhören. Es gibt ein Platzlimit (unter **Einstellungen > Aufnahmen**); darüber werden die ältesten Aufnahmen gelöscht, mit Hinweis vorher.
 - **Musik** und **Originalstimme**: die Lautstärke beider zu Beginn. Die leise Originalstimme dient als Führung.
 - **Meine Stimme im Lautsprecher hören**: Live-Mithören deiner Stimme über die Ausgabe des Programms, mit den Effekten aus **Stimme und Effekte**. Schalte es aus, wenn dein Mikrofon schon ein eigenes Mithören hat.
 
-`Enter` geht weiter zur Auswahl, wer singt. `Esc` geht zurück zur Liedwahl.
+Klicke auf **Weiter**, um zu wählen, wer singt, oder auf **Lied wechseln**, um zur Liste zurückzugehen.
 
 ![Vor dem Singen: Aufnahme, Mithören, Tonart und Lautstärken](docs/img/tutorial-en/03-antes-de-cantar.png)
 
 ### 5. Wer singt?
 
-Nach **Weiter** fragt der letzte Bildschirm vor dem Singen bei jedem Lied, wer singt. Wer zuletzt gesungen hat, ist schon ausgewählt: `Enter` oder ein Klick auf einen Benutzer startet das Lied. `Esc` geht zurück zu **Vor dem Singen**. Jeder **Benutzer** hat eigene Punkte, Rekorde und Aufnahmen.
+Nach **Weiter** fragt der letzte Bildschirm vor dem Singen bei jedem Lied, wer singt. Klicke auf einen Benutzer, und das Lied beginnt. Wer zuletzt gesungen hat, ist schon ausgewählt: Dann genügt ein Klick auf **Singen**. **Zurück** führt zu **Vor dem Singen**. Jeder **Benutzer** hat eigene Punkte, Rekorde und Aufnahmen.
 
-- **N** (*Neuer Benutzer*) fragt nach einem Konto: Melde dich bei einem bestehenden an oder erstelle eins. Zum Singen ohne Konto gibt es den **Gast**, der immer in der Liste steht: Seine Punkte bleiben nur im Verlauf.
-- **E** (*Mit einem Konto anmelden*) und **C** (*Konto erstellen*) nutzen ein Konto der **Weltrangliste**. Der Benutzer übernimmt den öffentlichen Benutzernamen des Kontos, und seine Punkte können in die Rangliste aller. Mehrere Personen können auf demselben Computer jeweils in ihrem eigenen Konto angemeldet sein.
-- Rechtsklick auf einen Benutzer (oder die **Menü**-Taste) öffnet die Optionen: **In einem Konto anmelden** (ein lokaler Benutzer geht online und behält seinen ganzen Verlauf) und **Umbenennen**.
+- **Neuer Benutzer** fragt nach einem Konto der **Weltrangliste**: Klicke auf **Mit einem Konto anmelden**, wenn du schon eins hast, oder auf **Konto erstellen**. Der Benutzer übernimmt den öffentlichen Benutzernamen des Kontos, und seine Punkte können in die Rangliste aller. Mehrere Personen können auf demselben Computer jeweils in ihrem eigenen Konto angemeldet sein.
+- Zum Singen ohne Konto gibt es den **Gast**, der immer in der Liste steht: Seine Punkte bleiben nur im Verlauf.
+- Rechtsklick auf einen Benutzer öffnet die Optionen: **In einem Konto anmelden** (ein lokaler Benutzer geht online und behält seinen ganzen Verlauf) und **Umbenennen**.
 - Auf der Karte bedeutet die grüne Wolke: Konto verbunden. Die graue, durchgestrichene Wolke bedeutet: Der Benutzer hat ein Konto, aber niemand ist auf diesem Computer angemeldet; die Punkte warten in der Warteschlange bis zur nächsten Anmeldung.
 - Einen Benutzer aus der Liste nehmen geht unter **Einstellungen > Benutzer**. Seine Punkte und Aufnahmen bleiben erhalten, und derselbe Name holt alles zurück.
 
@@ -110,25 +111,15 @@ Nach **Weiter** fragt der letzte Bildschirm vor dem Singen bei jedem Lied, wer s
 ### 6. Beim Singen
 
 - Die **Kästen** sind die Noten des Lieds: Höhe des Kastens = Tonhöhe, Länge = Dauer. **Goldene** Kästen zählen doppelt.
-- Die **weiße Kurve** ist deine Stimme, die ganze Zeit gezeichnet. Mit **Treffer in Grün** werden Kasten und Kurve grün, wo du triffst.
-- Die **Stimmnadel** zeigt -1 bis +1 Halbton von der Mitte der Note: über der Mitte singst du zu hoch, darunter zu tief. Sie ist anfangs aus; `P` zeigt sie.
+- Die **weiße Kurve** ist deine Stimme, die ganze Zeit gezeichnet. Wo du triffst, wechseln Kasten und Kurve die Farbe: **Grün** genau in der Mitte der Note, **Orange** nahe der Grenze des Treffers. An der Farbe erkennst du, ob du richtig singst. Streifen beim Vibrato sind normal. Zum Ausschalten nimm **Trefferfarben** unter **Einstellungen > Start-Lautstärken**.
 - Die **Anzeigen** in der Ecke dienen nur dem Spaß und ändern die Punkte nicht. Der **Schwung** steigt mit jedem getroffenen Kasten und fällt mit jedem Fehler; die **Abdeckung** zeigt, wie viel der letzten Kästen du richtig gesungen hast. Anzeigen und Kurve sprühen Funken, dann kommt Rauch, dann Feuer. Auf **schwer** setzt ein Fehler den Schwung auf null. Schwierigkeit und Größe stehen unter **Einstellungen > Start-Lautstärken**; die Schwierigkeit wird mit der Sitzung gespeichert, und wer zuhört, sieht dasselbe wie du.
-- Die **Kurve der Originalstimme** (wenn das Lied eine getrennte Stimme hat) zeigt, wie der Originalsänger es gemacht hat.
+- Die **Kurve der Originalstimme** (wenn das Lied eine getrennte Stimme hat) zeigt, wie der Originalsänger es gemacht hat. Klicke in der Fußzeile auf **Originalkurve**, um sie zu zeigen oder auszublenden.
+- Der Knopf oben links **hält an und setzt fort**.
+- Der **Balken unter dem Liedtext** zeigt das ganze Lied. Klicke auf eine Stelle, um dorthin zu springen.
+- In der Fußzeile ändern die Zeichen **−** und **+** neben **Musik**, **Originalstimme** und **Stimme im Lautsprecher** jede Lautstärke, ohne dass du aufhören musst.
+- Zum Aufhören mittendrin klicke in der Fußzeile auf **stoppen**. Das Programm fragt vorher: Du kannst weitersingen oder zum Beispiel **Neu anfangen** oder **Speichern und verlassen** wählen.
 
 ![Beim Singen: die weiße Kurve ist die Stimme, die Kästen sind die Noten](docs/img/cantar-en.png)
-
-Tasten während des Lieds:
-
-| Taste | Was sie tut |
-| --- | --- |
-| `Leertaste` | Pause und weiter |
-| `←` `→` | Eine Zeile zurück oder vor |
-| `M`, `V`, `G` | Musik, Originalstimme oder deine Stimme im Lautsprecher leiser (mit `Umschalt` lauter) |
-| `C` | Kurve der Originalstimme zeigen oder verbergen |
-| `P` | Stimmnadel zeigen oder verbergen |
-| `L` | Treffer in Grün an oder aus |
-| `D` | Diagnose: Mikrofonpegel, was die Erkennung hört, und die aktiven Einstellungen |
-| `Esc` oder `R` | Pause mit Frage: weiter, neu starten, speichern und verlassen oder verlassen |
 
 **So werden die Punkte berechnet.** Viele Male pro Sekunde vergleicht das Programm deine Stimme mit der Note dieses Moments. Du triffst, wenn du weniger als einen halben Halbton von der Mitte der Note entfernt bist. Jede Note zählt nach der Zeit, die du auf ihr warst; goldene zählen doppelt; *Freestyle*- und *Rap*-Noten zählen nicht. Die Endpunktzahl geht von 0 bis 10.000 und bezieht das ganze Lied ein: Stellen überspringen oder früher aufhören senkt sie. Hast du weniger als 80 % der Noten gesungen, gilt die Sitzung als **Übung**.
 
@@ -136,21 +127,30 @@ Tasten während des Lieds:
 
 Am Ende siehst du Punkte, goldene Noten, die durchschnittliche Intonation (wie nah du an der Mitte der Noten warst), die beste Zeile und die Bestenliste des Lieds.
 
-- **S** speichert in der Wertung. **F** speichert außerhalb der Wertung (bleibt im Verlauf, zählt aber nicht für Rekorde). **D** verwirft.
-- **O** sendet an die Weltrangliste (wenn der Benutzer ein Konto hat). Die Punkte gehen zusammen mit deiner aufgenommenen Stimme und der Kurve deines Gesangs, und das Programm fragt vorher; ohne die Stimme gehen die Punkte nicht. Hast du dort schon gleich viele oder mehr Punkte, ist der Knopf grau.
-- **C** singt nochmal.
+- **Speichern** nimmt die Punkte in die Wertung auf. **Verwerfen** wirft die Sitzung weg. Hast du Stellen übersprungen, kannst du **In der Wertung speichern** oder **Außerhalb der Wertung speichern** (nur im Verlauf) wählen.
+- **An die Weltrangliste senden** erscheint, wenn der Benutzer ein Konto hat. Die Punkte gehen zusammen mit deiner aufgenommenen Stimme und der Kurve deines Gesangs, und das Programm fragt vorher; ohne die Stimme gehen die Punkte nicht. Hast du dort schon gleich viele oder mehr Punkte, ist der Knopf grau.
+- **Nochmal singen** beginnt dasselbe Lied mit derselben Person von vorn.
+- **Entwicklung** zeigt das Diagramm deiner Punkte bei diesem Lied (siehe Schritt 8).
 
-Für Rekorde zählen nur ganze Lieder, ohne Sprünge und keine Übung.
+Für Rekorde zählen nur ganze Lieder, ohne Sprünge und keine Übung. Eine Stelle ohne Noten nach vorn zu überspringen, etwa das Intro oder ein Solo, zählt nicht als Sprung.
 
 ![Ergebnis: Punkte, goldene Noten, mittlere Intonation und Bestenliste des Songs](docs/img/resultado-en.png)
 
 ### 8. Punkte
 
-Der Bereich **Punkte** hat drei Reiter (`Tab` wechselt):
+Der Bereich **Punkte** hat drei Reiter; klicke auf einen:
 
-- **Verlauf**: alle Sitzungen, die neueste zuerst. `←` `→` filtern nach Benutzer. `Enter` spielt die Aufnahme der Sitzung. Die Wolke jeder Zeile zeigt den Stand in der Weltrangliste: kann gesendet werden (grau), in der Warteschlange, gesendet (grün) oder abgelehnt; **O** sendet die gewählte Sitzung und erklärt bei einer Sitzung, die nicht gehen kann, warum.
-- **Lokal**: die Lieder mit dem 1. Platz dieses Computers; `↑` `↓` wählen, und die Bestenliste des Lieds erscheint. **O** öffnet dasselbe Lied in der Weltrangliste.
-- **Welt**: die Rangliste aller. Links die Gesamtliste der Lieder mit der Zahl der Sänger und dem Ersten; `←` `→` wechseln zwischen **Alle** und **Nur meine**. Rechts die Top 20 des gewählten Lieds, mit den Benutzern dieses Computers hervorgehoben und ihrer Platzierung auch außerhalb der Top. Jede Person erscheint mit ihrem besten Ergebnis. Das Dreieck neben einem Ergebnis (oder **O**) spielt diese Sitzung mit dem Lied auf deinem Computer; dafür brauchst du ein Konto. Fehlt das Lied, erstellt das Programm die Tonleiter, lädt dieselbe USDB-Version herunter oder spielt nur die Stimme. **Entfernen** (oder `Entf`) bei den Ergebnissen der Konten dieses Computers nimmt die ganze Sitzung aus der Weltrangliste: Punkte, Stimme und Kurve.
+- **Verlauf**: alle Sitzungen, die neueste zuerst. Der Knopf oben filtert nach Benutzer. Klicke auf eine Sitzung, um ihre Aufnahme zu hören. Die Wolke jeder Zeile zeigt den Stand in der Weltrangliste: kann gesendet werden (grau), in der Warteschlange, gesendet (grün) oder abgelehnt. Klicke auf die Wolke einer Sitzung, die gehen kann, um sie zu senden; bei den anderen zeigt die Maus darüber den Grund.
+- **Lokal**: die Lieder mit dem 1. Platz dieses Computers; klicke auf ein Lied, und seine Bestenliste erscheint daneben, mit dem Knopf **Entwicklung**.
+- **Welt**: die Rangliste aller. Links die Gesamtliste der Lieder mit der Zahl der Sänger und dem Ersten; die Knöpfe **Alle** und **Nur meine** filtern die Liste. Rechts die Top 20 des gewählten Lieds, mit den Benutzern dieses Computers hervorgehoben und ihrer Platzierung auch außerhalb der Top. Jede Person erscheint mit ihrem besten Ergebnis. Das Dreieck neben einem Ergebnis spielt diese Sitzung mit dem Lied auf deinem Computer; dafür brauchst du ein Konto. Fehlt das Lied, erstellt das Programm die Tonleiter, lädt dieselbe USDB-Version herunter oder spielt nur die Stimme. **Entfernen** bei den Ergebnissen der Konten dieses Computers nimmt die ganze Sitzung aus der Weltrangliste: Punkte, Stimme und Kurve.
+
+**Entwicklung**: Klicke unter **Lokal** oder im Ergebnis auf **Entwicklung**, um einen Punkt für jedes Mal zu sehen, das du das Lied gesungen hast, mit dem Datum darunter, dem hervorgehobenen Rekord und der Trendlinie. Die Knöpfe wechseln den Messwert:
+
+- **Punktzahl**: von 0 bis 10.000.
+- **Intonation**: der typische Abstand zwischen deiner Stimme und der Note. Je höher im Diagramm, desto näher.
+- **Gesungene Töne**: bei wie vielen Noten deine Stimme zu hören war.
+
+Klicke auf einen Punkt, um die Aufnahme jenes Tages zu hören. Sitzungen, die sich nicht vergleichen lassen, sind blass und nicht in der Linie, mit dem Grund darunter: Lied mittendrin beendet, andere Tonart oder anderes Tempo, stummes Mikrofon.
 
 ![Punkte > Verlauf: die Sitzungen und die Wolke jeder einzelnen](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -160,26 +160,27 @@ Der Bereich **Punkte** hat drei Reiter (`Tab` wechselt):
 
 ### 9. Aufnahmen anhören
 
-Im Bereich **Aufnahmen** (oder mit `Enter` auf einer Zeile im Verlauf):
+Klicke im Bereich **Aufnahmen** auf eine Aufnahme (oder im Verlauf auf eine Zeile), um sie anzuhören:
 
 - Spielt deine Stimme mit dem Instrumental, in der Tonart, in der du gesungen hast, mit deiner Stimmkurve.
-- `G`, `M` und `V` ändern die Lautstärke deiner Stimme, der Musik und der Originalstimme. `←` `→` springen zeilenweise. `C` zeigt die Originalkurve.
-- `T` schaltet die **Effekte** an und aus (Hall, Equalizer, Kompression und die zusätzliche Stimmlautstärke). `F` stellt die Effekte ein. Die Aufnahmedatei behält immer deine Originalstimme; Effekte wirken nur beim Anhören und Exportieren.
-- `E` **exportiert**: Stimme und Musik oder nur Stimme, als MP3 oder WAV, so wie es gerade klingt (mit den aktuellen Lautstärken und Effekten). Oder ein MP4-**Video** (1080p oder 720p, mit 60 oder 30 Bildern pro Sekunde) mit der Kurve, dem Text und den steigenden Punkten: Das dauert ein paar Minuten und braucht UVR.
-- `Entf` löscht die Aufnahme nach Bestätigung. Die Punkte bleiben im Verlauf.
+- Der Knopf oben links hält an und setzt fort. Klicke auf den Balken unter dem Liedtext, um zu einer anderen Stelle zu springen.
+- In der Fußzeile ändern **−** und **+** die Lautstärke deiner Stimme, der Musik und der Originalstimme, und **zurück** führt zur Liste.
+- Der Knopf **Effekte** oben öffnet das Feld mit Hall, Equalizer, Kompression und Stimmlautstärke. Die Aufnahmedatei behält immer deine Originalstimme; Effekte wirken nur beim Anhören und Exportieren.
+- Klicke in der Fußzeile auf **exportieren**, um die Stimme mit der Musik oder nur die Stimme zu speichern, als MP3 oder WAV, so wie es gerade klingt (mit den aktuellen Lautstärken und Effekten). Oder ein MP4-**Video** (1080p oder 720p, mit 60 oder 30 Bildern pro Sekunde) mit der Kurve, dem Text und den steigenden Punkten: Das dauert ein paar Minuten und braucht UVR.
+- Zum Löschen gehe mit den Pfeilen der Fußzeile in der Liste zur Aufnahme und klicke auf **löschen**. Das Programm fragt nach, und die Punkte bleiben im Verlauf.
 - **Lied fehlt**: Das Lied ist nicht mehr auf dem Computer. Beim Öffnen erstellt das Programm die Tonleiter neu oder bietet an, dieselbe USDB-Version herunterzuladen; kennt es die Version nicht, spielt es nur die Stimme.
 
 ![Aufnahmen: die Aufnahmen jedes Benutzers](docs/img/tutorial-en/06-gravacoes.png)
 
-![Eine Aufnahme anhören, mit den Tasten für Lautstärke, Effekte und Export](docs/img/tutorial-en/07-ouvir-gravacao.png)
+![Eine Aufnahme anhören, mit der Stimmkurve und dem Knopf für die Effekte](docs/img/tutorial-en/07-ouvir-gravacao.png)
 
 ### 10. Neue Lieder
 
-Unter **Lieder > Lieder hinzufügen** (`Strg+N`):
+Klicke unter **Singen** auf **Lieder hinzufügen**:
 
-1. **B** sucht in [USDB](https://usdb.animux.de/), der Seite mit UltraStar-Noten und -Texten, direkt im Programm (kostenloses Konto der Seite nötig; es lässt sich im Programm anlegen). **U** öffnet die Seite im Browser, falls du die `.txt` lieber dort herunterlädst.
-2. **P** öffnet den **Eingangsordner**. Lege die `.txt` dort ab.
-3. **Enter** bereitet vor: Das Programm lädt das in der `.txt` angegebene YouTube-Audio (Tag `#VIDEO`), trennt mit UVR die Stimme vom Instrumental und legt das fertige Lied in deinen Liederordner. Der Balken zeigt Fortschritt und Restzeit.
+1. **Im USDB suchen** sucht in [USDB](https://usdb.animux.de/), der Seite mit UltraStar-Noten und -Texten, direkt im Programm (kostenloses Konto der Seite nötig; es lässt sich im Programm anlegen). **USDB öffnen** öffnet die Seite im Browser, falls du die `.txt` lieber dort herunterlädst.
+2. **Ordner öffnen** öffnet den Eingangsordner. Lege die `.txt` dort ab.
+3. **Vorbereiten**: Das Programm lädt das in der `.txt` angegebene YouTube-Audio (Tag `#VIDEO`), trennt mit UVR die Stimme vom Instrumental und legt das fertige Lied in deinen Liederordner. Der Balken zeigt Fortschritt und Restzeit.
 
 ![Lieder hinzufügen: USDB, Eingangsordner und Vorbereiten](docs/img/tutorial-en/05-adicionar-musicas.png)
 
@@ -197,7 +198,7 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 
 ![Einstellungen > Lieder und Trennung: Ordner, UVR und YouTube-Konto](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Übungstonleitern**: Unter **Lieder > Tonleiter erstellen** (`Strg+E`) wählst du die Tonleiter (Dur, natürliches, harmonisches oder melodisches Moll, Dur- oder Moll-Pentatonik, chromatisch oder die Modi Dorisch, Phrygisch, Lydisch, Mixolydisch und Lokrisch), den Grundton, die Oktave, den Umfang (1 oder 2 Oktaven), die Richtung (auf, ab oder auf und ab), die Dauer jedes Tons, den Abstand zwischen den Tönen, die Wiederholungen und den Klang: **Klavier** (das [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) von Alexander Holm, CC-BY 3.0, vom Programm gleichstufig gestimmt) oder **Synthetisch**. Der Bildschirm zeigt die Töne und die Gesamtdauer. **C** erstellt sie: Das Programm schreibt die UltraStar-`.txt` und das Audio nach `Übungstonleitern` in deinem Liederordner und öffnet die Tonleiter zum Singen. Eine Tonleiter mit denselben Tönen und Zeiten wird nicht noch einmal erstellt: Die vorhandene öffnet sich. Punkte auf Tonleitern zählen in der lokalen Rangliste und können wie bei jedem Lied in die Weltrangliste.
+**Übungstonleitern**: Klicke unter **Singen** auf **Tonleiter erstellen** und wähle die Tonleiter (Dur, natürliches, harmonisches oder melodisches Moll, Dur- oder Moll-Pentatonik, chromatisch oder die Modi Dorisch, Phrygisch, Lydisch, Mixolydisch und Lokrisch), den Grundton, die Oktave, den Umfang (1 oder 2 Oktaven), die Richtung (auf, ab oder auf und ab), die Dauer jedes Tons, den Abstand zwischen den Tönen, die Wiederholungen, die **Atempause** dazwischen (0,5 bis 5 Sekunden) und den Klang: **Klavier** (das [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) von Alexander Holm, CC-BY 3.0, vom Programm gleichstufig gestimmt) oder **Synthetisch**. Der Bildschirm zeigt die Töne und die Gesamtdauer. **Erstellen und öffnen** erledigt den Rest: Das Programm schreibt die UltraStar-`.txt` und das Audio nach `Übungstonleitern` in deinem Liederordner und öffnet die Tonleiter zum Singen. Eine Tonleiter mit denselben Tönen und Zeiten wird nicht noch einmal erstellt: Die vorhandene öffnet sich. Tonleitern, die sich nur in der Pause unterscheiden, teilen sich dieselbe Rangliste. Punkte auf Tonleitern zählen in der lokalen Rangliste und können wie bei jedem Lied in die Weltrangliste.
 
 ### 11. Die Einstellungen im Einzelnen
 
@@ -206,7 +207,7 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 | **Audio** | Mikrofon, Audioausgabe, Audio kalibrieren, gleiche Lautstärke für alle Lieder. |
 | **Mikrofon und Erkennung** | Empfindlichkeit, jede Oktave akzeptieren. |
 | **Stimme und Effekte** | Mithören der Stimme im Lautsprecher und seine Lautstärke; Hall (kleiner Raum, Bühne oder Kirche), Equalizer (Bässe, Mitten, Höhen), Kompression, tiefes Brummen abschneiden und Lautstärke der aufgenommenen Stimme. Gilt fürs Live-Mithören und fürs Anhören und Exportieren von Aufnahmen. |
-| **Start-Lautstärken** | Lautstärken von Musik, Originalstimme und deiner Stimme beim Singen und beim Anhören; Originalkurve und Nadel zeigen; Anzeigen für Schwung und Abdeckung, mit Schwierigkeit und Größe; Treffer in Grün; kurze Lücken der Kurve überbrücken. |
+| **Start-Lautstärken** | Lautstärken von Musik, Originalstimme und deiner Stimme beim Singen und beim Anhören; Originalkurve zeigen; Anzeigen für Schwung und Abdeckung, mit Schwierigkeit und Größe; Trefferfarben; kurze Lücken der Kurve überbrücken. |
 | **Aufnahmen** | Mit eingeschalteter Aufnahme beginnen, maximaler Platz, Aufnahme- und Exportordner. |
 | **Lieder und Trennung** | Liederordner, UVR und Trennungsmodell, YouTube-Konto. |
 | **Aussehen und Sprache** | Sprache (10 zur Wahl oder die von Windows), Vollbild, Version. |
@@ -222,11 +223,11 @@ Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UV
 
 ### 13. Wenn etwas nicht klappt
 
-- **Die Kurve erscheint nicht oder bricht oft ab**: prüfe das Mikrofon unter **Einstellungen > Audio** (es gibt eine Pegelanzeige) und senke die **Mikrofonempfindlichkeit**. Das Panel `D` zeigt grün, wenn die Erkennung die Stimme hört, und rot, was sie blockiert hat.
+- **Die Kurve erscheint nicht oder bricht oft ab**: prüfe das Mikrofon unter **Einstellungen > Audio** (es gibt eine Pegelanzeige) und senke die **Mikrofonempfindlichkeit**. Beim Singen wird der Punkt neben deinem Namen grün, wenn das Programm deine Stimme hört.
 - **Die Kurve ist den Noten voraus oder hinterher**: **Audio kalibrieren** wiederholen.
 - **Die Kurve springt eine Oktave**: **Jede Oktave akzeptieren** eingeschaltet lassen.
 - **Das Lied ändert die Tonart nicht, trennt die Stimme nicht oder exportiert kein Video**: UVR fehlt. Klicke auf **UVR installieren** in der Meldung selbst oder unter **Einstellungen > Lieder und Trennung**: Das Programm wählt die richtige Version für deine Grafikkarte, lädt sie herunter und öffnet den Installer. Du bekommst UVR auch auf der [UVR-Seite](https://github.com/Anjok07/ultimatevocalremovergui/releases).
-- **Mikrofon oder Kopfhörer wurden abgezogen**: das Programm pausiert und meldet es. Wieder anschließen und `Leertaste` drücken: das Lied geht am Anfang der Zeile weiter.
+- **Mikrofon oder Kopfhörer wurden abgezogen**: das Programm pausiert und meldet es. Wieder anschließen und oben links auf den Knopf zum Fortsetzen klicken: das Lied geht am Anfang der Zeile weiter.
 
 ## Unter Windows bauen
 

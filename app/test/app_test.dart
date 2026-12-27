@@ -1096,7 +1096,7 @@ class _Stage extends Fake implements Stage {
     hz: 220,
     curveT: demoT ?? Float32List.fromList([2, 2.1, 2.2]),
     curvePitch: demoPitch ?? Float32List.fromList([0, .2, double.nan]),
-    hits: Float32List.fromList([0, 2, 2.2]),
+    hits: demoHits ?? Float32List.fromList([0, 2, 2.2]),
     line: t > 5.8 ? 0 : null,
     linePoints: 240,
     linePrecision: .8,
@@ -1136,10 +1136,18 @@ class _Stage extends Fake implements Stage {
     }
     demoT = Float32List.fromList(ts);
     demoPitch = Float32List.fromList(ps);
+    // As notas acertadas até o agora, para as cores do acerto aparecerem.
+    demoHits = Float32List.fromList([
+      for (final (i, (start, end, _)) in notes.indexed) ...[
+        i.toDouble(),
+        start,
+        math.min(end, 5.45),
+      ],
+    ]);
   }
 
   /// Curva da voz das imagens do README.
-  Float32List? demoT, demoPitch;
+  Float32List? demoT, demoPitch, demoHits;
 
   @override
   void noteStall({required double t, required double ms}) => stalls.add(ms);
@@ -2826,6 +2834,37 @@ void main() {
       }
     },
   );
+
+  testWidgets('a evolução cabe em todos os idiomas', (tester) async {
+    addTearDown(() => setLanguage('pt'));
+    for (final (language, _) in languages) {
+      setLanguage(language);
+      rust.progress = [
+        _point(1, 4000),
+        for (final (i, apart) in Apart.values.indexed)
+          _point(i + 2, 4300 + 100 * i, apart: apart),
+        _point(9, 5000),
+      ];
+      await start(tester);
+      await go(tester, LogicalKeyboardKey.digit3);
+      await key(tester, LogicalKeyboardKey.keyE);
+      // As três medidas, com cada motivo de ficar fora da linha.
+      for (var measure = 0; measure < 3; measure++) {
+        expect(tester.takeException(), isNull, reason: '$language $measure');
+        for (var i = 0; i < rust.progress.length; i++) {
+          await key(
+            tester,
+            measure.isEven
+                ? LogicalKeyboardKey.arrowLeft
+                : LogicalKeyboardKey.arrowRight,
+          );
+          expect(tester.takeException(), isNull, reason: '$language $i');
+        }
+        await key(tester, LogicalKeyboardKey.tab);
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 
   testWidgets('clicar num ponto da evolução abre a gravação', (tester) async {
     await start(tester);

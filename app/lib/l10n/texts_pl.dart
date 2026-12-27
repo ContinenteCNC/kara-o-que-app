@@ -1787,20 +1787,20 @@ class TextsPl extends Texts {
   String get voiceFileVolume => 'Głos z pliku';
 
   @override
-  String get keyGreenHits => 'trafienia na zielono';
+  String get keyGreenHits => 'kolory trafień';
 
   @override
-  String get greenHitsOn => 'Trafienia na zielono: wł.';
+  String get greenHitsOn => 'Kolory trafień: wł.';
 
   @override
-  String get greenHitsOff => 'Trafienia na zielono: wył.';
+  String get greenHitsOff => 'Kolory trafień: wył.';
 
   @override
-  String get greenHits => 'Trafienia na zielono';
+  String get greenHits => 'Kolory trafień';
 
   @override
   String get greenHitsHint =>
-      'Pole i krzywa robią się zielone tam, gdzie trafiasz; wyłączone: tylko pole robi się zielone, krzywa zostaje biała. L przełącza w trakcie piosenki';
+      'Tam, gdzie trafiasz, pole i krzywa przechodzą od pomarańczowego (pół półtonu od nuty) do zielonego (0,1 lub mniej). Wyłączone: pole robi się zielone, a krzywa zostaje biała. Wynik się nie zmienia. L przełącza w trakcie piosenki';
 
   @override
   String get curveGap => 'Łącz krótkie przerwy krzywej';
@@ -2946,90 +2946,89 @@ class TextsPl extends Texts {
       'Instalator zamknięto przed końcem. Pobrany plik został zachowany: spróbuj ponownie.';
 
   @override
-  String get sectionSing => 'Cantar';
+  String get sectionSing => 'Śpiewaj';
 
   @override
-  String get evolution => 'Evolução';
+  String get evolution => 'Postępy';
 
   @override
-  String get keyEvolution => 'evolução';
+  String get keyEvolution => 'postępy';
 
   @override
-  String get keyMeasure => 'medida';
+  String get keyMeasure => 'miara';
 
   @override
-  String get measurePoints => 'Nota';
+  String get measurePoints => 'Wynik';
 
   @override
-  String get measureTuning => 'Afinação';
+  String get measureTuning => 'Czystość';
 
   @override
-  String get measureSung => 'Notas cantadas';
+  String get measureSung => 'Zaśpiewane nuty';
 
   @override
   String get measurePointsHint =>
-      'A nota de cada vez que você cantou, de 0 a 10.000. A linha mostra a tendência.';
+      'Wynik z każdego razu, od 0 do 10 000. Linia pokazuje trend.';
 
   @override
   String get measureTuningHint =>
-      'Distância típica entre a sua voz e a nota, em cents (100 = 1 semitom). Quanto mais alto no gráfico, mais perto da nota.';
+      'Typowa odległość twojego głosu od nuty, w centach (100 = 1 półton). Im wyżej na wykresie, tym bliżej nuty.';
 
   @override
   String get measureSungHint =>
-      'Em quantas notas da música a sua voz foi ouvida, afinada ou não.';
+      'Przy ilu nutach piosenki było słychać twój głos, czysto lub nie.';
 
   @override
-  String get evolutionNow => 'Agora, ainda não salva';
+  String get evolutionNow => 'Teraz, jeszcze niezapisana';
 
   @override
-  String get evolutionUnsaved => 'Salve a sessão para guardar a gravação.';
+  String get evolutionUnsaved => 'Zapisz sesję, aby zachować nagranie.';
 
   @override
-  String get evolutionCounts => 'Entra na linha da tendência';
+  String get evolutionCounts => 'Liczy się do linii trendu';
 
   @override
-  String get evolutionHear => 'Ouvir a gravação';
+  String get evolutionHear => 'Posłuchaj nagrania';
 
   @override
-  String get evolutionEmpty => 'Nada para mostrar ainda';
+  String get evolutionEmpty => 'Na razie nie ma czego pokazać';
 
   @override
   String get evolutionEmptyDo =>
-      'Cante esta música e salve a sessão para começar o gráfico.';
+      'Zaśpiewaj tę piosenkę i zapisz sesję, aby rozpocząć wykres.';
 
   @override
   String get evolutionNoData =>
-      'As sessões desta pessoa são antigas e não guardaram esta medida.';
+      'Sesje tej osoby są stare i nie zapisały tej miary.';
 
   @override
-  String get apartIncomplete => 'Fora da linha: a música não foi até o fim';
+  String get apartIncomplete => 'Poza linią: piosenka nie została dokończona';
 
   @override
-  String get apartChanged => 'Fora da linha: outro tom ou andamento';
+  String get apartChanged => 'Poza linią: inna tonacja lub tempo';
 
   @override
   String get apartOffBoard =>
-      'Fora da linha: teve pulos e ficou fora do placar';
+      'Poza linią: pominięto fragmenty, więc poza rankingiem';
 
   @override
-  String get apartOldCount =>
-      'Fora da linha: a nota era calculada de outro jeito';
+  String get apartOldCount => 'Poza linią: wynik liczono inaczej';
 
   @override
-  String get oddNoVoice => 'Fora da linha: quase não se ouviu voz';
+  String get oddNoVoice => 'Poza linią: prawie nie było słychać głosu';
 
   @override
-  String get oddFarBelow => 'Fora da linha: muito abaixo das sessões vizinhas';
+  String get oddFarBelow => 'Poza linią: znacznie poniżej sąsiednich sesji';
 
   @override
-  String get scaleRest => 'Pausa para respirar';
+  String get scaleRest => 'Przerwa na oddech';
 
   @override
   String get scaleRestHint =>
-      'Entre uma repetição e outra. Escalas que só mudam nisso ficam no mesmo placar';
+      'Między powtórzeniami. Gamy, które różnią się tylko tym, mają wspólny ranking';
 
   @override
   String scaleRestTitle(String s) {
-    return 'pausa $s';
+    return 'przerwa $s';
   }
 }
