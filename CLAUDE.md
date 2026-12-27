@@ -482,6 +482,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Curva da voz original pelo SwiftF0 (`Curve::of_voice`, `swiftf0::read_all`): a rede vê 7 quadros para cada lado, sem alisar nem
   tirar trecho curto (o dono quer ver o que a voz faz). Nada fica em disco: ela sai do vocal a cada música aberta. Contra o gabarito
   exato (212 s, voz limpa / de festa): furos 11,2 -> 8,3% / 33,0 -> 16,4%; oitava errada 1,5 -> 0% / 4,8 -> 0%; altura onde não há nota
-  0 -> 0% / 1,6 -> 12,9%. Medir em músicas: `cargo run --release -p koq-cli --example original_curve -- PASTA [QUANTAS]`.
+  0 -> 0% / 1,6 -> 12,9%. Em 16 músicas do dono, de 16 artistas (média, % do tempo das notas): furos 48,7 -> 32,5; perto da nota do
+  `.txt` 29,6 -> 37,3; longe 21,7 -> 30,2; saltos por minuto 52 -> 12 (de oitava, 41 -> 3). Onde os dois têm altura acertam igual
+  (56,6 e 57,3%); onde só o SwiftF0 tem, 42,9%. Leva 2 a 7 s por música (YIN, 1 s). Medir em músicas: `cargo run --release -p koq-cli --example original_curve -- PASTA [QUANTAS]`.
 - Ouvir uma gravação daqui usa a `.curva` para tudo (até a 0.32 só o embalo; a curva e a nota eram refeitas pelo YIN).
 - Busca (`_Match` em `library.dart`): começo do título, palavra do título, título ou artista, só a letra (com a frase achada).
