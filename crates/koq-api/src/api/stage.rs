@@ -49,8 +49,6 @@ pub struct SongView {
     pub voice_wave: Vec<f32>,
     /// A curva da voz original começa à mostra.
     pub show_original: bool,
-    /// O ponteiro de afinação começa à mostra.
-    pub show_needle: bool,
     /// Os mostradores de embalo e de cobertura aparecem.
     pub show_momentum: bool,
     /// Em que dificuldade: a de agora ao cantar, a de quem cantou ao ouvir.

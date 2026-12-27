@@ -217,7 +217,6 @@ class SettingsView {
   final bool sameVolume;
   final bool fullScreen;
   final bool showOriginal;
-  final bool showNeedle;
   final bool showMomentum;
   final Difficulty difficulty;
 
@@ -266,7 +265,6 @@ class SettingsView {
     required this.sameVolume,
     required this.fullScreen,
     required this.showOriginal,
-    required this.showNeedle,
     required this.showMomentum,
     required this.difficulty,
     required this.gaugeScale,
@@ -305,7 +303,6 @@ class SettingsView {
       sameVolume.hashCode ^
       fullScreen.hashCode ^
       showOriginal.hashCode ^
-      showNeedle.hashCode ^
       showMomentum.hashCode ^
       difficulty.hashCode ^
       gaugeScale.hashCode ^
@@ -346,7 +343,6 @@ class SettingsView {
           sameVolume == other.sameVolume &&
           fullScreen == other.fullScreen &&
           showOriginal == other.showOriginal &&
-          showNeedle == other.showNeedle &&
           showMomentum == other.showMomentum &&
           difficulty == other.difficulty &&
           gaugeScale == other.gaugeScale &&
@@ -407,9 +403,6 @@ enum Toggle {
 
   /// A curva da voz original começa à mostra.
   showOriginal,
-
-  /// O ponteiro de afinação começa à mostra.
-  showNeedle,
 
   /// Os mostradores de embalo e de cobertura aparecem ao cantar e ao ouvir.
   showMomentum,

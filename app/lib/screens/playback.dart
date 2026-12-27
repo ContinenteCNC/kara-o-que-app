@@ -279,10 +279,8 @@ class _PlaybackScreenState extends State<PlaybackScreen>
       LogicalKeyboardKey.pageUp => (() => _setSongGain(_songGain + 1), true),
       LogicalKeyboardKey.pageDown => (() => _setSongGain(_songGain - 1), true),
       LogicalKeyboardKey.space => (_toggle, false),
-      LogicalKeyboardKey.arrowLeft ||
-      LogicalKeyboardKey.comma => (() => _line(-1), false),
-      LogicalKeyboardKey.arrowRight ||
-      LogicalKeyboardKey.period => (() => _line(1), false),
+      LogicalKeyboardKey.arrowLeft => (() => _line(-1), false),
+      LogicalKeyboardKey.arrowRight => (() => _line(1), false),
       _ => (null, false),
     };
     if (action == null) return KeyEventResult.ignored;

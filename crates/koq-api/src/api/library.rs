@@ -92,8 +92,12 @@ pub struct SongCard {
     /// Primeiro lugar.
     pub record: Option<i64>,
     pub record_by: Option<String>,
-    /// Artista, título e letra como [`fold`] os deixa, para a busca.
-    pub key: String,
+    /// Título, artista e letra como [`fold`] os deixa, para a busca.
+    pub title_key: String,
+    pub artist_key: String,
+    pub lyrics_key: String,
+    /// A letra, uma frase por linha.
+    pub lyrics: String,
     /// Hash das notas: o mesmo código da música no placar online.
     pub hash: Option<String>,
 }
@@ -123,12 +127,14 @@ pub fn list_songs() -> Result<Library, AppError> {
         .filter(|s| s.exercise)
         .map(|s| (&*s.txt, s.hash.as_deref()));
     filled += data()?.db.mark_exercises(exercises)?;
+    filled += data()?.db.forgive_skipped_rests()?;
     let leaders = if filled > 0 {
         data()?.db.leaders()?
     } else {
         leaders
     };
     let cards = found.into_iter().map(|s| {
+        let [title_key, artist_key, lyrics_key] = s.keys;
         let path = koq_store::song_key(&s.txt).unwrap_or_default();
         let by_hash = s.hash.as_ref().and_then(|h| leaders.get(h));
         let leader = by_hash.or_else(|| leaders.get(&path));
@@ -149,7 +155,10 @@ pub fn list_songs() -> Result<Library, AppError> {
             sung: sung.contains(&path),
             record: leader.map(|r| r.score),
             record_by: leader.map(|r| r.user_name.clone()),
-            key: s.key,
+            title_key,
+            artist_key,
+            lyrics_key,
+            lyrics: s.lyrics,
             hash: s.hash,
         }
     });

@@ -2480,36 +2480,6 @@ abstract class Texts {
   /// **'C muda durante a música; vale também nas gravações'**
   String get showOriginalHint;
 
-  /// No description provided for @keyNeedle.
-  ///
-  /// In pt, this message translates to:
-  /// **'ponteiro'**
-  String get keyNeedle;
-
-  /// No description provided for @needleShown.
-  ///
-  /// In pt, this message translates to:
-  /// **'Ponteiro de afinação à mostra'**
-  String get needleShown;
-
-  /// No description provided for @needleHidden.
-  ///
-  /// In pt, this message translates to:
-  /// **'Ponteiro de afinação escondido'**
-  String get needleHidden;
-
-  /// No description provided for @showNeedle.
-  ///
-  /// In pt, this message translates to:
-  /// **'Mostrar o ponteiro de afinação'**
-  String get showNeedle;
-
-  /// No description provided for @showNeedleHint.
-  ///
-  /// In pt, this message translates to:
-  /// **'De -1 a +1 semitom do centro da nota; P muda durante a música. Não muda a nota'**
-  String get showNeedleHint;
-
   /// No description provided for @cover.
   ///
   /// In pt, this message translates to:

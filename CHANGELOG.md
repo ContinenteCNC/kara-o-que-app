@@ -1,5 +1,16 @@
 # Histórico
 
+## 0.33.0 (em teste)
+
+- Pular para a frente uma parte sem notas (introdução, solo) não tira mais a sessão do placar local nem do mundial. Pular por cima
+  de uma nota que pontua, ou voltar, continua tirando (pedido do dono).
+- As sessões da 0.32 guardadas para o placar em que só isso foi pulado passam a valer: dá para enviá-las pelo Histórico.
+- Sai o ponteiro de afinação: a cor da curva faz o papel dele (pedido do dono).
+- Pular de frase ao cantar e ao ouvir: só pelas setas; saem o ponto e a vírgula, que faziam o mesmo. Em Antes de cantar eles
+  continuam mudando o andamento.
+- Busca em Músicas: primeiro as que têm o texto no título, depois no artista e por último as achadas só pela letra, com o trecho
+  embaixo do artista (pedido do dono).
+
 ## 0.32.1 (em teste, branch swiftf0)
 
 - O rodapé de cada tela agora é clicável: cada comando funciona com um clique, como com a tecla. Os volumes ganharam − e +.

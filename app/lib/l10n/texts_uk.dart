@@ -1355,22 +1355,6 @@ class TextsUk extends Texts {
   String get showOriginalHint => 'C перемикає під час пісні; діє й для записів';
 
   @override
-  String get keyNeedle => 'стрілка строю';
-
-  @override
-  String get needleShown => 'Стрілку строю показано';
-
-  @override
-  String get needleHidden => 'Стрілку строю приховано';
-
-  @override
-  String get showNeedle => 'Показувати стрілку строю';
-
-  @override
-  String get showNeedleHint =>
-      'Від -1 до +1 півтону від центру ноти; P перемикає під час пісні. Не змінює бали';
-
-  @override
   String get cover => 'Покриття';
 
   @override

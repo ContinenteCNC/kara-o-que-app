@@ -1363,22 +1363,6 @@ class TextsDe extends Texts {
       'C schaltet während des Lieds um; gilt auch für Aufnahmen';
 
   @override
-  String get keyNeedle => 'Stimmnadel';
-
-  @override
-  String get needleShown => 'Stimmnadel sichtbar';
-
-  @override
-  String get needleHidden => 'Stimmnadel ausgeblendet';
-
-  @override
-  String get showNeedle => 'Stimmnadel zeigen';
-
-  @override
-  String get showNeedleHint =>
-      'Von -1 bis +1 Halbton um die Mitte der Note; P schaltet während des Lieds um. Ändert die Punkte nicht';
-
-  @override
   String get cover => 'Abdeckung';
 
   @override

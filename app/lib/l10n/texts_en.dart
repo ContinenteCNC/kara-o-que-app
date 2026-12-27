@@ -1352,22 +1352,6 @@ class TextsEn extends Texts {
       'C switches during the song; also applies to recordings';
 
   @override
-  String get keyNeedle => 'tuning needle';
-
-  @override
-  String get needleShown => 'Tuning needle shown';
-
-  @override
-  String get needleHidden => 'Tuning needle hidden';
-
-  @override
-  String get showNeedle => 'Show the tuning needle';
-
-  @override
-  String get showNeedleHint =>
-      'From -1 to +1 semitone off the note\'s center; P switches during the song. Does not change the score';
-
-  @override
   String get cover => 'Coverage';
 
   @override

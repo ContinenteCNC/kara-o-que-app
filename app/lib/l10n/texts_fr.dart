@@ -1363,22 +1363,6 @@ class TextsFr extends Texts {
       'C bascule pendant la chanson ; vaut aussi pour les enregistrements';
 
   @override
-  String get keyNeedle => 'aiguille de justesse';
-
-  @override
-  String get needleShown => 'Aiguille de justesse affichée';
-
-  @override
-  String get needleHidden => 'Aiguille de justesse masquée';
-
-  @override
-  String get showNeedle => 'Afficher l’aiguille de justesse';
-
-  @override
-  String get showNeedleHint =>
-      'De -1 à +1 demi-ton du centre de la note ; P bascule pendant la chanson. Ne change pas le score';
-
-  @override
   String get cover => 'Couverture';
 
   @override

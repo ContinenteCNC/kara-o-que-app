@@ -1362,22 +1362,6 @@ class TextsNl extends Texts {
       'C wisselt tijdens het nummer; geldt ook voor opnames';
 
   @override
-  String get keyNeedle => 'stemnaald';
-
-  @override
-  String get needleShown => 'Stemnaald zichtbaar';
-
-  @override
-  String get needleHidden => 'Stemnaald verborgen';
-
-  @override
-  String get showNeedle => 'De stemnaald tonen';
-
-  @override
-  String get showNeedleHint =>
-      'Van -1 tot +1 halve toon rond het midden van de noot; P wisselt tijdens het nummer. Verandert de score niet';
-
-  @override
   String get cover => 'Dekking';
 
   @override

@@ -4,7 +4,7 @@ use crate::config::Config;
 use crate::curve::SungCurve;
 use crate::songs::Files;
 use crate::{Result, StoreError, now, song_key, write_atomic};
-use koq_core::summary::{chart, song_hash};
+use koq_core::summary::{chart, song_from_chart, song_hash};
 use koq_core::ultrastar::Song;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -219,6 +219,35 @@ impl Meta {
             meta.vocals_original = mark(&files.vocals)?;
         }
         Ok(meta)
+    }
+
+    /// Quanta música foi pulada (s), se nenhum pulo voltou nem passou por cima de uma nota que pontua. `None` = algum
+    /// passou, ou não dá para saber: sem a receita, ou fora do andamento (ou da pausa da escala) em que ela está.
+    pub fn rests_skipped(&self) -> Option<f64> {
+        /// Uma diferença menor é áudio perdido ou o acerto dos relógios, não um pulo (s).
+        const AHEAD: f64 = 0.25;
+        const BACK: f64 = 0.05;
+        let recipe = self.recipe.as_ref()?;
+        if self.speed.is_some_and(|s| s != 100) || recipe.rest_ms.is_some() || self.samplerate == 0
+        {
+            return None;
+        }
+        let song = song_from_chart(&recipe.chart, recipe.start_s, "", "")?;
+        let seconds = |samples: i64| samples as f64 / f64::from(self.samplerate);
+        let mut skipped = 0.0;
+        for pair in self.segments.windows(2) {
+            // Sem a latência, para voltar ao ponto da música em que a voz foi cantada.
+            let from = seconds(pair[0][0] + pair[0][1] - self.latency_applied_samples);
+            let to = seconds(pair[1][0] - self.latency_applied_samples);
+            if (-BACK..AHEAD).contains(&(to - from)) {
+                continue;
+            }
+            if !song.only_rests(from, to) {
+                return None;
+            }
+            skipped += to - from;
+        }
+        Some(skipped)
     }
 
     /// 0 a 10000; as gravações mais antigas só tinham a nota em %.

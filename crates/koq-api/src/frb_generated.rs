@@ -7386,7 +7386,6 @@ impl SseDecode for crate::api::settings::SettingsView {
         let mut var_sameVolume = <bool>::sse_decode(deserializer);
         let mut var_fullScreen = <bool>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
-        let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_showMomentum = <bool>::sse_decode(deserializer);
         let mut var_difficulty = <crate::api::settings::Difficulty>::sse_decode(deserializer);
         let mut var_gaugeScale = <f64>::sse_decode(deserializer);
@@ -7422,7 +7421,6 @@ impl SseDecode for crate::api::settings::SettingsView {
             same_volume: var_sameVolume,
             full_screen: var_fullScreen,
             show_original: var_showOriginal,
-            show_needle: var_showNeedle,
             show_momentum: var_showMomentum,
             difficulty: var_difficulty,
             gauge_scale: var_gaugeScale,
@@ -7577,7 +7575,10 @@ impl SseDecode for crate::api::library::SongCard {
         let mut var_sung = <bool>::sse_decode(deserializer);
         let mut var_record = <Option<i64>>::sse_decode(deserializer);
         let mut var_recordBy = <Option<String>>::sse_decode(deserializer);
-        let mut var_key = <String>::sse_decode(deserializer);
+        let mut var_titleKey = <String>::sse_decode(deserializer);
+        let mut var_artistKey = <String>::sse_decode(deserializer);
+        let mut var_lyricsKey = <String>::sse_decode(deserializer);
+        let mut var_lyrics = <String>::sse_decode(deserializer);
         let mut var_hash = <Option<String>>::sse_decode(deserializer);
         return crate::api::library::SongCard {
             txt: var_txt,
@@ -7589,7 +7590,10 @@ impl SseDecode for crate::api::library::SongCard {
             sung: var_sung,
             record: var_record,
             record_by: var_recordBy,
-            key: var_key,
+            title_key: var_titleKey,
+            artist_key: var_artistKey,
+            lyrics_key: var_lyricsKey,
+            lyrics: var_lyrics,
             hash: var_hash,
         };
     }
@@ -7613,7 +7617,6 @@ impl SseDecode for crate::api::stage::SongView {
         let mut var_wave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_voiceWave = <Vec<f32>>::sse_decode(deserializer);
         let mut var_showOriginal = <bool>::sse_decode(deserializer);
-        let mut var_showNeedle = <bool>::sse_decode(deserializer);
         let mut var_showMomentum = <bool>::sse_decode(deserializer);
         let mut var_difficulty = <crate::api::settings::Difficulty>::sse_decode(deserializer);
         let mut var_gaugeScale = <f64>::sse_decode(deserializer);
@@ -7660,7 +7663,6 @@ impl SseDecode for crate::api::stage::SongView {
             wave: var_wave,
             voice_wave: var_voiceWave,
             show_original: var_showOriginal,
-            show_needle: var_showNeedle,
             show_momentum: var_showMomentum,
             difficulty: var_difficulty,
             gauge_scale: var_gaugeScale,
@@ -7719,11 +7721,10 @@ impl SseDecode for crate::api::settings::Toggle {
             2 => crate::api::settings::Toggle::SameVolume,
             3 => crate::api::settings::Toggle::FullScreen,
             4 => crate::api::settings::Toggle::ShowOriginal,
-            5 => crate::api::settings::Toggle::ShowNeedle,
-            6 => crate::api::settings::Toggle::ShowMomentum,
-            7 => crate::api::settings::Toggle::Monitor,
-            8 => crate::api::settings::Toggle::GreenHits,
-            9 => crate::api::settings::Toggle::UsdbAutoPrepare,
+            5 => crate::api::settings::Toggle::ShowMomentum,
+            6 => crate::api::settings::Toggle::Monitor,
+            7 => crate::api::settings::Toggle::GreenHits,
+            8 => crate::api::settings::Toggle::UsdbAutoPrepare,
             _ => unreachable!("Invalid variant for Toggle: {}", inner),
         };
     }
@@ -9394,7 +9395,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingsView {
             self.same_volume.into_into_dart().into_dart(),
             self.full_screen.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
-            self.show_needle.into_into_dart().into_dart(),
             self.show_momentum.into_into_dart().into_dart(),
             self.difficulty.into_into_dart().into_dart(),
             self.gauge_scale.into_into_dart().into_dart(),
@@ -9596,7 +9596,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::library::SongCard {
             self.sung.into_into_dart().into_dart(),
             self.record.into_into_dart().into_dart(),
             self.record_by.into_into_dart().into_dart(),
-            self.key.into_into_dart().into_dart(),
+            self.title_key.into_into_dart().into_dart(),
+            self.artist_key.into_into_dart().into_dart(),
+            self.lyrics_key.into_into_dart().into_dart(),
+            self.lyrics.into_into_dart().into_dart(),
             self.hash.into_into_dart().into_dart(),
         ]
         .into_dart()
@@ -9629,7 +9632,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::stage::SongView {
             self.wave.into_into_dart().into_dart(),
             self.voice_wave.into_into_dart().into_dart(),
             self.show_original.into_into_dart().into_dart(),
-            self.show_needle.into_into_dart().into_dart(),
             self.show_momentum.into_into_dart().into_dart(),
             self.difficulty.into_into_dart().into_dart(),
             self.gauge_scale.into_into_dart().into_dart(),
@@ -9700,11 +9702,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::settings::Toggle {
             Self::SameVolume => 2.into_dart(),
             Self::FullScreen => 3.into_dart(),
             Self::ShowOriginal => 4.into_dart(),
-            Self::ShowNeedle => 5.into_dart(),
-            Self::ShowMomentum => 6.into_dart(),
-            Self::Monitor => 7.into_dart(),
-            Self::GreenHits => 8.into_dart(),
-            Self::UsdbAutoPrepare => 9.into_dart(),
+            Self::ShowMomentum => 5.into_dart(),
+            Self::Monitor => 6.into_dart(),
+            Self::GreenHits => 7.into_dart(),
+            Self::UsdbAutoPrepare => 8.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -11321,7 +11322,6 @@ impl SseEncode for crate::api::settings::SettingsView {
         <bool>::sse_encode(self.same_volume, serializer);
         <bool>::sse_encode(self.full_screen, serializer);
         <bool>::sse_encode(self.show_original, serializer);
-        <bool>::sse_encode(self.show_needle, serializer);
         <bool>::sse_encode(self.show_momentum, serializer);
         <crate::api::settings::Difficulty>::sse_encode(self.difficulty, serializer);
         <f64>::sse_encode(self.gauge_scale, serializer);
@@ -11449,7 +11449,10 @@ impl SseEncode for crate::api::library::SongCard {
         <bool>::sse_encode(self.sung, serializer);
         <Option<i64>>::sse_encode(self.record, serializer);
         <Option<String>>::sse_encode(self.record_by, serializer);
-        <String>::sse_encode(self.key, serializer);
+        <String>::sse_encode(self.title_key, serializer);
+        <String>::sse_encode(self.artist_key, serializer);
+        <String>::sse_encode(self.lyrics_key, serializer);
+        <String>::sse_encode(self.lyrics, serializer);
         <Option<String>>::sse_encode(self.hash, serializer);
     }
 }
@@ -11472,7 +11475,6 @@ impl SseEncode for crate::api::stage::SongView {
         <Vec<f32>>::sse_encode(self.wave, serializer);
         <Vec<f32>>::sse_encode(self.voice_wave, serializer);
         <bool>::sse_encode(self.show_original, serializer);
-        <bool>::sse_encode(self.show_needle, serializer);
         <bool>::sse_encode(self.show_momentum, serializer);
         <crate::api::settings::Difficulty>::sse_encode(self.difficulty, serializer);
         <f64>::sse_encode(self.gauge_scale, serializer);
@@ -11525,11 +11527,10 @@ impl SseEncode for crate::api::settings::Toggle {
                 crate::api::settings::Toggle::SameVolume => 2,
                 crate::api::settings::Toggle::FullScreen => 3,
                 crate::api::settings::Toggle::ShowOriginal => 4,
-                crate::api::settings::Toggle::ShowNeedle => 5,
-                crate::api::settings::Toggle::ShowMomentum => 6,
-                crate::api::settings::Toggle::Monitor => 7,
-                crate::api::settings::Toggle::GreenHits => 8,
-                crate::api::settings::Toggle::UsdbAutoPrepare => 9,
+                crate::api::settings::Toggle::ShowMomentum => 5,
+                crate::api::settings::Toggle::Monitor => 6,
+                crate::api::settings::Toggle::GreenHits => 7,
+                crate::api::settings::Toggle::UsdbAutoPrepare => 8,
                 _ => {
                     unimplemented!("");
                 }

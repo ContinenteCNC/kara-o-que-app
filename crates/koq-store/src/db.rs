@@ -1,5 +1,6 @@
 //! Cantores, sessões e recordes num SQLite com as mesmas tabelas do Karaokê 1.x (`profiles.py`).
 
+use crate::recordings::Recording;
 use crate::{Result, StoreError, now, song_key};
 use koq_core::momentum::{Momentum, Rules};
 use rusqlite::{Connection, OptionalExtension, Row, params};
@@ -169,6 +170,7 @@ pub struct Session {
     pub calc: i64,
     pub completed: bool,
     pub ranked: bool,
+    /// Só os pulos que tiram do placar: para trás ou por cima de uma nota ([`koq_core::ultrastar::Song::only_rests`]).
     pub seeks: i64,
     /// Semitons.
     pub transpose: i64,
@@ -949,6 +951,40 @@ impl Db {
         Ok(n)
     }
 
+    /// Até a 0.32 todo pulo tirava a sessão do placar mundial. Nas guardadas para o placar, os trechos da gravação dizem
+    /// se os pulos só passaram por partes sem nota: essas passam a valer, como as de hoje. Devolve quantas mudaram.
+    pub fn forgive_skipped_rests(&self) -> Result<usize> {
+        let mut q = self.sql.prepare(
+            "SELECT id, recording_json, summary FROM sessions WHERE seeks > 0 AND ranked = 1 \
+             AND completed = 1 AND calc = ?1 AND recording_json IS NOT NULL \
+             AND karaoke_version LIKE '0.32.%'",
+        )?;
+        let rows = q.query_map([CALC], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get::<_, Option<String>>(2)?))
+        })?;
+        let rows: Vec<(i64, String, Option<String>)> = rows.collect::<rusqlite::Result<_>>()?;
+        let mut n = 0;
+        for (id, json, summary) in rows {
+            let recording = Recording::open(Path::new(&json)).ok();
+            let Some(skipped) = recording.and_then(|r| r.meta.rests_skipped()) else {
+                continue;
+            };
+            // O tempo é conferido contra a música inteira, como se o trecho pulado tivesse tocado.
+            let summary = summary.map(|text| match crate::summary::from_json(&text) {
+                Some(mut s) => {
+                    s.elapsed_s += skipped;
+                    crate::summary::to_json(&s)
+                }
+                None => text,
+            });
+            n += self.sql.execute(
+                "UPDATE sessions SET seeks = 0, summary = ?1 WHERE id = ?2",
+                params![summary, id],
+            )?;
+        }
+        Ok(n)
+    }
+
     /// Melhor nota do cantor na música.
     pub fn best(&self, user: i64, song: SongRef) -> Result<Option<i64>> {
         Ok(self.sql.query_row(
@@ -1102,6 +1138,64 @@ mod tests {
             change(&mut s);
             assert!(!s.can_upload());
         }
+    }
+
+    #[test]
+    fn old_sessions_that_only_skipped_rests_count() {
+        use crate::recordings::{Meta, Recipe, Sung, save};
+        use koq_core::score::Scorer;
+        use koq_core::summary::Summary;
+        use koq_core::ultrastar::Song;
+        // Notas de 1 s em 10 e 11 e, depois de um solo, em 40.
+        let song =
+            Song::parse(b"#BPM:15\n#GAP:10000\n: 0 1 0 a\n: 1 1 4 b\n- 2\n: 30 1 7 c\n").unwrap();
+        let folder = std::env::temp_dir().join(format!("koq-pulos-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let db = db();
+        let user = db.add_user("A").unwrap();
+        let add = |k: u32, segments: &[[i64; 2]], ranked, version: &str| {
+            let at = format!("2026-12-27T10:00:0{k}");
+            let sung = Sung {
+                rate: 100,
+                length: 6000,
+                segments,
+                retakes: false,
+                latency_ms: 50.0,
+            };
+            let files = crate::songs::Files::default();
+            let mut meta =
+                Meta::new(Path::new("m/M.txt"), &song, &files, at.clone(), &sung).unwrap();
+            meta.recipe = Some(Recipe::of(&song, None));
+            let saved = save(&folder, meta, |p| std::fs::write(p, b"flac")).unwrap();
+            let summary = Summary::new(&song, &Scorer::new(&song, true), 0, 20.0);
+            let s = Session {
+                seeks: 1,
+                ranked,
+                program_version: Some(version.into()),
+                recording_json: Some(saved.json.to_string_lossy().into_owned()),
+                summary: Some(crate::summary::to_json(&summary)),
+                song_hash: Some(summary.song_hash),
+                ..session(&user, "m/M.txt", &at, 5000)
+            };
+            db.add_session(&s).unwrap()
+        };
+        // Introdução e solo pulados: 5 s + 25 s.
+        let clean = add(1, &[[0, 300], [800, 500], [3800, 2000]], true, "0.32.1");
+        // Por cima da segunda nota; para trás; fora do placar por escolha; feita já com a regra nova.
+        let over = add(2, &[[0, 1100], [3800, 2000]], true, "0.32.1");
+        let back = add(3, &[[0, 3000], [2000, 4000]], true, "0.32.1");
+        let chosen = add(4, &[[0, 300], [800, 5000]], false, "0.32.1");
+        let new = add(5, &[[0, 300], [800, 5000]], true, "0.33.0");
+        assert_eq!(db.forgive_skipped_rests().unwrap(), 1);
+        assert_eq!(db.forgive_skipped_rests().unwrap(), 0);
+        let read = |id| db.session(id).unwrap().unwrap();
+        assert!(read(clean).can_upload());
+        let summary = crate::summary::from_json(&read(clean).summary.unwrap()).unwrap();
+        assert!((summary.elapsed_s - 50.0).abs() < 0.01, "{summary:?}");
+        for id in [over, back, chosen, new] {
+            assert_eq!(read(id).seeks, 1, "{id}");
+        }
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]

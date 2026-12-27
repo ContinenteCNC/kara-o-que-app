@@ -75,8 +75,10 @@ pub struct Entry {
     pub broken: bool,
     /// [`koq_core::summary::song_hash`]; `None` se o `.txt` tem erro.
     pub hash: Option<String>,
-    /// Artista, título e letra sem acentos nem maiúsculas, para a busca.
-    pub key: String,
+    /// Título, artista e letra sem acentos nem maiúsculas, para a busca.
+    pub keys: [String; 3],
+    /// A letra, uma frase por linha.
+    pub lyrics: String,
     /// Escala de treino ([`koq_core::scale::is_exercise`]).
     pub exercise: bool,
     /// Pausa entre repetições da escala, se não é a padrão (ms): não entra no hash.
@@ -193,7 +195,8 @@ fn read(txt: &Path) -> Result<Option<Entry>> {
             return Ok(Some(Entry {
                 txt: txt.to_owned(),
                 artist: "?".into(),
-                key: fold(&title),
+                keys: [fold(&title), String::new(), String::new()],
+                lyrics: String::new(),
                 title: title.into_owned(),
                 audio: Audio::Missing,
                 music: None,
@@ -210,9 +213,11 @@ fn read(txt: &Path) -> Result<Option<Entry>> {
     let files = Files::of(txt, &song);
     let artist = song.tag("ARTIST").unwrap_or("?").to_owned();
     let title = song.tag("TITLE").unwrap_or("?").to_owned();
+    let lyrics = lyrics(&song);
     Ok(Some(Entry {
         txt: txt.to_owned(),
-        key: fold(&format!("{artist} {title} {}", lyrics(&song))),
+        keys: [&title, &artist, &lyrics].map(|t| fold(t)),
+        lyrics,
         artist,
         title,
         audio: files.audio(),
@@ -231,7 +236,7 @@ fn has_header(bytes: &[u8]) -> bool {
     text.contains("#TITLE:") && text.contains("#BPM:")
 }
 
-/// A letra corrida. `~` prolonga a sílaba anterior e não é texto.
+/// A letra, uma frase por linha. `~` prolonga a sílaba anterior e não é texto.
 fn lyrics(song: &Song) -> String {
     let mut out = String::new();
     for line in &song.lines {
@@ -240,7 +245,7 @@ fn lyrics(song: &Song) -> String {
                 out.push_str(&n.text);
             }
         }
-        out.push(' ');
+        out.push('\n');
     }
     out.replace('~', "")
 }
@@ -306,7 +311,9 @@ mod tests {
                 ("C", Audio::Missing, false),
             ]
         );
-        assert_eq!(all[1].key.trim(), "ebano a coracao");
+        let keys = all[1].keys.each_ref().map(|k| k.trim());
+        assert_eq!(keys, ["a", "ebano", "coracao"]);
+        assert_eq!(all[1].lyrics.trim(), "Coração");
         assert!(all[1].music.as_ref().unwrap().ends_with("i.mp3"));
         // A e B têm as mesmas notas: a mesma música para o placar.
         assert_eq!(all[1].hash.as_ref().map(String::len), Some(64));

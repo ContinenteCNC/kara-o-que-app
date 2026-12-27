@@ -465,7 +465,6 @@ class _Rust extends Fake implements RustLibApi {
     sameVolume: true,
     fullScreen: false,
     showOriginal: true,
-    showNeedle: true,
     showMomentum: true,
     gaugeScale: 1,
     difficulty: Difficulty.easy,
@@ -970,7 +969,10 @@ SongCard _song(String txt, String title, Situation s, {int? record}) =>
       sung: record != null,
       record: record,
       recordBy: record == null ? null : 'Ana',
-      key: 'banda aurora ${title.toLowerCase()} quando a luz',
+      titleKey: title.toLowerCase(),
+      artistKey: 'banda aurora',
+      lyricsKey: 'o mar chegou\nquando a luz',
+      lyrics: 'O mar chegou\nQuando a luz',
       hash: 'h-$txt',
     );
 
@@ -1043,7 +1045,6 @@ class _Stage extends Fake implements Stage {
     wave: Float32List.fromList([.2, .8, 1, .4]),
     voiceWave: Float32List.fromList([0, .5, .3, 0]),
     showOriginal: true,
-    showNeedle: showNeedle,
     showMomentum: showMomentum,
     gaugeScale: gaugeScale,
     difficulty: difficulty,
@@ -1108,12 +1109,10 @@ class _Stage extends Fake implements Stage {
   bool showMomentum = true;
   double gaugeScale = 1;
   Difficulty difficulty = Difficulty.hard;
-  bool showNeedle = true;
 
-  /// Como nas imagens do README: voz cantada, mostradores acesos e o ponteiro escondido, como vem de fábrica.
+  /// Como nas imagens do README: voz cantada e mostradores acesos.
   void showOff() {
     difficulty = Difficulty.easy;
-    showNeedle = false;
     momentum = 18;
     cover = .63;
     t = 5.45;
@@ -1581,13 +1580,35 @@ void main() {
   ) async {
     await start(tester);
     expect(find.text('Todas  3'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'LUZ mar');
+    await tester.enterText(find.byType(TextField), 'LUZ setem');
     await tester.pump();
     expect(find.text('Mar de Setembro'), findsOneWidget);
     expect(find.text('Luz de Neon'), findsNothing);
     await key(tester, LogicalKeyboardKey.enter);
     expect(find.textContaining('não está na pasta'), findsOneWidget);
     expect(rust.opened, 0);
+  });
+
+  testWidgets('a busca põe o título antes da letra e mostra o trecho', (
+    tester,
+  ) async {
+    await start(tester);
+    double top(String t) => tester.getTopLeft(find.text(t)).dy;
+    // Sem busca, a ordem de sempre.
+    expect(top('Luz de Neon'), lessThan(top('Mar de Setembro')));
+    expect(find.text('“O mar chegou”'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'mar');
+    await tester.pump();
+    expect(top('Mar de Setembro'), lessThan(top('Luz de Neon')));
+    expect(top('Luz de Neon'), lessThan(top('Canção do Céu')));
+    // Só nas duas que a busca achou pela letra.
+    expect(find.text('“O mar chegou”'), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
+    // Uma palavra do meio do título vem antes da letra; o artista acha todas, sem trecho.
+    await tester.enterText(find.byType(TextField), 'aurora');
+    await tester.pump();
+    expect(top('Luz de Neon'), lessThan(top('Mar de Setembro')));
+    expect(find.textContaining('“'), findsNothing);
   });
 
   testWidgets('adicionar músicas: avisos antes, andamento depois', (

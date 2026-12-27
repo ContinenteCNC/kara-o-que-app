@@ -616,9 +616,6 @@ class SongView {
   /// A curva da voz original começa à mostra.
   final bool showOriginal;
 
-  /// O ponteiro de afinação começa à mostra.
-  final bool showNeedle;
-
   /// Os mostradores de embalo e de cobertura aparecem.
   final bool showMomentum;
 
@@ -703,7 +700,6 @@ class SongView {
     required this.wave,
     required this.voiceWave,
     required this.showOriginal,
-    required this.showNeedle,
     required this.showMomentum,
     required this.difficulty,
     required this.gaugeScale,
@@ -753,7 +749,6 @@ class SongView {
       wave.hashCode ^
       voiceWave.hashCode ^
       showOriginal.hashCode ^
-      showNeedle.hashCode ^
       showMomentum.hashCode ^
       difficulty.hashCode ^
       gaugeScale.hashCode ^
@@ -805,7 +800,6 @@ class SongView {
           wave == other.wave &&
           voiceWave == other.voiceWave &&
           showOriginal == other.showOriginal &&
-          showNeedle == other.showNeedle &&
           showMomentum == other.showMomentum &&
           difficulty == other.difficulty &&
           gaugeScale == other.gaugeScale &&

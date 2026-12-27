@@ -389,7 +389,6 @@ impl Session {
             wave,
             voice_wave,
             show_original,
-            show_needle: false,
             // Sem as notas (só a voz) não há o que contar.
             show_momentum: show_momentum && self.song.notes.iter().any(|n| n.kind.pitched()),
             gauge_scale,

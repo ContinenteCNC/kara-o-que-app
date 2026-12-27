@@ -170,6 +170,12 @@ impl Song {
         self.notes.last().map_or(0.0, |n| n.end)
     }
 
+    /// Ir de `from` para `to` (s) só pula música sem nota que pontua: é para a frente e não corta nenhuma.
+    pub fn only_rests(&self, from: f64, to: f64) -> bool {
+        let mut scored = self.notes.iter().filter(|n| n.kind.pitched());
+        to >= from && !scored.any(|n| n.end > from && n.start < to)
+    }
+
     /// Nota mais grave e mais aguda entre as que pontuam.
     pub fn range(&self) -> Option<(i32, i32)> {
         let scored = self.notes.iter().filter(|n| n.kind.pitched());
@@ -260,6 +266,18 @@ mod tests {
         // O freestyle (5) não entra na faixa de alturas.
         assert_eq!(s.range(), Some((-3, 2)));
         assert!(s.warnings.is_empty());
+    }
+
+    #[test]
+    fn a_skip_over_rests_is_not_over_notes() {
+        // Notas em 2-3 e 6-7 s; um rap, que não pontua, em 4-5 s.
+        let s = Song::parse(b"#BPM:15\n: 2 1 0 a\nR 4 1 0 b\n: 6 1 4 c\n").unwrap();
+        for (from, to) in [(0.0, 1.5), (3.0, 6.0), (3.2, 4.5), (7.1, 30.0), (4.0, 4.0)] {
+            assert!(s.only_rests(from, to), "{from} {to}");
+        }
+        for (from, to) in [(0.0, 4.0), (2.9, 5.0), (3.5, 6.2), (3.5, 3.1), (0.0, 30.0)] {
+            assert!(!s.only_rests(from, to), "{from} {to}");
+        }
     }
 
     #[test]

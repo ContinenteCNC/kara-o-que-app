@@ -60,11 +60,6 @@ class _SingScreenState extends State<SingScreen>
 
   OriginalVoice? _original;
   late bool _showOriginal = _song.showOriginal;
-  late bool _showNeedle = _song.showNeedle;
-
-  /// Última posição do ponteiro (semitons até o centro da nota) e a nota onde ela foi medida.
-  double _needle = 0;
-  int _needleNote = 0;
   bool _diagnostics = false;
 
   /// Tempo sem quadro novo que já se percebe.
@@ -106,32 +101,6 @@ class _SingScreenState extends State<SingScreen>
   Future<void> _loadOriginal() async {
     final original = await _stage.original();
     if (mounted) setState(() => _original = original);
-  }
-
-  void _toggleNeedle() {
-    setState(() => _showNeedle = !_showNeedle);
-    unawaited(_show(_showNeedle ? tr.needleShown : tr.needleHidden));
-  }
-
-  /// Posição do ponteiro: o último ponto da curva contra a nota que soava nele. Sem voz ou fora
-  /// das notas, fica onde estava (apagado).
-  (double, bool) _needleFor(Frame f) {
-    final i = f.curveT.length - 1;
-    if (i < 0 || f.hz == null) return (_needle, false);
-    final t = f.curveT[i], pitch = f.curvePitch[i];
-    if (pitch.isNaN) return (_needle, false);
-    final notes = _song.notes;
-    if (_needleNote >= notes.length || notes[_needleNote].start > t) {
-      _needleNote = 0;
-    }
-    while (_needleNote < notes.length && notes[_needleNote].end < t) {
-      _needleNote++;
-    }
-    if (_needleNote >= notes.length) return (_needle, false);
-    final n = notes[_needleNote];
-    if (n.start > t || n.kind == NoteKind.free) return (_needle, false);
-    _needle = ((pitch - n.pitch) * 50).roundToDouble() / 50;
-    return (_needle, true);
   }
 
   void _toggleOriginal() {
@@ -262,10 +231,8 @@ class _SingScreenState extends State<SingScreen>
     final action = switch (e.logicalKey) {
       LogicalKeyboardKey.space => _toggle,
       LogicalKeyboardKey.escape || LogicalKeyboardKey.keyR => _pause,
-      LogicalKeyboardKey.arrowLeft ||
-      LogicalKeyboardKey.comma => () => _line(-1),
-      LogicalKeyboardKey.arrowRight ||
-      LogicalKeyboardKey.period => () => _line(1),
+      LogicalKeyboardKey.arrowLeft => () => _line(-1),
+      LogicalKeyboardKey.arrowRight => () => _line(1),
       LogicalKeyboardKey.keyM => () => _volume(
         tr.music,
         music: volumeStep(_music),
@@ -275,7 +242,6 @@ class _SingScreenState extends State<SingScreen>
         vocal: volumeStep(_vocal),
       ),
       LogicalKeyboardKey.keyC when _song.hasVocal => _toggleOriginal,
-      LogicalKeyboardKey.keyP => _toggleNeedle,
       LogicalKeyboardKey.keyL => () {
         setState(() => _greenHits = !_greenHits);
         unawaited(_show(_greenHits ? tr.greenHitsOn : tr.greenHitsOff));
@@ -330,7 +296,6 @@ class _SingScreenState extends State<SingScreen>
                   ('V', tr.keyOriginal),
                   ('C', tr.keyOriginalCurve),
                 ],
-                ('P', tr.keyNeedle),
                 ('G', tr.keyMonitor),
                 ('L', tr.keyGreenHits),
                 ('Shift', tr.keyLouder),
@@ -530,17 +495,6 @@ class _SingScreenState extends State<SingScreen>
           ),
         ),
       ),
-      if (_showNeedle)
-        Positioned(
-          right: 32,
-          bottom: 14,
-          width: 150,
-          height: 84,
-          child: _watch(
-            _needleFor,
-            (n) => CustomPaint(painter: NeedlePainter(n.$1, on: n.$2)),
-          ),
-        ),
       if (_song.showMomentum)
         Positioned(right: 24, top: 8, child: Gauges(_song, _frame)),
       if (_diagnostics)

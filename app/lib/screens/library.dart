@@ -36,7 +36,40 @@ enum _Filter {
   };
 }
 
+/// Onde a busca achou a música, do mais ao menos importante.
+enum _Match { titleStart, titleWord, name, lyrics }
+
+final _notWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+
 extension on SongCard {
+  /// `null` = falta alguma das palavras.
+  _Match? match(List<String> words) {
+    if (words.isEmpty || titleKey.startsWith(words.join(' '))) {
+      return _Match.titleStart;
+    }
+    final title = titleKey.split(_notWord);
+    if (words.every((w) => title.any((t) => t.startsWith(w)))) {
+      return _Match.titleWord;
+    }
+    bool named(String w) => titleKey.contains(w) || artistKey.contains(w);
+    if (words.every(named)) return _Match.name;
+    return words.every((w) => named(w) || lyricsKey.contains(w))
+        ? _Match.lyrics
+        : null;
+  }
+
+  /// A frase da letra com mais palavras da busca, se a música só foi achada por ela.
+  String? found(List<String> words) {
+    if (match(words) != _Match.lyrics) return null;
+    var (best, most) = ('', 0);
+    for (final line in lyrics.split('\n')) {
+      final key = fold(text: line);
+      final n = words.where(key.contains).length;
+      if (n > most) (best, most) = (line.trim(), n);
+    }
+    return most > 0 ? '“$best”' : null;
+  }
+
   bool get canSing =>
       situation == Situation.ready ||
       situation == Situation.noSplit ||
@@ -118,16 +151,22 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
   }
 
-  /// Refaz a lista com o filtro e a busca: todas as palavras, em qualquer ordem, sem acentos.
+  /// As palavras da busca, sem acentos.
+  List<String> _words = const [];
+
+  /// Refaz a lista com o filtro e a busca: todas as palavras, em qualquer ordem. Primeiro as que têm o texto no
+  /// título, depois no artista e por último as achadas só pela letra; em cada grupo, a ordem de sempre.
   void _refresh() {
-    final words = fold(text: _search.text)
+    _words = fold(text: _search.text)
         .split(RegExp(r'\s+'))
         .where((w) => w.isNotEmpty)
         .toList();
-    _shown = [
-      for (final s in _data?.songs ?? const <SongCard>[])
-        if (_filter.accepts(s) && words.every(s.key.contains)) s,
-    ];
+    final groups = <_Match, List<SongCard>>{};
+    for (final s in _data?.songs ?? const <SongCard>[]) {
+      if (!_filter.accepts(s)) continue;
+      if (s.match(_words) case final m?) (groups[m] ??= []).add(s);
+    }
+    _shown = [for (final m in _Match.values) ...?groups[m]];
     _selected = 0;
   }
 
@@ -390,7 +429,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ),
           ),
           child: _columns(
-            SongName(s.title, s.duet ? tr.duetBy(s.artist) : s.artist),
+            SongName(
+              s.title,
+              s.duet ? tr.duetBy(s.artist) : s.artist,
+              found: s.found(_words),
+            ),
             Text(
               s.seconds > 0 ? clock(s.seconds) : '',
               style: inter(14, color: Palco.secondary),

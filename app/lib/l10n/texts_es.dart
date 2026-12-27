@@ -1356,22 +1356,6 @@ class TextsEs extends Texts {
       'C la cambia durante la canción; también vale en las grabaciones';
 
   @override
-  String get keyNeedle => 'aguja de afinación';
-
-  @override
-  String get needleShown => 'Aguja de afinación visible';
-
-  @override
-  String get needleHidden => 'Aguja de afinación oculta';
-
-  @override
-  String get showNeedle => 'Mostrar la aguja de afinación';
-
-  @override
-  String get showNeedleHint =>
-      'De -1 a +1 semitono del centro de la nota; P la cambia durante la canción. No cambia la puntuación';
-
-  @override
   String get cover => 'Cobertura';
 
   @override

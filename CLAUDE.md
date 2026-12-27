@@ -470,3 +470,13 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Nada só pelo teclado (0.31.2, pedido do dono): `KeyHints` é clicável e aperta a tecla por `pressKey`, pelo mesmo caminho do foco.
   Tecla nova no rodapé funciona sozinha; com nome novo, pôr em `KeyHints._named`.
 - READMEs (pedido do dono): NUNCA citar atalhos de teclado; orientar por botões e cliques ("no rodapé, clique em ...").
+
+## Pulos, ponteiro e busca (0.33.0, pedidos do dono 2026-12-27)
+- `Song::only_rests`: pulo para a frente que não corta nenhuma nota que pontua não conta em `seeks` (`Order::Seek`). `sessions.seeks` e
+  `Outcome.jumps` são só os pulos que tiram do placar; tudo o que olha `seeks == 0` continua igual.
+- O trecho pulado soma em `Summary.elapsed_s`, como se tivesse tocado: `TooFast` (aqui e no `check_summary` do servidor) mede contra a
+  música inteira, e um solo pulado no meio seria recusado. Por isso não precisou de SQL.
+- `Db::forgive_skipped_rests` (ao listar as músicas) refaz a conta das sessões da 0.32 pelos `segments` do JSON
+  (`Meta::rests_skipped`). Só as salvas com `ranked`: quem escolheu "fora do placar" fica fora.
+- O ponteiro de afinação foi removido de propósito; `start.show_needle` num config.json antigo é ignorado.
+- Busca (`_Match` em `library.dart`): começo do título, palavra do título, título ou artista, só a letra (com a frase achada).

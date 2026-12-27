@@ -1359,22 +1359,6 @@ class TextsIt extends Texts {
       'C alterna durante la canzone; vale anche per le registrazioni';
 
   @override
-  String get keyNeedle => 'lancetta dell’intonazione';
-
-  @override
-  String get needleShown => 'Lancetta dell’intonazione visibile';
-
-  @override
-  String get needleHidden => 'Lancetta dell’intonazione nascosta';
-
-  @override
-  String get showNeedle => 'Mostra la lancetta dell’intonazione';
-
-  @override
-  String get showNeedleHint =>
-      'Da -1 a +1 semitono dal centro della nota; P alterna durante la canzone. Non cambia il punteggio';
-
-  @override
   String get cover => 'Copertura';
 
   @override

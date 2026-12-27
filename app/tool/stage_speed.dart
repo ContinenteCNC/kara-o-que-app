@@ -60,7 +60,6 @@ SongView _song({required bool on}) => SongView(
   wave: Float32List(0),
   voiceWave: Float32List(0),
   showOriginal: false,
-  showNeedle: false,
   showMomentum: on,
   gaugeScale: 1.4,
   difficulty: Difficulty.easy,

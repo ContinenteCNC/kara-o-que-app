@@ -79,8 +79,6 @@ pub enum Toggle {
     FullScreen,
     /// A curva da voz original começa à mostra.
     ShowOriginal,
-    /// O ponteiro de afinação começa à mostra.
-    ShowNeedle,
     /// Os mostradores de embalo e de cobertura aparecem ao cantar e ao ouvir.
     ShowMomentum,
     /// Retorno da voz ao vivo pela saída do programa.
@@ -99,7 +97,6 @@ impl Toggle {
             Self::SameVolume => ("audio", "same_volume", true),
             Self::FullScreen => ("ui", "fullscreen", false),
             Self::ShowOriginal => ("start", "show_orig", true),
-            Self::ShowNeedle => ("start", "show_needle", false),
             Self::ShowMomentum => ("start", "show_momentum", true),
             Self::Monitor => ("monitor", "on", false),
             Self::GreenHits => ("ui", "green_hits", true),
@@ -220,7 +217,6 @@ pub struct SettingsView {
     pub same_volume: bool,
     pub full_screen: bool,
     pub show_original: bool,
-    pub show_needle: bool,
     pub show_momentum: bool,
     pub difficulty: Difficulty,
     /// Ver [`Number::GaugeScale`].
@@ -274,7 +270,6 @@ pub fn settings() -> Result<SettingsView, AppError> {
         same_volume: Toggle::SameVolume.read(c),
         full_screen: Toggle::FullScreen.read(c),
         show_original: Toggle::ShowOriginal.read(c),
-        show_needle: Toggle::ShowNeedle.read(c),
         show_momentum: Toggle::ShowMomentum.read(c),
         difficulty: Difficulty::of(level(c)),
         gauge_scale: gauge_scale(c),

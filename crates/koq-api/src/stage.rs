@@ -107,10 +107,22 @@ struct View {
     record_failed: bool,
     /// O que atrasou o ponto da música na tela: para `travadas.log`.
     trace: Trace,
-    /// Pulos pedidos pelo cantor nesta tentativa. Áudio perdido no microfone não conta.
+    /// Pulos desta tentativa que a tiram do placar: para trás ou por cima de uma nota que pontua. Áudio perdido no
+    /// microfone não conta.
     seeks: u32,
+    /// Música pulada sem passar por nenhuma nota (s): esses pulos não contam.
+    skipped_s: f64,
     /// Amostras estouradas já vistas e quando apareceu a última: a barra fica vermelha por um tempo.
     clips: (u32, Option<Instant>),
+}
+
+impl View {
+    /// O ponto da música (s) que se ouve agora.
+    fn now(&self) -> f64 {
+        let (at, t, playing) = self.heard;
+        let since = at.elapsed().as_secs_f64().min(MAX_GUESS);
+        if playing { t + since } else { t }
+    }
 }
 
 /// Por quanto tempo a barra do microfone fica vermelha depois de um estouro (s).
@@ -163,7 +175,6 @@ struct Opened {
     timed: Mutex<Arc<Timed>>,
     original: Original,
     show_original: bool,
-    show_needle: bool,
     show_momentum: bool,
     gauge_scale: f64,
     /// Não muda no meio da música, e fica guardada com a sessão.
@@ -507,7 +518,6 @@ impl Running {
             wave: timed.waves[0].clone(),
             voice_wave: timed.waves[1].clone(),
             show_original: o.show_original,
-            show_needle: o.show_needle,
             show_momentum: o.show_momentum,
             gauge_scale: o.gauge_scale,
             difficulty: Difficulty::of(o.mode.level),
@@ -557,9 +567,7 @@ impl Running {
             .1
             .is_some_and(|at| at.elapsed().as_secs_f64() < CLIP_SHOWN);
         let scorer = &v.live.scorer;
-        let (at, t, playing) = v.heard;
-        let since = at.elapsed().as_secs_f64().min(MAX_GUESS);
-        let t = if playing { t + since } else { t };
+        let (t, playing) = (v.now(), v.heard.2);
         let (from, to) = (t - before, t + after);
         let (mut curve_t, mut curve_pitch) = (Vec::new(), Vec::new());
         for p in v.live.points(from, to) {
@@ -769,16 +777,7 @@ fn start(
         loopback: options.loopback,
         ..audio_options(options.output.clone())?
     };
-    let (
-        settings,
-        mut volumes,
-        delay_ms,
-        show_original,
-        show_needle,
-        show_momentum,
-        gauge_scale,
-        mode,
-    ) = {
+    let (settings, mut volumes, delay_ms, show_original, show_momentum, gauge_scale, mode) = {
         let d = data()?;
         let c = &d.config;
         let default = Settings::default();
@@ -798,7 +797,6 @@ fn start(
             volumes,
             delay,
             Toggle::ShowOriginal.read(c),
-            Toggle::ShowNeedle.read(c),
             Toggle::ShowMomentum.read(c),
             gauge_scale(c),
             Mode::now(level(c)),
@@ -844,6 +842,7 @@ fn start(
         record_failed: false,
         trace: Trace::default(),
         seeks: 0,
+        skipped_s: 0.0,
         clips: (0, None),
     };
     let timed = Timed {
@@ -859,7 +858,6 @@ fn start(
         timed: Mutex::new(Arc::new(timed)),
         original: Original::default(),
         show_original,
-        show_needle,
         show_momentum,
         gauge_scale,
         mode,
@@ -977,9 +975,19 @@ impl Thread {
             Order::Play => self.tell(Command::Play),
             Order::Pause => self.tell(Command::Pause),
             Order::Seek(t) => {
-                lock(&self.opened.view).seeks += 1;
-                let frame = (t.max(0.0) * f64::from(self.engine.out_rate)) as u64;
-                self.tell(Command::Seek(frame.min(self.frames)));
+                let rate = f64::from(self.engine.out_rate);
+                let frame = ((t.max(0.0) * rate) as u64).min(self.frames);
+                {
+                    let timed = self.opened.timed();
+                    let mut v = lock(&self.opened.view);
+                    let (from, to) = (v.now(), frame as f64 / rate);
+                    if timed.song.only_rests(from, to) {
+                        v.skipped_s += to - from;
+                    } else {
+                        v.seeks += 1;
+                    }
+                }
+                self.tell(Command::Seek(frame));
             }
             Order::Tone {
                 tone,
@@ -1108,7 +1116,7 @@ impl Thread {
         };
         let mut v = lock(&self.opened.view);
         v.live.restart();
-        v.seeks = 0;
+        (v.seeks, v.skipped_s) = (0, 0.0);
         v.ended = false;
         v.recording = recorder.is_some();
         v.record_failed = record && recorder.is_none();
@@ -1269,7 +1277,8 @@ impl Thread {
         let speed = o.speed.load(Relaxed);
         let (score, completed, jumps, summary) = {
             let v = lock(&o.view);
-            let elapsed = take.began.elapsed().as_secs_f64();
+            // O trecho sem notas que foi pulado conta como tocado: o tempo é conferido contra a música inteira.
+            let elapsed = take.began.elapsed().as_secs_f64() + v.skipped_s;
             let summary = Summary::new(&o.song, &v.live.scorer, tone, elapsed);
             (v.live.scorer.score(), o.completed(&v), v.seeks, summary)
         };

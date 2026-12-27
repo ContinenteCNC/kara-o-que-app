@@ -700,12 +700,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         onChanged: (on) => _switch(Toggle.showOriginal, on),
       ),
       SwitchRow(
-        tr.showNeedle,
-        hint: tr.showNeedleHint,
-        value: s.showNeedle,
-        onChanged: (on) => _switch(Toggle.showNeedle, on),
-      ),
-      SwitchRow(
         tr.showMomentum,
         hint: tr.showMomentumHint,
         value: s.showMomentum,

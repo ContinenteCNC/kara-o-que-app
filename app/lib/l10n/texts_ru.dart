@@ -1354,22 +1354,6 @@ class TextsRu extends Texts {
       'C переключает во время песни; работает и для записей';
 
   @override
-  String get keyNeedle => 'стрелка строя';
-
-  @override
-  String get needleShown => 'Стрелка строя показана';
-
-  @override
-  String get needleHidden => 'Стрелка строя скрыта';
-
-  @override
-  String get showNeedle => 'Показывать стрелку строя';
-
-  @override
-  String get showNeedleHint =>
-      'От -1 до +1 полутона от центра ноты; P переключает во время песни. Не меняет очки';
-
-  @override
   String get cover => 'Покрытие';
 
   @override

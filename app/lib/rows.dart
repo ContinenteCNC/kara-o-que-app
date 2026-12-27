@@ -604,12 +604,13 @@ class _StageListState extends State<StageList> {
   );
 }
 
-/// Título e artista, um em cima do outro.
+/// Título e artista, um em cima do outro, e o trecho da letra em que a busca achou a música, se foi só nela.
 class SongName extends StatelessWidget {
-  const SongName(this.title, this.artist, {super.key});
+  const SongName(this.title, this.artist, {super.key, this.found});
 
   final String title;
   final String artist;
+  final String? found;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -626,6 +627,16 @@ class SongName extends StatelessWidget {
         style: inter(13, color: Palco.secondary),
         overflow: TextOverflow.ellipsis,
       ),
+      if (found case final found?)
+        Text(
+          found,
+          maxLines: 1,
+          style: inter(
+            12,
+            color: Palco.secondary,
+          ).copyWith(fontStyle: FontStyle.italic, height: 1.2),
+          overflow: TextOverflow.ellipsis,
+        ),
     ],
   );
 }

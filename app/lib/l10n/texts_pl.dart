@@ -1355,22 +1355,6 @@ class TextsPl extends Texts {
       'C przełącza podczas piosenki; działa też dla nagrań';
 
   @override
-  String get keyNeedle => 'wskazówka stroju';
-
-  @override
-  String get needleShown => 'Wskazówka stroju widoczna';
-
-  @override
-  String get needleHidden => 'Wskazówka stroju ukryta';
-
-  @override
-  String get showNeedle => 'Pokaż wskazówkę stroju';
-
-  @override
-  String get showNeedleHint =>
-      'Od -1 do +1 półtonu od środka nuty; P przełącza podczas piosenki. Nie zmienia wyniku';
-
-  @override
   String get cover => 'Pokrycie';
 
   @override

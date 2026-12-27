@@ -138,8 +138,13 @@ class SongCard {
   final PlatformInt64? record;
   final String? recordBy;
 
-  /// Artista, título e letra como [`fold`] os deixa, para a busca.
-  final String key;
+  /// Título, artista e letra como [`fold`] os deixa, para a busca.
+  final String titleKey;
+  final String artistKey;
+  final String lyricsKey;
+
+  /// A letra, uma frase por linha.
+  final String lyrics;
 
   /// Hash das notas: o mesmo código da música no placar online.
   final String? hash;
@@ -154,7 +159,10 @@ class SongCard {
     required this.sung,
     this.record,
     this.recordBy,
-    required this.key,
+    required this.titleKey,
+    required this.artistKey,
+    required this.lyricsKey,
+    required this.lyrics,
     this.hash,
   });
 
@@ -169,7 +177,10 @@ class SongCard {
       sung.hashCode ^
       record.hashCode ^
       recordBy.hashCode ^
-      key.hashCode ^
+      titleKey.hashCode ^
+      artistKey.hashCode ^
+      lyricsKey.hashCode ^
+      lyrics.hashCode ^
       hash.hashCode;
 
   @override
@@ -186,6 +197,9 @@ class SongCard {
           sung == other.sung &&
           record == other.record &&
           recordBy == other.recordBy &&
-          key == other.key &&
+          titleKey == other.titleKey &&
+          artistKey == other.artistKey &&
+          lyricsKey == other.lyricsKey &&
+          lyrics == other.lyrics &&
           hash == other.hash;
 }

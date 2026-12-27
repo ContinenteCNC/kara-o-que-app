@@ -6348,8 +6348,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SettingsView dco_decode_settings_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 35)
-      throw Exception('unexpected arr length: expect 35 but see ${arr.length}');
+    if (arr.length != 34)
+      throw Exception('unexpected arr length: expect 34 but see ${arr.length}');
     return SettingsView(
       gateDb: dco_decode_f_64(arr[0]),
       delayMs: dco_decode_f_64(arr[1]),
@@ -6365,27 +6365,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       sameVolume: dco_decode_bool(arr[11]),
       fullScreen: dco_decode_bool(arr[12]),
       showOriginal: dco_decode_bool(arr[13]),
-      showNeedle: dco_decode_bool(arr[14]),
-      showMomentum: dco_decode_bool(arr[15]),
-      difficulty: dco_decode_difficulty(arr[16]),
-      gaugeScale: dco_decode_f_64(arr[17]),
-      monitor: dco_decode_bool(arr[18]),
-      monitorDb: dco_decode_f_64(arr[19]),
-      youtubeParallel: dco_decode_f_64(arr[20]),
-      greenHits: dco_decode_bool(arr[21]),
-      usdbAutoPrepare: dco_decode_bool(arr[22]),
-      curveGap: dco_decode_f_64(arr[23]),
-      microphone: dco_decode_opt_String(arr[24]),
-      output: dco_decode_opt_String(arr[25]),
-      language: dco_decode_opt_String(arr[26]),
-      exportFolder: dco_decode_String(arr[27]),
-      recordingsFolder: dco_decode_String(arr[28]),
-      youtubeCookies: dco_decode_opt_String(arr[29]),
-      cookiesFile: dco_decode_opt_String(arr[30]),
-      usedMb: dco_decode_f_64(arr[31]),
-      songFolders: dco_decode_list_String(arr[32]),
-      uvr: dco_decode_opt_String(arr[33]),
-      version: dco_decode_String(arr[34]),
+      showMomentum: dco_decode_bool(arr[14]),
+      difficulty: dco_decode_difficulty(arr[15]),
+      gaugeScale: dco_decode_f_64(arr[16]),
+      monitor: dco_decode_bool(arr[17]),
+      monitorDb: dco_decode_f_64(arr[18]),
+      youtubeParallel: dco_decode_f_64(arr[19]),
+      greenHits: dco_decode_bool(arr[20]),
+      usdbAutoPrepare: dco_decode_bool(arr[21]),
+      curveGap: dco_decode_f_64(arr[22]),
+      microphone: dco_decode_opt_String(arr[23]),
+      output: dco_decode_opt_String(arr[24]),
+      language: dco_decode_opt_String(arr[25]),
+      exportFolder: dco_decode_String(arr[26]),
+      recordingsFolder: dco_decode_String(arr[27]),
+      youtubeCookies: dco_decode_opt_String(arr[28]),
+      cookiesFile: dco_decode_opt_String(arr[29]),
+      usedMb: dco_decode_f_64(arr[30]),
+      songFolders: dco_decode_list_String(arr[31]),
+      uvr: dco_decode_opt_String(arr[32]),
+      version: dco_decode_String(arr[33]),
     );
   }
 
@@ -6479,8 +6478,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SongCard dco_decode_song_card(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 11)
-      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    if (arr.length != 14)
+      throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
     return SongCard(
       txt: dco_decode_String(arr[0]),
       artist: dco_decode_String(arr[1]),
@@ -6491,8 +6490,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       sung: dco_decode_bool(arr[6]),
       record: dco_decode_opt_box_autoadd_i_64(arr[7]),
       recordBy: dco_decode_opt_String(arr[8]),
-      key: dco_decode_String(arr[9]),
-      hash: dco_decode_opt_String(arr[10]),
+      titleKey: dco_decode_String(arr[9]),
+      artistKey: dco_decode_String(arr[10]),
+      lyricsKey: dco_decode_String(arr[11]),
+      lyrics: dco_decode_String(arr[12]),
+      hash: dco_decode_opt_String(arr[13]),
     );
   }
 
@@ -6500,8 +6502,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SongView dco_decode_song_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 46)
-      throw Exception('unexpected arr length: expect 46 but see ${arr.length}');
+    if (arr.length != 45)
+      throw Exception('unexpected arr length: expect 45 but see ${arr.length}');
     return SongView(
       artist: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
@@ -6518,37 +6520,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       wave: dco_decode_list_prim_f_32_strict(arr[12]),
       voiceWave: dco_decode_list_prim_f_32_strict(arr[13]),
       showOriginal: dco_decode_bool(arr[14]),
-      showNeedle: dco_decode_bool(arr[15]),
-      showMomentum: dco_decode_bool(arr[16]),
-      difficulty: dco_decode_difficulty(arr[17]),
-      gaugeScale: dco_decode_f_64(arr[18]),
-      momentumSteps: dco_decode_list_prim_u_32_strict(arr[19]),
-      coverSteps: dco_decode_list_prim_f_64_strict(arr[20]),
-      exercise: dco_decode_bool(arr[21]),
-      guest: dco_decode_bool(arr[22]),
-      greenHits: dco_decode_bool(arr[23]),
-      curveGap: dco_decode_f_64(arr[24]),
-      monitor: dco_decode_bool(arr[25]),
-      monitorDb: dco_decode_f_64(arr[26]),
-      voiceFile: dco_decode_opt_String(arr[27]),
-      gateDb: dco_decode_f_64(arr[28]),
-      threshold: dco_decode_f_64(arr[29]),
-      tolerance: dco_decode_f_64(arr[30]),
-      window: dco_decode_u_32(arr[31]),
-      analyses: dco_decode_f_64(arr[32]),
-      minHz: dco_decode_f_64(arr[33]),
-      maxHz: dco_decode_f_64(arr[34]),
-      anyOctave: dco_decode_bool(arr[35]),
-      hasVocal: dco_decode_bool(arr[36]),
-      musicVolume: dco_decode_f_64(arr[37]),
-      vocalVolume: dco_decode_f_64(arr[38]),
-      record: dco_decode_bool(arr[39]),
-      best: dco_decode_opt_box_autoadd_i_64(arr[40]),
-      microphone: dco_decode_String(arr[41]),
-      output: dco_decode_String(arr[42]),
-      fallback: dco_decode_bool(arr[43]),
-      recordingsToDelete: dco_decode_u_32(arr[44]),
-      recordingsMaxMb: dco_decode_f_64(arr[45]),
+      showMomentum: dco_decode_bool(arr[15]),
+      difficulty: dco_decode_difficulty(arr[16]),
+      gaugeScale: dco_decode_f_64(arr[17]),
+      momentumSteps: dco_decode_list_prim_u_32_strict(arr[18]),
+      coverSteps: dco_decode_list_prim_f_64_strict(arr[19]),
+      exercise: dco_decode_bool(arr[20]),
+      guest: dco_decode_bool(arr[21]),
+      greenHits: dco_decode_bool(arr[22]),
+      curveGap: dco_decode_f_64(arr[23]),
+      monitor: dco_decode_bool(arr[24]),
+      monitorDb: dco_decode_f_64(arr[25]),
+      voiceFile: dco_decode_opt_String(arr[26]),
+      gateDb: dco_decode_f_64(arr[27]),
+      threshold: dco_decode_f_64(arr[28]),
+      tolerance: dco_decode_f_64(arr[29]),
+      window: dco_decode_u_32(arr[30]),
+      analyses: dco_decode_f_64(arr[31]),
+      minHz: dco_decode_f_64(arr[32]),
+      maxHz: dco_decode_f_64(arr[33]),
+      anyOctave: dco_decode_bool(arr[34]),
+      hasVocal: dco_decode_bool(arr[35]),
+      musicVolume: dco_decode_f_64(arr[36]),
+      vocalVolume: dco_decode_f_64(arr[37]),
+      record: dco_decode_bool(arr[38]),
+      best: dco_decode_opt_box_autoadd_i_64(arr[39]),
+      microphone: dco_decode_String(arr[40]),
+      output: dco_decode_String(arr[41]),
+      fallback: dco_decode_bool(arr[42]),
+      recordingsToDelete: dco_decode_u_32(arr[43]),
+      recordingsMaxMb: dco_decode_f_64(arr[44]),
     );
   }
 
@@ -8247,7 +8248,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_sameVolume = sse_decode_bool(deserializer);
     var var_fullScreen = sse_decode_bool(deserializer);
     var var_showOriginal = sse_decode_bool(deserializer);
-    var var_showNeedle = sse_decode_bool(deserializer);
     var var_showMomentum = sse_decode_bool(deserializer);
     var var_difficulty = sse_decode_difficulty(deserializer);
     var var_gaugeScale = sse_decode_f_64(deserializer);
@@ -8283,7 +8283,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       sameVolume: var_sameVolume,
       fullScreen: var_fullScreen,
       showOriginal: var_showOriginal,
-      showNeedle: var_showNeedle,
       showMomentum: var_showMomentum,
       difficulty: var_difficulty,
       gaugeScale: var_gaugeScale,
@@ -8409,7 +8408,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_sung = sse_decode_bool(deserializer);
     var var_record = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_recordBy = sse_decode_opt_String(deserializer);
-    var var_key = sse_decode_String(deserializer);
+    var var_titleKey = sse_decode_String(deserializer);
+    var var_artistKey = sse_decode_String(deserializer);
+    var var_lyricsKey = sse_decode_String(deserializer);
+    var var_lyrics = sse_decode_String(deserializer);
     var var_hash = sse_decode_opt_String(deserializer);
     return SongCard(
       txt: var_txt,
@@ -8421,7 +8423,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       sung: var_sung,
       record: var_record,
       recordBy: var_recordBy,
-      key: var_key,
+      titleKey: var_titleKey,
+      artistKey: var_artistKey,
+      lyricsKey: var_lyricsKey,
+      lyrics: var_lyrics,
       hash: var_hash,
     );
   }
@@ -8444,7 +8449,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_wave = sse_decode_list_prim_f_32_strict(deserializer);
     var var_voiceWave = sse_decode_list_prim_f_32_strict(deserializer);
     var var_showOriginal = sse_decode_bool(deserializer);
-    var var_showNeedle = sse_decode_bool(deserializer);
     var var_showMomentum = sse_decode_bool(deserializer);
     var var_difficulty = sse_decode_difficulty(deserializer);
     var var_gaugeScale = sse_decode_f_64(deserializer);
@@ -8491,7 +8495,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       wave: var_wave,
       voiceWave: var_voiceWave,
       showOriginal: var_showOriginal,
-      showNeedle: var_showNeedle,
       showMomentum: var_showMomentum,
       difficulty: var_difficulty,
       gaugeScale: var_gaugeScale,
@@ -10077,7 +10080,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.sameVolume, serializer);
     sse_encode_bool(self.fullScreen, serializer);
     sse_encode_bool(self.showOriginal, serializer);
-    sse_encode_bool(self.showNeedle, serializer);
     sse_encode_bool(self.showMomentum, serializer);
     sse_encode_difficulty(self.difficulty, serializer);
     sse_encode_f_64(self.gaugeScale, serializer);
@@ -10173,7 +10175,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.sung, serializer);
     sse_encode_opt_box_autoadd_i_64(self.record, serializer);
     sse_encode_opt_String(self.recordBy, serializer);
-    sse_encode_String(self.key, serializer);
+    sse_encode_String(self.titleKey, serializer);
+    sse_encode_String(self.artistKey, serializer);
+    sse_encode_String(self.lyricsKey, serializer);
+    sse_encode_String(self.lyrics, serializer);
     sse_encode_opt_String(self.hash, serializer);
   }
 
@@ -10195,7 +10200,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_list_prim_f_32_strict(self.wave, serializer);
     sse_encode_list_prim_f_32_strict(self.voiceWave, serializer);
     sse_encode_bool(self.showOriginal, serializer);
-    sse_encode_bool(self.showNeedle, serializer);
     sse_encode_bool(self.showMomentum, serializer);
     sse_encode_difficulty(self.difficulty, serializer);
     sse_encode_f_64(self.gaugeScale, serializer);
