@@ -45,6 +45,8 @@ pub const MAX_HZ: f64 = 1_200.0;
 /// Quadros que a rede olha para trás, e quantos entram na conta.
 const BEFORE: usize = 7;
 const FRAMES: usize = BEFORE + 1 + AHEAD;
+/// Quadros lidos de cada vez numa gravação inteira.
+const BLOCK: usize = 64;
 const CHANNELS: usize = 12;
 const WINDOWS: [usize; 3] = [1024, 2048, 512];
 /// Amostras a 16 kHz guardadas: do começo da maior janela do quadro mais antigo ainda incompleto até agora.
@@ -59,7 +61,7 @@ const FALL_S: f64 = 20.0;
 static WEIGHTS: &[u8] = include_bytes!("../swiftf0/weights.bin");
 
 /// O que a rede achou num quadro.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Reading {
     pub hz: f64,
     /// De 0 a 1.
@@ -79,19 +81,25 @@ impl Weights {
 }
 
 /// Canais × quadros × faixas, com folga em zero nas pontas de cada linha.
-struct Maps(Vec<f32>);
+struct Maps {
+    values: Vec<f32>,
+    frames: usize,
+}
 
 impl Maps {
-    fn new(channels: usize) -> Self {
-        Self(vec![0.0; channels * FRAMES * ROW])
+    fn new(channels: usize, frames: usize) -> Self {
+        Self {
+            values: vec![0.0; channels * frames * ROW],
+            frames,
+        }
     }
 
     fn row(&self, channel: usize, frame: usize) -> &[f32] {
-        &self.0[(channel * FRAMES + frame) * ROW..][..ROW]
+        &self.values[(channel * self.frames + frame) * ROW..][..ROW]
     }
 
     fn bins(&mut self, channel: usize, frame: usize) -> &mut [f32] {
-        &mut self.0[(channel * FRAMES + frame) * ROW + PAD..][..BINS]
+        &mut self.values[(channel * self.frames + frame) * ROW + PAD..][..BINS]
     }
 }
 
@@ -130,7 +138,7 @@ impl Conv {
     fn each<const N: usize>(&self, input: &Maps, skip: Option<&Maps>, out: &mut Maps, from: usize) {
         let first = PAD - self.dilation * (N / 2);
         for (channel, bias) in self.bias.iter().enumerate() {
-            for frame in from..FRAMES {
+            for frame in from..input.frames {
                 let mut sum = [*bias; BINS];
                 for i in 0..self.inputs {
                     let at = (channel * self.inputs + i) * N * self.times;
@@ -139,7 +147,7 @@ impl Conv {
                         let Some(from) = (frame + time).checked_sub(self.times / 2) else {
                             continue;
                         };
-                        if from >= FRAMES {
+                        if from >= input.frames {
                             continue;
                         }
                         let row = input.row(i, from);
@@ -288,6 +296,9 @@ impl Resampler {
     }
 }
 
+/// Faixas dos três espectros de um quadro, sem ganho nem logaritmo.
+type Levels = [[f32; BINS]; 3];
+
 /// O detector, com tudo já reservado: [`SwiftF0::push`] não aloca.
 pub struct SwiftF0 {
     resampler: Resampler,
@@ -295,9 +306,13 @@ pub struct SwiftF0 {
     audio: Vec<f32>,
     filled: usize,
     spectra: [Spectrum; 3],
-    /// Faixas dos três espectros de cada quadro, sem ganho nem logaritmo.
-    levels: VecDeque<[[f32; BINS]; 3]>,
+    levels: VecDeque<Levels>,
     volume: f32,
+    network: Network,
+}
+
+/// As camadas da rede e o lugar das contas, para um número fixo de quadros por vez.
+struct Network {
     first: [Conv; 3],
     pairs: Vec<[Conv; 2]>,
     narrow: Conv,
@@ -313,20 +328,7 @@ pub struct SwiftF0 {
 
 impl SwiftF0 {
     pub fn new(rate: u32) -> Self {
-        let w = &mut Weights(WEIGHTS.as_chunks().0.iter());
-        let ch = CHANNELS;
-        let first = [
-            Conv::new(w, 3, ch, (3, 3, 1)),
-            Conv::new(w, ch, ch, (7, 3, 1)),
-            Conv::new(w, ch, ch, (7, 3, 1)),
-        ];
-        let shapes = [(7, 1, 17), (5, 1, 27), (3, 1, 40), (3, 1, 48), (7, 3, 2)];
-        let pairs = shapes.map(|s| [Conv::new(w, ch, ch, s), Conv::new(w, ch, ch, s)]);
-        let narrow = Conv::new(w, ch, 4, (3, 3, 1));
-        let voiced = Conv::new(w, 4, 4, (5, 1, 1));
-        let pitch = (w.take(4), w.one());
-        let gate = [(w.take(16 * 5 * 3), w.take(16)), (w.take(16), w.take(1))];
-        let spectra = WINDOWS.map(|size| Spectrum::new(w, size));
+        let (network, spectra) = load(FRAMES);
         Self {
             resampler: Resampler::new(rate),
             audio: vec![0.0; KEPT],
@@ -334,16 +336,7 @@ impl SwiftF0 {
             spectra,
             levels: vec![[[0.0; BINS]; 3]; FRAMES].into(),
             volume: 0.0,
-            first,
-            pairs: pairs.into(),
-            narrow,
-            voiced,
-            pitch,
-            gate,
-            logs: Maps::new(3),
-            a: Maps::new(ch),
-            b: Maps::new(ch),
-            c: Maps::new(ch),
+            network,
         }
     }
 
@@ -370,11 +363,8 @@ impl SwiftF0 {
     }
 
     fn read(&mut self) -> Reading {
-        let new = &self.audio[KEPT - HOP..];
-        let rms = (new.iter().map(|s| s * s).sum::<f32>() / HOP as f32).sqrt();
-        let fall = 0.5f64.powf(HOP_S / FALL_S) as f32;
-        self.volume = rms.max(self.volume * fall).max(1e-4);
-        let gain = (TARGET / self.volume).clamp(1.0, MAX_GAIN);
+        let fall = fall();
+        self.volume = rms(&self.audio[KEPT - HOP..]).max(self.volume * fall);
 
         // O quadro mais novo tem o centro `HOP` antes do fim. Os últimos ainda ganham voz a cada passo.
         self.levels.rotate_left(1);
@@ -385,48 +375,178 @@ impl SwiftF0 {
             }
         }
         for (frame, levels) in self.levels.iter().enumerate() {
-            for (k, level) in levels.iter().enumerate() {
-                let out = self.logs.bins(k, frame);
-                for (o, v) in out.iter_mut().zip(level) {
-                    *o = (v * gain + 1e-8).ln();
-                }
-            }
+            self.network.set(frame, levels, gain(self.volume));
         }
-        self.network()
+        self.network.layers(BEFORE);
+        self.network.read(BEFORE)
+    }
+}
+
+fn rms(audio: &[f32]) -> f32 {
+    (audio.iter().map(|s| s * s).sum::<f32>() / audio.len() as f32).sqrt()
+}
+
+/// Quanto do volume da voz sobra de uma leitura para a outra.
+fn fall() -> f32 {
+    0.5f64.powf(HOP_S / FALL_S) as f32
+}
+
+fn gain(volume: f32) -> f32 {
+    (TARGET / volume.max(1e-4)).clamp(1.0, MAX_GAIN)
+}
+
+/// Leituras de uma gravação inteira, a cada [`HOP_S`] desde o começo: sem a pressa do microfone, a rede vê todos os
+/// quadros de que precisa para os dois lados, e a voz baixa conta com o volume do que ainda vem.
+pub fn read_all(mono: &[f32], rate: u32) -> Vec<Reading> {
+    // Silêncio nas pontas para as janelas do primeiro e do último quadro.
+    let half = WINDOWS[1] / 2;
+    let late = (f64::from(rate) * DELAY_S).round() as usize;
+    let mut audio = vec![0.0; half];
+    let mut resampler = Resampler::new(rate);
+    let padded = mono.iter().copied().chain(std::iter::repeat_n(0.0, late));
+    let mut skip = (f64::from(RATE) * DELAY_S).round() as usize;
+    for s in padded {
+        resampler.push(s, |s| {
+            if skip == 0 {
+                audio.push(s);
+            }
+            skip = skip.saturating_sub(1);
+        });
+    }
+    let count = (audio.len() - half) / HOP + 1;
+    audio.resize(half + count * HOP + half, 0.0);
+
+    // O volume sobe na hora e cai devagar, nos dois sentidos do tempo.
+    let mut volumes: Vec<f32> = (0..count)
+        .map(|k| rms(&audio[half + k * HOP - HOP / 2..][..HOP]))
+        .collect();
+    let mut volume = 0.0f32;
+    for v in &mut volumes {
+        volume = v.max(volume * fall());
+        *v = volume;
+    }
+    volume = 0.0;
+    for v in volumes.iter_mut().rev() {
+        volume = v.max(volume * fall());
+        *v = volume;
     }
 
-    fn network(&mut self) -> Reading {
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(4));
+    let share = count.div_ceil(threads);
+    let mut out = vec![Reading::default(); count];
+    std::thread::scope(|scope| {
+        for (k, out) in out.chunks_mut(share).enumerate() {
+            let (audio, volumes) = (&audio, &volumes);
+            scope.spawn(move || read_part(audio, volumes, k * share, out));
+        }
+    });
+    out
+}
+
+/// Os quadros de `first` em diante, um para cada lugar de `out`.
+fn read_part(audio: &[f32], volumes: &[f32], first: usize, out: &mut [Reading]) {
+    let (mut network, mut spectra) = load(BLOCK + 2 * BEFORE);
+    let mut levels = [[0.0; BINS]; 3];
+    for (b, out) in out.chunks_mut(BLOCK).enumerate() {
+        for k in 0..BLOCK + 2 * BEFORE {
+            let frame = (first + b * BLOCK + k).checked_sub(BEFORE);
+            let volume = frame.and_then(|f| Some((f, *volumes.get(f)?)));
+            if let Some((frame, volume)) = volume {
+                let end = frame * HOP + WINDOWS[1];
+                for (spectrum, out) in spectra.iter_mut().zip(&mut levels) {
+                    spectrum.run(&audio[..end], WINDOWS[1] / 2, out);
+                }
+                network.set(k, &levels, gain(volume));
+            } else {
+                network.set(k, &[[0.0; BINS]; 3], 1.0);
+            }
+        }
+        network.layers(BEFORE);
+        for (k, out) in out.iter_mut().enumerate() {
+            *out = network.read(BEFORE + k);
+        }
+    }
+}
+
+/// A rede e os espectros, com os pesos.
+fn load(frames: usize) -> (Network, [Spectrum; 3]) {
+    let w = &mut Weights(WEIGHTS.as_chunks().0.iter());
+    let ch = CHANNELS;
+    let first = [
+        Conv::new(w, 3, ch, (3, 3, 1)),
+        Conv::new(w, ch, ch, (7, 3, 1)),
+        Conv::new(w, ch, ch, (7, 3, 1)),
+    ];
+    let shapes = [(7, 1, 17), (5, 1, 27), (3, 1, 40), (3, 1, 48), (7, 3, 2)];
+    let pairs = shapes.map(|s| [Conv::new(w, ch, ch, s), Conv::new(w, ch, ch, s)]);
+    let narrow = Conv::new(w, ch, 4, (3, 3, 1));
+    let voiced = Conv::new(w, 4, 4, (5, 1, 1));
+    let pitch = (w.take(4), w.one());
+    let gate = [(w.take(16 * 5 * 3), w.take(16)), (w.take(16), w.take(1))];
+    let spectra = WINDOWS.map(|size| Spectrum::new(w, size));
+    let network = Network {
+        first,
+        pairs: pairs.into(),
+        narrow,
+        voiced,
+        pitch,
+        gate,
+        logs: Maps::new(3, frames),
+        a: Maps::new(ch, frames),
+        b: Maps::new(ch, frames),
+        c: Maps::new(ch, frames),
+    };
+    (network, spectra)
+}
+
+impl Network {
+    fn set(&mut self, frame: usize, levels: &Levels, gain: f32) {
+        for (k, level) in levels.iter().enumerate() {
+            let out = self.logs.bins(k, frame);
+            for (o, v) in out.iter_mut().zip(level) {
+                *o = (v * gain + 1e-8).ln();
+            }
+        }
+    }
+
+    /// Todas as camadas, para ler do quadro `first` em diante.
+    fn layers(&mut self, first: usize) {
         // Cada camada com 3 quadros gasta um da ponta de trás.
+        let at = |spent: usize| first + spent - BEFORE;
         let (a, b, c) = (&mut self.a, &mut self.b, &mut self.c);
-        self.first[0].run(&self.logs, None, a, 1);
-        self.first[1].run(a, None, b, 2);
-        self.first[2].run(b, Some(a), c, 3);
+        self.first[0].run(&self.logs, None, a, at(1));
+        self.first[1].run(a, None, b, at(2));
+        self.first[2].run(b, Some(a), c, at(3));
         std::mem::swap(a, c);
         for (k, pair) in self.pairs.iter().enumerate() {
             let last = usize::from(k + 1 == self.pairs.len());
-            pair[0].run(a, None, b, 3 + last);
-            pair[1].run(b, Some(a), c, 3 + 2 * last);
+            pair[0].run(a, None, b, at(3 + last));
+            pair[1].run(b, Some(a), c, at(3 + 2 * last));
             std::mem::swap(a, c);
         }
         // Na frequência a rede corta aqui as faixas de cima: `narrow` só vale até PITCHES, e o que
         // passa de PITCHES + 1 não entra nela.
-        let from = BEFORE - 1;
+        let from = first - 1;
         self.narrow.run(a, None, b, from);
         for channel in 0..4 {
-            for frame in from..FRAMES {
+            for frame in from..b.frames {
                 b.bins(channel, frame)[PITCHES..].fill(0.0);
             }
         }
+    }
 
+    /// A leitura de um quadro, depois de [`Network::layers`].
+    fn read(&self, frame: usize) -> Reading {
+        let b = &self.b;
         let (weights, bias) = (&self.pitch.0, self.pitch.1);
         let mut pitches = [bias; PITCHES];
         for (channel, w) in weights.iter().enumerate() {
-            let row = &b.row(channel, BEFORE)[PAD..];
+            let row = &b.row(channel, frame)[PAD..];
             pitches.iter_mut().zip(row).for_each(|(p, x)| *p += w * x);
         }
         // Voz: o máximo de cada canal e o volume médio, em três quadros.
         let mut seen = [[0.0f32; 3]; 5];
-        for (time, frame) in (from..from + 3).enumerate() {
+        for (time, frame) in (frame - 1..frame + 2).enumerate() {
             for (channel, seen) in seen.iter_mut().take(4).enumerate() {
                 seen[time] = self.voiced.peak(b, channel, frame);
             }

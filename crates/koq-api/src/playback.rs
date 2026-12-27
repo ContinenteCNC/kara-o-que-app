@@ -74,7 +74,7 @@ pub struct Session {
     meta: Meta,
     /// A curva medida ao vivo, na sessão de outra pessoa. `None` = analisa a gravação.
     sung: Option<Vec<(f64, Option<f64>)>>,
-    /// A curva medida ao vivo, de uma gravação daqui (desde a 0.20): o embalo sai dela, igual ao de quando foi cantada.
+    /// A curva medida ao vivo, de uma gravação daqui (desde a 0.20): tudo sai dela, igual ao de quando foi cantada.
     live: Option<Vec<(f64, Option<f64>)>>,
     /// A dificuldade em que foi cantada.
     mode: Mode,
@@ -495,6 +495,12 @@ impl Session {
 
     fn curve(&self) -> Analysis {
         let m = &self.meta;
+        let rules = self.mode.rules();
+        if let Some(points) = self.sung.as_ref().or(self.live.as_ref()) {
+            let scorer = Scorer::new(&self.song, m.fold_octave.unwrap_or(true));
+            return replay(&self.song, scorer, points, rules);
+        }
+        // Só as gravações de antes da 0.20 não têm a curva, e o detector delas era o YIN.
         let default = koq_audio::live::Settings::default();
         let (gate, threshold) = data().map_or((None, None), |d| {
             (d.config.get("mic", "gate_db"), d.config.get("mic", "yin"))
@@ -505,9 +511,6 @@ impl Session {
         let late = m.mic_delay_ms.unwrap_or(m.latency_applied_ms) - m.latency_applied_ms;
         let rate = f64::from(self.rate);
         let mut scorer = Scorer::new(&self.song, m.fold_octave.unwrap_or(true));
-        if let Some(points) = &self.sung {
-            return replay(&self.song, scorer, points, self.mode.rules());
-        }
         let mut yin = Yin::new(self.rate, pitch::WINDOW);
         let mut window = vec![0.0; pitch::WINDOW];
         let voice = &self.tracks.voice;
@@ -528,16 +531,7 @@ impl Session {
             curve.push((t as f32, f.pitch.map_or(f32::NAN, |p| p as f32)));
             points.push(scorer.score().points);
         }
-        let rules = self.mode.rules();
-        let momentum = if let Some(live) = &self.live {
-            let mut scorer = Scorer::new(&self.song, m.fold_octave.unwrap_or(true));
-            for (t, pitch) in live {
-                scorer.frame(*t, pitch.map(pitch::hz));
-            }
-            gauges(&self.song, &scorer, rules)
-        } else {
-            gauges(&self.song, &scorer, rules)
-        };
+        let momentum = gauges(&self.song, &scorer, rules);
         analysis(&self.song, &scorer, curve, points, momentum)
     }
 

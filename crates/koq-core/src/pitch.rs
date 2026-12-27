@@ -1,5 +1,6 @@
 //! Altura da voz pelo YIN e a curva de um arquivo inteiro. Mesma conta do `extract_pitch.py`.
 
+use crate::swiftf0;
 use realfft::num_complex::Complex;
 use realfft::{ComplexToReal, RealFftPlanner, RealToComplex};
 use std::sync::Arc;
@@ -216,6 +217,45 @@ impl Curve {
         }
     }
 
+    /// A curva de uma gravação inteira pelo SwiftF0, o detector do microfone. Os pontos são os da rede, sem alisar nem
+    /// tirar trecho curto: a curva mostra o que a voz faz.
+    pub fn of_voice(mono: &[f32], rate: u32, gate_rel: f64) -> Self {
+        let readings = swiftf0::read_all(mono, rate);
+        let hop = f64::from(rate) * swiftf0::HOP_S;
+        let rms: Vec<f64> = (0..readings.len())
+            .map(|i| {
+                let centre = (i as f64 * hop).round() as usize;
+                let end = (centre + WINDOW / 2).min(mono.len());
+                let near = &mono[centre.saturating_sub(WINDOW / 2).min(end)..end];
+                let energy: f64 = near.iter().map(|s| f64::from(*s).powi(2)).sum();
+                (energy / WINDOW as f64).sqrt()
+            })
+            .collect();
+        let gate = (gate_rel * percentile(&rms, 95.0)).max(1e-4);
+        let (mut pitch, mut cmin) = (Vec::new(), Vec::new());
+        for (r, level) in readings.iter().zip(&rms) {
+            let loud = *level > gate;
+            let voiced = loud && r.confidence >= swiftf0::CONFIDENCE;
+            pitch.push(if voiced {
+                semitones(r.hz) as f32
+            } else {
+                f32::NAN
+            });
+            cmin.push(if loud {
+                (1.0 - r.confidence) as f32
+            } else {
+                f32::NAN
+            });
+        }
+        Self {
+            pitch,
+            hop_s: swiftf0::HOP_S,
+            rms: rms.iter().map(|v| *v as f32).collect(),
+            cmin,
+            gate,
+        }
+    }
+
     /// Fração dos pontos com voz.
     pub fn coverage(&self) -> f64 {
         let voiced = self.pitch.iter().filter(|p| !p.is_nan()).count();
@@ -296,6 +336,31 @@ mod tests {
         let silence = Curve::extract(&[0.0; 48_000], 48_000, GATE, THRESHOLD, |_| {});
         assert_eq!(silence.pitch.len(), 101);
         assert_eq!(silence.coverage(), 0.0);
+    }
+
+    /// A nota muda no meio: a curva inteira cai no instante certo, também nas pontas.
+    #[test]
+    fn a_whole_voice_by_the_network() {
+        for rate in [44_100, 48_000] {
+            let second = rate as usize;
+            let mut x = voice(220.0, rate, 2 * second);
+            x.extend(voice(330.0, rate, 2 * second));
+            let mut x: Vec<f32> = x.iter().map(|s| *s as f32).collect();
+            x.resize(5 * second, 0.0);
+            let c = Curve::of_voice(&x, rate, GATE);
+            assert_eq!(c.pitch.len(), (5.0 / c.hop_s) as usize + 1);
+            for (i, p) in c.pitch.iter().enumerate() {
+                let t = i as f64 * c.hop_s;
+                let want = if t < 2.0 { 220.0 } else { 330.0 };
+                if (0.05..1.95).contains(&t) || (2.05..3.95).contains(&t) {
+                    let error = f64::from(*p) - semitones(want);
+                    assert!(error.abs() < 0.2, "{t}: {p}");
+                } else if t > 4.05 {
+                    assert!(p.is_nan(), "{t}: {p}");
+                }
+            }
+        }
+        assert_eq!(Curve::of_voice(&[], 48_000, GATE).coverage(), 0.0);
     }
 
     #[test]
