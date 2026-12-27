@@ -103,7 +103,7 @@ Depois de **Continuar**, a última tela antes do canto pergunta quem vai cantar,
 
 - **Novo usuário** pede uma conta do **placar mundial**: clique em **Entrar com uma conta**, se já tem uma, ou em **Criar conta**. O usuário passa a ter o nome de usuário público da conta, e as notas dele podem ir para o placar de todo mundo. Várias pessoas podem estar, cada uma, na sua conta no mesmo computador.
 - Para cantar sem conta, use o **Convidado**, que está sempre na lista: as notas dele ficam só no histórico.
-- Clique com o botão direito num usuário abre as opções: **Entrar numa conta** (um usuário local passa a ser online e mantém todo o histórico) e **Renomear**.
+- Clicar com o botão direito num usuário abre as opções: **Entrar numa conta** (um usuário local passa a ser online e mantém todo o histórico) e **Renomear**.
 - No cartão, a nuvem verde quer dizer conta conectada. A nuvem cinza cortada quer dizer que o usuário tem conta, mas ninguém entrou nela neste computador: as notas esperam na fila até alguém entrar de novo.
 - Para tirar um usuário da lista, use **Configurações > Usuários**. As notas e gravações dele ficam guardadas, e cadastrar o mesmo nome traz tudo de volta.
 
