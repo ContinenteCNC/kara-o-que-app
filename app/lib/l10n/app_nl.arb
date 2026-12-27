@@ -699,7 +699,6 @@
   "scaleGap": "Ruimte tussen noten",
   "scaleGapHint": "Stilte om te ademen of je voor te bereiden op de volgende noot",
   "scaleRepeats": "Herhalingen",
-  "scaleRepeatsHint": "Tussen twee herhalingen zit een pauze van 1,5 s",
   "scaleSeconds": "{s} s",
   "scaleNotes": "Noten",
   "scaleTotal": "Totale duur: {time}",

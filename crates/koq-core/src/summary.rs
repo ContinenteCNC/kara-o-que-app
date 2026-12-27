@@ -4,6 +4,7 @@
 //! quebras de frase ficam de fora: a mesma música baixada de outro lugar, com a letra corrigida ou com
 //! outro áudio (outro `#GAP`), cai no mesmo placar. Mudou uma nota, é outra música.
 
+use crate::scale::{BEAT_MS, rest_shift};
 use crate::score::{NoteResult, Scorer, TOLERANCE};
 use crate::sha256;
 use crate::ultrastar::{Kind, Song, number};
@@ -23,6 +24,7 @@ pub const SUMMARY_VERSION: u32 = 1;
 /// ```
 ///
 /// N = normal, G = dourada; depois começo (beats contados da primeira nota), duração (beats) e altura.
+/// Numa escala com outra pausa entre repetições, os começos são os da pausa padrão ([`rest_shift`]): é o mesmo placar.
 /// O BPM vai como o Rust escreve um `f64` (o menor texto que volta ao mesmo número: `300`, `300.5`).
 pub fn chart(song: &Song) -> String {
     let bpm = song
@@ -32,10 +34,17 @@ pub fn chart(song: &Song) -> String {
         .unwrap_or(0.0);
     let scored = song.notes.iter().filter(|n| n.kind.pitched());
     let first = scored.clone().map(|n| n.beat).min().unwrap_or(0);
+    let shift = rest_shift(song).map_or_else(Vec::new, |s| s.1);
+    let shift = shift.into_iter().chain(std::iter::repeat(0));
     let mut out = format!("koq-song {HASH_VERSION}\nbpm {bpm}\n");
-    for n in scored {
+    for (n, shift) in scored.zip(shift) {
         let kind = if n.kind == Kind::Golden { 'G' } else { 'N' };
-        out += &format!("{kind} {} {} {}\n", n.beat - first, n.beats, n.pitch);
+        out += &format!(
+            "{kind} {} {} {}\n",
+            n.beat - first + shift,
+            n.beats,
+            n.pitch
+        );
     }
     out
 }
@@ -105,7 +114,8 @@ pub struct Summary {
     pub any_octave: bool,
     /// Semitons; o programa usa [`TOLERANCE`].
     pub tolerance: f64,
-    /// Do começo ao fim da sessão, em segundos, medido por quem chama (o núcleo não tem relógio).
+    /// Do começo ao fim da sessão, em segundos, medido por quem chama (o núcleo não tem relógio). Numa escala com outra
+    /// pausa, como seria com a padrão, a mesma do [`chart`] contra o qual o tempo é conferido.
     pub elapsed_s: f64,
     /// Cada nota que pontua, na ordem da música.
     pub notes: Vec<NoteResult>,
@@ -143,7 +153,7 @@ impl Summary {
             tone,
             any_octave: scorer.any_octave,
             tolerance: scorer.tolerance,
-            elapsed_s,
+            elapsed_s: (elapsed_s + rest_seconds(song).last().unwrap_or(&0.0)).max(0.0),
             notes: scorer.notes().collect(),
         }
     }
@@ -187,18 +197,52 @@ impl Summary {
         }
         // Do começo da primeira nota cantada ao fim da última: não dá para levar menos tempo.
         let scored = song.notes.iter().filter(|n| n.kind.pitched());
+        let late = rest_seconds(song).into_iter().chain(std::iter::repeat(0.0));
         let sung: Vec<_> = scored
             .zip(&self.notes)
-            .filter(|(_, r)| r.offset.is_some() || r.hit > 0.0)
-            .map(|(n, _)| n)
+            .zip(late)
+            .filter(|((_, r), _)| r.offset.is_some() || r.hit > 0.0)
+            .map(|((n, _), late)| (n.start + late, n.end + late))
             .collect();
         if let (Some(a), Some(b)) = (sung.first(), sung.last())
-            && self.elapsed_s + 1.0 < b.end - a.start
+            && self.elapsed_s + 1.0 < b.1 - a.0
         {
             return Err(Mismatch::TooFast);
         }
         Ok(())
     }
+}
+
+/// Quanto cada nota de uma escala anda (s) para ficar onde estaria com a pausa padrão; vazio = nada muda.
+fn rest_seconds(song: &Song) -> Vec<f64> {
+    let beats = rest_shift(song).map_or_else(Vec::new, |s| s.1);
+    let seconds = |b: i64| b as f64 * f64::from(BEAT_MS) / 1000.0;
+    beats.into_iter().map(seconds).collect()
+}
+
+/// Distância típica entre a voz e a nota, em centésimos de semitom: a mediana entre as notas em que se ouviu voz. Vale
+/// também para as notas erradas, então melhora antes da pontuação. `None` = nenhuma voz.
+pub fn distance_cents(notes: &[NoteResult]) -> Option<f64> {
+    let mut all: Vec<f64> = notes
+        .iter()
+        .filter_map(|n| n.offset)
+        .map(f64::abs)
+        .collect();
+    all.sort_by(f64::total_cmp);
+    let half = all.len() / 2;
+    let high = all.get(half)?;
+    let low = if all.len().is_multiple_of(2) {
+        all[half - 1]
+    } else {
+        *high
+    };
+    Some((low + high) * 50.0)
+}
+
+/// Parte das notas em que se ouviu voz, 0 a 1. `None` = música sem notas.
+pub fn sung_part(notes: &[NoteResult]) -> Option<f64> {
+    let sung = notes.iter().filter(|n| n.offset.is_some()).count();
+    (!notes.is_empty()).then(|| sung as f64 / notes.len() as f64)
 }
 
 #[cfg(test)]
@@ -288,6 +332,30 @@ mod tests {
         assert_eq!((s.golden_hit, s.golden_total), (1, 1));
         assert_eq!(s.recount(&song), Some(s.points));
         assert_eq!(s.check(&song), Ok(()));
+    }
+
+    #[test]
+    fn distance_and_part_sung() {
+        let of = |offsets: &[Option<f64>]| -> Vec<NoteResult> {
+            let one = |offset: &Option<f64>| NoteResult {
+                hit: 0.0,
+                offset: *offset,
+            };
+            offsets.iter().map(one).collect()
+        };
+        assert_eq!((distance_cents(&[]), sung_part(&[])), (None, None));
+        let silent = of(&[None, None]);
+        assert_eq!(
+            (distance_cents(&silent), sung_part(&silent)),
+            (None, Some(0.0))
+        );
+        // Acima e abaixo da nota contam igual, e uma nota perdida não arrasta o resto.
+        let odd = of(&[Some(-0.2), Some(0.5), Some(5.9), None]);
+        assert_eq!(
+            (distance_cents(&odd), sung_part(&odd)),
+            (Some(50.0), Some(0.75))
+        );
+        assert_eq!(distance_cents(&of(&[Some(-0.25), Some(0.75)])), Some(50.0));
     }
 
     #[test]

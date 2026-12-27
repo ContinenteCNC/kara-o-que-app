@@ -1,5 +1,18 @@
 # Histórico
 
+## 0.31.0 (2026-12-27)
+
+- Evolução por música (pedido do dono): botão "Evolução" (tecla E) em Placar > Local e no resultado. Um ponto por sessão, com a
+  data embaixo, o recorde destacado e uma linha de tendência; mostra a nota, a afinação (distância típica até a nota, em cents)
+  ou as notas cantadas. Clicar num ponto mostra a sessão e abre a gravação daquele dia, se ainda existir. Só entram na linha as
+  sessões que dá para comparar (música inteira, tom e andamento originais, mesma conta da nota); as outras ficam apagadas.
+- No menu lateral, "Músicas" virou "Cantar", com um microfone; a tela continua se chamando "Músicas" (pedido do dono).
+- Criar escala: "Pausa para respirar" entre as repetições, de 0,5 a 5 s (antes, sempre 1,5 s). Escalas que só mudam nisso ficam
+  no mesmo placar, local e mundial, e as notas já feitas continuam valendo (pedido do dono).
+- "Cores do acerto" (tecla L, antes "Acertos em verde"): a caixa e a linha da voz vão do verde (até 0,1 semitom da nota) ao
+  laranja (0,5), sem degraus. Só muda a cor: a nota é a mesma (pedido do dono).
+- Os números 0.29 e 0.30 foram usados em versões de teste que não foram publicadas.
+
 ## 0.28.2 (2026-12-26)
 
 - Pastas padrão em `Documentos\Kara-o-que`, e não mais `Documentos\Karaoke`, o nome do 1.x (pedido do dono).

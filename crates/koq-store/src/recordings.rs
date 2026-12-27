@@ -137,6 +137,9 @@ pub struct Recipe {
     /// Som da escala de treino ("piano", "synth").
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sound: Option<String>,
+    /// Pausa entre repetições da escala, se não é a padrão (ms): o `chart` é sempre o da padrão.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rest_ms: Option<u32>,
     /// Número da música no USDB.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub usdb: Option<u32>,
@@ -150,6 +153,7 @@ impl Recipe {
             chart: chart(song),
             start_s: start_of(song),
             sound: song.tag(koq_core::scale::TAG).map(str::to_owned),
+            rest_ms: koq_core::scale::rest_of(song),
             usdb,
         }
     }

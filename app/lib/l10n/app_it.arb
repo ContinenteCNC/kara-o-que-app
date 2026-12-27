@@ -699,7 +699,6 @@
   "scaleGap": "Spazio tra le note",
   "scaleGapHint": "Silenzio per respirare o prepararsi alla nota successiva",
   "scaleRepeats": "Ripetizioni",
-  "scaleRepeatsHint": "Tra una ripetizione e l’altra c’è una pausa di 1,5 s",
   "scaleSeconds": "{s} s",
   "scaleNotes": "Note",
   "scaleTotal": "Durata totale: {time}",

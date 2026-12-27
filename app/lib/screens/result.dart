@@ -22,6 +22,7 @@ class ResultScreen extends StatelessWidget {
     required this.onDiscard,
     required this.onAgain,
     required this.onLibrary,
+    required this.onEvolution,
   });
 
   final OpenSong open;
@@ -36,6 +37,9 @@ class ResultScreen extends StatelessWidget {
   final VoidCallback onDiscard;
   final VoidCallback onAgain;
   final VoidCallback onLibrary;
+
+  /// As notas da pessoa nesta música ao longo do tempo; `null` = convidado.
+  final VoidCallback? onEvolution;
 
   bool get _jumped => outcome.jumps > 0;
 
@@ -69,6 +73,7 @@ class ResultScreen extends StatelessWidget {
         if (_canSend) on(LogicalKeyboardKey.keyO): onSendOnline,
         if (_autoSent) on(LogicalKeyboardKey.keyA): onAutoSettings,
         on(LogicalKeyboardKey.keyC): onAgain,
+        on(LogicalKeyboardKey.keyE): ?onEvolution,
         on(LogicalKeyboardKey.escape): onLibrary,
       },
       child: StagePage(
@@ -80,6 +85,7 @@ class ResultScreen extends StatelessWidget {
           ],
           if (_canSend && !_dimSend) ('O', tr.keySendOnline),
           ('C', tr.keySingAgain),
+          if (onEvolution != null) ('E', tr.keyEvolution),
           ('Esc', saved ? tr.keyToLibrary : tr.keySaveAndBack),
         ],
         child: Row(
@@ -233,6 +239,13 @@ class ResultScreen extends StatelessWidget {
                   ),
                 ),
               StageButton(tr.singAgain, letter: 'C', onPressed: onAgain),
+              if (onEvolution != null)
+                StageButton(
+                  tr.evolution,
+                  letter: 'E',
+                  icon: Icons.show_chart_rounded,
+                  onPressed: onEvolution,
+                ),
             ],
           ),
           const SizedBox(height: 12),

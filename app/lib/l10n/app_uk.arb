@@ -699,7 +699,6 @@
   "scaleGap": "Проміжок між нотами",
   "scaleGapHint": "Тиша, щоб вдихнути або підготуватися до наступної ноти",
   "scaleRepeats": "Повтори",
-  "scaleRepeatsHint": "Між повторами пауза 1,5 с",
   "scaleSeconds": "{s} с",
   "scaleNotes": "Ноти",
   "scaleTotal": "Загальна тривалість: {time}",

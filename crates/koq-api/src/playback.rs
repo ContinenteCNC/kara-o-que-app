@@ -970,6 +970,7 @@ mod tests {
             start_s: 0.5,
             any_octave: true,
             mode: Mode::now(Level::Hard),
+            rest_ms: None,
             points,
         };
         let got = SungCurve::from_bytes(&sent.to_bytes()).unwrap();

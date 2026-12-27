@@ -127,6 +127,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String dco_decode_String(dynamic raw);
 
   @protected
+  Apart dco_decode_apart(dynamic raw);
+
+  @protected
   AppError dco_decode_app_error(dynamic raw);
 
   @protected
@@ -134,6 +137,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   bool dco_decode_bool(dynamic raw);
+
+  @protected
+  Apart dco_decode_box_autoadd_apart(dynamic raw);
 
   @protected
   AppError dco_decode_box_autoadd_app_error(dynamic raw);
@@ -271,6 +277,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
+  List<ProgressPoint> dco_decode_list_progress_point(dynamic raw);
+
+  @protected
   List<RecordingCard> dco_decode_list_recording_card(dynamic raw);
 
   @protected
@@ -320,6 +329,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  Apart? dco_decode_opt_box_autoadd_apart(dynamic raw);
 
   @protected
   AppError? dco_decode_opt_box_autoadd_app_error(dynamic raw);
@@ -389,6 +401,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Problem dco_decode_problem(dynamic raw);
+
+  @protected
+  ProgressPoint dco_decode_progress_point(dynamic raw);
 
   @protected
   (int, int) dco_decode_record_i_32_i_32(dynamic raw);
@@ -616,6 +631,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
+  Apart sse_decode_apart(SseDeserializer deserializer);
+
+  @protected
   AppError sse_decode_app_error(SseDeserializer deserializer);
 
   @protected
@@ -623,6 +641,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   bool sse_decode_bool(SseDeserializer deserializer);
+
+  @protected
+  Apart sse_decode_box_autoadd_apart(SseDeserializer deserializer);
 
   @protected
   AppError sse_decode_box_autoadd_app_error(SseDeserializer deserializer);
@@ -770,6 +791,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
+  List<ProgressPoint> sse_decode_list_progress_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<RecordingCard> sse_decode_list_recording_card(
     SseDeserializer deserializer,
   );
@@ -823,6 +849,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  Apart? sse_decode_opt_box_autoadd_apart(SseDeserializer deserializer);
 
   @protected
   AppError? sse_decode_opt_box_autoadd_app_error(SseDeserializer deserializer);
@@ -906,6 +935,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Problem sse_decode_problem(SseDeserializer deserializer);
+
+  @protected
+  ProgressPoint sse_decode_progress_point(SseDeserializer deserializer);
 
   @protected
   (int, int) sse_decode_record_i_32_i_32(SseDeserializer deserializer);
@@ -1145,6 +1177,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
+  void sse_encode_apart(Apart self, SseSerializer serializer);
+
+  @protected
   void sse_encode_app_error(AppError self, SseSerializer serializer);
 
   @protected
@@ -1152,6 +1187,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_apart(Apart self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_app_error(
@@ -1355,6 +1393,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_progress_point(
+    List<ProgressPoint> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_recording_card(
     List<RecordingCard> self,
     SseSerializer serializer,
@@ -1419,6 +1463,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_apart(Apart? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_app_error(
@@ -1524,6 +1571,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_problem(Problem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_progress_point(ProgressPoint self, SseSerializer serializer);
 
   @protected
   void sse_encode_record_i_32_i_32((int, int) self, SseSerializer serializer);

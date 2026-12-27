@@ -118,12 +118,12 @@ pub fn lost_song(json: String) -> Result<Option<LostSong>, AppError> {
     let recipe = r.meta.recipe.as_ref();
     let hash = recipe.map(|r| r.hash.clone()).or_else(|| sung_hash(&r));
     let txt = match &hash {
-        Some(h) => song_with_hash(h.clone())?,
+        Some(h) => song_with_hash(h.clone(), recipe.and_then(|r| r.rest_ms))?,
         None => None,
     };
     Ok(Some(LostSong {
         txt,
-        scale: recipe.and_then(|r| scale_with_sound(&r.chart, r.sound.as_deref())),
+        scale: recipe.and_then(|r| scale_with_sound(&r.chart, r.rest_ms, r.sound.as_deref())),
         usdb: (recipe.and_then(|r| r.usdb)).or_else(|| usdb::number_of(&r.meta.song_txt)),
         hash,
         artist: r.meta.artist,

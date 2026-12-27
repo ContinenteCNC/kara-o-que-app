@@ -699,7 +699,6 @@
   "scaleGap": "Odstęp między nutami",
   "scaleGapHint": "Cisza na oddech lub przygotowanie do następnej nuty",
   "scaleRepeats": "Powtórzenia",
-  "scaleRepeatsHint": "Między powtórzeniami jest przerwa 1,5 s",
   "scaleSeconds": "{s} s",
   "scaleNotes": "Nuty",
   "scaleTotal": "Łączny czas: {time}",

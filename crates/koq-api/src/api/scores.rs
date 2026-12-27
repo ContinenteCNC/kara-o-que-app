@@ -3,7 +3,8 @@
 use super::AppError;
 use super::online::{UploadStatus, status_of};
 use crate::data::data;
-use koq_store::db::CALC;
+use koq_core::summary::{distance_cents, sung_part};
+use koq_store::db::{CALC, Session};
 use std::path::Path;
 
 pub struct SessionCard {
@@ -83,4 +84,109 @@ pub fn song_top(txt: String) -> Result<Vec<TopPlace>, AppError> {
         last_at: r.last_at,
     });
     Ok(places.collect())
+}
+
+/// Por que uma sessão fica fora da linha da evolução: a nota dela não se compara com as outras.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Apart {
+    Incomplete,
+    /// Outro tom ou andamento.
+    Changed,
+    /// Pulou trechos e ficou fora do placar.
+    OffBoard,
+    /// Nota de quando a conta ou a tolerância era outra.
+    OldCount,
+}
+
+/// Uma sessão na evolução de uma pessoa numa música.
+pub struct ProgressPoint {
+    pub session: i64,
+    pub singer: i64,
+    pub singer_name: String,
+    /// Hora local, `2026-12-17T21:30:00`.
+    pub started_at: String,
+    pub points: i64,
+    /// Distância típica entre a voz e a nota (centésimos de semitom); `None` = sessão de antes da 0.11, sem o resumo.
+    pub distance: Option<f64>,
+    /// Parte das notas em que se ouviu voz, 0 a 1; `None` como acima.
+    pub sung: Option<f64>,
+    /// `None` = entra na linha.
+    pub apart: Option<Apart>,
+    /// Gravação que ainda existe.
+    pub recording: Option<String>,
+    pub recording_deleted: bool,
+}
+
+/// Todas as sessões de uma música, de todos os usuários menos o convidado, da mais antiga para a mais nova.
+pub fn song_progress(txt: String) -> Result<Vec<ProgressPoint>, AppError> {
+    // O arquivo é lido fora da trava.
+    let txt = Path::new(&txt);
+    let hash = koq_store::songs::hash_of(txt);
+    let song = koq_store::db::SongRef {
+        txt,
+        hash: hash.as_deref(),
+    };
+    let sessions = data()?.db.progress(song)?;
+    Ok(sessions.into_iter().filter_map(progress_point).collect())
+}
+
+fn progress_point(s: Session) -> Option<ProgressPoint> {
+    let apart = apart(&s);
+    let notes = (s.summary.as_deref())
+        .and_then(koq_store::summary::from_json)
+        .map(|s| s.notes)
+        .unwrap_or_default();
+    Some(ProgressPoint {
+        session: s.id,
+        singer: s.user_id?,
+        singer_name: s.user_name?,
+        started_at: s.started_at,
+        points: s.score?,
+        distance: distance_cents(&notes),
+        sung: sung_part(&notes),
+        apart,
+        recording_deleted: s.recording_deleted_at.is_some(),
+        recording: s.recording_json.filter(|j| Path::new(j).is_file()),
+    })
+}
+
+fn apart(s: &Session) -> Option<Apart> {
+    if !s.completed {
+        Some(Apart::Incomplete)
+    } else if s.transpose != 0 || s.speed.is_some_and(|v| v != 100) {
+        Some(Apart::Changed)
+    } else if !s.same_rules() {
+        Some(Apart::OldCount)
+    } else if !s.ranked {
+        Some(Apart::OffBoard)
+    } else {
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_comparable_sessions_make_the_line() {
+        let good = Session {
+            calc: CALC,
+            completed: true,
+            ranked: true,
+            program_version: Some("0.10.0".into()),
+            ..Session::default()
+        };
+        assert_eq!(apart(&good), None);
+        let of = |f: &dyn Fn(&mut Session)| {
+            let mut s = good.clone();
+            f(&mut s);
+            apart(&s)
+        };
+        assert_eq!(of(&|s| s.completed = false), Some(Apart::Incomplete));
+        assert_eq!(of(&|s| s.transpose = -2), Some(Apart::Changed));
+        assert_eq!(of(&|s| s.speed = Some(80)), Some(Apart::Changed));
+        assert_eq!(of(&|s| s.ranked = false), Some(Apart::OffBoard));
+        assert_eq!(of(&|s| s.calc = 1), Some(Apart::OldCount));
+    }
 }

@@ -438,3 +438,15 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   falha o segura 3,5 a 5,2 s (6 de 6 medidas). `closeProgram` manda WM_CLOSE (`koq_platform::close_window`), o caminho do X:
   0,10 a 0,14 s, passando pelo `onExitRequested`.
 - O instalador espera em `WaitForApp` (`kara-o-que.iss`) até 15 s e só encerra à força o que travou ou ficou sem janela.
+
+## Evolução, pausa da escala e cores do acerto (0.31.0, pedidos do dono 2026-12-27)
+- `Db::progress` + `api/scores.rs` (`song_progress`, `Apart` = por que a sessão fica fora da linha) e `screens/evolution.dart`.
+  Sessões em ordem, com espaço igual (muitas caem no mesmo dia). Sessões de antes da 0.8.4 (tolerância ±0,75) e do 1.x ficam fora.
+- A precisão salva é igual à nota em música inteira, e a cobertura salva fica quase sempre em 100%: por isso o gráfico usa
+  `Summary::distance_cents` (mediana) e `sung_part`, do resumo por nota. Sessões sem resumo (antes da 0.11) só têm a nota.
+- DECIDIDO pelo dono: escalas que só mudam na pausa entre repetições ficam no MESMO placar. `summary::chart` e `elapsed_s` contam
+  como se a pausa fosse a padrão (1,5 s), então os hashes de antes não mudam e o servidor não precisou de SQL. A pausa vai em
+  `#KOQ-REST` (só quando não é a padrão), no `Recipe.rest_ms` e em 4 bytes no fim da `.curva` (o programa antigo recusa essa
+  curva em vez de tocar fora do lugar).
+- Cor do acerto: `hitColor` em `stage_painters.dart`, com média de ±0,05 s. Só mostra: nunca mexe na nota.
+- O menu lateral diz "Cantar" (`sectionSing`); o título da tela continua "Músicas".

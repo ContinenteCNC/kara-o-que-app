@@ -97,7 +97,9 @@ Future<Future<Playback> Function()?> hearShared(
   try {
     tell(context, tr.hearLoading);
     final heard = await Online.instance.hear(score);
-    var txt = await songWithHash(hash: heard.songHash);
+    // As escalas com outra pausa têm o mesmo hash: é preciso a que foi cantada.
+    final rest = await sharedRest(score: score);
+    var txt = await songWithHash(hash: heard.songHash, restMs: rest);
     if (!context.mounted) return null;
     ScaffoldMessenger.of(context).clearSnackBars();
     if (txt == null) {
@@ -107,7 +109,7 @@ Future<Future<Playback> Function()?> hearShared(
         artist: s.artist,
         title: s.title,
         hash: heard.songHash,
-        scale: scaleOfChart(chart: s.chart),
+        scale: scaleOfChart(chart: s.chart, restMs: rest),
         usdb: heard.usdb,
         unknown: tr.hearMissingUnknown,
         english: english,

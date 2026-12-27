@@ -1807,20 +1807,20 @@ class TextsEn extends Texts {
   String get voiceFileVolume => 'Voice from the file';
 
   @override
-  String get keyGreenHits => 'hits in green';
+  String get keyGreenHits => 'hit colors';
 
   @override
-  String get greenHitsOn => 'Hits in green: on';
+  String get greenHitsOn => 'Hit colors: on';
 
   @override
-  String get greenHitsOff => 'Hits in green: off';
+  String get greenHitsOff => 'Hit colors: off';
 
   @override
-  String get greenHits => 'Hits in green';
+  String get greenHits => 'Hit colors';
 
   @override
   String get greenHitsHint =>
-      'Box and curve turn green where you hit the note; off, only the box turns green and the curve stays white. L switches during the song';
+      'Where you hit the note, box and curve go from orange (half a semitone away) to green (0.1 or less). Off, the box turns green and the curve stays white. The score does not change. L switches during the song';
 
   @override
   String get curveGap => 'Bridge short gaps in the curve';
@@ -2264,9 +2264,6 @@ class TextsEn extends Texts {
 
   @override
   String get scaleRepeats => 'Repetitions';
-
-  @override
-  String get scaleRepeatsHint => 'There is a 1.5 s pause between repetitions';
 
   @override
   String scaleSeconds(String s) {
@@ -2961,4 +2958,86 @@ class TextsEn extends Texts {
   @override
   String get errUpdateUnfinishedDo =>
       'The installer closed before the end. The download was kept: try again.';
+
+  @override
+  String get sectionSing => 'Sing';
+
+  @override
+  String get evolution => 'Progress';
+
+  @override
+  String get keyEvolution => 'progress';
+
+  @override
+  String get keyMeasure => 'measure';
+
+  @override
+  String get measurePoints => 'Score';
+
+  @override
+  String get measureTuning => 'Tuning';
+
+  @override
+  String get measureSung => 'Notes sung';
+
+  @override
+  String get measurePointsHint =>
+      'The score of each time you sang, from 0 to 10,000. The line shows the trend.';
+
+  @override
+  String get measureTuningHint =>
+      'Typical distance between your voice and the note, in cents (100 = 1 semitone). Higher on the chart means closer to the note.';
+
+  @override
+  String get measureSungHint =>
+      'In how many of the song\'s notes your voice was heard, in tune or not.';
+
+  @override
+  String get evolutionNow => 'Now, not saved yet';
+
+  @override
+  String get evolutionUnsaved => 'Save the session to keep the recording.';
+
+  @override
+  String get evolutionCounts => 'Counts for the trend line';
+
+  @override
+  String get evolutionHear => 'Listen to the recording';
+
+  @override
+  String get evolutionEmpty => 'Nothing to show yet';
+
+  @override
+  String get evolutionEmptyDo =>
+      'Sing this song and save the session to start the chart.';
+
+  @override
+  String get evolutionNoData =>
+      'This person\'s sessions are old and did not store this measure.';
+
+  @override
+  String get apartIncomplete => 'Off the line: the song was not finished';
+
+  @override
+  String get apartChanged => 'Off the line: different key or tempo';
+
+  @override
+  String get apartOffBoard =>
+      'Off the line: parts were skipped, so it is off the scoreboard';
+
+  @override
+  String get apartOldCount =>
+      'Off the line: the score was calculated differently';
+
+  @override
+  String get scaleRest => 'Pause to breathe';
+
+  @override
+  String get scaleRestHint =>
+      'Between repetitions. Scales that differ only in this share the same scoreboard';
+
+  @override
+  String scaleRestTitle(String s) {
+    return 'pause $s';
+  }
 }

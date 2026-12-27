@@ -699,7 +699,6 @@
   "scaleGap": "Abstand zwischen den Tönen",
   "scaleGapHint": "Stille zum Atmen oder um sich auf den nächsten Ton vorzubereiten",
   "scaleRepeats": "Wiederholungen",
-  "scaleRepeatsHint": "Zwischen den Wiederholungen gibt es eine Pause von 1,5 s",
   "scaleSeconds": "{s} s",
   "scaleNotes": "Töne",
   "scaleTotal": "Gesamtdauer: {time}",

@@ -9,6 +9,9 @@ import 'online.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+// These functions are ignored because they are not marked as `pub`: `apart`, `progress_point`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `eq`, `fmt`
+
 /// Todas as sessões, da mais nova para a mais antiga.
 Future<List<SessionCard>> listSessions() =>
     RustLib.instance.api.crateApiScoresListSessions();
@@ -16,6 +19,90 @@ Future<List<SessionCard>> listSessions() =>
 /// A melhor nota de cada cantor numa música.
 Future<List<TopPlace>> songTop({required String txt}) =>
     RustLib.instance.api.crateApiScoresSongTop(txt: txt);
+
+/// Todas as sessões de uma música, de todos os usuários menos o convidado, da mais antiga para a mais nova.
+Future<List<ProgressPoint>> songProgress({required String txt}) =>
+    RustLib.instance.api.crateApiScoresSongProgress(txt: txt);
+
+/// Por que uma sessão fica fora da linha da evolução: a nota dela não se compara com as outras.
+enum Apart {
+  incomplete,
+
+  /// Outro tom ou andamento.
+  changed,
+
+  /// Pulou trechos e ficou fora do placar.
+  offBoard,
+
+  /// Nota de quando a conta ou a tolerância era outra.
+  oldCount,
+}
+
+/// Uma sessão na evolução de uma pessoa numa música.
+class ProgressPoint {
+  final PlatformInt64 session;
+  final PlatformInt64 singer;
+  final String singerName;
+
+  /// Hora local, `2026-12-17T21:30:00`.
+  final String startedAt;
+  final PlatformInt64 points;
+
+  /// Distância típica entre a voz e a nota (centésimos de semitom); `None` = sessão de antes da 0.11, sem o resumo.
+  final double? distance;
+
+  /// Parte das notas em que se ouviu voz, 0 a 1; `None` como acima.
+  final double? sung;
+
+  /// `None` = entra na linha.
+  final Apart? apart;
+
+  /// Gravação que ainda existe.
+  final String? recording;
+  final bool recordingDeleted;
+
+  const ProgressPoint({
+    required this.session,
+    required this.singer,
+    required this.singerName,
+    required this.startedAt,
+    required this.points,
+    this.distance,
+    this.sung,
+    this.apart,
+    this.recording,
+    required this.recordingDeleted,
+  });
+
+  @override
+  int get hashCode =>
+      session.hashCode ^
+      singer.hashCode ^
+      singerName.hashCode ^
+      startedAt.hashCode ^
+      points.hashCode ^
+      distance.hashCode ^
+      sung.hashCode ^
+      apart.hashCode ^
+      recording.hashCode ^
+      recordingDeleted.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressPoint &&
+          runtimeType == other.runtimeType &&
+          session == other.session &&
+          singer == other.singer &&
+          singerName == other.singerName &&
+          startedAt == other.startedAt &&
+          points == other.points &&
+          distance == other.distance &&
+          sung == other.sung &&
+          apart == other.apart &&
+          recording == other.recording &&
+          recordingDeleted == other.recordingDeleted;
+}
 
 class SessionCard {
   final PlatformInt64 id;

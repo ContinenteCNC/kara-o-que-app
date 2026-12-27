@@ -79,6 +79,8 @@ pub struct Entry {
     pub key: String,
     /// Escala de treino ([`koq_core::scale::is_exercise`]).
     pub exercise: bool,
+    /// Pausa entre repetições da escala, se não é a padrão (ms): não entra no hash.
+    pub rest_ms: Option<u32>,
 }
 
 /// Pastas de músicas do config.json ou, sem nenhuma, a padrão.
@@ -200,6 +202,7 @@ fn read(txt: &Path) -> Result<Option<Entry>> {
                 broken: true,
                 hash: None,
                 exercise: false,
+                rest_ms: None,
             }));
         }
         _ => return Ok(None),
@@ -219,6 +222,7 @@ fn read(txt: &Path) -> Result<Option<Entry>> {
         broken: false,
         hash: Some(koq_core::summary::song_hash(&song)),
         exercise: koq_core::scale::is_exercise(&song),
+        rest_ms: koq_core::scale::rest_of(&song),
     }))
 }
 

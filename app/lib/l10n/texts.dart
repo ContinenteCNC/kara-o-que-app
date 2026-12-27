@@ -3275,31 +3275,31 @@ abstract class Texts {
   /// No description provided for @keyGreenHits.
   ///
   /// In pt, this message translates to:
-  /// **'acertos em verde'**
+  /// **'cores do acerto'**
   String get keyGreenHits;
 
   /// No description provided for @greenHitsOn.
   ///
   /// In pt, this message translates to:
-  /// **'Acertos em verde: ligado'**
+  /// **'Cores do acerto: ligadas'**
   String get greenHitsOn;
 
   /// No description provided for @greenHitsOff.
   ///
   /// In pt, this message translates to:
-  /// **'Acertos em verde: desligado'**
+  /// **'Cores do acerto: desligadas'**
   String get greenHitsOff;
 
   /// No description provided for @greenHits.
   ///
   /// In pt, this message translates to:
-  /// **'Acertos em verde'**
+  /// **'Cores do acerto'**
   String get greenHits;
 
   /// No description provided for @greenHitsHint.
   ///
   /// In pt, this message translates to:
-  /// **'A caixa e a curva ficam verdes onde você acerta; desligado, só a caixa fica verde e a curva é branca. L muda durante a música'**
+  /// **'Onde você acerta, a caixa e a curva vão do laranja (a meio semitom da nota) ao verde (a 0,1 ou menos). Desligado, a caixa fica verde e a curva é branca. A pontuação não muda. L muda durante a música'**
   String get greenHitsHint;
 
   /// No description provided for @curveGap.
@@ -4061,12 +4061,6 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Repetições'**
   String get scaleRepeats;
-
-  /// No description provided for @scaleRepeatsHint.
-  ///
-  /// In pt, this message translates to:
-  /// **'Entre uma repetição e outra há uma pausa de 1,5 s'**
-  String get scaleRepeatsHint;
 
   /// No description provided for @scaleSeconds.
   ///
@@ -5273,6 +5267,150 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'O instalador fechou antes do fim. O download ficou guardado: tente de novo.'**
   String get errUpdateUnfinishedDo;
+
+  /// No description provided for @sectionSing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cantar'**
+  String get sectionSing;
+
+  /// No description provided for @evolution.
+  ///
+  /// In pt, this message translates to:
+  /// **'Evolução'**
+  String get evolution;
+
+  /// No description provided for @keyEvolution.
+  ///
+  /// In pt, this message translates to:
+  /// **'evolução'**
+  String get keyEvolution;
+
+  /// No description provided for @keyMeasure.
+  ///
+  /// In pt, this message translates to:
+  /// **'medida'**
+  String get keyMeasure;
+
+  /// No description provided for @measurePoints.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota'**
+  String get measurePoints;
+
+  /// No description provided for @measureTuning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinação'**
+  String get measureTuning;
+
+  /// No description provided for @measureSung.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas cantadas'**
+  String get measureSung;
+
+  /// No description provided for @measurePointsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'A nota de cada vez que você cantou, de 0 a 10.000. A linha mostra a tendência.'**
+  String get measurePointsHint;
+
+  /// No description provided for @measureTuningHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Distância típica entre a sua voz e a nota, em cents (100 = 1 semitom). Quanto mais alto no gráfico, mais perto da nota.'**
+  String get measureTuningHint;
+
+  /// No description provided for @measureSungHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em quantas notas da música a sua voz foi ouvida, afinada ou não.'**
+  String get measureSungHint;
+
+  /// No description provided for @evolutionNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora, ainda não salva'**
+  String get evolutionNow;
+
+  /// No description provided for @evolutionUnsaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salve a sessão para guardar a gravação.'**
+  String get evolutionUnsaved;
+
+  /// No description provided for @evolutionCounts.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entra na linha da tendência'**
+  String get evolutionCounts;
+
+  /// No description provided for @evolutionHear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir a gravação'**
+  String get evolutionHear;
+
+  /// No description provided for @evolutionEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada para mostrar ainda'**
+  String get evolutionEmpty;
+
+  /// No description provided for @evolutionEmptyDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cante esta música e salve a sessão para começar o gráfico.'**
+  String get evolutionEmptyDo;
+
+  /// No description provided for @evolutionNoData.
+  ///
+  /// In pt, this message translates to:
+  /// **'As sessões desta pessoa são antigas e não guardaram esta medida.'**
+  String get evolutionNoData;
+
+  /// No description provided for @apartIncomplete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da linha: a música não foi até o fim'**
+  String get apartIncomplete;
+
+  /// No description provided for @apartChanged.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da linha: outro tom ou andamento'**
+  String get apartChanged;
+
+  /// No description provided for @apartOffBoard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da linha: teve pulos e ficou fora do placar'**
+  String get apartOffBoard;
+
+  /// No description provided for @apartOldCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da linha: a nota era calculada de outro jeito'**
+  String get apartOldCount;
+
+  /// No description provided for @scaleRest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausa para respirar'**
+  String get scaleRest;
+
+  /// No description provided for @scaleRestHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre uma repetição e outra. Escalas que só mudam nisso ficam no mesmo placar'**
+  String get scaleRestHint;
+
+  /// No description provided for @scaleRestTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'pausa {s}'**
+  String scaleRestTitle(String s);
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {
