@@ -41,7 +41,7 @@ O instalador para Windows (`Kara-o-que-Setup.exe`, ~18 MB) instala sem pedir adm
 
 ## Tutorial
 
-Um passeio por tudo o que o programa faz, na ordem em que você vai precisar.
+Um passeio por tudo o que o programa faz, na ordem em que você vai precisar. O rodapé de cada tela mostra o que dá para fazer nela, e basta clicar.
 
 ### 1. Instalar e abrir
 
@@ -114,11 +114,11 @@ Depois de **Continuar**, a última tela antes do canto pergunta quem vai cantar,
 - A **curva branca** é a sua voz, desenhada o tempo todo. Onde você acerta, a caixa e a curva mudam de cor: **verde** bem no centro da nota, passando ao **laranja** perto do limite do acerto. Use a cor para saber se está afinado. Num vibrato, as listras são normais. Para desligar, use **Cores do acerto** em **Configurações > Volumes ao abrir**.
 - O **ponteiro de afinação** mostra de -1 a +1 semitom em relação ao centro da nota: acima do centro, você está aguda; abaixo, grave. Vem desligado; ligue em **Configurações > Volumes ao abrir**.
 - Os **mostradores** no canto só animam, não mudam a nota. O **embalo** sobe a cada caixa acertada e cai a cada erro; a **cobertura** é quanto das últimas caixas você cantou no tom. Eles e a curva soltam faíscas, depois fumaça, depois fogo. No **difícil**, um erro zera o embalo. A dificuldade e o tamanho ficam em **Configurações > Volumes ao abrir**; a dificuldade fica guardada com a sessão, e quem ouve vê a mesma coisa que você viu.
-- A **curva da voz original** (quando a música tem a voz separada) mostra como o cantor original fez. Ela também se liga e desliga em **Volumes ao abrir**.
+- A **curva da voz original** (quando a música tem a voz separada) mostra como o cantor original fez. Clique em **curva original**, no rodapé, para mostrar ou esconder.
 - O botão no canto de cima, à esquerda, **pausa e continua**.
 - A **barra embaixo da letra** mostra a música inteira. Clique num ponto dela para ir até lá.
-- O volume da música, da voz original e da sua voz na caixa se escolhe em **Antes de cantar**, com as barras.
-- Se você parar no meio, o programa pergunta antes de sair: dá para **Recomeçar** ou **Salvar e sair**, por exemplo.
+- No rodapé, os sinais **−** e **+** ao lado de **música**, **voz original** e **voz na caixa** mudam cada volume sem parar de cantar.
+- Para sair no meio, clique em **parar**, no rodapé. O programa pergunta antes: dá para continuar, **Recomeçar** ou **Salvar e sair**, por exemplo.
 
 ![Cantando: a curva branca é a voz, as caixas são as notas](docs/img/cantar-pt.png)
 
@@ -165,9 +165,10 @@ Na seção **Gravações** (ou clicando numa linha do Histórico), clique numa g
 
 - Toca a sua voz junto com o instrumental, no mesmo tom em que você cantou, com a curva da sua voz.
 - O botão no canto de cima, à esquerda, pausa e continua. Clique na barra embaixo da letra para ir a outro ponto da música.
+- No rodapé, **−** e **+** mudam o volume da sua voz, da música e da voz original, e **voltar** leva de novo à lista.
 - O botão **Efeitos**, no alto, abre o painel com reverberação, equalizador, compressão e o volume da voz. O arquivo gravado guarda sempre a sua voz original; os efeitos entram só ao ouvir e ao exportar.
-- Dá para **exportar** a voz com a música ou só a voz, em MP3 ou WAV, como está tocando (com os volumes e efeitos de agora). Ou um **vídeo** MP4 (1080p ou 720p, a 60 ou 30 quadros por segundo) com a curva, a letra e a nota subindo: leva alguns minutos e precisa do UVR instalado.
-- Ao apagar uma gravação, a nota continua no histórico.
+- Clique em **exportar**, no rodapé, para salvar a voz com a música ou só a voz, em MP3 ou WAV, como está tocando (com os volumes e efeitos de agora). Ou um **vídeo** MP4 (1080p ou 720p, a 60 ou 30 quadros por segundo) com a curva, a letra e a nota subindo: leva alguns minutos e precisa do UVR instalado.
+- Para apagar uma gravação, passe pela lista com as setas do rodapé até ela e clique em **apagar**. O programa pede confirmação, e a nota continua no histórico.
 - **Sem a música**: a música saiu do computador. Ao abrir, o programa cria a escala de novo ou oferece baixar a mesma versão do USDB; sem saber a versão, toca só a voz.
 
 ![Gravações: a lista das gravações de cada usuário](docs/img/tutorial/06-gravacoes.png)

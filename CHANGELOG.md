@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.32.1 (em teste, branch swiftf0)
+
+- O rodapé de cada tela agora é clicável: cada comando funciona com um clique, como com a tecla. Os volumes ganharam − e +.
+  Exportar, apagar uma gravação e voltar à lista só existiam pelo teclado (pedido do dono).
+- README em português sem atalhos de teclado, explicando pelos botões e cliques.
+
 ## 0.32.0 (em teste, branch swiftf0)
 
 - A voz ao vivo é medida pelo SwiftF0, no lugar do YIN, para todos e sem opção (decisão do dono, depois de comparar os dois

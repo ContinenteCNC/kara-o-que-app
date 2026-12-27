@@ -2433,6 +2433,48 @@ void main() {
     expect(find.text('Usuário: ${name(99)} (1)'), findsOneWidget);
   });
 
+  testWidgets('tudo do rodapé funciona com o mouse', (tester) async {
+    Future<void> click(Finder what) async {
+      await tester.tap(what);
+      // Tocando, a tela nunca para de se mexer.
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await start(tester);
+    // Com Ctrl, e o foco no campo de busca.
+    await click(find.text('Ctrl+E'));
+    expect(find.text('Escala de treino'), findsOneWidget);
+    await click(find.text('Esc'));
+    expect(find.text('Escala de treino'), findsNothing);
+    expect(HardwareKeyboard.instance.logicalKeysPressed, isEmpty);
+
+    await click(find.text('Gravações').first);
+    await click(find.text('→'));
+    expect(find.text('Mar de Setembro'), findsNothing);
+    await click(find.text('Enter'));
+    expect(rust.asked, ['ouve 1.json']);
+    await click(find.text(tr.keyPause));
+    expect(rust.playback._stage.playing, isFalse);
+    await click(find.bySemanticsLabel('${tr.keyYourVoice} −'));
+    expect(rust.playback.done.last, '0.8 1.0 0.0');
+    await click(find.bySemanticsLabel('${tr.keyYourVoice} +'));
+    expect(rust.playback.done.last, '1.0 1.0 0.0');
+    await click(find.text(tr.keyExport));
+    await click(find.text('Exportar').last);
+    expect(rust.playback.done.last, 'true true voz e música');
+    await click(find.text('Fechar'));
+    await click(find.text('Esc'));
+    expect(rust.playback.done.last, 'close');
+    await click(find.text('Delete'));
+    await click(find.text('Apagar'));
+    expect(rust.recordings.length, 2);
+    // O filtro vale até o programa fechar: volta para os outros testes.
+    await click(find.text('←'));
+    await tester.pump(const Duration(seconds: 2));
+  });
+
   testWidgets('gravações: filtro, ouvir, efeitos, exportar e apagar', (
     tester,
   ) async {

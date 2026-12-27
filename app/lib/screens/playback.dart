@@ -345,21 +345,24 @@ class _PlaybackScreenState extends State<PlaybackScreen>
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(32, 0, 32, 12),
-              child: KeyHints([
-                (tr.space, tr.keyPause),
-                ('← →', tr.keyLine),
-                ('G', tr.keyYourVoice),
-                if (!_view.voiceOnly) ('M', tr.keyMusic),
-                if (_view.song.hasVocal) ...[
-                  ('V', tr.keyOriginal),
-                  ('C', tr.keyOriginalCurve),
+              padding: const EdgeInsets.fromLTRB(26, 0, 32, 6),
+              child: KeyHints(
+                volumes: const {'M', 'V', 'G'},
+                [
+                  (tr.space, tr.keyPause),
+                  ('← →', tr.keyLine),
+                  ('G', tr.keyYourVoice),
+                  if (!_view.voiceOnly) ('M', tr.keyMusic),
+                  if (_view.song.hasVocal) ...[
+                    ('V', tr.keyOriginal),
+                    ('C', tr.keyOriginalCurve),
+                  ],
+                  ('T', tr.keyEffects),
+                  ('F', tr.keyAdjust),
+                  if (!widget.shared) ('E', tr.keyExport),
+                  ('Esc', tr.keyBack),
                 ],
-                ('T', tr.keyEffects),
-                ('F', tr.keyAdjust),
-                if (!widget.shared) ('E', tr.keyExport),
-                ('Esc', tr.keyBack),
-              ]),
+              ),
             ),
           ],
         ),

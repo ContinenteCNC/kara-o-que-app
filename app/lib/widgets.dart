@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'src/rust/api.dart';
@@ -313,12 +314,20 @@ class Steps extends StatelessWidget {
 
 /// Conteúdo de uma seção, com as teclas no rodapé.
 class StagePage extends StatelessWidget {
-  const StagePage({super.key, required this.child, required this.keys});
+  const StagePage({
+    super.key,
+    required this.child,
+    required this.keys,
+    this.taps = const {},
+  });
 
   final Widget child;
 
   /// Tecla e o que ela faz.
   final List<(String, String)> keys;
+
+  /// Como em [KeyHints].
+  final Map<String, VoidCallback> taps;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -335,49 +344,180 @@ class StagePage extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: Palco.veil(.06))),
         ),
-        child: KeyHints(keys),
+        child: KeyHints(keys, taps: taps),
       ),
     ],
   );
 }
 
+/// Aperta uma tecla pelo programa: o mesmo caminho do teclado, do foco de agora para cima.
+void pressKey(LogicalKeyboardKey key, {LogicalKeyboardKey? holding}) {
+  final keyboard = HardwareKeyboard.instance;
+  KeyDownEvent down(LogicalKeyboardKey k, PhysicalKeyboardKey physical) =>
+      KeyDownEvent(
+        physicalKey: physical,
+        logicalKey: k,
+        timeStamp: Duration.zero,
+        synthesized: true,
+      );
+  void up(LogicalKeyboardKey k, PhysicalKeyboardKey physical) =>
+      keyboard.handleKeyEvent(
+        KeyUpEvent(
+          physicalKey: physical,
+          logicalKey: k,
+          timeStamp: Duration.zero,
+          synthesized: true,
+        ),
+      );
+  // Teclas físicas que não existem: não se misturam com as que a pessoa estiver segurando.
+  const pressed = PhysicalKeyboardKey(0x1ffff0001);
+  const held = PhysicalKeyboardKey(0x1ffff0002);
+  if (holding != null) keyboard.handleKeyEvent(down(holding, held));
+  final event = down(key, pressed);
+  try {
+    keyboard.handleKeyEvent(event);
+    final focus = FocusManager.instance.primaryFocus;
+    for (final node in [?focus, ...?focus?.ancestors]) {
+      final result = node.onKeyEvent?.call(node, event);
+      if (result != null && result != KeyEventResult.ignored) break;
+    }
+  } finally {
+    up(key, pressed);
+    if (holding != null) up(holding, held);
+  }
+}
+
+/// As teclas de uma tela. Clicar numa faz o mesmo que apertá-la (pedido do dono: nada só pelo teclado).
 class KeyHints extends StatelessWidget {
-  const KeyHints(this.keys, {super.key});
+  const KeyHints(
+    this.keys, {
+    super.key,
+    this.volumes = const {},
+    this.taps = const {},
+  });
 
   final List<(String, String)> keys;
+
+  /// As que baixam um volume e, com Shift, aumentam: ganham − e +.
+  final Set<String> volumes;
+
+  /// O que o clique faz nas que o campo de texto trata sozinho, fora do caminho das teclas.
+  final Map<String, VoidCallback> taps;
+
+  static const _named = {
+    '↑': LogicalKeyboardKey.arrowUp,
+    '↓': LogicalKeyboardKey.arrowDown,
+    '←': LogicalKeyboardKey.arrowLeft,
+    '→': LogicalKeyboardKey.arrowRight,
+    '+': LogicalKeyboardKey.add,
+    '−': LogicalKeyboardKey.minus,
+    ',': LogicalKeyboardKey.comma,
+    '.': LogicalKeyboardKey.period,
+    'Tab': LogicalKeyboardKey.tab,
+    'Enter': LogicalKeyboardKey.enter,
+    'Esc': LogicalKeyboardKey.escape,
+    'Del': LogicalKeyboardKey.delete,
+    'Delete': LogicalKeyboardKey.delete,
+    'Menu': LogicalKeyboardKey.contextMenu,
+  };
+
+  /// `null` = não se clica (Shift, que só acompanha outra).
+  VoidCallback? _press(String name) {
+    if (taps[name] case final tap?) return tap;
+    final control = name.startsWith('Ctrl+');
+    final last = control ? name.substring(5) : name;
+    final key = name == tr.space
+        ? LogicalKeyboardKey.space
+        : _named[last] ??
+              (last.length == 1
+                  ? LogicalKeyboardKey(last.toLowerCase().codeUnitAt(0))
+                  : null);
+    if (key == null) return null;
+    return () =>
+        pressKey(key, holding: control ? LogicalKeyboardKey.controlLeft : null);
+  }
 
   // Muitas teclas numa janela estreita: a linha encolhe inteira em vez de cortar.
   @override
   Widget build(BuildContext context) => FittedBox(
     fit: BoxFit.scaleDown,
     alignment: Alignment.centerLeft,
-    child: _row(),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 10,
+      children: [for (final (key, action) in keys) _hint(key, action)],
+    ),
   );
 
-  Widget _row() => Row(
-    mainAxisSize: MainAxisSize.min,
-    spacing: 22,
-    children: [
-      for (final (key, action) in keys)
-        Row(
-          spacing: 6,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-              decoration: BoxDecoration(
-                color: Palco.raised,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: Palco.veil(.12)),
-              ),
-              child: Text(
-                key,
-                style: inter(11, weight: FontWeight.w600, color: Palco.text),
-              ),
-            ),
-            Text(action, style: inter(12, color: Palco.secondary)),
-          ],
-        ),
-    ],
+  Widget _hint(String key, String action) {
+    final caps = key.split(' ');
+    final label = Text(action, style: inter(12, color: Palco.secondary));
+    if (caps.length == 1 && !volumes.contains(key)) {
+      return _Tap(
+        _press(key),
+        child: Row(spacing: 6, children: [_cap(key), label]),
+      );
+    }
+    final louder = LogicalKeyboardKey(key.toLowerCase().codeUnitAt(0));
+    return Row(
+      children: [
+        for (final c in caps) _Tap(_press(c), tight: true, child: _cap(c)),
+        const SizedBox(width: 3),
+        label,
+        if (volumes.contains(key)) ...[
+          const SizedBox(width: 2),
+          _step(Icons.remove_rounded, '$action −', _press(key)),
+          _step(
+            Icons.add_rounded,
+            '$action +',
+            () => pressKey(louder, holding: LogicalKeyboardKey.shiftLeft),
+          ),
+        ] else
+          const SizedBox(width: 6),
+      ],
+    );
+  }
+
+  Widget _step(IconData icon, String name, VoidCallback? press) => _Tap(
+    press,
+    tight: true,
+    child: Icon(icon, size: 17, color: Palco.text, semanticLabel: name),
+  );
+
+  Widget _cap(String key) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+    decoration: BoxDecoration(
+      color: Palco.raised,
+      borderRadius: BorderRadius.circular(6),
+      border: Border.all(color: Palco.veil(.12)),
+    ),
+    child: Text(
+      key,
+      style: inter(11, weight: FontWeight.w600, color: Palco.text),
+    ),
+  );
+}
+
+/// Um pedaço clicável do rodapé: acende sob o mouse e nunca pega o foco, que continua onde a tecla vale.
+class _Tap extends StatelessWidget {
+  const _Tap(this.press, {required this.child, this.tight = false});
+
+  final VoidCallback? press;
+  final Widget child;
+  final bool tight;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    type: MaterialType.transparency,
+    child: InkWell(
+      canRequestFocus: false,
+      onTap: press,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: tight ? 3 : 6, vertical: 6),
+        child: child,
+      ),
+    ),
   );
 }
 
