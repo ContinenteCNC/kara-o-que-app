@@ -25,9 +25,6 @@ final _hitColors = [
     )!.toColor(),
 ];
 
-/// Quanto da curva entra na cor de cada ponto (s, para cada lado): sem isto o vibrato faria a cor piscar.
-const _colorSpan = .05;
-
 /// Notas em caixas e a voz do cantor como curva contínua.
 class NotesPainter extends CustomPainter {
   NotesPainter(this.song, this.frame, {this.original, this.greenHits = false})
@@ -291,29 +288,8 @@ class NotesPainter extends CustomPainter {
     }
   }
 
-  /// Distância entre a voz e a nota em volta do ponto [i] da curva (semitons). A média é com sinal: um vibrato em torno do
-  /// centro fica perto do verde.
-  double _distance(Frame f, int i, int note) {
-    var (sum, count) = (0.0, 0);
-    void add(int k) {
-      final off = f.curvePitch[k] - note;
-      // Fora da caixa já é outra nota, ou o caminho até ela.
-      if (off.isNaN || off.abs() > 2 * song.tolerance) return;
-      sum += off;
-      count++;
-    }
-
-    final t = f.curveT[i];
-    add(i);
-    for (var k = i - 1; k >= 0 && t - f.curveT[k] <= _colorSpan; k--) {
-      add(k);
-    }
-    final last = f.curveT.length;
-    for (var k = i + 1; k < last && f.curveT[k] - t <= _colorSpan; k++) {
-      add(k);
-    }
-    return count == 0 ? song.tolerance : (sum / count).abs();
-  }
+  /// Distância do ponto [i] da curva até a nota, sem média no tempo: a cor responde na hora (escolha do dono).
+  double _distance(Frame f, int i, int note) => (f.curvePitch[i] - note).abs();
 
   /// As cores de um trecho acertado, de [a] a [b] s, ponto a ponto da curva. `null` = nenhum ponto dele à vista.
   Shader? _shade(

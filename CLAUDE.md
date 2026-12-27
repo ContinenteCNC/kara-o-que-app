@@ -463,5 +463,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   como se a pausa fosse a padrão (1,5 s), então os hashes de antes não mudam e o servidor não precisou de SQL. A pausa vai em
   `#KOQ-REST` (só quando não é a padrão), no `Recipe.rest_ms` e em 4 bytes no fim da `.curva` (o programa antigo recusa essa
   curva em vez de tocar fora do lugar).
-- Cor do acerto: `hitColor` em `stage_painters.dart`, com média de ±0,05 s. Só mostra: nunca mexe na nota.
+- Fora do padrão (0.31.1): `oddOnes` em `evolution.dart`, por medida. Sem voz em 80% das notas, ou pior que a mediana das 5 de cada
+  lado por mais de 3 desvios (e do piso `Measure.floor`). Só para pior, e nunca nas 2 primeiras (começo do aprendizado).
+- Cor do acerto: `hitColor` em `stage_painters.dart`, ponto a ponto, sem média no tempo (0.31.1, pedido do dono). Só mostra: nunca mexe na nota.
 - O menu lateral diz "Cantar" (`sectionSing`); o título da tela continua "Músicas".

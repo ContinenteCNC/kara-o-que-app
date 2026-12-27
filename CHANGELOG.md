@@ -9,6 +9,12 @@
   as notas de antes, na hora do Release.
 - Sai de Configurações o "Rigor da detecção", que só valia para o YIN, e saem as opções de teste da 0.29.
 
+## 0.31.1 (2026-12-27)
+
+- Cores do acerto sem filtro no tempo: a cor segue cada ponto da voz (antes, a média de 0,1 s; pedido do dono).
+- Evolução: ficam fora da linha as sessões em que quase não se ouviu voz e as muito piores que as vizinhas, em cada medida. Elas
+  continuam no gráfico, apagadas, com o motivo e a gravação. Uma sessão muito melhor nunca é tirada (pedido do dono).
+
 ## 0.31.0 (2026-12-27)
 
 - Evolução por música (pedido do dono): botão "Evolução" (tecla E) em Placar > Local e no resultado. Um ponto por sessão, com a
