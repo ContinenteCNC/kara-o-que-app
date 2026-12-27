@@ -1,12 +1,17 @@
 # Histórico
 
-## 0.32.1 (em teste, branch swiftf0)
+## 0.32.2 (2026-12-27)
+
+- Evolução, cores do acerto e pausa para respirar nos 10 idiomas.
+- READMEs nos 10 idiomas sem atalhos de teclado, explicando pelos botões e cliques, com imagens novas.
+
+## 0.32.1 (2026-12-27)
 
 - O rodapé de cada tela agora é clicável: cada comando funciona com um clique, como com a tecla. Os volumes ganharam − e +.
   Exportar, apagar uma gravação e voltar à lista só existiam pelo teclado (pedido do dono).
 - README em português sem atalhos de teclado, explicando pelos botões e cliques.
 
-## 0.32.0 (em teste, branch swiftf0)
+## 0.32.0 (2026-12-27)
 
 - A voz ao vivo é medida pelo SwiftF0, no lugar do YIN, para todos e sem opção (decisão do dono, depois de comparar os dois
   cantando). A curva da voz original continua com o YIN.

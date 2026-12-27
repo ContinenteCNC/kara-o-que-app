@@ -1804,20 +1804,20 @@ class TextsEs extends Texts {
   String get voiceFileVolume => 'Voz del archivo';
 
   @override
-  String get keyGreenHits => 'aciertos en verde';
+  String get keyGreenHits => 'colores del acierto';
 
   @override
-  String get greenHitsOn => 'Aciertos en verde: activado';
+  String get greenHitsOn => 'Colores del acierto: sí';
 
   @override
-  String get greenHitsOff => 'Aciertos en verde: desactivado';
+  String get greenHitsOff => 'Colores del acierto: no';
 
   @override
-  String get greenHits => 'Aciertos en verde';
+  String get greenHits => 'Colores del acierto';
 
   @override
   String get greenHitsHint =>
-      'La caja y la curva se ponen verdes donde aciertas; desactivado, solo la caja se pone verde y la curva es blanca. L cambia durante la canción';
+      'Donde aciertas, la caja y la curva van del naranja (a medio semitono de la nota) al verde (a 0,1 o menos). Desactivado, la caja se pone verde y la curva es blanca. La puntuación no cambia. L cambia durante la canción';
 
   @override
   String get curveGap => 'Unir huecos cortos de la curva';
@@ -2969,84 +2969,87 @@ class TextsEs extends Texts {
   String get sectionSing => 'Cantar';
 
   @override
-  String get evolution => 'Evolução';
+  String get evolution => 'Evolución';
 
   @override
-  String get keyEvolution => 'evolução';
+  String get keyEvolution => 'evolución';
 
   @override
   String get keyMeasure => 'medida';
 
   @override
-  String get measurePoints => 'Nota';
+  String get measurePoints => 'Puntuación';
 
   @override
-  String get measureTuning => 'Afinação';
+  String get measureTuning => 'Afinación';
 
   @override
   String get measureSung => 'Notas cantadas';
 
   @override
   String get measurePointsHint =>
-      'A nota de cada vez que você cantou, de 0 a 10.000. A linha mostra a tendência.';
+      'La puntuación de cada vez que cantaste, de 0 a 10.000. La línea muestra la tendencia.';
 
   @override
   String get measureTuningHint =>
-      'Distância típica entre a sua voz e a nota, em cents (100 = 1 semitom). Quanto mais alto no gráfico, mais perto da nota.';
+      'Distancia típica entre tu voz y la nota, en cents (100 = 1 semitono). Cuanto más alto en el gráfico, más cerca de la nota.';
 
   @override
   String get measureSungHint =>
-      'Em quantas notas da música a sua voz foi ouvida, afinada ou não.';
+      'En cuántas notas de la canción se oyó tu voz, afinada o no.';
 
   @override
-  String get evolutionNow => 'Agora, ainda não salva';
+  String get evolutionNow => 'Ahora, aún sin guardar';
 
   @override
-  String get evolutionUnsaved => 'Salve a sessão para guardar a gravação.';
+  String get evolutionUnsaved =>
+      'Guarda la sesión para conservar la grabación.';
 
   @override
-  String get evolutionCounts => 'Entra na linha da tendência';
+  String get evolutionCounts => 'Cuenta para la línea de tendencia';
 
   @override
-  String get evolutionHear => 'Ouvir a gravação';
+  String get evolutionHear => 'Escuchar la grabación';
 
   @override
-  String get evolutionEmpty => 'Nada para mostrar ainda';
+  String get evolutionEmpty => 'Aún no hay nada que mostrar';
 
   @override
   String get evolutionEmptyDo =>
-      'Cante esta música e salve a sessão para começar o gráfico.';
+      'Canta esta canción y guarda la sesión para empezar el gráfico.';
 
   @override
   String get evolutionNoData =>
-      'As sessões desta pessoa são antigas e não guardaram esta medida.';
+      'Las sesiones de esta persona son antiguas y no guardaron esta medida.';
 
   @override
-  String get apartIncomplete => 'Fora da linha: a música não foi até o fim';
+  String get apartIncomplete =>
+      'Fuera de la línea: la canción no llegó al final';
 
   @override
-  String get apartChanged => 'Fora da linha: outro tom ou andamento';
+  String get apartChanged => 'Fuera de la línea: otro tono o tempo';
 
   @override
   String get apartOffBoard =>
-      'Fora da linha: teve pulos e ficou fora do placar';
+      'Fuera de la línea: hubo saltos y quedó fuera del marcador';
 
   @override
   String get apartOldCount =>
-      'Fora da linha: a nota era calculada de outro jeito';
+      'Fuera de la línea: la puntuación se calculaba de otra forma';
 
   @override
-  String get oddNoVoice => 'Fora da linha: quase não se ouviu voz';
+  String get oddNoVoice => 'Fuera de la línea: casi no se oyó voz';
 
   @override
-  String get oddFarBelow => 'Fora da linha: muito abaixo das sessões vizinhas';
+  String get oddFarBelow =>
+      'Fuera de la línea: muy por debajo de las sesiones vecinas';
 
   @override
   String get scaleRest => 'Pausa para respirar';
 
   @override
   String get scaleRestHint =>
-      'Entre uma repetição e outra. Escalas que só mudam nisso ficam no mesmo placar';
+      'Entre una repetición y otra. Las escalas que solo cambian en esto comparten el mismo marcador';
 
   @override
   String scaleRestTitle(String s) {

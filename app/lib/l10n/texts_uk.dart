@@ -1803,20 +1803,20 @@ class TextsUk extends Texts {
   String get voiceFileVolume => 'Голос із файлу';
 
   @override
-  String get keyGreenHits => 'влучання зеленим';
+  String get keyGreenHits => 'кольори влучань';
 
   @override
-  String get greenHitsOn => 'Влучання зеленим: увімк.';
+  String get greenHitsOn => 'Кольори влучань: увімк.';
 
   @override
-  String get greenHitsOff => 'Влучання зеленим: вимк.';
+  String get greenHitsOff => 'Кольори влучань: вимк.';
 
   @override
-  String get greenHits => 'Влучання зеленим';
+  String get greenHits => 'Кольори влучань';
 
   @override
   String get greenHitsHint =>
-      'Блок і крива стають зеленими там, де ви влучаєте; вимк.: зеленим стає лише блок, крива біла. L перемикає під час пісні';
+      'Там, де ви влучаєте, блок і крива переходять від помаранчевого (пів півтону від ноти) до зеленого (0,1 або менше). Вимк.: блок стає зеленим, крива лишається білою. Бали не змінюються. L перемикає під час пісні';
 
   @override
   String get curveGap => 'З\'єднувати короткі розриви кривої';
@@ -2961,90 +2961,88 @@ class TextsUk extends Texts {
       'Інсталятор закрився до кінця. Завантаження збережено: спробуй ще раз.';
 
   @override
-  String get sectionSing => 'Cantar';
+  String get sectionSing => 'Співати';
 
   @override
-  String get evolution => 'Evolução';
+  String get evolution => 'Прогрес';
 
   @override
-  String get keyEvolution => 'evolução';
+  String get keyEvolution => 'прогрес';
 
   @override
-  String get keyMeasure => 'medida';
+  String get keyMeasure => 'показник';
 
   @override
-  String get measurePoints => 'Nota';
+  String get measurePoints => 'Бали';
 
   @override
-  String get measureTuning => 'Afinação';
+  String get measureTuning => 'Точність';
 
   @override
-  String get measureSung => 'Notas cantadas';
+  String get measureSung => 'Заспівані ноти';
 
   @override
   String get measurePointsHint =>
-      'A nota de cada vez que você cantou, de 0 a 10.000. A linha mostra a tendência.';
+      'Бали за кожне виконання, від 0 до 10 000. Лінія показує тенденцію.';
 
   @override
   String get measureTuningHint =>
-      'Distância típica entre a sua voz e a nota, em cents (100 = 1 semitom). Quanto mais alto no gráfico, mais perto da nota.';
+      'Звичайна відстань від голосу до ноти в центах (100 = 1 півтон). Що вище на графіку, то ближче до ноти.';
 
   @override
   String get measureSungHint =>
-      'Em quantas notas da música a sua voz foi ouvida, afinada ou não.';
+      'На скількох нотах пісні було чути ваш голос, точно чи ні.';
 
   @override
-  String get evolutionNow => 'Agora, ainda não salva';
+  String get evolutionNow => 'Зараз, ще не збережено';
 
   @override
-  String get evolutionUnsaved => 'Salve a sessão para guardar a gravação.';
+  String get evolutionUnsaved => 'Збережіть сесію, щоб зберегти запис.';
 
   @override
-  String get evolutionCounts => 'Entra na linha da tendência';
+  String get evolutionCounts => 'Враховується в лінії тенденції';
 
   @override
-  String get evolutionHear => 'Ouvir a gravação';
+  String get evolutionHear => 'Слухати запис';
 
   @override
-  String get evolutionEmpty => 'Nada para mostrar ainda';
+  String get evolutionEmpty => 'Поки нічого показати';
 
   @override
   String get evolutionEmptyDo =>
-      'Cante esta música e salve a sessão para começar o gráfico.';
+      'Заспівайте цю пісню та збережіть сесію, щоб почати графік.';
 
   @override
   String get evolutionNoData =>
-      'As sessões desta pessoa são antigas e não guardaram esta medida.';
+      'Сесії цього користувача старі, у них немає цього показника.';
 
   @override
-  String get apartIncomplete => 'Fora da linha: a música não foi até o fim';
+  String get apartIncomplete => 'Поза лінією: пісню не доспівано до кінця';
 
   @override
-  String get apartChanged => 'Fora da linha: outro tom ou andamento';
+  String get apartChanged => 'Поза лінією: інша тональність або темп';
 
   @override
-  String get apartOffBoard =>
-      'Fora da linha: teve pulos e ficou fora do placar';
+  String get apartOffBoard => 'Поза лінією: були пропуски, тому поза таблицею';
 
   @override
-  String get apartOldCount =>
-      'Fora da linha: a nota era calculada de outro jeito';
+  String get apartOldCount => 'Поза лінією: бали рахувалися інакше';
 
   @override
-  String get oddNoVoice => 'Fora da linha: quase não se ouviu voz';
+  String get oddNoVoice => 'Поза лінією: голосу майже не було чути';
 
   @override
-  String get oddFarBelow => 'Fora da linha: muito abaixo das sessões vizinhas';
+  String get oddFarBelow => 'Поза лінією: набагато нижче за сусідні сесії';
 
   @override
-  String get scaleRest => 'Pausa para respirar';
+  String get scaleRest => 'Пауза для вдиху';
 
   @override
   String get scaleRestHint =>
-      'Entre uma repetição e outra. Escalas que só mudam nisso ficam no mesmo placar';
+      'Між повторами. Гами, що відрізняються лише цим, потрапляють в одну таблицю';
 
   @override
   String scaleRestTitle(String s) {
-    return 'pausa $s';
+    return 'пауза $s';
   }
 }

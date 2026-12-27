@@ -21,16 +21,17 @@ Nei karaoke di sempre ogni nota diventa un sì o un no: hai preso il riquadro o 
 ## Cosa fa
 
 - 🎶 **Suona le tue canzoni UltraStar** (`.txt` + audio) così come sono, anche in sottocartelle.
-- 〰️ **Curva continua della voce**, con lancetta dell'intonazione e "centri in verde" per vedere subito cosa ha fatto punti.
+- 〰️ **Curva continua della voce**, che va dall'arancione al verde man mano che ti avvicini alla nota. Si vede subito se sei intonato.
 - 🔥 **Indicatori di slancio e copertura**, come nel cruscotto di un'auto: scintille, fumo e poi fuoco man mano che prendi le note. Facile, medio o difficile, senza toccare il punteggio.
 - 🏆 **Punteggio da 0 a 10.000**, note d'oro, classifica per canzone e cronologia di ogni cantante.
+- 📈 **Progressi per canzone**: un grafico con ogni volta che l'hai cantata, per vedere migliorare punteggio e intonazione.
 - 🌍 **Classifica mondiale facoltativa**: crea un account e invia i punteggi che vuoi alla classifica su internet. Lì compare solo il tuo nome utente. Senza account tutto funziona offline. Ogni punteggio va con la tua voce registrata, con la tua autorizzazione, e chi ha un account può ascoltare le sessioni degli altri. [Privacy](PRIVACY.md#english).
 - 🎙️ **Registra la tua voce** e riascoltala con la base, con riverbero, equalizzatore e compressore. Esporta in MP3 o WAV. Oppure esporta un **video** MP4 con la curva, il testo e il punteggio che sale.
 - 🎚️ **Cambia tonalità** (da -6 a +6 semitoni) e **tempo** (dal 50% al 150%) della canzone, insieme o separatamente, per esercitarti o adattarla alla tua voce.
 - 🔊 **Stesso volume per tutte le canzoni** e **la tua voce nelle casse**, dal vivo.
 - 🎹 **Scale di esercizio**: il programma crea scale (maggiore, minori, pentatoniche, cromatica e modi) in qualsiasi tonalità e ottava, suonate con un pianoforte a coda registrato, e le aggiunge alle tue canzoni. I punteggi contano nella classifica locale e in quella mondiale.
 - ✂️ **Canzoni nuove**: separa la voce dalla base con [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
-- ⌨️ **Tutto con tastiera o mouse**, in 10 lingue: portoghese, inglese, spagnolo, francese, tedesco, italiano, olandese, polacco, russo e ucraino.
+- 🌐 **In 10 lingue**: portoghese, inglese, spagnolo, francese, tedesco, italiano, olandese, polacco, russo e ucraino.
 
 ![Risultato: punteggio, note d'oro, intonazione media e classifica della canzone](docs/img/resultado-en.png)
 
@@ -40,12 +41,12 @@ L'installer per Windows (`Kara-o-que-Setup.exe`, ~18 MB) non chiede i diritti di
 
 ## Guida
 
-Un giro di tutto quello che fa il programma, nell'ordine in cui ti servirà. Tutto funziona con la tastiera o con il mouse; ogni schermata mostra i suoi tasti in basso.
+Un giro di tutto quello che fa il programma, nell'ordine in cui ti servirà. In basso, ogni schermata mostra cosa si può fare: basta un clic.
 
 ### 1. Installare e aprire
 
 1. Avvia `Kara-o-que-Setup.exe`. Chiede la lingua, installa nella tua cartella utente (senza permessi di amministratore) e propone di installare **Ultimate Vocal Remover (UVR)**. UVR è facoltativo, ma senza di lui il programma non cambia la tonalità e non separa la voce delle canzoni nuove. L'installatore suggerisce già la versione giusta per la tua scheda video.
-2. La schermata iniziale ha quattro sezioni: **Canzoni**, **Registrazioni**, **Punteggi** e **Impostazioni**. `Ctrl+1` a `Ctrl+4` portano a ciascuna da qualsiasi schermata. `F11` attiva e disattiva lo schermo intero. **Chiudi il programma** è in fondo alla barra laterale.
+2. La barra laterale ha quattro sezioni: **Canta**, **Registrazioni**, **Punteggi** e **Impostazioni**. Fai clic su una per aprirla. **Chiudi il programma** è in fondo alla barra. Lo schermo intero si attiva in **Impostazioni > Aspetto e lingua**.
 3. Usa le cuffie. Con le casse, il microfono sente la musica e il rilevatore si confonde.
 4. Quando esce una nuova versione, il programma ti avvisa all'apertura. Fai clic su **Scarica e installa**: scarica, verifica e apre il programma di installazione. Canzoni, punteggi, registrazioni e impostazioni restano come sono.
 
@@ -54,11 +55,11 @@ Un giro di tutto quello che fa il programma, nell'ordine in cui ti servirà. Tut
 Il programma legge le canzoni nel formato di **UltraStar Deluxe**: una cartella per canzone, con il `.txt` (note e testo) e l'audio che indica.
 
 1. In **Impostazioni > Canzoni e separazione > Cartella delle canzoni**, scegli la cartella dove sono le tue canzoni. Anche le sottocartelle contano, e puoi avere più cartelle.
-2. In **Canzoni**, ogni canzone mostra il suo stato:
+2. In **Canta**, ogni canzone mostra il suo stato:
    - **Pronta**: ha la canzone, la voce separata e la base.
    - **Senza voce separata**: si può cantare, ma senza la curva della voce originale e senza abbassare la voce.
    - **Senza audio** o **Errore nel .txt**: manca il file audio o il `.txt` ha un errore (il messaggio indica la riga).
-3. `Ctrl+F` cerca per titolo, artista o un pezzo del testo. I filtri in alto mostrano **Tutte**, **Pronte**, **Duetti**, **Mai cantate**, **Con record** e **Scale**.
+3. Il campo di ricerca, in alto, cerca per titolo, artista o un pezzo del testo. I filtri in alto mostrano **Tutte**, **Pronte**, **Duetti**, **Mai cantate**, **Con record** e **Scale**.
 
 Non hai ancora canzoni? Vedi il punto 10.
 
@@ -82,26 +83,26 @@ In **Impostazioni > Microfono e rilevamento**:
 
 ### 4. Scegliere la canzone e prepararsi
 
-Scegli la canzone in **Canzoni** (`Invio` o un clic) e appare la schermata **Prima di cantare**. `Tab` passa da un campo all'altro e `←` `→` regolano:
+Fai clic sulla canzone, in **Canta**, e appare la schermata **Prima di cantare**:
 
-- **Tonalità**: da -6 a +6 semitoni, perché la canzone stia nella tua voce (anche `+` e `−` la cambiano). Le note salgono o scendono con lei. La prima volta in una tonalità nuova, UVR impiega circa un minuto a preparare l'audio; poi resta salvato. Il programma ricorda la tonalità di ogni utente per ogni canzone.
-- **Tempo**: dal 50% al 150% dell'originale, a passi di 5 (anche `,` e `.` lo cambiano), senza cambiare la tonalità. Tonalità e tempo si possono cambiare insieme. Testo, note e punteggio seguono la canzone. Come per la tonalità, la prima volta richiede circa un minuto.
+- **Tonalità**: da -6 a +6 semitoni, perché la canzone stia nella tua voce. Le note salgono o scendono con lei. La prima volta in una tonalità nuova, UVR impiega circa un minuto a preparare l'audio; poi resta salvato. Il programma ricorda la tonalità di ogni utente per ogni canzone.
+- **Tempo**: dal 50% al 150% dell'originale, a passi di 5, senza cambiare la tonalità. Tonalità e tempo si possono cambiare insieme. Testo, note e punteggio seguono la canzone. Come per la tonalità, la prima volta richiede circa un minuto.
 - In un'altra tonalità o un altro tempo il punteggio resta **solo nella cronologia**, fuori dalla classifica locale e mondiale: la classifica confronta tutti sulla canzone originale.
-- **Registra la mia voce** (`G`): salva la tua voce, senza la musica, per ascoltarla dopo. C'è un limite di spazio (in **Impostazioni > Registrazioni**); oltre, le registrazioni più vecchie vengono cancellate, e il programma avvisa prima.
+- **Registra la mia voce**: salva la tua voce, senza la musica, per ascoltarla dopo. C'è un limite di spazio (in **Impostazioni > Registrazioni**); oltre, le registrazioni più vecchie vengono cancellate, e il programma avvisa prima.
 - **Musica** e **Voce originale**: il volume di ciascuna all'inizio. La voce originale bassa fa da guida.
 - **Sentire la mia voce nella cassa**: ascolto dal vivo della tua voce dall'uscita del programma, con gli effetti di **Voce ed effetti**. Spegnilo se il tuo microfono ha già un ascolto proprio.
 
-`Invio` passa alla scelta di chi canta. `Esc` torna indietro per cambiare canzone.
+Fai clic su **Continua** per scegliere chi canta, o su **Cambia canzone** per tornare all'elenco.
 
 ![Prima di cantare: registrare, ascolto, tonalità e volumi](docs/img/tutorial-en/03-antes-de-cantar.png)
 
 ### 5. Chi canta?
 
-Dopo **Continua**, l'ultima schermata prima del canto chiede chi canta, a ogni canzone. Chi ha cantato per ultimo è già selezionato: `Invio` o un clic su un utente fa partire la canzone. `Esc` torna a **Prima di cantare**. Ogni **utente** ha i suoi punteggi, record e registrazioni.
+Dopo **Continua**, l'ultima schermata prima del canto chiede chi canta, per ogni canzone. Fai clic su un utente e la canzone comincia. Chi ha cantato per ultimo è già scelto: in quel caso basta un clic su **Canta**. **Indietro** riporta a **Prima di cantare**. Ogni **utente** ha i suoi punteggi, record e registrazioni.
 
-- **N** (*Nuovo utente*) chiede un account: accedi a uno esistente o creane uno. Per cantare senza account usa l'**Ospite**, sempre nell'elenco: i suoi punteggi restano solo nella cronologia.
-- **E** (*Accedi con un account*) e **C** (*Crea account*) usano un account della **classifica mondiale**. L'utente prende il nome utente pubblico dell'account, e i suoi punteggi possono andare nella classifica di tutti. Più persone possono stare, ciascuna nel proprio account, sullo stesso computer.
-- Il clic destro su un utente (o il tasto **Menu**) apre le opzioni: **Accedi a un account** (un utente locale va online e tiene tutta la sua cronologia) e **Rinomina**.
+- **Nuovo utente** chiede un account della **classifica mondiale**: fai clic su **Accedi con un account** se ne hai già uno, o su **Crea account**. L'utente prende il nome utente pubblico dell'account, e i suoi punteggi possono andare nella classifica di tutti. Più persone possono stare, ciascuna nel proprio account, sullo stesso computer.
+- Per cantare senza account usa l'**Ospite**, sempre nell'elenco: i suoi punteggi restano solo nella cronologia.
+- Il clic destro su un utente apre le opzioni: **Accedi a un account** (un utente locale va online e tiene tutta la sua cronologia) e **Rinomina**.
 - Sulla scheda, la nuvola verde vuol dire account collegato. La nuvola grigia barrata vuol dire che l'utente ha un account ma nessuno vi ha fatto l'accesso su questo computer: i punteggi aspettano in coda fino al prossimo accesso.
 - Per togliere un utente dall'elenco, usa **Impostazioni > Utenti**. I suoi punteggi e registrazioni restano, e aggiungere lo stesso nome recupera tutto.
 
@@ -110,25 +111,16 @@ Dopo **Continua**, l'ultima schermata prima del canto chiede chi canta, a ogni c
 ### 6. Mentre canti
 
 - I **riquadri** sono le note della canzone: l'altezza del riquadro è la nota, la lunghezza è la durata. I riquadri **d'oro** valgono il doppio.
-- La **curva bianca** è la tua voce, disegnata sempre. Con **Note prese in verde** attivo, riquadro e curva diventano verdi dove prendi la nota.
-- La **lancetta dell'intonazione** mostra da -1 a +1 semitono rispetto al centro della nota: sopra il centro sei crescente; sotto, calante. All'inizio è disattivata; `P` la mostra.
+- La **curva bianca** è la tua voce, disegnata sempre. Dove prendi la nota, il riquadro e la curva cambiano colore: **verde** proprio al centro della nota, poi **arancione** vicino al limite. Usa il colore per sapere se sei intonato. In un vibrato le strisce sono normali. Per disattivarlo, usa **Colori delle note prese** in **Impostazioni > Volumi iniziali**.
+- La **lancetta dell'intonazione** mostra da -1 a +1 semitono rispetto al centro della nota: sopra il centro sei crescente; sotto, calante. All'inizio è disattivata; si attiva in **Impostazioni > Volumi iniziali**.
 - Gli **indicatori** nell'angolo sono solo per divertimento e non cambiano il punteggio. Lo **slancio** sale a ogni riquadro preso e scende a ogni errore; la **copertura** è quanto degli ultimi riquadri hai cantato intonato. Gli indicatori e la curva fanno scintille, poi fumo, poi fuoco. In **difficile**, un errore azzera lo slancio. Difficoltà e dimensione sono in **Impostazioni > Volumi iniziali**; la difficoltà resta salvata con la sessione, e chi ascolta vede quello che hai visto tu.
-- La **curva della voce originale** (quando la canzone ha la voce separata) mostra come cantava l'interprete originale.
+- La **curva della voce originale** (quando la canzone ha la voce separata) mostra come cantava l'interprete originale. Fai clic su **curva originale**, in basso, per mostrarla o nasconderla.
+- Il pulsante in alto a sinistra **mette in pausa e riprende**.
+- La **barra sotto il testo** mostra tutta la canzone. Fai clic su un punto per andarci.
+- In basso, i segni **−** e **+** accanto a **musica**, **voce originale** e **voce nella cassa** cambiano ogni volume senza smettere di cantare.
+- Per uscire a metà, fai clic su **ferma**, in basso. Il programma chiede prima: puoi continuare, oppure scegliere per esempio **Ricomincia** o **Salva ed esci**.
 
 ![Mentre canti: la curva bianca è la voce, i riquadri sono le note](docs/img/cantar-en.png)
-
-Tasti durante la canzone:
-
-| Tasto | Cosa fa |
-| --- | --- |
-| `Spazio` | Pausa e ripresa |
-| `←` `→` | Indietro o avanti di una riga |
-| `M`, `V`, `G` | Abbassano il volume della musica, della voce originale o della tua voce nella cassa (con `Maiusc`, lo alzano) |
-| `C` | Mostra o nasconde la curva della voce originale |
-| `P` | Mostra o nasconde la lancetta dell'intonazione |
-| `L` | Attiva o disattiva le note prese in verde |
-| `D` | Pannello di diagnostica: livello del microfono, cosa sente il rilevatore e le impostazioni in uso |
-| `Esc` o `R` | Pausa e domanda: continuare, ricominciare, salvare e uscire o uscire |
 
 **Come si calcola il punteggio.** Molte volte al secondo il programma confronta la tua voce con la nota di quell'istante. Prendi la nota quando sei a meno di mezzo semitono dal suo centro. Ogni nota vale per il tempo in cui ci sei rimasto; quelle d'oro pesano il doppio; le note *freestyle* e *rap* non contano. Il punteggio finale va da 0 a 10.000 e considera tutta la canzone: saltare parti o fermarsi prima lo abbassa. Se hai cantato meno dell'80% delle note, la sessione conta come **allenamento**.
 
@@ -136,9 +128,10 @@ Tasti durante la canzone:
 
 Alla fine compaiono il punteggio, le note d'oro, l'intonazione media (quanto sei rimasto vicino al centro delle note), la riga migliore e la classifica della canzone.
 
-- **S** salva in classifica. **F** salva fuori classifica (resta nella cronologia ma non conta per i record). **D** scarta.
-- **O** invia alla classifica mondiale (quando l'utente ha un account). Il punteggio va insieme alla tua voce registrata e alla curva di ciò che hai cantato, e il programma chiede prima; senza la voce, il punteggio non va. Se lì hai già un punteggio uguale o più alto, il pulsante è grigio.
-- **C** canta di nuovo.
+- **Salva** mette il punteggio in classifica. **Scarta** butta via la sessione. Se hai saltato delle parti, puoi scegliere **Salva in classifica** o **Salva fuori classifica** (solo nella cronologia).
+- **Invia alla classifica mondiale** compare quando l'utente ha un account. Il punteggio va insieme alla tua voce registrata e alla curva di ciò che hai cantato, e il programma chiede prima; senza la voce, il punteggio non va. Se lì hai già un punteggio uguale o più alto, il pulsante è grigio.
+- **Canta di nuovo** ricomincia la stessa canzone, con la stessa persona.
+- **Progressi** mostra il grafico dei tuoi punteggi in quella canzone (vedi il passo 8).
 
 Contano per i record solo le canzoni intere, senza salti e che non sono allenamento.
 
@@ -146,11 +139,19 @@ Contano per i record solo le canzoni intere, senza salti e che non sono allename
 
 ### 8. Punteggi
 
-La sezione **Punteggi** ha tre schede (`Tab` cambia):
+La sezione **Punteggi** ha tre schede; fai clic su una:
 
-- **Cronologia**: tutte le sessioni, dalla più recente. `←` `→` filtrano per utente. `Invio` ascolta la registrazione della sessione. La nuvola di ogni riga mostra lo stato nella classifica mondiale: si può inviare (grigia), in coda, inviata (verde) o rifiutata; **O** invia la sessione scelta e, per una sessione che non può partire, spiega perché.
-- **Locale**: le canzoni con il 1° posto di questo computer; `↑` `↓` scelgono e compare la top della canzone. **O** apre la stessa canzone nella classifica mondiale.
-- **Mondiale**: la classifica di tutti. A sinistra, l'elenco generale delle canzoni con quante persone le hanno cantate e chi è 1°; `←` `→` passano da **Tutte** a **Solo le mie**. A destra, la top 20 della canzone scelta, con gli utenti di questo computer evidenziati e la loro posizione anche fuori dalla top. Ogni persona compare con il suo risultato migliore. Il triangolo accanto a un punteggio (o **O**) suona quella sessione con la canzone del tuo computer; serve un account. Se la canzone non è sul computer, il programma crea la scala, scarica la stessa versione di USDB o suona solo la voce. **Togli** (o `Canc`), sui punteggi degli account di questo computer, leva dalla classifica mondiale l'intera sessione: punteggio, voce e curva.
+- **Cronologia**: tutte le sessioni, dalla più recente. Il pulsante in alto filtra per utente. Fai clic su una sessione per ascoltarne la registrazione. La nuvola di ogni riga mostra lo stato nella classifica mondiale: si può inviare (grigia), in coda, inviata (verde) o rifiutata. Fai clic sulla nuvola di una sessione che può partire per inviarla; sulle altre, ferma il mouse sopra per sapere il motivo.
+- **Locale**: le canzoni con il 1° posto di questo computer; fai clic su una canzone e la sua top compare accanto, con il pulsante **Progressi**.
+- **Mondiale**: la classifica di tutti. A sinistra, l'elenco generale delle canzoni con quante persone le hanno cantate e chi è 1°; i pulsanti **Tutte** e **Solo le mie** filtrano l'elenco. A destra, la top 20 della canzone scelta, con gli utenti di questo computer evidenziati e la loro posizione anche fuori dalla top. Ogni persona compare con il suo risultato migliore. Il triangolo accanto a un punteggio suona quella sessione con la canzone del tuo computer; serve un account. Se la canzone non è sul computer, il programma crea la scala, scarica la stessa versione di USDB o suona solo la voce. **Togli**, sui punteggi degli account di questo computer, leva dalla classifica mondiale l'intera sessione: punteggio, voce e curva.
+
+**Progressi**: in **Locale** o nel risultato, fai clic su **Progressi** per vedere un punto per ogni volta che hai cantato la canzone, con la data sotto, il record in evidenza e la linea di tendenza. I pulsanti cambiano la misura:
+
+- **Punteggio**: da 0 a 10.000.
+- **Intonazione**: la distanza tipica tra la tua voce e la nota. Più in alto nel grafico, più vicino.
+- **Note cantate**: in quante note si è sentita la tua voce.
+
+Fai clic su un punto per ascoltare la registrazione di quel giorno. Le sessioni che non si possono confrontare sono attenuate e fuori dalla linea, con il motivo sotto: canzone fermata a metà, altra tonalità o altro tempo, microfono muto.
 
 ![Punteggi > Cronologia: le sessioni e la nuvola di ciascuna](docs/img/tutorial-en/09-placar-historico.png)
 
@@ -160,26 +161,27 @@ La sezione **Punteggi** ha tre schede (`Tab` cambia):
 
 ### 9. Ascoltare le registrazioni
 
-Nella sezione **Registrazioni** (o con `Invio` su una riga della Cronologia):
+Nella sezione **Registrazioni** (o facendo clic su una riga della Cronologia), fai clic su una registrazione per ascoltarla:
 
 - Suona la tua voce con la base, nella tonalità in cui hai cantato, con la curva della tua voce.
-- `G`, `M` e `V` cambiano il volume della tua voce, della musica e della voce originale. `←` `→` saltano di riga. `C` mostra la curva originale.
-- `T` attiva e disattiva gli **effetti** (riverbero, equalizzatore, compressione e il volume extra della voce). `F` regola gli effetti. Il file registrato tiene sempre la tua voce originale; gli effetti valgono solo all'ascolto e all'esportazione.
-- `E` **esporta**: voce e musica o solo voce, in MP3 o WAV, così come suona (con i volumi e gli effetti del momento). Oppure un **video** MP4 (1080p o 720p, a 60 o 30 fotogrammi al secondo) con la curva, il testo e il punteggio che sale: richiede qualche minuto e UVR installato.
-- `Canc` cancella la registrazione, dopo conferma. Il punteggio resta nella cronologia.
+- Il pulsante in alto a sinistra mette in pausa e riprende. Fai clic sulla barra sotto il testo per andare in un altro punto della canzone.
+- In basso, **−** e **+** cambiano il volume della tua voce, della musica e della voce originale, e **indietro** riporta all'elenco.
+- Il pulsante **Effetti**, in alto, apre il pannello con riverbero, equalizzatore, compressione e volume della voce. Il file registrato tiene sempre la tua voce originale; gli effetti valgono solo all'ascolto e all'esportazione.
+- Fai clic su **esporta**, in basso, per salvare la voce con la musica o solo la voce, in MP3 o WAV, così come suona (con i volumi e gli effetti del momento). Oppure un **video** MP4 (1080p o 720p, a 60 o 30 fotogrammi al secondo) con la curva, il testo e il punteggio che sale: richiede qualche minuto e UVR installato.
+- Per cancellare una registrazione, raggiungila nell'elenco con le frecce in basso e fai clic su **cancella**. Il programma chiede conferma, e il punteggio resta nella cronologia.
 - **Manca la canzone**: la canzone non è più sul computer. All'apertura, il programma crea di nuovo la scala o propone di scaricare la stessa versione di USDB; se non conosce la versione, suona solo la voce.
 
 ![Registrazioni: le registrazioni di ogni utente](docs/img/tutorial-en/06-gravacoes.png)
 
-![Ascolto di una registrazione, con i tasti di volume, effetti ed esportazione](docs/img/tutorial-en/07-ouvir-gravacao.png)
+![Ascolto di una registrazione, con la curva della voce e il pulsante degli effetti](docs/img/tutorial-en/07-ouvir-gravacao.png)
 
 ### 10. Canzoni nuove
 
-In **Canzoni > Aggiungi canzoni** (`Ctrl+N`):
+In **Canta**, fai clic su **Aggiungi canzoni**:
 
-1. **B** cerca su [USDB](https://usdb.animux.de/), il sito con note e testi di UltraStar, dentro il programma (serve un account gratuito del sito; si può creare dal programma). **U** apre il sito nel browser, se preferisci scaricare lì il `.txt`.
-2. **P** apre la **cartella di ingresso**. Metti lì il `.txt`.
-3. **Invio** prepara: il programma scarica l'audio di YouTube indicato nel `.txt` (tag `#VIDEO`), separa la voce dalla base con UVR e mette la canzone pronta nella tua cartella delle canzoni. La barra mostra l'avanzamento e il tempo che manca.
+1. **Cerca su USDB** cerca su [USDB](https://usdb.animux.de/), il sito con note e testi di UltraStar, dentro il programma (serve un account gratuito del sito; si può creare dal programma). **Apri USDB** apre il sito nel browser, se preferisci scaricare lì il `.txt`.
+2. **Apri la cartella** apre la cartella di ingresso. Metti lì il `.txt`.
+3. **Prepara**: il programma scarica l'audio di YouTube indicato nel `.txt` (tag `#VIDEO`), separa la voce dalla base con UVR e mette la canzone pronta nella tua cartella delle canzoni. La barra mostra l'avanzamento e il tempo che manca.
 
 ![Aggiungi canzoni: USDB, cartella di ingresso e preparare](docs/img/tutorial-en/05-adicionar-musicas.png)
 
@@ -197,7 +199,7 @@ In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambia
 
 ![Impostazioni > Canzoni e separazione: cartelle, UVR e account YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
 
-**Scale di esercizio**: in **Canzoni > Crea scala** (`Ctrl+E`) scegli la scala (maggiore, minore naturale, armonica o melodica, pentatonica maggiore o minore, cromatica, o i modi dorico, frigio, lidio, misolidio e locrio), la tonica, l’ottava, l’estensione (1 o 2 ottave), la direzione (sale, scende, o sale e scende), la durata di ogni nota, lo spazio tra le note, le ripetizioni e il suono: **Pianoforte** (il [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) di Alexander Holm, CC-BY 3.0, accordato dal programma in temperamento equabile) o **Sintetizzato**. Lo schermo mostra le note e la durata totale. **C** la crea: il programma scrive il `.txt` UltraStar e l’audio in `Scale di esercizio`, nella tua cartella delle canzoni, e apre la scala per cantare. Una scala con le stesse note e gli stessi tempi non viene ricreata: si apre quella esistente. I punteggi sulle scale contano nella classifica locale e possono andare in quella mondiale, come per qualsiasi canzone.
+**Scale di esercizio**: in **Canta**, fai clic su **Crea scala** e scegli la scala (maggiore, minore naturale, armonica o melodica, pentatonica maggiore o minore, cromatica, o i modi dorico, frigio, lidio, misolidio e locrio), la tonica, l’ottava, l’estensione (1 o 2 ottave), la direzione (sale, scende, o sale e scende), la durata di ogni nota, lo spazio tra le note, le ripetizioni, la **pausa per respirare** tra l’una e l’altra (da 0,5 a 5 secondi) e il suono: **Pianoforte** (il [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) di Alexander Holm, CC-BY 3.0, accordato dal programma in temperamento equabile) o **Sintetizzato**. Lo schermo mostra le note e la durata totale. **Crea e apri** fa il resto: il programma scrive il `.txt` UltraStar e l’audio in `Scale di esercizio`, nella tua cartella delle canzoni, e apre la scala per cantare. Una scala con le stesse note e gli stessi tempi non viene ricreata: si apre quella esistente. Le scale che cambiano solo nella pausa condividono la stessa classifica. I punteggi sulle scale contano nella classifica locale e possono andare in quella mondiale, come per qualsiasi canzone.
 
 ### 11. Le impostazioni, una per una
 
@@ -206,7 +208,7 @@ In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambia
 | **Audio** | Microfono, uscita audio, calibra audio, stesso volume per tutte le canzoni. |
 | **Microfono e rilevamento** | Sensibilità, accetta qualsiasi ottava. |
 | **Voce ed effetti** | Ascolto della voce nella cassa e il suo volume; riverbero (stanza piccola, palco o chiesa), equalizzatore (bassi, medi, acuti), compressione, taglia il rimbombo grave e il volume della voce registrata. Valgono per l'ascolto dal vivo e per ascoltare ed esportare le registrazioni. |
-| **Volumi iniziali** | I volumi di musica, voce originale e tua voce all'inizio del canto e all'ascolto delle registrazioni; mostrare la curva originale e la lancetta; indicatori di slancio e copertura, con difficoltà e dimensione; note prese in verde; unire i buchi brevi della curva. |
+| **Volumi iniziali** | I volumi di musica, voce originale e tua voce all'inizio del canto e all'ascolto delle registrazioni; mostrare la curva originale e la lancetta; indicatori di slancio e copertura, con difficoltà e dimensione; colori delle note prese; unire i buchi brevi della curva. |
 | **Registrazioni** | Iniziare con la registrazione attiva, spazio massimo, cartelle delle registrazioni e di esportazione. |
 | **Canzoni e separazione** | Cartelle delle canzoni, UVR e modello di separazione, account YouTube. |
 | **Aspetto e lingua** | Lingua (10 scelte o quella di Windows), schermo intero, versione. |
@@ -222,11 +224,11 @@ In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambia
 
 ### 13. Quando qualcosa non va
 
-- **La curva non compare o si interrompe spesso**: controlla il microfono in **Impostazioni > Audio** (c'è un indicatore di livello) e abbassa la **Sensibilità del microfono**. Il pannello `D` mostra in verde quando il rilevatore sente la voce e in rosso cosa l'ha bloccata.
+- **La curva non compare o si interrompe spesso**: controlla il microfono in **Impostazioni > Audio** (c'è un indicatore di livello) e abbassa la **Sensibilità del microfono**. Mentre canti, il pallino accanto al tuo nome diventa verde quando il programma sente la tua voce.
 - **La curva è in anticipo o in ritardo rispetto alle note**: ripeti **Calibra audio**.
 - **La curva salta di un'ottava**: lascia attivo **Accetta qualsiasi ottava**.
 - **La canzone non cambia tonalità, non separa la voce o non esporta il video**: manca UVR. Fai clic su **Installa UVR** nel messaggio stesso o in **Impostazioni > Canzoni e separazione**: il programma sceglie la versione giusta per la tua scheda video, la scarica e apre l'installazione. Puoi scaricarlo anche dalla [pagina di UVR](https://github.com/Anjok07/ultimatevocalremovergui/releases).
-- **Il microfono o le cuffie sono stati scollegati**: il programma va in pausa e avvisa. Ricollegali e premi `Spazio`: la canzone riprende dall'inizio della riga.
+- **Il microfono o le cuffie sono stati scollegati**: il programma va in pausa e avvisa. Ricollegali e fai clic sul pulsante per riprendere, in alto a sinistra: la canzone riprende dall'inizio della riga.
 
 ## Compilare su Windows
 
