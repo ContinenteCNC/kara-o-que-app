@@ -936,6 +936,8 @@
   "apartChanged": "Off the line: different key or tempo",
   "apartOffBoard": "Off the line: parts were skipped, so it is off the scoreboard",
   "apartOldCount": "Off the line: the score was calculated differently",
+  "oddNoVoice": "Off the line: hardly any voice was heard",
+  "oddFarBelow": "Off the line: far below the sessions around it",
   "scaleRest": "Pause to breathe",
   "scaleRestHint": "Between repetitions. Scales that differ only in this share the same scoreboard",
   "scaleRestTitle": "pause {s}"

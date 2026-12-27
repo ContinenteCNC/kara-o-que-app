@@ -3030,6 +3030,12 @@ class TextsEn extends Texts {
       'Off the line: the score was calculated differently';
 
   @override
+  String get oddNoVoice => 'Off the line: hardly any voice was heard';
+
+  @override
+  String get oddFarBelow => 'Off the line: far below the sessions around it';
+
+  @override
   String get scaleRest => 'Pause to breathe';
 
   @override

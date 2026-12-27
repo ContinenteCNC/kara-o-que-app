@@ -2797,6 +2797,47 @@ void main() {
     expect(trendAt(bad, 4), greaterThan(1000));
   });
 
+  test('sessões fora do padrão não puxam a linha da evolução', () {
+    ProgressPoint of(int points, {double? sung = 1, double? distance = 50}) =>
+        ProgressPoint(
+          session: 1,
+          singer: 1,
+          singerName: 'Ana',
+          startedAt: '2026-12-25T10:00:00',
+          points: points,
+          sung: sung,
+          distance: distance,
+          recordingDeleted: false,
+        );
+    Map<int, Odd> odd(List<int> points) =>
+        oddOnes([for (final p in points) of(p)], Measure.points);
+
+    // Um microfone mudo no meio de notas parecidas; o dia um pouco pior no fim fica.
+    expect(
+      odd([5000, 4900, 5100, 5000, 0, 5100, 4900, 5000, 5100, 4900, 4500]),
+      {4: Odd.noVoice},
+    );
+    expect(odd([5000, 4900, 5100, 5000, 900, 5100, 4900]), {4: Odd.farBelow});
+    // Nota alta, começo do aprendizado e progresso rápido ficam.
+    expect(odd([5000, 4900, 5100, 5000, 9000, 5100, 4900]), isEmpty);
+    expect(odd([1000, 2600, 3700, 4100, 4300, 4400, 4500]), isEmpty);
+    expect(odd([4100, 4000, 500]), isEmpty);
+    // Com quase nenhuma nota cantada, a afinação das poucas não vira recorde.
+    final mute = [
+      for (var i = 0; i < 6; i++) of(4000),
+      of(100, sung: .05, distance: 2),
+    ];
+    for (final m in Measure.values) {
+      expect(oddOnes(mute, m), {6: Odd.noVoice});
+    }
+    // Na afinação, pior é mais longe da nota.
+    final far = [
+      for (final d in <double>[50, 52, 48, 120, 51, 10, 50])
+        of(4000, distance: d),
+    ];
+    expect(oddOnes(far, Measure.tuning), {3: Odd.farBelow});
+  });
+
   test('a cor do acerto vai do laranja ao verde sem degraus', () {
     const green = Color(0xFF5AEB82), orange = Color(0xFFFF7A2F);
     int far(Color a, Color b) => [

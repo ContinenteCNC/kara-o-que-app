@@ -1673,6 +1673,8 @@
   "apartChanged": "Fora da linha: outro tom ou andamento",
   "apartOffBoard": "Fora da linha: teve pulos e ficou fora do placar",
   "apartOldCount": "Fora da linha: a nota era calculada de outro jeito",
+  "oddNoVoice": "Fora da linha: quase não se ouviu voz",
+  "oddFarBelow": "Fora da linha: muito abaixo das sessões vizinhas",
   "scaleRest": "Pausa para respirar",
   "scaleRestHint": "Entre uma repetição e outra. Escalas que só mudam nisso ficam no mesmo placar",
   "scaleRestTitle": "pausa {s}",

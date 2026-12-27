@@ -3054,6 +3054,12 @@ class TextsDe extends Texts {
       'Fora da linha: a nota era calculada de outro jeito';
 
   @override
+  String get oddNoVoice => 'Fora da linha: quase não se ouviu voz';
+
+  @override
+  String get oddFarBelow => 'Fora da linha: muito abaixo das sessões vizinhas';
+
+  @override
   String get scaleRest => 'Pausa para respirar';
 
   @override

@@ -33,6 +33,14 @@ enum Measure {
   /// Na afinação, menos é melhor.
   bool get lowerIsBetter => this == tuning;
 
+  /// Diferença até as vizinhas que é só um dia ruim, por mais que elas sejam parecidas entre si. Em 57 sessões de verdade,
+  /// as piores com voz ficaram até 1900 pontos abaixo.
+  double get floor => switch (this) {
+    points => 2000,
+    tuning => 30,
+    sung => .15,
+  };
+
   double? of(ProgressPoint p) => switch (this) {
     points => p.points.toDouble(),
     tuning => p.distance,
@@ -104,6 +112,51 @@ double trendAt(List<double> values, double at) {
   }
   final spread = w * xx - x * x;
   return spread < 1e-9 ? y / w : (y * xx - x * xy) / spread;
+}
+
+/// Por que uma sessão que se compara com as outras fica fora da linha mesmo assim.
+enum Odd { noVoice, farBelow }
+
+/// Com voz em menos notas que isto a sessão não diz nada (microfone mudo, ninguém cantando).
+const _hardlySung = .2;
+
+/// Quantas sessões de cada lado servem de comparação, e quantas antes: sem elas, uma nota baixa pode ser só o começo do
+/// aprendizado.
+const _around = 5, _before = 2;
+
+/// As sessões de [points] que não devem puxar a linha de [measure]: as sem voz e as muito PIORES que as vizinhas (mais de 3
+/// desvios, medidos pela mediana, e nunca por menos que `measure.floor`). Uma sessão muito melhor pode ser progresso: fica.
+Map<int, Odd> oddOnes(List<ProgressPoint> points, Measure measure) {
+  final odd = <int, Odd>{};
+  final rest = <int>[];
+  for (final (i, p) in points.indexed) {
+    if (p.apart != null) continue;
+    final silent = p.points == 0 || (p.sung ?? 1) < _hardlySung;
+    silent ? odd[i] = Odd.noVoice : rest.add(i);
+  }
+  final values = [for (final i in rest) measure.of(points[i])!];
+  for (var k = _before; k < rest.length; k++) {
+    final near = [
+      ...values.sublist(math.max(0, k - _around), k),
+      ...values.sublist(k + 1, math.min(rest.length, k + 1 + _around)),
+    ];
+    if (near.length < 4) continue;
+    final middle = _median(near);
+    final spread = 1.4826 * _median([for (final v in near) (v - middle).abs()]);
+    final worse = measure.lowerIsBetter
+        ? values[k] - middle
+        : middle - values[k];
+    if (worse > math.max(3 * spread, measure.floor)) {
+      odd[rest[k]] = Odd.farBelow;
+    }
+  }
+  return odd;
+}
+
+double _median(List<double> values) {
+  final v = [...values]..sort();
+  final half = v.length ~/ 2;
+  return v.length.isOdd ? v[half] : (v[half - 1] + v[half]) / 2;
 }
 
 /// Com menos sessões que isto não há tendência.
@@ -311,7 +364,7 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
     final m = _of.measure;
     final chart = _Chart(shown, m);
     final selected = _at(shown);
-    final p = shown[_hover ?? selected];
+    final at = _hover ?? selected;
     return Column(
       spacing: 14,
       children: [
@@ -352,13 +405,13 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
             ),
           ),
         ),
-        _detail(p, m),
+        _detail(shown[at], m, chart.odd[at]),
       ],
     );
   }
 
   /// A sessão sob o mouse ou escolhida: data, valor, por que está fora da linha e a gravação.
-  Widget _detail(ProgressPoint p, Measure m) => Panel(
+  Widget _detail(ProgressPoint p, Measure m, Odd? odd) => Panel(
     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
     child: SizedBox(
       height: 48,
@@ -370,7 +423,9 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
             style: sora(
               24,
               FontWeight.w800,
-              color: p.apart == null ? Palco.text : Palco.secondary,
+              color: p.apart == null && odd == null
+                  ? Palco.text
+                  : Palco.secondary,
             ),
           ),
           Expanded(
@@ -384,7 +439,11 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
                 ),
                 Text(
                   switch (p.apart) {
-                    null => tr.evolutionCounts,
+                    null => switch (odd) {
+                      null => tr.evolutionCounts,
+                      Odd.noVoice => tr.oddNoVoice,
+                      Odd.farBelow => tr.oddFarBelow,
+                    },
                     Apart.incomplete => tr.apartIncomplete,
                     Apart.changed => tr.apartChanged,
                     Apart.offBoard => tr.apartOffBoard,
@@ -429,9 +488,10 @@ class _Chart {
       Measure.tuning =>
         math.max(1, (values.reduce(math.max) / 100).ceil()) * 100,
     };
+    odd = oddOnes(points, measure);
     line = [
       for (final (i, p) in points.indexed)
-        if (p.apart == null) i,
+        if (p.apart == null && !odd.containsKey(i)) i,
     ];
     for (final i in line) {
       final b = best;
@@ -448,7 +508,9 @@ class _Chart {
   final Measure measure;
   final List<double> values;
 
-  /// As sessões que se comparam, e a melhor delas.
+  late final Map<int, Odd> odd;
+
+  /// As sessões que entram na linha, e a melhor delas.
   late final List<int> line;
   int? best;
   late final double _top;
@@ -578,7 +640,7 @@ class _EvolutionPainter extends CustomPainter {
     final r = (step * .4).clamp(2.5, 6.0);
     for (final (i, p) in chart.points.indexed) {
       final at = chart.at(plot, i);
-      if (p.apart != null) {
+      if (p.apart != null || chart.odd.containsKey(i)) {
         canvas.drawCircle(
           at,
           r - 1,

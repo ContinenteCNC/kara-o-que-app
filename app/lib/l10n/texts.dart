@@ -5394,6 +5394,18 @@ abstract class Texts {
   /// **'Fora da linha: a nota era calculada de outro jeito'**
   String get apartOldCount;
 
+  /// No description provided for @oddNoVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da linha: quase não se ouviu voz'**
+  String get oddNoVoice;
+
+  /// No description provided for @oddFarBelow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da linha: muito abaixo das sessões vizinhas'**
+  String get oddFarBelow;
+
   /// No description provided for @scaleRest.
   ///
   /// In pt, this message translates to:
