@@ -132,7 +132,7 @@ Am Ende siehst du Punkte, goldene Noten, die durchschnittliche Intonation (wie n
 - **Nochmal singen** beginnt dasselbe Lied mit derselben Person von vorn.
 - **Entwicklung** zeigt das Diagramm deiner Punkte bei diesem Lied (siehe Schritt 8).
 
-Für Rekorde zählen nur ganze Lieder, ohne Sprünge und keine Übung. Eine Stelle ohne Noten nach vorn zu überspringen, etwa das Intro oder ein Solo, zählt nicht als Sprung.
+Für Rekorde zählen nur ganze Lieder, ohne Sprünge und keine Übung. Eine Stelle ohne Noten zu überspringen, vorwärts oder zurück, etwa das Intro oder ein Solo, zählt nicht als Sprung.
 
 ![Ergebnis: Punkte, goldene Noten, mittlere Intonation und Bestenliste des Songs](docs/img/resultado-en.png)
 

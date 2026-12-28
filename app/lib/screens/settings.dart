@@ -628,7 +628,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     value: s.delayMs,
     min: 0,
     max: 300,
-    step: 5,
+    // Nos outros modos o atraso todo é de uns 10 ms.
+    step: s.soundMode == SoundMode.shared ? 5 : 1,
     show: (v) => '${v.round()} ms',
     onChanged: (v) => _number(Number.delayMs, v),
   );

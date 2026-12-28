@@ -132,7 +132,7 @@ Aan het eind zie je de score, de gouden noten, de gemiddelde zuiverheid (hoe dic
 - **Opnieuw zingen** begint hetzelfde nummer opnieuw, met dezelfde persoon.
 - **Verloop** toont de grafiek van je scores bij dit nummer (zie stap 8).
 
-Alleen hele nummers, zonder overslaan en geen oefening, tellen voor records. Vooruit springen over een stuk zonder noten, zoals het intro of een solo, telt niet als overslaan.
+Alleen hele nummers, zonder overslaan en geen oefening, tellen voor records. Vooruit of terug springen over een stuk zonder noten, zoals het intro of een solo, telt niet als overslaan.
 
 ![Resultaat: score, gouden noten, gemiddelde zuiverheid en het scorebord van het nummer](docs/img/resultado-en.png)
 
