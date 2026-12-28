@@ -1044,6 +1044,7 @@ dependencies = [
  "koq-platform",
  "koq-prep",
  "koq-store",
+ "realfft",
 ]
 
 [[package]]

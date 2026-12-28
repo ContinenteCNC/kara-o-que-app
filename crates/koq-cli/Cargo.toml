@@ -22,3 +22,6 @@ hound = "3.5.1"
 [[bin]]
 name = "koq"
 path = "src/main.rs"
+
+[dev-dependencies]
+realfft = "3.5.1"
