@@ -132,7 +132,7 @@ No fim aparecem a nota, as douradas, a afinação média (o quanto você ficou p
 - **Cantar de novo** recomeça a mesma música, com a mesma pessoa.
 - **Evolução** mostra o gráfico das suas notas nessa música (veja o passo 8).
 
-Só contam para recorde as músicas inteiras, sem pulos e que não são treino. Pular para a frente uma parte sem notas, como a introdução ou um solo, não conta como pulo.
+Só contam para recorde as músicas inteiras, sem pulos e que não são treino. Avançar ou voltar por uma parte sem notas, como a introdução ou um solo, não conta como pulo.
 
 ![Resultado: nota, douradas, afinação média e placar da música](docs/img/resultado-pt.png)
 

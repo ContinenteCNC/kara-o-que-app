@@ -132,7 +132,7 @@ Alla fine compaiono il punteggio, le note d'oro, l'intonazione media (quanto sei
 - **Canta di nuovo** ricomincia la stessa canzone, con la stessa persona.
 - **Progressi** mostra il grafico dei tuoi punteggi in quella canzone (vedi il passo 8).
 
-Contano per i record solo le canzoni intere, senza salti e che non sono allenamento. Saltare in avanti una parte senza note, come l'introduzione o un assolo, non conta come salto.
+Contano per i record solo le canzoni intere, senza salti e che non sono allenamento. Saltare in avanti o indietro in una parte senza note, come l'introduzione o un assolo, non conta come salto.
 
 ![Risultato: punteggio, note d'oro, intonazione media e classifica della canzone](docs/img/resultado-en.png)
 

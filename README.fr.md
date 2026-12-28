@@ -132,7 +132,7 @@ Après **Continuer**, le dernier écran avant de chanter demande qui chante, pou
 - **Rechanter** recommence la même chanson, avec la même personne.
 - **Progression** montre le graphique de vos scores sur cette chanson (voir l’étape 8).
 
-Seules les chansons entières, sans saut et qui ne sont pas un entraînement, comptent pour les records. Sauter vers l’avant un passage sans notes, comme l’introduction ou un solo, ne compte pas comme un saut.
+Seules les chansons entières, sans saut et qui ne sont pas un entraînement, comptent pour les records. Sauter en avant ou en arrière dans un passage sans notes, comme l’introduction ou un solo, ne compte pas comme un saut.
 
 ![Résultat : score, notes dorées, justesse moyenne et classement de la chanson](docs/img/resultado-en.png)
 

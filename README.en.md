@@ -132,7 +132,7 @@ At the end you see the score, the golden notes, the average tuning (how close yo
 - **Sing again** starts the same song again, with the same person.
 - **Progress** shows the chart of your scores on this song (see step 8).
 
-Only whole songs, with no skips and not practice, count for records. Skipping ahead over a part with no notes, such as the intro or a solo, does not count as a skip.
+Only whole songs, with no skips and not practice, count for records. Skipping forward or back over a part with no notes, such as the intro or a solo, does not count as a skip.
 
 ![Result: score, golden notes, average tuning and the song's scoreboard](docs/img/resultado-en.png)
 

@@ -132,7 +132,7 @@ Al final aparecen la nota, las doradas, la afinación media (lo cerca que estuvi
 - **Cantar de nuevo** empieza otra vez la misma canción, con la misma persona.
 - **Evolución** muestra el gráfico de tus notas en esa canción (mira el paso 8).
 
-Solo cuentan para récord las canciones enteras, sin saltos y que no son práctica. Saltar hacia adelante una parte sin notas, como la introducción o un solo, no cuenta como salto.
+Solo cuentan para récord las canciones enteras, sin saltos y que no son práctica. Saltar hacia adelante o hacia atrás por una parte sin notas, como la introducción o un solo, no cuenta como salto.
 
 ![Resultado: nota, doradas, afinación media y marcador de la canción](docs/img/resultado-en.png)
 

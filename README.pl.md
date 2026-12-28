@@ -132,7 +132,7 @@ Na końcu widać wynik, złote nuty, średnią czystość (jak blisko środka nu
 - **Zaśpiewaj ponownie** zaczyna tę samą piosenkę od nowa, z tą samą osobą.
 - **Postępy** pokazuje wykres twoich wyników w tej piosence (zobacz krok 8).
 
-Do rekordów liczą się tylko całe piosenki, bez pominięć i niebędące ćwiczeniem. Przeskoczenie do przodu fragmentu bez nut, na przykład wstępu lub solówki, nie liczy się jako pominięcie.
+Do rekordów liczą się tylko całe piosenki, bez pominięć i niebędące ćwiczeniem. Przeskoczenie w przód lub w tył przez fragment bez nut, na przykład wstępu lub solówki, nie liczy się jako pominięcie.
 
 ![Wynik: punkty, złote nuty, średnia czystość i tabela piosenki](docs/img/resultado-en.png)
 
