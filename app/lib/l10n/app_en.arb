@@ -944,9 +944,8 @@
   "soundShared": "Standard Windows",
   "soundExclusive": "Exclusive Windows",
   "soundSharedHint": "The sound goes through Windows along with other programs. Your voice in the headphones lags the most",
-  "soundExclusiveHint": "Much less lag for your voice in the headphones. While in use, other programs have no sound",
-  "soundAsioHint": "Usually the least lag, but it depends on the driver. While in use, other programs may have no sound",
-  "soundFailed": "It did not open, so I am using standard Windows. {why}",
+  "soundExclusiveHint": "The recommended one to hear your voice in the headphones with little lag. While in use, other programs have no sound",
+  "soundAsioHint": "For sound cards with their own ASIO driver. With microphone and headphones on different cards it may hiss after a while: then use exclusive",
   "soundRetry": "Try again",
   "soundFallback": "The sound mode chosen in the settings did not open; using standard Windows.",
   "soundBlock": "Block size",
@@ -954,11 +953,14 @@
   "soundSamples": "{n} samples",
   "asioDriver": "ASIO driver",
   "asioPanel": "Driver panel",
-  "asioPanelHint": "This is where you choose the microphone and the output used for singing",
+  "asioPanelHint": "This is where you choose the microphone and the output used for singing. Turn on only one of each",
   "asioPanelOpen": "Open",
   "asioPanelFailed": "The driver is not loaded. Choose ASIO mode again and retry.",
   "asioMissing": "No ASIO driver installed",
   "asioMissingHint": "ASIO4ALL is free and works with almost any sound card. Once installed, this screen finds it by itself",
   "asioDownload": "Download ASIO4ALL",
-  "outputPlaybackOnly": "Only for listening to recordings. When singing, the output chosen in the driver panel is used"
+  "outputPlaybackOnly": "Only for listening to recordings. When singing, the output chosen in the driver panel is used",
+  "soundAsio": "ASIO (advanced)",
+  "errSoundMode": "The sound mode did not open",
+  "errSoundModeDo": "Close other programs using the microphone or the output. While this screen is open I keep retrying; when singing, I use standard Windows. ({detail})"
 }

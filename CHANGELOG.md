@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.34.1 (em teste)
+
+- ASIO: quando não abre, Configurações não volta mais ao Windows comum, que ocupava os aparelhos e impedia o painel do driver de
+  pegá-los. Avisa e tenta de novo sozinha, sem fechar o painel. Ao cantar, continua usando o Windows comum.
+- "ASIO (avançado)", e o exclusivo passa a ser o indicado para ouvir a voz com pouco atraso (decidido com o dono). Aviso de que o ASIO
+  pode chiar com o microfone e o fone em placas diferentes.
+- O retorno da voz para quando o resultado aparece e volta ao cantar de novo (antes, só parava ao voltar à lista).
+
 ## 0.34.0 (em teste)
 
 - Configurações > Áudio: modo de som, com Windows comum (o de sempre, e o padrão), Windows exclusivo e ASIO, para diminuir o atraso

@@ -5445,20 +5445,14 @@ abstract class Texts {
   /// No description provided for @soundExclusiveHint.
   ///
   /// In pt, this message translates to:
-  /// **'Bem menos atraso na voz no fone. Enquanto estiver em uso, os outros programas ficam sem som'**
+  /// **'O indicado para ouvir a sua voz no fone com pouco atraso. Enquanto estiver em uso, os outros programas ficam sem som'**
   String get soundExclusiveHint;
 
   /// No description provided for @soundAsioHint.
   ///
   /// In pt, this message translates to:
-  /// **'Costuma ter o menor atraso, mas depende do driver. Enquanto estiver em uso, os outros programas podem ficar sem som'**
+  /// **'Para placas com driver ASIO próprio. Com microfone e fone em placas diferentes, pode chiar depois de um tempo: nesse caso, use o exclusivo'**
   String get soundAsioHint;
-
-  /// No description provided for @soundFailed.
-  ///
-  /// In pt, this message translates to:
-  /// **'Não abriu, então estou usando o Windows comum. {why}'**
-  String soundFailed(String why);
 
   /// No description provided for @soundRetry.
   ///
@@ -5505,7 +5499,7 @@ abstract class Texts {
   /// No description provided for @asioPanelHint.
   ///
   /// In pt, this message translates to:
-  /// **'É nele que se escolhem o microfone e a saída usados ao cantar'**
+  /// **'É nele que se escolhem o microfone e a saída usados ao cantar. Ligue só um de cada'**
   String get asioPanelHint;
 
   /// No description provided for @asioPanelOpen.
@@ -5543,6 +5537,24 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver'**
   String get outputPlaybackOnly;
+
+  /// No description provided for @soundAsio.
+  ///
+  /// In pt, this message translates to:
+  /// **'ASIO (avançado)'**
+  String get soundAsio;
+
+  /// No description provided for @errSoundMode.
+  ///
+  /// In pt, this message translates to:
+  /// **'O modo de som não abriu'**
+  String get errSoundMode;
+
+  /// No description provided for @errSoundModeDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Feche outros programas que usem o microfone ou a saída. Enquanto esta tela estiver aberta, tento de novo sozinho; ao cantar, uso o Windows comum. ({detail})'**
+  String errSoundModeDo(String detail);
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

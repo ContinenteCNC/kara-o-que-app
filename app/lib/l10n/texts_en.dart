@@ -3062,16 +3062,11 @@ class TextsEn extends Texts {
 
   @override
   String get soundExclusiveHint =>
-      'Much less lag for your voice in the headphones. While in use, other programs have no sound';
+      'The recommended one to hear your voice in the headphones with little lag. While in use, other programs have no sound';
 
   @override
   String get soundAsioHint =>
-      'Usually the least lag, but it depends on the driver. While in use, other programs may have no sound';
-
-  @override
-  String soundFailed(String why) {
-    return 'It did not open, so I am using standard Windows. $why';
-  }
+      'For sound cards with their own ASIO driver. With microphone and headphones on different cards it may hiss after a while: then use exclusive';
 
   @override
   String get soundRetry => 'Try again';
@@ -3100,7 +3095,7 @@ class TextsEn extends Texts {
 
   @override
   String get asioPanelHint =>
-      'This is where you choose the microphone and the output used for singing';
+      'This is where you choose the microphone and the output used for singing. Turn on only one of each';
 
   @override
   String get asioPanelOpen => 'Open';
@@ -3122,4 +3117,15 @@ class TextsEn extends Texts {
   @override
   String get outputPlaybackOnly =>
       'Only for listening to recordings. When singing, the output chosen in the driver panel is used';
+
+  @override
+  String get soundAsio => 'ASIO (advanced)';
+
+  @override
+  String get errSoundMode => 'The sound mode did not open';
+
+  @override
+  String errSoundModeDo(String detail) {
+    return 'Close other programs using the microphone or the output. While this screen is open I keep retrying; when singing, I use standard Windows. ($detail)';
+  }
 }

@@ -3,7 +3,7 @@
 use crate::api::settings::Calibration;
 use crate::api::{AppError, Problem};
 use crate::data::lock;
-use crate::stage::{audio_options, live_fx, monitor_gain, open_audio};
+use crate::stage::{audio_options, live_fx, monitor_gain, open_chosen};
 use koq_audio::engine::Engine;
 use koq_audio::latency::{MeasureError, measure};
 use koq_audio::monitor::MonitorControl;
@@ -25,8 +25,6 @@ pub struct Mic {
     /// Retorno pelo fone e a taxa do microfone (para os efeitos).
     monitor: MonitorControl,
     mic_rate: u32,
-    /// Por que o modo de som escolhido não abriu; este é o Windows comum.
-    sound_fallback: Option<String>,
     /// O dispositivo ou o driver parou.
     lost: Arc<AtomicBool>,
     /// O que [`Mic::listen`] pediu por último: ligado e com efeitos.
@@ -45,15 +43,12 @@ impl Mic {
         let lost = Arc::new(AtomicBool::new(false));
         let stopped = lost.clone();
         let thread = std::thread::spawn(move || {
-            let (mut engine, mut worker, fallback) = match open_audio(options) {
-                Ok(o) => o,
+            let (mut engine, mut worker) = match open_chosen(options) {
+                Ok((e, w, _)) => (e, w),
                 Err(e) => return drop(ready.send(Err(e))),
             };
             let monitor = engine.control.monitor.clone();
-            if ready
-                .send(Ok((monitor, engine.in_rate, fallback.sound)))
-                .is_err()
-            {
+            if ready.send(Ok((monitor, engine.in_rate))).is_err() {
                 return;
             }
             let mut now = -120.0;
@@ -74,12 +69,11 @@ impl Mic {
             }
         });
         let stopped = |_| Err(Problem::AudioDevice.with("a thread do áudio parou"));
-        let (monitor, mic_rate, sound_fallback) = opened.recv().unwrap_or_else(stopped)?;
+        let (monitor, mic_rate) = opened.recv().unwrap_or_else(stopped)?;
         Ok(Self {
             level,
             monitor,
             mic_rate,
-            sound_fallback,
             lost,
             listening: Mutex::new((false, false)),
             orders: Mutex::new(Some(orders)),
@@ -89,10 +83,6 @@ impl Mic {
 
     pub fn level_db(&self) -> f64 {
         f64::from_bits(self.level.load(Relaxed))
-    }
-
-    pub fn sound_fallback(&self) -> Option<String> {
-        self.sound_fallback.clone()
     }
 
     pub fn lost(&self) -> bool {

@@ -588,6 +588,8 @@ pub struct Calibration {
 pub struct MicTest(Mic);
 
 impl MicTest {
+    /// Sem trocar para o Windows comum se o modo de som não abrir ([`Problem::SoundMode`]): ele ocuparia os
+    /// dispositivos, e o painel do ASIO não os conseguiria pegar.
     pub fn open() -> Result<MicTest, AppError> {
         Mic::open().map(MicTest)
     }
@@ -595,13 +597,6 @@ impl MicTest {
     #[flutter_rust_bridge::frb(sync)]
     pub fn level_db(&self) -> f64 {
         self.0.level_db()
-    }
-
-    /// Por que o modo de som escolhido não abriu, se não abriu: o microfone está pelo Windows comum, e medir o
-    /// atraso agora não vale.
-    #[flutter_rust_bridge::frb(sync)]
-    pub fn sound_fallback(&self) -> Option<String> {
-        self.0.sound_fallback()
     }
 
     /// O dispositivo ou o driver parou: abrir de novo.

@@ -19,6 +19,8 @@ pub enum Problem {
     NoOutput,
     /// O dispositivo existe, mas não abriu.
     AudioDevice,
+    /// O modo exclusivo ou o ASIO não abriu; o detalhe é o motivo.
+    SoundMode,
     /// O `.txt` não dá para ler; o detalhe é a linha, quando se sabe.
     BrokenSong,
     MusicMissing,

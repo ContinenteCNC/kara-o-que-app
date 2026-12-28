@@ -3083,16 +3083,11 @@ class TextsFr extends Texts {
 
   @override
   String get soundExclusiveHint =>
-      'Bem menos atraso na voz no fone. Enquanto estiver em uso, os outros programas ficam sem som';
+      'O indicado para ouvir a sua voz no fone com pouco atraso. Enquanto estiver em uso, os outros programas ficam sem som';
 
   @override
   String get soundAsioHint =>
-      'Costuma ter o menor atraso, mas depende do driver. Enquanto estiver em uso, os outros programas podem ficar sem som';
-
-  @override
-  String soundFailed(String why) {
-    return 'Não abriu, então estou usando o Windows comum. $why';
-  }
+      'Para placas com driver ASIO próprio. Com microfone e fone em placas diferentes, pode chiar depois de um tempo: nesse caso, use o exclusivo';
 
   @override
   String get soundRetry => 'Tentar de novo';
@@ -3121,7 +3116,7 @@ class TextsFr extends Texts {
 
   @override
   String get asioPanelHint =>
-      'É nele que se escolhem o microfone e a saída usados ao cantar';
+      'É nele que se escolhem o microfone e a saída usados ao cantar. Ligue só um de cada';
 
   @override
   String get asioPanelOpen => 'Abrir';
@@ -3143,4 +3138,15 @@ class TextsFr extends Texts {
   @override
   String get outputPlaybackOnly =>
       'Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver';
+
+  @override
+  String get soundAsio => 'ASIO (avançado)';
+
+  @override
+  String get errSoundMode => 'O modo de som não abriu';
+
+  @override
+  String errSoundModeDo(String detail) {
+    return 'Feche outros programas que usem o microfone ou a saída. Enquanto esta tela estiver aberta, tento de novo sozinho; ao cantar, uso o Windows comum. ($detail)';
+  }
 }

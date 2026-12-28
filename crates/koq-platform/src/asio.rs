@@ -26,6 +26,10 @@ const PATIENCE: Duration = Duration::from_secs(15);
 const STALLED: Duration = Duration::from_secs(1);
 /// Depois de falhar, o driver fica carregado por este tempo, para a pessoa abrir a janela de ajustes dele.
 const KEEP_FAILED: Duration = Duration::from_secs(300);
+/// Quem tenta de novo usa o mesmo driver, senão a janela dele fecharia no meio dos ajustes. Tentativas até descarregar
+/// e carregar de novo, se a janela não foi aberta há pouco.
+const TRIES: u32 = 5;
+const PANEL_IN_USE: Duration = Duration::from_secs(120);
 const RATE: f64 = 48_000.0;
 
 /// (nome, identificação) dos drivers instalados.
@@ -574,10 +578,19 @@ fn send(order: Order) {
 
 struct Playing {
     stream: Stream,
+    id: GUID,
     want: u32,
     broken: Arc<AtomicBool>,
     /// Blocos na última vez em que andaram, e quando.
     seen: (u64, Instant),
+}
+
+/// O driver que não abriu os dispositivos, ainda carregado.
+struct Failed {
+    id: GUID,
+    driver: Driver,
+    since: Instant,
+    tries: u32,
 }
 
 fn serve(inbox: &Receiver<Order>) {
@@ -585,7 +598,8 @@ fn serve(inbox: &Receiver<Order>) {
     // SAFETY: esta thread é só nossa.
     let _ = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
     let mut playing: Option<Playing> = None;
-    let mut failed: Option<(Driver, Instant)> = None;
+    let mut failed: Option<Failed> = None;
+    let mut panel: Option<Instant> = None;
     loop {
         pump_messages();
         match inbox.recv_timeout(Duration::from_millis(10)) {
@@ -600,13 +614,15 @@ fn serve(inbox: &Receiver<Order>) {
                     p.broken.store(true, Relaxed);
                     drop(p.stream.stop());
                 }
-                failed = None;
+                let adjusting = panel.is_some_and(|p| p.elapsed() < PANEL_IN_USE);
+                failed = failed.filter(|f| adjusting || f.tries < TRIES);
                 let r = start(name.as_deref(), frames, make, &mut failed);
                 let _ = reply.send(match r {
-                    Ok((stream, name)) => {
+                    Ok((stream, name, id)) => {
                         let shown = (stream.rate, stream.frames, name);
                         playing = Some(Playing {
                             stream,
+                            id,
                             want: frames,
                             broken,
                             seen: (BLOCKS.load(Relaxed), Instant::now()),
@@ -624,9 +640,10 @@ fn serve(inbox: &Receiver<Order>) {
             }
             Ok(Order::Panel(reply)) => {
                 let d = playing.as_ref().map(|p| &p.stream.driver);
-                let d = d.or(failed.as_ref().map(|f| &f.0));
+                let d = d.or(failed.as_ref().map(|f| &f.driver));
                 let _ = reply.send(d.is_some());
                 if let Some(d) = d {
+                    panel = Some(Instant::now());
                     // SAFETY: driver vivo, na thread dele.
                     unsafe { (d.methods().control_panel)(d.0) };
                 }
@@ -634,7 +651,10 @@ fn serve(inbox: &Receiver<Order>) {
             Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => return,
         }
-        if failed.as_ref().is_some_and(|f| f.1.elapsed() > KEEP_FAILED) {
+        if failed
+            .as_ref()
+            .is_some_and(|f| f.since.elapsed() > KEEP_FAILED)
+        {
             failed = None;
         }
         if RESET.swap(false, SeqCst)
@@ -652,7 +672,12 @@ fn serve(inbox: &Receiver<Order>) {
                 }
                 Err((driver, _)) => {
                     p.broken.store(true, Relaxed);
-                    failed = Some((driver, Instant::now()));
+                    failed = Some(Failed {
+                        id: p.id,
+                        driver,
+                        since: Instant::now(),
+                        tries: 0,
+                    });
                 }
             }
         }
@@ -671,21 +696,31 @@ fn start(
     name: Option<&str>,
     frames: u32,
     make: Make,
-    failed: &mut Option<(Driver, Instant)>,
-) -> Result<(Stream, String), DirectError> {
+    failed: &mut Option<Failed>,
+) -> Result<(Stream, String, GUID), DirectError> {
     let mut all = installed().into_iter();
     let found = match name {
         Some(n) => all.find(|d| d.0 == n),
         None => all.next(),
     };
     let (shown, id) = found.ok_or(DirectError::NoDriver)?;
-    let driver = Driver::load(&id)?;
+    let kept = failed.take().filter(|f| f.id == id);
+    let tries = kept.as_ref().map_or(0, |f| f.tries) + 1;
+    let driver = match kept {
+        Some(f) => f.driver,
+        None => Driver::load(&id)?,
+    };
     RESET.store(false, SeqCst);
     LOST.store(false, Relaxed);
     Stream::start(driver, frames, None, make)
-        .map(|s| (s, shown))
+        .map(|s| (s, shown, id))
         .map_err(|(driver, e)| {
-            *failed = Some((driver, Instant::now()));
+            *failed = Some(Failed {
+                id,
+                driver,
+                since: Instant::now(),
+                tries,
+            });
             e
         })
 }

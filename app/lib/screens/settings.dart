@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../rows.dart';
 import '../online.dart';
+import '../src/rust/api.dart';
 import '../src/rust/api/library.dart';
 import '../src/rust/api/online.dart' show autoVoice, setAutoVoice;
 import '../src/rust/api/prepare.dart';
@@ -97,7 +98,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// O microfone anterior ainda fechando: no exclusivo e no ASIO, o próximo só abre depois.
   Future<void> _closing = Future.value();
 
-  /// Vê se um driver ASIO foi instalado ou se o dispositivo parou, só nos modos diretos.
+  bool _opening = false;
+
+  /// Vê se um driver ASIO foi instalado ou se o dispositivo parou, e tenta de novo o modo que não abriu.
+  /// Só nos modos diretos.
   Timer? _watch;
 
   /// Ouvindo o microfone no fone, em Áudio, Microfone e detecção ou Voz e efeitos. Desliga ao trocar de
@@ -185,7 +189,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _watch = null;
     if (_s?.soundMode == SoundMode.shared) return;
     _watch = Timer.periodic(const Duration(seconds: 2), (_) async {
-      if (_mic?.lost() ?? false) return _openMic();
+      if (_opening) return;
+      if (_soundFailed != null || (_mic?.lost() ?? false)) return _openMic();
       if (_category != _Category.audio) return;
       final now = await asioDrivers();
       if (mounted && now.length != _s?.asioDrivers.length) {
@@ -201,12 +206,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _openMic() async {
     final id = ++_micId;
     _closeMic();
-    _micError = null;
     if (_category != _Category.audio &&
         _category != _Category.microphone &&
         _category != _Category.voice) {
+      _micError = null;
       return;
     }
+    _opening = true;
     try {
       await _closing;
       if (!mounted || id != _micId) return;
@@ -215,10 +221,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
         await mic.close();
         return mic.dispose();
       }
-      setState(() => _mic = mic);
+      setState(() {
+        _mic = mic;
+        _micError = null;
+      });
       _applyListen();
     } catch (e) {
       if (mounted && id == _micId) setState(() => _micError = e);
+    } finally {
+      if (id == _micId) _opening = false;
     }
   }
 
@@ -634,10 +645,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     onChanged: (v) => _number(Number.delayMs, v),
   );
 
-  bool get _canCalibrate => _canMeasure && _category != _Category.voice;
+  bool get _canCalibrate => _mic != null && _category != _Category.voice;
 
-  /// Com o modo escolhido fechado, a medida seria a de outro.
-  bool get _canMeasure => _mic != null && _mic!.soundFallback() == null;
+  /// O que fazer quando o modo de som não abriu.
+  String? get _soundFailed => switch (_micError) {
+    final AppError e when e.problem == Problem.soundMode => problemText(e).$2,
+    _ => null,
+  };
 
   /// Ouvir o microfone no fone, só enquanto esta categoria estiver aberta.
   Widget _listenRow(String label, String hint) =>
@@ -661,14 +675,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     tr.calibrate,
     hint: tr.calibrateHint,
     action: tr.start,
-    onPressed: _canMeasure ? _calibrate : null,
+    onPressed: _mic == null ? null : _calibrate,
   );
 
   /// Modo de som, e o que cada modo pede.
   List<Widget> _sound(SettingsView s) {
     final asio = s.soundMode == SoundMode.asio;
     final none = asio && s.asioDrivers.isEmpty;
-    final failed = none ? null : _mic?.soundFallback();
+    final failed = none ? null : _soundFailed;
     return [
       ChoiceRow<SoundMode>(
         tr.soundMode,
@@ -680,7 +694,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         options: [
           (SoundMode.shared, tr.soundShared),
           (SoundMode.exclusive, tr.soundExclusive),
-          (SoundMode.asio, 'ASIO'),
+          (SoundMode.asio, tr.soundAsio),
         ],
         value: s.soundMode,
         onChanged: (v) => _do(setSoundMode(which: v), reopenMic: true),
@@ -695,8 +709,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       else ...[
         if (failed != null)
           ActionRow(
-            tr.soundMode,
-            hint: tr.soundFailed(failed),
+            tr.errSoundMode,
+            hint: failed,
             action: tr.soundRetry,
             onPressed: _openMic,
           ),

@@ -616,6 +616,7 @@ String get songSettings => '${tr.sectionSettings} > ${tr.catSongs}';
     Problem.noMicrophone => (tr.errNoMic, tr.errNoMicDo),
     Problem.noOutput => (tr.errNoOutput, tr.errNoOutputDo),
     Problem.audioDevice => (tr.errAudio, tr.errAudioDo(why)),
+    Problem.soundMode => (tr.errSoundMode, tr.errSoundModeDo(why)),
     Problem.brokenSong => (
       tr.errSong,
       detail == null ? tr.errSongDo : tr.errSongLine(detail),

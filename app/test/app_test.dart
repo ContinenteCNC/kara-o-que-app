@@ -536,7 +536,11 @@ class _Rust extends Fake implements RustLibApi {
   }
 
   @override
-  Future<MicTest> crateApiSettingsMicTestOpen() async => _Mic();
+  Future<MicTest> crateApiSettingsMicTestOpen() async => soundOpens
+      ? _Mic()
+      : throw const AppError(problem: Problem.soundMode, detail: 'ocupado');
+
+  bool soundOpens = true;
 
   @override
   Future<VoiceSettings> crateApiRecordingsVoiceSettings() async => voice;
@@ -852,8 +856,6 @@ class _Mic extends Fake implements MicTest {
   double levelDb() => -30;
   @override
   bool lost() => false;
-  @override
-  String? soundFallback() => null;
   @override
   Future<void> listen({required bool on_, required bool effects}) async =>
       _listens.add('$on_ $effects');
@@ -3682,6 +3684,14 @@ void main() {
     await tester.tap(find.text('Abrir'));
     await tester.pump();
     expect(rust.asked, contains('painel'));
+    // O modo que não abre não ocupa os aparelhos com outro: avisa e tenta de novo sozinho.
+    rust.soundOpens = false;
+    await choose(SoundMode.asio, ['ASIO4ALL v2']);
+    expect(find.text('O modo de som não abriu'), findsNWidgets(2));
+    rust.soundOpens = true;
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('O modo de som não abriu'), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 

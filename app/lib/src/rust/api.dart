@@ -38,6 +38,9 @@ enum Problem {
   /// O dispositivo existe, mas não abriu.
   audioDevice,
 
+  /// O modo exclusivo ou o ASIO não abriu; o detalhe é o motivo.
+  soundMode,
+
   /// O `.txt` não dá para ler; o detalhe é a linha, quando se sabe.
   brokenSong,
   musicMissing,

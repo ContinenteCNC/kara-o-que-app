@@ -500,5 +500,12 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   (`Engine::sound`), nunca pelo escolhido.
 - Quem abre um dispositivo direto impede qualquer outro uso dele, até por este programa: `direct::wait_closed` antes de abrir e
   `Listening`/`Thread::lend` (a música parada por trás empresta os dispositivos a uma gravação). Gravações tocam sempre pelo comum.
+- O microfone de Configurações abre só no modo escolhido (`open_chosen`, `Problem::SoundMode`), senão o comum ocuparia os aparelhos e o
+  painel do ASIO não os pegaria; `_watchSound` tenta de novo a cada 2 s. Só o canto troca pelo comum (`open_audio`).
+- Chiado no ASIO4ALL depois de um tempo (dono, 2026-12-28; microfone na Q22 e fone na placa-mãe), com 0 falhas registradas. O nosso
+  retorno fica limpo em 10 min simulados (`koq-audio/tests/direct_monitor.rs`). No exclusivo, a mesma música inteira não chiou.
+  Suspeita: os dois relógios, que o ASIO4ALL junta.
+- DECIDIDO pelo dono: o ASIO fica, para quem precisar ("avançado"). O uso dele é a mistura pronta (instrumental e voz com efeitos) na
+  saída da placa-mãe, e a Q22 só para o retorno direto.
 - `koq latency --sound exclusive|asio --block N --driver NOME`. Conferido com um driver ASIO de mentira no Wine (300 amostras de atraso,
   6,25 ms): mediu 6,2 com blocos de 64 e de 128. O exclusivo só dá para testar no Windows.

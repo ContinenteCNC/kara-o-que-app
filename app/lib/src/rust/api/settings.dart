@@ -114,12 +114,10 @@ abstract class MicTest implements RustOpaqueInterface {
   /// O dispositivo ou o driver parou: abrir de novo.
   bool lost();
 
+  /// Sem trocar para o Windows comum se o modo de som não abrir ([`Problem::SoundMode`]): ele ocuparia os
+  /// dispositivos, e o painel do ASIO não os conseguiria pegar.
   static Future<MicTest> open() =>
       RustLib.instance.api.crateApiSettingsMicTestOpen();
-
-  /// Por que o modo de som escolhido não abriu, se não abriu: o microfone está pelo Windows comum, e medir o
-  /// atraso agora não vale.
-  String? soundFallback();
 }
 
 class Calibration {

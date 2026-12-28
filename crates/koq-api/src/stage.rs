@@ -31,7 +31,7 @@ use koq_store::recordings::{self, Meta, Sung};
 use koq_store::songs::Files;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicI32, AtomicU32, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, Ordering::Relaxed};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
@@ -195,6 +195,8 @@ struct Opened {
     sound: Mutex<(Arc<OutputShared>, [f32; 2])>,
     /// Retorno ao vivo; troca com os dispositivos. `None` = teste em laço, sem retorno.
     monitor: Mutex<Option<MonitorControl>>,
+    /// No resultado ninguém está cantando: o retorno cala até cantar de novo.
+    hushed: AtomicBool,
     /// Troca quando os dispositivos são reabertos.
     health: Mutex<(Arc<Timing>, Arc<Faults>)>,
     view: Mutex<View>,
@@ -402,9 +404,7 @@ impl Running {
             c.set(section, key, gain_db.clamp(MONITOR_DB.0, MONITOR_DB.1))?;
             c.set("monitor", "on", on)?;
         }
-        if let Some(m) = &*lock(&self.opened.monitor) {
-            apply_monitor(m, self.opened.mic_rate);
-        }
+        self.opened.set_monitor();
         Ok(())
     }
 
@@ -547,7 +547,7 @@ impl Running {
             microphone: o.microphone.clone(),
             output: o.output.clone(),
             fallback: o.fallback.device,
-            sound_fallback: o.fallback.sound.is_some(),
+            sound_fallback: o.fallback.sound,
             recordings_to_delete: victims.len() as u32,
             recordings_max_mb: max_mb,
         })
@@ -615,8 +615,11 @@ impl Running {
         }
     }
 
+    /// Chamado ao mostrar o resultado.
     pub fn outcome(&self) -> Result<Outcome, AppError> {
         let o = &self.opened;
+        o.hushed.store(true, Relaxed);
+        o.set_monitor();
         let (mut places, previous_best, best_momentum, name) = {
             let d = data()?;
             let best = o.singer().map(|u| d.db.best(u, o.board())).transpose()?;
@@ -735,6 +738,19 @@ pub fn sheet(song: &Song, tone: i32) -> (Vec<NoteView>, Vec<LineView>) {
     (notes.collect(), lines.collect())
 }
 
+impl Opened {
+    /// Retorno como está nas configurações, ou calado no resultado.
+    fn set_monitor(&self) {
+        if let Some(m) = &*lock(&self.monitor) {
+            if self.hushed.load(Relaxed) {
+                m.set(false, 0.0);
+            } else {
+                apply_monitor(m, self.mic_rate);
+            }
+        }
+    }
+}
+
 impl Drop for Running {
     fn drop(&mut self) {
         self.close();
@@ -755,26 +771,37 @@ pub fn audio_options(output: Option<String>) -> Result<engine::Options, AppError
 }
 
 /// O que não abriu como escolhido.
-#[derive(Clone, Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Fallback {
     /// Um dispositivo não estava ligado e foi usado o padrão do sistema.
     pub device: bool,
-    /// Por que o modo exclusivo ou o ASIO não abriu; foi usado o Windows comum.
-    pub sound: Option<String>,
+    /// O modo exclusivo ou o ASIO não abriu e foi usado o Windows comum.
+    pub sound: bool,
 }
 
-/// Abre os dispositivos escolhidos; o que não estiver ligado é trocado pelo padrão do sistema, e o modo que não
-/// abrir, pelo Windows comum.
-pub fn open_audio(mut o: engine::Options) -> Result<(Engine, MicWorker, Fallback), AppError> {
+type Opening = Result<(Engine, MicWorker, Fallback), AppError>;
+
+/// Como [`open_chosen`], mas o modo de som que não abrir é trocado pelo Windows comum: a pessoa quer cantar.
+pub fn open_audio(mut o: engine::Options) -> Opening {
+    match open_chosen(o.clone()) {
+        Err(e) if e.problem == Problem::SoundMode => {
+            o.sound = Sound::Shared;
+            let (engine, worker, mut fallback) = open_chosen(o)?;
+            fallback.sound = true;
+            Ok((engine, worker, fallback))
+        }
+        r => r,
+    }
+}
+
+/// Abre os dispositivos escolhidos no modo de som escolhido; o que não estiver ligado é trocado pelo padrão do
+/// sistema.
+pub fn open_chosen(mut o: engine::Options) -> Opening {
     let mut fallback = Fallback::default();
     loop {
         match engine::open(&o) {
             Ok((e, w)) => return Ok((e, w, fallback)),
-            Err(AudioError::Direct(why)) if o.sound != Sound::Shared => {
-                o.sound = Sound::Shared;
-                fallback.sound = Some(why);
-                continue;
-            }
+            Err(AudioError::Direct(why)) => return Err(Problem::SoundMode.with(why)),
             Err(AudioError::NoInput(Some(_))) => o.input = None,
             Err(AudioError::NoOutput(Some(_))) => o.output = None,
             Err(AudioError::NoInput(None)) => return Err(Problem::NoMicrophone.into()),
@@ -896,6 +923,7 @@ fn start(
         speed: AtomicU32::new(tone::NORMAL),
         sound: Mutex::new((sound, start_volumes)),
         monitor: Mutex::new(monitor),
+        hushed: AtomicBool::new(false),
         view: Mutex::new(view),
         voice_in: Mutex::new(None),
         txt,
@@ -1113,8 +1141,8 @@ impl Thread {
         }
         *lock(&o.health) = (engine.timing.clone(), engine.control.faults.clone());
         if !self.loopback {
-            apply_monitor(&engine.control.monitor, engine.in_rate);
             *lock(&o.monitor) = Some(engine.control.monitor.clone());
+            o.set_monitor();
         }
         let timed = o.timed();
         let song = &timed.song;
@@ -1145,6 +1173,9 @@ impl Thread {
         let record = record && lock(&self.opened.voice_in).is_none();
         self.drop_take();
         let o = &self.opened;
+        if o.hushed.swap(false, Relaxed) {
+            o.set_monitor();
+        }
         if let Ok(d) = data() {
             // Se não der para lembrar, canta assim mesmo.
             let tone = i64::from(o.tone.load(Relaxed));
