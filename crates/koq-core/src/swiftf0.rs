@@ -431,12 +431,35 @@ pub fn read_all(mono: &[f32], rate: u32) -> Vec<Reading> {
         *v = volume;
     }
 
+    read_parts(&audio, &volumes)
+}
+
+/// Abaixo deste pico um quadro é silêncio digital, que a rede nunca viu e onde inventa voz.
+const SILENCE: f32 = 1e-3;
+
+/// Leituras de uma gravação já a 16 kHz, com os números do pacote `swift-f0` em Python: sem ganho automático.
+pub fn read_plain(voice: &[f32]) -> Vec<Reading> {
+    let half = WINDOWS[1] / 2;
+    let count = (voice.len() / HOP).max(1);
+    let mut audio = vec![0.0; half];
+    audio.extend(voice);
+    audio.resize(audio.len().max(half + count * HOP) + half, 0.0);
+    let mut out = read_parts(&audio, &vec![TARGET; count]);
+    for (r, hop) in out.iter_mut().zip(audio[half..].chunks(HOP)) {
+        if hop.iter().all(|s| s.abs() < SILENCE) {
+            r.confidence = 0.0;
+        }
+    }
+    out
+}
+
+/// Um quadro para cada volume, dividido entre as threads. O primeiro está centrado em meia janela.
+fn read_parts(audio: &[f32], volumes: &[f32]) -> Vec<Reading> {
     let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(4));
-    let share = count.div_ceil(threads);
-    let mut out = vec![Reading::default(); count];
+    let share = volumes.len().div_ceil(threads);
+    let mut out = vec![Reading::default(); volumes.len()];
     std::thread::scope(|scope| {
         for (k, out) in out.chunks_mut(share).enumerate() {
-            let (audio, volumes) = (&audio, &volumes);
             scope.spawn(move || read_part(audio, volumes, k * share, out));
         }
     });

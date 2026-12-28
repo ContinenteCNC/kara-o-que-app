@@ -26,6 +26,17 @@ Texto: `Salamander-CC-BY-3.0.md`.
 SwiftF0 0.3.0, de Lars Nieradzik (MIT). Fonte: https://github.com/lars76/swift-f0. Os pesos do modelo, sem alterações, estão em
 `crates/koq-core/swiftf0/weights.bin`; as contas foram refeitas em Rust. Texto: `SwiftF0-MIT.md`.
 
+## Dicionários de sílabas (criar músicas)
+
+Em `crates/koq-studio/data`:
+
+- `moby-en.gz`: Moby Hyphenator II, de Grady Ward (domínio público), https://www.gutenberg.org/ebooks/3204. Só as palavras simples.
+- `cmudict-silabas.gz`: número de sílabas por palavra, contado no CMUdict (BSD), https://github.com/cmusphinx/cmudict. Texto:
+  `CMUdict-BSD.md`.
+- `hyph_en_US.dic`: hifenização do inglês, do LibreOffice, sem alterações (uso livre com o aviso). Texto: `hyph-en-US.md`.
+- `hyph_pt_BR.dic`: DivSilab 1.0.8, de Raimundo Santos Moura, copyright 2008-2013 (LGPLv3 e MPL), sem alterações. Fonte:
+  https://github.com/LibreOffice/dictionaries. Textos: `LGPL-3.0.txt` e `MPL-2.0.txt`.
+
 ## Fontes Inter e Sora
 
 SIL Open Font License 1.1. Textos: `Inter-OFL.md` e `Sora-OFL.md`.
