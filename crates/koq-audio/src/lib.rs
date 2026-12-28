@@ -5,6 +5,7 @@
 //! que a placa de som ([`engine`]).
 
 pub mod clock;
+pub mod desk;
 pub mod engine;
 pub mod faults;
 pub mod input;

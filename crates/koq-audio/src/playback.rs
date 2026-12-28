@@ -37,6 +37,37 @@ pub struct Levels {
     pub gain_db: f32,
 }
 
+/// O que um [`Player`] toca, em blocos.
+pub trait Source {
+    fn rate(&self) -> u32;
+    /// Duração em amostras.
+    fn frames(&self) -> u64;
+    /// Com o que ainda soa depois do fim.
+    fn frames_with_tail(&self) -> u64 {
+        self.frames()
+    }
+    /// Mistura o bloco que começa na amostra `at` (estéreo intercalado).
+    fn render(&mut self, at: u64, out: &mut [f32; 2 * BLOCK]);
+}
+
+impl Source for Mixer {
+    fn rate(&self) -> u32 {
+        self.rate
+    }
+
+    fn frames(&self) -> u64 {
+        Self::frames(self)
+    }
+
+    fn frames_with_tail(&self) -> u64 {
+        self.frames_with_echo()
+    }
+
+    fn render(&mut self, at: u64, out: &mut [f32; 2 * BLOCK]) {
+        Self::render(self, at, out);
+    }
+}
+
 pub struct Mixer {
     tracks: Tracks,
     rate: u32,
@@ -162,8 +193,8 @@ impl Speaker {
 }
 
 /// O lado que mistura. [`Player::step`] deve ser chamado várias vezes por [`AHEAD_S`].
-pub struct Player {
-    pub mixer: Mixer,
+pub struct Player<S = Mixer> {
+    pub mixer: S,
     ready: Producer<[f32; 2]>,
     drain: Arc<AtomicBool>,
     rate: f64,
@@ -176,9 +207,9 @@ pub struct Player {
     opened: Instant,
 }
 
-impl Player {
-    fn pair(mixer: Mixer) -> (Self, Speaker) {
-        let rate = f64::from(mixer.rate);
+impl<S: Source> Player<S> {
+    fn pair(mixer: S) -> (Self, Speaker) {
+        let rate = f64::from(mixer.rate());
         let (tx, rx) = RingBuffer::new((AHEAD_S * rate) as usize + BLOCK);
         let drain = Arc::new(AtomicBool::new(false));
         let speaker = Speaker {
@@ -246,7 +277,7 @@ impl Player {
         // Depois de uma pausa, espera a placa jogar fora o que sobrou.
         let draining = self.drain.load(Relaxed);
         let mut block = [0.0; 2 * BLOCK];
-        let end = self.mixer.frames_with_echo();
+        let end = self.mixer.frames_with_tail();
         while self.playing && !draining && self.ready.slots() >= BLOCK && self.next < end {
             self.mixer.render(self.next, &mut block);
             for f in block.as_chunks::<2>().0 {
@@ -302,7 +333,7 @@ impl Output {
     }
 
     /// O mixer deve estar na taxa [`Output::rate`].
-    pub fn open(&self, mixer: Mixer) -> Result<(Player, Playing), AudioError> {
+    pub fn open<S: Source>(&self, mixer: S) -> Result<(Player<S>, Playing), AudioError> {
         koq_platform::direct::wait_closed();
         let (player, mut speaker) = Player::pair(mixer);
         let broken = Arc::new(AtomicBool::new(false));
