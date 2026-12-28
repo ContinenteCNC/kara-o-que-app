@@ -12,6 +12,7 @@ workspace = true
 
 [dependencies]
 koq-core.workspace = true
+koq-create.workspace = true
 koq-audio.workspace = true
 koq-media.workspace = true
 koq-store.workspace = true

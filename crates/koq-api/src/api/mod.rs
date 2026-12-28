@@ -1,4 +1,5 @@
 pub mod app;
+pub mod create;
 pub mod exercise;
 pub mod library;
 pub mod online;
@@ -81,6 +82,21 @@ pub enum Problem {
     UsdbBusy,
     /// Sem resposta do USDB (internet, site fora do ar).
     UsdbUnreachable,
+    /// Criar música: falta título, artista ou letra.
+    CreateText,
+    /// Criar música: falta o vídeo, a música ou a voz.
+    CreateAudio,
+    NotAVideo,
+    /// Nem português nem inglês; o detalhe é o código do idioma que a voz parece ter.
+    LanguageUnknown,
+    /// A letra não encaixou na voz.
+    NoNotes,
+    /// As notas do editor não formam um `.txt`; o detalhe é o segundo, quando se sabe.
+    BadNotes,
+    /// A música está na fila de análise.
+    SongBusy,
+    /// A análise da voz parou.
+    AnalysisFailed,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

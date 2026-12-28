@@ -120,6 +120,9 @@ pub fn accept_notice() -> Result<(), AppError> {
 
 /// Prepara todas as músicas da entrada que dão para preparar. Devolve quantas.
 pub fn prepare_songs(english: bool) -> Result<u32, AppError> {
+    if super::create::separating() {
+        return Err(Problem::SongBusy.into());
+    }
     Ok(start(english, |_| true, false)?.len() as u32)
 }
 
@@ -248,7 +251,7 @@ pub struct PrepStatus {
     pub failure: Option<AppError>,
 }
 
-fn problem(e: PrepError) -> AppError {
+pub(crate) fn problem(e: PrepError) -> AppError {
     match e {
         PrepError::Cancelled => Problem::Cancelled.into(),
         PrepError::FolderExists => Problem::FolderExists.into(),
@@ -272,7 +275,7 @@ fn problem(e: PrepError) -> AppError {
     }
 }
 
-fn step(s: Step) -> PrepStep {
+pub(crate) fn step(s: Step) -> PrepStep {
     match s {
         Step::Starting => PrepStep::Starting,
         Step::Downloader => PrepStep::Downloader,

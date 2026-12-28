@@ -44,6 +44,7 @@ fn main() {
             separation: koq_prep::uvr::Model::default(),
             cookies: koq_prep::tools::Cookies::Off,
             criteria: Criteria::default(),
+            busy: || false,
         })
     });
     let run = |task| {

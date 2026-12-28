@@ -8,6 +8,7 @@
 
 import 'api.dart';
 import 'api/app.dart';
+import 'api/create.dart';
 import 'api/exercise.dart';
 import 'api/library.dart';
 import 'api/online.dart';
@@ -37,6 +38,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   });
 
   CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_EditorPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor;
+
+  CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_MicTestPtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest;
 
@@ -50,6 +55,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_VideoExportPtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVideoExport;
+
+  @protected
+  Editor
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    dynamic raw,
+  );
 
   @protected
   MicTest
@@ -76,6 +87,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  Editor
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    dynamic raw,
+  );
+
+  @protected
   MicTest
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(
     dynamic raw,
@@ -96,6 +113,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   VideoExport
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVideoExport(
+    dynamic raw,
+  );
+
+  @protected
+  Editor
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
     dynamic raw,
   );
 
@@ -145,7 +168,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError dco_decode_box_autoadd_app_error(dynamic raw);
 
   @protected
+  CreateStep dco_decode_box_autoadd_create_step(dynamic raw);
+
+  @protected
+  EditorNow dco_decode_box_autoadd_editor_now(dynamic raw);
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  FoundLyrics dco_decode_box_autoadd_found_lyrics(dynamic raw);
+
+  @protected
+  int dco_decode_box_autoadd_i_32(dynamic raw);
 
   @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
@@ -155,6 +190,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LostSong dco_decode_box_autoadd_lost_song(dynamic raw);
+
+  @protected
+  NewSong dco_decode_box_autoadd_new_song(dynamic raw);
 
   @protected
   NewVersion dco_decode_box_autoadd_new_version(dynamic raw);
@@ -196,10 +234,40 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   VoiceSettings dco_decode_box_autoadd_voice_settings(dynamic raw);
 
   @protected
+  BoxKind dco_decode_box_kind(dynamic raw);
+
+  @protected
   Calibration dco_decode_calibration(dynamic raw);
 
   @protected
+  Changed dco_decode_changed(dynamic raw);
+
+  @protected
   Choice dco_decode_choice(dynamic raw);
+
+  @protected
+  CreateCard dco_decode_create_card(dynamic raw);
+
+  @protected
+  CreateHome dco_decode_create_home(dynamic raw);
+
+  @protected
+  CreateRow dco_decode_create_row(dynamic raw);
+
+  @protected
+  CreateSong dco_decode_create_song(dynamic raw);
+
+  @protected
+  CreateStage dco_decode_create_stage(dynamic raw);
+
+  @protected
+  CreateStep dco_decode_create_step(dynamic raw);
+
+  @protected
+  Criterion dco_decode_criterion(dynamic raw);
+
+  @protected
+  CriterionGroup dco_decode_criterion_group(dynamic raw);
 
   @protected
   Devices dco_decode_devices(dynamic raw);
@@ -208,10 +276,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Difficulty dco_decode_difficulty(dynamic raw);
 
   @protected
+  Doubt dco_decode_doubt(dynamic raw);
+
+  @protected
+  DoubtReason dco_decode_doubt_reason(dynamic raw);
+
+  @protected
+  EditorData dco_decode_editor_data(dynamic raw);
+
+  @protected
+  EditorNow dco_decode_editor_now(dynamic raw);
+
+  @protected
   double dco_decode_f_32(dynamic raw);
 
   @protected
   double dco_decode_f_64(dynamic raw);
+
+  @protected
+  FoundLyrics dco_decode_found_lyrics(dynamic raw);
 
   @protected
   Frame dco_decode_frame(dynamic raw);
@@ -241,13 +324,37 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
+  List<Changed> dco_decode_list_changed(dynamic raw);
+
+  @protected
+  List<CreateCard> dco_decode_list_create_card(dynamic raw);
+
+  @protected
+  List<CreateRow> dco_decode_list_create_row(dynamic raw);
+
+  @protected
+  List<Criterion> dco_decode_list_criterion(dynamic raw);
+
+  @protected
+  List<Doubt> dco_decode_list_doubt(dynamic raw);
+
+  @protected
+  List<DoubtReason> dco_decode_list_doubt_reason(dynamic raw);
+
+  @protected
   List<InboxSong> dco_decode_list_inbox_song(dynamic raw);
 
   @protected
   List<LineView> dco_decode_list_line_view(dynamic raw);
 
   @protected
+  List<NoteBox> dco_decode_list_note_box(dynamic raw);
+
+  @protected
   List<NoteView> dco_decode_list_note_view(dynamic raw);
+
+  @protected
+  List<OldSong> dco_decode_list_old_song(dynamic raw);
 
   @protected
   List<Place> dco_decode_list_place(dynamic raw);
@@ -278,6 +385,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ProgressPoint> dco_decode_list_progress_point(dynamic raw);
+
+  @protected
+  List<RecognisedPart> dco_decode_list_recognised_part(dynamic raw);
 
   @protected
   List<RecordingCard> dco_decode_list_recording_card(dynamic raw);
@@ -316,7 +426,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   LostSong dco_decode_lost_song(dynamic raw);
 
   @protected
+  NewSong dco_decode_new_song(dynamic raw);
+
+  @protected
   NewVersion dco_decode_new_version(dynamic raw);
+
+  @protected
+  NoteBox dco_decode_note_box(dynamic raw);
 
   @protected
   NoteKind dco_decode_note_kind(dynamic raw);
@@ -328,6 +444,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Number dco_decode_number(dynamic raw);
 
   @protected
+  OldSong dco_decode_old_song(dynamic raw);
+
+  @protected
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
@@ -337,7 +456,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError? dco_decode_opt_box_autoadd_app_error(dynamic raw);
 
   @protected
+  CreateStep? dco_decode_opt_box_autoadd_create_step(dynamic raw);
+
+  @protected
+  EditorNow? dco_decode_opt_box_autoadd_editor_now(dynamic raw);
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  FoundLyrics? dco_decode_opt_box_autoadd_found_lyrics(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_i_32(dynamic raw);
 
   @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
@@ -376,6 +507,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UvrSetupStatus? dco_decode_opt_box_autoadd_uvr_setup_status(dynamic raw);
 
   @protected
+  List<NoteBox>? dco_decode_opt_list_note_box(dynamic raw);
+
+  @protected
   OriginalVoice dco_decode_original_voice(dynamic raw);
 
   @protected
@@ -404,6 +538,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ProgressPoint dco_decode_progress_point(dynamic raw);
+
+  @protected
+  Recognised dco_decode_recognised(dynamic raw);
+
+  @protected
+  RecognisedPart dco_decode_recognised_part(dynamic raw);
 
   @protected
   (int, int) dco_decode_record_i_32_i_32(dynamic raw);
@@ -556,7 +696,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UvrSetupStatus dco_decode_uvr_setup_status(dynamic raw);
 
   @protected
+  VideoInfo dco_decode_video_info(dynamic raw);
+
+  @protected
   VoiceSettings dco_decode_voice_settings(dynamic raw);
+
+  @protected
+  Editor
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    SseDeserializer deserializer,
+  );
 
   @protected
   MicTest
@@ -583,6 +732,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  Editor
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   MicTest
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(
     SseDeserializer deserializer,
@@ -603,6 +758,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   VideoExport
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVideoExport(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Editor
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
     SseDeserializer deserializer,
   );
 
@@ -652,7 +813,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError sse_decode_box_autoadd_app_error(SseDeserializer deserializer);
 
   @protected
+  CreateStep sse_decode_box_autoadd_create_step(SseDeserializer deserializer);
+
+  @protected
+  EditorNow sse_decode_box_autoadd_editor_now(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  FoundLyrics sse_decode_box_autoadd_found_lyrics(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_box_autoadd_i_32(SseDeserializer deserializer);
 
   @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
@@ -662,6 +835,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LostSong sse_decode_box_autoadd_lost_song(SseDeserializer deserializer);
+
+  @protected
+  NewSong sse_decode_box_autoadd_new_song(SseDeserializer deserializer);
 
   @protected
   NewVersion sse_decode_box_autoadd_new_version(SseDeserializer deserializer);
@@ -713,10 +889,40 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  BoxKind sse_decode_box_kind(SseDeserializer deserializer);
+
+  @protected
   Calibration sse_decode_calibration(SseDeserializer deserializer);
 
   @protected
+  Changed sse_decode_changed(SseDeserializer deserializer);
+
+  @protected
   Choice sse_decode_choice(SseDeserializer deserializer);
+
+  @protected
+  CreateCard sse_decode_create_card(SseDeserializer deserializer);
+
+  @protected
+  CreateHome sse_decode_create_home(SseDeserializer deserializer);
+
+  @protected
+  CreateRow sse_decode_create_row(SseDeserializer deserializer);
+
+  @protected
+  CreateSong sse_decode_create_song(SseDeserializer deserializer);
+
+  @protected
+  CreateStage sse_decode_create_stage(SseDeserializer deserializer);
+
+  @protected
+  CreateStep sse_decode_create_step(SseDeserializer deserializer);
+
+  @protected
+  Criterion sse_decode_criterion(SseDeserializer deserializer);
+
+  @protected
+  CriterionGroup sse_decode_criterion_group(SseDeserializer deserializer);
 
   @protected
   Devices sse_decode_devices(SseDeserializer deserializer);
@@ -725,10 +931,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Difficulty sse_decode_difficulty(SseDeserializer deserializer);
 
   @protected
+  Doubt sse_decode_doubt(SseDeserializer deserializer);
+
+  @protected
+  DoubtReason sse_decode_doubt_reason(SseDeserializer deserializer);
+
+  @protected
+  EditorData sse_decode_editor_data(SseDeserializer deserializer);
+
+  @protected
+  EditorNow sse_decode_editor_now(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_f_32(SseDeserializer deserializer);
 
   @protected
   double sse_decode_f_64(SseDeserializer deserializer);
+
+  @protected
+  FoundLyrics sse_decode_found_lyrics(SseDeserializer deserializer);
 
   @protected
   Frame sse_decode_frame(SseDeserializer deserializer);
@@ -758,13 +979,37 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String> sse_decode_list_String(SseDeserializer deserializer);
 
   @protected
+  List<Changed> sse_decode_list_changed(SseDeserializer deserializer);
+
+  @protected
+  List<CreateCard> sse_decode_list_create_card(SseDeserializer deserializer);
+
+  @protected
+  List<CreateRow> sse_decode_list_create_row(SseDeserializer deserializer);
+
+  @protected
+  List<Criterion> sse_decode_list_criterion(SseDeserializer deserializer);
+
+  @protected
+  List<Doubt> sse_decode_list_doubt(SseDeserializer deserializer);
+
+  @protected
+  List<DoubtReason> sse_decode_list_doubt_reason(SseDeserializer deserializer);
+
+  @protected
   List<InboxSong> sse_decode_list_inbox_song(SseDeserializer deserializer);
 
   @protected
   List<LineView> sse_decode_list_line_view(SseDeserializer deserializer);
 
   @protected
+  List<NoteBox> sse_decode_list_note_box(SseDeserializer deserializer);
+
+  @protected
   List<NoteView> sse_decode_list_note_view(SseDeserializer deserializer);
+
+  @protected
+  List<OldSong> sse_decode_list_old_song(SseDeserializer deserializer);
 
   @protected
   List<Place> sse_decode_list_place(SseDeserializer deserializer);
@@ -795,6 +1040,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ProgressPoint> sse_decode_list_progress_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RecognisedPart> sse_decode_list_recognised_part(
     SseDeserializer deserializer,
   );
 
@@ -839,7 +1089,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   LostSong sse_decode_lost_song(SseDeserializer deserializer);
 
   @protected
+  NewSong sse_decode_new_song(SseDeserializer deserializer);
+
+  @protected
   NewVersion sse_decode_new_version(SseDeserializer deserializer);
+
+  @protected
+  NoteBox sse_decode_note_box(SseDeserializer deserializer);
 
   @protected
   NoteKind sse_decode_note_kind(SseDeserializer deserializer);
@@ -851,6 +1107,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Number sse_decode_number(SseDeserializer deserializer);
 
   @protected
+  OldSong sse_decode_old_song(SseDeserializer deserializer);
+
+  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
@@ -860,7 +1119,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError? sse_decode_opt_box_autoadd_app_error(SseDeserializer deserializer);
 
   @protected
+  CreateStep? sse_decode_opt_box_autoadd_create_step(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EditorNow? sse_decode_opt_box_autoadd_editor_now(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  FoundLyrics? sse_decode_opt_box_autoadd_found_lyrics(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer);
 
   @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
@@ -913,6 +1190,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<NoteBox>? sse_decode_opt_list_note_box(SseDeserializer deserializer);
+
+  @protected
   OriginalVoice sse_decode_original_voice(SseDeserializer deserializer);
 
   @protected
@@ -941,6 +1221,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ProgressPoint sse_decode_progress_point(SseDeserializer deserializer);
+
+  @protected
+  Recognised sse_decode_recognised(SseDeserializer deserializer);
+
+  @protected
+  RecognisedPart sse_decode_recognised_part(SseDeserializer deserializer);
 
   @protected
   (int, int) sse_decode_record_i_32_i_32(SseDeserializer deserializer);
@@ -1093,7 +1379,17 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UvrSetupStatus sse_decode_uvr_setup_status(SseDeserializer deserializer);
 
   @protected
+  VideoInfo sse_decode_video_info(SseDeserializer deserializer);
+
+  @protected
   VoiceSettings sse_decode_voice_settings(SseDeserializer deserializer);
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    Editor self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
@@ -1125,6 +1421,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    Editor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(
     MicTest self,
     SseSerializer serializer,
@@ -1148,6 +1451,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVideoExport(
     VideoExport self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    Editor self,
     SseSerializer serializer,
   );
 
@@ -1204,7 +1514,28 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_create_step(
+    CreateStep self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_editor_now(
+    EditorNow self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_found_lyrics(
+    FoundLyrics self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_i_32(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_i_64(
@@ -1223,6 +1554,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     LostSong self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_box_autoadd_new_song(NewSong self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_new_version(
@@ -1297,10 +1631,43 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_kind(BoxKind self, SseSerializer serializer);
+
+  @protected
   void sse_encode_calibration(Calibration self, SseSerializer serializer);
 
   @protected
+  void sse_encode_changed(Changed self, SseSerializer serializer);
+
+  @protected
   void sse_encode_choice(Choice self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_create_card(CreateCard self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_create_home(CreateHome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_create_row(CreateRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_create_song(CreateSong self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_create_stage(CreateStage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_create_step(CreateStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_criterion(Criterion self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_criterion_group(
+    CriterionGroup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_devices(Devices self, SseSerializer serializer);
@@ -1309,10 +1676,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_difficulty(Difficulty self, SseSerializer serializer);
 
   @protected
+  void sse_encode_doubt(Doubt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_doubt_reason(DoubtReason self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_editor_data(EditorData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_editor_now(EditorNow self, SseSerializer serializer);
+
+  @protected
   void sse_encode_f_32(double self, SseSerializer serializer);
 
   @protected
   void sse_encode_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_found_lyrics(FoundLyrics self, SseSerializer serializer);
 
   @protected
   void sse_encode_frame(Frame self, SseSerializer serializer);
@@ -1342,6 +1724,36 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_changed(List<Changed> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_create_card(
+    List<CreateCard> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_create_row(
+    List<CreateRow> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_criterion(
+    List<Criterion> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_doubt(List<Doubt> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_doubt_reason(
+    List<DoubtReason> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_inbox_song(
     List<InboxSong> self,
     SseSerializer serializer,
@@ -1351,7 +1763,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_line_view(List<LineView> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_note_box(List<NoteBox> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_note_view(List<NoteView> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_old_song(List<OldSong> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_place(List<Place> self, SseSerializer serializer);
@@ -1401,6 +1819,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_progress_point(
     List<ProgressPoint> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_recognised_part(
+    List<RecognisedPart> self,
     SseSerializer serializer,
   );
 
@@ -1456,7 +1880,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_lost_song(LostSong self, SseSerializer serializer);
 
   @protected
+  void sse_encode_new_song(NewSong self, SseSerializer serializer);
+
+  @protected
   void sse_encode_new_version(NewVersion self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_note_box(NoteBox self, SseSerializer serializer);
 
   @protected
   void sse_encode_note_kind(NoteKind self, SseSerializer serializer);
@@ -1466,6 +1896,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_number(Number self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_old_song(OldSong self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
@@ -1480,7 +1913,28 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_create_step(
+    CreateStep? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_editor_now(
+    EditorNow? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_found_lyrics(
+    FoundLyrics? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_32(int? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_i_64(
@@ -1552,6 +2006,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_list_note_box(
+    List<NoteBox>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_original_voice(OriginalVoice self, SseSerializer serializer);
 
   @protected
@@ -1580,6 +2040,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_progress_point(ProgressPoint self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_recognised(Recognised self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_recognised_part(
+    RecognisedPart self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_record_i_32_i_32((int, int) self, SseSerializer serializer);
@@ -1744,6 +2213,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_video_info(VideoInfo self, SseSerializer serializer);
+
+  @protected
   void sse_encode_voice_settings(VoiceSettings self, SseSerializer serializer);
 }
 
@@ -1751,6 +2223,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
 class RustLibWire implements BaseWire {
   RustLibWire.fromExternalLibrary(ExternalLibrary lib);
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+        ptr,
+      );
 
   void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(
@@ -1823,6 +2311,16 @@ external RustLibWasmModule get wasmModule;
 @JS()
 @anonymous
 extension type RustLibWasmModule._(JSObject _) implements JSObject {
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditor(
+    int ptr,
+  );
+
   external void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMicTest(
     int ptr,

@@ -69,6 +69,8 @@ pub struct Setting {
     pub separation: Separation,
     pub cookies: Cookies,
     pub criteria: Criteria,
+    /// Outra separação já ocupa a placa de vídeo: a nossa espera.
+    pub busy: fn() -> bool,
 }
 
 type Settings = dyn Fn() -> Result<Setting> + Send + Sync;
@@ -163,14 +165,34 @@ impl Queue {
         })
     }
 
+    /// As que andam, esperam ou falharam.
+    pub fn rows(&self) -> Vec<(PathBuf, std::result::Result<Now, CreateError>)> {
+        let state = self.0.state();
+        let queued = Now {
+            doing: Doing::Queued,
+            done: None,
+            left: None,
+            since: Instant::now(),
+        };
+        let current = state.current.iter().map(|(d, n)| (d.clone(), Ok(*n)));
+        let waiting = state.waiting.iter().map(|w| (w.0.clone(), Ok(queued)));
+        let failed = state.failures.iter();
+        let failed = failed.map(|(d, e)| (d.clone(), Err(e.clone())));
+        current.chain(waiting).chain(failed).collect()
+    }
+
     pub fn failure(&self, dir: &Path) -> Option<CreateError> {
         self.0.state().failures.get(dir).cloned()
     }
 
-    /// A música em andamento e quantas esperam.
-    pub fn current(&self) -> (Option<(PathBuf, Now)>, usize) {
+    pub fn separating(&self) -> bool {
         let state = self.0.state();
-        (state.current.clone(), state.waiting.len())
+        (state.current.as_ref()).is_some_and(|c| matches!(c.1.doing, Doing::Prep(_)))
+    }
+
+    /// A falha dela não interessa mais.
+    pub fn forget(&self, dir: &Path) {
+        self.0.state().failures.remove(dir);
     }
 
     pub fn running(&self) -> bool {
@@ -323,6 +345,11 @@ fn need_voice(shared: &Shared, p: &mut Project, set: &Setting) -> Result<()> {
         return Ok(());
     }
     let uvr = set.uvr.as_ref().ok_or(CreateError::UvrMissing)?;
+    while (set.busy)() {
+        shared.say(Doing::Queued, None, None);
+        shared.check()?;
+        std::thread::sleep(Duration::from_millis(500));
+    }
     let work = p.aux(WORK);
     let _ = std::fs::remove_dir_all(&work);
     std::fs::create_dir_all(&work)?;

@@ -453,6 +453,8 @@ fn work() {
             Job::Download { id, english } => {
                 std::thread::spawn(move || download_one(id, english, auto));
             }
+            // Uma separação por vez: tenta de novo daqui a pouco.
+            Job::Prepare { .. } if super::create::separating() => {}
             Job::Prepare { files, english } => {
                 match prepare::prepare_only(english, &files) {
                     // A lista em andamento está fechando: tenta de novo daqui a pouco.

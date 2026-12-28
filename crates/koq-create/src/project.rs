@@ -22,6 +22,7 @@ const INFO: &str = "criacao.json";
 const ANALYSIS: &str = "analise.json";
 const CURVE: &str = "curva.bin";
 const HAND: &str = "correcoes.json";
+const NEEDLE: &str = "agulha.txt";
 const FORMAT: &str = "koq-studio 1";
 /// Sobe quando a análise muda sem mudar os critérios: as músicas de antes aparecem desatualizadas.
 const RULES: u32 = 1;
@@ -290,6 +291,20 @@ impl Project {
             }
         }
         edit::boxes(&sung)
+    }
+
+    pub fn corrected(&self) -> bool {
+        self.aux(HAND).is_file()
+    }
+
+    /// Onde a pessoa parou no editor (s).
+    pub fn needle(&self) -> f64 {
+        let text = std::fs::read_to_string(self.aux(NEEDLE)).ok();
+        text.and_then(|t| t.trim().parse().ok()).unwrap_or(0.0)
+    }
+
+    pub fn keep_needle(&self, t: f64) -> Result<()> {
+        save(&self.aux(NEEDLE), format!("{t:.2}").as_bytes())
     }
 
     /// As notas corrigidas à mão, se houver.

@@ -126,4 +126,26 @@ enum Problem {
 
   /// Sem resposta do USDB (internet, site fora do ar).
   usdbUnreachable,
+
+  /// Criar música: falta título, artista ou letra.
+  createText,
+
+  /// Criar música: falta o vídeo, a música ou a voz.
+  createAudio,
+  notAVideo,
+
+  /// Nem português nem inglês; o detalhe é o código do idioma que a voz parece ter.
+  languageUnknown,
+
+  /// A letra não encaixou na voz.
+  noNotes,
+
+  /// As notas do editor não formam um `.txt`; o detalhe é o segundo, quando se sabe.
+  badNotes,
+
+  /// A música está na fila de análise.
+  songBusy,
+
+  /// A análise da voz parou.
+  analysisFailed,
 }

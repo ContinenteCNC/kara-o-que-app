@@ -1037,6 +1037,7 @@ dependencies = [
  "flutter_rust_bridge",
  "koq-audio",
  "koq-core",
+ "koq-create",
  "koq-media",
  "koq-platform",
  "koq-prep",
