@@ -19,6 +19,7 @@ koq-platform = { path = "crates/koq-platform" }
 koq-usdb = { path = "crates/koq-usdb" }
 koq-studio = { path = "crates/koq-studio" }
 koq-hear = { path = "crates/koq-hear" }
+koq-create = { path = "crates/koq-create" }
 
 [workspace.lints.rust]
 # A ponte gera código com este cfg.

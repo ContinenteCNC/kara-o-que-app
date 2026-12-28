@@ -1079,6 +1079,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "koq-create"
+version = "0.34.4"
+dependencies = [
+ "koq-core",
+ "koq-hear",
+ "koq-media",
+ "koq-platform",
+ "koq-prep",
+ "koq-store",
+ "koq-studio",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "koq-hear"
 version = "0.34.4"
 dependencies = [

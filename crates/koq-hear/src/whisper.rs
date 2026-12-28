@@ -130,6 +130,15 @@ fn base64(line: &[u8]) -> Vec<u8> {
     out
 }
 
+/// Quando a rede entra em laço ("la la la..." sem fim), saem mais palavras do que alguém canta nesse tempo.
+fn believable(text: &str, seconds: f64) -> String {
+    const PER_SECOND: f64 = 8.0;
+    let most = (seconds * PER_SECOND).ceil().max(4.0) as usize;
+    let mut words = text.split_inclusive(' ');
+    let kept: String = words.by_ref().take(most).collect();
+    kept.trim_end().to_owned()
+}
+
 /// O que foi cantado, em que ordem, e o idioma. Erra palavras: serve para achar a ordem da letra, não para escrevê-la.
 pub struct Whisper {
     encoder: Net,
@@ -219,7 +228,7 @@ impl Whisper {
                     out.push(Heard {
                         start: at + t0,
                         end,
-                        text,
+                        text: believable(&text, end - at - t0),
                     });
                 }
                 match next {
@@ -375,6 +384,15 @@ fn log_softmax(x: &[f32]) -> Vec<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_loop_is_cut_and_fast_singing_is_not() {
+        assert_eq!(believable(&"la ".repeat(200), 1.0), ["la"; 8].join(" "));
+        assert_eq!(
+            believable("tudo o que se canta num segundo", 1.0),
+            "tudo o que se canta num segundo"
+        );
+    }
 
     #[test]
     fn the_vocabulary_opens() {
