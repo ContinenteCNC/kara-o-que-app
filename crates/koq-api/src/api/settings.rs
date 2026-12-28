@@ -4,6 +4,8 @@ use super::recordings::export_folder;
 use super::{AppError, Problem};
 use crate::data::{DELAY_MS, GATE_DB, MAX_MB, data};
 use crate::mic::Mic;
+use crate::sound::{self, ASIO_FRAMES, EXCLUSIVE_MS};
+use koq_audio::engine::Sound;
 use koq_core::momentum::Level;
 use koq_store::config::Config;
 use koq_store::{recordings, songs};
@@ -13,7 +15,7 @@ use std::path::{Path, PathBuf};
 pub enum Number {
     /// Volume mínimo para haver voz (dB).
     GateDb,
-    /// Compensação de atraso (ms).
+    /// Compensação de atraso (ms), a do modo de som escolhido.
     DelayMs,
     /// Limite de espaço das gravações novas (MB).
     MaxMb,
@@ -149,6 +151,8 @@ pub fn set_difficulty(which: Difficulty) -> Result<(), AppError> {
 pub enum Choice {
     Microphone,
     Output,
+    /// Driver ASIO; o padrão é o primeiro.
+    AsioDriver,
     Language,
     ExportFolder,
     RecordingsFolder,
@@ -163,6 +167,7 @@ impl Choice {
         match self {
             Self::Microphone => ("audio", "input"),
             Self::Output => ("audio", "output"),
+            Self::AsioDriver => ("audio", "asio_driver"),
             Self::Language => ("ui", "lang"),
             Self::ExportFolder => ("export", "dir"),
             Self::RecordingsFolder => ("recordings", "dir"),
@@ -201,6 +206,57 @@ pub(crate) fn curve_gap(c: &Config) -> f64 {
     }
 }
 
+/// Por onde o som passa.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SoundMode {
+    /// O misturador do Windows, junto com os outros programas.
+    Shared,
+    /// Direto ao dispositivo: menos atraso, e os outros programas ficam mudos nele.
+    Exclusive,
+    /// Um driver ASIO, que escolhe os dispositivos na janela dele.
+    Asio,
+}
+
+impl SoundMode {
+    fn of(s: Sound) -> Self {
+        match s {
+            Sound::Shared => Self::Shared,
+            Sound::Exclusive(_) => Self::Exclusive,
+            Sound::Asio(_) => Self::Asio,
+        }
+    }
+}
+
+pub fn set_sound_mode(which: SoundMode) -> Result<(), AppError> {
+    let name = match which {
+        SoundMode::Shared => None,
+        SoundMode::Exclusive => Some("exclusive"),
+        SoundMode::Asio => Some("asio"),
+    };
+    Ok(data()?.config.set("audio", "mode", name)?)
+}
+
+/// Um dos [`SettingsView::sound_blocks`] do modo escolhido.
+pub fn set_sound_block(value: f64) -> Result<(), AppError> {
+    let c = &mut data()?.config;
+    let key = match sound::chosen(c) {
+        Sound::Shared => return Ok(()),
+        Sound::Exclusive(_) => "exclusive_ms",
+        Sound::Asio(_) => "asio_block",
+    };
+    Ok(c.set("audio", key, value)?)
+}
+
+/// Abre a janela de ajustes do driver ASIO em uso, ou do que acabou de falhar. `false` = nenhum está carregado.
+pub fn asio_panel() -> bool {
+    koq_platform::direct::asio_panel()
+}
+
+/// Drivers ASIO instalados agora.
+pub fn asio_drivers() -> Vec<String> {
+    koq_platform::direct::asio_drivers()
+}
+
 pub struct SettingsView {
     pub gate_db: f64,
     pub delay_ms: f64,
@@ -229,6 +285,12 @@ pub struct SettingsView {
     /// Ver [`Toggle::UsdbAutoPrepare`].
     pub usdb_auto_prepare: bool,
     pub curve_gap: f64,
+    pub sound_mode: SoundMode,
+    /// Tamanho do bloco: ms no exclusivo, amostras no ASIO; `0` no Windows comum.
+    pub sound_block: f64,
+    pub sound_blocks: Vec<f64>,
+    pub asio_driver: Option<String>,
+    pub asio_drivers: Vec<String>,
     pub microphone: Option<String>,
     pub output: Option<String>,
     pub language: Option<String>,
@@ -254,11 +316,17 @@ pub fn settings() -> Result<SettingsView, AppError> {
     let d = data()?;
     let c = &d.config;
     let folder = recordings::folder(c, &d.dir);
+    let chosen = sound::chosen(c);
+    let (sound_block, sound_blocks) = match chosen {
+        Sound::Shared => (0.0, Vec::new()),
+        Sound::Exclusive(ms) => (ms, EXCLUSIVE_MS.to_vec()),
+        Sound::Asio(frames) => (f64::from(frames), ASIO_FRAMES.to_vec()),
+    };
     let used: u64 = recordings::list(&[&folder]).iter().map(|r| r.bytes).sum();
     Ok(SettingsView {
         gate_db: Number::GateDb.read(c),
-        delay_ms: Number::DelayMs.read(c),
-        calibrated_at: c.get("mic", "calibrated_at"),
+        delay_ms: sound::delay_ms(c, chosen),
+        calibrated_at: c.get("mic", &sound::delay_keys(chosen).1),
         max_mb: Number::MaxMb.read(c),
         sing_music: Number::SingMusic.read(c),
         sing_vocal: Number::SingVocal.read(c),
@@ -279,6 +347,11 @@ pub fn settings() -> Result<SettingsView, AppError> {
         green_hits: Toggle::GreenHits.read(c),
         usdb_auto_prepare: Toggle::UsdbAutoPrepare.read(c),
         curve_gap: curve_gap(c),
+        sound_mode: SoundMode::of(chosen),
+        sound_block,
+        sound_blocks,
+        asio_driver: Choice::AsioDriver.read(c),
+        asio_drivers: asio_drivers(),
         microphone: Choice::Microphone.read(c),
         output: Choice::Output.read(c),
         language: Choice::Language.read(c),
@@ -358,12 +431,13 @@ fn installer_language(dir: &Path) -> Option<String> {
 
 pub fn set_number(which: Number, value: f64) -> Result<(), AppError> {
     let c = &mut data()?.config;
-    let (section, key, _) = which.key();
-    c.set(section, key, value)?;
     if which == Number::DelayMs {
-        c.set("mic", "calibrated_at", None::<String>)?;
+        let (delay, measured) = sound::delay_keys(sound::chosen(c));
+        c.set("mic", &delay, value)?;
+        return Ok(c.set("mic", &measured, None::<String>)?);
     }
-    Ok(())
+    let (section, key, _) = which.key();
+    Ok(c.set(section, key, value)?)
 }
 
 pub fn set_switch(which: Toggle, on: bool) -> Result<(), AppError> {
@@ -523,6 +597,19 @@ impl MicTest {
         self.0.level_db()
     }
 
+    /// Por que o modo de som escolhido não abriu, se não abriu: o microfone está pelo Windows comum, e medir o
+    /// atraso agora não vale.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn sound_fallback(&self) -> Option<String> {
+        self.0.sound_fallback()
+    }
+
+    /// O dispositivo ou o driver parou: abrir de novo.
+    #[flutter_rust_bridge::frb(sync)]
+    pub fn lost(&self) -> bool {
+        self.0.lost()
+    }
+
     /// Ouvir o microfone no fone (no volume do retorno), com ou sem os efeitos de Voz e efeitos.
     /// Chamar de novo depois de mudar os efeitos ou o volume do retorno.
     pub fn listen(&self, on_: bool, effects: bool) {
@@ -539,11 +626,12 @@ impl MicTest {
     }
 }
 
-/// Usa o valor medido como compensação de atraso.
+/// Usa o valor medido como compensação de atraso do modo de som escolhido.
 pub fn use_calibration(ms: f64) -> Result<(), AppError> {
     let c = &mut data()?.config;
-    c.set("mic", "delay_ms", ms.round())?;
-    Ok(c.set("mic", "calibrated_at", koq_store::now())?)
+    let (delay, measured) = sound::delay_keys(sound::chosen(c));
+    c.set("mic", &delay, ms.round())?;
+    Ok(c.set("mic", &measured, koq_store::now())?)
 }
 
 #[cfg(test)]

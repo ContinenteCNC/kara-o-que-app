@@ -8,12 +8,26 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `curve_gap`, `gauge_scale`, `installer_language`, `key`, `key`, `key`, `level`, `of`, `read`, `read`, `read`, `shown`, `uvr_pending`, `youtube_parallel`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`
+// These functions are ignored because they are not marked as `pub`: `curve_gap`, `gauge_scale`, `installer_language`, `key`, `key`, `key`, `level`, `of`, `of`, `read`, `read`, `read`, `shown`, `uvr_pending`, `youtube_parallel`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Vale a partir da próxima música que abrir: no meio de uma, ela não muda.
 Future<void> setDifficulty({required Difficulty which}) =>
     RustLib.instance.api.crateApiSettingsSetDifficulty(which: which);
+
+Future<void> setSoundMode({required SoundMode which}) =>
+    RustLib.instance.api.crateApiSettingsSetSoundMode(which: which);
+
+/// Um dos [`SettingsView::sound_blocks`] do modo escolhido.
+Future<void> setSoundBlock({required double value}) =>
+    RustLib.instance.api.crateApiSettingsSetSoundBlock(value: value);
+
+/// Abre a janela de ajustes do driver ASIO em uso, ou do que acabou de falhar. `false` = nenhum está carregado.
+Future<bool> asioPanel() => RustLib.instance.api.crateApiSettingsAsioPanel();
+
+/// Drivers ASIO instalados agora.
+Future<List<String>> asioDrivers() =>
+    RustLib.instance.api.crateApiSettingsAsioDrivers();
 
 Future<SettingsView> settings() =>
     RustLib.instance.api.crateApiSettingsSettings();
@@ -80,7 +94,7 @@ Future<void> setFullScreen({required bool on_}) =>
 /// Fecha a janela como o X dela. `false` = não há janela (fora do Windows).
 bool closeWindow() => RustLib.instance.api.crateApiSettingsCloseWindow();
 
-/// Usa o valor medido como compensação de atraso.
+/// Usa o valor medido como compensação de atraso do modo de som escolhido.
 Future<void> useCalibration({required double ms}) =>
     RustLib.instance.api.crateApiSettingsUseCalibration(ms: ms);
 
@@ -97,8 +111,15 @@ abstract class MicTest implements RustOpaqueInterface {
   /// Chamar de novo depois de mudar os efeitos ou o volume do retorno.
   Future<void> listen({required bool on_, required bool effects});
 
+  /// O dispositivo ou o driver parou: abrir de novo.
+  bool lost();
+
   static Future<MicTest> open() =>
       RustLib.instance.api.crateApiSettingsMicTestOpen();
+
+  /// Por que o modo de som escolhido não abriu, se não abriu: o microfone está pelo Windows comum, e medir o
+  /// atraso agora não vale.
+  String? soundFallback();
 }
 
 class Calibration {
@@ -138,6 +159,9 @@ class Calibration {
 enum Choice {
   microphone,
   output,
+
+  /// Driver ASIO; o padrão é o primeiro.
+  asioDriver,
   language,
   exportFolder,
   recordingsFolder,
@@ -174,7 +198,7 @@ enum Number {
   /// Volume mínimo para haver voz (dB).
   gateDb,
 
-  /// Compensação de atraso (ms).
+  /// Compensação de atraso (ms), a do modo de som escolhido.
   delayMs,
 
   /// Limite de espaço das gravações novas (MB).
@@ -232,6 +256,13 @@ class SettingsView {
   /// Ver [`Toggle::UsdbAutoPrepare`].
   final bool usdbAutoPrepare;
   final double curveGap;
+  final SoundMode soundMode;
+
+  /// Tamanho do bloco: ms no exclusivo, amostras no ASIO; `0` no Windows comum.
+  final double soundBlock;
+  final Float64List soundBlocks;
+  final String? asioDriver;
+  final List<String> asioDrivers;
   final String? microphone;
   final String? output;
   final String? language;
@@ -274,6 +305,11 @@ class SettingsView {
     required this.greenHits,
     required this.usdbAutoPrepare,
     required this.curveGap,
+    required this.soundMode,
+    required this.soundBlock,
+    required this.soundBlocks,
+    this.asioDriver,
+    required this.asioDrivers,
     this.microphone,
     this.output,
     this.language,
@@ -312,6 +348,11 @@ class SettingsView {
       greenHits.hashCode ^
       usdbAutoPrepare.hashCode ^
       curveGap.hashCode ^
+      soundMode.hashCode ^
+      soundBlock.hashCode ^
+      soundBlocks.hashCode ^
+      asioDriver.hashCode ^
+      asioDrivers.hashCode ^
       microphone.hashCode ^
       output.hashCode ^
       language.hashCode ^
@@ -352,6 +393,11 @@ class SettingsView {
           greenHits == other.greenHits &&
           usdbAutoPrepare == other.usdbAutoPrepare &&
           curveGap == other.curveGap &&
+          soundMode == other.soundMode &&
+          soundBlock == other.soundBlock &&
+          soundBlocks == other.soundBlocks &&
+          asioDriver == other.asioDriver &&
+          asioDrivers == other.asioDrivers &&
           microphone == other.microphone &&
           output == other.output &&
           language == other.language &&
@@ -363,6 +409,18 @@ class SettingsView {
           songFolders == other.songFolders &&
           uvr == other.uvr &&
           version == other.version;
+}
+
+/// Por onde o som passa.
+enum SoundMode {
+  /// O misturador do Windows, junto com os outros programas.
+  shared,
+
+  /// Direto ao dispositivo: menos atraso, e os outros programas ficam mudos nele.
+  exclusive,
+
+  /// Um driver ASIO, que escolhe os dispositivos na janela dele.
+  asio,
 }
 
 /// Só o que a janela precisa ao abrir.

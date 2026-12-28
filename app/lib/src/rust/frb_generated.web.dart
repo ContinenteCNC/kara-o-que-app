@@ -481,6 +481,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   SongView dco_decode_song_view(dynamic raw);
 
   @protected
+  SoundMode dco_decode_sound_mode(dynamic raw);
+
+  @protected
   Startup dco_decode_startup(dynamic raw);
 
   @protected
@@ -1013,6 +1016,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SongView sse_decode_song_view(SseDeserializer deserializer);
+
+  @protected
+  SoundMode sse_decode_sound_mode(SseDeserializer deserializer);
 
   @protected
   Startup sse_decode_startup(SseDeserializer deserializer);
@@ -1655,6 +1661,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_song_view(SongView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sound_mode(SoundMode self, SseSerializer serializer);
 
   @protected
   void sse_encode_startup(Startup self, SseSerializer serializer);

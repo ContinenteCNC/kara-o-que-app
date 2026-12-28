@@ -313,6 +313,9 @@ enum Site {
   /// Página oficial do UVR.
   uvr,
 
+  /// Página oficial do ASIO4ALL, driver ASIO gratuito para qualquer placa.
+  asio4All,
+
   /// O termo de licença do USDB, que leva ao cadastro no próprio site.
   usdbRegister,
 

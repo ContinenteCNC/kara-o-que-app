@@ -3,7 +3,7 @@
 
 use crate::faults::Faults;
 use crate::input::{InputPath, MIC_QUEUE_S};
-use crate::monitor::{MonitorControl, monitor};
+use crate::monitor::{MonitorControl, Slack, monitor};
 use crate::output::{Command, OutputPath, OutputShared, Song};
 use crate::worker::MicWorker;
 use rtrb::{Consumer, Producer, RingBuffer};
@@ -34,9 +34,13 @@ impl Control {
 }
 
 pub fn wire(in_rate: u32, out_rate: u32) -> Wired {
+    wire_with(in_rate, out_rate, Slack::SHARED)
+}
+
+pub fn wire_with(in_rate: u32, out_rate: u32, slack: Slack) -> Wired {
     let faults = Arc::new(Faults::default());
     let shared = Arc::new(OutputShared::default());
-    let (mon_in, mon_out, mon) = monitor(in_rate, out_rate, faults.clone());
+    let (mon_in, mon_out, mon) = monitor(in_rate, out_rate, slack, faults.clone());
     let (samples_tx, samples_rx) = RingBuffer::new((f64::from(in_rate) * MIC_QUEUE_S) as usize);
     // Blocos de até 1 ms ainda cabem nos 2 s da fila de amostras.
     let (packets_tx, packets_rx) = RingBuffer::new(2048);

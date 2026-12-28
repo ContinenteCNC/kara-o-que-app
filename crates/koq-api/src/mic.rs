@@ -8,7 +8,7 @@ use koq_audio::engine::Engine;
 use koq_audio::latency::{MeasureError, measure};
 use koq_audio::monitor::MonitorControl;
 use koq_audio::worker::MicWorker;
-use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
@@ -25,6 +25,10 @@ pub struct Mic {
     /// Retorno pelo fone e a taxa do microfone (para os efeitos).
     monitor: MonitorControl,
     mic_rate: u32,
+    /// Por que o modo de som escolhido não abriu; este é o Windows comum.
+    sound_fallback: Option<String>,
+    /// O dispositivo ou o driver parou.
+    lost: Arc<AtomicBool>,
     /// O que [`Mic::listen`] pediu por último: ligado e com efeitos.
     listening: Mutex<(bool, bool)>,
     orders: Mutex<Option<Sender<Reply>>>,
@@ -38,13 +42,18 @@ impl Mic {
         let (orders, inbox) = channel::<Reply>();
         let (ready, opened) = channel();
         let shown = level.clone();
+        let lost = Arc::new(AtomicBool::new(false));
+        let stopped = lost.clone();
         let thread = std::thread::spawn(move || {
-            let (mut engine, mut worker) = match open_audio(options) {
-                Ok((e, w, _)) => (e, w),
+            let (mut engine, mut worker, fallback) = match open_audio(options) {
+                Ok(o) => o,
                 Err(e) => return drop(ready.send(Err(e))),
             };
             let monitor = engine.control.monitor.clone();
-            if ready.send(Ok((monitor, engine.in_rate))).is_err() {
+            if ready
+                .send(Ok((monitor, engine.in_rate, fallback.sound)))
+                .is_err()
+            {
                 return;
             }
             let mut now = -120.0;
@@ -61,14 +70,17 @@ impl Mic {
                     now = db.max(now - FALL_DB);
                 });
                 shown.store(now.to_bits(), Relaxed);
+                stopped.store(engine.broken(), Relaxed);
             }
         });
         let stopped = |_| Err(Problem::AudioDevice.with("a thread do áudio parou"));
-        let (monitor, mic_rate) = opened.recv().unwrap_or_else(stopped)?;
+        let (monitor, mic_rate, sound_fallback) = opened.recv().unwrap_or_else(stopped)?;
         Ok(Self {
             level,
             monitor,
             mic_rate,
+            sound_fallback,
+            lost,
             listening: Mutex::new((false, false)),
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
@@ -77,6 +89,14 @@ impl Mic {
 
     pub fn level_db(&self) -> f64 {
         f64::from_bits(self.level.load(Relaxed))
+    }
+
+    pub fn sound_fallback(&self) -> Option<String> {
+        self.sound_fallback.clone()
+    }
+
+    pub fn lost(&self) -> bool {
+        self.lost.load(Relaxed)
     }
 
     /// Liga ou desliga a voz no fone, no volume do retorno salvo; `effects` usa os de Voz e efeitos

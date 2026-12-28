@@ -8,10 +8,11 @@ use crate::api::stage::{
     SongView,
 };
 use crate::api::{AppError, Problem};
-use crate::data::{DELAY_MS, data, lock};
+use crate::data::{data, lock};
 use crate::original::Original;
+use crate::sound::{self, Listening};
 use crate::tracks::{self, Loaded};
-use koq_audio::engine::{self, AudioError, Engine, Timing};
+use koq_audio::engine::{self, AudioError, Engine, Sound, Timing};
 use koq_audio::faults::{Fault, Faults};
 use koq_audio::live::{Live, Settings};
 use koq_audio::monitor::{LiveFx, MonitorControl};
@@ -183,7 +184,7 @@ struct Opened {
     volumes: (f64, f64),
     microphone: String,
     output: String,
-    fallback: bool,
+    fallback: Fallback,
     rate: u32,
     mic_rate: u32,
     /// Tom em que a música está carregada, em semitons.
@@ -545,7 +546,8 @@ impl Running {
             best: best.flatten(),
             microphone: o.microphone.clone(),
             output: o.output.clone(),
-            fallback: o.fallback,
+            fallback: o.fallback.device,
+            sound_fallback: o.fallback.sound.is_some(),
             recordings_to_delete: victims.len() as u32,
             recordings_max_mb: max_mb,
         })
@@ -747,22 +749,39 @@ pub fn audio_options(output: Option<String>) -> Result<engine::Options, AppError
         output: output.or_else(|| c.get("audio", "output")),
         loopback: false,
         output_buffer: None,
+        sound: sound::chosen(c),
+        asio_driver: c.get("audio", "asio_driver"),
     })
 }
 
-/// Abre os dispositivos escolhidos; o que não estiver ligado é trocado pelo padrão do sistema.
-pub fn open_audio(mut o: engine::Options) -> Result<(Engine, MicWorker, bool), AppError> {
-    let mut fallback = false;
+/// O que não abriu como escolhido.
+#[derive(Clone, Default)]
+pub struct Fallback {
+    /// Um dispositivo não estava ligado e foi usado o padrão do sistema.
+    pub device: bool,
+    /// Por que o modo exclusivo ou o ASIO não abriu; foi usado o Windows comum.
+    pub sound: Option<String>,
+}
+
+/// Abre os dispositivos escolhidos; o que não estiver ligado é trocado pelo padrão do sistema, e o modo que não
+/// abrir, pelo Windows comum.
+pub fn open_audio(mut o: engine::Options) -> Result<(Engine, MicWorker, Fallback), AppError> {
+    let mut fallback = Fallback::default();
     loop {
         match engine::open(&o) {
             Ok((e, w)) => return Ok((e, w, fallback)),
+            Err(AudioError::Direct(why)) if o.sound != Sound::Shared => {
+                o.sound = Sound::Shared;
+                fallback.sound = Some(why);
+                continue;
+            }
             Err(AudioError::NoInput(Some(_))) => o.input = None,
             Err(AudioError::NoOutput(Some(_))) => o.output = None,
             Err(AudioError::NoInput(None)) => return Err(Problem::NoMicrophone.into()),
             Err(AudioError::NoOutput(None)) => return Err(Problem::NoOutput.into()),
             Err(e) => return Err(Problem::AudioDevice.with(format!("{e:?}"))),
         }
-        fallback = true;
+        fallback.device = true;
     }
 }
 
@@ -777,7 +796,7 @@ fn start(
         loopback: options.loopback,
         ..audio_options(options.output.clone())?
     };
-    let (settings, mut volumes, delay_ms, show_original, show_momentum, gauge_scale, mode) = {
+    let (settings, mut volumes, show_original, show_momentum, gauge_scale, mode) = {
         let d = data()?;
         let c = &d.config;
         let default = Settings::default();
@@ -791,11 +810,9 @@ fn start(
             any_octave: c.get("score", "fold_octave").unwrap_or(default.any_octave),
         };
         let volumes = (volume("sing_instrumental", 1.0), volume("sing_vocal", 0.0));
-        let delay = c.get("mic", "delay_ms").unwrap_or(DELAY_MS);
         (
             settings,
             volumes,
-            delay,
             Toggle::ShowOriginal.read(c),
             Toggle::ShowMomentum.read(c),
             gauge_scale(c),
@@ -830,7 +847,12 @@ fn start(
         apply_monitor(m, engine.in_rate);
     }
     let health = (engine.timing.clone(), engine.control.faults.clone());
-    let delay_ms = if options.loopback { 0.0 } else { delay_ms };
+    // O do modo que abriu de verdade.
+    let delay_ms = if options.loopback {
+        0.0
+    } else {
+        sound::delay_ms(&data()?.config, engine.sound)
+    };
     let start_volumes = [volumes.0 as f32, volumes.1 as f32];
     sound.set_volumes(start_volumes[0], start_volumes[1]);
     let view = View {
@@ -900,6 +922,7 @@ fn start(
         latency_ms: 0.0,
         settings,
         take: None,
+        gave_up: false,
     };
     Ok((thread, opened))
 }
@@ -949,6 +972,8 @@ struct Thread {
     latency_ms: f64,
     settings: Settings,
     take: Option<Take>,
+    /// Os dispositivos emprestados não voltaram (ver [`Thread::lend`]).
+    gave_up: bool,
 }
 
 impl Thread {
@@ -959,9 +984,24 @@ impl Thread {
                 Err(RecvTimeoutError::Timeout) => {}
                 Err(RecvTimeoutError::Disconnected) => break,
             }
+            if self.lend() {
+                continue;
+            }
             self.poll();
         }
         self.drop_take();
+    }
+
+    /// No exclusivo e no ASIO, uma gravação aberta por cima não tocaria: larga os dispositivos enquanto ela existir
+    /// e os pega de volta depois. `true` = estão emprestados.
+    fn lend(&mut self) -> bool {
+        if Listening::any() {
+            self.engine.release();
+        } else if self.engine.released() && !self.gave_up {
+            // Se não voltarem, `lost` avisa, e fica para a pessoa tentar.
+            self.gave_up = self.reconnect().is_err();
+        }
+        self.engine.released() && !self.gave_up
     }
 
     fn tell(&mut self, command: Command) {
@@ -1046,12 +1086,17 @@ impl Thread {
 
     fn reconnect(&mut self) -> Result<(), AppError> {
         let o = self.opened.clone();
+        let mode = self.engine.sound;
         let same = engine::Options {
             input: Some(o.microphone.clone()),
             output: Some(o.output.clone()),
             loopback: self.loopback,
             output_buffer: None,
+            sound: mode,
+            asio_driver: matches!(mode, Sound::Asio(_)).then(|| o.output.clone()),
         };
+        // Senão o próprio programa ocuparia os dispositivos.
+        self.engine.release();
         let (mut engine, mut worker) = engine::open(&same).map_err(|e| match e {
             AudioError::NoInput(_) => Problem::NoMicrophone.into(),
             AudioError::NoOutput(_) => Problem::NoOutput.into(),
@@ -1092,6 +1137,7 @@ impl Thread {
             .control
             .send(Command::Seek((t * f64::from(engine.out_rate)) as u64));
         (self.engine, self.worker) = (engine, worker);
+        self.gave_up = false;
         Ok(())
     }
 
@@ -1183,7 +1229,7 @@ impl Thread {
         let analysis = began.elapsed();
         let heard = self.worker.heard(self.engine.now_s());
         let next = self.engine.control.output.position();
-        let lost = self.engine.timing.broken();
+        let lost = self.engine.broken();
         let faults = &self.engine.control.faults;
         let mic_faults = faults.count(Fault::MicDeviceGap) + faults.count(Fault::MicOverrun);
         let mut v = lock(&opened.view);

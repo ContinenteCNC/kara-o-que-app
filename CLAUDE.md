@@ -487,3 +487,18 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   (56,6 e 57,3%); onde só o SwiftF0 tem, 42,9%. Leva 2 a 7 s por música (YIN, 1 s). Medir em músicas: `cargo run --release -p koq-cli --example original_curve -- PASTA [QUANTAS]`.
 - Ouvir uma gravação daqui usa a `.curva` para tudo (até a 0.32 só o embalo; a curva e a nota eram refeitas pelo YIN).
 - Busca (`_Match` em `library.dart`): começo do título, palavra do título, título ou artista, só a letra (com a frase achada).
+
+## Modo de som (0.34.0, pedido do dono 2026-12-27)
+- `audio.mode` no config.json (`exclusive`, `asio`; sem valor = comum, o padrão). `koq-platform/direct.rs` (`Duplex`), `exclusive.rs` e
+  `asio.rs`; `engine::Sound` e `open_direct`. Nos diretos, microfone e saída andam na MESMA thread, com os mesmos `InputPath` e
+  `OutputPath`; o relógio é `direct::clock_ns`. Com `loopback`, sempre o comum.
+- ASIO sem o SDK da Steinberg: tabela de métodos escrita à mão. O driver vive numa thread só, que dura até o programa fechar (janela
+  dele, reinício pedido por ele). Não confiar na latência que ele informa. O ASIO4ALL não vai no instalador: só o link do site.
+- Medido pelo dono (microfone na Q22, fone na placa-mãe), ida e volta: comum 43,3 e 52,0 ms; exclusivo de 3 ms, 12,4; ASIO4ALL 512,
+  24,6; 128, 8,3 (uma vez abriu com 23,9); 64, 7,4, mas chiou uma vez (pode ter sido o plugue do fone, que estava mal encaixado).
+- Compensação de atraso por modo E bloco (`koq-api/src/sound.rs`, `delay_keys`), escolhida pelo que abriu DE VERDADE
+  (`Engine::sound`), nunca pelo escolhido.
+- Quem abre um dispositivo direto impede qualquer outro uso dele, até por este programa: `direct::wait_closed` antes de abrir e
+  `Listening`/`Thread::lend` (a música parada por trás empresta os dispositivos a uma gravação). Gravações tocam sempre pelo comum.
+- `koq latency --sound exclusive|asio --block N --driver NOME`. Conferido com um driver ASIO de mentira no Wine (300 amostras de atraso,
+  6,25 ms): mediu 6,2 com blocos de 64 e de 128. O exclusivo só dá para testar no Windows.

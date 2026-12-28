@@ -477,6 +477,10 @@ class _BeforeScreenState extends State<BeforeScreen> {
                   const SizedBox(height: 8),
                   Text(tr.deviceFallback, style: inter(13, color: Palco.amber)),
                 ],
+                if (view.soundFallback) ...[
+                  const SizedBox(height: 8),
+                  Text(tr.soundFallback, style: inter(13, color: Palco.amber)),
+                ],
               ],
             ),
           ),

@@ -5,6 +5,7 @@ mod frb_generated;
 mod mic;
 mod original;
 mod playback;
+mod sound;
 #[doc(hidden)]
 pub mod stage;
 mod tracks;

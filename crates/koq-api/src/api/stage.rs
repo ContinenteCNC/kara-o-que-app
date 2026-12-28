@@ -95,6 +95,8 @@ pub struct SongView {
     pub output: String,
     /// O dispositivo escolhido não estava ligado e foi usado o padrão do sistema.
     pub fallback: bool,
+    /// O modo de som escolhido não abriu e foi usado o Windows comum.
+    pub sound_fallback: bool,
     /// Gravar esta música vai apagar tantas das mais antigas, para caber no limite.
     pub recordings_to_delete: u32,
     pub recordings_max_mb: f64,

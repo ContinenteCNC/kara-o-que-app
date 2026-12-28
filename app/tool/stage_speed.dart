@@ -86,6 +86,7 @@ SongView _song({required bool on}) => SongView(
   microphone: '',
   output: '',
   fallback: false,
+  soundFallback: false,
   recordingsToDelete: 0,
   recordingsMaxMb: 0,
 );

@@ -337,6 +337,8 @@ pub enum Site {
     Usdb,
     /// Página oficial do UVR.
     Uvr,
+    /// Página oficial do ASIO4ALL, driver ASIO gratuito para qualquer placa.
+    Asio4All,
     /// O termo de licença do USDB, que leva ao cadastro no próprio site.
     UsdbRegister,
     /// Página de apoio ao projeto no Ko-fi.
@@ -355,6 +357,7 @@ pub fn open_site(which: Site) {
     koq_platform::open(match which {
         Site::Usdb => koq_prep::USDB,
         Site::Uvr => koq_prep::uvr::PAGE,
+        Site::Asio4All => "https://asio4all.org/",
         Site::UsdbRegister => koq_usdb::site::LICENSE_URL,
         Site::KoFi => KO_FI,
         Site::LastRelease => LAST_RELEASE,

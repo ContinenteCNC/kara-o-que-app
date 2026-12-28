@@ -680,6 +680,9 @@ class SongView {
   /// O dispositivo escolhido não estava ligado e foi usado o padrão do sistema.
   final bool fallback;
 
+  /// O modo de som escolhido não abriu e foi usado o Windows comum.
+  final bool soundFallback;
+
   /// Gravar esta música vai apagar tantas das mais antigas, para caber no limite.
   final int recordingsToDelete;
   final double recordingsMaxMb;
@@ -728,6 +731,7 @@ class SongView {
     required this.microphone,
     required this.output,
     required this.fallback,
+    required this.soundFallback,
     required this.recordingsToDelete,
     required this.recordingsMaxMb,
   });
@@ -777,6 +781,7 @@ class SongView {
       microphone.hashCode ^
       output.hashCode ^
       fallback.hashCode ^
+      soundFallback.hashCode ^
       recordingsToDelete.hashCode ^
       recordingsMaxMb.hashCode;
 
@@ -828,6 +833,7 @@ class SongView {
           microphone == other.microphone &&
           output == other.output &&
           fallback == other.fallback &&
+          soundFallback == other.soundFallback &&
           recordingsToDelete == other.recordingsToDelete &&
           recordingsMaxMb == other.recordingsMaxMb;
 }

@@ -132,6 +132,8 @@ pub struct OutputPath {
     moving: bool,
     frame: u64,
     buffer: usize,
+    /// A placa pede sempre o mesmo bloco (exclusivo e ASIO): o tamanho não diz se faltou som.
+    fixed: bool,
 }
 
 impl OutputPath {
@@ -161,7 +163,14 @@ impl OutputPath {
             moving: false,
             frame: 0,
             buffer: 0,
+            fixed: false,
         }
+    }
+
+    /// Ver `fixed`.
+    pub(crate) fn fixed(mut self) -> Self {
+        self.fixed = true;
+        self
     }
 
     fn apply(&mut self, cmd: Command) {
@@ -208,7 +217,7 @@ impl OutputPath {
             self.buffer = frames;
             self.shared.buffer.store(frames as u32, Relaxed);
         } else {
-            if frames >= self.buffer {
+            if frames >= self.buffer && !self.fixed {
                 self.faults.add(Fault::OutputUnderrun, now_ns);
             }
             self.shared.largest.fetch_max(frames as u32, Relaxed);

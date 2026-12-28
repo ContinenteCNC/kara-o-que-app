@@ -1,6 +1,11 @@
 //! O que muda por sistema fica aqui, atrás de traits ou de funções com versão para cada um.
 
+#[cfg(windows)]
+mod asio;
 mod devices;
+pub mod direct;
+#[cfg(windows)]
+mod exclusive;
 mod graphics;
 mod installer;
 mod pipe;

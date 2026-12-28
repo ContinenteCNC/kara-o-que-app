@@ -23,12 +23,45 @@ const LOW_S: f64 = 0.001;
 /// Acima do alvo por mais que isto, corta (com fade) em vez de esperar a correção lenta.
 const EXCESS_S: f64 = 0.015;
 
+/// Quanta voz o retorno guarda para nunca faltar.
+#[derive(Clone, Copy, Debug)]
+pub struct Slack {
+    /// Folga inicial, e a sobra mínima antes de ela aumentar (s).
+    margin: f64,
+    low: f64,
+    /// Microfone e saída chegam juntos, na mesma callback: não há bloco do microfone a esperar.
+    together: bool,
+}
+
+impl Slack {
+    /// Windows comum: as duas pontas são acordadas cada uma por si.
+    pub const SHARED: Self = Self {
+        margin: MARGIN_S,
+        low: LOW_S,
+        together: false,
+    };
+    /// Modo exclusivo: blocos de 3 ms na mesma thread, mas cada aparelho com o seu aviso.
+    pub const EXCLUSIVE: Self = Self {
+        margin: 0.001,
+        low: 0.0003,
+        together: false,
+    };
+    /// ASIO: uma callback só. A folga são as amostras que a interpolação olha à frente.
+    pub const ASIO: Self = Self {
+        margin: 0.0003,
+        low: 0.0001,
+        together: true,
+    };
+}
+
 #[derive(Default)]
 struct Link {
     on: AtomicBool,
     gain: AtomicU32,
     /// Maior bloco e instante da última entrega do microfone.
     block: AtomicU32,
+    /// Amostras que os efeitos podem segurar entre uma entrega e outra (ver [`held`]).
+    held: AtomicU32,
     last_ns: AtomicU64,
     /// Para o painel: nível filtrado, alvo (us) e correção (f32).
     level_us: AtomicU32,
@@ -78,6 +111,17 @@ impl LiveFx {
     }
 }
 
+/// Com blocos de `len` do microfone, quantas amostras os efeitos podem estar segurando no pior caso.
+fn held(len: usize) -> usize {
+    if len.is_multiple_of(LIVE_BLOCK) {
+        0
+    } else if LIVE_BLOCK.is_multiple_of(len) {
+        LIVE_BLOCK - len
+    } else {
+        LIVE_BLOCK - 1
+    }
+}
+
 pub struct MonitorIn {
     ring: Producer<f32>,
     link: Arc<Link>,
@@ -97,6 +141,7 @@ pub struct MonitorOut {
     level: f64,
     integral: f64,
     margin: f64,
+    slack: Slack,
     lowest: f64,
     window: f64,
     running: bool,
@@ -148,6 +193,7 @@ impl MonitorControl {
 pub fn monitor(
     in_rate: u32,
     out_rate: u32,
+    slack: Slack,
     faults: Arc<Faults>,
 ) -> (MonitorIn, MonitorOut, MonitorControl) {
     let (tx, rx) = RingBuffer::new(in_rate as usize / 2);
@@ -161,7 +207,8 @@ pub fn monitor(
         frac: 0.0,
         level: 0.0,
         integral: 0.0,
-        margin: MARGIN_S,
+        margin: slack.margin,
+        slack,
         lowest: f64::MAX,
         window: 0.0,
         running: false,
@@ -191,6 +238,8 @@ impl MonitorIn {
         if let Some(fx) = self.fx.as_mut()
             && self.link.on.load(Relaxed)
         {
+            let len = data.len() / channels;
+            self.link.held.store(held(len.max(1)) as u32, Relaxed);
             // Em blocos fixos: o que não completa um bloco espera o próximo pacote do microfone.
             let mut sent = 0;
             for v in data.iter().step_by(channels) {
@@ -211,6 +260,7 @@ impl MonitorIn {
             }
             return;
         }
+        self.link.held.store(0, Relaxed);
         let len = data.len() / channels;
         // Saída parada: a fila enche e o resto é ignorado. Quem lê recomeça sozinho.
         let n = len.min(self.ring.slots());
@@ -247,7 +297,12 @@ impl MonitorOut {
         // tanque, sem os degraus dos blocos.
         let last = self.link.last_ns.load(Acquire);
         let since = (now_ns.saturating_sub(last) as f64 * 1e-9).min(0.1);
-        let target = block / self.in_rate + self.margin;
+        let waits = if self.slack.together {
+            f64::from(self.link.held.load(Relaxed))
+        } else {
+            block
+        };
+        let target = waits / self.in_rate + self.margin;
 
         if !self.running {
             // Enchendo: começa quando há o bastante para tocar este bloco e sobrar o alvo.
@@ -277,7 +332,7 @@ impl MonitorOut {
         self.lowest = self.lowest.min(left);
         self.window += dt;
         if self.window >= 2.0 {
-            if self.lowest < LOW_S {
+            if self.lowest < self.slack.low {
                 self.margin = (self.margin + MARGIN_STEP_S / 2.0).min(MARGIN_MAX_S);
             }
             self.lowest = f64::MAX;

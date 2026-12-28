@@ -1,5 +1,17 @@
 # Histórico
 
+## 0.34.0 (em teste)
+
+- Configurações > Áudio: modo de som, com Windows comum (o de sempre, e o padrão), Windows exclusivo e ASIO, para diminuir o atraso
+  da voz no fone (pedido do dono). Medido no PC dele: 43 a 52 ms no comum, 12,4 no exclusivo e 8,3 no ASIO4ALL com bloco de 128.
+- Tamanho do bloco no exclusivo (3, 5 ou 10 ms) e no ASIO (64 a 512 amostras). Cada modo e bloco guarda a sua compensação de atraso,
+  porque a nota depende dela: depois de trocar, calibrar o áudio.
+- ASIO: painel do driver, escolha do driver quando há mais de um e, sem nenhum, um botão que abre o site do ASIO4ALL. Instalado com a
+  tela aberta, ela o reconhece sozinha.
+- O modo que não abre é trocado pelo Windows comum, com aviso.
+- Configurações > Áudio ganha o interruptor de ouvir o microfone no fone, na ordem das outras categorias: o medidor, o interruptor e
+  depois o resto (pedido do dono).
+
 ## 0.33.1 (em teste)
 
 - Voltar a música por uma parte sem notas também não tira mais a sessão do placar mundial. Só tira o pulo que passa por uma nota

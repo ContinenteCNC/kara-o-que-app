@@ -1683,5 +1683,40 @@
         "type": "String"
       }
     }
-  }
+  },
+  "soundMode": "Modo de som",
+  "soundShared": "Windows comum",
+  "soundExclusive": "Windows exclusivo",
+  "soundSharedHint": "O som passa pelo Windows junto com os outros programas. É o que mais atrasa a sua voz no fone",
+  "soundExclusiveHint": "Bem menos atraso na voz no fone. Enquanto estiver em uso, os outros programas ficam sem som",
+  "soundAsioHint": "Costuma ter o menor atraso, mas depende do driver. Enquanto estiver em uso, os outros programas podem ficar sem som",
+  "soundFailed": "Não abriu, então estou usando o Windows comum. {why}",
+  "@soundFailed": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "soundRetry": "Tentar de novo",
+  "soundFallback": "O modo de som escolhido nas configurações não abriu; usei o Windows comum.",
+  "soundBlock": "Tamanho do bloco",
+  "soundBlockHint": "Menor atrasa menos. Se ouvir chiado ou estalos, aumente. Depois de trocar, calibre o áudio",
+  "soundSamples": "{n} amostras",
+  "@soundSamples": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "asioDriver": "Driver ASIO",
+  "asioPanel": "Painel do driver",
+  "asioPanelHint": "É nele que se escolhem o microfone e a saída usados ao cantar",
+  "asioPanelOpen": "Abrir",
+  "asioPanelFailed": "O driver não está carregado. Escolha o modo ASIO de novo e tente outra vez.",
+  "asioMissing": "Nenhum driver ASIO instalado",
+  "asioMissingHint": "O ASIO4ALL é gratuito e funciona com quase toda placa. Depois de instalar, esta tela o reconhece sozinha",
+  "asioDownload": "Baixar o ASIO4ALL",
+  "outputPlaybackOnly": "Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver"
 }

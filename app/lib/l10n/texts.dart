@@ -5417,6 +5417,132 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'pausa {s}'**
   String scaleRestTitle(String s);
+
+  /// No description provided for @soundMode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo de som'**
+  String get soundMode;
+
+  /// No description provided for @soundShared.
+  ///
+  /// In pt, this message translates to:
+  /// **'Windows comum'**
+  String get soundShared;
+
+  /// No description provided for @soundExclusive.
+  ///
+  /// In pt, this message translates to:
+  /// **'Windows exclusivo'**
+  String get soundExclusive;
+
+  /// No description provided for @soundSharedHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O som passa pelo Windows junto com os outros programas. É o que mais atrasa a sua voz no fone'**
+  String get soundSharedHint;
+
+  /// No description provided for @soundExclusiveHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bem menos atraso na voz no fone. Enquanto estiver em uso, os outros programas ficam sem som'**
+  String get soundExclusiveHint;
+
+  /// No description provided for @soundAsioHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Costuma ter o menor atraso, mas depende do driver. Enquanto estiver em uso, os outros programas podem ficar sem som'**
+  String get soundAsioHint;
+
+  /// No description provided for @soundFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não abriu, então estou usando o Windows comum. {why}'**
+  String soundFailed(String why);
+
+  /// No description provided for @soundRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar de novo'**
+  String get soundRetry;
+
+  /// No description provided for @soundFallback.
+  ///
+  /// In pt, this message translates to:
+  /// **'O modo de som escolhido nas configurações não abriu; usei o Windows comum.'**
+  String get soundFallback;
+
+  /// No description provided for @soundBlock.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho do bloco'**
+  String get soundBlock;
+
+  /// No description provided for @soundBlockHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menor atrasa menos. Se ouvir chiado ou estalos, aumente. Depois de trocar, calibre o áudio'**
+  String get soundBlockHint;
+
+  /// No description provided for @soundSamples.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n} amostras'**
+  String soundSamples(String n);
+
+  /// No description provided for @asioDriver.
+  ///
+  /// In pt, this message translates to:
+  /// **'Driver ASIO'**
+  String get asioDriver;
+
+  /// No description provided for @asioPanel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Painel do driver'**
+  String get asioPanel;
+
+  /// No description provided for @asioPanelHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'É nele que se escolhem o microfone e a saída usados ao cantar'**
+  String get asioPanelHint;
+
+  /// No description provided for @asioPanelOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir'**
+  String get asioPanelOpen;
+
+  /// No description provided for @asioPanelFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'O driver não está carregado. Escolha o modo ASIO de novo e tente outra vez.'**
+  String get asioPanelFailed;
+
+  /// No description provided for @asioMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum driver ASIO instalado'**
+  String get asioMissing;
+
+  /// No description provided for @asioMissingHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O ASIO4ALL é gratuito e funciona com quase toda placa. Depois de instalar, esta tela o reconhece sozinha'**
+  String get asioMissingHint;
+
+  /// No description provided for @asioDownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar o ASIO4ALL'**
+  String get asioDownload;
+
+  /// No description provided for @outputPlaybackOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver'**
+  String get outputPlaybackOnly;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

@@ -448,6 +448,22 @@ class _Rust extends Fake implements RustLibApi {
     required int session,
   }) async => upload;
 
+  SoundMode sound = SoundMode.shared;
+  List<String> drivers = [];
+
+  @override
+  Future<void> crateApiSettingsSetSoundMode({required SoundMode which}) async =>
+      sound = which;
+
+  @override
+  Future<List<String>> crateApiSettingsAsioDrivers() async => drivers;
+
+  @override
+  Future<bool> crateApiSettingsAsioPanel() async {
+    asked.add('painel');
+    return true;
+  }
+
   @override
   Future<SettingsView> crateApiSettingsSettings() async => SettingsView(
     usdbAutoPrepare: usdbAuto,
@@ -473,6 +489,12 @@ class _Rust extends Fake implements RustLibApi {
     monitor: false,
     monitorDb: 0,
     youtubeParallel: 5,
+    soundMode: sound,
+    soundBlock: sound == SoundMode.shared ? 0 : 128,
+    soundBlocks: sound == SoundMode.shared
+        ? Float64List(0)
+        : Float64List.fromList([64, 128]),
+    asioDrivers: drivers,
     microphone: 'desligado',
     exportFolder: r'C:\Exportadas',
     recordingsFolder: r'C:\Gravações',
@@ -829,6 +851,10 @@ class _Mic extends Fake implements MicTest {
   @override
   double levelDb() => -30;
   @override
+  bool lost() => false;
+  @override
+  String? soundFallback() => null;
+  @override
   Future<void> listen({required bool on_, required bool effects}) async =>
       _listens.add('$on_ $effects');
   @override
@@ -1075,6 +1101,7 @@ class _Stage extends Fake implements Stage {
     microphone: 'Microfone',
     output: 'Fone',
     fallback: false,
+    soundFallback: false,
     recordingsToDelete: 2,
     recordingsMaxMb: 2000,
   );
@@ -3624,6 +3651,38 @@ void main() {
     // Em Áudio o medidor voltou (0.16).
     await key(tester, LogicalKeyboardKey.arrowUp);
     expect(find.text('Ouvindo a sua voz'), findsOneWidget);
+  });
+
+  testWidgets('modo de som', (tester) async {
+    Future<void> choose(SoundMode m, List<String> drivers) async {
+      rust
+        ..sound = m
+        ..drivers = drivers;
+      SettingsScreen.forgetCategory();
+      await tester.pumpWidget(const SizedBox());
+      await start(tester);
+      await go(tester, LogicalKeyboardKey.digit4);
+    }
+
+    await choose(SoundMode.shared, []);
+    // A barra, o interruptor de ouvir e só então o resto, como nas outras categorias.
+    double top(String text) => tester.getTopLeft(find.text(text).first).dy;
+    expect(top('Ouvir o microfone no fone'), lessThan(top('Modo de som')));
+    expect(top('Modo de som'), lessThan(top('Microfone')));
+    expect(find.text('Tamanho do bloco'), findsNothing);
+    await choose(SoundMode.asio, []);
+    expect(find.text('Baixar o ASIO4ALL'), findsOneWidget);
+    expect(find.text('Tamanho do bloco'), findsNothing);
+    // Instalado com a tela aberta: ela percebe.
+    rust.drivers = ['ASIO4ALL v2'];
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Baixar o ASIO4ALL'), findsNothing);
+    expect(find.text('128 amostras'), findsOneWidget);
+    await tester.tap(find.text('Abrir'));
+    await tester.pump();
+    expect(rust.asked, contains('painel'));
+    await tester.pumpWidget(const SizedBox());
   });
 
   test('números e nomes', () {

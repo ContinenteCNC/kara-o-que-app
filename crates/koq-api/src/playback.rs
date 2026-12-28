@@ -7,6 +7,7 @@ use crate::api::stage::{Frame, OriginalVoice, SongView};
 use crate::api::{AppError, Problem};
 use crate::data::{data, lock};
 use crate::original::Original;
+use crate::sound::Listening;
 use crate::stage::{line_scores, sheet, waves};
 use crate::tracks::{self, Job, Loaded};
 use koq_audio::engine::AudioError;
@@ -89,6 +90,7 @@ pub struct Session {
     rate: u32,
     output: String,
     fallback: bool,
+    _listening: Listening,
     heard: Arc<Mutex<Heard>>,
     choice: Mutex<Chosen>,
     analysis: OnceLock<Analysis>,
@@ -267,6 +269,7 @@ impl Session {
             };
             (wanted, singer, song_gain, volumes)
         };
+        let listening = Listening::start();
         let mut fallback = false;
         let output = match Output::find(wanted.as_deref()) {
             Err(AudioError::NoOutput(Some(_))) => {
@@ -345,6 +348,7 @@ impl Session {
             gain_db,
             orders: Mutex::new(Some(orders)),
             thread: Mutex::new(Some(thread)),
+            _listening: listening,
             sung: shared,
             live,
             mode: meta
@@ -418,6 +422,7 @@ impl Session {
             microphone: String::new(),
             output: self.output.clone(),
             fallback: self.fallback,
+            sound_fallback: false,
             recordings_to_delete: 0,
             recordings_max_mb: 0.0,
         };

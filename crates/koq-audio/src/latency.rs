@@ -118,7 +118,7 @@ pub fn measure(engine: &mut Engine, worker: &mut MicWorker) -> Result<Measured, 
     let seconds = sig.signal.len() as f64 / sig.rate + 1.0;
     let until = Instant::now() + Duration::from_secs_f64(seconds);
     while Instant::now() < until {
-        if engine.timing.broken() {
+        if engine.broken() {
             worker.hardware_s = before;
             return Err(MeasureError::Lost);
         }

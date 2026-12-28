@@ -303,6 +303,7 @@ impl Output {
 
     /// O mixer deve estar na taxa [`Output::rate`].
     pub fn open(&self, mixer: Mixer) -> Result<(Player, Playing), AudioError> {
+        koq_platform::direct::wait_closed();
         let (player, mut speaker) = Player::pair(mixer);
         let broken = Arc::new(AtomicBool::new(false));
         let latency_us = Arc::new(AtomicU32::new(0));

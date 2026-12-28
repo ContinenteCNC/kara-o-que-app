@@ -94,7 +94,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Object? _micError;
   int _micId = 0;
 
-  /// Ouvindo o microfone no fone, em Microfone e detecção ou em Voz e efeitos. Desliga ao trocar de
+  /// O microfone anterior ainda fechando: no exclusivo e no ASIO, o próximo só abre depois.
+  Future<void> _closing = Future.value();
+
+  /// Vê se um driver ASIO foi instalado ou se o dispositivo parou, só nos modos diretos.
+  Timer? _watch;
+
+  /// Ouvindo o microfone no fone, em Áudio, Microfone e detecção ou Voz e efeitos. Desliga ao trocar de
   /// categoria.
   bool _listening = false;
 
@@ -139,6 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       n.dispose();
     }
     _micId++;
+    _watch?.cancel();
     _closeMic();
     super.dispose();
   }
@@ -160,6 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _voice = voice;
         _auto = auto;
       });
+      _watchSound();
       _readModels();
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -169,7 +177,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _closeMic() {
     final mic = _mic;
     _mic = null;
-    if (mic != null) unawaited(mic.close().whenComplete(mic.dispose));
+    if (mic != null) _closing = mic.close().whenComplete(mic.dispose);
+  }
+
+  void _watchSound() {
+    _watch?.cancel();
+    _watch = null;
+    if (_s?.soundMode == SoundMode.shared) return;
+    _watch = Timer.periodic(const Duration(seconds: 2), (_) async {
+      if (_mic?.lost() ?? false) return _openMic();
+      if (_category != _Category.audio) return;
+      final now = await asioDrivers();
+      if (mounted && now.length != _s?.asioDrivers.length) {
+        await _load();
+        if (_s?.soundMode == SoundMode.asio) await _openMic();
+      }
+    });
   }
 
   double _micLevel() => _mic?.levelDb() ?? -120;
@@ -185,6 +208,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       return;
     }
     try {
+      await _closing;
+      if (!mounted || id != _micId) return;
       final mic = await MicTest.open();
       if (!mounted || id != _micId) {
         await mic.close();
@@ -567,7 +592,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   /// Padrão do sistema, os ligados agora e o escolhido, mesmo desligado.
-  Widget _device(Choice which, String label, List<String> all, String? chosen) {
+  Widget _device(
+    Choice which,
+    String label,
+    List<String> all,
+    String? chosen, {
+    String? hint,
+  }) {
     // O nome guardado pode ser só uma parte do nome do dispositivo.
     final part = chosen?.toLowerCase();
     final found = part == null
@@ -576,8 +607,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final missing = chosen != null && found == null;
     return ChoiceRow<String?>(
       label,
-      hint: missing ? tr.deviceOff : null,
-      hintColor: Palco.amber,
+      hint: missing ? tr.deviceOff : hint,
+      hintColor: missing ? Palco.amber : null,
       width: 420,
       options: [
         (null, tr.systemDefault),
@@ -602,7 +633,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     onChanged: (v) => _number(Number.delayMs, v),
   );
 
-  bool get _canCalibrate => _mic != null && _category != _Category.voice;
+  bool get _canCalibrate => _canMeasure && _category != _Category.voice;
+
+  /// Com o modo escolhido fechado, a medida seria a de outro.
+  bool get _canMeasure => _mic != null && _mic!.soundFallback() == null;
 
   /// Ouvir o microfone no fone, só enquanto esta categoria estiver aberta.
   Widget _listenRow(String label, String hint) =>
@@ -626,18 +660,103 @@ class _SettingsScreenState extends State<SettingsScreen> {
     tr.calibrate,
     hint: tr.calibrateHint,
     action: tr.start,
-    onPressed: _mic == null ? null : _calibrate,
+    onPressed: _canMeasure ? _calibrate : null,
   );
 
+  /// Modo de som, e o que cada modo pede.
+  List<Widget> _sound(SettingsView s) {
+    final asio = s.soundMode == SoundMode.asio;
+    final none = asio && s.asioDrivers.isEmpty;
+    final failed = none ? null : _mic?.soundFallback();
+    return [
+      ChoiceRow<SoundMode>(
+        tr.soundMode,
+        hint: switch (s.soundMode) {
+          SoundMode.shared => tr.soundSharedHint,
+          SoundMode.exclusive => tr.soundExclusiveHint,
+          SoundMode.asio => tr.soundAsioHint,
+        },
+        options: [
+          (SoundMode.shared, tr.soundShared),
+          (SoundMode.exclusive, tr.soundExclusive),
+          (SoundMode.asio, 'ASIO'),
+        ],
+        value: s.soundMode,
+        onChanged: (v) => _do(setSoundMode(which: v), reopenMic: true),
+      ),
+      if (none)
+        ActionRow(
+          tr.asioMissing,
+          hint: tr.asioMissingHint,
+          action: tr.asioDownload,
+          onPressed: () => openSite(which: Site.asio4All),
+        )
+      else ...[
+        if (failed != null)
+          ActionRow(
+            tr.soundMode,
+            hint: tr.soundFailed(failed),
+            action: tr.soundRetry,
+            onPressed: _openMic,
+          ),
+        if (s.soundBlocks.isNotEmpty)
+          ChoiceRow<double>(
+            tr.soundBlock,
+            hint: tr.soundBlockHint,
+            options: [
+              for (final b in s.soundBlocks)
+                (b, asio ? tr.soundSamples('${b.round()}') : '${b.round()} ms'),
+            ],
+            value: s.soundBlock,
+            wrap: false,
+            onChanged: (v) => _do(setSoundBlock(value: v), reopenMic: true),
+          ),
+        if (asio) ...[
+          if (s.asioDrivers.length > 1)
+            ChoiceRow<String?>(
+              tr.asioDriver,
+              width: 420,
+              options: [for (final d in s.asioDrivers) (d, d)],
+              value: s.asioDrivers.contains(s.asioDriver)
+                  ? s.asioDriver
+                  : s.asioDrivers.first,
+              onChanged: (v) => _choice(Choice.asioDriver, v, reopenMic: true),
+            ),
+          ActionRow(
+            tr.asioPanel,
+            hint: tr.asioPanelHint,
+            action: tr.asioPanelOpen,
+            onPressed: () async {
+              if (!await asioPanel() && mounted) {
+                tell(context, tr.asioPanelFailed);
+              }
+            },
+          ),
+        ],
+      ],
+    ];
+  }
+
   List<Widget> _audio(SettingsView s) => [
-    _device(
-      Choice.microphone,
-      tr.microphone,
-      _devices!.microphones,
-      s.microphone,
-    ),
-    _device(Choice.output, tr.output, _devices!.outputs, s.output),
     _MicLevel(_micLevel, gate: s.gateDb, error: _micError),
+    _listenRow(tr.listenMic, tr.listenMicHint),
+    if (_listening) _monitorVolume(s),
+    ..._sound(s),
+    // No ASIO, quem escolhe o microfone é o driver.
+    if (s.soundMode != SoundMode.asio)
+      _device(
+        Choice.microphone,
+        tr.microphone,
+        _devices!.microphones,
+        s.microphone,
+      ),
+    _device(
+      Choice.output,
+      tr.output,
+      _devices!.outputs,
+      s.output,
+      hint: s.soundMode == SoundMode.asio ? tr.outputPlaybackOnly : null,
+    ),
     _delay(s),
     _calibration(),
     SwitchRow(

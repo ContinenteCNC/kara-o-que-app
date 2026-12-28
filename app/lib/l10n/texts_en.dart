@@ -3046,4 +3046,80 @@ class TextsEn extends Texts {
   String scaleRestTitle(String s) {
     return 'pause $s';
   }
+
+  @override
+  String get soundMode => 'Sound mode';
+
+  @override
+  String get soundShared => 'Standard Windows';
+
+  @override
+  String get soundExclusive => 'Exclusive Windows';
+
+  @override
+  String get soundSharedHint =>
+      'The sound goes through Windows along with other programs. Your voice in the headphones lags the most';
+
+  @override
+  String get soundExclusiveHint =>
+      'Much less lag for your voice in the headphones. While in use, other programs have no sound';
+
+  @override
+  String get soundAsioHint =>
+      'Usually the least lag, but it depends on the driver. While in use, other programs may have no sound';
+
+  @override
+  String soundFailed(String why) {
+    return 'It did not open, so I am using standard Windows. $why';
+  }
+
+  @override
+  String get soundRetry => 'Try again';
+
+  @override
+  String get soundFallback =>
+      'The sound mode chosen in the settings did not open; using standard Windows.';
+
+  @override
+  String get soundBlock => 'Block size';
+
+  @override
+  String get soundBlockHint =>
+      'Smaller lags less. If you hear hiss or crackles, increase it. After changing it, calibrate the audio';
+
+  @override
+  String soundSamples(String n) {
+    return '$n samples';
+  }
+
+  @override
+  String get asioDriver => 'ASIO driver';
+
+  @override
+  String get asioPanel => 'Driver panel';
+
+  @override
+  String get asioPanelHint =>
+      'This is where you choose the microphone and the output used for singing';
+
+  @override
+  String get asioPanelOpen => 'Open';
+
+  @override
+  String get asioPanelFailed =>
+      'The driver is not loaded. Choose ASIO mode again and retry.';
+
+  @override
+  String get asioMissing => 'No ASIO driver installed';
+
+  @override
+  String get asioMissingHint =>
+      'ASIO4ALL is free and works with almost any sound card. Once installed, this screen finds it by itself';
+
+  @override
+  String get asioDownload => 'Download ASIO4ALL';
+
+  @override
+  String get outputPlaybackOnly =>
+      'Only for listening to recordings. When singing, the output chosen in the driver panel is used';
 }

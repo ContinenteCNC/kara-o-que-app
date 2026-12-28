@@ -41,6 +41,7 @@ const USAGE: &str = "uso: koq COMANDO [opções]
                                  escala de treino (.txt e .flac) numa pasta
 dados: --data PASTA (padrão: %APPDATA%\\Kara-o-que)
 dispositivos: --in NOME  --out NOME (parte do nome)  --buffer AMOSTRAS (saída)
+modo de som: --sound exclusive|asio  --block MS ou AMOSTRAS  --driver NOME (ASIO)
               --loopback = ouve a própria saída em vez do microfone";
 
 fn run() -> Result<(), String> {
@@ -48,7 +49,9 @@ fn run() -> Result<(), String> {
     let command = argv.next().unwrap_or_default();
     let rest: Vec<String> = argv.collect();
     let args = |own: &[&str]| {
-        let device = ["in", "out", "buffer", "loopback"];
+        let device = [
+            "in", "out", "buffer", "loopback", "sound", "block", "driver",
+        ];
         Args::new(rest, &[own, &device].concat())
     };
     match command.as_str() {

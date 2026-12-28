@@ -1,7 +1,7 @@
 //! Medições de áudio na placa de som de verdade.
 
 use crate::args::Args;
-use koq_audio::engine::{Engine, Options, devices, open};
+use koq_audio::engine::{Engine, Options, Sound, devices, open};
 use koq_audio::faults::Fault;
 use koq_audio::latency::{WARMUP, analyze, test_signal};
 use koq_audio::output::{Command, Song, Track};
@@ -28,12 +28,24 @@ pub fn list() -> Res {
     Ok(())
 }
 
+fn sound(args: &Args) -> Result<Sound, String> {
+    let block = args.number("block")?;
+    match args.get("sound").as_deref() {
+        None => Ok(Sound::Shared),
+        Some("exclusive") => Ok(Sound::Exclusive(block.unwrap_or(3.0))),
+        Some("asio") => Ok(Sound::Asio(block.unwrap_or(128.0) as u32)),
+        Some(s) => Err(format!("--sound {s}: use exclusive ou asio")),
+    }
+}
+
 pub fn start(args: &Args) -> Result<(Engine, MicWorker), String> {
     let opts = Options {
         input: args.get("in"),
         output: args.get("out"),
         loopback: args.has("loopback"),
         output_buffer: args.number("buffer")?.map(|b| b as u32),
+        sound: sound(args)?,
+        asio_driver: args.get("driver"),
     };
     let (engine, worker) = open(&opts).map_err(text)?;
     println!("entrada: {} ({} Hz)", engine.in_name, engine.in_rate);
@@ -52,7 +64,7 @@ pub fn pump(
     let from = Instant::now();
     while from.elapsed() < limit {
         worker.poll(sink);
-        if engine.timing.broken() {
+        if engine.broken() {
             return Err("o dispositivo de áudio parou ou foi desconectado".into());
         }
         if done(worker) {

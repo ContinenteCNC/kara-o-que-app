@@ -3070,4 +3070,80 @@ class TextsNl extends Texts {
   String scaleRestTitle(String s) {
     return 'pauze $s';
   }
+
+  @override
+  String get soundMode => 'Modo de som';
+
+  @override
+  String get soundShared => 'Windows comum';
+
+  @override
+  String get soundExclusive => 'Windows exclusivo';
+
+  @override
+  String get soundSharedHint =>
+      'O som passa pelo Windows junto com os outros programas. É o que mais atrasa a sua voz no fone';
+
+  @override
+  String get soundExclusiveHint =>
+      'Bem menos atraso na voz no fone. Enquanto estiver em uso, os outros programas ficam sem som';
+
+  @override
+  String get soundAsioHint =>
+      'Costuma ter o menor atraso, mas depende do driver. Enquanto estiver em uso, os outros programas podem ficar sem som';
+
+  @override
+  String soundFailed(String why) {
+    return 'Não abriu, então estou usando o Windows comum. $why';
+  }
+
+  @override
+  String get soundRetry => 'Tentar de novo';
+
+  @override
+  String get soundFallback =>
+      'O modo de som escolhido nas configurações não abriu; usei o Windows comum.';
+
+  @override
+  String get soundBlock => 'Tamanho do bloco';
+
+  @override
+  String get soundBlockHint =>
+      'Menor atrasa menos. Se ouvir chiado ou estalos, aumente. Depois de trocar, calibre o áudio';
+
+  @override
+  String soundSamples(String n) {
+    return '$n amostras';
+  }
+
+  @override
+  String get asioDriver => 'Driver ASIO';
+
+  @override
+  String get asioPanel => 'Painel do driver';
+
+  @override
+  String get asioPanelHint =>
+      'É nele que se escolhem o microfone e a saída usados ao cantar';
+
+  @override
+  String get asioPanelOpen => 'Abrir';
+
+  @override
+  String get asioPanelFailed =>
+      'O driver não está carregado. Escolha o modo ASIO de novo e tente outra vez.';
+
+  @override
+  String get asioMissing => 'Nenhum driver ASIO instalado';
+
+  @override
+  String get asioMissingHint =>
+      'O ASIO4ALL é gratuito e funciona com quase toda placa. Depois de instalar, esta tela o reconhece sozinha';
+
+  @override
+  String get asioDownload => 'Baixar o ASIO4ALL';
+
+  @override
+  String get outputPlaybackOnly =>
+      'Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver';
 }
