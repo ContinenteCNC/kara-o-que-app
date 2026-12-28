@@ -49,11 +49,15 @@ pub fn data() -> Result<MutexGuard<'static, Data>, AppError> {
         return Ok(lock(d));
     }
     let dir = koq_store::data_dir();
-    let data = Data {
-        db: Db::open(&dir.join("karaoke.db"))?,
-        config: Config::open(&dir.join("config.json")),
-        dir,
-    };
+    let (db, config) = (dir.join("karaoke.db"), dir.join("config.json"));
+    let first_time = !db.exists() && !config.exists();
+    let db = Db::open(&db)?;
+    let mut config = Config::open(&config);
+    if first_time {
+        // Sem isto o programa abre do mesmo jeito, no modo comum.
+        let _ = crate::sound::first_time(&mut config);
+    }
+    let data = Data { dir, db, config };
     Ok(lock(DATA.get_or_init(|| Mutex::new(data))))
 }
 

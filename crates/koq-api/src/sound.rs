@@ -29,6 +29,11 @@ pub fn chosen(c: &Config) -> Sound {
     }
 }
 
+/// Instalação nova começa no exclusivo. Quem já usava o programa fica como estava: sem nada escrito, o comum.
+pub fn first_time(c: &mut Config) -> koq_store::Result<()> {
+    c.set("audio", "mode", "exclusive")
+}
+
 /// Onde ficam a compensação de atraso e a data da medida. O atraso muda com o modo e com o bloco: uma para cada.
 pub fn delay_keys(s: Sound) -> (String, String) {
     let end = match s {
@@ -99,6 +104,9 @@ mod tests {
         assert_eq!(delay_keys(chosen(&c)).0, "delay_ms_exclusive_3");
         assert_eq!(delay_ms(&c, chosen(&c)), 11.0);
         assert_eq!(delay_ms(&c, Sound::Shared), 45.0);
+        let mut new = Config::open(&dir.join("nova.json"));
+        first_time(&mut new).unwrap();
+        assert_eq!(chosen(&new), Sound::Exclusive(3.0));
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

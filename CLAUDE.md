@@ -513,3 +513,5 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   6,25 ms): mediu 6,2 com blocos de 64 e de 128. O exclusivo só dá para testar no Windows.
 - Parar nos modos diretos (0.34.2): a placa repete os últimos blocos até o `Stop`, e o dono ouviu isso como um zumbido curto. `direct::Ending`
   baixa o som em 15 ms e entrega silêncio antes; a saída para antes do microfone. Ao fechar o programa, `main.cpp` chama `koq_hush`.
+- DECIDIDO pelo dono (0.34.4): instalação nova começa no exclusivo. `data()` grava `audio.mode` quando não há nem banco nem config.json
+  (`sound::first_time`); config.json sem o valor é de quem já usava e continua no comum.

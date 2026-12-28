@@ -73,7 +73,7 @@ In **Settings > Audio**:
 - **Calibrate audio**: hold one side of the headphones against the microphone and stay quiet for 14 seconds. The program plays short sounds and measures the delay between the sound going out and coming back through the microphone. This lines up your curve with the notes. Do it again if you change microphone, headphones or sound card.
 - **Delay compensation**: the delay measured by the calibration; you can adjust it by hand if the curve still looks early or late.
 - **Same volume for every song**: evens out songs that were recorded louder or quieter (on by default).
-- **Sound mode**: how the sound reaches your sound card. **Standard Windows** works alongside other programs. **Exclusive Windows** greatly reduces the lag of your voice in the headphones, but other programs have no sound while it is in use. **ASIO (advanced)** is for sound cards with their own driver, or with [ASIO4ALL](https://asio4all.org/), which is free. After changing the mode or the block size, calibrate the audio.
+- **Sound mode**: how the sound reaches your sound card. **Standard Windows** works alongside other programs. **Exclusive Windows** (the default on a new installation) greatly reduces the lag of your voice in the headphones, but other programs have no sound while it is in use. **ASIO (advanced)** is for sound cards with their own driver, or with [ASIO4ALL](https://asio4all.org/), which is free. After changing the mode or the block size, calibrate the audio.
 
 ![Settings > Audio: microphone, output, voice level, delay and calibration](docs/img/tutorial-en/11-configuracoes-audio.png)
 

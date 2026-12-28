@@ -73,7 +73,7 @@ En **Ajustes > Audio**:
 - **Calibrar audio**: apoya un lado del auricular en el micrófono y quédate en silencio 14 segundos. El programa toca sonidos cortos y mide el retardo entre que el sonido sale y vuelve por el micrófono. Así tu curva queda alineada con las notas. Repítelo si cambias de micrófono, auriculares o tarjeta de sonido.
 - **Compensación de retardo**: el retardo medido por la calibración; puedes ajustarlo a mano si la curva todavía parece adelantada o atrasada.
 - **Mismo volumen en todas las canciones**: compensa canciones grabadas más fuertes o más bajas (activado por defecto).
-- **Modo de sonido**: cómo llega el sonido a la tarjeta. **Windows normal** funciona junto con los demás programas. **Windows exclusivo** reduce mucho el retraso de tu voz en los auriculares, pero los demás programas se quedan sin sonido mientras esté en uso. **ASIO (avanzado)** es para tarjetas con controlador propio, o con [ASIO4ALL](https://asio4all.org/), que es gratuito. Después de cambiar de modo o de tamaño del bloque, calibra el audio.
+- **Modo de sonido**: cómo llega el sonido a la tarjeta. **Windows normal** funciona junto con los demás programas. **Windows exclusivo** (el predeterminado en una instalación nueva) reduce mucho el retraso de tu voz en los auriculares, pero los demás programas se quedan sin sonido mientras esté en uso. **ASIO (avanzado)** es para tarjetas con controlador propio, o con [ASIO4ALL](https://asio4all.org/), que es gratuito. Después de cambiar de modo o de tamaño del bloque, calibra el audio.
 
 ![Ajustes > Audio: micrófono, salida, nivel de la voz, retardo y calibración](docs/img/tutorial-en/11-configuracoes-audio.png)
 

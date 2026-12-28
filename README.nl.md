@@ -73,7 +73,7 @@ In **Instellingen > Geluid**:
 - **Geluid kalibreren**: houd één kant van de koptelefoon tegen de microfoon en wees 14 seconden stil. Het programma speelt korte geluiden en meet de vertraging tussen het geluid dat eruit gaat en via de microfoon terugkomt. Zo ligt je curve op de noten. Herhaal dit als je van microfoon, koptelefoon of geluidskaart wisselt.
 - **Vertragingscompensatie**: de door de kalibratie gemeten vertraging; je kunt hem met de hand bijstellen als de curve nog te vroeg of te laat lijkt.
 - **Hetzelfde volume voor alle nummers**: compenseert nummers die luider of zachter zijn opgenomen (standaard aan).
-- **Geluidsmodus**: hoe het geluid bij de geluidskaart komt. **Windows standaard** werkt naast andere programma’s. **Windows exclusief** verkleint de vertraging van je stem in de koptelefoon flink, maar andere programma’s hebben zolang geen geluid. **ASIO (gevorderd)** is voor geluidskaarten met een eigen stuurprogramma, of met het gratis [ASIO4ALL](https://asio4all.org/). Kalibreer het geluid nadat je de modus of de blokgrootte hebt gewijzigd.
+- **Geluidsmodus**: hoe het geluid bij de geluidskaart komt. **Windows standaard** werkt naast andere programma’s. **Windows exclusief** (standaard bij een nieuwe installatie) verkleint de vertraging van je stem in de koptelefoon flink, maar andere programma’s hebben zolang geen geluid. **ASIO (gevorderd)** is voor geluidskaarten met een eigen stuurprogramma, of met het gratis [ASIO4ALL](https://asio4all.org/). Kalibreer het geluid nadat je de modus of de blokgrootte hebt gewijzigd.
 
 ![Instellingen > Geluid: microfoon, uitgang, stemniveau, vertraging en kalibratie](docs/img/tutorial-en/11-configuracoes-audio.png)
 

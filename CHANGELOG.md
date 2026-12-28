@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.34.4 (2026-12-28)
+
+- Instalação nova começa no Windows exclusivo (pedido do dono). Quem já usava o programa continua no modo em que estava.
+
 ## 0.34.3 (2026-12-28)
 
 - Windows exclusivo: desconectar o microfone no meio do som também termina em silêncio.
