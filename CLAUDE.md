@@ -507,5 +507,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   Suspeita: os dois relógios, que o ASIO4ALL junta.
 - DECIDIDO pelo dono: o ASIO fica, para quem precisar ("avançado"). O uso dele é a mistura pronta (instrumental e voz com efeitos) na
   saída da placa-mãe, e a Q22 só para o retorno direto.
+- DECIDIDO pelo dono: o retorno da voz continua ligado no resultado, para a pessoa comentar a nota no microfone. Só para ao fechar a
+  música.
 - `koq latency --sound exclusive|asio --block N --driver NOME`. Conferido com um driver ASIO de mentira no Wine (300 amostras de atraso,
   6,25 ms): mediu 6,2 com blocos de 64 e de 128. O exclusivo só dá para testar no Windows.
