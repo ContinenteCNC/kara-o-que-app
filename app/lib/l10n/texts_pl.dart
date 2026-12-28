@@ -3054,84 +3054,84 @@ class TextsPl extends Texts {
   }
 
   @override
-  String get soundMode => 'Modo de som';
+  String get soundMode => 'Tryb dźwięku';
 
   @override
-  String get soundShared => 'Windows comum';
+  String get soundShared => 'Windows zwykły';
 
   @override
-  String get soundExclusive => 'Windows exclusivo';
+  String get soundExclusive => 'Windows wyłączny';
 
   @override
   String get soundSharedHint =>
-      'O som passa pelo Windows junto com os outros programas. É o que mais atrasa a sua voz no fone';
+      'Dźwięk przechodzi przez Windows razem z innymi programami. W tym trybie twój głos w słuchawkach jest najbardziej opóźniony';
 
   @override
   String get soundExclusiveHint =>
-      'O indicado para ouvir a sua voz no fone com pouco atraso. Enquanto estiver em uso, os outros programas ficam sem som';
+      'Zalecany, by słyszeć swój głos w słuchawkach z małym opóźnieniem. Gdy jest używany, inne programy nie mają dźwięku';
 
   @override
   String get soundAsioHint =>
-      'Para placas com driver ASIO próprio. Com microfone e fone em placas diferentes, pode chiar depois de um tempo: nesse caso, use o exclusivo';
+      'Dla kart z własnym sterownikiem ASIO. Gdy mikrofon i słuchawki są na różnych kartach, po pewnym czasie może pojawić się szum: wtedy użyj wyłącznego';
 
   @override
-  String get soundRetry => 'Tentar de novo';
+  String get soundRetry => 'Spróbuj ponownie';
 
   @override
   String get soundFallback =>
-      'O modo de som escolhido nas configurações não abriu; usei o Windows comum.';
+      'Tryb dźwięku wybrany w ustawieniach nie otworzył się; używam zwykłego Windows.';
 
   @override
-  String get soundBlock => 'Tamanho do bloco';
+  String get soundBlock => 'Rozmiar bloku';
 
   @override
   String get soundBlockHint =>
-      'Menor atrasa menos. Se ouvir chiado ou estalos, aumente. Depois de trocar, calibre o áudio';
+      'Mniejszy to mniejsze opóźnienie. Jeśli słyszysz szum lub trzaski, zwiększ go. Po zmianie skalibruj dźwięk';
 
   @override
   String soundSamples(String n) {
-    return '$n amostras';
+    return 'Próbki: $n';
   }
 
   @override
-  String get asioDriver => 'Driver ASIO';
+  String get asioDriver => 'Sterownik ASIO';
 
   @override
-  String get asioPanel => 'Painel do driver';
+  String get asioPanel => 'Panel sterownika';
 
   @override
   String get asioPanelHint =>
-      'É nele que se escolhem o microfone e a saída usados ao cantar. Ligue só um de cada';
+      'To w nim wybiera się mikrofon i wyjście używane do śpiewania. Włącz tylko po jednym';
 
   @override
-  String get asioPanelOpen => 'Abrir';
+  String get asioPanelOpen => 'Otwórz';
 
   @override
   String get asioPanelFailed =>
-      'O driver não está carregado. Escolha o modo ASIO de novo e tente outra vez.';
+      'Sterownik nie jest załadowany. Wybierz ponownie tryb ASIO i spróbuj jeszcze raz.';
 
   @override
-  String get asioMissing => 'Nenhum driver ASIO instalado';
+  String get asioMissing => 'Brak zainstalowanego sterownika ASIO';
 
   @override
   String get asioMissingHint =>
-      'O ASIO4ALL é gratuito e funciona com quase toda placa. Depois de instalar, esta tela o reconhece sozinha';
+      'ASIO4ALL jest darmowy i działa z prawie każdą kartą. Po instalacji ten ekran sam go rozpozna';
 
   @override
-  String get asioDownload => 'Baixar o ASIO4ALL';
+  String get asioDownload => 'Pobierz ASIO4ALL';
 
   @override
   String get outputPlaybackOnly =>
-      'Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver';
+      'Tylko do słuchania nagrań. Podczas śpiewania obowiązuje wyjście wybrane w panelu sterownika';
 
   @override
-  String get soundAsio => 'ASIO (avançado)';
+  String get soundAsio => 'ASIO (zaawansowane)';
 
   @override
-  String get errSoundMode => 'O modo de som não abriu';
+  String get errSoundMode => 'Tryb dźwięku nie otworzył się';
 
   @override
   String errSoundModeDo(String detail) {
-    return 'Feche outros programas que usem o microfone ou a saída. Enquanto esta tela estiver aberta, tento de novo sozinho; ao cantar, uso o Windows comum. ($detail)';
+    return 'Zamknij inne programy, które używają mikrofonu lub wyjścia. Dopóki ten ekran jest otwarty, próbuję dalej; podczas śpiewania używam zwykłego Windows. ($detail)';
   }
 }

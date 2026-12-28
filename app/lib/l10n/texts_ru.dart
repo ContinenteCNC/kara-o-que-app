@@ -3048,84 +3048,84 @@ class TextsRu extends Texts {
   }
 
   @override
-  String get soundMode => 'Modo de som';
+  String get soundMode => 'Режим звука';
 
   @override
-  String get soundShared => 'Windows comum';
+  String get soundShared => 'Обычный Windows';
 
   @override
-  String get soundExclusive => 'Windows exclusivo';
+  String get soundExclusive => 'Монопольный Windows';
 
   @override
   String get soundSharedHint =>
-      'O som passa pelo Windows junto com os outros programas. É o que mais atrasa a sua voz no fone';
+      'Звук идёт через Windows вместе с другими программами. В этом режиме твой голос в наушниках запаздывает сильнее всего';
 
   @override
   String get soundExclusiveHint =>
-      'O indicado para ouvir a sua voz no fone com pouco atraso. Enquanto estiver em uso, os outros programas ficam sem som';
+      'Рекомендуется, чтобы слышать свой голос в наушниках с малой задержкой. Пока он используется, другие программы остаются без звука';
 
   @override
   String get soundAsioHint =>
-      'Para placas com driver ASIO próprio. Com microfone e fone em placas diferentes, pode chiar depois de um tempo: nesse caso, use o exclusivo';
+      'Для звуковых карт со своим драйвером ASIO. Если микрофон и наушники на разных картах, через некоторое время может появиться шипение: тогда используй монопольный';
 
   @override
-  String get soundRetry => 'Tentar de novo';
+  String get soundRetry => 'Повторить';
 
   @override
   String get soundFallback =>
-      'O modo de som escolhido nas configurações não abriu; usei o Windows comum.';
+      'Режим звука, выбранный в настройках, не открылся; использую обычный Windows.';
 
   @override
-  String get soundBlock => 'Tamanho do bloco';
+  String get soundBlock => 'Размер блока';
 
   @override
   String get soundBlockHint =>
-      'Menor atrasa menos. Se ouvir chiado ou estalos, aumente. Depois de trocar, calibre o áudio';
+      'Чем меньше, тем меньше задержка. Если слышны шипение или щелчки, увеличь его. После изменения откалибруй звук';
 
   @override
   String soundSamples(String n) {
-    return '$n amostras';
+    return 'Сэмплов: $n';
   }
 
   @override
-  String get asioDriver => 'Driver ASIO';
+  String get asioDriver => 'Драйвер ASIO';
 
   @override
-  String get asioPanel => 'Painel do driver';
+  String get asioPanel => 'Панель драйвера';
 
   @override
   String get asioPanelHint =>
-      'É nele que se escolhem o microfone e a saída usados ao cantar. Ligue só um de cada';
+      'В ней выбирают микрофон и выход для пения. Включи только по одному';
 
   @override
-  String get asioPanelOpen => 'Abrir';
+  String get asioPanelOpen => 'Открыть';
 
   @override
   String get asioPanelFailed =>
-      'O driver não está carregado. Escolha o modo ASIO de novo e tente outra vez.';
+      'Драйвер не загружен. Выбери режим ASIO ещё раз и повтори попытку.';
 
   @override
-  String get asioMissing => 'Nenhum driver ASIO instalado';
+  String get asioMissing => 'Драйвер ASIO не установлен';
 
   @override
   String get asioMissingHint =>
-      'O ASIO4ALL é gratuito e funciona com quase toda placa. Depois de instalar, esta tela o reconhece sozinha';
+      'ASIO4ALL бесплатный и работает почти с любой звуковой картой. После установки этот экран сам его распознает';
 
   @override
-  String get asioDownload => 'Baixar o ASIO4ALL';
+  String get asioDownload => 'Скачать ASIO4ALL';
 
   @override
   String get outputPlaybackOnly =>
-      'Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver';
+      'Только для прослушивания записей. Во время пения действует выход, выбранный в панели драйвера';
 
   @override
-  String get soundAsio => 'ASIO (avançado)';
+  String get soundAsio => 'ASIO (для опытных)';
 
   @override
-  String get errSoundMode => 'O modo de som não abriu';
+  String get errSoundMode => 'Режим звука не открылся';
 
   @override
   String errSoundModeDo(String detail) {
-    return 'Feche outros programas que usem o microfone ou a saída. Enquanto esta tela estiver aberta, tento de novo sozinho; ao cantar, uso o Windows comum. ($detail)';
+    return 'Закрой другие программы, которые используют микрофон или выход. Пока этот экран открыт, я продолжаю попытки; во время пения использую обычный Windows. ($detail)';
   }
 }

@@ -73,6 +73,7 @@ In **Impostazioni > Audio**:
 - **Calibra audio**: appoggia un lato delle cuffie al microfono e resta in silenzio per 14 secondi. Il programma suona brevi suoni e misura il ritardo tra il suono che esce e quello che torna dal microfono. Così la tua curva si allinea alle note. Ripeti se cambi microfono, cuffie o scheda audio.
 - **Compensazione del ritardo**: il ritardo misurato dalla calibrazione; puoi regolarlo a mano se la curva sembra ancora in anticipo o in ritardo.
 - **Stesso volume per tutte le canzoni**: compensa canzoni registrate più forti o più piano (attivo di default).
+- **Modalità audio**: come l’audio arriva alla scheda. **Windows normale** funziona insieme agli altri programmi. **Windows esclusivo** riduce molto il ritardo della tua voce nelle cuffie, ma gli altri programmi restano senza audio finché è in uso. **ASIO (avanzato)** è per schede con un proprio driver, o con [ASIO4ALL](https://asio4all.org/), che è gratuito. Dopo aver cambiato modalità o dimensione del blocco, calibra l’audio.
 
 ![Impostazioni > Audio: microfono, uscita, livello della voce, ritardo e calibrazione](docs/img/tutorial-en/11-configuracoes-audio.png)
 

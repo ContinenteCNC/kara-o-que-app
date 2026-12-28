@@ -73,6 +73,7 @@ Em **Configurações > Áudio**:
 - **Calibrar áudio**: encoste um lado do fone no microfone e fique em silêncio por 14 segundos. O programa toca sons curtos e mede o atraso entre o som sair e voltar pelo microfone. Com isso a sua curva fica alinhada com as notas. Refaça se trocar de microfone, fone ou placa de som.
 - **Mesmo volume em todas as músicas**: compensa músicas gravadas mais altas ou mais baixas (ligado por padrão).
 - **Compensação de atraso**: o atraso medido pela calibração; dá para ajustar à mão se a curva ainda parecer adiantada ou atrasada.
+- **Modo de som**: como o som chega à placa. O **Windows comum** funciona junto com os outros programas. O **Windows exclusivo** diminui bastante o atraso da sua voz no fone, mas os outros programas ficam sem som enquanto ele estiver em uso. O **ASIO (avançado)** é para placas com driver próprio, ou com o [ASIO4ALL](https://asio4all.org/), que é gratuito. Depois de trocar de modo ou de tamanho do bloco, calibre o áudio.
 
 ![Configurações > Áudio: microfone, saída, nível da voz, atraso e calibração](docs/img/tutorial/11-configuracoes-audio.png)
 

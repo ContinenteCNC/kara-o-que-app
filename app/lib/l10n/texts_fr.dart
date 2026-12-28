@@ -3069,84 +3069,84 @@ class TextsFr extends Texts {
   }
 
   @override
-  String get soundMode => 'Modo de som';
+  String get soundMode => 'Mode audio';
 
   @override
-  String get soundShared => 'Windows comum';
+  String get soundShared => 'Windows standard';
 
   @override
-  String get soundExclusive => 'Windows exclusivo';
+  String get soundExclusive => 'Windows exclusif';
 
   @override
   String get soundSharedHint =>
-      'O som passa pelo Windows junto com os outros programas. É o que mais atrasa a sua voz no fone';
+      'Le son passe par Windows avec les autres programmes. C’est le mode où votre voix arrive le plus en retard dans le casque';
 
   @override
   String get soundExclusiveHint =>
-      'O indicado para ouvir a sua voz no fone com pouco atraso. Enquanto estiver em uso, os outros programas ficam sem som';
+      'Recommandé pour entendre votre voix dans le casque avec peu de retard. Tant qu’il est utilisé, les autres programmes n’ont plus de son';
 
   @override
   String get soundAsioHint =>
-      'Para placas com driver ASIO próprio. Com microfone e fone em placas diferentes, pode chiar depois de um tempo: nesse caso, use o exclusivo';
+      'Pour les cartes son avec leur propre pilote ASIO. Si le micro et le casque sont sur des cartes différentes, un souffle peut apparaître au bout d’un moment : utilisez alors le mode exclusif';
 
   @override
-  String get soundRetry => 'Tentar de novo';
+  String get soundRetry => 'Réessayer';
 
   @override
   String get soundFallback =>
-      'O modo de som escolhido nas configurações não abriu; usei o Windows comum.';
+      'Le mode audio choisi dans les réglages ne s’est pas ouvert ; j’utilise Windows standard.';
 
   @override
-  String get soundBlock => 'Tamanho do bloco';
+  String get soundBlock => 'Taille du bloc';
 
   @override
   String get soundBlockHint =>
-      'Menor atrasa menos. Se ouvir chiado ou estalos, aumente. Depois de trocar, calibre o áudio';
+      'Plus elle est petite, moins il y a de retard. Si vous entendez un souffle ou des craquements, augmentez-la. Après un changement, calibrez le son';
 
   @override
   String soundSamples(String n) {
-    return '$n amostras';
+    return '$n échantillons';
   }
 
   @override
-  String get asioDriver => 'Driver ASIO';
+  String get asioDriver => 'Pilote ASIO';
 
   @override
-  String get asioPanel => 'Painel do driver';
+  String get asioPanel => 'Panneau du pilote';
 
   @override
   String get asioPanelHint =>
-      'É nele que se escolhem o microfone e a saída usados ao cantar. Ligue só um de cada';
+      'C’est là que se choisissent le micro et la sortie utilisés pour chanter. N’en activez qu’un de chaque';
 
   @override
-  String get asioPanelOpen => 'Abrir';
+  String get asioPanelOpen => 'Ouvrir';
 
   @override
   String get asioPanelFailed =>
-      'O driver não está carregado. Escolha o modo ASIO de novo e tente outra vez.';
+      'Le pilote n’est pas chargé. Choisissez de nouveau le mode ASIO et réessayez.';
 
   @override
-  String get asioMissing => 'Nenhum driver ASIO instalado';
+  String get asioMissing => 'Aucun pilote ASIO installé';
 
   @override
   String get asioMissingHint =>
-      'O ASIO4ALL é gratuito e funciona com quase toda placa. Depois de instalar, esta tela o reconhece sozinha';
+      'ASIO4ALL est gratuit et fonctionne avec presque toutes les cartes son. Une fois installé, cet écran le reconnaît tout seul';
 
   @override
-  String get asioDownload => 'Baixar o ASIO4ALL';
+  String get asioDownload => 'Télécharger ASIO4ALL';
 
   @override
   String get outputPlaybackOnly =>
-      'Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver';
+      'Uniquement pour écouter les enregistrements. Pour chanter, c’est la sortie choisie dans le panneau du pilote qui compte';
 
   @override
-  String get soundAsio => 'ASIO (avançado)';
+  String get soundAsio => 'ASIO (avancé)';
 
   @override
-  String get errSoundMode => 'O modo de som não abriu';
+  String get errSoundMode => 'Le mode audio ne s’est pas ouvert';
 
   @override
   String errSoundModeDo(String detail) {
-    return 'Feche outros programas que usem o microfone ou a saída. Enquanto esta tela estiver aberta, tento de novo sozinho; ao cantar, uso o Windows comum. ($detail)';
+    return 'Fermez les autres programmes qui utilisent le micro ou la sortie. Tant que cet écran est ouvert, je réessaie ; pour chanter, j’utilise Windows standard. ($detail)';
   }
 }

@@ -73,6 +73,7 @@ W **Ustawienia > Dźwięk**:
 - **Kalibruj dźwięk**: przyłóż jedną stronę słuchawek do mikrofonu i zachowaj ciszę przez 14 sekund. Program odtwarza krótkie dźwięki i mierzy opóźnienie między wyjściem dźwięku a jego powrotem przez mikrofon. Dzięki temu twoja krzywa trafia w nuty. Powtórz po zmianie mikrofonu, słuchawek lub karty dźwiękowej.
 - **Kompensacja opóźnienia**: opóźnienie zmierzone przez kalibrację; możesz je poprawić ręcznie, jeśli krzywa nadal wydaje się za wczesna lub za późna.
 - **Ta sama głośność dla wszystkich piosenek**: wyrównuje piosenki nagrane głośniej lub ciszej (domyślnie włączone).
+- **Tryb dźwięku**: jak dźwięk trafia do karty. **Windows zwykły** działa razem z innymi programami. **Windows wyłączny** znacznie zmniejsza opóźnienie twojego głosu w słuchawkach, ale inne programy nie mają wtedy dźwięku. **ASIO (zaawansowane)** jest dla kart z własnym sterownikiem lub z darmowym [ASIO4ALL](https://asio4all.org/). Po zmianie trybu lub rozmiaru bloku skalibruj dźwięk.
 
 ![Ustawienia > Dźwięk: mikrofon, wyjście, poziom głosu, opóźnienie i kalibracja](docs/img/tutorial-en/11-configuracoes-audio.png)
 

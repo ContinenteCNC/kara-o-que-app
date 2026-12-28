@@ -3072,84 +3072,84 @@ class TextsNl extends Texts {
   }
 
   @override
-  String get soundMode => 'Modo de som';
+  String get soundMode => 'Geluidsmodus';
 
   @override
-  String get soundShared => 'Windows comum';
+  String get soundShared => 'Windows standaard';
 
   @override
-  String get soundExclusive => 'Windows exclusivo';
+  String get soundExclusive => 'Windows exclusief';
 
   @override
   String get soundSharedHint =>
-      'O som passa pelo Windows junto com os outros programas. É o que mais atrasa a sua voz no fone';
+      'Het geluid loopt samen met andere programma’s via Windows. Je stem komt zo het laatst in de koptelefoon aan';
 
   @override
   String get soundExclusiveHint =>
-      'O indicado para ouvir a sua voz no fone com pouco atraso. Enquanto estiver em uso, os outros programas ficam sem som';
+      'Aanbevolen om je stem met weinig vertraging in de koptelefoon te horen. Zolang deze in gebruik is, hebben andere programma’s geen geluid';
 
   @override
   String get soundAsioHint =>
-      'Para placas com driver ASIO próprio. Com microfone e fone em placas diferentes, pode chiar depois de um tempo: nesse caso, use o exclusivo';
+      'Voor geluidskaarten met een eigen ASIO-stuurprogramma. Met microfoon en koptelefoon op verschillende kaarten kan het na een tijdje ruisen: gebruik dan exclusief';
 
   @override
-  String get soundRetry => 'Tentar de novo';
+  String get soundRetry => 'Opnieuw proberen';
 
   @override
   String get soundFallback =>
-      'O modo de som escolhido nas configurações não abriu; usei o Windows comum.';
+      'De geluidsmodus uit de instellingen ging niet open; ik gebruik Windows standaard.';
 
   @override
-  String get soundBlock => 'Tamanho do bloco';
+  String get soundBlock => 'Blokgrootte';
 
   @override
   String get soundBlockHint =>
-      'Menor atrasa menos. Se ouvir chiado ou estalos, aumente. Depois de trocar, calibre o áudio';
+      'Kleiner geeft minder vertraging. Hoor je ruis of gekraak, maak hem dan groter. Kalibreer het geluid na een wijziging';
 
   @override
   String soundSamples(String n) {
-    return '$n amostras';
+    return '$n samples';
   }
 
   @override
-  String get asioDriver => 'Driver ASIO';
+  String get asioDriver => 'ASIO-stuurprogramma';
 
   @override
-  String get asioPanel => 'Painel do driver';
+  String get asioPanel => 'Venster van het stuurprogramma';
 
   @override
   String get asioPanelHint =>
-      'É nele que se escolhem o microfone e a saída usados ao cantar. Ligue só um de cada';
+      'Hier kies je de microfoon en de uitgang voor het zingen. Zet er van elk maar één aan';
 
   @override
-  String get asioPanelOpen => 'Abrir';
+  String get asioPanelOpen => 'Openen';
 
   @override
   String get asioPanelFailed =>
-      'O driver não está carregado. Escolha o modo ASIO de novo e tente outra vez.';
+      'Het stuurprogramma is niet geladen. Kies de ASIO-modus nog eens en probeer het opnieuw.';
 
   @override
-  String get asioMissing => 'Nenhum driver ASIO instalado';
+  String get asioMissing => 'Geen ASIO-stuurprogramma geïnstalleerd';
 
   @override
   String get asioMissingHint =>
-      'O ASIO4ALL é gratuito e funciona com quase toda placa. Depois de instalar, esta tela o reconhece sozinha';
+      'ASIO4ALL is gratis en werkt met bijna elke geluidskaart. Na de installatie herkent dit scherm het vanzelf';
 
   @override
-  String get asioDownload => 'Baixar o ASIO4ALL';
+  String get asioDownload => 'ASIO4ALL downloaden';
 
   @override
   String get outputPlaybackOnly =>
-      'Só para ouvir gravações. Ao cantar, vale a saída escolhida no painel do driver';
+      'Alleen voor het beluisteren van opnames. Bij het zingen geldt de uitgang uit het venster van het stuurprogramma';
 
   @override
-  String get soundAsio => 'ASIO (avançado)';
+  String get soundAsio => 'ASIO (gevorderd)';
 
   @override
-  String get errSoundMode => 'O modo de som não abriu';
+  String get errSoundMode => 'De geluidsmodus ging niet open';
 
   @override
   String errSoundModeDo(String detail) {
-    return 'Feche outros programas que usem o microfone ou a saída. Enquanto esta tela estiver aberta, tento de novo sozinho; ao cantar, uso o Windows comum. ($detail)';
+    return 'Sluit andere programma’s die de microfoon of de uitgang gebruiken. Zolang dit scherm open is, blijf ik het proberen; bij het zingen gebruik ik Windows standaard. ($detail)';
   }
 }

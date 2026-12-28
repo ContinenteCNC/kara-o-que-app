@@ -73,6 +73,7 @@ Unter **Einstellungen > Audio**:
 - **Audio kalibrieren**: halte eine Seite des Kopfhörers ans Mikrofon und sei 14 Sekunden still. Das Programm spielt kurze Töne und misst die Verzögerung zwischen Ausgabe und Rückkehr über das Mikrofon. So liegt deine Kurve auf den Noten. Wiederhole es, wenn du Mikrofon, Kopfhörer oder Soundkarte wechselst.
 - **Verzögerungsausgleich**: die von der Kalibrierung gemessene Verzögerung; du kannst sie von Hand anpassen, wenn die Kurve noch zu früh oder zu spät wirkt.
 - **Gleiche Lautstärke für alle Lieder**: gleicht lauter oder leiser aufgenommene Lieder aus (standardmäßig an).
+- **Tonmodus**: wie der Ton zur Soundkarte kommt. **Windows normal** läuft neben anderen Programmen. **Windows exklusiv** verringert die Verzögerung deiner Stimme im Kopfhörer deutlich, aber andere Programme haben so lange keinen Ton. **ASIO (fortgeschritten)** ist für Soundkarten mit eigenem Treiber oder mit dem kostenlosen [ASIO4ALL](https://asio4all.org/). Kalibriere das Audio, nachdem du den Modus oder die Blockgröße geändert hast.
 
 ![Einstellungen > Audio: Mikrofon, Ausgabe, Stimmpegel, Verzögerung und Kalibrierung](docs/img/tutorial-en/11-configuracoes-audio.png)
 

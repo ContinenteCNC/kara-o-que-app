@@ -73,6 +73,7 @@ Dans **Réglages > Audio** :
 - **Calibrer le son** : appuyez un côté du casque contre le micro et restez silencieux 14 secondes. Le programme joue des sons courts et mesure le retard entre le son qui sort et celui qui revient par le micro. Ainsi votre courbe s’aligne sur les notes. Recommencez si vous changez de micro, de casque ou de carte son.
 - **Compensation du retard** : le retard mesuré par la calibration ; vous pouvez l’ajuster à la main si la courbe semble encore en avance ou en retard.
 - **Même volume pour toutes les chansons** : compense les chansons enregistrées plus fort ou plus faible (activé par défaut).
+- **Mode audio** : la façon dont le son arrive à la carte son. **Windows standard** fonctionne avec les autres programmes. **Windows exclusif** réduit nettement le retard de votre voix dans le casque, mais les autres programmes n’ont plus de son tant qu’il est utilisé. **ASIO (avancé)** est destiné aux cartes avec leur propre pilote, ou avec [ASIO4ALL](https://asio4all.org/), qui est gratuit. Après un changement de mode ou de taille du bloc, calibrez le son.
 
 ![Réglages > Audio : micro, sortie, niveau de la voix, retard et calibration](docs/img/tutorial-en/11-configuracoes-audio.png)
 

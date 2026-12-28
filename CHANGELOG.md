@@ -1,19 +1,24 @@
 # Histórico
 
-## 0.34.2 (em teste)
+## 0.34.3 (2026-12-28)
+
+- Windows exclusivo: desconectar o microfone no meio do som também termina em silêncio.
+- Textos do modo de som nos 10 idiomas, e READMEs.
+
+## 0.34.2 (2026-12-28)
 
 - Windows exclusivo e ASIO: some o barulho ao parar o som (achado do dono). A placa repetia os últimos milésimos de segundo até ser
   desligada; agora o som baixa a zero e ela só para depois de receber silêncio, também quando o microfone é desligado no meio e
   quando o programa fecha.
 
-## 0.34.1 (em teste)
+## 0.34.1 (2026-12-28)
 
 - ASIO: quando não abre, Configurações não volta mais ao Windows comum, que ocupava os aparelhos e impedia o painel do driver de
   pegá-los. Avisa e tenta de novo sozinha, sem fechar o painel. Ao cantar, continua usando o Windows comum.
 - "ASIO (avançado)", e o exclusivo passa a ser o indicado para ouvir a voz com pouco atraso (decidido com o dono). Aviso de que o ASIO
   pode chiar com o microfone e o fone em placas diferentes.
 
-## 0.34.0 (em teste)
+## 0.34.0 (2026-12-28)
 
 - Configurações > Áudio: modo de som, com Windows comum (o de sempre, e o padrão), Windows exclusivo e ASIO, para diminuir o atraso
   da voz no fone (pedido do dono). Medido no PC dele: 43 a 52 ms no comum, 12,4 no exclusivo e 8,3 no ASIO4ALL com bloco de 128.
