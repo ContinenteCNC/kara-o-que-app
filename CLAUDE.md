@@ -525,6 +525,11 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Cada música é uma pasta normal da pasta de músicas, com os dados do editor em `.studio`. Sem exportar: o `.txt` já aparece em Cantar.
 - Modelos em `<dados>/modelos`, do endereço dos autores, com a revisão fixa. `DirectML.dll` vai ao lado do programa (CMake e build.ps1).
 - Uma separação por vez na placa de vídeo: o preparo e a criação esperam um pelo outro (`Problem::SongBusy`).
+- DECIDIDO pelo dono (0.35.1): fica dentro de Cantar > Adicionar músicas (`screens/add_choice.dart`, dois caminhos), fora do menu
+  lateral, porque não é de uso frequente. `Home._adding` diz a tela. "Editar notas" na lista de Cantar vem de `SongCard.created`.
+- A música nova vive em `SongDraft` (`create_draft.dart`), fora da tela; a página aberta, em `CreateScreen._page`. Tela aberta a partir de
+  outra usa `BackPage` (`widgets.dart`): sem ela, Esc se perde quando nada tem o foco.
+- DECIDIDO pelo dono (0.35.1): conferir a ordem da letra pela voz vem sempre ligado, então a primeira música baixa também o Whisper.
 - Critérios: `koq-studio/criteria.rs`; nome, unidade e explicação nos `.arb`, um texto por grupo, uma linha por critério
   (`create_test.dart` confere que nenhum falta).
 - Ficaram fora, por decisão ainda NÃO confirmada pelo dono: critérios que estavam desligados ou em teste, pedido ao Claude por

@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../rows.dart';
@@ -93,10 +92,8 @@ class _CriteriaScreenState extends State<CriteriaScreen> {
   Widget build(BuildContext context) {
     final all = _all ?? const <Criterion>[];
     bool changed(Criterion c) => c.value != c.default_;
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.escape): widget.onBack,
-      },
+    return BackPage(
+      onBack: widget.onBack,
       child: StagePage(
         keys: [
           ('↑ ↓', tr.keyChoose),
@@ -106,16 +103,13 @@ class _CriteriaScreenState extends State<CriteriaScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(tr.criteria, style: sora(36, FontWeight.w800)),
-                ),
-                StageButton(
-                  tr.critReset,
-                  onPressed: all.any(changed) ? _reset : null,
-                ),
-              ],
+            BackTitle(
+              tr.criteria,
+              onBack: widget.onBack,
+              action: StageButton(
+                tr.critReset,
+                onPressed: all.any(changed) ? _reset : null,
+              ),
             ),
             const SizedBox(height: 8),
             Text(tr.critIntro, style: inter(14, color: Palco.secondary)),

@@ -100,6 +100,8 @@ pub struct SongCard {
     pub lyrics: String,
     /// Hash das notas: o mesmo código da música no placar online.
     pub hash: Option<String>,
+    /// A pasta dela, se foi criada aqui: dá para editar as notas.
+    pub created: Option<String>,
 }
 
 pub struct Library {
@@ -139,6 +141,8 @@ pub fn list_songs() -> Result<Library, AppError> {
         let by_hash = s.hash.as_ref().and_then(|h| leaders.get(h));
         let leader = by_hash.or_else(|| leaders.get(&path));
         let seconds = s.music.as_deref().and_then(koq_media::decode::duration);
+        let created = koq_create::project::Project::of_txt(&s.txt);
+        let created = created.map(|d| d.to_string_lossy().into_owned());
         SongCard {
             txt: s.txt.to_string_lossy().into_owned(),
             artist: s.artist,
@@ -160,6 +164,7 @@ pub fn list_songs() -> Result<Library, AppError> {
             lyrics_key,
             lyrics: s.lyrics,
             hash: s.hash,
+            created,
         }
     });
     let name = |f: &std::path::PathBuf| f.to_string_lossy().into_owned();

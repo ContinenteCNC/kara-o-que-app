@@ -18,6 +18,7 @@ import 'package:kara_o_que/screens/sing.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/screens/update.dart';
 import 'package:kara_o_que/src/rust/api.dart';
+import 'package:kara_o_que/screens/create.dart';
 import 'package:kara_o_que/src/rust/api/create.dart';
 import 'package:kara_o_que/src/rust/api/exercise.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
@@ -178,7 +179,56 @@ class _Rust extends Fake implements RustLibApi {
   bool crateApiCreateCreating() => false;
 
   @override
-  List<CreateRow> crateApiCreateCreateStatus() => const [];
+  List<CreateRow> crateApiCreateCreateStatus() => creating;
+
+  List<CreateRow> creating = const [];
+
+  /// A pasta da primeira música, se foi criada aqui.
+  String? created;
+
+  @override
+  Future<CreateHome> crateApiCreateCreateHome() async => CreateHome(
+    uvr: true,
+    englishBytes: BigInt.zero,
+    portugueseBytes: BigInt.zero,
+    orderBytes: BigInt.zero,
+    songs: const [
+      CreateCard(
+        dir: 'feita',
+        title: 'Lua cheia',
+        artist: 'Banda',
+        stage: CreateStage.ready,
+        outdated: false,
+        corrected: false,
+      ),
+      CreateCard(
+        dir: 'metade',
+        title: 'Mar azul',
+        artist: 'Banda',
+        stage: CreateStage.lyrics,
+        outdated: false,
+        corrected: false,
+      ),
+    ],
+    oldSongs: 0,
+    changedCriteria: 0,
+    noticeSeen: true,
+  );
+
+  @override
+  Future<CreateSong> crateApiCreateCreatedSong({required String dir}) {
+    asked.add('criada $dir');
+    throw const AppError(problem: Problem.noNotes, detail: '');
+  }
+
+  @override
+  Future<String?> crateApiCreateEditorOptions() async => null;
+
+  @override
+  Future<Editor> crateApiCreateEditorOpen({required String dir}) {
+    asked.add('editar $dir');
+    throw const AppError(problem: Problem.noNotes, detail: '');
+  }
 
   @override
   Future<Inbox> crateApiPrepareInbox({required bool english}) async => Inbox(
@@ -664,7 +714,13 @@ class _Rust extends Fake implements RustLibApi {
   Future<Library> crateApiLibraryListSongs() async => Library(
     folders: ['pasta'],
     songs: [
-      _song('a', 'Luz de Neon', Situation.ready, record: 8940),
+      _song(
+        'a',
+        'Luz de Neon',
+        Situation.ready,
+        record: 8940,
+        created: created,
+      ),
       _song('b', 'Mar de Setembro', Situation.noAudio),
       _song('c', 'Canção do Céu', Situation.noSplit),
       for (final t in scales) _song(t, t, Situation.exercise),
@@ -996,23 +1052,39 @@ class _Video extends Fake implements VideoExport {
   void dispose() {}
 }
 
-SongCard _song(String txt, String title, Situation s, {int? record}) =>
-    SongCard(
-      txt: txt,
-      artist: 'Banda Aurora',
-      title: title,
-      seconds: 222,
-      situation: s,
-      duet: false,
-      sung: record != null,
-      record: record,
-      recordBy: record == null ? null : 'Ana',
-      titleKey: title.toLowerCase(),
-      artistKey: 'banda aurora',
-      lyricsKey: 'o mar chegou\nquando a luz',
-      lyrics: 'O mar chegou\nQuando a luz',
-      hash: 'h-$txt',
-    );
+/// Imagens para olhar: KOQ_SEE=pasta.
+Future<void> _see(String name) async {
+  final folder = Platform.environment['KOQ_SEE'];
+  if (folder == null) return;
+  await expectLater(
+    find.byType(MaterialApp),
+    matchesGoldenFile(Uri.file('$folder/$name.png', windows: true)),
+  );
+}
+
+SongCard _song(
+  String txt,
+  String title,
+  Situation s, {
+  int? record,
+  String? created,
+}) => SongCard(
+  txt: txt,
+  artist: 'Banda Aurora',
+  title: title,
+  seconds: 222,
+  situation: s,
+  duet: false,
+  sung: record != null,
+  record: record,
+  recordBy: record == null ? null : 'Ana',
+  titleKey: title.toLowerCase(),
+  artistKey: 'banda aurora',
+  lyricsKey: 'o mar chegou\nquando a luz',
+  lyrics: 'O mar chegou\nQuando a luz',
+  hash: 'h-$txt',
+  created: created,
+);
 
 class _Stage extends Fake implements Stage {
   final done = <String>[];
@@ -1460,6 +1532,7 @@ void main() {
       await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
       await key(tester, LogicalKeyboardKey.keyN);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+      await key(tester, LogicalKeyboardKey.enter);
       await shot('1-adicionar');
       await key(tester, LogicalKeyboardKey.keyB);
       await tester.enterText(find.byType(TextField).at(0), 'lia_canta');
@@ -1658,6 +1731,54 @@ void main() {
     expect(find.textContaining('“'), findsNothing);
   });
 
+  testWidgets('adicionar músicas: dois caminhos, e as criadas na lista', (
+    tester,
+  ) async {
+    CreateScreen.forget();
+    rust.created = 'feita';
+    await start(tester);
+    // Sem uma seção no menu.
+    expect(find.text(tr.sectionCreate), findsNothing);
+    await tester.tap(find.text('Adicionar músicas'));
+    await tester.pumpAndSettle();
+    await _see('caminhos');
+    expect(find.text('Mar azul'), findsOneWidget);
+    expect(find.text('Lua cheia'), findsNothing);
+    await tester.tap(find.text(tr.addCreate));
+    await tester.pumpAndSettle();
+    expect(find.text(tr.crIntro), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mar azul'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'criada metade');
+    await tester.tap(find.text('Cantar'));
+    await tester.pumpAndSettle();
+    expect(find.text(tr.addReady), findsNothing);
+
+    // A barra lateral leva à que está andando.
+    rust.creating = const [
+      CreateRow(dir: 'feita', step: CreateStep.notes, seconds: 1),
+    ];
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text(tr.crEditNotes).first);
+    await tester.pump();
+    expect(find.text(tr.errSongBusy), findsOneWidget);
+    await tester.tap(find.text(tr.sectionCreate));
+    await tester.pump();
+    await tester.pump();
+    expect(rust.asked.last, 'criada feita');
+    rust.creating = const [];
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Cantar'));
+    await tester.pumpAndSettle();
+    await _see('lista-cantar');
+    await tester.tap(find.text(tr.crEditNotes).first);
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'editar feita');
+    await tester.pump(const Duration(seconds: 10));
+  });
+
   testWidgets('adicionar músicas: avisos antes, andamento depois', (
     tester,
   ) async {
@@ -1665,6 +1786,7 @@ void main() {
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.enter);
     expect(find.text('Preparar 1'), findsOneWidget);
     expect(find.text('Sem link do YouTube na tag #VIDEO'), findsOneWidget);
     expect(
@@ -1705,6 +1827,8 @@ void main() {
     expect(rust.asked.last, 'parar');
     rust.prep = null;
     await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text(tr.addReady), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Músicas'), findsWidgets);
   });
 
@@ -1713,6 +1837,7 @@ void main() {
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.enter);
     await key(tester, LogicalKeyboardKey.keyB);
     await tester.pumpAndSettle();
     expect(find.text('Usuário do USDB'), findsOneWidget);
@@ -1816,6 +1941,7 @@ void main() {
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.enter);
     await key(tester, LogicalKeyboardKey.keyB);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(0), 'banda');
@@ -1946,6 +2072,7 @@ void main() {
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.enter);
     await key(tester, LogicalKeyboardKey.keyB);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Criar conta no USDB'));
@@ -2018,6 +2145,8 @@ void main() {
     await start(tester);
     await tester.tap(find.text('Adicionar músicas'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text(tr.addReady));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
     expect(find.text('Falta o Ultimate Vocal Remover'), findsOneWidget);
     await tester.tap(find.text('Instalar o UVR'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
@@ -2069,6 +2198,8 @@ void main() {
     await tester.tap(find.text('Cantar'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     await tester.tap(find.text('Adicionar músicas'));
+    await key(tester, LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text(tr.addReady));
     await key(tester, LogicalKeyboardKey.shiftLeft);
     await tester.tap(find.text('Instalar o UVR'));
     await key(tester, LogicalKeyboardKey.shiftLeft);
@@ -2323,6 +2454,7 @@ void main() {
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await key(tester, LogicalKeyboardKey.enter);
     await shot('05-adicionar-musicas');
     await key(tester, LogicalKeyboardKey.escape);
     await go(tester, LogicalKeyboardKey.digit2);
@@ -2338,7 +2470,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.tab);
     await shot('09-placar-historico');
     await key(tester, LogicalKeyboardKey.tab);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await shot('11-configuracoes-audio');
     for (var i = 0; i < 5; i++) {
       await key(tester, LogicalKeyboardKey.arrowDown);
@@ -3188,7 +3320,7 @@ void main() {
 
   testWidgets('placar mundial sem conta: tudo opcional', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     // Antes de Usuários, a última categoria: o que vale para todos; entrar fica na tela de usuários.
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
@@ -3243,7 +3375,7 @@ void main() {
     }
     // O usuário com conta tem a nuvem no cartão.
     expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     // Editar e sair ficam só em Usuários.
@@ -3289,7 +3421,7 @@ void main() {
     ];
     addTearDown(() => Online.instance.accounts.value = const []);
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await tester.tap(find.text('Usuários'));
@@ -3338,7 +3470,7 @@ void main() {
 
   testWidgets('conta do YouTube: avisa antes de ligar', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await tester.tap(find.text('Músicas e separação'));
     await tester.pumpAndSettle();
     expect(find.text('Conta do YouTube'), findsOneWidget);
@@ -3388,7 +3520,7 @@ void main() {
 
   testWidgets('configurações só com o teclado', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     expect(find.text('desligado'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.arrowDown);
     expect(find.text('Sensibilidade do microfone'), findsOneWidget);
@@ -3492,7 +3624,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await tester.tap(find.text('Volumes ao abrir'));
     await tester.pumpAndSettle();
     Future<void> next(String label) async {
@@ -3547,7 +3679,7 @@ void main() {
         LogicalKeyboardKey.digit1,
         LogicalKeyboardKey.digit2,
         LogicalKeyboardKey.digit3,
-        LogicalKeyboardKey.digit5,
+        LogicalKeyboardKey.digit4,
       ]) {
         await go(tester, digit);
         expect(tester.takeException(), isNull);
@@ -3583,7 +3715,7 @@ void main() {
 
   testWidgets('Ko-fi discreto em Aparência e idioma', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     for (var i = 0; i < 6; i++) {
       await key(tester, LogicalKeyboardKey.arrowDown);
     }
@@ -3646,7 +3778,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.arrowDown);
     await key(tester, LogicalKeyboardKey.arrowDown);
     expect(find.text('Ouvir minha voz com os efeitos'), findsOneWidget);
@@ -3670,7 +3802,7 @@ void main() {
       SettingsScreen.forgetCategory();
       await tester.pumpWidget(const SizedBox());
       await start(tester);
-      await go(tester, LogicalKeyboardKey.digit5);
+      await go(tester, LogicalKeyboardKey.digit4);
     }
 
     await choose(SoundMode.shared, []);
@@ -4120,7 +4252,7 @@ void main() {
     accounts.value = const [OnlineAccount('u-1', 'bia', 'velho@x.y')];
     addTearDown(() => accounts.value = const []);
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit5);
+    await go(tester, LogicalKeyboardKey.digit4);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await tester.tap(find.text('Usuários'));

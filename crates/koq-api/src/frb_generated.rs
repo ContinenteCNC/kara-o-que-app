@@ -32,7 +32,7 @@ use crate::api::recordings::*;
 use crate::api::settings::*;
 use crate::api::stage::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
 use flutter_rust_bridge::{Handler, IntoIntoDart};
 
 // Section: boilerplate
@@ -9760,6 +9760,7 @@ impl SseDecode for crate::api::library::SongCard {
         let mut var_lyricsKey = <String>::sse_decode(deserializer);
         let mut var_lyrics = <String>::sse_decode(deserializer);
         let mut var_hash = <Option<String>>::sse_decode(deserializer);
+        let mut var_created = <Option<String>>::sse_decode(deserializer);
         return crate::api::library::SongCard {
             txt: var_txt,
             artist: var_artist,
@@ -9775,6 +9776,7 @@ impl SseDecode for crate::api::library::SongCard {
             lyrics_key: var_lyricsKey,
             lyrics: var_lyrics,
             hash: var_hash,
+            created: var_created,
         };
     }
 }
@@ -12420,6 +12422,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::library::SongCard {
             self.lyrics_key.into_into_dart().into_dart(),
             self.lyrics.into_into_dart().into_dart(),
             self.hash.into_into_dart().into_dart(),
+            self.created.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -14831,6 +14834,7 @@ impl SseEncode for crate::api::library::SongCard {
         <String>::sse_encode(self.lyrics_key, serializer);
         <String>::sse_encode(self.lyrics, serializer);
         <Option<String>>::sse_encode(self.hash, serializer);
+        <Option<String>>::sse_encode(self.created, serializer);
     }
 }
 
@@ -15273,7 +15277,7 @@ mod io {
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
     };
-    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
     // Section: boilerplate
@@ -15371,7 +15375,7 @@ mod web {
     };
     use flutter_rust_bridge::for_generated::wasm_bindgen;
     use flutter_rust_bridge::for_generated::wasm_bindgen::prelude::*;
-    use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
     use flutter_rust_bridge::{Handler, IntoIntoDart};
 
     // Section: boilerplate

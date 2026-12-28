@@ -149,6 +149,9 @@ class SongCard {
   /// Hash das notas: o mesmo código da música no placar online.
   final String? hash;
 
+  /// A pasta dela, se foi criada aqui: dá para editar as notas.
+  final String? created;
+
   const SongCard({
     required this.txt,
     required this.artist,
@@ -164,6 +167,7 @@ class SongCard {
     required this.lyricsKey,
     required this.lyrics,
     this.hash,
+    this.created,
   });
 
   @override
@@ -181,7 +185,8 @@ class SongCard {
       artistKey.hashCode ^
       lyricsKey.hashCode ^
       lyrics.hashCode ^
-      hash.hashCode;
+      hash.hashCode ^
+      created.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -201,5 +206,6 @@ class SongCard {
           artistKey == other.artistKey &&
           lyricsKey == other.lyricsKey &&
           lyrics == other.lyrics &&
-          hash == other.hash;
+          hash == other.hash &&
+          created == other.created;
 }

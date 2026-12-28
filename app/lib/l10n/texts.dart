@@ -5562,6 +5562,54 @@ abstract class Texts {
   /// **'Criar músicas'**
   String get sectionCreate;
 
+  /// No description provided for @addReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já tenho ou quero baixar pronta'**
+  String get addReady;
+
+  /// No description provided for @addReadyWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Músicas do UltraStar já feitas: buscar no USDB, preparar os arquivos baixados ou juntar uma pasta sua.'**
+  String get addReadyWhat;
+
+  /// No description provided for @addCreate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar do zero'**
+  String get addCreate;
+
+  /// No description provided for @addCreateWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Do link do YouTube ou de um arquivo, mais a letra. O programa separa a voz e faz as notas.'**
+  String get addCreateWhat;
+
+  /// No description provided for @addGoOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar de onde parou'**
+  String get addGoOn;
+
+  /// No description provided for @addDraft.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música nova, ainda não criada'**
+  String get addDraft;
+
+  /// No description provided for @crEditNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar notas'**
+  String get crEditNotes;
+
+  /// No description provided for @crModelOnceLang.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este download só acontece na primeira música de cada idioma. O modelo fica guardado no PC para as próximas.'**
+  String get crModelOnceLang;
+
   /// No description provided for @crIntro.
   ///
   /// In pt, this message translates to:
@@ -5652,11 +5700,29 @@ abstract class Texts {
   /// **'Na fila'**
   String get crQueued;
 
-  /// No description provided for @crModel.
+  /// No description provided for @crModelFit.
   ///
   /// In pt, this message translates to:
-  /// **'Baixando o modelo de análise'**
-  String get crModel;
+  /// **'Baixando o modelo que encaixa a letra'**
+  String get crModelFit;
+
+  /// No description provided for @crModelListen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando o modelo que ouve a voz'**
+  String get crModelListen;
+
+  /// No description provided for @crModelOnce.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este download só acontece na primeira vez. O modelo fica guardado no PC para as próximas músicas.'**
+  String get crModelOnce;
+
+  /// No description provided for @crClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar tudo'**
+  String get crClear;
 
   /// No description provided for @crOpening.
   ///
@@ -5697,19 +5763,19 @@ abstract class Texts {
   /// No description provided for @crEnded.
   ///
   /// In pt, this message translates to:
-  /// **'Análises terminadas em Criar músicas: {n}'**
+  /// **'Análises terminadas: {n}. Estão em Adicionar músicas, Criar do zero'**
   String crEnded(String n);
 
   /// No description provided for @crExitDo.
   ///
   /// In pt, this message translates to:
-  /// **'Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Criar músicas.'**
+  /// **'Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Adicionar músicas, Criar do zero.'**
   String get crExitDo;
 
   /// No description provided for @updateWaitCreate.
   ///
   /// In pt, this message translates to:
-  /// **'Termine a análise em Criar músicas antes de atualizar.'**
+  /// **'Termine a análise da música que está sendo criada antes de atualizar.'**
   String get updateWaitCreate;
 
   /// No description provided for @crOld.
@@ -5769,7 +5835,7 @@ abstract class Texts {
   /// No description provided for @crReadVideo.
   ///
   /// In pt, this message translates to:
-  /// **'Ler os dados'**
+  /// **'Ler o vídeo'**
   String get crReadVideo;
 
   /// No description provided for @crSearching.
@@ -5781,7 +5847,7 @@ abstract class Texts {
   /// No description provided for @crNoLyrics.
   ///
   /// In pt, this message translates to:
-  /// **'Não achei a letra. Confira o título e o artista, ou cole a letra.'**
+  /// **'Não encontrei a letra na base de dados (LRCLIB). Cole a letra aqui, uma frase por linha. Se o título ou o artista estiver errado, corrija e clique em Buscar a letra.'**
   String get crNoLyrics;
 
   /// No description provided for @crFoundLyrics.
@@ -5895,7 +5961,7 @@ abstract class Texts {
   /// No description provided for @crOrderHint.
   ///
   /// In pt, this message translates to:
-  /// **'Para letra resumida, sem os refrões repetidos. O programa ouve a voz e propõe a letra completa'**
+  /// **'O programa ouve a voz e propõe a letra completa, com os refrões repetidos, para você conferir antes das notas'**
   String get crOrderHint;
 
   /// No description provided for @crLyrics.
@@ -5913,7 +5979,7 @@ abstract class Texts {
   /// No description provided for @crLyricsHint.
   ///
   /// In pt, this message translates to:
-  /// **'Cole a letra, uma frase por linha, com tudo o que é cantado, ou clique em Buscar a letra. A busca manda só o artista e o título ao LRCLIB.'**
+  /// **'Ao ler o vídeo, o programa já busca a letra. Também dá para colar aqui, uma frase por linha, ou clicar em Buscar a letra. A busca manda só o artista e o título ao LRCLIB.'**
   String get crLyricsHint;
 
   /// No description provided for @crNeedsUvr.
@@ -5925,7 +5991,7 @@ abstract class Texts {
   /// No description provided for @crDownload.
   ///
   /// In pt, this message translates to:
-  /// **'Na primeira vez o programa baixa o modelo de análise: {size}.'**
+  /// **'Só na primeira vez o programa baixa os modelos de análise: {size}. Eles ficam guardados no PC.'**
   String crDownload(String size);
 
   /// No description provided for @crStart.

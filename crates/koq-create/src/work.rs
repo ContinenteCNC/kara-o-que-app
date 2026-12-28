@@ -268,6 +268,10 @@ fn song(shared: &Shared, dir: &Path, task: Task) -> Result<()> {
     // Só para conferir o idioma não vale baixar a rede.
     if must_listen || (p.info.voice_lang.is_none() && Model::Whisper.ready(&models)) {
         need_model(shared, &models, Model::Whisper)?;
+        // Os dois juntos: depois de conferir a letra a pessoa não espera outro download.
+        if let Some(lang) = p.info.lang {
+            need_model(shared, &models, aligner(lang))?;
+        }
         shared.say(Doing::Opening, None, None);
         let mut net = Whisper::open(&models, Place::Gpu).map_err(net_failed)?;
         shared.check()?;
@@ -289,6 +293,9 @@ fn song(shared: &Shared, dir: &Path, task: Task) -> Result<()> {
             p.info.lang = Some(Lang::from_code(code).ok_or_else(unknown)?);
             p.save()?;
         }
+        if let Some(lang) = p.info.lang {
+            need_model(shared, &models, aligner(lang))?;
+        }
         if task == Task::Listen {
             let lang = p.info.lang.map_or("", Lang::code);
             let going = |done| shared.going(Doing::Listening, done);
@@ -305,11 +312,7 @@ fn song(shared: &Shared, dir: &Path, task: Task) -> Result<()> {
         }
     }
     let lang = p.info.lang.expect("a voz já disse");
-    let model = match lang {
-        Lang::Portuguese => Model::Portuguese,
-        Lang::English => Model::English,
-    };
-    need_model(shared, &models, model)?;
+    need_model(shared, &models, aligner(lang))?;
     shared.say(Doing::Opening, None, None);
     let mut net = Aligner::open(&models, lang, Place::Gpu).map_err(net_failed)?;
     let going = |done| shared.going(Doing::Aligning, done);
@@ -324,6 +327,13 @@ fn song(shared: &Shared, dir: &Path, task: Task) -> Result<()> {
     let sung = notes::build(&syls, &curve, c);
     let options = review::options(&sung, &curve, c);
     p.finish(&Analysis { sung, options }, &curve, c)
+}
+
+fn aligner(lang: Lang) -> Model {
+    match lang {
+        Lang::Portuguese => Model::Portuguese,
+        Lang::English => Model::English,
+    }
 }
 
 /// Mono, na taxa das redes.

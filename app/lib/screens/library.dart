@@ -8,7 +8,6 @@ import '../src/rust/api/library.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'add_songs.dart';
 import 'scale.dart';
 
 enum _Filter {
@@ -79,9 +78,20 @@ extension on SongCard {
 }
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key, required this.onPick});
+  const LibraryScreen({
+    super.key,
+    required this.onPick,
+    required this.onAdd,
+    required this.onEdit,
+  });
 
   final void Function(SongCard) onPick;
+
+  /// Adicionar músicas: baixar prontas ou criar.
+  final VoidCallback onAdd;
+
+  /// Editar as notas de uma criada aqui.
+  final void Function(SongCard) onEdit;
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
@@ -102,9 +112,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
   int _selected = 0;
   _Filter _filter = _Filter.all;
 
-  /// Na tela de adicionar músicas.
-  bool _adding = false;
-
   /// No gerador de escalas.
   bool _scale = false;
 
@@ -118,16 +125,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
   void initState() {
     super.initState();
     _load();
-    songsChanged.addListener(_changed);
-  }
-
-  void _changed() {
-    if (!_adding) _load();
+    songsChanged.addListener(_load);
   }
 
   @override
   void dispose() {
-    songsChanged.removeListener(_changed);
+    songsChanged.removeListener(_load);
     _search.dispose();
     _searchFocus.dispose();
     _scroll.dispose();
@@ -224,23 +227,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
     setState(_refresh);
   }
 
-  void _add() => setState(() => _adding = true);
+  void _add() => widget.onAdd();
 
   void _createScale() => setState(() => _scale = true);
 
   @override
   Widget build(BuildContext context) {
-    if (_adding) {
-      return AddSongsScreen(
-        onBack: () {
-          setState(() {
-            _adding = false;
-            _data = null;
-          });
-          _load();
-        },
-      );
-    }
     if (_scale) {
       void back({String? txt}) {
         setState(() {
@@ -443,10 +435,35 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ),
           ),
           child: _columns(
-            SongName(
-              s.title,
-              s.duet ? tr.duetBy(s.artist) : s.artist,
-              found: s.found(_words),
+            Row(
+              children: [
+                Expanded(
+                  child: SongName(
+                    s.title,
+                    s.duet ? tr.duetBy(s.artist) : s.artist,
+                    found: s.found(_words),
+                  ),
+                ),
+                if (s.created != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: ExcludeFocus(
+                      // O foco fica na busca.
+                      child: TextButton.icon(
+                        onPressed: () {
+                          _lastTxt = s.txt;
+                          widget.onEdit(s);
+                        },
+                        icon: const Icon(Icons.edit_rounded, size: 16),
+                        label: Text(tr.crEditNotes),
+                        style: TextButton.styleFrom(
+                          foregroundColor: Palco.secondary,
+                          textStyle: inter(13, weight: FontWeight.w600),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
             Text(
               s.seconds > 0 ? clock(s.seconds) : '',

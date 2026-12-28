@@ -12,6 +12,7 @@ import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'add_songs.dart' show confirmPrepare, prepLeft, prepStepText;
+import 'create_draft.dart';
 import 'create_song.dart';
 import 'criteria.dart';
 import 'uvr_setup.dart';
@@ -22,7 +23,8 @@ String createRowText(CreateRow r) {
     null => problemText(r.error!).$1,
     CreateStep.queued => tr.crQueued,
     CreateStep.preparing => prepStepText(r.prep!),
-    CreateStep.alignerModel || CreateStep.orderModel => tr.crModel,
+    CreateStep.alignerModel => tr.crModelFit,
+    CreateStep.orderModel => tr.crModelListen,
     CreateStep.opening => tr.crOpening,
     CreateStep.language => tr.crLanguage,
     CreateStep.listening => tr.crListening,
@@ -63,7 +65,34 @@ class CreateScreen extends StatefulWidget {
 
   /// A última música aberta, para voltar a ela depois do editor.
   static String? _last;
-  static void forget() => _last = null;
+
+  /// Sair de Criar músicas e voltar cai na mesma tela.
+  static _Page _page = _Page.list;
+
+  /// A lista da última vez, para a tela não piscar enquanto a nova é lida.
+  static CreateHome? _seen;
+
+  /// Abre direto uma música.
+  static void open(String dir) {
+    _last = dir;
+    _page = _Page.list;
+  }
+
+  /// Entrar por "Criar do zero": de onde parou, a não ser que a última aberta já tenha ficado pronta.
+  static void enter(List<CreateCard> done) {
+    if (done.any((s) => s.dir == _last)) _last = null;
+  }
+
+  /// A música nova pela metade.
+  static void openDraft() => _page = _Page.form;
+
+  static void forget() {
+    _last = null;
+    _page = _Page.list;
+    _seen = null;
+    SongDraft.now = SongDraft();
+    CreatedSongScreen.forget();
+  }
 
   @override
   State<CreateScreen> createState() => _CreateScreenState();
@@ -72,10 +101,10 @@ class CreateScreen extends StatefulWidget {
 enum _Page { list, form, criteria, old }
 
 class _CreateScreenState extends State<CreateScreen> {
-  _Page _page = _Page.list;
-  CreateHome? _home;
+  _Page get _page => CreateScreen._page;
+  CreateHome? _home = CreateScreen._seen;
   Object? _error;
-  List<CreateRow> _rows = const [];
+  List<CreateRow> _rows = createStatus();
   late final Timer _watch;
 
   @override
@@ -111,7 +140,7 @@ class _CreateScreenState extends State<CreateScreen> {
       final home = await createHome();
       if (mounted) {
         setState(() {
-          _home = home;
+          _home = CreateScreen._seen = home;
           _error = null;
         });
       }
@@ -121,14 +150,15 @@ class _CreateScreenState extends State<CreateScreen> {
   }
 
   void _show(_Page page) {
-    setState(() => _page = page);
+    setState(() => CreateScreen._page = page);
     _load();
   }
 
   void _open(String? dir) {
     setState(() {
       CreateScreen._last = dir;
-      _page = _Page.list;
+      CreateScreen._page = _Page.list;
+      _rows = createStatus();
     });
     _load();
   }
@@ -175,6 +205,7 @@ class _CreateScreenState extends State<CreateScreen> {
         row: _rows.where((r) => r.dir == dir).firstOrNull,
         onEdit: widget.onEdit,
         onSing: widget.onSing,
+        onStarted: _look,
         onBack: () => _open(null),
       );
     }
@@ -194,23 +225,17 @@ class _CreateScreenState extends State<CreateScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    tr.sectionCreate,
-                    style: sora(36, FontWeight.w800),
-                  ),
-                ),
-                StageButton(
-                  tr.crNew,
-                  icon: Icons.add_rounded,
-                  letter: 'N',
-                  primary: true,
-                  autofocus: home.songs.isEmpty,
-                  onPressed: () => _show(_Page.form),
-                ),
-              ],
+            BackTitle(
+              tr.sectionCreate,
+              onBack: widget.onBack,
+              action: StageButton(
+                tr.crNew,
+                icon: Icons.add_rounded,
+                letter: 'N',
+                primary: true,
+                autofocus: home.songs.isEmpty,
+                onPressed: () => _show(_Page.form),
+              ),
             ),
             const SizedBox(height: 8),
             Text(tr.crIntro, style: inter(14, color: Palco.secondary)),
@@ -359,16 +384,14 @@ class _OldSongsState extends State<_OldSongs> {
   @override
   Widget build(BuildContext context) {
     final now = _bringing;
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.escape): widget.onBack,
-      },
+    return BackPage(
+      onBack: widget.onBack,
       child: StagePage(
         keys: [('↑ ↓', tr.keyChoose), ('Esc', tr.keyBack)],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tr.crOldTitle, style: sora(36, FontWeight.w800)),
+            BackTitle(tr.crOldTitle, onBack: widget.onBack),
             const SizedBox(height: 8),
             Text(tr.crOldWhat, style: inter(14, color: Palco.secondary)),
             const SizedBox(height: 16),
@@ -437,128 +460,74 @@ class _Form extends StatefulWidget {
 }
 
 class _FormState extends State<_Form> {
-  final _title = TextEditingController();
-  final _artist = TextEditingController();
-  final _link = TextEditingController();
-  final _lyrics = TextEditingController();
-  String? _music;
-  String? _vocals;
-  String? _instrumental;
+  SongDraft get _d => SongDraft.now;
 
-  /// `null` = descobrir pela letra ou pela voz.
-  String? _language;
-  bool _order = false;
-  double? _seconds;
-  FoundLyrics? _found;
-  String? _busy;
-  String? _message;
+  @override
+  void initState() {
+    super.initState();
+    _d.addListener(_changed);
+  }
 
   @override
   void dispose() {
-    for (final c in [_title, _artist, _link, _lyrics]) {
-      c.dispose();
-    }
+    _d.removeListener(_changed);
     super.dispose();
   }
 
-  Future<void> _work(String what, Future<void> Function() job) async {
-    if (_busy != null) return;
-    setState(() {
-      _busy = what;
-      _message = null;
-    });
-    try {
-      await job();
-    } catch (e) {
-      final (title, detail) = problemText(e);
-      _message = '$title. $detail';
-    }
-    if (mounted) setState(() => _busy = null);
+  void _changed() => setState(() {});
+
+  void _fresh() {
+    _d.removeListener(_changed);
+    SongDraft.now = SongDraft()..addListener(_changed);
+    _changed();
   }
 
-  Future<void> _read() => _work(tr.crReading, () async {
-    final v = await readVideo(link: _link.text);
-    if (!mounted) return;
-    _title.text = v.title;
-    _artist.text = v.artist;
-    _seconds = v.seconds;
-    _message = tr.crRead(v.videoTitle, clock(v.seconds));
-  });
-
-  Future<void> _search() => _work(tr.crSearching, () async {
-    final found = await findLyrics(
-      artist: _artist.text,
-      title: _title.text,
-      seconds: _seconds,
-    );
-    if (!mounted) return;
-    if (found == null) {
-      _message = tr.crNoLyrics;
-      return;
-    }
-    _found = found;
-    _lyrics.text = found.text;
-    // A letra de lá já é a completa, na ordem.
-    _order = false;
-    _message = [
-      tr.crFoundLyrics('${found.artist} - ${found.title}', found.album),
-      if (_seconds != null && !found.sameLength)
-        tr.crOtherLength(clock(found.seconds), clock(_seconds!)),
-    ].join(' ');
-  });
-
   Future<void> _pick(String title, void Function(String) keep) async {
-    final file = await pickAudioFile(title: title, from: _music ?? _vocals);
-    if (file == null || !mounted) return;
+    final d = _d;
+    final file = await pickAudioFile(title: title, from: d.music ?? d.vocals);
+    if (file == null) return;
     final seconds = await audioSeconds(file: file);
-    if (!mounted) return;
-    setState(() {
+    d.change(() {
       keep(file);
-      _seconds ??= seconds;
+      d.seconds ??= seconds;
     });
   }
 
   Future<void> _create() async {
-    final link = _link.text.trim();
+    final d = _d;
     // Baixar ou separar: o mesmo aviso de Adicionar músicas.
-    if (_vocals == null) {
+    if (d.vocals == null) {
       try {
         final now = await inbox(english: widget.english);
         if (!mounted || !await confirmPrepare(context, now)) return;
       } catch (e) {
-        if (mounted) setState(() => _message = problemText(e).$1);
+        d.change(() => d.message = problemText(e).$1);
         return;
       }
     }
-    String? dir;
-    await _work(tr.crCreating, () async {
-      // Letra mexida à mão já não é a do site.
-      final from = _found?.text == _lyrics.text ? _found : null;
-      dir = await createSong(
-        new_: NewSong(
-          title: _title.text,
-          artist: _artist.text,
-          language: _language,
-          lyrics: _lyrics.text,
-          checkOrder: _order,
-          video: link.isEmpty ? null : link,
-          music: _music,
-          vocals: _vocals,
-          instrumental: _instrumental,
-          lyricsArtist: from?.artist,
-          lyricsTitle: from?.title,
-        ),
-      );
-    });
-    if (dir != null && mounted) widget.onDone(dir!);
+    final dir = await d.create();
+    if (dir == null) return;
+    if (mounted) {
+      // Os campos ainda estão na tela: o rascunho novo entra quando ela sair.
+      _d.removeListener(_changed);
+      SongDraft.now = SongDraft();
+      widget.onDone(dir);
+      return;
+    }
+    SongDraft.now = SongDraft();
+    // Saiu de Criar músicas enquanto criava: a volta é para a música.
+    if (CreateScreen._page == _Page.form) {
+      CreateScreen._page = _Page.list;
+      CreateScreen._last = dir;
+    }
   }
 
   /// O que ainda vai ser baixado para esta música.
   BigInt _download() {
     final h = widget.home;
-    final lang = _language ?? guessLanguage(lyrics: _lyrics.text);
+    final lang = _d.language ?? guessLanguage(lyrics: _d.lyrics.text);
     var bytes = lang == 'en' ? h.englishBytes : h.portugueseBytes;
-    if (lang == null || _order) bytes += h.orderBytes;
+    if (lang == null || _d.order) bytes += h.orderBytes;
     return bytes;
   }
 
@@ -577,7 +546,6 @@ class _FormState extends State<_Form> {
       border: softBorder,
       enabledBorder: softBorder,
     ),
-    onChanged: (_) => setState(() {}),
     onSubmitted: onEnter == null ? null : (_) => onEnter(),
   );
 
@@ -595,7 +563,7 @@ class _FormState extends State<_Form> {
         ),
         IconButton(
           tooltip: tr.crTakeOff,
-          onPressed: () => setState(() => keep(null)),
+          onPressed: () => _d.change(() => keep(null)),
           icon: const Icon(Icons.close_rounded, size: 18),
         ),
       ],
@@ -604,24 +572,29 @@ class _FormState extends State<_Form> {
 
   @override
   Widget build(BuildContext context) {
-    final free = _busy == null;
+    final d = _d;
+    final free = d.busy == null;
     final named =
-        _title.text.trim().isNotEmpty && _artist.text.trim().isNotEmpty;
-    final audio =
-        _link.text.trim().isNotEmpty || _music != null || _vocals != null;
-    final ready = named && audio && _lyrics.text.trim().isNotEmpty;
-    final needsUvr = _vocals == null && !widget.home.uvr;
+        d.title.text.trim().isNotEmpty && d.artist.text.trim().isNotEmpty;
+    final linked = d.link.text.trim().isNotEmpty;
+    final audio = linked || d.music != null || d.vocals != null;
+    final ready = named && audio && d.lyrics.text.trim().isNotEmpty;
+    final needsUvr = d.vocals == null && !widget.home.uvr;
     final bytes = _download();
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.escape): widget.onBack,
-      },
+    return BackPage(
+      onBack: widget.onBack,
       child: StagePage(
         keys: [('Tab', tr.crNextField), ('Esc', tr.keyBack)],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tr.crNew, style: sora(32, FontWeight.w800)),
+            BackTitle(
+              tr.crNew,
+              onBack: widget.onBack,
+              action: d.empty || !free
+                  ? null
+                  : _Button(onPressed: _fresh, child: Text(tr.crClear)),
+            ),
             const SizedBox(height: 14),
             Expanded(
               child: Row(
@@ -640,16 +613,14 @@ class _FormState extends State<_Form> {
                             children: [
                               Expanded(
                                 child: _field(
-                                  _link,
+                                  d.link,
                                   tr.crLink,
                                   autofocus: true,
-                                  onEnter: _read,
+                                  onEnter: linked ? d.read : null,
                                 ),
                               ),
                               _Button(
-                                onPressed: free && _link.text.trim().isNotEmpty
-                                    ? _read
-                                    : null,
+                                onPressed: free && linked ? d.read : null,
                                 child: Text(tr.crReadVideo),
                               ),
                             ],
@@ -658,16 +629,16 @@ class _FormState extends State<_Form> {
                             tr.crOrFiles,
                             style: inter(13, color: Palco.secondary),
                           ),
-                          _file(tr.crMusicFile, _music, (f) => _music = f),
-                          _file(tr.crVoiceFile, _vocals, (f) => _vocals = f),
-                          if (_vocals != null)
+                          _file(tr.crMusicFile, d.music, (f) => d.music = f),
+                          _file(tr.crVoiceFile, d.vocals, (f) => d.vocals = f),
+                          if (d.vocals != null)
                             _file(
                               tr.crBandFile,
-                              _instrumental,
-                              (f) => _instrumental = f,
+                              d.instrumental,
+                              (f) => d.instrumental = f,
                             ),
-                          _field(_title, tr.crTitle),
-                          _field(_artist, tr.crArtist),
+                          _field(d.title, tr.crTitle),
+                          _field(d.artist, tr.crArtist),
                           ChoiceRow<String?>(
                             tr.crSongLanguage,
                             width: 200,
@@ -676,14 +647,14 @@ class _FormState extends State<_Form> {
                               ('pt', tr.crLangPt),
                               ('en', tr.crLangEn),
                             ],
-                            value: _language,
-                            onChanged: (l) => setState(() => _language = l),
+                            value: d.language,
+                            onChanged: (l) => d.change(() => d.language = l),
                           ),
                           SwitchRow(
                             tr.crOrder,
                             hint: tr.crOrderHint,
-                            value: _order,
-                            onChanged: (on) => setState(() => _order = on),
+                            value: d.order,
+                            onChanged: (on) => d.change(() => d.order = on),
                           ),
                         ],
                       ),
@@ -703,17 +674,18 @@ class _FormState extends State<_Form> {
                               ),
                             ),
                             _Button(
-                              onPressed: free && named ? _search : null,
+                              onPressed: free && named ? d.search : null,
                               child: Text(tr.crFindLyrics),
                             ),
                           ],
                         ),
-                        Expanded(
-                          child: LyricsField(
-                            _lyrics,
-                            hint: tr.crLyricsHint,
-                            onChanged: () => setState(() {}),
+                        if (d.notFound && d.lyrics.text.trim().isEmpty)
+                          Text(
+                            tr.crNoLyrics,
+                            style: inter(14, color: Palco.amber),
                           ),
+                        Expanded(
+                          child: LyricsField(d.lyrics, hint: tr.crLyricsHint),
                         ),
                       ],
                     ),
@@ -726,20 +698,30 @@ class _FormState extends State<_Form> {
               spacing: 16,
               children: [
                 Expanded(
-                  child: Text(
-                    _busy ??
-                        _message ??
-                        (needsUvr
-                            ? tr.crNeedsUvr
-                            : (bytes > BigInt.zero
-                                  ? tr.crDownload(bytesText(bytes))
-                                  : '')),
-                    style: inter(
-                      13,
-                      color: _message == null ? Palco.secondary : Palco.amber,
-                    ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 4,
+                    children: [
+                      if (d.busy ?? d.message case final text?)
+                        Text(
+                          text,
+                          style: inter(
+                            13,
+                            color: free ? Palco.amber : Palco.turquoise,
+                          ),
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      if (needsUvr || bytes > BigInt.zero)
+                        Text(
+                          needsUvr
+                              ? tr.crNeedsUvr
+                              : tr.crDownload(bytesText(bytes)),
+                          style: inter(13, color: Palco.secondary),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                    ],
                   ),
                 ),
                 if (needsUvr) const UvrButton(primary: false),

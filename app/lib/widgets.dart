@@ -312,6 +312,59 @@ class Steps extends StatelessWidget {
   );
 }
 
+/// Uma tela de onde Esc sempre volta, mesmo sem nada escolhido nela ou depois de o botão escolhido se apagar.
+class BackPage extends StatefulWidget {
+  const BackPage({super.key, required this.onBack, required this.child});
+
+  final VoidCallback onBack;
+  final Widget child;
+
+  @override
+  State<BackPage> createState() => _BackPageState();
+}
+
+class _BackPageState extends State<BackPage> {
+  final _scope = FocusScopeNode(
+    traversalEdgeBehavior: TraversalEdgeBehavior.parentScope,
+    directionalTraversalEdgeBehavior: TraversalEdgeBehavior.parentScope,
+  );
+
+  @override
+  void dispose() {
+    _scope.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CallbackShortcuts(
+    bindings: {const SingleActivator(LogicalKeyboardKey.escape): widget.onBack},
+    child: FocusScope(node: _scope, autofocus: true, child: widget.child),
+  );
+}
+
+/// Título de uma tela aberta a partir de outra, com a seta de voltar.
+class BackTitle extends StatelessWidget {
+  const BackTitle(this.title, {super.key, required this.onBack, this.action});
+
+  final String title;
+  final VoidCallback onBack;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: 10,
+    children: [
+      IconButton(
+        tooltip: tr.back,
+        onPressed: onBack,
+        icon: const Icon(Icons.arrow_back_rounded),
+      ),
+      Expanded(child: Text(title, style: sora(32, FontWeight.w800))),
+      ?action,
+    ],
+  );
+}
+
 /// Conteúdo de uma seção, com as teclas no rodapé.
 class StagePage extends StatelessWidget {
   const StagePage({

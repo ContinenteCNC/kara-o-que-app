@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'online.dart';
 import 'rows.dart';
+import 'screens/add_choice.dart';
+import 'screens/add_songs.dart';
 import 'screens/before.dart';
 import 'screens/create.dart';
 import 'screens/editor.dart';
@@ -40,7 +42,6 @@ enum Section {
   library(Icons.mic_rounded),
   recordings(Icons.album_outlined),
   scores(Icons.emoji_events_outlined),
-  create(Icons.edit_note_rounded),
   settings(Icons.settings_outlined);
 
   const Section(this.icon);
@@ -52,10 +53,12 @@ enum Section {
     library => tr.sectionSing,
     recordings => tr.sectionRecordings,
     scores => tr.sectionScores,
-    create => tr.sectionCreate,
     settings => tr.sectionSettings,
   };
 }
+
+/// As telas de Adicionar músicas, dentro de Cantar (pedido do dono, 0.35.1).
+enum _Adding { choose, ready, create }
 
 /// Uma música aberta para cantar.
 class OpenSong {
@@ -124,7 +127,10 @@ class _HomeState extends State<Home> {
   bool _playingShared = false;
 
   /// Uma música criada aqui, aberta no editor de notas.
-  CreateSong? _editing;
+  ({String dir, String title})? _editing;
+
+  /// Em Adicionar músicas; `null` = na lista de Cantar.
+  _Adding? _adding;
 
   /// A evolução das notas de uma música, por cima do Placar ou do resultado.
   Evolution? _evolution;
@@ -448,7 +454,7 @@ class _HomeState extends State<Home> {
     if (ended.isEmpty) return;
     songsChanged.value++;
     final open = _open;
-    if (open != null && open.singing || _section == Section.create) return;
+    if (open != null && open.singing || _adding == _Adding.create) return;
     _tell(tr.crEnded('${ended.length}'));
   }
 
@@ -501,9 +507,28 @@ class _HomeState extends State<Home> {
     _closeSong();
     setState(() {
       _section = section;
+      _adding = null;
       _playing = null;
       _evolution = null;
     });
+  }
+
+  void _add(_Adding page) => setState(() => _adding = page);
+
+  void _edit(String dir, String artist, String title) {
+    // Sendo refeita agora: as correções seriam em notas que vão mudar.
+    if (createStatus().any((r) => r.dir == dir && r.step != null)) {
+      _tell(tr.errSongBusy);
+      return;
+    }
+    setState(() => _editing = (dir: dir, title: '$artist - $title'));
+  }
+
+  /// O andamento na barra lateral leva à música que está sendo criada.
+  Future<void> _seeCreating(String dir) async {
+    CreateScreen.open(dir);
+    await _go(Section.library);
+    if (mounted && _open == null) _add(_Adding.create);
   }
 
   void _closeSong() {
@@ -634,6 +659,7 @@ class _HomeState extends State<Home> {
     setState(() {
       _open = open;
       _section = Section.library;
+      _adding = null;
     });
     await _load(open);
   }
@@ -853,13 +879,31 @@ class _HomeState extends State<Home> {
       return EditorScreen(
         key: ValueKey(song.dir),
         dir: song.dir,
-        title: '${song.artist} - ${song.title}',
+        title: song.title,
         onBack: () => setState(() => _editing = null),
       );
     }
     return switch (_section) {
       // Cantar começa pela música: não há uma seção à parte para isso (pedido do dono, 0.27.1).
-      Section.library => LibraryScreen(onPick: _pick),
+      Section.library => switch (_adding) {
+        null => LibraryScreen(
+          onPick: _pick,
+          onAdd: () => _add(_Adding.choose),
+          onEdit: (s) => _edit(s.created!, s.artist, s.title),
+        ),
+        _Adding.choose => AddChoiceScreen(
+          onReady: () => _add(_Adding.ready),
+          onCreate: () => _add(_Adding.create),
+          onBack: home,
+        ),
+        _Adding.ready => AddSongsScreen(onBack: () => _add(_Adding.choose)),
+        _Adding.create => CreateScreen(
+          english: _english,
+          onEdit: (s) => _edit(s.dir, s.artist, s.title),
+          onSing: _singCreated,
+          onBack: () => _add(_Adding.choose),
+        ),
+      },
       Section.recordings => RecordingsScreen(
         singer: _singer?.name,
         onOpen: _play,
@@ -870,12 +914,6 @@ class _HomeState extends State<Home> {
         onHear: _hear,
         onEvolution: (card) =>
             setState(() => _evolution = Evolution(card, singer: _singer?.id)),
-        onBack: home,
-      ),
-      Section.create => CreateScreen(
-        english: _english,
-        onEdit: (song) => setState(() => _editing = song),
-        onSing: _singCreated,
         onBack: home,
       ),
       Section.settings => SettingsScreen(
@@ -914,6 +952,7 @@ class _HomeState extends State<Home> {
                 current: open != null ? Section.library : _section,
                 singer: _singer,
                 onGo: _go,
+                onCreating: _seeCreating,
                 usdb: _usdb,
                 creating: _creating,
                 uvr: _uvr,
@@ -937,6 +976,7 @@ class _Sidebar extends StatelessWidget {
     required this.current,
     required this.singer,
     required this.onGo,
+    required this.onCreating,
     this.usdb,
     this.creating = const [],
     this.uvr,
@@ -947,6 +987,7 @@ class _Sidebar extends StatelessWidget {
   final Section current;
   final Singer? singer;
   final void Function(Section) onGo;
+  final void Function(String dir) onCreating;
   final UsdbQueue? usdb;
   final List<CreateRow> creating;
   final UvrSetupStatus? uvr;
@@ -1048,7 +1089,7 @@ class _Sidebar extends StatelessWidget {
                       case final row?)
                     InkWell(
                       canRequestFocus: false,
-                      onTap: () => onGo(Section.create),
+                      onTap: () => onCreating(row.dir),
                       child: _progress(tr.sectionCreate, createRowText(row)),
                     ),
                   if (_usdbLine() case final line?)

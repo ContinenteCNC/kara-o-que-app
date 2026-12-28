@@ -3133,6 +3133,33 @@ class TextsEn extends Texts {
   String get sectionCreate => 'Create songs';
 
   @override
+  String get addReady => 'I have it or want to download it ready';
+
+  @override
+  String get addReadyWhat =>
+      'UltraStar songs already made: search USDB, prepare downloaded files or add a folder of yours.';
+
+  @override
+  String get addCreate => 'Create from scratch';
+
+  @override
+  String get addCreateWhat =>
+      'From a YouTube link or a file, plus the lyrics. The program separates the voice and makes the notes.';
+
+  @override
+  String get addGoOn => 'Continue where you left off';
+
+  @override
+  String get addDraft => 'New song, not created yet';
+
+  @override
+  String get crEditNotes => 'Edit notes';
+
+  @override
+  String get crModelOnceLang =>
+      'This download happens only for the first song in each language. The model stays on this PC for the next ones.';
+
+  @override
   String get crIntro =>
       'Turns a recording and its lyrics into a song to sing. The program separates the voice, fits each syllable and hears the pitch; then you can fix the notes.';
 
@@ -3185,7 +3212,17 @@ class TextsEn extends Texts {
   String get crQueued => 'In the queue';
 
   @override
-  String get crModel => 'Downloading the analysis model';
+  String get crModelFit => 'Downloading the model that fits the lyrics';
+
+  @override
+  String get crModelListen => 'Downloading the model that listens to the voice';
+
+  @override
+  String get crModelOnce =>
+      'This download happens only the first time. The model stays on this PC for the next songs.';
+
+  @override
+  String get crClear => 'Clear all';
 
   @override
   String get crOpening => 'Loading the model';
@@ -3207,7 +3244,7 @@ class TextsEn extends Texts {
 
   @override
   String crEnded(String n) {
-    return 'Analyses finished in Create songs: $n';
+    return 'Analyses finished: $n. They are in Add songs, Create from scratch';
   }
 
   @override
@@ -3255,14 +3292,14 @@ class TextsEn extends Texts {
   }
 
   @override
-  String get crReadVideo => 'Read details';
+  String get crReadVideo => 'Read the video';
 
   @override
   String get crSearching => 'Looking for the lyrics…';
 
   @override
   String get crNoLyrics =>
-      'No lyrics found. Check the title and the artist, or paste the lyrics.';
+      'The lyrics are not in the database (LRCLIB). Paste them here, one phrase per line. If the title or the artist is wrong, fix it and click Find lyrics.';
 
   @override
   String crFoundLyrics(String song, String album) {
@@ -3324,7 +3361,7 @@ class TextsEn extends Texts {
 
   @override
   String get crOrderHint =>
-      'For shortened lyrics, without the repeated choruses. The program listens to the voice and proposes the full lyrics';
+      'The program listens to the voice and proposes the full lyrics, with the repeated choruses, for you to check before the notes';
 
   @override
   String get crLyrics => 'Lyrics';
@@ -3334,7 +3371,7 @@ class TextsEn extends Texts {
 
   @override
   String get crLyricsHint =>
-      'Paste the lyrics, one phrase per line, with everything that is sung, or click Find lyrics. The search sends only the artist and the title to LRCLIB.';
+      'Reading the video also looks for the lyrics. You can paste them here too, one phrase per line, or click Find lyrics. The search sends only the artist and the title to LRCLIB.';
 
   @override
   String get crNeedsUvr =>
@@ -3342,7 +3379,7 @@ class TextsEn extends Texts {
 
   @override
   String crDownload(String size) {
-    return 'The first time, the program downloads the analysis model: $size.';
+    return 'Only the first time, the program downloads the analysis models: $size. They stay on this PC.';
   }
 
   @override

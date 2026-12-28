@@ -156,6 +156,13 @@ impl Project {
     }
 
     /// Cria a pasta da música em `root` e copia para ela os áudios escolhidos.
+    /// A pasta da música criada aqui de que este `.txt` é o resultado.
+    pub fn of_txt(txt: &Path) -> Option<PathBuf> {
+        let dir = txt.parent()?;
+        let ours = txt.file_stem() == dir.file_name() && dir.join(FOLDER).join(INFO).is_file();
+        ours.then(|| dir.to_path_buf())
+    }
+
     pub fn create(root: &Path, new: New) -> Result<Self> {
         let tidy = |t: &str| t.split_whitespace().collect::<Vec<_>>().join(" ");
         let (title, artist) = (tidy(&new.title), tidy(&new.artist));

@@ -1,5 +1,19 @@
 # Histórico
 
+## 0.35.1 (2026-12-28)
+
+Criar músicas, depois do teste do dono:
+
+- Criar músicas saiu do menu lateral. **Adicionar músicas**, em Cantar, agora tem dois caminhos: "Já tenho ou quero baixar pronta" e
+  "Criar do zero", com as criações pela metade para continuar. Configurações voltou para Ctrl+4.
+- As músicas criadas aqui têm "Editar notas" na lista de Cantar.
+- Critérios: Esc, o rodapé e a seta voltam. Antes nada na tela tinha o foco, e a tecla se perdia.
+- "Conferir a ordem da letra pela voz" vem ligado, tenha a letra vindo da internet ou não.
+- Ler o vídeo já busca a letra. Se ela não estiver na base de dados, o programa pede para colar.
+- Sair no meio e voltar continua de onde parou: os campos da música nova, uma busca em andamento e a letra em conferência.
+- A tela com "Analisar" não pisca mais ao voltar nem quando a análise termina.
+- Os dois modelos da análise são baixados juntos, antes de conferir a letra, e a tela diz que é só na primeira vez.
+
 ## 0.35.0 (2026-12-28)
 
 - **Criar músicas** (pedido do dono): o Kara-o-que Studio agora é uma parte do programa, em Rust e Flutter, sem Python. Do link do

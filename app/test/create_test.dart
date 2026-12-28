@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -6,6 +7,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kara_o_que/screens/create.dart';
+import 'package:kara_o_que/screens/create_draft.dart';
 import 'package:kara_o_que/screens/create_song.dart';
 import 'package:kara_o_que/screens/criteria.dart';
 import 'package:kara_o_que/screens/editor.dart';
@@ -142,6 +144,8 @@ class _Rust extends Fake implements RustLibApi {
   CreateStage stage = CreateStage.ready;
   List<Criterion> criteria = const [];
   NewSong? made;
+  bool inDatabase = true;
+  Completer<void>? wait;
   String? options;
 
   @override
@@ -238,14 +242,18 @@ class _Rust extends Fake implements RustLibApi {
     required String artist,
     required String title,
     double? seconds,
-  }) async => const FoundLyrics(
-    text: 'lua cheia\nmar azul',
-    artist: 'Banda',
-    title: 'Lua cheia',
-    album: 'Disco',
-    seconds: 230,
-    sameLength: false,
-  );
+  }) async {
+    await wait?.future;
+    if (!inDatabase) return null;
+    return const FoundLyrics(
+      text: 'lua cheia\nmar azul',
+      artist: 'Banda',
+      title: 'Lua cheia',
+      album: 'Disco',
+      seconds: 230,
+      sameLength: false,
+    );
+  }
 
   @override
   String? crateApiCreateGuessLanguage({required String lyrics}) => 'pt';
@@ -560,12 +568,133 @@ void main() {
     await tester.pump();
     await tester.tap(find.text(tr.crReadVideo));
     await tester.pumpAndSettle();
+    // A letra vem junto, e a conferência pela voz continua ligada.
     expect(find.text('Lua cheia'), findsOneWidget);
-    await tester.tap(find.text(tr.crFindLyrics));
-    await tester.pumpAndSettle();
+    expect(find.text('lua cheia\nmar azul'), findsOneWidget);
     expect(find.textContaining('3:50'), findsOneWidget);
+    expect(SongDraft.now.order, isTrue);
+    expect(find.text(tr.crDownload('2,88 GB')), findsOneWidget);
     await see(tester, 'nova');
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('música nova: letra que não está na base pede para colar', (
+    tester,
+  ) async {
+    rust.inDatabase = false;
+    await show(tester, list());
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'https://youtu.be/x');
+    await tester.pump();
+    await tester.tap(find.text(tr.crReadVideo));
+    await tester.pumpAndSettle();
+    expect(find.text(tr.crNoLyrics), findsOneWidget);
+    await see(tester, 'sem-letra');
+    // A colada à mão não é trocada por uma leitura nova.
+    await tester.enterText(find.byType(TextField).last, 'minha letra');
+    rust.inDatabase = true;
+    await tester.pump();
+    expect(find.text(tr.crNoLyrics), findsNothing);
+    await tester.tap(find.text(tr.crReadVideo));
+    await tester.pumpAndSettle();
+    expect(SongDraft.now.lyrics.text, 'minha letra');
+  });
+
+  testWidgets('sair no meio e voltar: continua de onde parou', (tester) async {
+    await show(tester, list());
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'https://youtu.be/x');
+    await tester.pump();
+    rust.wait = Completer();
+    await tester.tap(find.text(tr.crReadVideo));
+    await tester.pump();
+    await show(tester, const SizedBox());
+    // A busca termina com a pessoa em outra tela.
+    rust.wait!.complete();
+    await tester.pumpAndSettle();
+    await show(tester, list());
+    expect(find.text('https://youtu.be/x'), findsOneWidget);
+    expect(find.text('lua cheia\nmar azul'), findsOneWidget);
+    await tester.tap(find.text(tr.crClear));
+    await tester.pumpAndSettle();
+    expect(find.text('https://youtu.be/x'), findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text(tr.crOpen), findsOneWidget);
+    expect(rust.done, isEmpty);
+
+    // A letra mexida na conferência também fica.
+    rust.stage = CreateStage.lyrics;
+    await tester.tap(find.text(tr.crOpen));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'outra');
+    await show(tester, const SizedBox());
+    await show(tester, list());
+    expect(find.text('outra'), findsOneWidget);
+  });
+
+  testWidgets('voltar com a análise andando não mostra outra tela', (
+    tester,
+  ) async {
+    rust.stage = CreateStage.new_;
+    await show(tester, list());
+    await tester.tap(find.text(tr.crOpen));
+    await tester.pumpAndSettle();
+    expect(find.text(tr.crStart), findsOneWidget);
+    rust.rows = const [
+      CreateRow(dir: 'a', step: CreateStep.orderModel, done: .4, seconds: 8),
+    ];
+    await tester.pump(const Duration(milliseconds: 300));
+    await see(tester, 'baixando');
+    expect(find.text(tr.crModelOnce), findsOneWidget);
+    await show(tester, const SizedBox());
+    Widget screen() => MaterialApp(
+      theme: palcoTheme(),
+      builder: (_, child) => StageScale(child: child!),
+      home: Scaffold(body: list()),
+    );
+    await tester.pumpWidget(screen());
+    for (var i = 0; i < 4; i++) {
+      expect(find.text(tr.crStart), findsNothing);
+      expect(find.textContaining(tr.crModelListen), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    // Ao terminar, nada de velho aparece antes da tela seguinte.
+    rust
+      ..rows = const []
+      ..stage = CreateStage.ready;
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 25));
+      expect(find.text(tr.crStart), findsNothing);
+    }
+    expect(find.text(tr.crEdit), findsOneWidget);
+  });
+
+  testWidgets('critérios: volta com Esc, no rodapé e pela seta', (
+    tester,
+  ) async {
+    await show(tester, list());
+    final back = [
+      () => tester.sendKeyEvent(LogicalKeyboardKey.escape),
+      () => tester.tap(find.text('Esc')),
+      () => tester.tap(find.byTooltip(tr.back)),
+      () async {
+        await tester.tap(find.text(groupTitle(CriterionGroup.edges)).first);
+        await tester.pumpAndSettle();
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      },
+    ];
+    for (final go in back) {
+      await tester.tap(find.text(tr.crCriteriaChanged('1')));
+      await tester.pumpAndSettle();
+      expect(find.byType(CriteriaScreen), findsOneWidget);
+      await go();
+      await tester.pumpAndSettle();
+      expect(find.byType(CriteriaScreen), findsNothing);
+    }
+    expect(rust.done, isEmpty);
   });
 
   testWidgets('trazer do Studio: a que falha não para as outras', (

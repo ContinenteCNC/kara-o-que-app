@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../rows.dart';
@@ -61,6 +60,7 @@ class CreatedSongScreen extends StatefulWidget {
     required this.row,
     required this.onEdit,
     required this.onSing,
+    required this.onStarted,
     required this.onBack,
   });
 
@@ -70,11 +70,31 @@ class CreatedSongScreen extends StatefulWidget {
   final CreateRow? row;
   final void Function(CreateSong) onEdit;
   final void Function(String txt) onSing;
+
+  /// Algo entrou na fila: o andamento já pode ser lido.
+  final VoidCallback onStarted;
   final VoidCallback onBack;
+
+  /// A última música lida e a letra que ficou pela metade, para voltar de onde parou.
+  static CreateSong? _seen;
+  static _Unsaved? _unsaved;
+  static void forget() {
+    _seen = null;
+    _unsaved = null;
+  }
 
   @override
   State<CreatedSongScreen> createState() => _CreatedSongScreenState();
 }
+
+/// Letra e idioma mexidos e ainda não usados. Só valem enquanto a música for a mesma de antes.
+typedef _Unsaved = ({
+  CreateSong of,
+  String lyrics,
+  String written,
+  String? language,
+  bool changing,
+});
 
 class _CreatedSongScreenState extends State<CreatedSongScreen> {
   CreateSong? _song;
@@ -86,9 +106,15 @@ class _CreatedSongScreenState extends State<CreatedSongScreen> {
   /// Mudando a letra ou o idioma de uma já pronta.
   bool _changing = false;
 
+  /// O último andamento, na tela até a música que terminou ser lida de novo.
+  CreateRow? _ended;
+
   @override
   void initState() {
     super.initState();
+    final seen = CreatedSongScreen._seen;
+    // Parada, ela pode ter terminado nesse meio tempo: só a leitura diz.
+    if (seen?.dir == widget.dir && widget.row?.step != null) _song = seen;
     _load();
   }
 
@@ -96,14 +122,42 @@ class _CreatedSongScreenState extends State<CreatedSongScreen> {
   void didUpdateWidget(CreatedSongScreen old) {
     super.didUpdateWidget(old);
     final (was, now) = (old.row?.step, widget.row?.step);
-    if (was != null && now == null) _load();
+    if (was == null || now != null) return;
+    if (widget.row == null) _ended = old.row;
+    _load();
   }
 
   @override
   void dispose() {
+    _keep();
     _lyrics.dispose();
     _written.dispose();
     super.dispose();
+  }
+
+  void _keep() {
+    final s = _song;
+    if (s == null || widget.row?.step != null || _ended != null) return;
+    final touched =
+        _changing ||
+        _lyrics.text != s.lyrics ||
+        _written.text != s.written ||
+        _language != s.language;
+    if (!touched) return;
+    CreatedSongScreen._unsaved = (
+      of: s,
+      lyrics: _lyrics.text,
+      written: _written.text,
+      language: _language,
+      changing: _changing,
+    );
+  }
+
+  void _fill(CreateSong s) {
+    _changing = false;
+    _lyrics.text = s.lyrics;
+    _written.text = s.written;
+    _language = s.language;
   }
 
   Future<void> _load() async {
@@ -111,22 +165,39 @@ class _CreatedSongScreenState extends State<CreatedSongScreen> {
       final s = await createdSong(dir: widget.dir);
       if (!mounted) return;
       setState(() {
-        _song = s;
+        _song = CreatedSongScreen._seen = s;
         _error = null;
-        _changing = false;
-        _lyrics.text = s.lyrics;
-        _written.text = s.written;
-        _language = s.language;
+        _ended = null;
+        _fill(s);
+        final u = CreatedSongScreen._unsaved;
+        if (u == null || u.of.dir != s.dir) return;
+        CreatedSongScreen._unsaved = null;
+        final same =
+            u.of.stage == s.stage &&
+            u.of.lyrics == s.lyrics &&
+            u.of.written == s.written;
+        if (!same || widget.row?.step != null) return;
+        _changing = u.changing;
+        _lyrics.text = u.lyrics;
+        _written.text = u.written;
+        _language = u.language;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = e);
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _ended = null;
+        });
+      }
     }
   }
 
   Future<void> _try(Future<void> Function() job) async {
     try {
       await job();
-      if (mounted) setState(() => _changing = false);
+      if (!mounted) return;
+      setState(() => _changing = false);
+      widget.onStarted();
     } catch (e) {
       final (title, detail) = problemText(e);
       if (mounted) tell(context, '$title. $detail');
@@ -173,6 +244,7 @@ class _CreatedSongScreenState extends State<CreatedSongScreen> {
     if (!yes) return;
     await _try(() async {
       await discardSong(dir: widget.dir);
+      _song = null;
       widget.onBack();
     });
   }
@@ -191,17 +263,16 @@ class _CreatedSongScreenState extends State<CreatedSongScreen> {
             : StageButton(tr.back, onPressed: widget.onBack),
       );
     }
-    final row = widget.row;
+    final row = widget.row ?? _ended;
     final running = row?.step != null;
     final back = _changing && !running
-        ? () => setState(() => _changing = false)
+        ? () => setState(() => _fill(s))
         : widget.onBack;
-    return CallbackShortcuts(
-      bindings: {const SingleActivator(LogicalKeyboardKey.escape): back},
+    return BackPage(
+      onBack: back,
       child: StagePage(
         keys: [('Esc', tr.keyBack)],
-        child: Focus(
-          autofocus: true,
+        child: SizedBox.expand(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 14,
@@ -273,6 +344,14 @@ class _CreatedSongScreenState extends State<CreatedSongScreen> {
             minHeight: 8,
             borderRadius: BorderRadius.circular(4),
           ),
+          if (row.step case CreateStep.orderModel || CreateStep.alignerModel)
+            Text(
+              row.step == CreateStep.orderModel
+                  ? tr.crModelOnce
+                  : tr.crModelOnceLang,
+              textAlign: TextAlign.center,
+              style: inter(14),
+            ),
           Text(
             tr.crGoOn,
             textAlign: TextAlign.center,

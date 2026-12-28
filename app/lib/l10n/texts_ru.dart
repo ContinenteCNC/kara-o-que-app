@@ -3133,6 +3133,33 @@ class TextsRu extends Texts {
   String get sectionCreate => 'Criar músicas';
 
   @override
+  String get addReady => 'Já tenho ou quero baixar pronta';
+
+  @override
+  String get addReadyWhat =>
+      'Músicas do UltraStar já feitas: buscar no USDB, preparar os arquivos baixados ou juntar uma pasta sua.';
+
+  @override
+  String get addCreate => 'Criar do zero';
+
+  @override
+  String get addCreateWhat =>
+      'Do link do YouTube ou de um arquivo, mais a letra. O programa separa a voz e faz as notas.';
+
+  @override
+  String get addGoOn => 'Continuar de onde parou';
+
+  @override
+  String get addDraft => 'Música nova, ainda não criada';
+
+  @override
+  String get crEditNotes => 'Editar notas';
+
+  @override
+  String get crModelOnceLang =>
+      'Este download só acontece na primeira música de cada idioma. O modelo fica guardado no PC para as próximas.';
+
+  @override
   String get crIntro =>
       'Transforma uma gravação e a letra numa música para cantar. O programa separa a voz, encaixa cada sílaba e ouve a altura; depois você pode corrigir as notas.';
 
@@ -3185,7 +3212,17 @@ class TextsRu extends Texts {
   String get crQueued => 'Na fila';
 
   @override
-  String get crModel => 'Baixando o modelo de análise';
+  String get crModelFit => 'Baixando o modelo que encaixa a letra';
+
+  @override
+  String get crModelListen => 'Baixando o modelo que ouve a voz';
+
+  @override
+  String get crModelOnce =>
+      'Este download só acontece na primeira vez. O modelo fica guardado no PC para as próximas músicas.';
+
+  @override
+  String get crClear => 'Limpar tudo';
 
   @override
   String get crOpening => 'Abrindo o modelo';
@@ -3207,16 +3244,16 @@ class TextsRu extends Texts {
 
   @override
   String crEnded(String n) {
-    return 'Análises terminadas em Criar músicas: $n';
+    return 'Análises terminadas: $n. Estão em Adicionar músicas, Criar do zero';
   }
 
   @override
   String get crExitDo =>
-      'Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Criar músicas.';
+      'Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Adicionar músicas, Criar do zero.';
 
   @override
   String get updateWaitCreate =>
-      'Termine a análise em Criar músicas antes de atualizar.';
+      'Termine a análise da música que está sendo criada antes de atualizar.';
 
   @override
   String crOld(String n) {
@@ -3255,14 +3292,14 @@ class TextsRu extends Texts {
   }
 
   @override
-  String get crReadVideo => 'Ler os dados';
+  String get crReadVideo => 'Ler o vídeo';
 
   @override
   String get crSearching => 'Procurando a letra…';
 
   @override
   String get crNoLyrics =>
-      'Não achei a letra. Confira o título e o artista, ou cole a letra.';
+      'Não encontrei a letra na base de dados (LRCLIB). Cole a letra aqui, uma frase por linha. Se o título ou o artista estiver errado, corrija e clique em Buscar a letra.';
 
   @override
   String crFoundLyrics(String song, String album) {
@@ -3324,7 +3361,7 @@ class TextsRu extends Texts {
 
   @override
   String get crOrderHint =>
-      'Para letra resumida, sem os refrões repetidos. O programa ouve a voz e propõe a letra completa';
+      'O programa ouve a voz e propõe a letra completa, com os refrões repetidos, para você conferir antes das notas';
 
   @override
   String get crLyrics => 'Letra';
@@ -3334,7 +3371,7 @@ class TextsRu extends Texts {
 
   @override
   String get crLyricsHint =>
-      'Cole a letra, uma frase por linha, com tudo o que é cantado, ou clique em Buscar a letra. A busca manda só o artista e o título ao LRCLIB.';
+      'Ao ler o vídeo, o programa já busca a letra. Também dá para colar aqui, uma frase por linha, ou clicar em Buscar a letra. A busca manda só o artista e o título ao LRCLIB.';
 
   @override
   String get crNeedsUvr =>
@@ -3342,7 +3379,7 @@ class TextsRu extends Texts {
 
   @override
   String crDownload(String size) {
-    return 'Na primeira vez o programa baixa o modelo de análise: $size.';
+    return 'Só na primeira vez o programa baixa os modelos de análise: $size. Eles ficam guardados no PC.';
   }
 
   @override
