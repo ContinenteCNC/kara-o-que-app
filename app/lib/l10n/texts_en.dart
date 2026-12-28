@@ -1968,6 +1968,29 @@ class TextsEn extends Texts {
       'To send it to the world ranking, this user needs to sign in to an account (\"Who is singing?\" screen, key E)';
 
   @override
+  String get jumpedShort => 'With skips';
+
+  @override
+  String get whyIncomplete =>
+      'Not on the scoreboard: the song did not reach the end';
+
+  @override
+  String get whyOff =>
+      'Not on the scoreboard: it was saved off it, or it is the guest\'s';
+
+  @override
+  String get whyOld =>
+      'Not on the scoreboard: the score uses an old calculation';
+
+  @override
+  String get whyPractice =>
+      'Not on the world ranking: less than 80% of the song was sung';
+
+  @override
+  String get whyJumped =>
+      'Not on the world ranking: a skip went over notes, forward or back';
+
+  @override
   String get uploadNotEligible =>
       'Only complete scores, with no skips and not practice, go to the world ranking';
 

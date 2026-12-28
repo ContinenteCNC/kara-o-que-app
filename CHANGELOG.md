@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.33.1 (em teste)
+
+- Voltar a música por uma parte sem notas também não tira mais a sessão do placar mundial. Só tira o pulo que passa por uma nota
+  que pontua, para a frente ou para trás. As sessões da 0.33.0 em que foi só isso passam a valer.
+- Histórico: a sessão que não pode ir ao placar ganha um ícone que diz por quê, e "Com pulos" na linha quando foi isso. O resultado
+  também diz.
+
 ## 0.33.0 (em teste)
 
 - Pular para a frente uma parte sem notas (introdução, solo) não tira mais a sessão do placar local nem do mundial. Pular por cima

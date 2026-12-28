@@ -328,6 +328,10 @@ class ResultScreen extends StatelessWidget {
       Palco.secondary,
     ),
     UploadStatus.noCurve => (tr.uploadNoCurve, Palco.secondary),
+    UploadStatus.notEligible when _jumped && !_offBoard => (
+      tr.whyJumped,
+      Palco.secondary,
+    ),
     UploadStatus.noAccount when Online.instance.available => (
       tr.uploadNoAccount,
       Palco.secondary,

@@ -107,10 +107,10 @@ struct View {
     record_failed: bool,
     /// O que atrasou o ponto da música na tela: para `travadas.log`.
     trace: Trace,
-    /// Pulos desta tentativa que a tiram do placar: para trás ou por cima de uma nota que pontua. Áudio perdido no
+    /// Pulos desta tentativa que a tiram do placar: os que passam por uma nota que pontua, para a frente ou para trás. Áudio perdido no
     /// microfone não conta.
     seeks: u32,
-    /// Música pulada sem passar por nenhuma nota (s): esses pulos não contam.
+    /// Música pulada sem passar por nenhuma nota (s; o que se voltou desconta): esses pulos não contam.
     skipped_s: f64,
     /// Amostras estouradas já vistas e quando apareceu a última: a barra fica vermelha por um tempo.
     clips: (u32, Option<Instant>),

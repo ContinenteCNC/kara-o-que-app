@@ -1986,6 +1986,29 @@ class TextsDe extends Texts {
       'Zum Senden an die Weltrangliste muss sich dieser Benutzer in einem Konto anmelden (Bildschirm „Wer singt?“, Taste E)';
 
   @override
+  String get jumpedShort => 'Mit Sprüngen';
+
+  @override
+  String get whyIncomplete =>
+      'Außerhalb der Wertung: Der Song lief nicht bis zum Ende';
+
+  @override
+  String get whyOff =>
+      'Außerhalb der Wertung: ohne Wertung gespeichert oder vom Gast gesungen';
+
+  @override
+  String get whyOld =>
+      'Außerhalb der Wertung: Die Punktzahl stammt aus einer alten Berechnung';
+
+  @override
+  String get whyPractice =>
+      'Nicht in der Weltrangliste: Weniger als 80 % des Songs wurden gesungen';
+
+  @override
+  String get whyJumped =>
+      'Nicht in der Weltrangliste: Ein Sprung ging über Noten, vorwärts oder zurück';
+
+  @override
   String get uploadNotEligible =>
       'In die Weltrangliste kommen nur vollständige Ergebnisse ohne Sprünge und ohne Übung';
 

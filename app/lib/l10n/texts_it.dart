@@ -1978,6 +1978,29 @@ class TextsIt extends Texts {
       'Per inviarlo alla classifica mondiale, questo utente deve accedere a un account (schermata «Chi canta?», tasto E)';
 
   @override
+  String get jumpedShort => 'Con salti';
+
+  @override
+  String get whyIncomplete =>
+      'Fuori classifica: la canzone non è arrivata alla fine';
+
+  @override
+  String get whyOff =>
+      'Fuori classifica: salvata fuori classifica o cantata dall\'ospite';
+
+  @override
+  String get whyOld =>
+      'Fuori classifica: il punteggio viene da un vecchio calcolo';
+
+  @override
+  String get whyPractice =>
+      'Fuori dalla classifica mondiale: è stato cantato meno dell\'80% della canzone';
+
+  @override
+  String get whyJumped =>
+      'Fuori dalla classifica mondiale: un salto è passato sopra delle note, in avanti o indietro';
+
+  @override
   String get uploadNotEligible =>
       'Nella classifica mondiale vanno solo punteggi completi, senza salti e non di allenamento';
 

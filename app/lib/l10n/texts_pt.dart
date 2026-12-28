@@ -1963,6 +1963,27 @@ class TextsPt extends Texts {
       'Para mandar ao placar mundial, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)';
 
   @override
+  String get jumpedShort => 'Com pulos';
+
+  @override
+  String get whyIncomplete => 'Não vai ao placar: a música não foi até o fim';
+
+  @override
+  String get whyOff =>
+      'Não vai ao placar: foi guardada fora dele, ou é do convidado';
+
+  @override
+  String get whyOld => 'Não vai ao placar: a nota é de um cálculo antigo';
+
+  @override
+  String get whyPractice =>
+      'Não vai ao placar mundial: menos de 80% da música foi cantada';
+
+  @override
+  String get whyJumped =>
+      'Não vai ao placar mundial: um pulo passou por cima de notas, para a frente ou para trás';
+
+  @override
   String get uploadNotEligible =>
       'Só vão ao placar mundial notas completas, sem pulos e que não são treino';
 

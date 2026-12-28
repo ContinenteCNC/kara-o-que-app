@@ -1970,6 +1970,25 @@ class TextsRu extends Texts {
       'Чтобы отправить в мировой рейтинг, этому пользователю нужно войти в учётную запись (экран «Кто поёт?», клавиша E)';
 
   @override
+  String get jumpedShort => 'С пропусками';
+
+  @override
+  String get whyIncomplete => 'Не в таблице: песня не дошла до конца';
+
+  @override
+  String get whyOff => 'Не в таблице: сохранено вне таблицы или пел гость';
+
+  @override
+  String get whyOld => 'Не в таблице: результат посчитан по старым правилам';
+
+  @override
+  String get whyPractice => 'Не в мировом рейтинге: спето меньше 80 % песни';
+
+  @override
+  String get whyJumped =>
+      'Не в мировом рейтинге: перемотка вперёд или назад прошла через ноты';
+
+  @override
   String get uploadNotEligible =>
       'В мировой рейтинг идут только полные результаты, без пропусков и не тренировки';
 

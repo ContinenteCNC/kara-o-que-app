@@ -434,7 +434,9 @@ class _ScoresScreenState extends State<ScoresScreen> {
                     else if (s.oldCount)
                       tr.oldCount
                     else if (s.practice)
-                      tr.practice,
+                      tr.practice
+                    else if (s.jumped)
+                      tr.jumpedShort,
                   ].join(),
                   style: soft,
                   overflow: TextOverflow.ellipsis,
@@ -462,7 +464,7 @@ class _ScoresScreenState extends State<ScoresScreen> {
 
 /// Ícone do ranking online numa linha do histórico; o de "pode enviar" envia com um clique.
 extension on _ScoresScreenState {
-  Widget? _uploadIcon(SessionCard s) {
+  Widget _uploadIcon(SessionCard s) {
     final better = s.upload == UploadStatus.ready ? _better[s.id] : null;
     final (icon, color) = switch (s.upload) {
       UploadStatus.ready when better != null => (
@@ -478,11 +480,10 @@ extension on _ScoresScreenState {
       UploadStatus.noRecording ||
       UploadStatus.noCurve ||
       UploadStatus.noSummary => (Icons.cloud_outlined, Palco.veil(.25)),
-      _ => (null, null),
+      UploadStatus.notEligible => (Icons.info_outline_rounded, Palco.veil(.35)),
     };
-    if (icon == null) return null;
     final text = better == null
-        ? uploadText(s.upload)
+        ? _whyNot(s) ?? uploadText(s.upload)
         : tr.shareBetter(points(better));
     final shown = Tooltip(
       message: text,
@@ -494,6 +495,18 @@ extension on _ScoresScreenState {
       child: GestureDetector(onTap: () => _send(s), child: shown),
     );
   }
+}
+
+/// Por que uma sessão não pode ir ao placar; `null` = o estado dela já diz.
+String? _whyNot(SessionCard s) {
+  if (s.upload != UploadStatus.notEligible) return null;
+  if (!s.completed) return tr.whyIncomplete;
+  if (s.tone != 0 || s.speed != 100) return tr.changedOffBoard;
+  if (!s.ranked) return tr.whyOff;
+  if (s.oldCount) return tr.whyOld;
+  if (s.practice) return tr.whyPractice;
+  if (s.jumped) return tr.whyJumped;
+  return null;
 }
 
 /// Frase do estado de uma sessão no ranking online.

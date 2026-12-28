@@ -1971,6 +1971,27 @@ class TextsUk extends Texts {
       'Щоб надіслати до світового рейтингу, цьому користувачеві треба увійти в обліковий запис (екран «Хто співає?», клавіша E)';
 
   @override
+  String get jumpedShort => 'З пропусками';
+
+  @override
+  String get whyIncomplete => 'Не в таблиці: пісня не дійшла до кінця';
+
+  @override
+  String get whyOff => 'Не в таблиці: збережено поза таблицею або співав гість';
+
+  @override
+  String get whyOld =>
+      'Не в таблиці: результат пораховано за старими правилами';
+
+  @override
+  String get whyPractice =>
+      'Не у світовому рейтингу: заспівано менше 80 % пісні';
+
+  @override
+  String get whyJumped =>
+      'Не у світовому рейтингу: перемотування вперед або назад пройшло через ноти';
+
+  @override
   String get uploadNotEligible =>
       'До світового рейтингу йдуть лише повні результати, без пропусків і не тренування';
 

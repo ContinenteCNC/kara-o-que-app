@@ -130,6 +130,9 @@ class SessionCard {
   /// Cantou menos de 80% da música.
   final bool practice;
 
+  /// Pulou ou repetiu alguma nota que pontua.
+  final bool jumped;
+
   /// Nota de uma conta antiga (o YIN, até a 0.31, ou o 1.x), que não se compara com as de hoje.
   final bool oldCount;
 
@@ -150,6 +153,7 @@ class SessionCard {
     required this.completed,
     required this.ranked,
     required this.practice,
+    required this.jumped,
     required this.oldCount,
     this.recording,
     required this.recordingDeleted,
@@ -169,6 +173,7 @@ class SessionCard {
       completed.hashCode ^
       ranked.hashCode ^
       practice.hashCode ^
+      jumped.hashCode ^
       oldCount.hashCode ^
       recording.hashCode ^
       recordingDeleted.hashCode;
@@ -190,6 +195,7 @@ class SessionCard {
           completed == other.completed &&
           ranked == other.ranked &&
           practice == other.practice &&
+          jumped == other.jumped &&
           oldCount == other.oldCount &&
           recording == other.recording &&
           recordingDeleted == other.recordingDeleted;

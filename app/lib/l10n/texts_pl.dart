@@ -1971,6 +1971,27 @@ class TextsPl extends Texts {
       'Aby wysłać do rankingu światowego, ten użytkownik musi zalogować się na konto (ekran „Kto śpiewa?”, klawisz E)';
 
   @override
+  String get jumpedShort => 'Z przeskokami';
+
+  @override
+  String get whyIncomplete => 'Poza rankingiem: utwór nie dobiegł końca';
+
+  @override
+  String get whyOff => 'Poza rankingiem: zapisano poza nim albo śpiewał gość';
+
+  @override
+  String get whyOld =>
+      'Poza rankingiem: wynik pochodzi ze starego sposobu liczenia';
+
+  @override
+  String get whyPractice =>
+      'Poza rankingiem światowym: zaśpiewano mniej niż 80% utworu';
+
+  @override
+  String get whyJumped =>
+      'Poza rankingiem światowym: przeskok objął nuty, w przód lub w tył';
+
+  @override
   String get uploadNotEligible =>
       'Do rankingu światowego trafiają tylko pełne wyniki, bez przeskoków i nie z ćwiczeń';
 

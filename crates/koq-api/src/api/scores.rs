@@ -26,6 +26,8 @@ pub struct SessionCard {
     pub ranked: bool,
     /// Cantou menos de 80% da música.
     pub practice: bool,
+    /// Pulou ou repetiu alguma nota que pontua.
+    pub jumped: bool,
     /// Nota de uma conta antiga (o YIN, até a 0.31, ou o 1.x), que não se compara com as de hoje.
     pub old_count: bool,
     /// Gravação que ainda existe.
@@ -43,6 +45,7 @@ pub fn list_sessions() -> Result<Vec<SessionCard>, AppError> {
         id: s.id,
         upload: status_of(&s, &linked),
         practice: s.is_practice(),
+        jumped: s.seeks > 0,
         old_count: s.calc != CALC,
         recording_deleted: s.recording_deleted_at.is_some(),
         recording: s.recording_json.filter(|j| Path::new(j).is_file()),

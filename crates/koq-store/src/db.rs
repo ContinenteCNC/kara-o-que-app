@@ -951,25 +951,25 @@ impl Db {
         Ok(n)
     }
 
-    /// Até a 0.32 todo pulo tirava a sessão do placar mundial. Nas guardadas para o placar, os trechos da gravação dizem
+    /// Até a 0.32 todo pulo tirava a sessão do placar mundial e, na 0.33.0, toda volta. Nas guardadas para o placar, os trechos da gravação dizem
     /// se os pulos só passaram por partes sem nota: essas passam a valer, como as de hoje. Devolve quantas mudaram.
     pub fn forgive_skipped_rests(&self) -> Result<usize> {
         let mut q = self.sql.prepare(
-            "SELECT id, recording_json, summary FROM sessions WHERE seeks > 0 AND ranked = 1 \
+            "SELECT id, recording_json, summary, karaoke_version FROM sessions WHERE seeks > 0 AND ranked = 1 \
              AND completed = 1 AND calc = ?1 AND recording_json IS NOT NULL \
-             AND karaoke_version LIKE '0.32.%'",
+             AND (karaoke_version LIKE '0.32.%' OR karaoke_version = '0.33.0')",
         )?;
-        let rows = q.query_map([CALC], |r| {
-            Ok((r.get(0)?, r.get(1)?, r.get::<_, Option<String>>(2)?))
-        })?;
-        let rows: Vec<(i64, String, Option<String>)> = rows.collect::<rusqlite::Result<_>>()?;
+        let rows = q.query_map([CALC], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?;
+        let rows: Vec<(i64, String, Option<String>, String)> =
+            rows.collect::<rusqlite::Result<_>>()?;
         let mut n = 0;
-        for (id, json, summary) in rows {
+        for (id, json, summary, version) in rows {
             let recording = Recording::open(Path::new(&json)).ok();
             let Some(skipped) = recording.and_then(|r| r.meta.rests_skipped()) else {
                 continue;
             };
-            // O tempo é conferido contra a música inteira, como se o trecho pulado tivesse tocado.
+            // O tempo é conferido contra a música inteira, como se o trecho pulado tivesse tocado. A 0.33.0 já o somava.
+            let skipped = if version == "0.33.0" { 0.0 } else { skipped };
             let summary = summary.map(|text| match crate::summary::from_json(&text) {
                 Some(mut s) => {
                     s.elapsed_s += skipped;
@@ -1181,15 +1181,18 @@ mod tests {
         };
         // Introdução e solo pulados: 5 s + 25 s.
         let clean = add(1, &[[0, 300], [800, 500], [3800, 2000]], true, "0.32.1");
-        // Por cima da segunda nota; para trás; fora do placar por escolha; feita já com a regra nova.
+        // Avançou até quase a primeira nota e voltou, ainda na introdução.
+        let intro = add(6, &[[0, 300], [900, 50], [500, 5500]], true, "0.33.0");
+        // Por cima da segunda nota; de volta por cima de notas; fora do placar por escolha; feita já com a regra nova.
         let over = add(2, &[[0, 1100], [3800, 2000]], true, "0.32.1");
-        let back = add(3, &[[0, 3000], [2000, 4000]], true, "0.32.1");
+        let back = add(3, &[[0, 3000], [1050, 4950]], true, "0.32.1");
         let chosen = add(4, &[[0, 300], [800, 5000]], false, "0.32.1");
-        let new = add(5, &[[0, 300], [800, 5000]], true, "0.33.0");
-        assert_eq!(db.forgive_skipped_rests().unwrap(), 1);
+        let new = add(5, &[[0, 300], [800, 5000]], true, "0.33.1");
+        assert_eq!(db.forgive_skipped_rests().unwrap(), 2);
         assert_eq!(db.forgive_skipped_rests().unwrap(), 0);
         let read = |id| db.session(id).unwrap().unwrap();
         assert!(read(clean).can_upload());
+        assert!(read(intro).can_upload());
         let summary = crate::summary::from_json(&read(clean).summary.unwrap()).unwrap();
         assert!((summary.elapsed_s - 50.0).abs() < 0.01, "{summary:?}");
         for id in [over, back, chosen, new] {

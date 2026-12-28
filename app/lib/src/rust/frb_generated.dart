@@ -6323,8 +6323,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SessionCard dco_decode_session_card(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 15)
-      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
+    if (arr.length != 16)
+      throw Exception('unexpected arr length: expect 16 but see ${arr.length}');
     return SessionCard(
       id: dco_decode_i_64(arr[0]),
       upload: dco_decode_upload_status(arr[1]),
@@ -6338,9 +6338,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       completed: dco_decode_bool(arr[9]),
       ranked: dco_decode_bool(arr[10]),
       practice: dco_decode_bool(arr[11]),
-      oldCount: dco_decode_bool(arr[12]),
-      recording: dco_decode_opt_String(arr[13]),
-      recordingDeleted: dco_decode_bool(arr[14]),
+      jumped: dco_decode_bool(arr[12]),
+      oldCount: dco_decode_bool(arr[13]),
+      recording: dco_decode_opt_String(arr[14]),
+      recordingDeleted: dco_decode_bool(arr[15]),
     );
   }
 
@@ -8209,6 +8210,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_completed = sse_decode_bool(deserializer);
     var var_ranked = sse_decode_bool(deserializer);
     var var_practice = sse_decode_bool(deserializer);
+    var var_jumped = sse_decode_bool(deserializer);
     var var_oldCount = sse_decode_bool(deserializer);
     var var_recording = sse_decode_opt_String(deserializer);
     var var_recordingDeleted = sse_decode_bool(deserializer);
@@ -8225,6 +8227,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       completed: var_completed,
       ranked: var_ranked,
       practice: var_practice,
+      jumped: var_jumped,
       oldCount: var_oldCount,
       recording: var_recording,
       recordingDeleted: var_recordingDeleted,
@@ -10058,6 +10061,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.completed, serializer);
     sse_encode_bool(self.ranked, serializer);
     sse_encode_bool(self.practice, serializer);
+    sse_encode_bool(self.jumped, serializer);
     sse_encode_bool(self.oldCount, serializer);
     sse_encode_opt_String(self.recording, serializer);
     sse_encode_bool(self.recordingDeleted, serializer);

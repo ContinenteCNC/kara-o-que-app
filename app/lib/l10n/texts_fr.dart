@@ -1983,6 +1983,28 @@ class TextsFr extends Texts {
       'Pour l’envoyer au classement mondial, cet utilisateur doit se connecter à un compte (écran « Qui chante ? », touche E)';
 
   @override
+  String get jumpedShort => 'Avec des sauts';
+
+  @override
+  String get whyIncomplete =>
+      'Hors classement : la chanson n\'est pas allée jusqu\'au bout';
+
+  @override
+  String get whyOff =>
+      'Hors classement : enregistrée hors classement ou chantée par l\'invité';
+
+  @override
+  String get whyOld => 'Hors classement : le score vient d\'un ancien calcul';
+
+  @override
+  String get whyPractice =>
+      'Hors classement mondial : moins de 80 % de la chanson a été chantée';
+
+  @override
+  String get whyJumped =>
+      'Hors classement mondial : un saut est passé par-dessus des notes, en avant ou en arrière';
+
+  @override
   String get uploadNotEligible =>
       'Seuls les scores complets, sans saut et hors entraînement, vont au classement mondial';
 

@@ -7346,6 +7346,7 @@ impl SseDecode for crate::api::scores::SessionCard {
         let mut var_completed = <bool>::sse_decode(deserializer);
         let mut var_ranked = <bool>::sse_decode(deserializer);
         let mut var_practice = <bool>::sse_decode(deserializer);
+        let mut var_jumped = <bool>::sse_decode(deserializer);
         let mut var_oldCount = <bool>::sse_decode(deserializer);
         let mut var_recording = <Option<String>>::sse_decode(deserializer);
         let mut var_recordingDeleted = <bool>::sse_decode(deserializer);
@@ -7362,6 +7363,7 @@ impl SseDecode for crate::api::scores::SessionCard {
             completed: var_completed,
             ranked: var_ranked,
             practice: var_practice,
+            jumped: var_jumped,
             old_count: var_oldCount,
             recording: var_recording,
             recording_deleted: var_recordingDeleted,
@@ -9359,6 +9361,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::scores::SessionCard {
             self.completed.into_into_dart().into_dart(),
             self.ranked.into_into_dart().into_dart(),
             self.practice.into_into_dart().into_dart(),
+            self.jumped.into_into_dart().into_dart(),
             self.old_count.into_into_dart().into_dart(),
             self.recording.into_into_dart().into_dart(),
             self.recording_deleted.into_into_dart().into_dart(),
@@ -11299,6 +11302,7 @@ impl SseEncode for crate::api::scores::SessionCard {
         <bool>::sse_encode(self.completed, serializer);
         <bool>::sse_encode(self.ranked, serializer);
         <bool>::sse_encode(self.practice, serializer);
+        <bool>::sse_encode(self.jumped, serializer);
         <bool>::sse_encode(self.old_count, serializer);
         <Option<String>>::sse_encode(self.recording, serializer);
         <bool>::sse_encode(self.recording_deleted, serializer);

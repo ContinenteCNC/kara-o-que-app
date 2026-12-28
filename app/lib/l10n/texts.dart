@@ -3534,6 +3534,42 @@ abstract class Texts {
   /// **'Para mandar ao placar mundial, este usuário precisa entrar numa conta (tela \"Quem vai cantar?\", tecla E)'**
   String get uploadNoAccount;
 
+  /// No description provided for @jumpedShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com pulos'**
+  String get jumpedShort;
+
+  /// No description provided for @whyIncomplete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não vai ao placar: a música não foi até o fim'**
+  String get whyIncomplete;
+
+  /// No description provided for @whyOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não vai ao placar: foi guardada fora dele, ou é do convidado'**
+  String get whyOff;
+
+  /// No description provided for @whyOld.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não vai ao placar: a nota é de um cálculo antigo'**
+  String get whyOld;
+
+  /// No description provided for @whyPractice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não vai ao placar mundial: menos de 80% da música foi cantada'**
+  String get whyPractice;
+
+  /// No description provided for @whyJumped.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não vai ao placar mundial: um pulo passou por cima de notas, para a frente ou para trás'**
+  String get whyJumped;
+
   /// No description provided for @uploadNotEligible.
   ///
   /// In pt, this message translates to:

@@ -1986,6 +1986,29 @@ class TextsNl extends Texts {
       'Om hem naar de wereldranglijst te sturen, moet deze gebruiker inloggen op een account (scherm \"Wie zingt er?\", toets E)';
 
   @override
+  String get jumpedShort => 'Met sprongen';
+
+  @override
+  String get whyIncomplete =>
+      'Niet op het scorebord: het nummer is niet tot het einde gegaan';
+
+  @override
+  String get whyOff =>
+      'Niet op het scorebord: erbuiten opgeslagen of door de gast gezongen';
+
+  @override
+  String get whyOld =>
+      'Niet op het scorebord: de score komt uit een oude berekening';
+
+  @override
+  String get whyPractice =>
+      'Niet op de wereldranglijst: minder dan 80% van het nummer is gezongen';
+
+  @override
+  String get whyJumped =>
+      'Niet op de wereldranglijst: een sprong ging over noten heen, vooruit of terug';
+
+  @override
   String get uploadNotEligible =>
       'Alleen volledige scores, zonder sprongen en geen oefening, gaan naar de wereldranglijst';
 

@@ -221,7 +221,7 @@ impl Meta {
         Ok(meta)
     }
 
-    /// Quanta música foi pulada (s), se nenhum pulo voltou nem passou por cima de uma nota que pontua. `None` = algum
+    /// Quanta música foi pulada (s; o que se voltou desconta), se nenhum pulo passou por uma nota que pontua. `None` = algum
     /// passou, ou não dá para saber: sem a receita, ou fora do andamento (ou da pausa da escala) em que ela está.
     pub fn rests_skipped(&self) -> Option<f64> {
         /// Uma diferença menor é áudio perdido ou o acerto dos relógios, não um pulo (s).

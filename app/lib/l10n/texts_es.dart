@@ -1975,6 +1975,28 @@ class TextsEs extends Texts {
       'Para enviarla a la clasificación mundial, este usuario necesita entrar en una cuenta (pantalla \"¿Quién canta?\", tecla E)';
 
   @override
+  String get jumpedShort => 'Con saltos';
+
+  @override
+  String get whyIncomplete => 'No va al marcador: la canción no llegó al final';
+
+  @override
+  String get whyOff =>
+      'No va al marcador: se guardó fuera de ella o es del invitado';
+
+  @override
+  String get whyOld =>
+      'No va al marcador: la puntuación es de un cálculo antiguo';
+
+  @override
+  String get whyPractice =>
+      'No va a la clasificación mundial: se cantó menos del 80 % de la canción';
+
+  @override
+  String get whyJumped =>
+      'No va a la clasificación mundial: un salto pasó por encima de notas, hacia delante o hacia atrás';
+
+  @override
   String get uploadNotEligible =>
       'Solo van a la clasificación mundial notas completas, sin saltos y que no son práctica';
 

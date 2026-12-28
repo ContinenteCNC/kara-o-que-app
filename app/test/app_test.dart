@@ -592,6 +592,7 @@ class _Rust extends Fake implements RustLibApi {
   Future<List<SessionCard>> crateApiScoresListSessions() async => [
     _session('Ana', 8940, recording: '1.json', upload: upload),
     _session(null, 2100, id: 2, completed: false),
+    _session('Ana', 6019, id: 3, jumped: true),
   ];
 
   @override
@@ -787,6 +788,7 @@ SessionCard _session(
   int id = 1,
   String? recording,
   bool completed = true,
+  bool jumped = false,
   UploadStatus upload = UploadStatus.notEligible,
 }) => SessionCard(
   id: id,
@@ -801,6 +803,7 @@ SessionCard _session(
   completed: completed,
   ranked: true,
   practice: false,
+  jumped: jumped,
   oldCount: false,
   recording: recording,
   recordingDeleted: false,
@@ -2757,6 +2760,10 @@ void main() {
     await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.tab);
     expect(find.text('Incompleta'), findsOneWidget);
+    // O que não pode ir ao placar diz por quê.
+    expect(find.text('Com pulos'), findsOneWidget);
+    expect(find.byTooltip(tr.whyJumped), findsOneWidget);
+    expect(find.byTooltip(tr.whyIncomplete), findsOneWidget);
     await key(tester, LogicalKeyboardKey.enter);
     expect(rust.asked, ['ouve 1.json']);
     await key(tester, LogicalKeyboardKey.escape);
