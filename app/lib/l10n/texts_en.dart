@@ -3128,4 +3128,732 @@ class TextsEn extends Texts {
   String errSoundModeDo(String detail) {
     return 'Close other programs using the microphone or the output. While this screen is open I keep retrying; when singing, I use standard Windows. ($detail)';
   }
+
+  @override
+  String get sectionCreate => 'Create songs';
+
+  @override
+  String get crIntro =>
+      'Turns a recording and its lyrics into a song to sing. The program separates the voice, fits each syllable and hears the pitch; then you can fix the notes.';
+
+  @override
+  String get crNew => 'Create a song';
+
+  @override
+  String get crEmpty => 'No songs created yet';
+
+  @override
+  String get crEmptyDo => 'Click Create a song to start.';
+
+  @override
+  String get crOpen => 'Open';
+
+  @override
+  String get criteria => 'Analysis criteria';
+
+  @override
+  String crCriteriaChanged(String n) {
+    return 'Analysis criteria ($n changed)';
+  }
+
+  @override
+  String get crStageNew => 'Lyrics not checked yet';
+
+  @override
+  String get crStageLyrics => 'Check the lyrics';
+
+  @override
+  String get crStageReady => 'Ready to sing';
+
+  @override
+  String get crCorrected => 'Corrected by hand';
+
+  @override
+  String get crOutdated => 'Outdated';
+
+  @override
+  String crRedoAll(String n) {
+    return 'Redo the outdated ones ($n)';
+  }
+
+  @override
+  String crRedoing(String n) {
+    return 'Songs queued to be redone: $n';
+  }
+
+  @override
+  String get crQueued => 'In the queue';
+
+  @override
+  String get crModel => 'Downloading the analysis model';
+
+  @override
+  String get crOpening => 'Loading the model';
+
+  @override
+  String get crLanguage => 'Recognising the language';
+
+  @override
+  String get crListening => 'Listening to the lyrics';
+
+  @override
+  String get crAligning => 'Fitting the syllables';
+
+  @override
+  String get crPitch => 'Measuring the pitch of the voice';
+
+  @override
+  String get crNotes => 'Making the notes';
+
+  @override
+  String crEnded(String n) {
+    return 'Analyses finished in Create songs: $n';
+  }
+
+  @override
+  String get crExitDo =>
+      'If you close now, the analysis of the song being created stops. Next time, you can run it again in Create songs.';
+
+  @override
+  String get updateWaitCreate =>
+      'Let the analysis in Create songs finish before updating.';
+
+  @override
+  String crOld(String n) {
+    return 'Bring from Kara-o-que Studio ($n)';
+  }
+
+  @override
+  String get crOldTitle => 'Bring from Kara-o-que Studio';
+
+  @override
+  String get crOldWhat =>
+      'Copies here the songs made in the old program, with lyrics, notes and hand corrections. The originals stay where they are, unchanged.';
+
+  @override
+  String crOldAll(String n) {
+    return 'Bring all ($n)';
+  }
+
+  @override
+  String get crOldOne => 'Bring';
+
+  @override
+  String crOldProgress(String n, String total) {
+    return 'Bringing $n of $total';
+  }
+
+  @override
+  String get crStop => 'Stop';
+
+  @override
+  String get crReading => 'Reading the video details…';
+
+  @override
+  String crRead(String title, String length) {
+    return 'Video: $title ($length). Check the title and the artist.';
+  }
+
+  @override
+  String get crReadVideo => 'Read details';
+
+  @override
+  String get crSearching => 'Looking for the lyrics…';
+
+  @override
+  String get crNoLyrics =>
+      'No lyrics found. Check the title and the artist, or paste the lyrics.';
+
+  @override
+  String crFoundLyrics(String song, String album) {
+    return 'Lyrics found on LRCLIB: $song ($album).';
+  }
+
+  @override
+  String crOtherLength(String theirs, String yours) {
+    return 'Careful: their recording is $theirs long and yours is $yours; it may be another version.';
+  }
+
+  @override
+  String get crCreating => 'Copying the files…';
+
+  @override
+  String get crCreate => 'Create';
+
+  @override
+  String get crTitle => 'Title';
+
+  @override
+  String get crArtist => 'Artist';
+
+  @override
+  String get crLink => 'YouTube link';
+
+  @override
+  String get crOrFiles => 'Or choose files from this computer:';
+
+  @override
+  String get crMusicFile => 'Full song';
+
+  @override
+  String get crVoiceFile => 'Voice only, if already separated';
+
+  @override
+  String get crBandFile => 'Instruments only';
+
+  @override
+  String get crTakeOff => 'Remove the file';
+
+  @override
+  String get crNextField => 'next field';
+
+  @override
+  String get crSongLanguage => 'Song language';
+
+  @override
+  String get crLangAuto => 'Detect';
+
+  @override
+  String get crLangPt => 'Portuguese';
+
+  @override
+  String get crLangEn => 'English';
+
+  @override
+  String get crOrder => 'Check the order of the lyrics by ear';
+
+  @override
+  String get crOrderHint =>
+      'For shortened lyrics, without the repeated choruses. The program listens to the voice and proposes the full lyrics';
+
+  @override
+  String get crLyrics => 'Lyrics';
+
+  @override
+  String get crFindLyrics => 'Find lyrics';
+
+  @override
+  String get crLyricsHint =>
+      'Paste the lyrics, one phrase per line, with everything that is sung, or click Find lyrics. The search sends only the artist and the title to LRCLIB.';
+
+  @override
+  String get crNeedsUvr =>
+      'Separating the voice from the song requires UVR. If the voice is already separated, choose its file.';
+
+  @override
+  String crDownload(String size) {
+    return 'The first time, the program downloads the analysis model: $size.';
+  }
+
+  @override
+  String get crStart => 'Analyse';
+
+  @override
+  String get crChange => 'Change lyrics or language';
+
+  @override
+  String get crListen => 'Propose lyrics by ear';
+
+  @override
+  String get crListenWhat =>
+      'The program listens to the voice again and proposes the full lyrics. You check them before the notes are redone.';
+
+  @override
+  String get crListenCorrected =>
+      'The program listens to the voice again and proposes the full lyrics. You check them before the notes are redone, and your hand corrections are kept where they still fit.';
+
+  @override
+  String get crDiscard => 'Discard';
+
+  @override
+  String get crDiscardWhat =>
+      'Deletes this song, which has no notes yet, along with the files the program downloaded or copied for it.';
+
+  @override
+  String get crGoOn =>
+      'You can keep using the program: the analysis goes on by itself.';
+
+  @override
+  String get crCheckWhat =>
+      'Check the full lyrics the program heard: one phrase per line, in the order they are sung. Fix what you need, then make the notes.';
+
+  @override
+  String get crChangeWhat =>
+      'Change the lyrics or the language and make the notes again. Hand corrections are kept where they still fit.';
+
+  @override
+  String get crFull => 'Full lyrics, as sung';
+
+  @override
+  String get crWritten => 'Lyrics you pasted';
+
+  @override
+  String get crMakeNotes => 'Make the notes';
+
+  @override
+  String crOtherLanguage(String language) {
+    return 'The voice seems to be in another language: $language. Check the song language.';
+  }
+
+  @override
+  String get crEdit => 'Edit the notes';
+
+  @override
+  String get crFolder => 'Open the folder';
+
+  @override
+  String crKept(String kept, String dropped) {
+    return 'Analysis redone keeping the notes corrected by hand: $kept. New notes removed because they touched them: $dropped.';
+  }
+
+  @override
+  String crLyricsFrom(String song) {
+    return 'Lyrics from LRCLIB: $song';
+  }
+
+  @override
+  String get crUpToDate => 'Made with the current criteria';
+
+  @override
+  String get crOutdatedWhat => 'Made with other criteria. What changed:';
+
+  @override
+  String crWas(String name, String was, String now) {
+    return '$name: was $was, now $now';
+  }
+
+  @override
+  String get crModelName => 'Voice separation model';
+
+  @override
+  String get crRules => 'Program rules: new version';
+
+  @override
+  String get crAgain => 'Redo the notes';
+
+  @override
+  String get crSeparate => 'Separate the voice again';
+
+  @override
+  String get crAgainWhat =>
+      'Redoing uses the current criteria and keeps the notes corrected by hand.';
+
+  @override
+  String get critIntro =>
+      'The numbers the program uses to make the notes. Changing them does not touch finished songs: they show as outdated and change only if you redo them.';
+
+  @override
+  String get critReset => 'Reset all to default';
+
+  @override
+  String critUsual(String value) {
+    return 'Default: $value';
+  }
+
+  @override
+  String get critOn => 'on';
+
+  @override
+  String get critOff => 'off';
+
+  @override
+  String get edOpening => 'Opening the editor…';
+
+  @override
+  String get edSaved => 'Corrections saved';
+
+  @override
+  String get edUndo => 'Undo';
+
+  @override
+  String get edRedo => 'Redo';
+
+  @override
+  String get edReset => 'Back to the program\'s notes';
+
+  @override
+  String get edResetWhat =>
+      'Discards every hand correction in this song. The corrected version is kept in the song\'s .studio folder.';
+
+  @override
+  String get edHelp => 'How to use the editor';
+
+  @override
+  String get edIntro =>
+      'Click a note to fix it. Drag it to change its pitch or place, and its ends to change where it starts and stops. Double-click an empty space to create a note.';
+
+  @override
+  String get edHelpText =>
+      'Click a note to select it. Drag it to change its pitch or place; drag its ends to change where it starts and stops. Double-click an empty space to create a note; a single click moves the needle there.\n\nTo move along the song, hold Shift and drag, or use Shift with the mouse wheel. The bar at the top shows the whole song.\n\nRight-click a note to delete it. Right-click a dotted outline, which shows where the program\'s note was, to restore the original.\n\nMask, to repeat an identical passage: drag on an empty space around the notes, right-click one of them and copy. Then right-click the target note and paste. The mask is only a drawing until you right-click it and apply it.\n\n“~” instead of a syllable continues the previous one. Yellow bands are passages to check; when there are pitch options, they appear below once you select the note. The green area under the lyrics is the volume of the voice.';
+
+  @override
+  String get edLegendSure => 'curve: reliable pitch';
+
+  @override
+  String get edLegendUnsure => 'curve: uncertain pitch';
+
+  @override
+  String get edLegendHand => 'note corrected by hand';
+
+  @override
+  String get edLegendGolden => 'golden note';
+
+  @override
+  String get edVibrato => 'vibrato';
+
+  @override
+  String get edSlideIn => 'slide in';
+
+  @override
+  String get edSlideOut => 'slide out';
+
+  @override
+  String get edSlide => 'slide between notes';
+
+  @override
+  String get edMelisma => 'melisma';
+
+  @override
+  String get edSteady => 'steady pitch';
+
+  @override
+  String get edRamp => 'ramp';
+
+  @override
+  String get edOutside => 'consonant, attack or tail';
+
+  @override
+  String get edNoPitch => 'no pitch';
+
+  @override
+  String get edGap => 'gap in the vowel';
+
+  @override
+  String get edBorrowed => 'borrowed pitch';
+
+  @override
+  String edMelody(String name) {
+    return 'melody $name';
+  }
+
+  @override
+  String edVoted(String n) {
+    return 'notes set by vote: $n';
+  }
+
+  @override
+  String get edPlay => 'Play';
+
+  @override
+  String edSpeed(String value) {
+    return 'Speed $value';
+  }
+
+  @override
+  String get edNextDoubt => 'Next point to check';
+
+  @override
+  String get edNoDoubts => 'Nothing to check in this song.';
+
+  @override
+  String get edVoice => 'Voice';
+
+  @override
+  String get edNotes => 'Notes';
+
+  @override
+  String get edMusic => 'Instruments';
+
+  @override
+  String get edDoubts => 'To check';
+
+  @override
+  String get edRecognised => 'Recognised';
+
+  @override
+  String get edVolume => 'Voice volume';
+
+  @override
+  String get edScale => 'Scale notes';
+
+  @override
+  String edScaleOf(String key) {
+    return 'Scale of $key';
+  }
+
+  @override
+  String get edMajor => 'major';
+
+  @override
+  String get edMinor => 'minor';
+
+  @override
+  String get edSyllable => 'Syllable';
+
+  @override
+  String get edWordEnd => 'end of word';
+
+  @override
+  String get edLineStart => 'starts a phrase';
+
+  @override
+  String get edNormal => 'Normal';
+
+  @override
+  String get edGolden => 'Golden';
+
+  @override
+  String get edFreestyle => 'Freestyle';
+
+  @override
+  String get edRap => 'Rap';
+
+  @override
+  String get edHear => 'Hear the note';
+
+  @override
+  String get edSemitoneDown => '− semitone';
+
+  @override
+  String get edSemitoneUp => '+ semitone';
+
+  @override
+  String get edOctaveDown => '− octave';
+
+  @override
+  String get edOctaveUp => '+ octave';
+
+  @override
+  String get edOptions => 'Uncertain pitch. Options:';
+
+  @override
+  String get edOwn => 'The program\'s';
+
+  @override
+  String edCheck(String why) {
+    return 'To check: $why.';
+  }
+
+  @override
+  String get edGuessed => 'pitch borrowed from another note';
+
+  @override
+  String get edPlacement => 'uncertain placement of the syllable';
+
+  @override
+  String get edOctave => 'the octave may be wrong';
+
+  @override
+  String get edUnsure => 'little pitch in this passage';
+
+  @override
+  String edGroup(String n) {
+    return 'Notes in the selection: $n. Right-click one of them to copy it as a mask.';
+  }
+
+  @override
+  String edMaskCopy(String n) {
+    return 'Copy as a mask ($n)';
+  }
+
+  @override
+  String edMaskCopied(String n) {
+    return 'Notes in the mask: $n. Right-click the target note to paste.';
+  }
+
+  @override
+  String get edMaskPaste => 'Paste mask here';
+
+  @override
+  String get edMaskPitches => 'Apply pitches';
+
+  @override
+  String get edMaskAll => 'Apply pitches and lengths';
+
+  @override
+  String get edMaskKeep => 'Keep the original pitches';
+
+  @override
+  String get edMaskFollow => 'Follow the target\'s pitch';
+
+  @override
+  String get edMaskRemove => 'Remove the mask';
+
+  @override
+  String edMaskApplied(String n) {
+    return 'Mask applied. Notes: $n.';
+  }
+
+  @override
+  String get edRestore => 'Restore the program\'s original';
+
+  @override
+  String get edTooShort => 'This note is too short to split.';
+
+  @override
+  String get edIsLast => 'This is the last note.';
+
+  @override
+  String get edIsFirst => 'This is the first note.';
+
+  @override
+  String get edNextPhrase =>
+      'The next note starts another phrase. Untick “starts a phrase” on it first.';
+
+  @override
+  String get edThisPhrase =>
+      'This note starts another phrase. Untick “starts a phrase” on it first.';
+
+  @override
+  String get edNeedsOne => 'The song needs at least one note.';
+
+  @override
+  String get edNoRoom => 'There is no room for a note here.';
+
+  @override
+  String get edSplit => 'split';
+
+  @override
+  String get edKeyPlay => 'play';
+
+  @override
+  String get edKeyPhrase => 'phrase';
+
+  @override
+  String get edKeyNote => 'note';
+
+  @override
+  String get edKeyPitch => 'pitch';
+
+  @override
+  String get edKeyPrevious => 'join previous';
+
+  @override
+  String get edKeyNext => 'join next';
+
+  @override
+  String get edKeyDoubt => 'check';
+
+  @override
+  String get edKeyHear => 'hear';
+
+  @override
+  String get errCreateText => 'Song details are missing';
+
+  @override
+  String get errCreateTextDo => 'Fill in the title, the artist and the lyrics.';
+
+  @override
+  String get errCreateAudio => 'The audio is missing';
+
+  @override
+  String get errCreateAudioDo =>
+      'Paste the YouTube link or choose an audio file.';
+
+  @override
+  String get errNotAVideo => 'Link not recognised';
+
+  @override
+  String get errNotAVideoDo => 'Use the link to a YouTube video.';
+
+  @override
+  String get errLanguage => 'Language not recognised';
+
+  @override
+  String get errLanguageDo => 'Choose Portuguese or English and try again.';
+
+  @override
+  String get errNoNotes => 'No notes found';
+
+  @override
+  String get errNoNotesDo =>
+      'Check that the lyrics match this recording and that the audio has singing in it.';
+
+  @override
+  String get errBadNotes => 'These notes cannot be saved';
+
+  @override
+  String errBadNotesDo(String detail) {
+    return 'Undo the last change and try again. ($detail)';
+  }
+
+  @override
+  String get errSongBusy => 'The program is already working on a song';
+
+  @override
+  String get errSongBusyDo =>
+      'Wait for it to finish, or stop it, and try again.';
+
+  @override
+  String get errAnalysis => 'The analysis failed';
+
+  @override
+  String errAnalysisDo(String detail) {
+    return 'Try again. ($detail)';
+  }
+
+  @override
+  String get critOrder =>
+      'Lyrics order\nhear_level|Minimum voice volume|x typical|Below this it is silence, to cut the recording into passages\nhear_pause|Pause that separates passages|s|\nhear_min|Shortest passage|s|Shorter bits of voice are ignored\nhear_join|Join nearby passages|s|Closer than this become one\nhear_max|Longest passage|s|Transcription hears up to 30 s at a time\nhear_cut|Where to cut a long passage||At the quietest point after this fraction of the maximum\nhear_pad|Margin around each passage|s|\norder_jump|Cost of leaving the order|words|Of jumping to another line instead of following the text\norder_extra|Cost of a heard word not in the lyrics|words|\norder_miss|Cost of a lyrics word not heard|words|\norder_unlike|Strictness when comparing words||Higher = stricter';
+
+  @override
+  String get critSyllables =>
+      'Syllables\nsyl_moby|English: Moby dictionary||Splits like a pronunciation dictionary (a-lone)\nsyl_plural|English: plurals through Moby||A word found only without its final s splits like its base (a-toms)\nsyl_cmu|English: CMUdict count||Corrects hyphenation by pronunciation (wan-ted)\nsyl_suffix|English: final es, ed, e are joined||A last piece with no vowel sound sticks to the previous syllable\nsyl_left|Minimum at the start of a word|letters|When hyphenating\nsyl_right|Minimum at the end of a word|letters|When hyphenating';
+
+  @override
+  String get critAlign =>
+      'Fitting\nalign_filler|Cost of voice outside the lyrics||Higher = resists more leaving voice without lyrics (shouts, choir)\nalign_loud|Volume used to normalise|x peak|\nalign_chunk|Audio heard at a time|s|Larger uses more video memory\nalign_pad|Extra on each side|s|';
+
+  @override
+  String get critPitch =>
+      'Volume and detectors\nvoice_level|Minimum voice volume|x typical|Below this it is silence\nlevel_window|Volume window|samples|At 16 kHz\nlevel_typical|Typical volume (percentile)|%|\nyin_threshold|YIN threshold||Second detector. Higher = more coverage and more octave errors\nyin_window|YIN window|samples|At 16 kHz';
+
+  @override
+  String get critEdges =>
+      'Start and end\nonset|Shift the note start|s|Negative is earlier: the network marks the lyrics slightly after the voice starts\ncoda_keep|A sung final consonant counts||Sung m, n, l are part of the pitch\ncoda_tone|Pitch after the final consonant||Minimum fraction with reliable pitch\ncoda_min|Minimum vowel before the final consonant|s|\nquiet_len|Silence that ends the note|s|\nquiet_rel|Relative silence|x peak|Volume below this fraction of the syllable\'s peak is silence too\nquiet_after|Minimum vowel before the silence|s|\ndip_db|Quieter return after a dip|dB|A voice that returns this much quieter is a backing voice. 0 = off\ndip_rel|Bottom of the dip|x peak|\ndip_window|Window after the dip|s|';
+
+  @override
+  String get critHeight =>
+      'Pitch\nconf|Minimum detector confidence||Only points this certain count for the pitch\nsmooth|Curve smoothing|frames|Median, in 10 ms frames\nattack|Ignored attack|s|Start of the vowel left out of the pitch\nattack_min|Minimum vowel to ignore the attack|s|\nmin_voiced|Minimum pitch in the syllable|s|With less than this it has no pitch\nquantile|Pitch quantile||The note\'s pitch is this quantile of the points (0.5 = median)\nsnap|Preference for the song\'s scale|semitone|Cost of a note outside the scale. 0 = no preference\nfuse|Combine the detectors||Our note, SwiftF0\'s and YIN\'s compete for each piece';
+
+  @override
+  String get critSplit =>
+      'Split and join\nsplit_cost|Cost per extra note||Higher = fewer splits\nmin_piece|Minimum length of each piece|s|\nmin_diff|Minimum difference between pieces|semitone|Neighbours closer than this become one\nflat|Maximum wobble of a steady pitch|semitone|What wobbles more is a ramp and joins a neighbour\nmax_join|Jump that never joins|semitone|';
+
+  @override
+  String get critVibrato =>
+      'Vibrato\nvibrato|Recognise vibrato||Fast oscillation around an average becomes the average\nvib_min_hz|Minimum frequency|Hz|\nvib_max_hz|Maximum frequency|Hz|\nvib_window|Analysis window|s|\nvib_cycles|Minimum oscillations|cycles|\nvib_share|Share of the oscillation in range||Fraction of the energy between the two frequencies\nvib_min|Minimum amplitude|semitone|Below this it is detector noise\nvib_max|Maximum amplitude|semitone|Above this it is a trill or a note change';
+
+  @override
+  String get critRepeats =>
+      'Repeated lines\nrep_vote|Vote between lines with the same melody||The majority corrects the note that stands out\nrep_match|Matching contour||Fraction on the same note for two lines to be twins\nrep_cover|Contour with a note in both||Minimum fraction of the time\nrep_len|Similar lengths||Minimum ratio between the two lines\' lengths\nrep_votes|Minimum votes||Counting the line itself';
+
+  @override
+  String get critSlides =>
+      'Slides and melisma\nslide_end|Ignore the slide out||A voice that falls or rises at the end of a note is left out of the pitch\nslide_rate|Minimum slide speed|semitones/s|\nslide_min|Minimum slide size|semitone|\nslide_max|Maximum slide length|s|\nslide_edge|Note edge|s|A slide closer than this to the end is a slide in or out\nmel_len|Melisma: minimum length|s|Only shown in the editor; does not change the notes\nmel_range|Melisma: minimum pitch range|semitones|';
+
+  @override
+  String get critFill =>
+      'No pitch\nfill_second|Use the second detector (YIN)||\nfill_conf|Minimum YIN confidence||\nfill_level|Minimum volume for YIN|x minimum|Fraction of the minimum voice volume\nfill_min|Minimum YIN pitch in the syllable|s|\nfill_spread|Maximum YIN spread|semitone|Between the pitch quartiles\nfill_repeat|Copy from another repeat of the line||Before copying from the neighbours';
+
+  @override
+  String get critOctave =>
+      'Octave\noct_pair|Similar neighbours|semitone|Both must be closer than this to each other\noct_tol|Tolerance after changing the octave|semitone|\noct_far|Distance that suggests a wrong octave|semitone|';
+
+  @override
+  String get critFile =>
+      'File\nbpm|File BPM||Time resolution: each beat lasts 15/BPM s (400 = 37.5 ms)';
+
+  @override
+  String get critReview =>
+      'Points to check\nrev_conf|Little pitch in the syllable||Confidence below this becomes a point to check\nrev_align|Uncertain fitting||Fitting confidence below this becomes a point to check\nrev_bonus|Allowance on fitting confidence||Added to it when working out the certainty\nrev_apart|Difference from the other repeat|semitone|Options are offered only if the note differs by more than this\nrev_min|Shortest syllable with options|s|\nrev_low|Low option (percentile)|%|\nrev_high|High option (percentile)|%|\nrev_points|Minimum points for an option|frames|';
+
+  @override
+  String get edKeyDelete => 'delete';
+
+  @override
+  String get edKeyUndo => 'undo';
+
+  @override
+  String get edKeyRedo => 'redo';
 }

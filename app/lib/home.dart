@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'online.dart';
 import 'rows.dart';
 import 'screens/before.dart';
+import 'screens/create.dart';
+import 'screens/editor.dart';
 import 'screens/evolution.dart';
 import 'screens/usdb.dart' show queueNow;
 import 'screens/library.dart';
@@ -20,6 +22,7 @@ import 'screens/sing.dart';
 import 'screens/singers.dart';
 import 'screens/update.dart';
 import 'screens/uvr_setup.dart';
+import 'src/rust/api/create.dart';
 import 'src/rust/api/library.dart';
 import 'src/rust/api/online.dart' show UploadStatus, uploadStatus;
 import 'src/rust/api/prepare.dart';
@@ -37,6 +40,7 @@ enum Section {
   library(Icons.mic_rounded),
   recordings(Icons.album_outlined),
   scores(Icons.emoji_events_outlined),
+  create(Icons.edit_note_rounded),
   settings(Icons.settings_outlined);
 
   const Section(this.icon);
@@ -48,6 +52,7 @@ enum Section {
     library => tr.sectionSing,
     recordings => tr.sectionRecordings,
     scores => tr.sectionScores,
+    create => tr.sectionCreate,
     settings => tr.sectionSettings,
   };
 }
@@ -118,6 +123,9 @@ class _HomeState extends State<Home> {
   Future<Playback> Function()? _playing;
   bool _playingShared = false;
 
+  /// Uma música criada aqui, aberta no editor de notas.
+  CreateSong? _editing;
+
   /// A evolução das notas de uma música, por cima do Placar ou do resultado.
   Evolution? _evolution;
   bool _hearing = false;
@@ -135,19 +143,22 @@ class _HomeState extends State<Home> {
       // De volta do navegador: os links da troca de email podem ter sido clicados.
       onResume: () => unawaited(Online.instance.refreshEmails()),
       onExitRequested: () async {
-        if (prepStatus()?.running ?? false) {
+        final analysing = creating();
+        if (analysing || (prepStatus()?.running ?? false)) {
           // Com o instalador da versão nova à vista não há o que perguntar: a fila continua na próxima abertura.
           final close =
               _leaving ||
               await confirm(
                 context,
                 title: tr.prepRunningExit,
-                detail: tr.prepRunningExitDo,
+                detail: analysing ? tr.crExitDo : tr.prepRunningExitDo,
                 yes: tr.closeAnyway,
               );
           if (!close) return AppExitResponse.cancel;
           stopPreparing();
+          stopAllCreating();
         }
+        await EditorScreen.flush();
         await _leaveResult();
         // Fechar no meio perderia a gravação que ainda está sendo comprimida.
         await _saved;
@@ -262,6 +273,7 @@ class _HomeState extends State<Home> {
         _started &&
         _open == null &&
         _playing == null &&
+        _editing == null &&
         !_hearing &&
         (ModalRoute.of(context)?.isCurrent ?? true);
     if (found.told || !free) return;
@@ -290,6 +302,7 @@ class _HomeState extends State<Home> {
   /// O que não pode ser cortado pelo instalador da versão nova; `null` = nada.
   String? _busyWith() {
     if (prepStatus()?.running ?? false) return tr.updateWaitSongs;
+    if (creating()) return tr.updateWaitCreate;
     return switch (uvrSetupStatus()?.state) {
       null || UvrSetupState.done || UvrSetupState.failed => null,
       _ => tr.updateWaitUvr,
@@ -390,6 +403,7 @@ class _HomeState extends State<Home> {
 
   /// Avisa quando o preparo de músicas termina, em qualquer tela menos a de canto.
   void _checkPreparing() {
+    _checkCreating();
     final status = prepStatus();
     final running = status?.running ?? false;
     final usdb = usdbQueue();
@@ -415,6 +429,38 @@ class _HomeState extends State<Home> {
       }
     }
     _preparing = running;
+  }
+
+  /// O que a análise das músicas criadas está fazendo, mostrado na barra lateral.
+  List<CreateRow> _creating = const [];
+
+  /// Uma análise que terminou põe a música em Cantar ou pede para conferir a letra.
+  void _checkCreating() {
+    final now = createStatus();
+    if (now.isEmpty && _creating.isEmpty) return;
+    final here = {for (final r in now) r.dir: r.step};
+    final ended = [
+      for (final r in _creating)
+        if (r.step != null && here[r.dir] == null) r.dir,
+    ];
+    if (!mounted) return;
+    setState(() => _creating = now);
+    if (ended.isEmpty) return;
+    songsChanged.value++;
+    final open = _open;
+    if (open != null && open.singing || _section == Section.create) return;
+    _tell(tr.crEnded('${ended.length}'));
+  }
+
+  /// Uma música criada, aberta para cantar.
+  Future<void> _singCreated(String txt) async {
+    try {
+      final songs = (await listSongs()).songs;
+      final card = songs.where((s) => s.txt == txt).firstOrNull;
+      if (card != null && mounted) await _pick(card);
+    } catch (e) {
+      if (mounted) _tell(problemText(e).$1);
+    }
   }
 
   /// Avisa o que foi ligado ou desligado. Cantando, a tela de canto cuida disso.
@@ -803,6 +849,14 @@ class _HomeState extends State<Home> {
       );
     }
     void home() => _go(Section.library);
+    if (_editing case final song?) {
+      return EditorScreen(
+        key: ValueKey(song.dir),
+        dir: song.dir,
+        title: '${song.artist} - ${song.title}',
+        onBack: () => setState(() => _editing = null),
+      );
+    }
     return switch (_section) {
       // Cantar começa pela música: não há uma seção à parte para isso (pedido do dono, 0.27.1).
       Section.library => LibraryScreen(onPick: _pick),
@@ -816,6 +870,12 @@ class _HomeState extends State<Home> {
         onHear: _hear,
         onEvolution: (card) =>
             setState(() => _evolution = Evolution(card, singer: _singer?.id)),
+        onBack: home,
+      ),
+      Section.create => CreateScreen(
+        english: _english,
+        onEdit: (song) => setState(() => _editing = song),
+        onSing: _singCreated,
         onBack: home,
       ),
       Section.settings => SettingsScreen(
@@ -834,7 +894,7 @@ class _HomeState extends State<Home> {
     if (open != null && open.singing) {
       return SingScreen(open: open, onEnd: _finished);
     }
-    if (_playing != null) return _page();
+    if (_playing != null || _editing != null) return _page();
     return CallbackShortcuts(
       bindings: {
         for (final (i, section) in Section.values.indexed)
@@ -855,6 +915,7 @@ class _HomeState extends State<Home> {
                 singer: _singer,
                 onGo: _go,
                 usdb: _usdb,
+                creating: _creating,
                 uvr: _uvr,
                 update: switch (_new) {
                   final found? => (found.version, updateLine(_update)),
@@ -877,6 +938,7 @@ class _Sidebar extends StatelessWidget {
     required this.singer,
     required this.onGo,
     this.usdb,
+    this.creating = const [],
     this.uvr,
     this.update,
     this.onUpdate,
@@ -886,6 +948,7 @@ class _Sidebar extends StatelessWidget {
   final Singer? singer;
   final void Function(Section) onGo;
   final UsdbQueue? usdb;
+  final List<CreateRow> creating;
   final UvrSetupStatus? uvr;
 
   /// A versão nova e o pé em que ela está.
@@ -980,6 +1043,13 @@ class _Sidebar extends StatelessWidget {
                             ? '$line ${tr.uvrInstallingShow}'
                             : line,
                       ),
+                    ),
+                  if (creating.where((r) => r.step != null).firstOrNull
+                      case final row?)
+                    InkWell(
+                      canRequestFocus: false,
+                      onTap: () => onGo(Section.create),
+                      child: _progress(tr.sectionCreate, createRowText(row)),
                     ),
                   if (_usdbLine() case final line?)
                     _progress(tr.usdbQueueTitle, line),

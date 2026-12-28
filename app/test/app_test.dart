@@ -18,6 +18,7 @@ import 'package:kara_o_que/screens/sing.dart';
 import 'package:kara_o_que/screens/stage_painters.dart';
 import 'package:kara_o_que/screens/update.dart';
 import 'package:kara_o_que/src/rust/api.dart';
+import 'package:kara_o_que/src/rust/api/create.dart';
 import 'package:kara_o_que/src/rust/api/exercise.dart';
 import 'package:kara_o_que/src/rust/api/library.dart';
 import 'package:kara_o_que/src/rust/api/online.dart';
@@ -172,6 +173,12 @@ class _Rust extends Fake implements RustLibApi {
 
   @override
   PrepStatus? crateApiPreparePrepStatus() => prep;
+
+  @override
+  bool crateApiCreateCreating() => false;
+
+  @override
+  List<CreateRow> crateApiCreateCreateStatus() => const [];
 
   @override
   Future<Inbox> crateApiPrepareInbox({required bool english}) async => Inbox(
@@ -2331,7 +2338,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.tab);
     await shot('09-placar-historico');
     await key(tester, LogicalKeyboardKey.tab);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     await shot('11-configuracoes-audio');
     for (var i = 0; i < 5; i++) {
       await key(tester, LogicalKeyboardKey.arrowDown);
@@ -3181,7 +3188,7 @@ void main() {
 
   testWidgets('placar mundial sem conta: tudo opcional', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     // Antes de Usuários, a última categoria: o que vale para todos; entrar fica na tela de usuários.
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
@@ -3236,7 +3243,7 @@ void main() {
     }
     // O usuário com conta tem a nuvem no cartão.
     expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     // Editar e sair ficam só em Usuários.
@@ -3282,7 +3289,7 @@ void main() {
     ];
     addTearDown(() => Online.instance.accounts.value = const []);
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await tester.tap(find.text('Usuários'));
@@ -3331,7 +3338,7 @@ void main() {
 
   testWidgets('conta do YouTube: avisa antes de ligar', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     await tester.tap(find.text('Músicas e separação'));
     await tester.pumpAndSettle();
     expect(find.text('Conta do YouTube'), findsOneWidget);
@@ -3381,7 +3388,7 @@ void main() {
 
   testWidgets('configurações só com o teclado', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     expect(find.text('desligado'), findsOneWidget);
     await key(tester, LogicalKeyboardKey.arrowDown);
     expect(find.text('Sensibilidade do microfone'), findsOneWidget);
@@ -3485,7 +3492,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     await tester.tap(find.text('Volumes ao abrir'));
     await tester.pumpAndSettle();
     Future<void> next(String label) async {
@@ -3540,7 +3547,7 @@ void main() {
         LogicalKeyboardKey.digit1,
         LogicalKeyboardKey.digit2,
         LogicalKeyboardKey.digit3,
-        LogicalKeyboardKey.digit4,
+        LogicalKeyboardKey.digit5,
       ]) {
         await go(tester, digit);
         expect(tester.takeException(), isNull);
@@ -3576,7 +3583,7 @@ void main() {
 
   testWidgets('Ko-fi discreto em Aparência e idioma', (tester) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     for (var i = 0; i < 6; i++) {
       await key(tester, LogicalKeyboardKey.arrowDown);
     }
@@ -3639,7 +3646,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     await key(tester, LogicalKeyboardKey.arrowDown);
     await key(tester, LogicalKeyboardKey.arrowDown);
     expect(find.text('Ouvir minha voz com os efeitos'), findsOneWidget);
@@ -3663,7 +3670,7 @@ void main() {
       SettingsScreen.forgetCategory();
       await tester.pumpWidget(const SizedBox());
       await start(tester);
-      await go(tester, LogicalKeyboardKey.digit4);
+      await go(tester, LogicalKeyboardKey.digit5);
     }
 
     await choose(SoundMode.shared, []);
@@ -4113,7 +4120,7 @@ void main() {
     accounts.value = const [OnlineAccount('u-1', 'bia', 'velho@x.y')];
     addTearDown(() => accounts.value = const []);
     await start(tester);
-    await go(tester, LogicalKeyboardKey.digit4);
+    await go(tester, LogicalKeyboardKey.digit5);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await key(tester, LogicalKeyboardKey.arrowUp);
     await tester.tap(find.text('Usuários'));

@@ -10,7 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'prepare.dart';
 
-// These functions are ignored because they are not marked as `pub`: `create_uvr`, `criteria_of`, `db`, `free`, `old_folder`, `place`, `project`, `queue`, `reason`, `recognised`, `separating`, `shown`, `stage`, `tones`
+// These functions are ignored because they are not marked as `pub`: `create_uvr`, `criteria_of`, `db`, `free`, `melodies`, `old_folder`, `place`, `project`, `queue`, `reason`, `recognised`, `separating`, `shown`, `stage`, `tones`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`
 
 /// Há música sendo analisada ou esperando.
@@ -103,6 +103,13 @@ Future<bool> setCriterion({required String key, required double value}) =>
 
 Future<void> resetCriteria() =>
     RustLib.instance.api.crateApiCreateResetCriteria();
+
+/// O que a pessoa deixou ligado no editor (texto da interface).
+Future<String?> editorOptions() =>
+    RustLib.instance.api.crateApiCreateEditorOptions();
+
+Future<void> keepEditorOptions({required String options}) =>
+    RustLib.instance.api.crateApiCreateKeepEditorOptions(options: options);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Editor>>
 abstract class Editor implements RustOpaqueInterface {
@@ -614,6 +621,7 @@ class EditorData {
   final List<NoteBox>? hand;
   final List<Doubt> doubts;
   final List<RecognisedPart> recognised;
+  final List<MelodyLine> melodies;
 
   /// Onde a pessoa parou.
   final double needle;
@@ -633,6 +641,7 @@ class EditorData {
     this.hand,
     required this.doubts,
     required this.recognised,
+    required this.melodies,
     required this.needle,
     required this.hasMusic,
     this.silent,
@@ -650,6 +659,7 @@ class EditorData {
       hand.hashCode ^
       doubts.hashCode ^
       recognised.hashCode ^
+      melodies.hashCode ^
       needle.hashCode ^
       hasMusic.hashCode ^
       silent.hashCode;
@@ -669,6 +679,7 @@ class EditorData {
           hand == other.hand &&
           doubts == other.doubts &&
           recognised == other.recognised &&
+          melodies == other.melodies &&
           needle == other.needle &&
           hasMusic == other.hasMusic &&
           silent == other.silent;
@@ -733,6 +744,39 @@ class FoundLyrics {
           album == other.album &&
           seconds == other.seconds &&
           sameLength == other.sameLength;
+}
+
+/// Uma linha que tem a mesma melodia de outras.
+class MelodyLine {
+  final double start;
+  final double end;
+
+  /// 1, 2...: linhas com o mesmo número são gêmeas.
+  final int group;
+
+  /// Notas trocadas pela votação entre elas.
+  final int voted;
+
+  const MelodyLine({
+    required this.start,
+    required this.end,
+    required this.group,
+    required this.voted,
+  });
+
+  @override
+  int get hashCode =>
+      start.hashCode ^ end.hashCode ^ group.hashCode ^ voted.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MelodyLine &&
+          runtimeType == other.runtimeType &&
+          start == other.start &&
+          end == other.end &&
+          group == other.group &&
+          voted == other.voted;
 }
 
 class NewSong {

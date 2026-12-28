@@ -25,7 +25,7 @@ class AddSongsScreen extends StatefulWidget {
   State<AddSongsScreen> createState() => _AddSongsScreenState();
 }
 
-String _step(PrepStep s) => switch (s) {
+String prepStepText(PrepStep s) => switch (s) {
   PrepStep.starting => tr.stepStarting,
   PrepStep.downloader => tr.stepDownloader,
   PrepStep.jsEngine => tr.stepJsEngine,
@@ -49,7 +49,7 @@ String prepRowText(PrepRow r) => switch (r.state) {
   PrepState.waiting => tr.prepWaiting,
   PrepState.downloaded => tr.prepDownloaded,
   PrepState.working => [
-    _step(r.step ?? PrepStep.starting),
+    prepStepText(r.step ?? PrepStep.starting),
     if (r.done case final d?) percent(d),
     if (r.secondsLeft case final l?) prepLeft(l),
   ].join(' · '),

@@ -348,6 +348,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<LineView> dco_decode_list_line_view(dynamic raw);
 
   @protected
+  List<MelodyLine> dco_decode_list_melody_line(dynamic raw);
+
+  @protected
   List<NoteBox> dco_decode_list_note_box(dynamic raw);
 
   @protected
@@ -424,6 +427,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LostSong dco_decode_lost_song(dynamic raw);
+
+  @protected
+  MelodyLine dco_decode_melody_line(dynamic raw);
 
   @protected
   NewSong dco_decode_new_song(dynamic raw);
@@ -1003,6 +1009,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<LineView> sse_decode_list_line_view(SseDeserializer deserializer);
 
   @protected
+  List<MelodyLine> sse_decode_list_melody_line(SseDeserializer deserializer);
+
+  @protected
   List<NoteBox> sse_decode_list_note_box(SseDeserializer deserializer);
 
   @protected
@@ -1087,6 +1096,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LostSong sse_decode_lost_song(SseDeserializer deserializer);
+
+  @protected
+  MelodyLine sse_decode_melody_line(SseDeserializer deserializer);
 
   @protected
   NewSong sse_decode_new_song(SseDeserializer deserializer);
@@ -1763,6 +1775,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_line_view(List<LineView> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_melody_line(
+    List<MelodyLine> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_note_box(List<NoteBox> self, SseSerializer serializer);
 
   @protected
@@ -1878,6 +1896,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_lost_song(LostSong self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_melody_line(MelodyLine self, SseSerializer serializer);
 
   @protected
   void sse_encode_new_song(NewSong self, SseSerializer serializer);

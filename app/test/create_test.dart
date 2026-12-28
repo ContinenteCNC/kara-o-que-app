@@ -1,0 +1,631 @@
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kara_o_que/screens/create.dart';
+import 'package:kara_o_que/screens/create_song.dart';
+import 'package:kara_o_que/screens/criteria.dart';
+import 'package:kara_o_que/screens/editor.dart';
+import 'package:kara_o_que/screens/editor_model.dart';
+import 'package:kara_o_que/src/rust/api.dart';
+import 'package:kara_o_que/src/rust/api/create.dart';
+import 'package:kara_o_que/src/rust/frb_generated.dart';
+import 'package:kara_o_que/texts.dart';
+import 'package:kara_o_que/theme.dart';
+import 'package:kara_o_que/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+
+NoteBox box(
+  double start,
+  double end,
+  int pitch,
+  String text, {
+  bool wordEnd = false,
+  bool lineStart = false,
+  BoxKind kind = BoxKind.normal,
+}) => NoteBox(
+  start: start,
+  end: end,
+  pitch: pitch,
+  text: text,
+  kind: kind,
+  wordEnd: wordEnd,
+  lineStart: lineStart,
+);
+
+final program = [
+  box(1, 1.5, 0, 'lua', wordEnd: true, lineStart: true),
+  box(1.6, 2, 2, 'che', lineStart: false),
+  box(2, 2.4, 4, 'ia', wordEnd: true),
+  box(3, 3.5, 5, 'mar', wordEnd: true, lineStart: true),
+  box(3.6, 4.4, 7, 'a', kind: BoxKind.golden),
+  box(4.4, 5, 5, '~', wordEnd: true),
+  box(5.4, 6, 4, 'zul', wordEnd: true, kind: BoxKind.freestyle),
+];
+
+class _Editor extends Fake implements Editor {
+  List<NoteBox>? hand;
+  final saved = <List<NoteBox>?>[];
+  final chosen = <(int, int?)>[];
+  double t = 0;
+  bool playing = false;
+  double speed = 1;
+  double? kept;
+
+  @override
+  void dispose() {}
+
+  @override
+  Future<EditorData> data() async {
+    final pitch = Float32List(2000)..fillRange(0, 2000, double.nan);
+    for (final n in program) {
+      for (var i = (n.start * 100).round(); i < n.end * 100; i++) {
+        pitch[i] = n.pitch + .3 * math.sin(i / 3);
+      }
+    }
+    return EditorData(
+      step: .01,
+      pitch: pitch,
+      sure: Float32List(2000)..fillRange(0, 2000, .9),
+      minSure: .5,
+      levelDb: Float32List.fromList([
+        for (var i = 0; i < 2000; i++) -30 + 20 * math.sin(i / 40),
+      ]),
+      gateDb: -45,
+      program: program,
+      hand: hand,
+      doubts: [
+        Doubt(
+          syllable: 3,
+          text: 'mar',
+          start: 3,
+          end: 3.5,
+          reasons: const [DoubtReason.unsure],
+          options: Int32List.fromList([5, 3]),
+        ),
+      ],
+      recognised: const [
+        RecognisedPart(start: 3.7, end: 4.3, what: Recognised.vibrato),
+      ],
+      melodies: const [MelodyLine(start: 1, end: 2.4, group: 1, voted: 1)],
+      needle: 0,
+      hasMusic: true,
+    );
+  }
+
+  @override
+  Future<void> save({List<NoteBox>? notes}) async {
+    saved.add(notes);
+    hand = notes;
+  }
+
+  @override
+  Future<void> choose({required int syllable, int? pitch}) async =>
+      chosen.add((syllable, pitch));
+
+  @override
+  void hear({required List<NoteBox> notes}) {}
+
+  @override
+  void play() => playing = true;
+
+  @override
+  void pause() => playing = false;
+
+  @override
+  void seek({required double t}) => this.t = t;
+
+  @override
+  void setSpeed({required double speed}) => this.speed = speed;
+
+  @override
+  void setVolumes({
+    required double voice,
+    required double music,
+    required double notes,
+  }) {}
+
+  @override
+  EditorNow? now() => EditorNow(t: t, playing: playing, lost: false);
+
+  @override
+  Future<void> keepNeedle({required double t}) async => kept = t;
+}
+
+class _Rust extends Fake implements RustLibApi {
+  final editor = _Editor();
+  final done = <String>[];
+  List<CreateRow> rows = const [];
+  CreateStage stage = CreateStage.ready;
+  List<Criterion> criteria = const [];
+  NewSong? made;
+  String? options;
+
+  @override
+  Future<Editor> crateApiCreateEditorOpen({required String dir}) async =>
+      editor;
+
+  @override
+  Future<String?> crateApiCreateEditorOptions() async => options;
+
+  @override
+  Future<void> crateApiCreateKeepEditorOptions({
+    required String options,
+  }) async => this.options = options;
+
+  @override
+  List<CreateRow> crateApiCreateCreateStatus() => rows;
+
+  @override
+  Future<CreateHome> crateApiCreateCreateHome() async => CreateHome(
+    uvr: true,
+    englishBytes: BigInt.from(1262055246),
+    portugueseBytes: BigInt.from(1262122456),
+    orderBytes: BigInt.from(1617824864),
+    songs: [
+      CreateCard(
+        dir: 'a',
+        title: 'Lua cheia',
+        artist: 'Banda',
+        stage: stage,
+        outdated: true,
+        corrected: true,
+      ),
+    ],
+    oldSongs: 2,
+    changedCriteria: 1,
+    noticeSeen: true,
+  );
+
+  @override
+  Future<CreateSong> crateApiCreateCreatedSong({required String dir}) async =>
+      CreateSong(
+        dir: dir,
+        txt: 'a.txt',
+        title: 'Lua cheia',
+        artist: 'Banda',
+        stage: stage,
+        language: 'pt',
+        languageAuto: false,
+        written: 'lua cheia\nmar azul',
+        lyrics: 'lua cheia\nmar azul',
+        changedLyrics: const [],
+        changedNotes: const [Changed(key: 'min_piece', was: .1, now: .2)],
+        newRules: false,
+        corrected: true,
+        canSeparate: true,
+      );
+
+  @override
+  Future<List<Criterion>> crateApiCreateCreateCriteria() async => criteria;
+
+  @override
+  Future<bool> crateApiCreateSetCriterion({
+    required String key,
+    required double value,
+  }) async {
+    done.add('$key=$value');
+    return true;
+  }
+
+  @override
+  Future<List<OldSong>> crateApiCreateOldSongs() async => [
+    if (done.isEmpty) const OldSong(dir: 'x', title: 'Um', artist: 'Banda'),
+    const OldSong(dir: 'y', title: 'Dois', artist: 'Banda'),
+  ];
+
+  @override
+  Future<String> crateApiCreateBringOldSong({required String dir}) async {
+    done.add(dir);
+    if (dir == 'y') throw const AppError(problem: Problem.noNotes, detail: '');
+    return dir;
+  }
+
+  @override
+  Future<VideoInfo> crateApiCreateReadVideo({required String link}) async =>
+      const VideoInfo(
+        videoTitle: 'Banda - Lua cheia (Clipe)',
+        title: 'Lua cheia',
+        artist: 'Banda',
+        seconds: 200,
+      );
+
+  @override
+  Future<FoundLyrics?> crateApiCreateFindLyrics({
+    required String artist,
+    required String title,
+    double? seconds,
+  }) async => const FoundLyrics(
+    text: 'lua cheia\nmar azul',
+    artist: 'Banda',
+    title: 'Lua cheia',
+    album: 'Disco',
+    seconds: 230,
+    sameLength: false,
+  );
+
+  @override
+  String? crateApiCreateGuessLanguage({required String lyrics}) => 'pt';
+
+  @override
+  Future<void> crateApiCreateAnalyseSong({
+    required String dir,
+    String? lyrics,
+    String? language,
+  }) async => done.add('analyse $dir ${lyrics?.length} $language');
+}
+
+void main() {
+  late _Rust rust;
+
+  setUpAll(() async {
+    for (final family in ['Sora', 'Inter']) {
+      final bytes = File('assets/fonts/$family.ttf').readAsBytesSync();
+      final font = FontLoader(family)
+        ..addFont(Future.value(ByteData.sublistView(bytes)));
+      await font.load();
+    }
+  });
+
+  setUp(() {
+    setLanguage('pt');
+    CreateScreen.forget();
+    rust = _Rust();
+    RustLib.initMock(api: rust);
+  });
+  tearDown(RustLib.dispose);
+
+  Future<void> show(WidgetTester tester, Widget child) async {
+    tester.view
+      ..physicalSize = const Size(1280, 760)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: palcoTheme(),
+        builder: (_, child) => StageScale(child: child!),
+        home: Scaffold(body: child),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// Imagens para olhar: KOQ_SEE=pasta.
+  Future<void> see(WidgetTester tester, String name) async {
+    final folder = Platform.environment['KOQ_SEE'];
+    if (folder == null) return;
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile(Uri.file('$folder/$name.png', windows: true)),
+    );
+  }
+
+  Widget list({void Function(CreateSong)? onEdit}) => Row(
+    children: [
+      const SizedBox(width: 250),
+      Expanded(
+        child: CreateScreen(
+          english: false,
+          onEdit: onEdit ?? (_) {},
+          onSing: (txt) => rust.done.add('sing $txt'),
+          onBack: () => rust.done.add('back'),
+        ),
+      ),
+    ],
+  );
+
+  Future<void> editor(WidgetTester tester) => show(
+    tester,
+    EditorScreen(
+      dir: 'a',
+      title: 'Banda - Lua cheia',
+      onBack: () => rust.done.add('back'),
+    ),
+  );
+
+  /// Onde uma nota está na tela.
+  Offset at(WidgetTester tester, double t, double pitch) {
+    final roll = tester.getRect(find.byKey(const ValueKey('editor-roll')));
+    final span = math.max(8, 8 * roll.width / 1130);
+    // A mais grave é 0, e a mais aguda 7: de -3 a 15.
+    const low = -3, high = 15;
+    return Offset(
+      roll.left + t / span * roll.width,
+      roll.top + (roll.height - 56) * (1 - (pitch - low) / (high - low)),
+    );
+  }
+
+  test('folha de notas: dividir, juntar, apagar, criar e desfazer', () {
+    final s = NoteSheet(program, program, 20)..selected = 0;
+    expect(s.corrected, isFalse);
+    var before = s.snapshot();
+    expect(s.split(1.2), isNull);
+    s.commit(before);
+    expect([s.notes[0].end, s.notes[1].start], [1.2, 1.2]);
+    expect([s.notes[0].wordEnd, s.notes[1].wordEnd], [false, true]);
+    expect(s.notes[1].text, '~');
+    before = s.snapshot();
+    expect(s.joinNext(), isNull);
+    s.commit(before);
+    expect(s.corrected, isFalse);
+    expect(s.undo() && s.undo(), isTrue);
+    expect(s.undo(), isFalse);
+    expect(s.notes.length, program.length);
+
+    // A frase seguinte não se junta a esta.
+    s.selected = 2;
+    expect(s.joinNext(), tr.edNextPhrase);
+    s.selected = 3;
+    expect(s.joinPrevious(), tr.edThisPhrase);
+    // Apagar a primeira da frase passa o começo para a seguinte.
+    expect(s.remove(), isNull);
+    expect(s.notes[3].lineStart, isTrue);
+    expect(s.replaced.map((n) => n.text), ['mar']);
+    s.restore(s.program[3]);
+    expect(s.notes[3].text, 'mar');
+    expect(s.corrected, isFalse);
+
+    expect(s.insert(2.45, 3), isNull);
+    expect([s.note!.start, s.note!.end], [2.45, 2.75]);
+    expect(s.insert(2.42, 3), tr.edNoRoom);
+  });
+
+  test('folha de notas: arrastar não passa por cima das vizinhas', () {
+    final s = NoteSheet(program, program, 20);
+    s.moveTo(1, 0, .4);
+    expect([s.notes[1].start, s.notes[1].end], [1.5, 1.9]);
+    s.endAt(1, 9);
+    expect(s.notes[1].end, 2);
+    s.startAt(1, 9);
+    expect(s.notes[1].start, closeTo(1.96, 1e-9));
+  });
+
+  test('máscara: alturas transpostas ou iguais, e durações', () {
+    final s = NoteSheet(program, program, 20)..group = {0, 1, 2};
+    expect(s.copyMask(), 3);
+    s.mask!
+      ..at = 3
+      ..pitch = 5;
+    expect(s.applyMask(times: false), 3);
+    expect([for (final n in s.notes.skip(3).take(3)) n.pitch], [5, 7, 9]);
+    s.mask!.keepPitch = true;
+    s.applyMask(times: true);
+    expect([for (final n in s.notes.skip(3).take(3)) n.pitch], [0, 2, 4]);
+    expect(s.notes[4].start, closeTo(3.6, 1e-9));
+    expect(s.notes[5].end, closeTo(4.4, 1e-9));
+  });
+
+  test('tom da música', () {
+    final scale = [0, 2, 4, 5, 7, 9, 11, 12, 7, 4, 0];
+    final key = SongKey.of([
+      for (final (i, p) in scale.indexed)
+        Note(i.toDouble(), i + .9, p + 2, 'a', BoxKind.normal),
+    ])!;
+    expect([key.root, key.minor], [2, false]);
+    expect(key.has(6), isTrue);
+    expect(key.has(5), isFalse);
+    expect(SongKey.of(const []), isNull);
+  });
+
+  testWidgets('editor: arrastar, teclado, desfazer e salvar', (tester) async {
+    await editor(tester);
+    await see(tester, 'editor');
+    await tester.tapAt(at(tester, 1.8, 2));
+    await tester.pumpAndSettle();
+    await see(tester, 'editor-nota');
+    expect(find.text(tr.edHear), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(rust.editor.saved.last![1].pitch, 3);
+    expect(find.text(tr.edSaved), findsOneWidget);
+
+    final step = at(tester, 0, 1).dy - at(tester, 0, 0).dy;
+    final mouse = await tester.startGesture(
+      at(tester, 2.2, 4),
+      kind: PointerDeviceKind.mouse,
+    );
+    await mouse.moveBy(Offset(0, step));
+    await mouse.moveBy(Offset(0, step));
+    await mouse.up();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(rust.editor.saved.last![2].pitch, 6);
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(rust.editor.saved.last![2].pitch, 4);
+
+    // Botão direito apaga.
+    await tester.tapAt(at(tester, 2.2, 4), buttons: kSecondaryMouseButton);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(tr.delete).last);
+    await tester.pump(const Duration(seconds: 1));
+    expect(rust.editor.saved.last!.length, program.length - 1);
+    await see(tester, 'editor-mudado');
+
+    // Sair logo depois de mudar grava antes; Esc tira a escolha e depois sai.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    final count = rust.editor.saved.length;
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(rust.done, ['back']);
+    expect(rust.editor.saved.length, count + 1);
+    expect(rust.editor.kept, isNotNull);
+    expect(rust.options, contains('"doubts":true'));
+  });
+
+  testWidgets('editor: escrever a sílaba não aciona os atalhos', (
+    tester,
+  ) async {
+    await editor(tester);
+    await tester.tapAt(at(tester, 1.8, 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(TextField));
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
+    await tester.sendKeyEvent(LogicalKeyboardKey.delete);
+    await tester.enterText(find.byType(TextField), 'chê');
+    // Clicar noutra nota grava o texto na de antes.
+    await tester.tapAt(at(tester, 3.2, 5));
+    await tester.pump(const Duration(seconds: 1));
+    final notes = rust.editor.saved.last!;
+    expect(notes.length, program.length);
+    expect([notes[1].text, notes[3].text], ['chê', 'mar']);
+  });
+
+  testWidgets('editor: opções da dúvida, criar nota e tocar', (tester) async {
+    await editor(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyD);
+    await tester.pumpAndSettle();
+    expect(find.text(tr.edOptions), findsOneWidget);
+    await tester.tap(find.textContaining('B: '));
+    await tester.pumpAndSettle();
+    expect(rust.editor.chosen, [(3, 3)]);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(rust.editor.playing, isTrue);
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(rust.editor.playing, isFalse);
+
+    // Um clique leva a agulha; dois criam uma nota.
+    final view = tester.getRect(find.byKey(const ValueKey('editor-roll')));
+    final empty = Offset(view.right - 60, view.top + 60);
+    await tester.tapAt(empty);
+    await tester.pump(const Duration(milliseconds: 80));
+    await tester.tapAt(empty);
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(rust.editor.saved.last!.length, program.length + 1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('lista, música pronta e volta', (tester) async {
+    CreateSong? edited;
+    await show(tester, list(onEdit: (s) => edited = s));
+    await see(tester, 'lista');
+    expect(find.textContaining(tr.crOutdated), findsOneWidget);
+    await tester.tap(find.text(tr.crOpen));
+    await tester.pumpAndSettle();
+    await see(tester, 'pronta');
+    expect(
+      find.text('Duração mínima de cada pedaço: era 0,10 s, agora 0,20 s'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text(tr.crEdit));
+    expect(edited!.dir, 'a');
+    await tester.tap(find.text(tr.sectionSing));
+    await tester.tap(find.text(tr.crAgain));
+    await tester.pumpAndSettle();
+    expect(rust.done, ['sing a.txt', 'analyse a null null']);
+
+    rust.rows = const [
+      CreateRow(
+        dir: 'a',
+        step: CreateStep.aligning,
+        done: .4,
+        secondsLeft: 12,
+        seconds: 8,
+      ),
+    ];
+    await tester.pump(const Duration(milliseconds: 300));
+    await see(tester, 'andando');
+    expect(find.textContaining(tr.crAligning), findsOneWidget);
+    rust
+      ..rows = const []
+      ..stage = CreateStage.lyrics;
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await see(tester, 'letra');
+    expect(find.byType(LyricsField), findsNWidgets(2));
+    await tester.tap(find.text(tr.crMakeNotes));
+    await tester.pumpAndSettle();
+    expect(rust.done.last, 'analyse a 18 pt');
+  });
+
+  testWidgets('música nova: vídeo, letra e aviso de outra versão', (
+    tester,
+  ) async {
+    await show(tester, list());
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'https://youtu.be/x');
+    await tester.pump();
+    await tester.tap(find.text(tr.crReadVideo));
+    await tester.pumpAndSettle();
+    expect(find.text('Lua cheia'), findsOneWidget);
+    await tester.tap(find.text(tr.crFindLyrics));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('3:50'), findsOneWidget);
+    await see(tester, 'nova');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('trazer do Studio: a que falha não para as outras', (
+    tester,
+  ) async {
+    await show(tester, list());
+    await tester.tap(find.text(tr.crOld('2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(tr.crOldAll('2')));
+    await tester.pumpAndSettle();
+    expect(rust.done, ['x', 'y']);
+    expect(find.textContaining(tr.errNoNotes), findsOneWidget);
+    await see(tester, 'antigas');
+  });
+
+  testWidgets('critérios: todos com nome, nas duas línguas', (tester) async {
+    // Os códigos vêm do Rust: a lista está em `koq-studio/src/criteria.rs`.
+    final source = File('../crates/koq-studio/src/criteria.rs')
+        .readAsStringSync();
+    final items = [
+      ...RegExp(
+        r'^    ([A-Z]\w+) (Lyrics|Notes) (\w+): (\w+) = ([^,]+), ([^,]+), ([^,]+), ([^;]+);',
+        multiLine: true,
+      ).allMatches(source),
+    ];
+    expect(items.length, greaterThan(70));
+    double number(String s) => switch (s) {
+      'true' => 1,
+      'false' => 0,
+      _ => double.parse(s),
+    };
+    rust.criteria = [
+      for (final m in items)
+        Criterion(
+          key: m[3]!,
+          group: CriterionGroup.values.byName(m[1]!.toLowerCase()),
+          lyrics: m[2] == 'Lyrics',
+          switch_: m[4] == 'bool',
+          value: number(m[5]!),
+          default_: number(m[5]!),
+          min: number(m[6]!),
+          max: number(m[7]!),
+          step: number(m[8]!),
+        ),
+    ];
+    for (final language in ['pt', 'en']) {
+      setLanguage(language);
+      for (final c in rust.criteria) {
+        expect(criterionText(c.group, c.key).name, isNot(c.key), reason: c.key);
+      }
+      await show(tester, CriteriaScreen(key: UniqueKey(), onBack: () {}));
+      for (final g in CriterionGroup.values) {
+        await tester.tap(find.text(groupTitle(g)).first);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$language $g');
+      }
+      await see(tester, 'criterios-$language');
+      await tester.tap(find.text(groupTitle(CriterionGroup.edges)).first);
+      await tester.pumpAndSettle();
+      await see(tester, 'criterios-borda-$language');
+    }
+  });
+}

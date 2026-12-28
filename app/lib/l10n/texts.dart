@@ -5555,6 +5555,1278 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Feche outros programas que usem o microfone ou a saída. Enquanto esta tela estiver aberta, tento de novo sozinho; ao cantar, uso o Windows comum. ({detail})'**
   String errSoundModeDo(String detail);
+
+  /// No description provided for @sectionCreate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar músicas'**
+  String get sectionCreate;
+
+  /// No description provided for @crIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Transforma uma gravação e a letra numa música para cantar. O programa separa a voz, encaixa cada sílaba e ouve a altura; depois você pode corrigir as notas.'**
+  String get crIntro;
+
+  /// No description provided for @crNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar uma música'**
+  String get crNew;
+
+  /// No description provided for @crEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma música criada ainda'**
+  String get crEmpty;
+
+  /// No description provided for @crEmptyDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clique em Criar uma música para começar.'**
+  String get crEmptyDo;
+
+  /// No description provided for @crOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir'**
+  String get crOpen;
+
+  /// No description provided for @criteria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Critérios da análise'**
+  String get criteria;
+
+  /// No description provided for @crCriteriaChanged.
+  ///
+  /// In pt, this message translates to:
+  /// **'Critérios da análise ({n} fora do padrão)'**
+  String crCriteriaChanged(String n);
+
+  /// No description provided for @crStageNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda sem letra conferida'**
+  String get crStageNew;
+
+  /// No description provided for @crStageLyrics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conferir a letra'**
+  String get crStageLyrics;
+
+  /// No description provided for @crStageReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronta para cantar'**
+  String get crStageReady;
+
+  /// No description provided for @crCorrected.
+  ///
+  /// In pt, this message translates to:
+  /// **'Corrigida à mão'**
+  String get crCorrected;
+
+  /// No description provided for @crOutdated.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desatualizada'**
+  String get crOutdated;
+
+  /// No description provided for @crRedoAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Refazer as desatualizadas ({n})'**
+  String crRedoAll(String n);
+
+  /// No description provided for @crRedoing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Músicas na fila para refazer: {n}'**
+  String crRedoing(String n);
+
+  /// No description provided for @crQueued.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na fila'**
+  String get crQueued;
+
+  /// No description provided for @crModel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando o modelo de análise'**
+  String get crModel;
+
+  /// No description provided for @crOpening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo o modelo'**
+  String get crOpening;
+
+  /// No description provided for @crLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reconhecendo o idioma'**
+  String get crLanguage;
+
+  /// No description provided for @crListening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvindo a letra'**
+  String get crListening;
+
+  /// No description provided for @crAligning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encaixando as sílabas'**
+  String get crAligning;
+
+  /// No description provided for @crPitch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Medindo a altura da voz'**
+  String get crPitch;
+
+  /// No description provided for @crNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fazendo as notas'**
+  String get crNotes;
+
+  /// No description provided for @crEnded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Análises terminadas em Criar músicas: {n}'**
+  String crEnded(String n);
+
+  /// No description provided for @crExitDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Criar músicas.'**
+  String get crExitDo;
+
+  /// No description provided for @updateWaitCreate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Termine a análise em Criar músicas antes de atualizar.'**
+  String get updateWaitCreate;
+
+  /// No description provided for @crOld.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trazer do Kara-o-que Studio ({n})'**
+  String crOld(String n);
+
+  /// No description provided for @crOldTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trazer do Kara-o-que Studio'**
+  String get crOldTitle;
+
+  /// No description provided for @crOldWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copia para cá as músicas feitas no programa antigo, com a letra, as notas e as correções à mão. As originais ficam onde estão, sem nenhuma mudança.'**
+  String get crOldWhat;
+
+  /// No description provided for @crOldAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trazer todas ({n})'**
+  String crOldAll(String n);
+
+  /// No description provided for @crOldOne.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trazer'**
+  String get crOldOne;
+
+  /// No description provided for @crOldProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trazendo {n} de {total}'**
+  String crOldProgress(String n, String total);
+
+  /// No description provided for @crStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get crStop;
+
+  /// No description provided for @crReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lendo os dados do vídeo…'**
+  String get crReading;
+
+  /// No description provided for @crRead.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vídeo: {title} ({length}). Confira o título e o artista.'**
+  String crRead(String title, String length);
+
+  /// No description provided for @crReadVideo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler os dados'**
+  String get crReadVideo;
+
+  /// No description provided for @crSearching.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurando a letra…'**
+  String get crSearching;
+
+  /// No description provided for @crNoLyrics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não achei a letra. Confira o título e o artista, ou cole a letra.'**
+  String get crNoLyrics;
+
+  /// No description provided for @crFoundLyrics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Letra achada no LRCLIB: {song} ({album}).'**
+  String crFoundLyrics(String song, String album);
+
+  /// No description provided for @crOtherLength.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atenção: a gravação de lá tem {theirs} e a sua tem {yours}; pode ser outra versão.'**
+  String crOtherLength(String theirs, String yours);
+
+  /// No description provided for @crCreating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiando os arquivos…'**
+  String get crCreating;
+
+  /// No description provided for @crCreate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar'**
+  String get crCreate;
+
+  /// No description provided for @crTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Título'**
+  String get crTitle;
+
+  /// No description provided for @crArtist.
+  ///
+  /// In pt, this message translates to:
+  /// **'Artista'**
+  String get crArtist;
+
+  /// No description provided for @crLink.
+  ///
+  /// In pt, this message translates to:
+  /// **'Link do YouTube'**
+  String get crLink;
+
+  /// No description provided for @crOrFiles.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ou escolha arquivos deste computador:'**
+  String get crOrFiles;
+
+  /// No description provided for @crMusicFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música completa'**
+  String get crMusicFile;
+
+  /// No description provided for @crVoiceFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só a voz, se já tiver separada'**
+  String get crVoiceFile;
+
+  /// No description provided for @crBandFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só os instrumentos'**
+  String get crBandFile;
+
+  /// No description provided for @crTakeOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar o arquivo'**
+  String get crTakeOff;
+
+  /// No description provided for @crNextField.
+  ///
+  /// In pt, this message translates to:
+  /// **'próximo campo'**
+  String get crNextField;
+
+  /// No description provided for @crSongLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma da música'**
+  String get crSongLanguage;
+
+  /// No description provided for @crLangAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descobrir'**
+  String get crLangAuto;
+
+  /// No description provided for @crLangPt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Português'**
+  String get crLangPt;
+
+  /// No description provided for @crLangEn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inglês'**
+  String get crLangEn;
+
+  /// No description provided for @crOrder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conferir a ordem da letra pela voz'**
+  String get crOrder;
+
+  /// No description provided for @crOrderHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para letra resumida, sem os refrões repetidos. O programa ouve a voz e propõe a letra completa'**
+  String get crOrderHint;
+
+  /// No description provided for @crLyrics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Letra'**
+  String get crLyrics;
+
+  /// No description provided for @crFindLyrics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar a letra'**
+  String get crFindLyrics;
+
+  /// No description provided for @crLyricsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cole a letra, uma frase por linha, com tudo o que é cantado, ou clique em Buscar a letra. A busca manda só o artista e o título ao LRCLIB.'**
+  String get crLyricsHint;
+
+  /// No description provided for @crNeedsUvr.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para separar a voz da música é preciso o UVR. Com a voz já separada, escolha o arquivo dela.'**
+  String get crNeedsUvr;
+
+  /// No description provided for @crDownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na primeira vez o programa baixa o modelo de análise: {size}.'**
+  String crDownload(String size);
+
+  /// No description provided for @crStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Analisar'**
+  String get crStart;
+
+  /// No description provided for @crChange.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar a letra ou o idioma'**
+  String get crChange;
+
+  /// No description provided for @crListen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Propor a letra pela voz'**
+  String get crListen;
+
+  /// No description provided for @crListenWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa ouve a voz de novo e propõe a letra completa. Você confere antes de refazer as notas.'**
+  String get crListenWhat;
+
+  /// No description provided for @crListenCorrected.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa ouve a voz de novo e propõe a letra completa. Você confere antes de refazer as notas, e as suas correções à mão são mantidas onde ainda couberem.'**
+  String get crListenCorrected;
+
+  /// No description provided for @crDiscard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descartar'**
+  String get crDiscard;
+
+  /// No description provided for @crDiscardWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apaga esta música ainda sem notas, com os arquivos que o programa baixou ou copiou para ela.'**
+  String get crDiscardWhat;
+
+  /// No description provided for @crGoOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pode continuar usando o programa: a análise segue sozinha.'**
+  String get crGoOn;
+
+  /// No description provided for @crCheckWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira a letra completa que o programa ouviu: cada frase numa linha, na ordem em que é cantada. Corrija o que precisar e faça as notas.'**
+  String get crCheckWhat;
+
+  /// No description provided for @crChangeWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mude a letra ou o idioma e faça as notas de novo. As correções à mão são mantidas onde ainda couberem.'**
+  String get crChangeWhat;
+
+  /// No description provided for @crFull.
+  ///
+  /// In pt, this message translates to:
+  /// **'Letra completa, como é cantada'**
+  String get crFull;
+
+  /// No description provided for @crWritten.
+  ///
+  /// In pt, this message translates to:
+  /// **'Letra colada por você'**
+  String get crWritten;
+
+  /// No description provided for @crMakeNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fazer as notas'**
+  String get crMakeNotes;
+
+  /// No description provided for @crOtherLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'A voz parece estar em outro idioma: {language}. Confira o idioma da música.'**
+  String crOtherLanguage(String language);
+
+  /// No description provided for @crEdit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar as notas'**
+  String get crEdit;
+
+  /// No description provided for @crFolder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir a pasta'**
+  String get crFolder;
+
+  /// No description provided for @crKept.
+  ///
+  /// In pt, this message translates to:
+  /// **'Análise refeita mantendo as notas corrigidas à mão: {kept}. Notas novas que saíram porque encostavam nelas: {dropped}.'**
+  String crKept(String kept, String dropped);
+
+  /// No description provided for @crLyricsFrom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Letra do LRCLIB: {song}'**
+  String crLyricsFrom(String song);
+
+  /// No description provided for @crUpToDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Feita com os critérios de hoje'**
+  String get crUpToDate;
+
+  /// No description provided for @crOutdatedWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Feita com outros critérios. O que mudou:'**
+  String get crOutdatedWhat;
+
+  /// No description provided for @crWas.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name}: era {was}, agora {now}'**
+  String crWas(String name, String was, String now);
+
+  /// No description provided for @crModelName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modelo que separa a voz'**
+  String get crModelName;
+
+  /// No description provided for @crRules.
+  ///
+  /// In pt, this message translates to:
+  /// **'Regras do programa: versão nova'**
+  String get crRules;
+
+  /// No description provided for @crAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Refazer as notas'**
+  String get crAgain;
+
+  /// No description provided for @crSeparate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Separar a voz de novo'**
+  String get crSeparate;
+
+  /// No description provided for @crAgainWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Refazer usa os critérios de hoje e mantém as notas corrigidas à mão.'**
+  String get crAgainWhat;
+
+  /// No description provided for @critIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os números que o programa usa para fazer as notas. Mudar aqui não mexe nas músicas prontas: elas aparecem como desatualizadas e só mudam se você refizer.'**
+  String get critIntro;
+
+  /// No description provided for @critReset.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar tudo ao padrão'**
+  String get critReset;
+
+  /// No description provided for @critUsual.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão: {value}'**
+  String critUsual(String value);
+
+  /// No description provided for @critOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'ligado'**
+  String get critOn;
+
+  /// No description provided for @critOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'desligado'**
+  String get critOff;
+
+  /// No description provided for @edOpening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo o editor…'**
+  String get edOpening;
+
+  /// No description provided for @edSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Correções salvas'**
+  String get edSaved;
+
+  /// No description provided for @edUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get edUndo;
+
+  /// No description provided for @edRedo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Refazer'**
+  String get edRedo;
+
+  /// No description provided for @edReset.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar às notas do programa'**
+  String get edReset;
+
+  /// No description provided for @edResetWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descarta todas as correções à mão desta música. A versão corrigida fica guardada na pasta .studio da música.'**
+  String get edResetWhat;
+
+  /// No description provided for @edHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como usar o editor'**
+  String get edHelp;
+
+  /// No description provided for @edIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clique numa nota para corrigir. Arraste-a para mudar a altura ou o lugar, e as pontas para mudar o começo e o fim. Dois cliques num espaço vazio criam uma nota.'**
+  String get edIntro;
+
+  /// No description provided for @edHelpText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clique numa nota para escolher. Arraste a nota para mudar a altura ou o lugar; arraste as pontas para mudar o começo e o fim. Dois cliques num espaço vazio criam uma nota; um clique leva a agulha até ali.\n\nPara andar na música, segure Shift e arraste, ou use Shift com a roda do mouse. A barra de cima mostra a música inteira.\n\nBotão direito numa nota: apagar. No contorno pontilhado, que mostra onde estava a nota do programa: restaurar a original.\n\nMáscara, para repetir um trecho igual: arraste num espaço vazio em volta das notas, clique com o botão direito numa delas e copie. Depois clique com o botão direito na nota de destino e cole. A máscara é só um desenho até você clicar nela com o botão direito e aplicar.\n\n“~” no lugar da sílaba continua a sílaba anterior. As faixas amarelas são trechos para conferir; quando há opções de altura, elas aparecem embaixo ao escolher a nota. A área verde embaixo da letra é o volume da voz.'**
+  String get edHelpText;
+
+  /// No description provided for @edLegendSure.
+  ///
+  /// In pt, this message translates to:
+  /// **'curva: altura confiável'**
+  String get edLegendSure;
+
+  /// No description provided for @edLegendUnsure.
+  ///
+  /// In pt, this message translates to:
+  /// **'curva: altura incerta'**
+  String get edLegendUnsure;
+
+  /// No description provided for @edLegendHand.
+  ///
+  /// In pt, this message translates to:
+  /// **'nota corrigida à mão'**
+  String get edLegendHand;
+
+  /// No description provided for @edLegendGolden.
+  ///
+  /// In pt, this message translates to:
+  /// **'nota dourada'**
+  String get edLegendGolden;
+
+  /// No description provided for @edVibrato.
+  ///
+  /// In pt, this message translates to:
+  /// **'vibrato'**
+  String get edVibrato;
+
+  /// No description provided for @edSlideIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'entrada deslizando'**
+  String get edSlideIn;
+
+  /// No description provided for @edSlideOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'saída deslizando'**
+  String get edSlideOut;
+
+  /// No description provided for @edSlide.
+  ///
+  /// In pt, this message translates to:
+  /// **'deslize entre notas'**
+  String get edSlide;
+
+  /// No description provided for @edMelisma.
+  ///
+  /// In pt, this message translates to:
+  /// **'melisma'**
+  String get edMelisma;
+
+  /// No description provided for @edSteady.
+  ///
+  /// In pt, this message translates to:
+  /// **'patamar'**
+  String get edSteady;
+
+  /// No description provided for @edRamp.
+  ///
+  /// In pt, this message translates to:
+  /// **'rampa'**
+  String get edRamp;
+
+  /// No description provided for @edOutside.
+  ///
+  /// In pt, this message translates to:
+  /// **'consoante, ataque ou cauda'**
+  String get edOutside;
+
+  /// No description provided for @edNoPitch.
+  ///
+  /// In pt, this message translates to:
+  /// **'sem afinação'**
+  String get edNoPitch;
+
+  /// No description provided for @edGap.
+  ///
+  /// In pt, this message translates to:
+  /// **'falha na vogal'**
+  String get edGap;
+
+  /// No description provided for @edBorrowed.
+  ///
+  /// In pt, this message translates to:
+  /// **'altura emprestada'**
+  String get edBorrowed;
+
+  /// No description provided for @edMelody.
+  ///
+  /// In pt, this message translates to:
+  /// **'melodia {name}'**
+  String edMelody(String name);
+
+  /// No description provided for @edVoted.
+  ///
+  /// In pt, this message translates to:
+  /// **'notas pela votação: {n}'**
+  String edVoted(String n);
+
+  /// No description provided for @edPlay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocar'**
+  String get edPlay;
+
+  /// No description provided for @edSpeed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Velocidade {value}'**
+  String edSpeed(String value);
+
+  /// No description provided for @edNextDoubt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo ponto a conferir'**
+  String get edNextDoubt;
+
+  /// No description provided for @edNoDoubts.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum ponto a conferir nesta música.'**
+  String get edNoDoubts;
+
+  /// No description provided for @edVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz'**
+  String get edVoice;
+
+  /// No description provided for @edNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas'**
+  String get edNotes;
+
+  /// No description provided for @edMusic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Instrumentos'**
+  String get edMusic;
+
+  /// No description provided for @edDoubts.
+  ///
+  /// In pt, this message translates to:
+  /// **'A conferir'**
+  String get edDoubts;
+
+  /// No description provided for @edRecognised.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reconhecido'**
+  String get edRecognised;
+
+  /// No description provided for @edVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume da voz'**
+  String get edVolume;
+
+  /// No description provided for @edScale.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas da escala'**
+  String get edScale;
+
+  /// No description provided for @edScaleOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala de {key}'**
+  String edScaleOf(String key);
+
+  /// No description provided for @edMajor.
+  ///
+  /// In pt, this message translates to:
+  /// **'maior'**
+  String get edMajor;
+
+  /// No description provided for @edMinor.
+  ///
+  /// In pt, this message translates to:
+  /// **'menor'**
+  String get edMinor;
+
+  /// No description provided for @edSyllable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sílaba'**
+  String get edSyllable;
+
+  /// No description provided for @edWordEnd.
+  ///
+  /// In pt, this message translates to:
+  /// **'fim de palavra'**
+  String get edWordEnd;
+
+  /// No description provided for @edLineStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'começa frase'**
+  String get edLineStart;
+
+  /// No description provided for @edNormal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Normal'**
+  String get edNormal;
+
+  /// No description provided for @edGolden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dourada'**
+  String get edGolden;
+
+  /// No description provided for @edFreestyle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livre'**
+  String get edFreestyle;
+
+  /// No description provided for @edRap.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rap'**
+  String get edRap;
+
+  /// No description provided for @edHear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir a nota'**
+  String get edHear;
+
+  /// No description provided for @edSemitoneDown.
+  ///
+  /// In pt, this message translates to:
+  /// **'− semitom'**
+  String get edSemitoneDown;
+
+  /// No description provided for @edSemitoneUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'+ semitom'**
+  String get edSemitoneUp;
+
+  /// No description provided for @edOctaveDown.
+  ///
+  /// In pt, this message translates to:
+  /// **'− oitava'**
+  String get edOctaveDown;
+
+  /// No description provided for @edOctaveUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'+ oitava'**
+  String get edOctaveUp;
+
+  /// No description provided for @edOptions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Altura em dúvida. Opções:'**
+  String get edOptions;
+
+  /// No description provided for @edOwn.
+  ///
+  /// In pt, this message translates to:
+  /// **'A do programa'**
+  String get edOwn;
+
+  /// No description provided for @edCheck.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para conferir: {why}.'**
+  String edCheck(String why);
+
+  /// No description provided for @edGuessed.
+  ///
+  /// In pt, this message translates to:
+  /// **'altura emprestada de outra nota'**
+  String get edGuessed;
+
+  /// No description provided for @edPlacement.
+  ///
+  /// In pt, this message translates to:
+  /// **'encaixe incerto da sílaba'**
+  String get edPlacement;
+
+  /// No description provided for @edOctave.
+  ///
+  /// In pt, this message translates to:
+  /// **'a oitava pode estar errada'**
+  String get edOctave;
+
+  /// No description provided for @edUnsure.
+  ///
+  /// In pt, this message translates to:
+  /// **'pouca afinação neste trecho'**
+  String get edUnsure;
+
+  /// No description provided for @edGroup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas na seleção: {n}. Clique com o botão direito numa delas para copiar como máscara.'**
+  String edGroup(String n);
+
+  /// No description provided for @edMaskCopy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar como máscara ({n})'**
+  String edMaskCopy(String n);
+
+  /// No description provided for @edMaskCopied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas na máscara: {n}. Clique com o botão direito na nota de destino para colar.'**
+  String edMaskCopied(String n);
+
+  /// No description provided for @edMaskPaste.
+  ///
+  /// In pt, this message translates to:
+  /// **'Colar máscara aqui'**
+  String get edMaskPaste;
+
+  /// No description provided for @edMaskPitches.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicar alturas'**
+  String get edMaskPitches;
+
+  /// No description provided for @edMaskAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicar alturas e durações'**
+  String get edMaskAll;
+
+  /// No description provided for @edMaskKeep.
+  ///
+  /// In pt, this message translates to:
+  /// **'Manter as alturas originais'**
+  String get edMaskKeep;
+
+  /// No description provided for @edMaskFollow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acompanhar a altura do destino'**
+  String get edMaskFollow;
+
+  /// No description provided for @edMaskRemove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar a máscara'**
+  String get edMaskRemove;
+
+  /// No description provided for @edMaskApplied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Máscara aplicada. Notas: {n}.'**
+  String edMaskApplied(String n);
+
+  /// No description provided for @edRestore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar a original do programa'**
+  String get edRestore;
+
+  /// No description provided for @edTooShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota curta demais para dividir.'**
+  String get edTooShort;
+
+  /// No description provided for @edIsLast.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta é a última nota.'**
+  String get edIsLast;
+
+  /// No description provided for @edIsFirst.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta é a primeira nota.'**
+  String get edIsFirst;
+
+  /// No description provided for @edNextPhrase.
+  ///
+  /// In pt, this message translates to:
+  /// **'A próxima nota começa outra frase. Desmarque “começa frase” nela antes.'**
+  String get edNextPhrase;
+
+  /// No description provided for @edThisPhrase.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta nota começa outra frase. Desmarque “começa frase” nela antes.'**
+  String get edThisPhrase;
+
+  /// No description provided for @edNeedsOne.
+  ///
+  /// In pt, this message translates to:
+  /// **'A música precisa de pelo menos uma nota.'**
+  String get edNeedsOne;
+
+  /// No description provided for @edNoRoom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não há espaço livre aqui para uma nota.'**
+  String get edNoRoom;
+
+  /// No description provided for @edSplit.
+  ///
+  /// In pt, this message translates to:
+  /// **'dividir'**
+  String get edSplit;
+
+  /// No description provided for @edKeyPlay.
+  ///
+  /// In pt, this message translates to:
+  /// **'tocar'**
+  String get edKeyPlay;
+
+  /// No description provided for @edKeyPhrase.
+  ///
+  /// In pt, this message translates to:
+  /// **'frase'**
+  String get edKeyPhrase;
+
+  /// No description provided for @edKeyNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'nota'**
+  String get edKeyNote;
+
+  /// No description provided for @edKeyPitch.
+  ///
+  /// In pt, this message translates to:
+  /// **'altura'**
+  String get edKeyPitch;
+
+  /// No description provided for @edKeyPrevious.
+  ///
+  /// In pt, this message translates to:
+  /// **'juntar antes'**
+  String get edKeyPrevious;
+
+  /// No description provided for @edKeyNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'juntar depois'**
+  String get edKeyNext;
+
+  /// No description provided for @edKeyDoubt.
+  ///
+  /// In pt, this message translates to:
+  /// **'conferir'**
+  String get edKeyDoubt;
+
+  /// No description provided for @edKeyHear.
+  ///
+  /// In pt, this message translates to:
+  /// **'ouvir'**
+  String get edKeyHear;
+
+  /// No description provided for @errCreateText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faltam dados da música'**
+  String get errCreateText;
+
+  /// No description provided for @errCreateTextDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preencha o título, o artista e a letra.'**
+  String get errCreateTextDo;
+
+  /// No description provided for @errCreateAudio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta o áudio'**
+  String get errCreateAudio;
+
+  /// No description provided for @errCreateAudioDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cole o link do YouTube ou escolha um arquivo de áudio.'**
+  String get errCreateAudioDo;
+
+  /// No description provided for @errNotAVideo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Link não reconhecido'**
+  String get errNotAVideo;
+
+  /// No description provided for @errNotAVideoDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Use o link de um vídeo do YouTube.'**
+  String get errNotAVideoDo;
+
+  /// No description provided for @errLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não reconheci o idioma'**
+  String get errLanguage;
+
+  /// No description provided for @errLanguageDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha português ou inglês e tente de novo.'**
+  String get errLanguageDo;
+
+  /// No description provided for @errNoNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma nota encontrada'**
+  String get errNoNotes;
+
+  /// No description provided for @errNoNotesDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira se a letra é a desta gravação e se há voz cantada no áudio.'**
+  String get errNoNotesDo;
+
+  /// No description provided for @errBadNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas não podem ser salvas assim'**
+  String get errBadNotes;
+
+  /// No description provided for @errBadNotesDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfaça a última mudança e tente de novo. ({detail})'**
+  String errBadNotesDo(String detail);
+
+  /// No description provided for @errSongBusy.
+  ///
+  /// In pt, this message translates to:
+  /// **'O programa já está trabalhando numa música'**
+  String get errSongBusy;
+
+  /// No description provided for @errSongBusyDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espere terminar, ou pare, e tente de novo.'**
+  String get errSongBusyDo;
+
+  /// No description provided for @errAnalysis.
+  ///
+  /// In pt, this message translates to:
+  /// **'A análise falhou'**
+  String get errAnalysis;
+
+  /// No description provided for @errAnalysisDo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tente de novo. ({detail})'**
+  String errAnalysisDo(String detail);
+
+  /// No description provided for @critOrder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordem da letra\nhear_level|Volume mínimo da voz|x típico|Abaixo disto é silêncio, para cortar a gravação em trechos\nhear_pause|Pausa que separa trechos|s|\nhear_min|Trecho mínimo|s|Trechos de voz mais curtos são ignorados\nhear_join|Juntar trechos próximos|s|Separados por menos que isto viram um só\nhear_max|Trecho máximo|s|A transcrição ouve até 30 s por vez\nhear_cut|Onde cortar um trecho longo||No ponto mais baixo depois desta fração do máximo\nhear_pad|Folga em cada trecho|s|\norder_jump|Preço de sair da ordem|palavras|De pular para outra linha em vez de seguir a escrita\norder_extra|Preço de palavra ouvida fora da letra|palavras|\norder_miss|Preço de palavra da letra não ouvida|palavras|\norder_unlike|Rigor na comparação de palavras||Maior = mais rígido'**
+  String get critOrder;
+
+  /// No description provided for @critSyllables.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sílabas\nsyl_moby|Inglês: dicionário Moby||Divide como dicionário de pronúncia (a-lone)\nsyl_plural|Inglês: plural pelo Moby||Palavra que só existe sem o s final divide como a base (a-toms)\nsyl_cmu|Inglês: contagem do CMUdict||Corrige a hifenização pela pronúncia (wan-ted)\nsyl_suffix|Inglês: es, ed, e no fim juntam||O pedaço final sem som de vogal gruda na sílaba anterior\nsyl_left|Mínimo no começo da palavra|letras|Na hifenização\nsyl_right|Mínimo no fim da palavra|letras|Na hifenização'**
+  String get critSyllables;
+
+  /// No description provided for @critAlign.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encaixe\nalign_filler|Preço da voz fora da letra||Maior = resiste mais a deixar voz sem letra (gritos, coro)\nalign_loud|Volume para normalizar|x pico|\nalign_chunk|Pedaço de áudio por vez|s|Maior usa mais memória da placa de vídeo\nalign_pad|Sobra em cada pedaço|s|'**
+  String get critAlign;
+
+  /// No description provided for @critPitch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume e detectores\nvoice_level|Volume mínimo da voz|x típico|Abaixo disto é silêncio\nlevel_window|Janela do volume|amostras|A 16 kHz\nlevel_typical|Volume típico (percentil)|%|\nyin_threshold|Limiar do YIN||Segundo detector. Maior = mais cobertura e mais erro de oitava\nyin_window|Janela do YIN|amostras|A 16 kHz'**
+  String get critPitch;
+
+  /// No description provided for @critEdges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começo e fim\nonset|Adiantar a nota|s|Negativo adianta: a rede marca a letra um pouco depois de a voz começar\ncoda_keep|Consoante final afinada conta||m, n, l cantados entram na altura\ncoda_tone|Tom depois da consoante final||Fração mínima com tom confiável\ncoda_min|Vogal mínima antes da consoante final|s|\nquiet_len|Silêncio que fecha a nota|s|\nquiet_rel|Silêncio relativo|x pico|Volume abaixo desta fração do pico da sílaba também é silêncio\nquiet_after|Vogal mínima antes do silêncio|s|\ndip_db|Volta mais baixa depois de um vale|dB|Voz que volta este tanto mais baixa é voz de fundo. 0 = desligado\ndip_rel|Fundo do vale|x pico|\ndip_window|Janela depois do vale|s|'**
+  String get critEdges;
+
+  /// No description provided for @critHeight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Altura\nconf|Certeza mínima do detector||Só pontos com esta certeza entram na altura\nsmooth|Suavização da curva|quadros|Mediana, em quadros de 10 ms\nattack|Ataque ignorado|s|Começo da vogal que não entra na altura\nattack_min|Vogal mínima para ignorar o ataque|s|\nmin_voiced|Afinação mínima na sílaba|s|Com menos tom que isto ela fica sem afinação\nquantile|Quantil da altura||A altura da nota é este quantil dos pontos (0,5 = mediana)\nsnap|Preferência pela escala da música|semitom|Preço de uma nota fora da escala. 0 = sem preferência\nfuse|Fusão dos detectores||A nossa nota, a do SwiftF0 e a do YIN disputam em cada pedaço'**
+  String get critHeight;
+
+  /// No description provided for @critSplit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dividir e juntar\nsplit_cost|Preço por nota extra||Maior = menos divisões\nmin_piece|Duração mínima de cada pedaço|s|\nmin_diff|Diferença mínima entre pedaços|semitom|Vizinhos mais próximos que isto viram um só\nflat|Balanço máximo de um patamar|semitom|O que balança mais é rampa e junta com um vizinho\nmax_join|Salto que nunca junta|semitom|'**
+  String get critSplit;
+
+  /// No description provided for @critVibrato.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vibrato\nvibrato|Reconhecer vibrato||Oscilação rápida em volta de uma média vira a média\nvib_min_hz|Frequência mínima|Hz|\nvib_max_hz|Frequência máxima|Hz|\nvib_window|Janela de análise|s|\nvib_cycles|Oscilações mínimas|ciclos|\nvib_share|Parte da oscilação na faixa||Fração da energia entre as duas frequências\nvib_min|Amplitude mínima|semitom|Abaixo disto é ruído do detector\nvib_max|Amplitude máxima|semitom|Acima disto é trinado ou troca de nota'**
+  String get critVibrato;
+
+  /// No description provided for @critRepeats.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas repetidas\nrep_vote|Votação entre linhas com a mesma melodia||A maioria corrige a nota que destoa\nrep_match|Contorno igual||Fração na mesma nota para duas linhas serem gêmeas\nrep_cover|Contorno com nota nas duas||Fração mínima do tempo\nrep_len|Durações parecidas||Razão mínima entre as durações das duas linhas\nrep_votes|Votos mínimos||Contando a própria linha'**
+  String get critRepeats;
+
+  /// No description provided for @critSlides.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deslizes e melisma\nslide_end|Ignorar a saída||A voz que cai ou sobe no fim da nota não entra na altura\nslide_rate|Velocidade mínima do deslize|semitons/s|\nslide_min|Tamanho mínimo do deslize|semitom|\nslide_max|Duração máxima do deslize|s|\nslide_edge|Borda da nota|s|Deslize a menos disto da ponta é entrada ou saída\nmel_len|Melisma: duração mínima|s|Só aparece no editor; não muda as notas\nmel_range|Melisma: faixa mínima de altura|semitons|'**
+  String get critSlides;
+
+  /// No description provided for @critFill.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem afinação\nfill_second|Usar o segundo detector (YIN)||\nfill_conf|Certeza mínima do YIN||\nfill_level|Volume mínimo para o YIN|x mínimo|Fração do volume mínimo da voz\nfill_min|Tom mínimo do YIN na sílaba|s|\nfill_spread|Espalhamento máximo do YIN|semitom|Entre os quartis da altura\nfill_repeat|Copiar de outra repetição da linha||Antes de copiar das vizinhas'**
+  String get critFill;
+
+  /// No description provided for @critOctave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Oitava\noct_pair|Vizinhas parecidas|semitom|As duas precisam estar a menos disto uma da outra\noct_tol|Tolerância depois de mudar a oitava|semitom|\noct_far|Distância para suspeitar de oitava|semitom|'**
+  String get critOctave;
+
+  /// No description provided for @critFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo\nbpm|BPM do arquivo||Resolução do tempo: cada batida vale 15/BPM s (400 = 37,5 ms)'**
+  String get critFile;
+
+  /// No description provided for @critReview.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pontos a conferir\nrev_conf|Pouca afinação na sílaba||Certeza abaixo disto vira ponto a conferir\nrev_align|Encaixe incerto||Confiança do encaixe abaixo disto vira ponto a conferir\nrev_bonus|Folga na confiança do encaixe||Somada a ela no cálculo da certeza\nrev_apart|Diferença da outra repetição|semitom|Só oferece opções se a nota diferir mais que isto\nrev_min|Sílaba mínima para ter opções|s|\nrev_low|Opção baixa (percentil)|%|\nrev_high|Opção alta (percentil)|%|\nrev_points|Pontos mínimos para uma opção|quadros|'**
+  String get critReview;
+
+  /// No description provided for @edKeyDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'apagar'**
+  String get edKeyDelete;
+
+  /// No description provided for @edKeyUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'desfazer'**
+  String get edKeyUndo;
+
+  /// No description provided for @edKeyRedo.
+  ///
+  /// In pt, this message translates to:
+  /// **'refazer'**
+  String get edKeyRedo;
 }
 
 class _TextsDelegate extends LocalizationsDelegate<Texts> {

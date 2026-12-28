@@ -1720,5 +1720,427 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sectionCreate": "Criar músicas",
+  "crIntro": "Transforma uma gravação e a letra numa música para cantar. O programa separa a voz, encaixa cada sílaba e ouve a altura; depois você pode corrigir as notas.",
+  "crNew": "Criar uma música",
+  "crEmpty": "Nenhuma música criada ainda",
+  "crEmptyDo": "Clique em Criar uma música para começar.",
+  "crOpen": "Abrir",
+  "criteria": "Critérios da análise",
+  "crCriteriaChanged": "Critérios da análise ({n} fora do padrão)",
+  "@crCriteriaChanged": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crStageNew": "Ainda sem letra conferida",
+  "crStageLyrics": "Conferir a letra",
+  "crStageReady": "Pronta para cantar",
+  "crCorrected": "Corrigida à mão",
+  "crOutdated": "Desatualizada",
+  "crRedoAll": "Refazer as desatualizadas ({n})",
+  "@crRedoAll": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crRedoing": "Músicas na fila para refazer: {n}",
+  "@crRedoing": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crQueued": "Na fila",
+  "crModel": "Baixando o modelo de análise",
+  "crOpening": "Abrindo o modelo",
+  "crLanguage": "Reconhecendo o idioma",
+  "crListening": "Ouvindo a letra",
+  "crAligning": "Encaixando as sílabas",
+  "crPitch": "Medindo a altura da voz",
+  "crNotes": "Fazendo as notas",
+  "crEnded": "Análises terminadas em Criar músicas: {n}",
+  "@crEnded": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crExitDo": "Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Criar músicas.",
+  "updateWaitCreate": "Termine a análise em Criar músicas antes de atualizar.",
+  "crOld": "Trazer do Kara-o-que Studio ({n})",
+  "@crOld": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crOldTitle": "Trazer do Kara-o-que Studio",
+  "crOldWhat": "Copia para cá as músicas feitas no programa antigo, com a letra, as notas e as correções à mão. As originais ficam onde estão, sem nenhuma mudança.",
+  "crOldAll": "Trazer todas ({n})",
+  "@crOldAll": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crOldOne": "Trazer",
+  "crOldProgress": "Trazendo {n} de {total}",
+  "@crOldProgress": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "crStop": "Parar",
+  "crReading": "Lendo os dados do vídeo…",
+  "crRead": "Vídeo: {title} ({length}). Confira o título e o artista.",
+  "@crRead": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "crReadVideo": "Ler os dados",
+  "crSearching": "Procurando a letra…",
+  "crNoLyrics": "Não achei a letra. Confira o título e o artista, ou cole a letra.",
+  "crFoundLyrics": "Letra achada no LRCLIB: {song} ({album}).",
+  "@crFoundLyrics": {
+    "placeholders": {
+      "song": {
+        "type": "String"
+      },
+      "album": {
+        "type": "String"
+      }
+    }
+  },
+  "crOtherLength": "Atenção: a gravação de lá tem {theirs} e a sua tem {yours}; pode ser outra versão.",
+  "@crOtherLength": {
+    "placeholders": {
+      "theirs": {
+        "type": "String"
+      },
+      "yours": {
+        "type": "String"
+      }
+    }
+  },
+  "crCreating": "Copiando os arquivos…",
+  "crCreate": "Criar",
+  "crTitle": "Título",
+  "crArtist": "Artista",
+  "crLink": "Link do YouTube",
+  "crOrFiles": "Ou escolha arquivos deste computador:",
+  "crMusicFile": "Música completa",
+  "crVoiceFile": "Só a voz, se já tiver separada",
+  "crBandFile": "Só os instrumentos",
+  "crTakeOff": "Tirar o arquivo",
+  "crNextField": "próximo campo",
+  "crSongLanguage": "Idioma da música",
+  "crLangAuto": "Descobrir",
+  "crLangPt": "Português",
+  "crLangEn": "Inglês",
+  "crOrder": "Conferir a ordem da letra pela voz",
+  "crOrderHint": "Para letra resumida, sem os refrões repetidos. O programa ouve a voz e propõe a letra completa",
+  "crLyrics": "Letra",
+  "crFindLyrics": "Buscar a letra",
+  "crLyricsHint": "Cole a letra, uma frase por linha, com tudo o que é cantado, ou clique em Buscar a letra. A busca manda só o artista e o título ao LRCLIB.",
+  "crNeedsUvr": "Para separar a voz da música é preciso o UVR. Com a voz já separada, escolha o arquivo dela.",
+  "crDownload": "Na primeira vez o programa baixa o modelo de análise: {size}.",
+  "@crDownload": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "crStart": "Analisar",
+  "crChange": "Mudar a letra ou o idioma",
+  "crListen": "Propor a letra pela voz",
+  "crListenWhat": "O programa ouve a voz de novo e propõe a letra completa. Você confere antes de refazer as notas.",
+  "crListenCorrected": "O programa ouve a voz de novo e propõe a letra completa. Você confere antes de refazer as notas, e as suas correções à mão são mantidas onde ainda couberem.",
+  "crDiscard": "Descartar",
+  "crDiscardWhat": "Apaga esta música ainda sem notas, com os arquivos que o programa baixou ou copiou para ela.",
+  "crGoOn": "Pode continuar usando o programa: a análise segue sozinha.",
+  "crCheckWhat": "Confira a letra completa que o programa ouviu: cada frase numa linha, na ordem em que é cantada. Corrija o que precisar e faça as notas.",
+  "crChangeWhat": "Mude a letra ou o idioma e faça as notas de novo. As correções à mão são mantidas onde ainda couberem.",
+  "crFull": "Letra completa, como é cantada",
+  "crWritten": "Letra colada por você",
+  "crMakeNotes": "Fazer as notas",
+  "crOtherLanguage": "A voz parece estar em outro idioma: {language}. Confira o idioma da música.",
+  "@crOtherLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "crEdit": "Editar as notas",
+  "crFolder": "Abrir a pasta",
+  "crKept": "Análise refeita mantendo as notas corrigidas à mão: {kept}. Notas novas que saíram porque encostavam nelas: {dropped}.",
+  "@crKept": {
+    "placeholders": {
+      "kept": {
+        "type": "String"
+      },
+      "dropped": {
+        "type": "String"
+      }
+    }
+  },
+  "crLyricsFrom": "Letra do LRCLIB: {song}",
+  "@crLyricsFrom": {
+    "placeholders": {
+      "song": {
+        "type": "String"
+      }
+    }
+  },
+  "crUpToDate": "Feita com os critérios de hoje",
+  "crOutdatedWhat": "Feita com outros critérios. O que mudou:",
+  "crWas": "{name}: era {was}, agora {now}",
+  "@crWas": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "crModelName": "Modelo que separa a voz",
+  "crRules": "Regras do programa: versão nova",
+  "crAgain": "Refazer as notas",
+  "crSeparate": "Separar a voz de novo",
+  "crAgainWhat": "Refazer usa os critérios de hoje e mantém as notas corrigidas à mão.",
+  "critIntro": "Os números que o programa usa para fazer as notas. Mudar aqui não mexe nas músicas prontas: elas aparecem como desatualizadas e só mudam se você refizer.",
+  "critReset": "Voltar tudo ao padrão",
+  "critUsual": "Padrão: {value}",
+  "@critUsual": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "critOn": "ligado",
+  "critOff": "desligado",
+  "edOpening": "Abrindo o editor…",
+  "edSaved": "Correções salvas",
+  "edUndo": "Desfazer",
+  "edRedo": "Refazer",
+  "edReset": "Voltar às notas do programa",
+  "edResetWhat": "Descarta todas as correções à mão desta música. A versão corrigida fica guardada na pasta .studio da música.",
+  "edHelp": "Como usar o editor",
+  "edIntro": "Clique numa nota para corrigir. Arraste-a para mudar a altura ou o lugar, e as pontas para mudar o começo e o fim. Dois cliques num espaço vazio criam uma nota.",
+  "edHelpText": "Clique numa nota para escolher. Arraste a nota para mudar a altura ou o lugar; arraste as pontas para mudar o começo e o fim. Dois cliques num espaço vazio criam uma nota; um clique leva a agulha até ali.\n\nPara andar na música, segure Shift e arraste, ou use Shift com a roda do mouse. A barra de cima mostra a música inteira.\n\nBotão direito numa nota: apagar. No contorno pontilhado, que mostra onde estava a nota do programa: restaurar a original.\n\nMáscara, para repetir um trecho igual: arraste num espaço vazio em volta das notas, clique com o botão direito numa delas e copie. Depois clique com o botão direito na nota de destino e cole. A máscara é só um desenho até você clicar nela com o botão direito e aplicar.\n\n“~” no lugar da sílaba continua a sílaba anterior. As faixas amarelas são trechos para conferir; quando há opções de altura, elas aparecem embaixo ao escolher a nota. A área verde embaixo da letra é o volume da voz.",
+  "edLegendSure": "curva: altura confiável",
+  "edLegendUnsure": "curva: altura incerta",
+  "edLegendHand": "nota corrigida à mão",
+  "edLegendGolden": "nota dourada",
+  "edVibrato": "vibrato",
+  "edSlideIn": "entrada deslizando",
+  "edSlideOut": "saída deslizando",
+  "edSlide": "deslize entre notas",
+  "edMelisma": "melisma",
+  "edSteady": "patamar",
+  "edRamp": "rampa",
+  "edOutside": "consoante, ataque ou cauda",
+  "edNoPitch": "sem afinação",
+  "edGap": "falha na vogal",
+  "edBorrowed": "altura emprestada",
+  "edMelody": "melodia {name}",
+  "@edMelody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "edVoted": "notas pela votação: {n}",
+  "@edVoted": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "edPlay": "Tocar",
+  "edSpeed": "Velocidade {value}",
+  "@edSpeed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "edNextDoubt": "Próximo ponto a conferir",
+  "edNoDoubts": "Nenhum ponto a conferir nesta música.",
+  "edVoice": "Voz",
+  "edNotes": "Notas",
+  "edMusic": "Instrumentos",
+  "edDoubts": "A conferir",
+  "edRecognised": "Reconhecido",
+  "edVolume": "Volume da voz",
+  "edScale": "Notas da escala",
+  "edScaleOf": "Escala de {key}",
+  "@edScaleOf": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "edMajor": "maior",
+  "edMinor": "menor",
+  "edSyllable": "Sílaba",
+  "edWordEnd": "fim de palavra",
+  "edLineStart": "começa frase",
+  "edNormal": "Normal",
+  "edGolden": "Dourada",
+  "edFreestyle": "Livre",
+  "edRap": "Rap",
+  "edHear": "Ouvir a nota",
+  "edSemitoneDown": "− semitom",
+  "edSemitoneUp": "+ semitom",
+  "edOctaveDown": "− oitava",
+  "edOctaveUp": "+ oitava",
+  "edOptions": "Altura em dúvida. Opções:",
+  "edOwn": "A do programa",
+  "edCheck": "Para conferir: {why}.",
+  "@edCheck": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "edGuessed": "altura emprestada de outra nota",
+  "edPlacement": "encaixe incerto da sílaba",
+  "edOctave": "a oitava pode estar errada",
+  "edUnsure": "pouca afinação neste trecho",
+  "edGroup": "Notas na seleção: {n}. Clique com o botão direito numa delas para copiar como máscara.",
+  "@edGroup": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "edMaskCopy": "Copiar como máscara ({n})",
+  "@edMaskCopy": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "edMaskCopied": "Notas na máscara: {n}. Clique com o botão direito na nota de destino para colar.",
+  "@edMaskCopied": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "edMaskPaste": "Colar máscara aqui",
+  "edMaskPitches": "Aplicar alturas",
+  "edMaskAll": "Aplicar alturas e durações",
+  "edMaskKeep": "Manter as alturas originais",
+  "edMaskFollow": "Acompanhar a altura do destino",
+  "edMaskRemove": "Tirar a máscara",
+  "edMaskApplied": "Máscara aplicada. Notas: {n}.",
+  "@edMaskApplied": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "edRestore": "Restaurar a original do programa",
+  "edTooShort": "Nota curta demais para dividir.",
+  "edIsLast": "Esta é a última nota.",
+  "edIsFirst": "Esta é a primeira nota.",
+  "edNextPhrase": "A próxima nota começa outra frase. Desmarque “começa frase” nela antes.",
+  "edThisPhrase": "Esta nota começa outra frase. Desmarque “começa frase” nela antes.",
+  "edNeedsOne": "A música precisa de pelo menos uma nota.",
+  "edNoRoom": "Não há espaço livre aqui para uma nota.",
+  "edSplit": "dividir",
+  "edKeyPlay": "tocar",
+  "edKeyPhrase": "frase",
+  "edKeyNote": "nota",
+  "edKeyPitch": "altura",
+  "edKeyPrevious": "juntar antes",
+  "edKeyNext": "juntar depois",
+  "edKeyDoubt": "conferir",
+  "edKeyHear": "ouvir",
+  "errCreateText": "Faltam dados da música",
+  "errCreateTextDo": "Preencha o título, o artista e a letra.",
+  "errCreateAudio": "Falta o áudio",
+  "errCreateAudioDo": "Cole o link do YouTube ou escolha um arquivo de áudio.",
+  "errNotAVideo": "Link não reconhecido",
+  "errNotAVideoDo": "Use o link de um vídeo do YouTube.",
+  "errLanguage": "Não reconheci o idioma",
+  "errLanguageDo": "Escolha português ou inglês e tente de novo.",
+  "errNoNotes": "Nenhuma nota encontrada",
+  "errNoNotesDo": "Confira se a letra é a desta gravação e se há voz cantada no áudio.",
+  "errBadNotes": "As notas não podem ser salvas assim",
+  "errBadNotesDo": "Desfaça a última mudança e tente de novo. ({detail})",
+  "@errBadNotesDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSongBusy": "O programa já está trabalhando numa música",
+  "errSongBusyDo": "Espere terminar, ou pare, e tente de novo.",
+  "errAnalysis": "A análise falhou",
+  "errAnalysisDo": "Tente de novo. ({detail})",
+  "@errAnalysisDo": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "critOrder": "Ordem da letra\nhear_level|Volume mínimo da voz|x típico|Abaixo disto é silêncio, para cortar a gravação em trechos\nhear_pause|Pausa que separa trechos|s|\nhear_min|Trecho mínimo|s|Trechos de voz mais curtos são ignorados\nhear_join|Juntar trechos próximos|s|Separados por menos que isto viram um só\nhear_max|Trecho máximo|s|A transcrição ouve até 30 s por vez\nhear_cut|Onde cortar um trecho longo||No ponto mais baixo depois desta fração do máximo\nhear_pad|Folga em cada trecho|s|\norder_jump|Preço de sair da ordem|palavras|De pular para outra linha em vez de seguir a escrita\norder_extra|Preço de palavra ouvida fora da letra|palavras|\norder_miss|Preço de palavra da letra não ouvida|palavras|\norder_unlike|Rigor na comparação de palavras||Maior = mais rígido",
+  "critSyllables": "Sílabas\nsyl_moby|Inglês: dicionário Moby||Divide como dicionário de pronúncia (a-lone)\nsyl_plural|Inglês: plural pelo Moby||Palavra que só existe sem o s final divide como a base (a-toms)\nsyl_cmu|Inglês: contagem do CMUdict||Corrige a hifenização pela pronúncia (wan-ted)\nsyl_suffix|Inglês: es, ed, e no fim juntam||O pedaço final sem som de vogal gruda na sílaba anterior\nsyl_left|Mínimo no começo da palavra|letras|Na hifenização\nsyl_right|Mínimo no fim da palavra|letras|Na hifenização",
+  "critAlign": "Encaixe\nalign_filler|Preço da voz fora da letra||Maior = resiste mais a deixar voz sem letra (gritos, coro)\nalign_loud|Volume para normalizar|x pico|\nalign_chunk|Pedaço de áudio por vez|s|Maior usa mais memória da placa de vídeo\nalign_pad|Sobra em cada pedaço|s|",
+  "critPitch": "Volume e detectores\nvoice_level|Volume mínimo da voz|x típico|Abaixo disto é silêncio\nlevel_window|Janela do volume|amostras|A 16 kHz\nlevel_typical|Volume típico (percentil)|%|\nyin_threshold|Limiar do YIN||Segundo detector. Maior = mais cobertura e mais erro de oitava\nyin_window|Janela do YIN|amostras|A 16 kHz",
+  "critEdges": "Começo e fim\nonset|Adiantar a nota|s|Negativo adianta: a rede marca a letra um pouco depois de a voz começar\ncoda_keep|Consoante final afinada conta||m, n, l cantados entram na altura\ncoda_tone|Tom depois da consoante final||Fração mínima com tom confiável\ncoda_min|Vogal mínima antes da consoante final|s|\nquiet_len|Silêncio que fecha a nota|s|\nquiet_rel|Silêncio relativo|x pico|Volume abaixo desta fração do pico da sílaba também é silêncio\nquiet_after|Vogal mínima antes do silêncio|s|\ndip_db|Volta mais baixa depois de um vale|dB|Voz que volta este tanto mais baixa é voz de fundo. 0 = desligado\ndip_rel|Fundo do vale|x pico|\ndip_window|Janela depois do vale|s|",
+  "critHeight": "Altura\nconf|Certeza mínima do detector||Só pontos com esta certeza entram na altura\nsmooth|Suavização da curva|quadros|Mediana, em quadros de 10 ms\nattack|Ataque ignorado|s|Começo da vogal que não entra na altura\nattack_min|Vogal mínima para ignorar o ataque|s|\nmin_voiced|Afinação mínima na sílaba|s|Com menos tom que isto ela fica sem afinação\nquantile|Quantil da altura||A altura da nota é este quantil dos pontos (0,5 = mediana)\nsnap|Preferência pela escala da música|semitom|Preço de uma nota fora da escala. 0 = sem preferência\nfuse|Fusão dos detectores||A nossa nota, a do SwiftF0 e a do YIN disputam em cada pedaço",
+  "critSplit": "Dividir e juntar\nsplit_cost|Preço por nota extra||Maior = menos divisões\nmin_piece|Duração mínima de cada pedaço|s|\nmin_diff|Diferença mínima entre pedaços|semitom|Vizinhos mais próximos que isto viram um só\nflat|Balanço máximo de um patamar|semitom|O que balança mais é rampa e junta com um vizinho\nmax_join|Salto que nunca junta|semitom|",
+  "critVibrato": "Vibrato\nvibrato|Reconhecer vibrato||Oscilação rápida em volta de uma média vira a média\nvib_min_hz|Frequência mínima|Hz|\nvib_max_hz|Frequência máxima|Hz|\nvib_window|Janela de análise|s|\nvib_cycles|Oscilações mínimas|ciclos|\nvib_share|Parte da oscilação na faixa||Fração da energia entre as duas frequências\nvib_min|Amplitude mínima|semitom|Abaixo disto é ruído do detector\nvib_max|Amplitude máxima|semitom|Acima disto é trinado ou troca de nota",
+  "critRepeats": "Linhas repetidas\nrep_vote|Votação entre linhas com a mesma melodia||A maioria corrige a nota que destoa\nrep_match|Contorno igual||Fração na mesma nota para duas linhas serem gêmeas\nrep_cover|Contorno com nota nas duas||Fração mínima do tempo\nrep_len|Durações parecidas||Razão mínima entre as durações das duas linhas\nrep_votes|Votos mínimos||Contando a própria linha",
+  "critSlides": "Deslizes e melisma\nslide_end|Ignorar a saída||A voz que cai ou sobe no fim da nota não entra na altura\nslide_rate|Velocidade mínima do deslize|semitons/s|\nslide_min|Tamanho mínimo do deslize|semitom|\nslide_max|Duração máxima do deslize|s|\nslide_edge|Borda da nota|s|Deslize a menos disto da ponta é entrada ou saída\nmel_len|Melisma: duração mínima|s|Só aparece no editor; não muda as notas\nmel_range|Melisma: faixa mínima de altura|semitons|",
+  "critFill": "Sem afinação\nfill_second|Usar o segundo detector (YIN)||\nfill_conf|Certeza mínima do YIN||\nfill_level|Volume mínimo para o YIN|x mínimo|Fração do volume mínimo da voz\nfill_min|Tom mínimo do YIN na sílaba|s|\nfill_spread|Espalhamento máximo do YIN|semitom|Entre os quartis da altura\nfill_repeat|Copiar de outra repetição da linha||Antes de copiar das vizinhas",
+  "critOctave": "Oitava\noct_pair|Vizinhas parecidas|semitom|As duas precisam estar a menos disto uma da outra\noct_tol|Tolerância depois de mudar a oitava|semitom|\noct_far|Distância para suspeitar de oitava|semitom|",
+  "critFile": "Arquivo\nbpm|BPM do arquivo||Resolução do tempo: cada batida vale 15/BPM s (400 = 37,5 ms)",
+  "critReview": "Pontos a conferir\nrev_conf|Pouca afinação na sílaba||Certeza abaixo disto vira ponto a conferir\nrev_align|Encaixe incerto||Confiança do encaixe abaixo disto vira ponto a conferir\nrev_bonus|Folga na confiança do encaixe||Somada a ela no cálculo da certeza\nrev_apart|Diferença da outra repetição|semitom|Só oferece opções se a nota diferir mais que isto\nrev_min|Sílaba mínima para ter opções|s|\nrev_low|Opção baixa (percentil)|%|\nrev_high|Opção alta (percentil)|%|\nrev_points|Pontos mínimos para uma opção|quadros|",
+  "edKeyDelete": "apagar",
+  "edKeyUndo": "desfazer",
+  "edKeyRedo": "refazer"
 }

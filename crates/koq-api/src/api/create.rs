@@ -9,7 +9,7 @@ use koq_create::project::{self, New, Project, Source, Stage};
 use koq_create::studio::criteria::{Criteria, Group, Stage as Redo, items};
 use koq_create::studio::curve::STEP;
 use koq_create::studio::edit::{self, Box as Note, EditError, Type};
-use koq_create::studio::notes::Mark;
+use koq_create::studio::notes::{Mark, Sung};
 use koq_create::studio::review::{Reason, reasons};
 use koq_create::studio::words::{Lang, clean, guess_lang};
 use koq_create::work::{Doing, MODELS, Queue, Setting, Task};
@@ -746,6 +746,16 @@ pub struct RecognisedPart {
     pub what: Recognised,
 }
 
+/// Uma linha que tem a mesma melodia de outras.
+pub struct MelodyLine {
+    pub start: f64,
+    pub end: f64,
+    /// 1, 2...: linhas com o mesmo número são gêmeas.
+    pub group: u32,
+    /// Notas trocadas pela votação entre elas.
+    pub voted: u32,
+}
+
 pub struct EditorData {
     /// Segundos entre dois pontos da curva.
     pub step: f64,
@@ -764,6 +774,7 @@ pub struct EditorData {
     pub hand: Option<Vec<NoteBox>>,
     pub doubts: Vec<Doubt>,
     pub recognised: Vec<RecognisedPart>,
+    pub melodies: Vec<MelodyLine>,
     /// Onde a pessoa parou.
     pub needle: f64,
     pub has_music: bool,
@@ -855,6 +866,7 @@ impl Editor {
             gate_db: db(curve.gate),
             doubts: doubts.collect(),
             recognised: marks.collect(),
+            melodies: melodies(&a.sung),
             program: program.into_iter().map(NoteBox::from).collect(),
             hand: hand.map(|h| h.into_iter().map(NoteBox::from).collect()),
             needle: p.needle(),
@@ -945,6 +957,28 @@ impl Editor {
     pub fn keep_needle(&self, t: f64) -> Result<(), AppError> {
         Ok(project(&self.dir)?.keep_needle(t)?)
     }
+}
+
+fn melodies(sung: &[Sung]) -> Vec<MelodyLine> {
+    let lines = sung.chunk_by(|a, b| a.syl.line == b.syl.line);
+    let twins = lines.filter(|l| l[0].melody > 0);
+    twins
+        .map(|l| MelodyLine {
+            start: l[0].syl.start,
+            end: l[l.len() - 1].end,
+            group: l[0].melody as u32,
+            voted: l.iter().map(|s| s.voted as u32).sum(),
+        })
+        .collect()
+}
+
+/// O que a pessoa deixou ligado no editor (texto da interface).
+pub fn editor_options() -> Option<String> {
+    data().ok()?.config.get("create", "editor")
+}
+
+pub fn keep_editor_options(options: String) -> Result<(), AppError> {
+    Ok(data()?.config.set("create", "editor", options)?)
 }
 
 fn reason(r: Reason) -> DoubtReason {

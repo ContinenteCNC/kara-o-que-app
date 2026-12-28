@@ -663,5 +663,13 @@ String get songSettings => '${tr.sectionSettings} > ${tr.catSongs}';
     Problem.usdbSiteChanged => (tr.errUsdbSite, tr.errUsdbSiteDo),
     Problem.usdbBusy => (tr.errUsdbBusy, tr.errUsdbBusyDo),
     Problem.usdbUnreachable => (tr.errUsdbOffline, tr.errUsdbOfflineDo(why)),
+    Problem.createText => (tr.errCreateText, tr.errCreateTextDo),
+    Problem.createAudio => (tr.errCreateAudio, tr.errCreateAudioDo),
+    Problem.notAVideo => (tr.errNotAVideo, tr.errNotAVideoDo),
+    Problem.languageUnknown => (tr.errLanguage, tr.errLanguageDo),
+    Problem.noNotes => (tr.errNoNotes, tr.errNoNotesDo),
+    Problem.badNotes => (tr.errBadNotes, tr.errBadNotesDo(why)),
+    Problem.songBusy => (tr.errSongBusy, tr.errSongBusyDo),
+    Problem.analysisFailed => (tr.errAnalysis, tr.errAnalysisDo(why)),
   };
 }
