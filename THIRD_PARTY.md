@@ -37,6 +37,13 @@ Em `crates/koq-studio/data`:
 - `hyph_pt_BR.dic`: DivSilab 1.0.8, de Raimundo Santos Moura, copyright 2008-2013 (LGPLv3 e MPL), sem alterações. Fonte:
   https://github.com/LibreOffice/dictionaries. Textos: `LGPL-3.0.txt` e `MPL-2.0.txt`.
 
+## ONNX Runtime e DirectML (criar músicas)
+
+- ONNX Runtime, da Microsoft (MIT), https://github.com/microsoft/onnxruntime, dentro de `koq_api.dll` pela biblioteca `ort` (MIT ou
+  Apache-2.0), https://github.com/pykeio/ort. Texto: `ONNXRuntime-MIT.md`.
+- `DirectML.dll`, da Microsoft, sem alterações, ao lado do programa. Distribuída sob a licença do pacote Microsoft.AI.DirectML:
+  https://www.nuget.org/packages/Microsoft.AI.DirectML.
+
 ## Fontes Inter e Sora
 
 SIL Open Font License 1.1. Textos: `Inter-OFL.md` e `Sora-OFL.md`.
@@ -63,4 +70,7 @@ https://www.unicode.org/license.txt) por `scripts/countries.py`.
 
 - Ultimate Vocal Remover (MIT), https://github.com/Anjok07/ultimatevocalremovergui, instalado à parte.
 - Modelo MelBandRoformer de Kimberley Jensen (MIT), https://huggingface.co/KimberleyJSN/melbandroformer.
+- wav2vec2 em inglês, `facebook/wav2vec2-large-960h-lv60-self` (Apache-2.0), e em português,
+  `jonatasgrosman/wav2vec2-large-xlsr-53-portuguese` (Apache-2.0), em https://huggingface.co.
+- Whisper `openai/whisper-large-v3-turbo` (MIT), em https://huggingface.co.
 - yt-dlp (Unlicense), https://github.com/yt-dlp/yt-dlp, e Deno (MIT), https://deno.com.

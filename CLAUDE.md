@@ -10,6 +10,8 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `crates/koq-core`: UltraStar, SwiftF0, YIN, pontuação, efeitos de voz. Só números entram e saem.
 - `crates/koq-audio`: motor de áudio, gravação, latência. `koq-media`: decodificação, LUFS, tom.
 - `crates/koq-store`: SQLite, config.json, gravações. `koq-prep`: baixar e separar músicas.
+- `crates/koq-studio`: a análise que faz o `.txt` (só números). `koq-hear`: as redes que ouvem a voz (ONNX Runtime).
+  `koq-create`: projetos, fila e importação. Telas em `app/lib/screens/create*.dart`, `criteria.dart` e `editor*.dart`.
 - `crates/koq-usdb`: conta, busca e download do `.txt` no USDB. Todo o HTML do site em `site.rs` ([S] = a confirmar).
   Na main desde a 0.14.0 (decisão do Bruno, por conta e risco dele, enquanto espera a autorização do pessoal do
   USDB). Testes só com `tests/fixtures`; o site de verdade só pelo programa, com a espera e o ritmo de `pace.rs`.
@@ -515,3 +517,16 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   baixa o som em 15 ms e entrega silêncio antes; a saída para antes do microfone. Ao fechar o programa, `main.cpp` chama `koq_hush`.
 - DECIDIDO pelo dono (0.34.4): instalação nova começa no exclusivo. `data()` grava `audio.mode` quando não há nem banco nem config.json
   (`sound::first_time`); config.json sem o valor é de quem já usava e continua no comum.
+
+## Criar músicas, o antigo Studio (0.35.0, pedido do dono 2026-12-28)
+- Portado do Kara-o-que Studio 0.7.32 (Python). Conferido em 112 músicas com as mesmas entradas: 0 notas diferentes. O encaixe na placa
+  de vídeo difere em 4 de 2.328 sílabas, por um quadro de 20 ms. Regra que mude o resultado sem criar critério: subir `RULES`
+  (`koq-create/project.rs`), para as músicas aparecerem como desatualizadas.
+- Cada música é uma pasta normal da pasta de músicas, com os dados do editor em `.studio`. Sem exportar: o `.txt` já aparece em Cantar.
+- Modelos em `<dados>/modelos`, do endereço dos autores, com a revisão fixa. `DirectML.dll` vai ao lado do programa (CMake e build.ps1).
+- Uma separação por vez na placa de vídeo: o preparo e a criação esperam um pelo outro (`Problem::SongBusy`).
+- Critérios: `koq-studio/criteria.rs`; nome, unidade e explicação nos `.arb`, um texto por grupo, uma linha por critério
+  (`create_test.dart` confere que nenhum falta).
+- Ficaram fora, por decisão ainda NÃO confirmada pelo dono: critérios que estavam desligados ou em teste, pedido ao Claude por
+  copiar e colar, comparar com outro `.txt`, e marcar à mão as estruturas vocais.
+- Ver as telas: `KOQ_SEE=PASTA flutter test test/create_test.dart --update-goldens` em `app/`.

@@ -18,8 +18,9 @@ Push-Location app
 attrib -R lib\l10n; attrib -R lib\l10n\*
 flutter build windows --release; Assert-Ok 'flutter build'
 Pop-Location
-foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
+foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll', 'DirectML.dll') {
   if (-not (Test-Path "app\build\windows\x64\runner\Release\$dll")) { throw "$dll nao foi junto (CMakeLists)" }
 }
+if ((Get-Item app\build\windows\x64\runner\Release\DirectML.dll).LinkType) { throw 'DirectML.dll e um atalho (CMakeLists)' }
 & $iscc "/DAppVer=$ver" installer\kara-o-que.iss; Assert-Ok 'Inno Setup'
 Get-Item dist\Kara-o-que-Setup.exe | Select-Object Name, @{n='MB'; e={[math]::Round($_.Length/1MB, 1)}}

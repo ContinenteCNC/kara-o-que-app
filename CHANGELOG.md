@@ -1,5 +1,18 @@
 # Histórico
 
+## 0.35.0 (2026-12-28)
+
+- **Criar músicas** (pedido do dono): o Kara-o-que Studio agora é uma parte do programa, em Rust e Flutter, sem Python. Do link do
+  YouTube ou de um arquivo e da letra sai uma música pronta em Cantar: o programa separa a voz, encaixa cada sílaba, mede a altura e
+  faz as notas. Português e inglês.
+- Letra: busca no LRCLIB ou colada. Para letra resumida, o programa ouve a voz e propõe a letra completa, para conferir antes.
+- Editor de notas: curva, caixas, volume da voz, pontos a conferir, máscara, velocidade menor sem mudar a altura, e desfazer. Cada
+  correção vai para o `.txt` na hora.
+- Critérios da análise, músicas desatualizadas e refazer mantendo as correções à mão.
+- Trazer as músicas do Kara-o-que Studio antigo, por um botão. As originais não são mexidas.
+- Na primeira análise o programa baixa o modelo de cada idioma (1,26 GB) e, se for ouvir a letra, o de transcrição (1,62 GB).
+- Configurações passou de Ctrl+4 para Ctrl+5.
+
 ## 0.34.4 (2026-12-28)
 
 - Instalação nova começa no Windows exclusivo (pedido do dono). Quem já usava o programa continua no modo em que estava.

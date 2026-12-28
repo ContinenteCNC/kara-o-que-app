@@ -100,6 +100,13 @@ install(FILES "${KOQ_TARGET_DIR}/$<IF:$<CONFIG:Debug>,debug,release>/koq_api.dll
   DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
   COMPONENT Runtime)
 
+# A analise das musicas criadas usa a placa de video por ele; o do Windows 10 e antigo demais.
+# O cargo deixa la so um atalho para o arquivo: aqui vai o arquivo de verdade.
+install(CODE "file(REMOVE \"${INSTALL_BUNDLE_LIB_DIR}/DirectML.dll\")
+  file(COPY_FILE \"${KOQ_TARGET_DIR}/$<IF:$<CONFIG:Debug>,debug,release>/DirectML.dll\"
+    \"${INSTALL_BUNDLE_LIB_DIR}/DirectML.dll\")"
+  COMPONENT Runtime)
+
 # Runtime do Visual C++ ao lado do .exe (msvcp140, vcruntime140...): o programa abre num PC que nunca
 # instalou o "Visual C++ Redistributable". So os arquivos de versao (Release/Profile).
 set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION "${CMAKE_INSTALL_PREFIX}")

@@ -272,22 +272,26 @@ class _CreateScreenState extends State<CreateScreen> {
         if (s.outdated) tr.crOutdated,
       ],
     ].join(' · ');
-    return SettingRow(
-      s.title,
-      hint: '${s.artist}  ·  $state',
-      hintColor: switch (row) {
-        final r? when r.step == null => Palco.bad,
-        _? => Palco.turquoise,
-        null when s.stage == CreateStage.lyrics => Palco.amber,
-        null => null,
-      },
-      autofocus: first,
-      onEnter: () => _open(s.dir),
-      child: TextButton(
-        onPressed: () => _open(s.dir),
-        child: Text(
-          tr.crOpen,
-          style: inter(14, weight: FontWeight.w600, color: Palco.coral),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _open(s.dir),
+      child: SettingRow(
+        s.title,
+        hint: '${s.artist}  ·  $state',
+        hintColor: switch (row) {
+          final r? when r.step == null => Palco.bad,
+          _? => Palco.turquoise,
+          null when s.stage == CreateStage.lyrics => Palco.amber,
+          null => null,
+        },
+        autofocus: first,
+        onEnter: () => _open(s.dir),
+        child: TextButton(
+          onPressed: () => _open(s.dir),
+          child: Text(
+            tr.crOpen,
+            style: inter(14, weight: FontWeight.w600, color: Palco.coral),
+          ),
         ),
       ),
     );

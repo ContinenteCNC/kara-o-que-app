@@ -43,6 +43,12 @@ uma conta pelo programa, os dados do cadastro, direto para o site). Nada disso p
 "Lembrar neste PC", a senha fica no Gerenciador de Credenciais do Windows, nunca em arquivo ou log. A privacidade
 desses dados é a do próprio USDB. `"usdb": {"enabled": false}` no `config.json` desliga tudo.
 
+### Criar músicas (só se você usar)
+A análise roda toda no seu computador: a música, a voz e as notas não saem dele. "Buscar a letra" manda o artista e o título
+que você escreveu ao [LRCLIB](https://lrclib.net/). Um link do YouTube é aberto direto no YouTube. Os modelos da análise são
+baixados do [Hugging Face](https://huggingface.co/privacy), igual para todo mundo. Como em qualquer acesso, esses sites veem o
+endereço IP.
+
 ### Versão nova
 Ao abrir, o programa pede ao [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement),
 onde ele é publicado, qual é a última versão. O pedido é igual para todo mundo: não leva nome, conta, músicas nem a versão que
@@ -99,6 +105,12 @@ username and password to sign in, the searches you make and the requests for the
 create an account from the program, the sign-up data, straight to the site). None of it goes through the Kara-o-que?
 project. With "Remember on this PC", the password stays in the Windows Credential Manager, never in a file or log.
 USDB's own privacy terms apply to this data. `"usdb": {"enabled": false}` in `config.json` turns it all off.
+
+### Create songs (only if you use it)
+The analysis runs entirely on your computer: the song, the voice and the notes never leave it. "Find lyrics" sends the artist and
+the title you typed to [LRCLIB](https://lrclib.net/). A YouTube link is opened directly on YouTube. The analysis models are
+downloaded from [Hugging Face](https://huggingface.co/privacy), the same for everyone. As with any access, these sites see the IP
+address.
 
 ### New version
 When it opens, the program asks [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement),
