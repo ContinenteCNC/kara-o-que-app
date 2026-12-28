@@ -3,7 +3,9 @@
 //! O ASIO só admite um driver aberto por vez, e o driver vive numa thread com fila de mensagens do Windows, de onde
 //! sai a janela de ajustes dele. Essa thread ([`host`]) começa na primeira vez e fica até o programa fechar.
 
-use crate::direct::{Alive, Direct, DirectError, Duplex, Make, clock_ns, wait_closed};
+use crate::direct::{
+    Alive, Direct, DirectError, Duplex, Ending, HUSH, Make, clock_ns, wait_closed,
+};
 use std::ffi::c_void;
 use std::ptr::null_mut;
 use std::sync::atomic::{AtomicBool, AtomicPtr, AtomicU64, Ordering::*};
@@ -268,6 +270,7 @@ struct Context {
     driver: This,
     /// O driver quer saber quando a saída ficou pronta.
     tell_ready: bool,
+    ending: Ending,
 }
 
 static CONTEXT: AtomicPtr<Context> = AtomicPtr::new(null_mut());
@@ -276,6 +279,9 @@ static BUSY: AtomicBool = AtomicBool::new(false);
 static BLOCKS: AtomicU64 = AtomicU64::new(0);
 static RESET: AtomicBool = AtomicBool::new(false);
 static LOST: AtomicBool = AtomicBool::new(false);
+/// Vai parar: o som baixa até só haver silêncio na placa, e então `ENDED`.
+static ENDING: AtomicBool = AtomicBool::new(false);
+static ENDED: AtomicBool = AtomicBool::new(false);
 
 extern "C" fn switch(half: i32, _direct: i32) {
     if BUSY.swap(true, SeqCst) {
@@ -315,6 +321,10 @@ unsafe fn block(c: &mut Context, half: usize) {
         // Só o tamanho do bloco: o que o driver informa não bate com o medido, e a calibração cobre o resto.
         c.path.input(&c.voice, now.saturating_sub(c.block_ns));
         c.path.output(&mut c.sound, now + c.block_ns);
+        if ENDING.load(SeqCst) || HUSH.load(Relaxed) {
+            c.ending.apply(&mut c.sound);
+            ENDED.store(c.ending.done(), SeqCst);
+        }
         for (n, (halves, kind)) in c.outs.iter().enumerate() {
             for i in 0..c.frames {
                 let v = if c.outs.len() == 1 {
@@ -418,7 +428,10 @@ impl Stream {
                     sound: vec![0.0; 2 * frames as usize],
                     driver: driver.0,
                     tell_ready,
+                    ending: Ending::new(rate),
                 }));
+                ENDING.store(false, SeqCst);
+                ENDED.store(false, SeqCst);
                 CONTEXT.store(context, SeqCst);
                 // SAFETY: driver vivo, com os blocos criados.
                 let started = unsafe { (m.start)(driver.0) };
@@ -439,8 +452,26 @@ impl Stream {
         }
     }
 
+    /// Espera a placa ficar só com silêncio. Um driver que já não chama não tem o que esperar.
+    fn quiet(&self) {
+        ENDING.store(true, SeqCst);
+        let since = Instant::now();
+        let mut seen = (BLOCKS.load(Relaxed), since);
+        while !ENDED.load(SeqCst)
+            && seen.1.elapsed() < Duration::from_millis(100)
+            && since.elapsed() < Duration::from_millis(400)
+        {
+            std::thread::sleep(Duration::from_millis(1));
+            let blocks = BLOCKS.load(Relaxed);
+            if blocks != seen.0 {
+                seen = (blocks, Instant::now());
+            }
+        }
+    }
+
     fn stop(self) -> (Driver, Box<dyn Duplex>) {
         let m = self.driver.methods();
+        self.quiet();
         // SAFETY: driver vivo.
         unsafe { (m.stop)(self.driver.0) };
         CONTEXT.store(null_mut(), SeqCst);

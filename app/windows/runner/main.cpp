@@ -38,6 +38,14 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     ::DispatchMessage(&msg);
   }
 
+  // Terminar o processo com o som aberto em modo direto faria a placa repetir
+  // o último pedaço: antes, o Rust cala a saída.
+  if (HMODULE rust = ::GetModuleHandleW(L"koq_api.dll")) {
+    if (FARPROC hush = ::GetProcAddress(rust, "koq_hush")) {
+      reinterpret_cast<void (*)()>(hush)();
+    }
+  }
+
   ::CoUninitialize();
   return EXIT_SUCCESS;
 }

@@ -9,3 +9,9 @@ mod sound;
 #[doc(hidden)]
 pub mod stage;
 mod tracks;
+
+/// Chamada pelo `main.cpp` ao fechar o programa, quando o Dart já não roda.
+#[unsafe(no_mangle)]
+pub extern "C" fn koq_hush() {
+    koq_platform::direct::hush();
+}

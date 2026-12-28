@@ -1,6 +1,8 @@
 //! WASAPI em modo exclusivo, por eventos: o programa entrega cada bloco direto ao driver.
 
-use crate::direct::{Alive, Direct, DirectError, Duplex, Make, clock_ns, wait_closed};
+use crate::direct::{
+    Alive, Direct, DirectError, Duplex, Ending, HUSH, Make, clock_ns, wait_closed,
+};
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::{Arc, mpsc};
 use std::thread::JoinHandle;
@@ -26,6 +28,8 @@ const PCM: GUID = GUID::from_u128(0x00000001_0000_0010_8000_00aa00389b71);
 const FLOAT: GUID = GUID::from_u128(0x00000003_0000_0010_8000_00aa00389b71);
 /// Avisos do Windows: sem nenhum por este tempo, duas vezes seguidas, o dispositivo parou.
 const SILENCE_MS: u32 = 500;
+/// Máximo de espera pelo fim sem barulho.
+const ENDING_NS: u64 = 300_000_000;
 
 /// Formato das amostras do dispositivo.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -262,10 +266,11 @@ pub fn open_exclusive(
         };
         crate::promote_audio_thread();
         let r = pump(&cap, &ren, &mut *path, &ended, &|| begun(&ready));
+        // A saída primeiro: enquanto o microfone para, ela repetiria os últimos blocos.
         // SAFETY: interfaces válidas; parar o que já parou só devolve um código.
         unsafe {
-            let _ = cap.client.Stop();
             let _ = ren.client.Stop();
+            let _ = cap.client.Stop();
         }
         if let Err(e) = r {
             lost.store(true, Relaxed);
@@ -335,6 +340,9 @@ fn pump(
     let bytes = ren.frames as usize * usize::from(ren.format.channels) * ren.format.bytes();
     let events = [cap.event.0, ren.event.0];
     let (mut read_at, mut wrote_at, mut quiet) = (0u64, 0u64, 0u32);
+    let mut ending: Option<(Ending, u64)> = None;
+    // O microfone parou: a saída ainda termina em silêncio antes de avisar.
+    let mut deaf: Option<Error> = None;
     // SAFETY: interfaces válidas, usadas só nesta thread; os ponteiros que o Windows dá valem até o Release
     // correspondente e têm `frames` amostras no formato aberto.
     unsafe {
@@ -346,8 +354,21 @@ fn pump(
         cap.client.Start()?;
         ren.client.Start()?;
         begun();
-        while !stop.load(Relaxed) {
-            let woke = WaitForMultipleObjects(&events, false, SILENCE_MS);
+        loop {
+            if ending.is_none() && (deaf.is_some() || stop.load(Relaxed) || HUSH.load(Relaxed)) {
+                ending = Some((Ending::new(rate), clock_ns()));
+            }
+            if let Some((end, since)) = &ending
+                && (end.done() || clock_ns() - since > ENDING_NS)
+            {
+                break;
+            }
+            let waited = if deaf.is_some() {
+                &events[1..]
+            } else {
+                &events
+            };
+            let woke = WaitForMultipleObjects(waited, false, SILENCE_MS);
             if woke == WAIT_TIMEOUT {
                 quiet += 1;
                 if quiet >= 2 {
@@ -360,42 +381,49 @@ fn pump(
             let now = clock_ns();
             let late = read_at > 0 && now - read_at > in_ns * 3 / 2;
             // Um bloco por aviso. Só depois de um atraso pode haver mais um esperando.
-            for _ in 0..if late { 3 } else { 1 } {
-                if capture.GetNextPacketSize()? == 0 {
-                    break;
-                }
-                let (mut data, mut frames, mut flags) = (std::ptr::null_mut(), 0u32, 0u32);
-                capture.GetBuffer(&mut data, &mut frames, &mut flags, None, None)?;
-                if frames == 0 {
-                    break;
-                }
-                let channels = usize::from(cap.format.channels);
-                let wide = cap.format.bytes();
-                let n = (frames as usize).min(voice.len() / 2);
-                if flags & AUDCLNT_BUFFERFLAGS_SILENT.0 as u32 != 0 {
-                    voice[..2 * n].fill(0.0);
-                } else {
-                    let raw = std::slice::from_raw_parts(data, n * channels * wide);
-                    for (o, f) in voice
-                        .as_chunks_mut::<2>()
-                        .0
-                        .iter_mut()
-                        .zip(raw.chunks_exact(channels * wide))
-                    {
-                        *o = [
-                            cap.format.read(&f[..wide]),
-                            cap.format.read(&f[(channels - 1) * wide..][..wide]),
-                        ];
+            let mut heard = || -> WinResult<()> {
+                for _ in 0..if late { 3 } else { 1 } {
+                    if capture.GetNextPacketSize()? == 0 {
+                        break;
                     }
+                    let (mut data, mut frames, mut flags) = (std::ptr::null_mut(), 0u32, 0u32);
+                    capture.GetBuffer(&mut data, &mut frames, &mut flags, None, None)?;
+                    if frames == 0 {
+                        break;
+                    }
+                    let channels = usize::from(cap.format.channels);
+                    let wide = cap.format.bytes();
+                    let n = (frames as usize).min(voice.len() / 2);
+                    if flags & AUDCLNT_BUFFERFLAGS_SILENT.0 as u32 != 0 {
+                        voice[..2 * n].fill(0.0);
+                    } else {
+                        let raw = std::slice::from_raw_parts(data, n * channels * wide);
+                        for (o, f) in voice
+                            .as_chunks_mut::<2>()
+                            .0
+                            .iter_mut()
+                            .zip(raw.chunks_exact(channels * wide))
+                        {
+                            *o = [
+                                cap.format.read(&f[..wide]),
+                                cap.format.read(&f[(channels - 1) * wide..][..wide]),
+                            ];
+                        }
+                    }
+                    capture.ReleaseBuffer(frames)?;
+                    if read_at > 0 && flags & AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY.0 as u32 != 0 {
+                        path.lost(true);
+                    }
+                    read_at = clock_ns();
+                    path.input(&voice[..2 * n], read_at.saturating_sub(in_ns));
                 }
-                capture.ReleaseBuffer(frames)?;
-                if read_at > 0 && flags & AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY.0 as u32 != 0 {
-                    path.lost(true);
-                }
-                read_at = clock_ns();
-                path.input(&voice[..2 * n], read_at.saturating_sub(in_ns));
+                Ok(())
+            };
+            if deaf.is_none() {
+                deaf = heard().err();
             }
-            let due = woke.0 == WAIT_OBJECT_0.0 + 1
+            let due = deaf.is_some()
+                || woke.0 == WAIT_OBJECT_0.0 + 1
                 || WaitForSingleObject(ren.event.0, 0) == WAIT_OBJECT_0;
             if !due {
                 continue;
@@ -408,6 +436,9 @@ fn pump(
             wrote_at = now;
             // O bloco escrito agora toca quando acabar o que está tocando.
             path.output(&mut sound, now + out_ns);
+            if let Some((end, _)) = &mut ending {
+                end.apply(&mut sound);
+            }
             let data = render.GetBuffer(ren.frames)?;
             let raw = std::slice::from_raw_parts_mut(data, bytes);
             let (channels, wide) = (usize::from(ren.format.channels), ren.format.bytes());
@@ -425,7 +456,7 @@ fn pump(
             render.ReleaseBuffer(ren.frames, 0)?;
         }
     }
-    Ok(())
+    deaf.map_or(Ok(()), Err)
 }
 
 #[cfg(test)]

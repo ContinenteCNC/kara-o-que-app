@@ -511,3 +511,5 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   música.
 - `koq latency --sound exclusive|asio --block N --driver NOME`. Conferido com um driver ASIO de mentira no Wine (300 amostras de atraso,
   6,25 ms): mediu 6,2 com blocos de 64 e de 128. O exclusivo só dá para testar no Windows.
+- Parar nos modos diretos (0.34.2): a placa repete os últimos blocos até o `Stop`, e o dono ouviu isso como um zumbido curto. `direct::Ending`
+  baixa o som em 15 ms e entrega silêncio antes; a saída para antes do microfone. Ao fechar o programa, `main.cpp` chama `koq_hush`.

@@ -41,6 +41,63 @@ pub struct Direct {
     pub(crate) _alive: Alive,
 }
 
+/// Fim sem barulho. A placa repete os últimos blocos até ser parada de verdade: parar com som neles vira um zumbido.
+/// Por isso o som baixa a zero e só se para depois de a placa ter recebido silêncio.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) struct Ending {
+    gain: f32,
+    step: f32,
+    /// Blocos e amostras de silêncio já entregues.
+    silent: (u32, u32),
+    enough: u32,
+}
+
+#[cfg_attr(not(windows), allow(dead_code))]
+impl Ending {
+    const FADE_S: f32 = 0.015;
+    const BLOCKS: u32 = 3;
+
+    pub(crate) fn new(rate: u32) -> Self {
+        Self {
+            gain: 1.0,
+            step: 1.0 / (Self::FADE_S * rate as f32),
+            silent: (0, 0),
+            enough: rate / 50,
+        }
+    }
+
+    /// Passa por aqui cada bloco (estéreo intercalado) antes de ir para a placa.
+    pub(crate) fn apply(&mut self, stereo: &mut [f32]) {
+        if self.gain <= 0.0 {
+            stereo.fill(0.0);
+            self.silent.0 += 1;
+            self.silent.1 += stereo.len() as u32 / 2;
+            return;
+        }
+        for f in stereo.as_chunks_mut::<2>().0 {
+            self.gain = (self.gain - self.step).max(0.0);
+            f[0] *= self.gain;
+            f[1] *= self.gain;
+        }
+    }
+
+    /// Só há silêncio na placa: já pode parar.
+    pub(crate) fn done(&self) -> bool {
+        self.silent.0 >= Self::BLOCKS && self.silent.1 >= self.enough
+    }
+}
+
+/// O programa está fechando: ver [`hush`].
+pub(crate) static HUSH: AtomicBool = AtomicBool::new(false);
+
+/// Cala o que estiver aberto, para o programa fechar sem barulho. Depois disto nada mais toca.
+pub fn hush() {
+    HUSH.store(true, SeqCst);
+    if ALIVE.load(SeqCst) > 0 {
+        std::thread::sleep(Duration::from_millis(150));
+    }
+}
+
 /// Quantos estão abertos.
 static ALIVE: AtomicU32 = AtomicU32::new(0);
 
@@ -135,3 +192,27 @@ mod elsewhere {
 }
 #[cfg(not(windows))]
 pub use elsewhere::*;
+
+#[cfg(test)]
+mod tests {
+    use super::Ending;
+
+    /// O som baixa sem degrau, e os últimos blocos, os que a placa repetiria, são silêncio.
+    #[test]
+    fn ends_in_silence_without_a_step() {
+        for (rate, frames) in [(48_000, 64), (48_000, 144), (44_100, 512), (48_000, 2048)] {
+            let mut end = Ending::new(rate);
+            let (mut all, mut last) = (vec![1.0f32], Vec::new());
+            while !end.done() {
+                let mut block = vec![1.0f32; 2 * frames];
+                end.apply(&mut block);
+                all.extend(block.iter().step_by(2));
+                last.push(block.iter().all(|v| *v == 0.0));
+            }
+            assert!(all.windows(2).all(|w| (w[0] - w[1]).abs() < 0.002));
+            assert!(last.iter().rev().take(3).all(|zero| *zero));
+            let most = 0.04 * rate as f32 + 4.0 * frames as f32;
+            assert!((all.len() as f32) < most, "{} amostras", all.len());
+        }
+    }
+}

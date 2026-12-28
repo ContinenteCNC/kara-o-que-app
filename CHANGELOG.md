@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.34.2 (em teste)
+
+- Windows exclusivo e ASIO: some o barulho ao parar o som (achado do dono). A placa repetia os últimos milésimos de segundo até ser
+  desligada; agora o som baixa a zero e ela só para depois de receber silêncio, também quando o microfone é desligado no meio e
+  quando o programa fecha.
+
 ## 0.34.1 (em teste)
 
 - ASIO: quando não abre, Configurações não volta mais ao Windows comum, que ocupava os aparelhos e impedia o painel do driver de
