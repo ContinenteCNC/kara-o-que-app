@@ -3,6 +3,7 @@
 
 use crate::criteria::Criteria;
 use crate::words::{Lines, is_vowel, plain};
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Segundos entre dois quadros da rede.
@@ -80,7 +81,7 @@ impl Vocab {
 }
 
 /// Sílaba com os seus tempos (s).
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Syl {
     pub text: String,
     pub line: usize,

@@ -3,6 +3,7 @@
     PYTHON_DO_STUDIO scripts/compare_studio.py ../kara-o-que-studio PASTA_TEMPORARIA [--songs N] [--voices N]
 
 Depois: cargo run --release -p koq-studio --example parity -- PASTA_TEMPORARIA
+        cargo run --release -p koq-hear --example hear -- PASTA_DOS_MODELOS PASTA_TEMPORARIA letters|whisper [cpu]
 
 Do Studio só lê (o cache da bancada precisa existir). A pasta temporária fica com letras e áudio: fora do repositório.
 """
@@ -33,11 +34,13 @@ def export(job):
     ultrastar.write(base + ".out", notes.to_lines(recs, ends), {"TITLE": "t"}, 400)
     lp.astype("<f4").tofile(base + ".emis")
     np.concatenate([np.asarray(x, "<f8") for x in (c.p, c.conf, c.rms, *second)]).tofile(base + ".curve")
-    if with_voice:
+    heard = os.path.join(data.CACHE, name + ".whisper.pkl")
+    heard = data.cached(name, "whisper", None) if os.path.exists(heard) else None
+    if with_voice or heard is not None:
         audio.load(voice).astype("<f4").tofile(base + ".voice")
     meta = {
         "name": name, "lang": lang, "text": text, "lines": lines, "vocab": vocab, "symbols": lp.shape[1],
-        "gate": float(c.gate),
+        "gate": float(c.gate), "heard": None if heard is None else [[float(a), float(b), t] for a, b, t in heard],
         "syls": [[s.text, s.line, s.word, s.t0, s.tv, s.tc, s.score] for s in syls],
         "notes": [[r.source, float(r.t1), float(r.conf), int(r.rep), int(r.voted),
                    [[float(x) for x in p] for p in r.parts]] for r in recs],
@@ -52,6 +55,7 @@ def main():
     p.add_argument("studio")
     p.add_argument("out")
     p.add_argument("--songs", type=int, default=1000)
+    p.add_argument("--heard", action="store_true", help="só as que o Whisper já transcreveu")
     p.add_argument("--voices", type=int, default=6, help="em quantas a curva também é refeita da voz")
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -60,7 +64,7 @@ def main():
     from bench import data
 
     have = [s for s in data.songs() if all(
-        os.path.exists(os.path.join(data.CACHE, f"{s[0]}.{k}.pkl")) for k in ("curve", "yin", "emis"))][:a.songs]
+        os.path.exists(os.path.join(data.CACHE, f"{s[0]}.{k}.pkl")) for k in ("curve", "yin", "emis", *["whisper"] * a.heard))][:a.songs]
     step = max(1, len(have) // max(1, a.voices))
     jobs = [(i, *s, os.path.abspath(a.out), a.voices > 0 and i % step == 0) for i, s in enumerate(have)]
     with Pool(4) as pool:

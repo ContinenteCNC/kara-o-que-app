@@ -10,10 +10,11 @@ use crate::math::{argmax, argmin, detune, median, percentile, runs, share, weigh
 use crate::shape::{frames, segment, slides, smooth, vibrato};
 use crate::words::plain;
 use crate::{fuse, repeats};
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Pedaço de uma sílaba numa altura só (semitons, 0 = C4; inteira depois de [`build`]).
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Part {
     pub start: f64,
     pub end: f64,
@@ -21,7 +22,8 @@ pub struct Part {
 }
 
 /// De onde veio a altura.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Source {
     #[default]
     Curve,
@@ -34,7 +36,8 @@ pub enum Source {
 }
 
 /// O que a análise reconheceu num trecho, para a tela mostrar.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Mark {
     Steady,
     Ramp,
@@ -52,7 +55,7 @@ pub enum Mark {
     Borrowed,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Sung {
     pub syl: Syl,
     pub end: f64,

@@ -2,15 +2,42 @@
 
 use crate::criteria::Criteria;
 use flate2::read::GzDecoder;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::io::Read;
 use std::sync::LazyLock;
 use unicode_normalization::UnicodeNormalization;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Lang {
+    #[serde(rename = "pt")]
     Portuguese,
+    #[serde(rename = "en")]
     English,
+}
+
+impl Lang {
+    /// O código do Whisper.
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::Portuguese => "pt",
+            Self::English => "en",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<Self> {
+        [Self::Portuguese, Self::English]
+            .into_iter()
+            .find(|l| l.code() == code)
+    }
+
+    /// Na tag `#LANGUAGE`.
+    pub fn tag(self) -> &'static str {
+        match self {
+            Self::Portuguese => "Portuguese",
+            Self::English => "English",
+        }
+    }
 }
 
 /// Linhas → palavras → sílabas.

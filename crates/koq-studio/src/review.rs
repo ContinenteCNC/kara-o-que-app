@@ -4,6 +4,7 @@ use crate::criteria::Criteria;
 use crate::curve::{Curve, STEP};
 use crate::math::{fold, median, percentile};
 use crate::notes::{Part, Source, Sung, same_syllable};
+use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Reason {
@@ -36,7 +37,7 @@ pub fn reasons(s: &Sung, c: &Criteria) -> Vec<Reason> {
 }
 
 /// Alturas possíveis de uma sílaba duvidosa que também difere da mesma sílaba em outra repetição da linha.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Options {
     pub syllable: usize,
     pub pitches: Vec<i32>,

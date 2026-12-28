@@ -51,11 +51,7 @@ pub fn missing(data: &Path) -> bool {
 }
 
 /// Baixa o que faltar: yt-dlp (~24 MB) e Deno (~44 MB).
-pub(crate) fn install(
-    data: &Path,
-    progress: Progress,
-    cancel: &AtomicBool,
-) -> Result<(), PrepError> {
+pub fn install(data: &Path, progress: Progress, cancel: &AtomicBool) -> Result<(), PrepError> {
     let dir = folder(data);
     std::fs::create_dir_all(&dir)?;
     let at = |step| move |f| progress(Report::new(step, Some(f)));
@@ -93,7 +89,7 @@ fn unzip(zip: &Path, name: &str, to: &Path) -> Result<(), PrepError> {
 }
 
 /// Baixa o áudio de um vídeo como `to/mix.mp3`. O ffmpeg é o do UVR.
-pub(crate) fn download(
+pub fn download(
     data: &Path,
     uvr: &Path,
     video: &str,
@@ -186,9 +182,118 @@ fn why(lines: &[String], cookies: &Cookies, failure: &str) -> Option<PrepError> 
     })
 }
 
-fn ytdlp(tools: &Path, uvr: &Path, video: &str, cookies: &Cookies, to: &Path) -> Command {
+/// O que o YouTube diz de um vídeo.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct About {
+    pub video_title: String,
+    pub title: String,
+    pub artist: String,
+    pub seconds: f64,
+}
+
+/// Lê título, artista e duração de um vídeo, sem baixar.
+pub fn about(data: &Path, video: &str, cancel: &AtomicBool) -> Result<About, PrepError> {
+    let tools = folder(data);
+    let mut command = Command::new(tools.join("yt-dlp.exe"));
+    command
+        .args(["--ignore-config", "--no-playlist", "--no-warnings"])
+        .arg("--js-runtimes")
+        .arg(deno(&tools))
+        .args(["-J", "--skip-download"])
+        .arg(watch(video));
+    let mut json = None;
+    let on_line = |line: &str| {
+        if line.starts_with('{') {
+            json = serde_json::from_str::<serde_json::Value>(line).ok();
+        }
+    };
+    let end = run(&mut command, cancel, on_line, || {})?;
+    match json {
+        Some(json) if end.status.success() => Ok(read_about(&json)),
+        _ => Err(PrepError::Download(end.error())),
+    }
+}
+
+fn read_about(json: &serde_json::Value) -> About {
+    let text = |key: &str| json[key].as_str().unwrap_or_default().trim().to_owned();
+    let first = |keys: [String; 2]| keys.into_iter().find(|t| !t.is_empty()).unwrap_or_default();
+    let channel = text("uploader");
+    let channel = channel
+        .strip_suffix(" - Topic")
+        .unwrap_or(&channel)
+        .to_owned();
+    let artist = first([text("artist"), channel]);
+    let (title, artist) = match text("track") {
+        track if track.is_empty() => tidy(&text("title"), &artist),
+        track => (track, artist),
+    };
+    About {
+        video_title: text("title"),
+        title,
+        artist,
+        seconds: json["duration"].as_f64().unwrap_or(0.0),
+    }
+}
+
+/// O que aparece entre parênteses no título de um vídeo e não é da música.
+const EXTRAS: [&str; 13] = [
+    "official", "oficial", "video", "vídeo", "lyric", "letra", "audio", "áudio", "4k", "hd",
+    "remaster", "clipe", "upgrade",
+];
+
+/// Título do vídeo -> título da música e artista: tira "(Official Video)", "[4K]"... e o nome do artista.
+fn tidy(title: &str, artist: &str) -> (String, String) {
+    let mut clean = String::new();
+    let mut rest = title;
+    while let Some(open) = rest.find(['(', '[']) {
+        let Some(size) = rest[open..].find([')', ']']) else {
+            break;
+        };
+        let end = open + size + 1;
+        clean.push_str(&rest[..open]);
+        let inside = rest[open..end].to_lowercase();
+        if !EXTRAS.iter().any(|w| inside.contains(w)) {
+            clean.push_str(&rest[open..end]);
+        }
+        rest = &rest[end..];
+    }
+    clean.push_str(rest);
+    let clean = clean.split_whitespace().collect::<Vec<_>>().join(" ");
+    let dashes = [" - ", " – ", " — ", " | "];
+    let mut parts = vec![clean.as_str()];
+    for dash in dashes {
+        parts = parts
+            .iter()
+            .flat_map(|p| p.split(dash))
+            .map(str::trim)
+            .collect();
+    }
+    parts.retain(|p| !p.is_empty());
+    let [first, second] = parts[..] else {
+        return (clean.clone(), artist.to_owned());
+    };
+    let who = artist.to_lowercase();
+    let who = who.strip_suffix("vevo").unwrap_or(&who).trim();
+    let is_artist = |part: &str| !who.is_empty() && part.to_lowercase().contains(who);
+    // "Artista - Música" é o mais comum.
+    if is_artist(second) && !is_artist(first) {
+        (first.to_owned(), second.to_owned())
+    } else {
+        (second.to_owned(), first.to_owned())
+    }
+}
+
+fn deno(tools: &Path) -> OsString {
     let mut deno = OsString::from("deno:");
     deno.push(tools.join("deno.exe"));
+    deno
+}
+
+fn watch(video: &str) -> String {
+    format!("https://www.youtube.com/watch?v={video}")
+}
+
+fn ytdlp(tools: &Path, uvr: &Path, video: &str, cookies: &Cookies, to: &Path) -> Command {
     // Um % no caminho seria lido como um campo do modelo.
     let template = to.join("mix.").to_string_lossy().replace('%', "%%") + "%(ext)s";
     let mut c = Command::new(tools.join("yt-dlp.exe"));
@@ -199,7 +304,7 @@ fn ytdlp(tools: &Path, uvr: &Path, video: &str, cookies: &Cookies, to: &Path) ->
             "download:PCT %(progress._percent_str)s",
         ])
         .arg("--js-runtimes")
-        .arg(deno)
+        .arg(deno(tools))
         .arg("--ffmpeg-location")
         .arg(uvr.join("ffmpeg.exe"))
         .args(["-f", "bestaudio/best", "-x"])
@@ -213,9 +318,7 @@ fn ytdlp(tools: &Path, uvr: &Path, video: &str, cookies: &Cookies, to: &Path) ->
             c.arg("--cookies").arg(f);
         }
     }
-    c.arg("-o")
-        .arg(template)
-        .arg(format!("https://www.youtube.com/watch?v={video}"));
+    c.arg("-o").arg(template).arg(watch(video));
     c
 }
 
@@ -228,6 +331,28 @@ mod tests {
     }
 
     const AGE: &str = "ERROR: [youtube] abc: Sign in to confirm your age. This video may be inappropriate for some users.";
+
+    #[test]
+    fn song_and_artist_from_the_video_title() {
+        let t = |title, artist| tidy(title, artist);
+        let want = |a: &str, b: &str| (a.to_owned(), b.to_owned());
+        assert_eq!(
+            t("Banda X - Canção (Official Video) [4K]", "BandaXVEVO"),
+            want("Canção", "Banda X")
+        );
+        assert_eq!(t("Canção | Banda X", "Banda X"), want("Canção", "Banda X"));
+        assert_eq!(
+            t("Canção (Ao Vivo)", "Banda X"),
+            want("Canção (Ao Vivo)", "Banda X")
+        );
+        let json =
+            serde_json::json!({"title": "x", "track": "Canção", "artist": "Banda", "duration": 61});
+        let got = read_about(&json);
+        assert_eq!(
+            (&*got.title, &*got.artist, got.seconds),
+            ("Canção", "Banda", 61.0)
+        );
+    }
 
     #[test]
     fn reads_the_choice() {

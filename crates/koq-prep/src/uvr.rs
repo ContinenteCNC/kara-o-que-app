@@ -103,11 +103,7 @@ impl Uvr {
 
     /// Baixa o modelo padrão (913 MB, licença MIT) do repositório do autor, na pasta do UVR: assim
     /// serve também dentro dele.
-    pub(crate) fn install_model(
-        &self,
-        progress: Progress,
-        cancel: &AtomicBool,
-    ) -> Result<(), PrepError> {
+    pub fn install_model(&self, progress: Progress, cancel: &AtomicBool) -> Result<(), PrepError> {
         let base = if can_write(&self.models()) {
             self.models()
         } else {

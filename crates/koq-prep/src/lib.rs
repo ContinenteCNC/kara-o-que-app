@@ -4,10 +4,11 @@
 //! voz e o instrumental. O `.txt` só sai da entrada quando tudo deu certo.
 
 pub mod batch;
-mod fetch;
+pub mod fetch;
 pub mod inbox;
 #[cfg(windows)]
 mod live;
+pub mod lyrics;
 mod pace;
 #[cfg(windows)]
 mod pickle;
@@ -82,7 +83,7 @@ pub struct Report {
 }
 
 impl Report {
-    fn new(step: Step, done: Option<f64>) -> Self {
+    pub fn new(step: Step, done: Option<f64>) -> Self {
         Self {
             step,
             done,

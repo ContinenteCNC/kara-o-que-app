@@ -77,7 +77,7 @@ fn is_id(text: &str) -> bool {
 
 /// Código do vídeo na tag `#VIDEO`: `a=ID,co=...`, `v=ID,...`, só o ID ou um link do YouTube. `a=`, o
 /// vídeo do áudio, manda sobre `v=`.
-fn video_id(tag: &str) -> Option<String> {
+pub fn video_id(tag: &str) -> Option<String> {
     let field = |key: &str| {
         let mut all = tag.split(',').filter_map(|p| p.trim().split_once('='));
         all.find(|(k, _)| *k == key).map(|(_, v)| v.trim())
