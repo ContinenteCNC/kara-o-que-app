@@ -363,11 +363,9 @@ fn pump(
             {
                 break;
             }
-            let waited = if deaf.is_some() {
-                &events[1..]
-            } else {
-                &events
-            };
+            // Só com a saída na espera qualquer aviso é dela.
+            let only_out = deaf.is_some();
+            let waited = if only_out { &events[1..] } else { &events };
             let woke = WaitForMultipleObjects(waited, false, SILENCE_MS);
             if woke == WAIT_TIMEOUT {
                 quiet += 1;
@@ -422,7 +420,7 @@ fn pump(
             if deaf.is_none() {
                 deaf = heard().err();
             }
-            let due = deaf.is_some()
+            let due = only_out
                 || woke.0 == WAIT_OBJECT_0.0 + 1
                 || WaitForSingleObject(ren.event.0, 0) == WAIT_OBJECT_0;
             if !due {
