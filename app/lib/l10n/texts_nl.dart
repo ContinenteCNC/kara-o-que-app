@@ -2756,7 +2756,7 @@ class TextsNl extends Texts {
 
   @override
   String get hearMissingUnknown =>
-      'Deze sessie zegt niet welke USDB-versie is gezongen, dus het programma kan het nummer niet downloaden. Je kunt alleen de stem beluisteren, met de curve.';
+      'Het programma weet niet waar het dit nummer kan downloaden: de sessie zegt niet welke USDB-versie is gezongen, en niemand heeft de noten en de tekst gedeeld. Je kunt alleen de stem beluisteren, met de curve.';
 
   @override
   String get hearDownload => 'Nummer downloaden';
@@ -2790,6 +2790,42 @@ class TextsNl extends Texts {
   String get keyWithdraw => 'van de wereldranglijst halen';
 
   @override
+  String get txtHead => 'Noten en tekst';
+
+  @override
+  String get txtAsk => 'Mogen anderen dit nummer zingen?';
+
+  @override
+  String get txtDetail =>
+      'Je hebt dit nummer hier gemaakt. Als je de .txt deelt, kan iedereen die op de wereldranglijst naar een sessie van dit nummer luistert het op de eigen computer klaarzetten. Verstuurd worden de noten, de tekst met de tijden, de titel, de artiest en de YouTube-link. Het geluid gaat niet mee: ieders programma downloadt het van YouTube. Deel alleen als je deze tekst mag publiceren. Je kunt altijd stoppen, in Scores > Wereld; wie het al heeft gedownload, houdt een kopie.';
+
+  @override
+  String get txtYes => 'Delen';
+
+  @override
+  String get txtNo => 'Niet delen';
+
+  @override
+  String get txtDone => 'De noten en de tekst zijn nu gedeeld';
+
+  @override
+  String get txtStop => 'Niet meer delen';
+
+  @override
+  String get txtStopAsk => 'De noten en de tekst niet meer delen?';
+
+  @override
+  String get txtStopDetail =>
+      'Niemand kan de gedeelde noten en tekst nog downloaden. Wie ze al heeft, houdt een kopie. Je score en je stem blijven op de ranglijst.';
+
+  @override
+  String get txtStopped => 'De noten en de tekst worden niet meer gedeeld';
+
+  @override
+  String get hearMissingMade =>
+      'De maker van dit nummer heeft de noten en de tekst gedeeld. Het programma kan nu het geluid van YouTube downloaden en de stem scheiden. Aan het eind gaat de sessie vanzelf open. Of luister nu al naar alleen de stem, met de curve.';
+
+  @override
   String get withdrawThis => 'Van de wereldranglijst halen';
 
   @override
@@ -2797,7 +2833,7 @@ class TextsNl extends Texts {
 
   @override
   String get withdrawDetail =>
-      'De score, de stem en de curve verdwijnen van de wereldranglijst. Op de computer waar is gezongen blijft de sessie staan, en ze kan opnieuw worden verstuurd.';
+      'De score, de stem en de curve verdwijnen van de wereldranglijst. Op de computer waar is gezongen blijft de sessie staan, en ze kan opnieuw worden verstuurd. Als je de noten en de tekst van dit nummer hebt gedeeld, gaan die ook weg.';
 
   @override
   String get withdrawYes => 'Weghalen';

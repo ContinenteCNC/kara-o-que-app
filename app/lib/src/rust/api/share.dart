@@ -8,7 +8,7 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `heard_files`, `heard_folder`, `trim`
+// These functions are ignored because they are not marked as `pub`: `heard_files`, `heard_folder`, `only_the_song`, `place_txt`, `trim`
 
 /// Comprime a voz (cerca de 1 s) e junta a curva.
 Future<ShareFiles> shareFiles({required PlatformInt64 session}) =>
@@ -41,6 +41,30 @@ Future<void> keepShared({
 /// A pessoa retirou a sessão do placar: a cópia daqui também sai.
 Future<void> forgetShared({required PlatformInt64 score}) =>
     RustLib.instance.api.crateApiShareForgetShared(score: score);
+
+/// O `.txt` a compartilhar da música com estas notas. `None` = não dá: não foi criada aqui (as do USDB e as trazidas
+/// por `.txt` são de outras pessoas), não tem vídeo do YouTube ou não está mais neste PC.
+Future<String?> txtToShare({required String hash}) =>
+    RustLib.instance.api.crateApiShareTxtToShare(hash: hash);
+
+/// Põe na pasta de entrada o `.txt` que alguém compartilhou, para ser preparado como os outros. Devolve o nome do
+/// arquivo. `hash` = as notas cantadas: outro texto não serve.
+Future<String> receiveTxt({
+  required String txt,
+  required String hash,
+  required bool english,
+}) => RustLib.instance.api.crateApiShareReceiveTxt(
+  txt: txt,
+  hash: hash,
+  english: english,
+);
+
+/// Baixa o som e separa a voz do `.txt` recebido. `false` = ainda não dá (outra separação andando): tentar de novo.
+Future<bool> prepareReceived({required String file, required bool english}) =>
+    RustLib.instance.api.crateApiSharePrepareReceived(
+      file: file,
+      english: english,
+    );
 
 /// O que vai para o servidor.
 class ShareFiles {

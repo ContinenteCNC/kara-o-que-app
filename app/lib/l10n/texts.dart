@@ -4881,7 +4881,7 @@ abstract class Texts {
   /// No description provided for @hearMissingUnknown.
   ///
   /// In pt, this message translates to:
-  /// **'Esta sessão não diz qual versão da música no USDB foi cantada, então o programa não pode baixá-la. Você pode ouvir só a voz, com a curva.'**
+  /// **'O programa não sabe de onde baixar esta música: a sessão não diz qual versão do USDB foi cantada, e ninguém compartilhou as notas e a letra. Você pode ouvir só a voz, com a curva.'**
   String get hearMissingUnknown;
 
   /// No description provided for @hearDownload.
@@ -4938,6 +4938,72 @@ abstract class Texts {
   /// **'tirar do placar mundial'**
   String get keyWithdraw;
 
+  /// No description provided for @txtHead.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas e letra'**
+  String get txtHead;
+
+  /// No description provided for @txtAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deixar outras pessoas cantarem esta música?'**
+  String get txtAsk;
+
+  /// No description provided for @txtDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você criou esta música aqui. Se compartilhar o .txt dela, quem ouvir uma sessão desta música no placar mundial poderá montá-la no próprio computador. Vão as notas, a letra com os tempos, o título, o artista e o link do YouTube. O áudio não vai: o programa de cada pessoa o baixa do YouTube. Compartilhe só se puder divulgar essa letra. Você pode tirar do ar quando quiser, em Placar > Mundial; quem já baixou fica com a cópia.'**
+  String get txtDetail;
+
+  /// No description provided for @txtYes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar'**
+  String get txtYes;
+
+  /// No description provided for @txtNo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não compartilhar'**
+  String get txtNo;
+
+  /// No description provided for @txtDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas e a letra foram compartilhadas'**
+  String get txtDone;
+
+  /// No description provided for @txtStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar de compartilhar'**
+  String get txtStop;
+
+  /// No description provided for @txtStopAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar de compartilhar as notas e a letra?'**
+  String get txtStopAsk;
+
+  /// No description provided for @txtStopDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ninguém mais poderá baixar as notas e a letra que você compartilhou. Quem já baixou fica com a cópia. A sua nota e a sua voz continuam no placar.'**
+  String get txtStopDetail;
+
+  /// No description provided for @txtStopped.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas e a letra saíram do ar'**
+  String get txtStopped;
+
+  /// No description provided for @hearMissingMade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quem criou esta música compartilhou as notas e a letra. O programa pode baixar o som do YouTube e separar a voz agora. A sessão abre sozinha no fim. Ou ouça já só a voz, com a curva.'**
+  String get hearMissingMade;
+
   /// No description provided for @withdrawThis.
   ///
   /// In pt, this message translates to:
@@ -4953,7 +5019,7 @@ abstract class Texts {
   /// No description provided for @withdrawDetail.
   ///
   /// In pt, this message translates to:
-  /// **'A nota, a voz e a curva saem do placar mundial. No computador em que foi cantada a sessão continua, e pode ser enviada de novo.'**
+  /// **'A nota, a voz e a curva saem do placar mundial. No computador em que foi cantada a sessão continua, e pode ser enviada de novo. Se você compartilhou as notas e a letra desta música, elas também saem.'**
   String get withdrawDetail;
 
   /// No description provided for @withdrawYes.

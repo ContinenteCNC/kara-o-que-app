@@ -666,6 +666,31 @@ class _Rust extends Fake implements RustLibApi {
     int? restMs,
   }) async => songOfHash;
 
+  /// O `.txt` a compartilhar, se a música foi criada aqui.
+  String? made;
+
+  @override
+  Future<String?> crateApiShareTxtToShare({required String hash}) async => made;
+
+  @override
+  Future<String> crateApiShareReceiveTxt({
+    required String txt,
+    required String hash,
+    required bool english,
+  }) async {
+    asked.add('recebe $txt $hash');
+    return 'a.txt';
+  }
+
+  @override
+  Future<bool> crateApiSharePrepareReceived({
+    required String file,
+    required bool english,
+  }) async {
+    asked.add('prepara $file');
+    return true;
+  }
+
   @override
   Future<bool> crateApiOnlineAutoVoice() async => auto;
 
@@ -4073,6 +4098,7 @@ void main() {
     await tester.tap(find.byTooltip('Ouvir esta sessão').first);
     await tester.pumpAndSettle();
     expect(find.textContaining('não diz qual versão'), findsOneWidget);
+    expect(find.textContaining('ninguém compartilhou'), findsOneWidget);
     expect(find.text('Baixar a música'), findsNothing);
     expect(find.text('Buscar no USDB'), findsNothing);
   });
@@ -4160,6 +4186,118 @@ void main() {
     await pump();
     expect(rust.asked.last, 'ouve ze_voz null');
     await key(tester, LogicalKeyboardKey.escape);
+  });
+
+  testWidgets('ouvir uma música criada por alguém: monta do .txt e abre', (
+    tester,
+  ) async {
+    PrepStatus now(PrepState state, [AppError? error]) => PrepStatus(
+      rows: [
+        PrepRow(
+          txt: r'D:\Para baixar\a.txt',
+          artist: 'Banda Aurora',
+          title: 'Luz de Neon',
+          state: state,
+          step: state == PrepState.working ? PrepStep.separating : null,
+          error: error,
+        ),
+      ],
+      step: PrepStep.separating,
+      running: state == PrepState.working,
+    );
+    Future<void> pump() async {
+      for (var i = 0; i < 14; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    Future<void> go2() async {
+      await pump();
+      while (find.text('Continuar').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Continuar').last);
+        await pump();
+      }
+    }
+
+    rust.songOfHash = null;
+    board.txt = 'notas';
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    await key(tester, LogicalKeyboardKey.keyO);
+    await tester.tap(find.byTooltip('Ouvir esta sessão').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Quem criou esta música'), findsOneWidget);
+    rust.prep = now(PrepState.working);
+    await tester.tap(find.text('Baixar a música'));
+    await go2();
+    // Não passa pelo USDB.
+    expect(find.text('Entre no USDB para baixar a música'), findsNothing);
+    expect(
+      rust.asked,
+      containsAllInOrder(['recebe notas h-a', 'prepara a.txt']),
+    );
+    rust.prep = now(
+      PrepState.failed,
+      const AppError(problem: Problem.downloadFailed),
+    );
+    await pump();
+    rust.prep = now(PrepState.working);
+    await tester.tap(find.text('Tentar de novo'));
+    await go2();
+    expect(rust.asked.where((a) => a == 'prepara a.txt').length, 2);
+    rust
+      ..songOfHash = 'a'
+      ..prep = now(PrepState.done);
+    await pump();
+    expect(rust.asked.last, 'ouve ze_voz a');
+    await key(tester, LogicalKeyboardKey.escape);
+  });
+
+  testWidgets('compartilhar o .txt só com um sim, e tirar do ar', (
+    tester,
+  ) async {
+    const ask = 'Deixar outras pessoas cantarem esta música?';
+    Online.instance.accounts.value = const [
+      OnlineAccount('u-1', 'ze_voz', 'ze@teste'),
+    ];
+    addTearDown(() => Online.instance.accounts.value = const []);
+    rust
+      ..target = 10
+      ..made = 'notas'
+      ..afterSend = UploadStatus.sent;
+    await start(tester);
+    await go(tester, LogicalKeyboardKey.digit3);
+    await key(tester, LogicalKeyboardKey.tab);
+    await key(tester, LogicalKeyboardKey.tab);
+    // Depois de enviar a nota, pergunta à parte; o Enter cai no não.
+    await key(tester, LogicalKeyboardKey.keyO);
+    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.pumpAndSettle();
+    expect(find.text(ask), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(board.asked, isEmpty);
+    // Mudou de ideia: no placar mundial.
+    await key(tester, LogicalKeyboardKey.tab);
+    await key(tester, LogicalKeyboardKey.keyO);
+    expect(find.text('Notas e letra'), findsOneWidget);
+    await tester.tap(find.text('Compartilhar'));
+    await tester.pumpAndSettle();
+    expect(find.text(ask), findsOneWidget);
+    await tester.tap(find.text('Compartilhar').last);
+    await tester.pumpAndSettle();
+    expect(board.asked, ['notas u-1 h-a']);
+    expect(find.text('Compartilhar'), findsNothing);
+    await tester.tap(find.text('Parar de compartilhar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Parar de compartilhar').last);
+    await tester.pumpAndSettle();
+    expect(board.asked.last, 'fora u-1 h-a');
+    expect(find.text('Compartilhar'), findsOneWidget);
+    // Uma música que não foi criada aqui, ou um servidor sem essa parte: nem pergunta.
+    board.txts = null;
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await key(tester, LogicalKeyboardKey.arrowUp);
+    expect(find.text('Compartilhar'), findsNothing);
   });
 
   testWidgets('enviar pelo Histórico pede autorização', (tester) async {
@@ -4362,6 +4500,22 @@ class _Board implements OnlineReader {
     if (failure case final f?) throw OnlineError(f);
     asked.add('tira $account $score');
   }
+
+  /// O `.txt` que alguém compartilhou.
+  String? txt;
+  Set<String>? txts = {};
+
+  @override
+  Future<Set<String>?> sharedTxts(String account) async => txts;
+
+  @override
+  Future<void> shareTxt(String account, String songHash, String? txt) async {
+    asked.add('${txt ?? 'fora'} $account $songHash');
+    txts = {if (txt != null) songHash};
+  }
+
+  @override
+  Future<String?> songTxt(String songHash) async => txt;
 
   @override
   Future<List<OnlineRank>> places(String songHash, List<String> names) async =>

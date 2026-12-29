@@ -181,6 +181,9 @@ abstract interface class OnlineReader {
   Future<List<OnlineRank>> places(String songHash, List<String> names);
   Future<Heard> hear(int score);
   Future<void> withdraw(String account, int score);
+  Future<Set<String>?> sharedTxts(String account);
+  Future<void> shareTxt(String account, String songHash, String? txt);
+  Future<String?> songTxt(String songHash);
 }
 
 /// Nome de usuário: 3 a 20 letras sem acento, números, `_`, `.` ou `-` (a mesma regra do banco).
@@ -877,6 +880,52 @@ class Online {
       (r['usdb_id'] as num?)?.toInt(),
     );
   });
+
+  /// As músicas (hash) de que a conta compartilha o `.txt`; `null` = não dá para compartilhar (sem login, ou o servidor
+  /// ainda não tem essa parte).
+  Future<Set<String>?> sharedTxts(String account) => _guard(() async {
+    if (reader case final r?) return r.sharedTxts(account);
+    final login = _logins[account];
+    if (login?.account == null) return null;
+    final rows = await _orOld(() => login!.db.rpc('my_txts'));
+    return rows == null ? null : {for (final h in rows as List) h as String};
+  });
+
+  /// Compartilha o `.txt` de uma música criada aqui; `null` tira do ar.
+  Future<void> shareTxt(String account, String songHash, String? txt) =>
+      _guard(() async {
+        if (reader case final r?) return r.shareTxt(account, songHash, txt);
+        final login = _logins[account];
+        if (login?.account == null) {
+          throw const OnlineError(OnlineProblem.noLogin);
+        }
+        await login!.db.rpc(
+          txt == null ? 'unshare_txt' : 'share_txt',
+          params: {'song_hash': songHash, 'txt': ?txt},
+        );
+      });
+
+  /// O `.txt` que quem criou a música compartilhou; `null` = ninguém.
+  Future<String?> songTxt(String songHash) => _guard(() async {
+    if (reader case final r?) return r.songTxt(songHash);
+    final login = _logins.values.where((l) => l.account != null).firstOrNull;
+    if (login == null) return null;
+    final rows = await _orOld(
+      () => login.db.rpc('song_txt', params: {'song_hash': songHash}),
+    );
+    return ((rows as List?)?.firstOrNull as Map<String, dynamic>?)?['txt']
+        as String?;
+  });
+
+  /// `null` se o servidor ainda não tem a função pedida.
+  static Future<Object?> _orOld(Future<Object?> Function() call) async {
+    try {
+      return await call();
+    } on PostgrestException catch (e) {
+      if (e.code == 'PGRST202') return null;
+      rethrow;
+    }
+  }
 
   /// Antes de excluir a conta: as vozes dela saem do servidor (o banco não apaga arquivos).
   Future<void> _deleteSessions(SupabaseClient db, String account) async {

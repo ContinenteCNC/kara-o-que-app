@@ -2741,7 +2741,7 @@ class TextsPl extends Texts {
 
   @override
   String get hearMissingUnknown =>
-      'Ta sesja nie podaje, którą wersję z USDB zaśpiewano, więc program nie może jej pobrać. Możesz posłuchać samego głosu, z krzywą.';
+      'Program nie wie, skąd pobrać tę piosenkę: sesja nie podaje, którą wersję z USDB zaśpiewano, i nikt nie udostępnił nut i tekstu. Możesz posłuchać samego głosu, z krzywą.';
 
   @override
   String get hearDownload => 'Pobierz piosenkę';
@@ -2775,6 +2775,42 @@ class TextsPl extends Texts {
   String get keyWithdraw => 'usuń z rankingu światowego';
 
   @override
+  String get txtHead => 'Nuty i tekst';
+
+  @override
+  String get txtAsk => 'Pozwolić innym śpiewać tę piosenkę?';
+
+  @override
+  String get txtDetail =>
+      'Ta piosenka powstała tutaj. Jeśli udostępnisz jej plik .txt, każdy, kto posłucha sesji tej piosenki w rankingu światowym, będzie mógł przygotować ją na swoim komputerze. Wysyłane są nuty, tekst z czasami, tytuł, wykonawca i link do YouTube. Dźwięk nie jest wysyłany: program każdej osoby pobiera go z YouTube. Udostępniaj tylko wtedy, gdy wolno ci opublikować ten tekst. Możesz przestać w każdej chwili, w Wyniki > Świat; kto już pobrał, zachowuje kopię.';
+
+  @override
+  String get txtYes => 'Udostępnij';
+
+  @override
+  String get txtNo => 'Nie udostępniaj';
+
+  @override
+  String get txtDone => 'Nuty i tekst są udostępnione';
+
+  @override
+  String get txtStop => 'Przestań udostępniać';
+
+  @override
+  String get txtStopAsk => 'Przestań udostępniać nuty i tekst?';
+
+  @override
+  String get txtStopDetail =>
+      'Nikt więcej nie pobierze udostępnionych nut i tekstu. Kto już je pobrał, zachowuje kopię. Twój wynik i głos zostają w rankingu.';
+
+  @override
+  String get txtStopped => 'Nuty i tekst nie są już udostępniane';
+
+  @override
+  String get hearMissingMade =>
+      'Osoba, która stworzyła tę piosenkę, udostępniła nuty i tekst. Program może teraz pobrać dźwięk z YouTube i oddzielić głos. Na koniec sesja otworzy się sama. Możesz też od razu posłuchać samego głosu, z krzywą.';
+
+  @override
   String get withdrawThis => 'Usuń z rankingu światowego';
 
   @override
@@ -2782,7 +2818,7 @@ class TextsPl extends Texts {
 
   @override
   String get withdrawDetail =>
-      'Wynik, głos i krzywa znikną z rankingu światowego. Na komputerze, na którym ją zaśpiewano, sesja zostaje i można ją wysłać ponownie.';
+      'Wynik, głos i krzywa znikną z rankingu światowego. Na komputerze, na którym ją zaśpiewano, sesja zostaje i można ją wysłać ponownie. Jeśli nuty i tekst tej piosenki są przez ciebie udostępnione, też znikną.';
 
   @override
   String get withdrawYes => 'Usuń';

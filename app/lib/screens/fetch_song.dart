@@ -28,17 +28,27 @@ class FetchedSong extends Fetched {
 /// A pessoa não quis esperar.
 class FetchedVoiceOnly extends Fetched {}
 
-/// Baixa do USDB e do YouTube e prepara a música que falta para ouvir a sessão de alguém, mostrando o andamento, e
-/// fecha sozinha quando ela fica pronta. Fechar antes não para nada: a fila é do programa inteiro.
+/// Baixa do USDB (ou recebe de quem criou) e do YouTube e prepara a música que falta para ouvir a sessão de alguém,
+/// mostrando o andamento, e fecha sozinha quando ela fica pronta. Fechar antes não para nada: a fila é do programa inteiro.
 class FetchSong extends StatefulWidget {
   const FetchSong({
     super.key,
-    required this.song,
+    required this.artist,
+    required this.title,
+    this.usdb,
+    this.txt,
     required this.hash,
     required this.english,
-  });
+  }) : assert(usdb != null || txt != null);
 
-  final UsdbSong song;
+  final String artist;
+  final String title;
+
+  /// Número da música no USDB.
+  final int? usdb;
+
+  /// Ou o `.txt` que quem criou a música compartilhou.
+  final String? txt;
 
   /// As notas cantadas: a versão baixada tem de ser a mesma.
   final String hash;
@@ -67,6 +77,10 @@ class _FetchSongState extends State<FetchSong> {
   /// O USDB não aceitou o login guardado: pede outra vez.
   bool _login = false;
 
+  /// O `.txt` recebido, na pasta de entrada, e se ele já entrou no preparo.
+  String? _file;
+  bool _started = false;
+
   @override
   void initState() {
     super.initState();
@@ -92,9 +106,11 @@ class _FetchSongState extends State<FetchSong> {
       _failure = null;
       _noUvr = false;
       _asked = false;
+      _started = false;
     });
+    final made = widget.txt;
     try {
-      if (_login || !await _signedIn()) {
+      if (made == null && (_login || !await _signedIn())) {
         if (!mounted) return;
         final yes = await showDialog<bool>(
           context: context,
@@ -114,8 +130,24 @@ class _FetchSongState extends State<FetchSong> {
         if (!mounted) return;
         if (!yes) return Navigator.pop(context);
       }
+      if (made != null) {
+        _file = await receiveTxt(
+          txt: made,
+          hash: widget.hash,
+          english: widget.english,
+        );
+        if (!mounted) return;
+        _asked = true;
+        return await _poll();
+      }
       final queued = await usdbEnqueue(
-        song: widget.song,
+        song: UsdbSong(
+          id: widget.usdb!,
+          artist: widget.artist,
+          title: widget.title,
+          extra: const [],
+          have: UsdbHave.no,
+        ),
         english: widget.english,
         prepare: true,
       );
@@ -147,10 +179,54 @@ class _FetchSongState extends State<FetchSong> {
   }
 
   UsdbItem? get _item =>
-      _queue?.items.where((i) => i.id == widget.song.id).firstOrNull;
+      _queue?.items.where((i) => i.id == widget.usdb).firstOrNull;
+
+  /// A música ficou pronta: abre, se for mesmo a que foi cantada.
+  Future<void> _finish() async {
+    _checking = true;
+    try {
+      final txt = await songWithHash(hash: widget.hash);
+      if (!mounted) return;
+      if (txt != null) return Navigator.pop(context, FetchedSong(txt));
+      setState(() {
+        _failure = tr.fetchOther;
+        _again = false;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _fail(e));
+    } finally {
+      _checking = false;
+    }
+  }
+
+  /// O andamento do `.txt` recebido: entra no preparo assim que der, e o resto é como o das outras.
+  Future<void> _pollReceived() async {
+    if (!_started) {
+      _checking = true;
+      try {
+        _started = await prepareReceived(file: _file!, english: widget.english);
+      } catch (e) {
+        if (mounted) setState(() => _fail(e));
+      } finally {
+        _checking = false;
+      }
+      if (!mounted || !_started) return;
+    }
+    setState(() => _prep = prepStatus());
+    final row = prepRowOf(_prep, _file);
+    if (row?.state == PrepState.done) return _finish();
+    if (row?.state == PrepState.failed) {
+      setState(
+        () => _fail(row!.error ?? const AppError(problem: Problem.storage)),
+      );
+    } else if (_prep?.failure case final e? when !_prep!.running) {
+      setState(() => _fail(e));
+    }
+  }
 
   Future<void> _poll() async {
     if (!mounted || !_asked || _failure != null || _checking) return;
+    if (_file != null) return _pollReceived();
     setState(() {
       _queue = usdbQueue();
       _prep = prepStatus();
@@ -165,20 +241,7 @@ class _FetchSongState extends State<FetchSong> {
         }
       });
     } else if (item?.state == UsdbItemState.ready) {
-      _checking = true;
-      try {
-        final txt = await songWithHash(hash: widget.hash);
-        if (!mounted) return;
-        if (txt != null) return Navigator.pop(context, FetchedSong(txt));
-        setState(() {
-          _failure = tr.fetchOther;
-          _again = false;
-        });
-      } catch (e) {
-        if (mounted) setState(() => _fail(e));
-      } finally {
-        _checking = false;
-      }
+      await _finish();
     } else if (_queue?.blocked case final e?) {
       setState(() {
         _login =
@@ -191,6 +254,12 @@ class _FetchSongState extends State<FetchSong> {
 
   /// A etapa, e quanto dela já foi (`null` = não dá para saber).
   (String, double?) get _step {
+    if (widget.txt != null) {
+      return switch (_started ? prepRowOf(_prep, _file) : null) {
+        final r? => (prepRowText(r), r.done),
+        null => (tr.prepWaiting, null),
+      };
+    }
     final i = _item;
     if (_queue?.paused ?? false) return (tr.usdbQueuePaused, 0);
     return switch (i?.state) {
@@ -220,7 +289,7 @@ class _FetchSongState extends State<FetchSong> {
           spacing: 14,
           children: [
             Text(
-              '${widget.song.title} · ${widget.song.artist}',
+              '${widget.title} · ${widget.artist}',
               style: inter(15, weight: FontWeight.w600),
             ),
             if (failure != null)

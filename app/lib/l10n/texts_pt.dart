@@ -2729,7 +2729,7 @@ class TextsPt extends Texts {
 
   @override
   String get hearMissingUnknown =>
-      'Esta sessão não diz qual versão da música no USDB foi cantada, então o programa não pode baixá-la. Você pode ouvir só a voz, com a curva.';
+      'O programa não sabe de onde baixar esta música: a sessão não diz qual versão do USDB foi cantada, e ninguém compartilhou as notas e a letra. Você pode ouvir só a voz, com a curva.';
 
   @override
   String get hearDownload => 'Baixar a música';
@@ -2762,6 +2762,42 @@ class TextsPt extends Texts {
   String get keyWithdraw => 'tirar do placar mundial';
 
   @override
+  String get txtHead => 'Notas e letra';
+
+  @override
+  String get txtAsk => 'Deixar outras pessoas cantarem esta música?';
+
+  @override
+  String get txtDetail =>
+      'Você criou esta música aqui. Se compartilhar o .txt dela, quem ouvir uma sessão desta música no placar mundial poderá montá-la no próprio computador. Vão as notas, a letra com os tempos, o título, o artista e o link do YouTube. O áudio não vai: o programa de cada pessoa o baixa do YouTube. Compartilhe só se puder divulgar essa letra. Você pode tirar do ar quando quiser, em Placar > Mundial; quem já baixou fica com a cópia.';
+
+  @override
+  String get txtYes => 'Compartilhar';
+
+  @override
+  String get txtNo => 'Não compartilhar';
+
+  @override
+  String get txtDone => 'As notas e a letra foram compartilhadas';
+
+  @override
+  String get txtStop => 'Parar de compartilhar';
+
+  @override
+  String get txtStopAsk => 'Parar de compartilhar as notas e a letra?';
+
+  @override
+  String get txtStopDetail =>
+      'Ninguém mais poderá baixar as notas e a letra que você compartilhou. Quem já baixou fica com a cópia. A sua nota e a sua voz continuam no placar.';
+
+  @override
+  String get txtStopped => 'As notas e a letra saíram do ar';
+
+  @override
+  String get hearMissingMade =>
+      'Quem criou esta música compartilhou as notas e a letra. O programa pode baixar o som do YouTube e separar a voz agora. A sessão abre sozinha no fim. Ou ouça já só a voz, com a curva.';
+
+  @override
   String get withdrawThis => 'Tirar do placar mundial';
 
   @override
@@ -2769,7 +2805,7 @@ class TextsPt extends Texts {
 
   @override
   String get withdrawDetail =>
-      'A nota, a voz e a curva saem do placar mundial. No computador em que foi cantada a sessão continua, e pode ser enviada de novo.';
+      'A nota, a voz e a curva saem do placar mundial. No computador em que foi cantada a sessão continua, e pode ser enviada de novo. Se você compartilhou as notas e a letra desta música, elas também saem.';
 
   @override
   String get withdrawYes => 'Tirar';

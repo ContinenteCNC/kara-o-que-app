@@ -2749,7 +2749,7 @@ class TextsIt extends Texts {
 
   @override
   String get hearMissingUnknown =>
-      'Questa sessione non dice quale versione di USDB è stata cantata, quindi il programma non può scaricarla. Puoi ascoltare solo la voce, con la curva.';
+      'Il programma non sa da dove scaricare questa canzone: la sessione non dice quale versione di USDB è stata cantata e nessuno ha condiviso le note e il testo. Puoi ascoltare solo la voce, con la curva.';
 
   @override
   String get hearDownload => 'Scarica la canzone';
@@ -2783,6 +2783,42 @@ class TextsIt extends Texts {
   String get keyWithdraw => 'togliere dalla classifica mondiale';
 
   @override
+  String get txtHead => 'Note e testo';
+
+  @override
+  String get txtAsk => 'Lasciare che altri cantino questa canzone?';
+
+  @override
+  String get txtDetail =>
+      'Hai creato questa canzone qui. Se condividi il suo .txt, chi ascolta una sessione di questa canzone nella classifica mondiale potrà prepararla sul proprio computer. Vengono inviati le note, il testo con i tempi, il titolo, l’artista e il link di YouTube. L’audio non viene inviato: il programma di ciascuno lo scarica da YouTube. Condividi solo se puoi pubblicare questo testo. Puoi smettere quando vuoi, in Punteggi > Mondiale; chi l’ha già scaricato conserva la sua copia.';
+
+  @override
+  String get txtYes => 'Condividi';
+
+  @override
+  String get txtNo => 'Non condividere';
+
+  @override
+  String get txtDone => 'Le note e il testo sono condivisi';
+
+  @override
+  String get txtStop => 'Smetti di condividere';
+
+  @override
+  String get txtStopAsk => 'Smetti di condividere le note e il testo?';
+
+  @override
+  String get txtStopDetail =>
+      'Nessun altro potrà scaricare le note e il testo che hai condiviso. Chi li ha già scaricati conserva la sua copia. Il tuo punteggio e la tua voce restano in classifica.';
+
+  @override
+  String get txtStopped => 'Le note e il testo non sono più condivisi';
+
+  @override
+  String get hearMissingMade =>
+      'Chi ha creato questa canzone ha condiviso le note e il testo. Il programma può scaricare ora l’audio da YouTube e separare la voce. Alla fine la sessione si apre da sola. Oppure ascolta subito solo la voce, con la curva.';
+
+  @override
   String get withdrawThis => 'Togli dalla classifica mondiale';
 
   @override
@@ -2791,7 +2827,7 @@ class TextsIt extends Texts {
 
   @override
   String get withdrawDetail =>
-      'Il punteggio, la voce e la curva escono dalla classifica mondiale. Sul computer dove è stata cantata la sessione resta, e può essere inviata di nuovo.';
+      'Il punteggio, la voce e la curva escono dalla classifica mondiale. Sul computer dove è stata cantata la sessione resta, e può essere inviata di nuovo. Se hai condiviso le note e il testo di questa canzone, vengono tolti anche quelli.';
 
   @override
   String get withdrawYes => 'Togli';

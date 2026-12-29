@@ -1,12 +1,13 @@
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
+    show Int64List;
 import 'package:material_ui/material_ui.dart';
 
 import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/exercise.dart' show ScaleRequest, scaleOfChart;
-import '../src/rust/api/online.dart' show UploadStatus;
+import '../src/rust/api/online.dart' show UploadStatus, shareTargets;
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/share.dart';
-import '../src/rust/api/usdb.dart';
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -46,10 +47,93 @@ Future<UploadStatus?> sendOnline(
   try {
     final after = await Online.instance.send(session);
     if (context.mounted) tell(context, uploadText(after));
+    if (after == UploadStatus.sent && context.mounted) {
+      await _offerTxt(context, session);
+    }
     return after;
   } catch (e) {
     if (context.mounted) tell(context, _why(e));
     return null;
+  }
+}
+
+/// Depois de mandar a sessão de uma música criada aqui: a pessoa quer compartilhar também o `.txt` dela?
+Future<void> _offerTxt(BuildContext context, int session) async {
+  try {
+    final targets = await shareTargets(sessions: Int64List.fromList([session]));
+    final t = targets.firstOrNull;
+    if (t == null || await txtToShare(hash: t.songHash) == null) return;
+    final shared = await Online.instance.sharedTxts(t.account);
+    if (shared == null || shared.contains(t.songHash)) return;
+    if (!context.mounted) return;
+    await shareSongTxt(context, t.account, t.songHash);
+  } catch (_) {
+    // A nota já foi: dá para compartilhar depois, em Placar > Mundial.
+  }
+}
+
+/// O `.txt` que quem criou a música compartilhou; sem ele ainda dá para ouvir a voz.
+Future<String?> _sharedTxt(String hash) async {
+  try {
+    return await Online.instance.songTxt(hash);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Compartilha o `.txt` da música com estas notas, se a pessoa autorizar. `true` = foi.
+Future<bool> shareSongTxt(
+  BuildContext context,
+  String account,
+  String hash,
+) async {
+  final yes = await confirm(
+    context,
+    title: tr.txtAsk,
+    detail: tr.txtDetail,
+    yes: tr.txtYes,
+    no: tr.txtNo,
+  );
+  if (!yes || !context.mounted) return false;
+  return _changeTxt(context, tr.txtDone, () async {
+    final txt = await txtToShare(hash: hash);
+    if (txt == null) throw const OnlineError(OnlineProblem.other);
+    await Online.instance.shareTxt(account, hash, txt);
+  });
+}
+
+/// Tira do ar o `.txt` compartilhado. `true` = saiu.
+Future<bool> unshareSongTxt(
+  BuildContext context,
+  String account,
+  String hash,
+) async {
+  final yes = await confirm(
+    context,
+    title: tr.txtStopAsk,
+    detail: tr.txtStopDetail,
+    yes: tr.txtStop,
+  );
+  if (!yes || !context.mounted) return false;
+  return _changeTxt(
+    context,
+    tr.txtStopped,
+    () => Online.instance.shareTxt(account, hash, null),
+  );
+}
+
+Future<bool> _changeTxt(
+  BuildContext context,
+  String done,
+  Future<void> Function() change,
+) async {
+  try {
+    await whileSaving(context, tr.saving, change());
+    if (context.mounted) tell(context, done);
+    return true;
+  } catch (e) {
+    if (context.mounted) tell(context, _why(e));
+    return false;
   }
 }
 
@@ -104,13 +188,20 @@ Future<Future<Playback> Function()?> hearShared(
     ScaffoldMessenger.of(context).clearSnackBars();
     if (txt == null) {
       final s = heard.session;
+      final scale = scaleOfChart(chart: s.chart, restMs: rest);
+      // Criada no programa: quem criou pode ter compartilhado o `.txt`.
+      final made = scale == null && heard.usdb == null
+          ? await _sharedTxt(heard.songHash)
+          : null;
+      if (!context.mounted) return null;
       final got = await _bring(
         context,
         artist: s.artist,
         title: s.title,
         hash: heard.songHash,
-        scale: scaleOfChart(chart: s.chart, restMs: rest),
+        scale: scale,
         usdb: heard.usdb,
+        made: made,
         unknown: tr.hearMissingUnknown,
         english: english,
       );
@@ -158,6 +249,7 @@ Future<Future<Playback> Function()?> openRecording(
 }
 
 /// Uma música que não está neste computador: a escala é criada de novo, igual; a do USDB é baixada e preparada ali mesmo;
+/// a criada no programa vem do `.txt` que quem criou compartilhou ([made]);
 /// das outras ([unknown] explica), só a voz. Devolve o `.txt` (`null` nele = só a voz); `null` = a pessoa desistiu.
 Future<({String? txt})?> _bring(
   BuildContext context, {
@@ -166,6 +258,7 @@ Future<({String? txt})?> _bring(
   required String? hash,
   required ScaleRequest? scale,
   required int? usdb,
+  String? made,
   required String unknown,
   required bool english,
 }) async {
@@ -178,11 +271,15 @@ Future<({String? txt})?> _bring(
     return (txt: created.txt);
   }
   // Sem saber as notas, não daria para conferir se a versão baixada é a mesma.
-  final known = hash != null && usdb != null;
+  final known = hash != null && (usdb != null || made != null);
   final choice = await _askMissing(
     context,
     '$title · $artist',
-    known ? tr.hearMissingDownload : unknown,
+    !known
+        ? unknown
+        : made != null
+        ? tr.hearMissingMade
+        : tr.hearMissingDownload,
     download: known,
   );
   if (choice == null || !context.mounted) return null;
@@ -192,13 +289,10 @@ Future<({String? txt})?> _bring(
     // Um clique fora não perde o andamento.
     barrierDismissible: false,
     builder: (_) => FetchSong(
-      song: UsdbSong(
-        id: usdb,
-        artist: artist,
-        title: title,
-        extra: const [],
-        have: UsdbHave.no,
-      ),
+      artist: artist,
+      title: title,
+      usdb: usdb,
+      txt: made,
       hash: hash,
       english: english,
     ),

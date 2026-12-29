@@ -2753,7 +2753,7 @@ class TextsFr extends Texts {
 
   @override
   String get hearMissingUnknown =>
-      'Cette session n’indique pas quelle version USDB a été chantée, le programme ne peut donc pas la télécharger. Vous pouvez écouter la voix seule, avec la courbe.';
+      'Le programme ne sait pas où télécharger cette chanson : la session n’indique pas quelle version USDB a été chantée, et personne n’a partagé les notes et les paroles. Vous pouvez écouter la voix seule, avec la courbe.';
 
   @override
   String get hearDownload => 'Télécharger la chanson';
@@ -2787,6 +2787,42 @@ class TextsFr extends Texts {
   String get keyWithdraw => 'retirer du classement mondial';
 
   @override
+  String get txtHead => 'Notes et paroles';
+
+  @override
+  String get txtAsk => 'Laisser d’autres personnes chanter cette chanson ?';
+
+  @override
+  String get txtDetail =>
+      'Vous avez créé cette chanson ici. Si vous partagez son .txt, toute personne qui écoute une session de cette chanson dans le classement mondial pourra la préparer sur son propre ordinateur. Sont envoyés les notes, les paroles avec leurs temps, le titre, l’artiste et le lien YouTube. Le son n’est pas envoyé : le programme de chacun le télécharge depuis YouTube. Ne partagez que si vous avez le droit de publier ces paroles. Vous pouvez arrêter à tout moment, dans Scores > Mondial ; ceux qui l’ont déjà téléchargé gardent leur copie.';
+
+  @override
+  String get txtYes => 'Partager';
+
+  @override
+  String get txtNo => 'Ne pas partager';
+
+  @override
+  String get txtDone => 'Les notes et les paroles sont partagées';
+
+  @override
+  String get txtStop => 'Ne plus partager';
+
+  @override
+  String get txtStopAsk => 'Ne plus partager les notes et les paroles ?';
+
+  @override
+  String get txtStopDetail =>
+      'Plus personne ne pourra télécharger les notes et les paroles que vous avez partagées. Ceux qui les ont déjà gardent leur copie. Votre score et votre voix restent dans le classement.';
+
+  @override
+  String get txtStopped => 'Les notes et les paroles ne sont plus partagées';
+
+  @override
+  String get hearMissingMade =>
+      'La personne qui a créé cette chanson a partagé les notes et les paroles. Le programme peut télécharger le son depuis YouTube et séparer la voix maintenant. La session s’ouvre toute seule à la fin. Ou écoutez dès maintenant la voix seule, avec la courbe.';
+
+  @override
   String get withdrawThis => 'Retirer du classement mondial';
 
   @override
@@ -2794,7 +2830,7 @@ class TextsFr extends Texts {
 
   @override
   String get withdrawDetail =>
-      'Le score, la voix et la courbe quittent le classement mondial. Sur l’ordinateur où elle a été chantée, la session reste et peut être renvoyée.';
+      'Le score, la voix et la courbe quittent le classement mondial. Sur l’ordinateur où elle a été chantée, la session reste et peut être renvoyée. Si vous avez partagé les notes et les paroles de cette chanson, elles sont retirées aussi.';
 
   @override
   String get withdrawYes => 'Retirer';

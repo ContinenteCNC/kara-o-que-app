@@ -2736,7 +2736,7 @@ class TextsEn extends Texts {
 
   @override
   String get hearMissingUnknown =>
-      'This session does not say which USDB version of the song was sung, so the program cannot download it. You can listen to the voice only, with the curve.';
+      'The program does not know where to download this song from: the session does not say which USDB version was sung, and nobody shared the notes and lyrics. You can listen to the voice only, with the curve.';
 
   @override
   String get hearDownload => 'Download the song';
@@ -2769,6 +2769,42 @@ class TextsEn extends Texts {
   String get keyWithdraw => 'remove from the world ranking';
 
   @override
+  String get txtHead => 'Notes and lyrics';
+
+  @override
+  String get txtAsk => 'Let other people sing this song?';
+
+  @override
+  String get txtDetail =>
+      'You created this song here. If you share its .txt, anyone who listens to a session of this song in the world ranking can set it up on their own computer. It includes the notes, the timed lyrics, the title, the artist and the YouTube link. The audio is not sent: each person’s program downloads it from YouTube. Share only if you are allowed to publish these lyrics. You can stop at any time, in Scores > World; people who already downloaded it keep their copy.';
+
+  @override
+  String get txtYes => 'Share';
+
+  @override
+  String get txtNo => 'Don’t share';
+
+  @override
+  String get txtDone => 'The notes and lyrics are now shared';
+
+  @override
+  String get txtStop => 'Stop sharing';
+
+  @override
+  String get txtStopAsk => 'Stop sharing the notes and lyrics?';
+
+  @override
+  String get txtStopDetail =>
+      'Nobody else will be able to download the notes and lyrics you shared. People who already downloaded them keep their copy. Your score and your voice stay in the ranking.';
+
+  @override
+  String get txtStopped => 'The notes and lyrics are no longer shared';
+
+  @override
+  String get hearMissingMade =>
+      'The person who created this song shared its notes and lyrics. The program can download the sound from YouTube and separate the voice now. The session opens by itself at the end. Or listen now to the voice only, with the curve.';
+
+  @override
   String get withdrawThis => 'Remove from the world ranking';
 
   @override
@@ -2776,7 +2812,7 @@ class TextsEn extends Texts {
 
   @override
   String get withdrawDetail =>
-      'The score, the voice and the curve leave the world ranking. The session stays on the computer where it was sung, and can be sent again.';
+      'The score, the voice and the curve leave the world ranking. The session stays on the computer where it was sung, and can be sent again. If you shared the notes and lyrics of this song, they are removed too.';
 
   @override
   String get withdrawYes => 'Remove';

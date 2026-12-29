@@ -26,6 +26,11 @@ das sessões que você mandar ao placar mundial (abaixo).
 - **Cada nota que você envia**: a nota (0 a 10000), o tom, a data e um resumo da sessão (quanto acertou em cada nota
   da música e quão acima ou abaixo cantou), para o servidor conferir que a nota é possível.
 - **A música**: artista, título e as notas que valem pontos (alturas, tempos, BPM). A letra não vai.
+- **As notas com a letra, só se você compartilhar**: nas músicas que você criou no programa, dá para deixar que outras
+  pessoas as cantem. O programa pergunta à parte, uma música por vez, e nunca manda sozinho. Vão o título, o artista, o
+  idioma, as notas, a letra com os tempos e o link do YouTube; o áudio, não. Qualquer pessoa com conta que ouvir uma sessão
+  dessa música pode baixar. Compartilhe só letras que você pode divulgar. Você para quando quiser, em Placar > Mundial;
+  quem já baixou fica com a cópia. Retirar a sua sessão dessa música também tira do ar.
 - **A sua voz, junto de cada nota**: a gravação comprimida, a curva do que você cantou e, se a música veio do USDB pelo
   programa, o número dela lá. Serve para outros ouvirem e como evidência da nota. O programa pede a sua autorização;
   sem ela, nem a nota vai. Qualquer pessoa com conta pode ouvir. Fica lá só a sua melhor sessão em cada música.
@@ -44,7 +49,7 @@ uma conta pelo programa, os dados do cadastro, direto para o site). Nada disso p
 desses dados é a do próprio USDB. `"usdb": {"enabled": false}` no `config.json` desliga tudo.
 
 ### Criar músicas (só se você usar)
-A análise roda toda no seu computador: a música, a voz e as notas não saem dele. "Buscar a letra" manda o artista e o título
+A análise roda toda no seu computador: a música, a voz e as notas não saem dele, a não ser as notas e a letra que você compartilhar (acima). "Buscar a letra" manda o artista e o título
 que você escreveu ao [LRCLIB](https://lrclib.net/). Um link do YouTube é aberto direto no YouTube. Os modelos da análise são
 baixados do [Hugging Face](https://huggingface.co/privacy), igual para todo mundo. Como em qualquer acesso, esses sites veem o
 endereço IP.
@@ -63,7 +68,7 @@ você mandar. Sem internet, nada acontece.
 
 ### Seus direitos (LGPD)
 No próprio programa (Configurações > Placar mundial > Editar conta) você troca o nome de usuário, o email, a senha e o
-país, e exclui a conta. Excluir a conta apaga na hora o login, o perfil, todas as notas e todas as vozes enviadas. Para qualquer outro
+país, e exclui a conta. Excluir a conta apaga na hora o login, o perfil, todas as notas, todas as vozes enviadas e as letras compartilhadas. Para qualquer outro
 pedido (ver ou corrigir dados), abra uma [issue no GitHub](https://github.com/ContinenteCNC/kara-o-que-app/issues)
 (não escreva seu email nela: diga só o nome de usuário; a resposta combina o resto).
 
@@ -87,6 +92,11 @@ voice of the sessions you send to the world ranking (below).
 - **Each score you send**: the score (0 to 10000), the key, the date and a summary of the session (how much of each
   note you hit and how far above or below you sang), so the server can check the score is possible.
 - **The song**: artist, title and the notes that score (pitches, timing, BPM). The lyrics are not sent.
+- **The notes with the lyrics, only if you share them**: for songs you created in the program, you can let other people sing
+  them. The program asks separately, one song at a time, and never sends them by itself. It sends the title, the artist, the
+  language, the notes, the timed lyrics and the YouTube link; not the audio. Anyone with an account who listens to a session
+  of that song can download them. Share only lyrics you are allowed to publish. You can stop at any time, in Scores > World;
+  people who already downloaded them keep their copy. Withdrawing your session of that song also takes them down.
 - **Your voice, together with each score**: the compressed recording, the curve of what you sang and, if the song came
   from USDB through the program, its number there. It lets others listen and serves as evidence of the score. The program
   asks for your permission; without it, the score does not go either. Anyone with an account can listen. Only your best
@@ -107,7 +117,7 @@ project. With "Remember on this PC", the password stays in the Windows Credentia
 USDB's own privacy terms apply to this data. `"usdb": {"enabled": false}` in `config.json` turns it all off.
 
 ### Create songs (only if you use it)
-The analysis runs entirely on your computer: the song, the voice and the notes never leave it. "Find lyrics" sends the artist and
+The analysis runs entirely on your computer: the song, the voice and the notes never leave it, except the notes and lyrics you share (above). "Find lyrics" sends the artist and
 the title you typed to [LRCLIB](https://lrclib.net/). A YouTube link is opened directly on YouTube. The analysis models are
 downloaded from [Hugging Face](https://huggingface.co/privacy), the same for everyone. As with any access, these sites see the IP
 address.
@@ -126,7 +136,7 @@ GitHub, if you ask for it. Without internet, nothing happens.
 
 ### Your rights
 In the program itself (Settings > World ranking > Edit account) you change the username, email, password and country,
-and delete the account. Deleting the account immediately deletes the login, the profile, every score and every voice sent. For any
+and delete the account. Deleting the account immediately deletes the login, the profile, every score, every voice sent and the shared lyrics. For any
 other request (see or correct data), open a [GitHub issue](https://github.com/ContinenteCNC/kara-o-que-app/issues)
 (do not write your email there: give only your username; the reply arranges the rest).
 

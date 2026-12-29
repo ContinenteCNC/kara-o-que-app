@@ -2757,7 +2757,7 @@ class TextsDe extends Texts {
 
   @override
   String get hearMissingUnknown =>
-      'Diese Sitzung nennt nicht die USDB-Version, die gesungen wurde, deshalb kann das Programm das Lied nicht herunterladen. Du kannst nur die Stimme hören, mit der Kurve.';
+      'Das Programm weiß nicht, woher es dieses Lied laden soll: Die Sitzung nennt nicht die gesungene USDB-Version, und niemand hat Noten und Text geteilt. Du kannst nur die Stimme hören, mit der Kurve.';
 
   @override
   String get hearDownload => 'Lied herunterladen';
@@ -2791,6 +2791,42 @@ class TextsDe extends Texts {
   String get keyWithdraw => 'aus der Weltrangliste entfernen';
 
   @override
+  String get txtHead => 'Noten und Text';
+
+  @override
+  String get txtAsk => 'Dürfen andere dieses Lied singen?';
+
+  @override
+  String get txtDetail =>
+      'Du hast dieses Lied hier erstellt. Wenn du seine .txt teilst, kann jeder, der in der Weltrangliste eine Sitzung dieses Liedes hört, es auf dem eigenen Computer einrichten. Gesendet werden die Noten, der Text mit den Zeiten, Titel, Interpret und der YouTube-Link. Der Ton wird nicht gesendet: Das Programm jeder Person lädt ihn von YouTube. Teile nur, wenn du diesen Text veröffentlichen darfst. Du kannst das jederzeit beenden, unter Punkte > Welt; wer es schon heruntergeladen hat, behält seine Kopie.';
+
+  @override
+  String get txtYes => 'Teilen';
+
+  @override
+  String get txtNo => 'Nicht teilen';
+
+  @override
+  String get txtDone => 'Noten und Text sind jetzt geteilt';
+
+  @override
+  String get txtStop => 'Nicht mehr teilen';
+
+  @override
+  String get txtStopAsk => 'Noten und Text nicht mehr teilen?';
+
+  @override
+  String get txtStopDetail =>
+      'Niemand kann die geteilten Noten und den Text mehr herunterladen. Wer sie schon hat, behält seine Kopie. Deine Punkte und deine Stimme bleiben in der Rangliste.';
+
+  @override
+  String get txtStopped => 'Noten und Text werden nicht mehr geteilt';
+
+  @override
+  String get hearMissingMade =>
+      'Wer dieses Lied erstellt hat, hat Noten und Text geteilt. Das Programm kann jetzt den Ton von YouTube herunterladen und die Stimme trennen. Am Ende öffnet sich die Sitzung von selbst. Oder hör jetzt schon nur die Stimme, mit der Kurve.';
+
+  @override
   String get withdrawThis => 'Aus der Weltrangliste entfernen';
 
   @override
@@ -2798,7 +2834,7 @@ class TextsDe extends Texts {
 
   @override
   String get withdrawDetail =>
-      'Punkte, Stimme und Kurve verlassen die Weltrangliste. Auf dem Computer, auf dem gesungen wurde, bleibt die Sitzung und kann erneut gesendet werden.';
+      'Punkte, Stimme und Kurve verlassen die Weltrangliste. Auf dem Computer, auf dem gesungen wurde, bleibt die Sitzung und kann erneut gesendet werden. Falls du Noten und Text dieses Liedes geteilt hast, werden sie ebenfalls entfernt.';
 
   @override
   String get withdrawYes => 'Entfernen';

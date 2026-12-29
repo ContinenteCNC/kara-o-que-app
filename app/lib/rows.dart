@@ -699,6 +699,7 @@ Future<bool> confirm(
   required String title,
   required String detail,
   required String yes,
+  String? no,
 }) async =>
     await showDialog<bool>(
       context: context,
@@ -712,7 +713,7 @@ Future<bool> confirm(
         actions: [
           StageButton(yes, onPressed: () => Navigator.pop(context, true)),
           StageButton(
-            tr.cancel,
+            no ?? tr.cancel,
             primary: true,
             autofocus: true,
             onPressed: () => Navigator.pop(context, false),

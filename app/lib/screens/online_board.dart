@@ -5,11 +5,12 @@ import '../country.dart';
 import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/online.dart' as local;
+import '../src/rust/api/share.dart' show txtToShare;
 import '../texts.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'scores.dart' show PlaceRow;
-import 'share.dart' show withdrawOnline;
+import 'share.dart' show shareSongTxt, unshareSongTxt, withdrawOnline;
 
 /// Aba Online do Placar: as músicas do placar online (lista "Geral") e o top de cada uma, com as contas
 /// deste PC em destaque.
@@ -44,6 +45,9 @@ class _OnlineBoardState extends State<OnlineBoard> {
   List<OnlinePlace> _top = const [];
   List<OnlineRank> _outside = const [];
   bool _loadingTop = false;
+
+  /// Contas deste PC no placar desta música que compartilham (`true`) ou podem compartilhar o `.txt` dela.
+  List<(OnlineAccount, bool)> _txts = const [];
 
   List<OnlineSong> get _shown => [
     for (final s in _all ?? const <OnlineSong>[])
@@ -97,6 +101,7 @@ class _OnlineBoardState extends State<OnlineBoard> {
       _hash = song?.hash;
       _top = const [];
       _outside = const [];
+      _txts = const [];
     });
     if (song == null) return;
     setState(() => _loadingTop = true);
@@ -112,10 +117,39 @@ class _OnlineBoardState extends State<OnlineBoard> {
         _top = top;
         _outside = outside..sort((a, b) => a.place.compareTo(b.place));
       });
+      await _loadTxts(song.hash);
     } catch (_) {
       // A lista continua; o painel fica vazio até a próxima escolha.
     } finally {
       if (mounted) setState(() => _loadingTop = false);
+    }
+  }
+
+  /// Só as músicas criadas neste PC podem ser compartilhadas; tirar do ar dá de qualquer um.
+  Future<void> _loadTxts(String hash) async {
+    final mine = <String, OnlineAccount>{};
+    for (final p in _shownPlaces) {
+      if (_owner(p) case final a?) mine[a.id] = a;
+    }
+    if (mine.isEmpty) return;
+    final here = await txtToShare(hash: hash) != null;
+    final txts = <(OnlineAccount, bool)>[];
+    for (final a in mine.values) {
+      final shared = (await Online.instance.sharedTxts(a.id))?.contains(hash);
+      if (shared != null && (shared || here)) txts.add((a, shared));
+    }
+    if (mounted && _hash == hash) setState(() => _txts = txts);
+  }
+
+  Future<void> _changeTxt(OnlineAccount a, bool shared) async {
+    final hash = _hash;
+    if (hash == null) return;
+    final change = shared ? unshareSongTxt : shareSongTxt;
+    if (!await change(context, a.id, hash) || !mounted) return;
+    try {
+      await _loadTxts(hash);
+    } catch (_) {
+      // A mudança já foi feita; o botão se acerta na próxima escolha.
     }
   }
 
@@ -324,6 +358,21 @@ class _OnlineBoardState extends State<OnlineBoard> {
                 if (_outside.isNotEmpty) ...[
                   const Divider(height: 20),
                   for (final r in _outside) _place(r.place, r.entry),
+                ],
+                for (final (a, shared) in _txts) ...[
+                  const SizedBox(height: 18),
+                  Text(
+                    [tr.txtHead, if (_txts.length > 1) a.username].join(' · '),
+                    style: inter(13, color: Palco.secondary),
+                  ),
+                  const SizedBox(height: 6),
+                  StageButton(
+                    shared ? tr.txtStop : tr.txtYes,
+                    icon: shared
+                        ? Icons.cloud_off_rounded
+                        : Icons.lyrics_outlined,
+                    onPressed: () => _changeTxt(a, shared),
+                  ),
                 ],
               ],
             ),

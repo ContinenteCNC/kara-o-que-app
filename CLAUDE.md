@@ -552,3 +552,15 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - A curva da voz (3 s para 4 min) fica em `cache/curvas`; é levada por oitavas inteiras para perto das notas, porque muitos `.txt`
   estão uma oitava fora da voz. Sem a voz separada, não há curva.
 - `Editor::listen` e `screens/song_player.dart`: o som da tela da letra. `Desk::set_speed` vai de 0,1 a 3; o editor continua até 1.
+
+## Compartilhar o `.txt` das músicas criadas (0.37.0, pedido do dono 2026-12-29)
+- DECIDIDO pelo dono (2026-12-28): só músicas criadas no programa (`Project::of_txt`; nunca as do USDB, as trazidas por `.txt` nem as
+  "(editada)"), só com a permissão de quem criou e com como tirar do ar. Sem link do YouTube, quem ouve fica só com a voz.
+- Pergunta à parte depois de enviar a sessão (`_offerTxt`), com o não como padrão, e em Placar > Mundial. O envio automático nunca
+  compartilha o `.txt`.
+- `only_the_song` (`api/share.rs`) filtra o que sai e o que chega: etiquetas conhecidas, vídeo e notas; nunca nome de arquivo. O
+  servidor confere de novo contra o `chart` (`txt_matches`). O recebido entra na pasta de entrada e é preparado como os outros; não
+  tem `.studio`, então não pode ser recompartilhado.
+- Tabela `shared_txts` (música + conta), só pelas funções `share_txt`, `unshare_txt`, `my_txts` e `song_txt`; `hidden` serve para tirar
+  do ar pelo painel. `withdraw_score` e excluir a conta levam o `.txt`. Servidor sem o SQL: `sharedTxts` devolve `null` e nada aparece.
+- Os testes do SQL rodam no GitHub a cada push que mexe em `supabase/` (`.github/workflows/supabase.yml`).
