@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.35.3 (2026-12-28)
+
+- Criar músicas: saiu o botão "Trazer do Kara-o-que Studio" (pedido do dono). As que já vieram continuam aqui.
+
 ## 0.35.2 (2026-12-28)
 
 - Editor de notas: "Notas da escala" vem marcado, e "A conferir" e "Reconhecido" vêm desmarcados (pedido do dono). Quem já mexeu

@@ -3275,31 +3275,6 @@ class TextsIt extends Texts {
       'Termine a análise da música que está sendo criada antes de atualizar.';
 
   @override
-  String crOld(String n) {
-    return 'Trazer do Kara-o-que Studio ($n)';
-  }
-
-  @override
-  String get crOldTitle => 'Trazer do Kara-o-que Studio';
-
-  @override
-  String get crOldWhat =>
-      'Copia para cá as músicas feitas no programa antigo, com a letra, as notas e as correções à mão. As originais ficam onde estão, sem nenhuma mudança.';
-
-  @override
-  String crOldAll(String n) {
-    return 'Trazer todas ($n)';
-  }
-
-  @override
-  String get crOldOne => 'Trazer';
-
-  @override
-  String crOldProgress(String n, String total) {
-    return 'Trazendo $n de $total';
-  }
-
-  @override
   String get crStop => 'Parar';
 
   @override

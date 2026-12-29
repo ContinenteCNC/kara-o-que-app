@@ -210,7 +210,6 @@ class _Rust extends Fake implements RustLibApi {
         corrected: false,
       ),
     ],
-    oldSongs: 0,
     changedCriteria: 0,
     noticeSeen: true,
   );

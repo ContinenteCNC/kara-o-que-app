@@ -98,7 +98,7 @@ class CreateScreen extends StatefulWidget {
   State<CreateScreen> createState() => _CreateScreenState();
 }
 
-enum _Page { list, form, criteria, old }
+enum _Page { list, form, criteria }
 
 class _CreateScreenState extends State<CreateScreen> {
   _Page get _page => CreateScreen._page;
@@ -194,8 +194,6 @@ class _CreateScreenState extends State<CreateScreen> {
         );
       case _Page.criteria:
         return CriteriaScreen(onBack: list);
-      case _Page.old:
-        return _OldSongs(onBack: list);
       case _Page.list:
     }
     if (CreateScreen._last case final dir?) {
@@ -251,12 +249,6 @@ class _CreateScreenState extends State<CreateScreen> {
                   icon: Icons.tune_rounded,
                   onPressed: () => _show(_Page.criteria),
                 ),
-                if (home.oldSongs > 0)
-                  StageButton(
-                    tr.crOld('${home.oldSongs}'),
-                    icon: Icons.drive_folder_upload_rounded,
-                    onPressed: () => _show(_Page.old),
-                  ),
                 if (outdated > 0)
                   StageButton(
                     tr.crRedoAll('$outdated'),
@@ -317,124 +309,6 @@ class _CreateScreenState extends State<CreateScreen> {
             tr.crOpen,
             style: inter(14, weight: FontWeight.w600, color: Palco.coral),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Trazer as músicas do Kara-o-que Studio, o programa à parte de antes.
-class _OldSongs extends StatefulWidget {
-  const _OldSongs({required this.onBack});
-
-  final VoidCallback onBack;
-
-  @override
-  State<_OldSongs> createState() => _OldSongsState();
-}
-
-class _OldSongsState extends State<_OldSongs> {
-  List<OldSong> _songs = const [];
-
-  /// (já vieram, no total) enquanto traz.
-  (int, int)? _bringing;
-  bool _stop = false;
-  final _failed = <String, String>{};
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    try {
-      final songs = await oldSongs();
-      if (mounted) setState(() => _songs = songs);
-    } catch (e) {
-      if (mounted) tell(context, problemText(e).$1);
-    }
-  }
-
-  Future<void> _bring(List<OldSong> songs) async {
-    if (_bringing != null) return;
-    _stop = false;
-    for (final (i, s) in songs.indexed) {
-      if (!mounted || _stop) break;
-      setState(() => _bringing = (i, songs.length));
-      try {
-        await bringOldSong(dir: s.dir);
-        _failed.remove(s.dir);
-      } catch (e) {
-        _failed[s.dir] = problemText(e).$1;
-      }
-    }
-    songsChanged.value++;
-    if (!mounted) return;
-    setState(() => _bringing = null);
-    await _load();
-  }
-
-  @override
-  void dispose() {
-    _stop = true;
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final now = _bringing;
-    return BackPage(
-      onBack: widget.onBack,
-      child: StagePage(
-        keys: [('↑ ↓', tr.keyChoose), ('Esc', tr.keyBack)],
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            BackTitle(tr.crOldTitle, onBack: widget.onBack),
-            const SizedBox(height: 8),
-            Text(tr.crOldWhat, style: inter(14, color: Palco.secondary)),
-            const SizedBox(height: 16),
-            Row(
-              spacing: 16,
-              children: [
-                if (now == null)
-                  StageButton(
-                    tr.crOldAll('${_songs.length}'),
-                    primary: true,
-                    autofocus: true,
-                    onPressed: _songs.isEmpty ? null : () => _bring(_songs),
-                  )
-                else ...[
-                  StageButton(
-                    tr.crStop,
-                    autofocus: true,
-                    onPressed: () => _stop = true,
-                  ),
-                  Text(
-                    tr.crOldProgress('${now.$1 + 1}', '${now.$2}'),
-                    style: inter(14, color: Palco.turquoise),
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: ListView.separated(
-                itemCount: _songs.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (_, i) {
-                  final s = _songs[i];
-                  return ActionRow(
-                    s.title,
-                    hint: [s.artist, ?_failed[s.dir]].join('  ·  '),
-                    action: tr.crOldOne,
-                    onPressed: now == null ? () => _bring([s]) : null,
-                  );
-                },
-              ),
-            ),
-          ],
         ),
       ),
     );

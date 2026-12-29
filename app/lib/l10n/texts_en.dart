@@ -3256,31 +3256,6 @@ class TextsEn extends Texts {
       'Let the analysis in Create songs finish before updating.';
 
   @override
-  String crOld(String n) {
-    return 'Bring from Kara-o-que Studio ($n)';
-  }
-
-  @override
-  String get crOldTitle => 'Bring from Kara-o-que Studio';
-
-  @override
-  String get crOldWhat =>
-      'Copies here the songs made in the old program, with lyrics, notes and hand corrections. The originals stay where they are, unchanged.';
-
-  @override
-  String crOldAll(String n) {
-    return 'Bring all ($n)';
-  }
-
-  @override
-  String get crOldOne => 'Bring';
-
-  @override
-  String crOldProgress(String n, String total) {
-    return 'Bringing $n of $total';
-  }
-
-  @override
   String get crStop => 'Stop';
 
   @override

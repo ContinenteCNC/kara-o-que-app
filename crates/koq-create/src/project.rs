@@ -91,8 +91,6 @@ pub struct Info {
     pub choices: BTreeMap<usize, i32>,
     /// Correções que passaram para a última análise, e notas novas que saíram por causa delas.
     pub carried: Option<(usize, usize)>,
-    /// Nome da pasta no Studio antigo, se veio de lá.
-    pub from_old: Option<String>,
     /// SHA-256 do `.txt` que o programa gravou: diferente = alguém mexeu nele por fora.
     pub written_txt: Option<String>,
 }
@@ -460,26 +458,12 @@ pub fn list(roots: &[PathBuf]) -> Vec<Project> {
     all
 }
 
-pub(crate) fn free_folder(root: &Path, name: &str) -> PathBuf {
+fn free_folder(root: &Path, name: &str) -> PathBuf {
     let named = (2..).map(|n| format!("{name} ({n})"));
     let mut names = std::iter::once(name.to_owned()).chain(named);
     names
         .find_map(|n| Some(root.join(n)).filter(|p| !p.exists()))
         .expect("sempre há um nome livre")
-}
-
-pub(crate) fn format() -> String {
-    FORMAT.into()
-}
-
-/// Guarda o que veio pronto do Studio antigo.
-pub(crate) fn keep(p: &Project, a: &Analysis, curve: &Curve, hand: Option<&[Box]>) -> Result<()> {
-    save(&p.aux(ANALYSIS), &serde_json::to_vec(a)?)?;
-    save(&p.aux(CURVE), &curve_bytes(curve))?;
-    if let Some(hand) = hand {
-        save(&p.aux(HAND), &serde_json::to_vec(hand)?)?;
-    }
-    Ok(())
 }
 
 fn digest(bytes: &[u8]) -> String {

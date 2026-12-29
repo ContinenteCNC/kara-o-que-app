@@ -3,7 +3,6 @@
 #![forbid(unsafe_code)]
 
 mod files;
-pub mod old;
 pub mod project;
 pub mod work;
 

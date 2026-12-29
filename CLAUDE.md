@@ -11,7 +11,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - `crates/koq-audio`: motor de áudio, gravação, latência. `koq-media`: decodificação, LUFS, tom.
 - `crates/koq-store`: SQLite, config.json, gravações. `koq-prep`: baixar e separar músicas.
 - `crates/koq-studio`: a análise que faz o `.txt` (só números). `koq-hear`: as redes que ouvem a voz (ONNX Runtime).
-  `koq-create`: projetos, fila e importação. Telas em `app/lib/screens/create*.dart`, `criteria.dart` e `editor*.dart`.
+  `koq-create`: projetos e fila. Telas em `app/lib/screens/create*.dart`, `criteria.dart` e `editor*.dart`.
 - `crates/koq-usdb`: conta, busca e download do `.txt` no USDB. Todo o HTML do site em `site.rs` ([S] = a confirmar).
   Na main desde a 0.14.0 (decisão do Bruno, por conta e risco dele, enquanto espera a autorização do pessoal do
   USDB). Testes só com `tests/fixtures`; o site de verdade só pelo programa, com a espera e o ritmo de `pace.rs`.
@@ -530,6 +530,7 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - A música nova vive em `SongDraft` (`create_draft.dart`), fora da tela; a página aberta, em `CreateScreen._page`. Tela aberta a partir de
   outra usa `BackPage` (`widgets.dart`): sem ela, Esc se perde quando nada tem o foco.
 - DECIDIDO pelo dono (0.35.1): conferir a ordem da letra pela voz vem sempre ligado, então a primeira música baixa também o Whisper.
+- Importação do Studio antigo REMOVIDA na 0.35.3 (pedido do dono): era só para ele. As músicas já trazidas continuam abrindo.
 - Critérios: `koq-studio/criteria.rs`; nome, unidade e explicação nos `.arb`, um texto por grupo, uma linha por critério
   (`create_test.dart` confere que nenhum falta).
 - Ficaram fora, por decisão ainda NÃO confirmada pelo dono: critérios que estavam desligados ou em teste, pedido ao Claude por

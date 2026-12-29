@@ -1786,36 +1786,6 @@
   },
   "crExitDo": "Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Adicionar músicas, Criar do zero.",
   "updateWaitCreate": "Termine a análise da música que está sendo criada antes de atualizar.",
-  "crOld": "Trazer do Kara-o-que Studio ({n})",
-  "@crOld": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "crOldTitle": "Trazer do Kara-o-que Studio",
-  "crOldWhat": "Copia para cá as músicas feitas no programa antigo, com a letra, as notas e as correções à mão. As originais ficam onde estão, sem nenhuma mudança.",
-  "crOldAll": "Trazer todas ({n})",
-  "@crOldAll": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "crOldOne": "Trazer",
-  "crOldProgress": "Trazendo {n} de {total}",
-  "@crOldProgress": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "crStop": "Parar",
   "crReading": "Lendo os dados do vídeo…",
   "crRead": "Vídeo: {title} ({length}). Confira o título e o artista.",

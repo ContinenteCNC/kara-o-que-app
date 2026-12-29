@@ -1,6 +1,6 @@
 [package]
 name = "koq-create"
-description = "Criar músicas: projetos do Studio, análise e importação"
+description = "Criar músicas: projetos e fila de análise"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

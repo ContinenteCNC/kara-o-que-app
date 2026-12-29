@@ -10,7 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'prepare.dart';
 
-// These functions are ignored because they are not marked as `pub`: `create_uvr`, `criteria_of`, `db`, `free`, `melodies`, `old_folder`, `place`, `project`, `queue`, `reason`, `recognised`, `separating`, `shown`, `stage`, `tones`
+// These functions are ignored because they are not marked as `pub`: `create_uvr`, `criteria_of`, `db`, `free`, `melodies`, `place`, `project`, `queue`, `reason`, `recognised`, `separating`, `shown`, `stage`, `tones`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`
 
 /// Há música sendo analisada ou esperando.
@@ -85,14 +85,6 @@ void stopAllCreating() => RustLib.instance.api.crateApiCreateStopAllCreating();
 /// Apaga uma música que nunca ficou pronta. `false` = já tem `.txt`: nada muda.
 Future<bool> discardSong({required String dir}) =>
     RustLib.instance.api.crateApiCreateDiscardSong(dir: dir);
-
-/// As músicas prontas do Kara-o-que Studio que ainda não vieram.
-Future<List<OldSong>> oldSongs() =>
-    RustLib.instance.api.crateApiCreateOldSongs();
-
-/// Copia uma delas para a pasta de músicas; a de lá não muda.
-Future<String> bringOldSong({required String dir}) =>
-    RustLib.instance.api.crateApiCreateBringOldSong(dir: dir);
 
 Future<List<Criterion>> createCriteria() =>
     RustLib.instance.api.crateApiCreateCreateCriteria();
@@ -226,9 +218,6 @@ class CreateHome {
   final BigInt orderBytes;
   final List<CreateCard> songs;
 
-  /// Quantas do Kara-o-que Studio ainda não vieram.
-  final int oldSongs;
-
   /// Critérios fora do padrão.
   final int changedCriteria;
   final bool noticeSeen;
@@ -239,7 +228,6 @@ class CreateHome {
     required this.portugueseBytes,
     required this.orderBytes,
     required this.songs,
-    required this.oldSongs,
     required this.changedCriteria,
     required this.noticeSeen,
   });
@@ -251,7 +239,6 @@ class CreateHome {
       portugueseBytes.hashCode ^
       orderBytes.hashCode ^
       songs.hashCode ^
-      oldSongs.hashCode ^
       changedCriteria.hashCode ^
       noticeSeen.hashCode;
 
@@ -265,7 +252,6 @@ class CreateHome {
           portugueseBytes == other.portugueseBytes &&
           orderBytes == other.orderBytes &&
           songs == other.songs &&
-          oldSongs == other.oldSongs &&
           changedCriteria == other.changedCriteria &&
           noticeSeen == other.noticeSeen;
 }
@@ -888,26 +874,6 @@ class NoteBox {
           kind == other.kind &&
           wordEnd == other.wordEnd &&
           lineStart == other.lineStart;
-}
-
-class OldSong {
-  final String dir;
-  final String title;
-  final String artist;
-
-  const OldSong({required this.dir, required this.title, required this.artist});
-
-  @override
-  int get hashCode => dir.hashCode ^ title.hashCode ^ artist.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OldSong &&
-          runtimeType == other.runtimeType &&
-          dir == other.dir &&
-          title == other.title &&
-          artist == other.artist;
 }
 
 /// O que a análise reconheceu num trecho.

@@ -357,9 +357,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<NoteView> dco_decode_list_note_view(dynamic raw);
 
   @protected
-  List<OldSong> dco_decode_list_old_song(dynamic raw);
-
-  @protected
   List<Place> dco_decode_list_place(dynamic raw);
 
   @protected
@@ -448,9 +445,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Number dco_decode_number(dynamic raw);
-
-  @protected
-  OldSong dco_decode_old_song(dynamic raw);
 
   @protected
   String? dco_decode_opt_String(dynamic raw);
@@ -1018,9 +1012,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<NoteView> sse_decode_list_note_view(SseDeserializer deserializer);
 
   @protected
-  List<OldSong> sse_decode_list_old_song(SseDeserializer deserializer);
-
-  @protected
   List<Place> sse_decode_list_place(SseDeserializer deserializer);
 
   @protected
@@ -1117,9 +1108,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Number sse_decode_number(SseDeserializer deserializer);
-
-  @protected
-  OldSong sse_decode_old_song(SseDeserializer deserializer);
 
   @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
@@ -1787,9 +1775,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_note_view(List<NoteView> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_old_song(List<OldSong> self, SseSerializer serializer);
-
-  @protected
   void sse_encode_list_place(List<Place> self, SseSerializer serializer);
 
   @protected
@@ -1917,9 +1902,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_number(Number self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_old_song(OldSong self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);

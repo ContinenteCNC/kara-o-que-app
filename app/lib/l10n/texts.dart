@@ -5778,42 +5778,6 @@ abstract class Texts {
   /// **'Termine a análise da música que está sendo criada antes de atualizar.'**
   String get updateWaitCreate;
 
-  /// No description provided for @crOld.
-  ///
-  /// In pt, this message translates to:
-  /// **'Trazer do Kara-o-que Studio ({n})'**
-  String crOld(String n);
-
-  /// No description provided for @crOldTitle.
-  ///
-  /// In pt, this message translates to:
-  /// **'Trazer do Kara-o-que Studio'**
-  String get crOldTitle;
-
-  /// No description provided for @crOldWhat.
-  ///
-  /// In pt, this message translates to:
-  /// **'Copia para cá as músicas feitas no programa antigo, com a letra, as notas e as correções à mão. As originais ficam onde estão, sem nenhuma mudança.'**
-  String get crOldWhat;
-
-  /// No description provided for @crOldAll.
-  ///
-  /// In pt, this message translates to:
-  /// **'Trazer todas ({n})'**
-  String crOldAll(String n);
-
-  /// No description provided for @crOldOne.
-  ///
-  /// In pt, this message translates to:
-  /// **'Trazer'**
-  String get crOldOne;
-
-  /// No description provided for @crOldProgress.
-  ///
-  /// In pt, this message translates to:
-  /// **'Trazendo {n} de {total}'**
-  String crOldProgress(String n, String total);
-
   /// No description provided for @crStop.
   ///
   /// In pt, this message translates to:

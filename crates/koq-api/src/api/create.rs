@@ -13,7 +13,7 @@ use koq_create::studio::notes::{Mark, Sung};
 use koq_create::studio::review::{Reason, reasons};
 use koq_create::studio::words::{Lang, clean, guess_lang};
 use koq_create::work::{Doing, MODELS, Queue, Setting, Task};
-use koq_create::{CreateError, Model, old};
+use koq_create::{CreateError, Model};
 use koq_prep::uvr::{Model as Separation, Uvr};
 use koq_prep::{inbox, lyrics, tools};
 use koq_store::config::Config;
@@ -130,15 +130,9 @@ pub struct CreateHome {
     pub portuguese_bytes: u64,
     pub order_bytes: u64,
     pub songs: Vec<CreateCard>,
-    /// Quantas do Kara-o-que Studio ainda não vieram.
-    pub old_songs: u32,
     /// Critérios fora do padrão.
     pub changed_criteria: u32,
     pub notice_seen: bool,
-}
-
-fn old_folder() -> Option<PathBuf> {
-    Some(koq_platform::documents_folder()?.join("Kara-o-que Studio"))
 }
 
 fn place() -> Result<(PathBuf, Vec<PathBuf>, Criteria, String), AppError> {
@@ -160,7 +154,6 @@ pub fn create_home() -> Result<CreateHome, AppError> {
         title: p.info.title,
         artist: p.info.artist,
     });
-    let old = old_folder().map_or(0, |f| old::list(&f, &roots).len());
     let changed = items().into_iter();
     let changed = changed.filter(|i| c.get(i.key) != Some(i.default));
     let chosen = data()?.config.get("uvr", "dir");
@@ -170,7 +163,6 @@ pub fn create_home() -> Result<CreateHome, AppError> {
         portuguese_bytes: missing(Model::Portuguese),
         order_bytes: missing(Model::Whisper),
         songs: songs.collect(),
-        old_songs: old as u32,
         changed_criteria: changed.count() as u32,
         notice_seen: prepare::notice_seen(),
     })
@@ -532,30 +524,6 @@ pub fn discard_song(dir: String) -> Result<bool, AppError> {
     let p = free(&dir)?;
     queue().forget(&p.dir);
     Ok(p.discard()?)
-}
-
-pub struct OldSong {
-    pub dir: String,
-    pub title: String,
-    pub artist: String,
-}
-
-/// As músicas prontas do Kara-o-que Studio que ainda não vieram.
-pub fn old_songs() -> Result<Vec<OldSong>, AppError> {
-    let (_, roots, ..) = place()?;
-    let all = old_folder().map_or(Vec::new(), |f| old::list(&f, &roots));
-    let all = all.into_iter().map(|o| OldSong {
-        dir: shown(&o.dir),
-        title: o.title,
-        artist: o.artist,
-    });
-    Ok(all.collect())
-}
-
-/// Copia uma delas para a pasta de músicas; a de lá não muda.
-pub fn bring_old_song(dir: String) -> Result<String, AppError> {
-    let (_, roots, ..) = place()?;
-    Ok(shown(&old::bring(Path::new(&dir), &roots[0])?.dir))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

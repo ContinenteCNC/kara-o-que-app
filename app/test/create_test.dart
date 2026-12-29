@@ -12,7 +12,6 @@ import 'package:kara_o_que/screens/create_song.dart';
 import 'package:kara_o_que/screens/criteria.dart';
 import 'package:kara_o_que/screens/editor.dart';
 import 'package:kara_o_que/screens/editor_model.dart';
-import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/create.dart';
 import 'package:kara_o_que/src/rust/frb_generated.dart';
 import 'package:kara_o_que/texts.dart';
@@ -179,7 +178,6 @@ class _Rust extends Fake implements RustLibApi {
         corrected: true,
       ),
     ],
-    oldSongs: 2,
     changedCriteria: 1,
     noticeSeen: true,
   );
@@ -213,19 +211,6 @@ class _Rust extends Fake implements RustLibApi {
   }) async {
     done.add('$key=$value');
     return true;
-  }
-
-  @override
-  Future<List<OldSong>> crateApiCreateOldSongs() async => [
-    if (done.isEmpty) const OldSong(dir: 'x', title: 'Um', artist: 'Banda'),
-    const OldSong(dir: 'y', title: 'Dois', artist: 'Banda'),
-  ];
-
-  @override
-  Future<String> crateApiCreateBringOldSong({required String dir}) async {
-    done.add(dir);
-    if (dir == 'y') throw const AppError(problem: Problem.noNotes, detail: '');
-    return dir;
   }
 
   @override
@@ -716,19 +701,6 @@ void main() {
       expect(find.byType(CriteriaScreen), findsNothing);
     }
     expect(rust.done, isEmpty);
-  });
-
-  testWidgets('trazer do Studio: a que falha não para as outras', (
-    tester,
-  ) async {
-    await show(tester, list());
-    await tester.tap(find.text(tr.crOld('2')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(tr.crOldAll('2')));
-    await tester.pumpAndSettle();
-    expect(rust.done, ['x', 'y']);
-    expect(find.textContaining(tr.errNoNotes), findsOneWidget);
-    await see(tester, 'antigas');
   });
 
   testWidgets('critérios: todos com nome, nas duas línguas', (tester) async {
