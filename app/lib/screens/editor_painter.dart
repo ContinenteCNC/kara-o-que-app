@@ -68,10 +68,11 @@ class EditorOptions {
   bool notes = false;
   bool music = false;
   double speed = 1;
-  bool doubts = true;
-  bool recognised = true;
+  // Padrões escolhidos pelo dono (0.35.2).
+  bool doubts = false;
+  bool recognised = false;
   bool volume = true;
-  bool scale = false;
+  bool scale = true;
 
   Map<String, Object> toJson() => {
     'voice': voice,

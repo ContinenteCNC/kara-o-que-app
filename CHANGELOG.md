@@ -1,5 +1,10 @@
 # Histórico
 
+## 0.35.2 (2026-12-28)
+
+- Editor de notas: "Notas da escala" vem marcado, e "A conferir" e "Reconhecido" vêm desmarcados (pedido do dono). Quem já mexeu
+  nessas caixas continua com o que escolheu.
+
 ## 0.35.1 (2026-12-28)
 
 Criar músicas, depois do teste do dono:

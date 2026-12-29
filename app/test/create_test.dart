@@ -465,7 +465,7 @@ void main() {
     expect(rust.done, ['back']);
     expect(rust.editor.saved.length, count + 1);
     expect(rust.editor.kept, isNotNull);
-    expect(rust.options, contains('"doubts":true'));
+    expect(rust.options, contains('"doubts":false'));
   });
 
   testWidgets('editor: escrever a sílaba não aciona os atalhos', (
@@ -485,6 +485,27 @@ void main() {
     final notes = rust.editor.saved.last!;
     expect(notes.length, program.length);
     expect([notes[1].text, notes[3].text], ['chê', 'mar']);
+  });
+
+  testWidgets('editor: o que vem marcado, e a escolha lembrada', (
+    tester,
+  ) async {
+    final scale = find.textContaining(tr.edScaleOf('').trim());
+    bool on(Finder label) {
+      final box = find.ancestor(of: label, matching: find.byType(InkWell));
+      final icon = find.descendant(of: box.first, matching: find.byType(Icon));
+      return tester.widget<Icon>(icon).icon == Icons.check_box_rounded;
+    }
+
+    await editor(tester);
+    expect(on(scale), isTrue);
+    expect(on(find.text(tr.edDoubts)), isFalse);
+    expect(on(find.text(tr.edRecognised)), isFalse);
+    await tester.tap(find.text(tr.edDoubts));
+    await tester.pumpAndSettle();
+    await show(tester, const SizedBox());
+    await editor(tester);
+    expect(on(find.text(tr.edDoubts)), isTrue);
   });
 
   testWidgets('editor: opções da dúvida, criar nota e tocar', (tester) async {
