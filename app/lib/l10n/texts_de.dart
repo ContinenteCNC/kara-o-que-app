@@ -3501,6 +3501,41 @@ class TextsDe extends Texts {
   String get critOff => 'aus';
 
   @override
+  String get updateSongs => 'Songliste aktualisieren';
+
+  @override
+  String get noNewSongs => 'Liste aktualisiert. Keine neuen Songs.';
+
+  @override
+  String newSongs(String n) {
+    return 'Liste aktualisiert. Neue Songs: $n.';
+  }
+
+  @override
+  String get edMark => '(bearbeitet)';
+
+  @override
+  String get edOutsideWhat =>
+      'Die Originaldatei bleibt unverändert. Die bearbeitete Version erscheint in der Liste als eigener Song mit eigener Bestenliste.';
+
+  @override
+  String get edNoVoice =>
+      'Ohne die getrennte Stimme gibt es keine Stimmkurve zum Vergleichen.';
+
+  @override
+  String get edResetOriginal => 'Zurück zu den Originalnoten';
+
+  @override
+  String get edResetOriginalWhat =>
+      'Entfernt die bearbeitete Version aus der Songliste. Sie bleibt im Ordner .editadas des Songs erhalten.';
+
+  @override
+  String get edRestoreOriginal => 'Originalnote wiederherstellen';
+
+  @override
+  String get edWhole => 'Song';
+
+  @override
   String get edOpening => 'Editor wird geöffnet…';
 
   @override

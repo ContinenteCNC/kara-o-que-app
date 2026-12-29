@@ -90,6 +90,10 @@ pub(crate) fn remember_download(id: u32, name: &str) {
 
 /// O número no USDB da música deste `.txt`, se o programa a baixou de lá: a pasta (ou o arquivo) tem o nome guardado.
 pub(crate) fn number_of(txt: &std::path::Path) -> Option<u32> {
+    // A versão editada fica na mesma pasta, mas o USDB não tem as notas dela.
+    if koq_create::edited::is_edited(txt) {
+        return None;
+    }
     number_in(&have_list(), txt)
 }
 

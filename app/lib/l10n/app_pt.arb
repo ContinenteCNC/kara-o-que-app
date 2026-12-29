@@ -1928,6 +1928,23 @@
   },
   "critOn": "ligado",
   "critOff": "desligado",
+  "updateSongs": "Atualizar a lista de músicas",
+  "noNewSongs": "Lista atualizada. Nenhuma música nova.",
+  "newSongs": "Lista atualizada. Músicas novas: {n}.",
+  "@newSongs": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "edMark": "(editada)",
+  "edOutsideWhat": "O arquivo original não muda. A versão editada aparece na lista como outra música, com placar próprio.",
+  "edNoVoice": "Sem a voz separada, não há a curva da voz para comparar.",
+  "edResetOriginal": "Voltar às notas originais",
+  "edResetOriginalWhat": "Tira a versão editada da lista de músicas. Ela fica guardada na pasta .editadas da música.",
+  "edRestoreOriginal": "Restaurar a nota original",
+  "edWhole": "Música",
   "edOpening": "Abrindo o editor…",
   "edSaved": "Correções salvas",
   "edUndo": "Desfazer",

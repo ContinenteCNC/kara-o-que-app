@@ -3461,6 +3461,41 @@ class TextsPt extends Texts {
   String get critOff => 'desligado';
 
   @override
+  String get updateSongs => 'Atualizar a lista de músicas';
+
+  @override
+  String get noNewSongs => 'Lista atualizada. Nenhuma música nova.';
+
+  @override
+  String newSongs(String n) {
+    return 'Lista atualizada. Músicas novas: $n.';
+  }
+
+  @override
+  String get edMark => '(editada)';
+
+  @override
+  String get edOutsideWhat =>
+      'O arquivo original não muda. A versão editada aparece na lista como outra música, com placar próprio.';
+
+  @override
+  String get edNoVoice =>
+      'Sem a voz separada, não há a curva da voz para comparar.';
+
+  @override
+  String get edResetOriginal => 'Voltar às notas originais';
+
+  @override
+  String get edResetOriginalWhat =>
+      'Tira a versão editada da lista de músicas. Ela fica guardada na pasta .editadas da música.';
+
+  @override
+  String get edRestoreOriginal => 'Restaurar a nota original';
+
+  @override
+  String get edWhole => 'Música';
+
+  @override
   String get edOpening => 'Abrindo o editor…';
 
   @override

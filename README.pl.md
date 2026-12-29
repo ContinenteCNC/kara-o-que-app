@@ -208,7 +208,7 @@ W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model
 
 1. Wklej **Link YouTube** i kliknij **Odczytaj film**: program wpisuje tytuł i wykonawcę i od razu szuka tekstu w wolnej bazie [LRCLIB](https://lrclib.net/). Jeśli go tam nie ma, wklej tekst, jedna fraza w wierszu. Możesz też użyć pliku dźwiękowego z komputera.
 2. Kliknij **Utwórz**. Program oddziela głos za pomocą UVR, słucha, co jest śpiewane, i pokazuje pełny tekst z powtórzonymi refrenami. Sprawdź go i kliknij **Zrób nuty**.
-3. Gotowa piosenka pojawia się w sekcji **Śpiewaj**. Kliknij **Edytuj nuty** w jej wierszu, aby ją poprawić: przeciągnij nutę, aby zmienić wysokość lub miejsce, przeciągnij jej końce, aby zmienić długość, i kliknij prawym przyciskiem, aby usunąć. Każda poprawka zapisuje się od razu, a **Wróć do nut programu** cofa wszystkie.
+3. Gotowa piosenka pojawia się w sekcji **Śpiewaj**. Kliknij **Edytuj nuty** w jej wierszu, aby ją poprawić: przeciągnij nutę, aby zmienić wysokość lub miejsce, przeciągnij jej końce, aby zmienić długość, i kliknij prawym przyciskiem, aby usunąć. Każda poprawka zapisuje się od razu, a **Wróć do nut programu** cofa wszystkie. Ten sam przycisk jest przy piosenkach z USDB i tych dodanych przez Ciebie: oryginalny plik się nie zmienia, a poprawki tworzą wersję „edytowana” z własną tabelą wyników.
 
 Za pierwszym razem program pobiera modele analizy z [Hugging Face](https://huggingface.co/): 1,62 GB do słuchania tekstu i 1,26 GB dla każdego języka. Zostają na komputerze i cała analiza odbywa się na nim. Z kartą graficzną trwa to kilka minut na piosenkę. Nuty wychodzą dobre, ale nie idealne: posłuchaj i popraw. **Kryteria analizy** są dla osób, które chcą zmieniać liczby analizy.
 

@@ -5,15 +5,16 @@ use super::{AppError, Problem};
 use crate::data::data;
 use crate::desk::Sound;
 use koq_audio::desk::Tone;
+use koq_create::edited::{self, Edited};
 use koq_create::project::{self, New, Project, Source, Stage};
 use koq_create::studio::criteria::{Criteria, Group, Stage as Redo, items};
-use koq_create::studio::curve::STEP;
+use koq_create::studio::curve::{Curve, STEP, levels};
 use koq_create::studio::edit::{self, Box as Note, EditError, Type};
 use koq_create::studio::notes::{Mark, Sung};
 use koq_create::studio::review::{Reason, reasons};
 use koq_create::studio::words::{Lang, clean, guess_lang};
-use koq_create::work::{Doing, MODELS, Queue, Setting, Task};
-use koq_create::{CreateError, Model};
+use koq_create::work::{self, Doing, MODELS, Queue, Setting, Task};
+use koq_create::{CreateError, Model, curve_bytes, read_curve};
 use koq_prep::uvr::{Model as Separation, Uvr};
 use koq_prep::{inbox, lyrics, tools};
 use koq_store::config::Config;
@@ -746,8 +747,19 @@ pub struct EditorData {
     /// Onde a pessoa parou.
     pub needle: f64,
     pub has_music: bool,
+    /// O som é o da voz separada; senão, é a música inteira, sem curva.
+    pub has_voice: bool,
+    /// Música de fora: as notas "do programa" são as do `.txt` original, que não muda.
+    pub outside: bool,
     /// Por que não há som, se não abriu.
     pub silent: Option<AppError>,
+}
+
+/// Picos (0 a 1) da voz e dos instrumentos em pedaços iguais, na mesma escala.
+pub struct EditorWave {
+    pub seconds: f64,
+    pub voice: Vec<f32>,
+    pub music: Vec<f32>,
 }
 
 pub struct EditorNow {
@@ -759,8 +771,66 @@ pub struct EditorNow {
 /// O editor de notas de uma música, com o som ligado.
 #[flutter_rust_bridge::frb(opaque)]
 pub struct Editor {
-    dir: String,
+    of: Of,
     sound: Result<Sound, AppError>,
+}
+
+/// De quem são as notas.
+#[derive(Clone)]
+enum Of {
+    /// Pasta de uma criada aqui.
+    Created(String),
+    /// Uma do USDB ou trazida por `.txt`.
+    Outside(Edited),
+}
+
+/// A curva da voz de uma música de fora: feita uma vez e guardada na pasta de dados.
+fn outside_curve(
+    voice: Option<&Path>,
+    mix: Option<&Path>,
+    c: &Criteria,
+) -> Result<Curve, AppError> {
+    let Some(voice) = voice else {
+        // Numa música inteira a rede ouviria os instrumentos: só o volume, que diz o tamanho dela.
+        let level = mix.map_or(Ok(Vec::new()), |m| work::voice(m).map(|x| levels(&x, c)))?;
+        return Ok(Curve {
+            level,
+            ..Curve::default()
+        });
+    };
+    let dir = data()?.dir.join("cache").join("curvas");
+    let kept = koq_media::cache::key(voice, "curva 1").map(|k| dir.join(format!("{k}.bin")));
+    if let Some(curve) = kept.as_ref().and_then(|k| read_curve(k).ok()) {
+        return Ok(curve);
+    }
+    let curve = Curve::read(&work::voice(voice)?, c);
+    if let Some(kept) = kept {
+        // Só poupa tempo na próxima vez.
+        let _ = std::fs::create_dir_all(&dir);
+        let _ = koq_create::save(&kept, &curve_bytes(&curve));
+    }
+    Ok(curve)
+}
+
+/// Muitos `.txt` estão uma ou mais oitavas fora da voz: leva a curva para perto das notas.
+fn near_the_notes(curve: &mut Curve, notes: &[Note], min_sure: f64) {
+    let t = &mut curve.main;
+    let mut away: Vec<f64> = Vec::new();
+    for n in notes {
+        let from = (n.start / STEP) as usize;
+        for i in from..((n.end / STEP) as usize).min(t.pitch.len()) {
+            if t.conf[i] >= min_sure && t.pitch[i].is_finite() {
+                away.push(t.pitch[i] - f64::from(n.pitch));
+            }
+        }
+    }
+    if away.is_empty() {
+        return;
+    }
+    let half = away.len() / 2;
+    let middle = *away.select_nth_unstable_by(half, f64::total_cmp).1;
+    let octaves = 12.0 * (middle / 12.0).round();
+    t.pitch.iter_mut().for_each(|p| *p -= octaves);
 }
 
 fn db(level: f64) -> f64 {
@@ -793,11 +863,61 @@ impl Editor {
         let sound = voice
             .ok_or(AppError::from(Problem::VoiceMissing))
             .and_then(|v| Sound::open(&v, music.as_deref(), p.needle()));
-        Ok(Editor { dir, sound })
+        Ok(Editor {
+            of: Of::Created(dir),
+            sound,
+        })
+    }
+
+    /// Só para ouvir uma criada aqui, antes de as notas existirem: a voz com os instrumentos ou, sem a separação, a
+    /// música inteira. `MusicMissing` = ainda não há áudio.
+    pub fn listen(dir: String) -> Result<Editor, AppError> {
+        let p = project(&dir)?;
+        let audio = &p.info.audio;
+        let [voice, rest, mix] =
+            [&audio.vocals, &audio.instrumental, &audio.music].map(|f| p.file(f.as_ref()));
+        let (first, second) = match (voice, rest, mix) {
+            (Some(v), Some(i), _) => (v, Some(i)),
+            (_, _, Some(m)) => (m, None),
+            (Some(v), None, None) => (v, None),
+            _ => return Err(Problem::MusicMissing.into()),
+        };
+        let sound = Sound::open(&first, second.as_deref(), 0.0)?;
+        sound.volumes(1.0, 1.0, 0.0);
+        Ok(Editor {
+            of: Of::Created(dir),
+            sound: Ok(sound),
+        })
+    }
+
+    /// Uma música que não foi criada aqui, pelo original ou pela versão editada. O original nunca muda.
+    /// `mark` vai no fim do título da versão editada, se ela ainda não existe.
+    pub fn open_txt(txt: String, mark: String) -> Result<Editor, AppError> {
+        let path = Path::new(&txt);
+        let roots = songs::folders(&data()?.config);
+        if !roots.iter().any(|r| path.starts_with(r)) {
+            return Err(Problem::Storage.with(txt));
+        }
+        let e = Edited::of(path, &mark)?;
+        let files = e.files(&e.original()?);
+        let (first, second) = match (&files.vocals, &files.instrumental, &files.mix) {
+            (Some(v), i, _) => (v, i.as_deref()),
+            (None, _, Some(m)) | (None, Some(m), None) => (m, None),
+            _ => return Err(Problem::MusicMissing.into()),
+        };
+        let sound = Sound::open(first, second, e.needle());
+        Ok(Editor {
+            of: Of::Outside(e),
+            sound,
+        })
     }
 
     pub fn data(&self) -> Result<EditorData, AppError> {
-        let p = project(&self.dir)?;
+        let dir = match &self.of {
+            Of::Created(dir) => dir,
+            Of::Outside(e) => return self.outside(e),
+        };
+        let p = project(dir)?;
         let (a, curve) = (p.analysis()?, p.curve()?);
         let c = p.info.made_with.clone().unwrap_or_default();
         let (program, hand) = (p.program(&a), p.hand()?);
@@ -839,14 +959,67 @@ impl Editor {
             hand: hand.map(|h| h.into_iter().map(NoteBox::from).collect()),
             needle: p.needle(),
             has_music: p.info.audio.instrumental.is_some(),
+            has_voice: true,
+            outside: false,
             silent: self.sound.as_ref().err().cloned(),
+        })
+    }
+
+    fn outside(&self, e: &Edited) -> Result<EditorData, AppError> {
+        let song = e.original()?;
+        let files = e.files(&song);
+        let (program, hand) = (edited::boxes(&song), e.hand()?);
+        if let Ok(s) = &self.sound {
+            s.tones(tones(hand.as_ref().unwrap_or(&program)));
+        }
+        let c = Criteria::default();
+        let mix = files.mix.as_deref().or(files.instrumental.as_deref());
+        let mut curve = outside_curve(files.vocals.as_deref(), mix, &c)?;
+        near_the_notes(&mut curve, &program, c.conf);
+        // As últimas notas podem passar do fim do áudio.
+        let end = program.last().map_or(0.0, |n| n.end + 1.0);
+        let points = curve.level.len().max((end / STEP) as usize);
+        curve.level.resize(points, 0.0);
+        let boxes = |all: Vec<Note>| all.into_iter().map(NoteBox::from).collect::<Vec<_>>();
+        Ok(EditorData {
+            step: STEP,
+            pitch: curve.main.pitch.iter().map(|p| *p as f32).collect(),
+            sure: curve.main.conf.iter().map(|p| *p as f32).collect(),
+            min_sure: c.conf,
+            level_db: curve.level.iter().map(|l| db(*l) as f32).collect(),
+            gate_db: db(curve.gate),
+            doubts: Vec::new(),
+            recognised: Vec::new(),
+            melodies: Vec::new(),
+            program: boxes(program),
+            hand: hand.map(boxes),
+            needle: e.needle(),
+            has_music: files.vocals.is_some() && files.instrumental.is_some(),
+            has_voice: files.vocals.is_some(),
+            outside: true,
+            silent: self.sound.as_ref().err().cloned(),
+        })
+    }
+
+    /// Para desenhar a música inteira numa barra; `None` = sem som.
+    pub fn wave(&self) -> Option<EditorWave> {
+        let s = self.sound.as_ref().ok()?;
+        let [voice, music] = s.waves.clone();
+        Some(EditorWave {
+            seconds: s.seconds,
+            voice,
+            music,
         })
     }
 
     /// Guarda as notas e refaz o `.txt`. `None` = voltar às do programa.
     pub fn save(&self, notes: Option<Vec<NoteBox>>) -> Result<(), AppError> {
-        let mut p = free(&self.dir)?;
         let notes: Option<Vec<Note>> = notes.map(|n| n.into_iter().map(Note::from).collect());
+        let dir = match &self.of {
+            Of::Created(dir) => dir,
+            Of::Outside(e) => return Ok(e.clone().save_hand(notes.as_deref())?),
+        };
+        let mut p = free(dir)?;
         let same = |n: &Vec<Note>| {
             let program = p.analysis().map(|a| p.program(&a));
             program.is_ok_and(|p| {
@@ -861,7 +1034,11 @@ impl Editor {
 
     /// Escolhe a altura de uma sílaba em dúvida; `None` volta à do programa.
     pub fn choose(&self, syllable: u32, pitch: Option<i32>) -> Result<(), AppError> {
-        Ok(free(&self.dir)?.choose(syllable as usize, pitch)?)
+        match &self.of {
+            Of::Created(dir) => Ok(free(dir)?.choose(syllable as usize, pitch)?),
+            // Sem análise não há dúvidas para escolher.
+            Of::Outside(_) => Ok(()),
+        }
     }
 
     /// As notas que soam, enquanto a pessoa ainda mexe nelas.
@@ -894,7 +1071,7 @@ impl Editor {
         }
     }
 
-    /// De 0,1 a 1 (normal), sem mudar a altura.
+    /// De 0,1 a 3 (1 = normal), sem mudar a altura.
     #[flutter_rust_bridge::frb(sync)]
     pub fn set_speed(&self, speed: f64) {
         if let Ok(s) = &self.sound {
@@ -923,7 +1100,10 @@ impl Editor {
 
     /// Onde a pessoa parou, para a próxima vez.
     pub fn keep_needle(&self, t: f64) -> Result<(), AppError> {
-        Ok(project(&self.dir)?.keep_needle(t)?)
+        match &self.of {
+            Of::Created(dir) => Ok(project(dir)?.keep_needle(t)?),
+            Of::Outside(e) => Ok(e.keep_needle(t)?),
+        }
     }
 }
 

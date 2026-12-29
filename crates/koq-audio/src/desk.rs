@@ -1,4 +1,4 @@
-//! O tocador do editor de músicas: a voz separada, os instrumentos e um tom por nota, também devagar sem mudar a altura.
+//! O tocador do editor de músicas: a voz separada, os instrumentos e um tom por nota, também mais devagar ou mais depressa sem mudar a altura.
 //! Toca pelo mesmo [`crate::playback::Player`] das gravações; aqui os pontos são amostras da SAÍDA, e a música anda
 //! `speed` vezes isso.
 
@@ -6,7 +6,7 @@ use crate::output::Track;
 use crate::playback::{BLOCK, Source};
 use std::sync::Arc;
 
-/// Pedaço que a versão lenta junta por vez: dois blocos (21 ms a 48 kHz).
+/// Pedaço que a versão noutra velocidade junta por vez: dois blocos (21 ms a 48 kHz).
 const HOP: usize = 2 * BLOCK;
 /// Até onde procura a emenda que menos se ouve, para cada lado.
 const SEARCH: i64 = 512;
@@ -45,7 +45,7 @@ pub struct Desk {
     slow: Slow,
 }
 
-/// A emenda em andamento da versão lenta (WSOLA).
+/// A emenda em andamento da versão noutra velocidade (WSOLA).
 #[derive(Default)]
 struct Slow {
     /// Próxima amostra da saída que dá para continuar.
@@ -73,7 +73,7 @@ impl Desk {
 
     /// 1 = normal. Muda onde cada amostra da saída cai na música: quem chama acerta o ponto.
     pub fn set_speed(&mut self, speed: f64) {
-        self.speed = speed.clamp(0.1, 1.0);
+        self.speed = speed.clamp(0.1, 3.0);
         self.slow = Slow::default();
     }
 
@@ -255,11 +255,11 @@ mod tests {
 
     #[test]
     fn slow_keeps_the_pitch_and_the_level() {
-        for speed in [0.75, 0.5, 0.25] {
+        for speed in [0.75, 0.5, 0.25, 1.25, 1.5, 2.0, 3.0] {
             let mut d = Desk::new(RATE, sine(220.0, 2.0), None, ALL);
             d.set_speed(speed);
             assert_eq!(d.frames(), (96_000.0 / speed) as u64);
-            let x = left(&mut d, 0, 90);
+            let x = left(&mut d, 0, (90.0 / speed.max(1.0)) as u64 / 2 * 2);
             assert!((hz(&x) - 220.0).abs() < 1.5, "{speed}: {}", hz(&x));
             // Emendas fora de fase apagariam o som.
             for part in x.chunks(BLOCK) {
@@ -277,8 +277,12 @@ mod tests {
         let mut d = Desk::new(RATE, Arc::new(Track { samples }), None, ALL);
         d.set_speed(0.5);
         let x = left(&mut d, 0, 220);
-        let first = x.iter().position(|v| *v > 0.25).unwrap() as f64 / f64::from(RATE);
-        assert!((first - 2.0).abs() < 0.03, "{first}");
+        let first = |x: &[f32]| x.iter().position(|v| *v > 0.25).unwrap() as f64;
+        let at = first(&x) / f64::from(RATE);
+        assert!((at - 2.0).abs() < 0.03, "{at}");
+        d.set_speed(3.0);
+        let at = first(&left(&mut d, 0, 60)) / f64::from(RATE);
+        assert!((at - 1.0 / 3.0).abs() < 0.03, "{at}");
     }
 
     #[test]

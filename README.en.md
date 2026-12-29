@@ -208,7 +208,7 @@ In **Settings > Songs and separation > Separation model** you can change the UVR
 
 1. Paste the **YouTube link** and click **Read the video**: the program fills in the title and the artist and looks for the lyrics in the free [LRCLIB](https://lrclib.net/) database. If they are not there, paste the lyrics, one phrase per line. You can also use an audio file from your computer.
 2. Click **Create**. The program separates the voice with UVR, listens to what is sung and shows the full lyrics, with the repeated choruses. Check them and click **Make the notes**.
-3. The finished song appears in **Sing**. Click **Edit notes** on its row to fix it: drag a note to change its pitch or place, drag its ends to change its length, and right-click to delete it. Every fix is saved at once, and **Back to the program's notes** undoes them all.
+3. The finished song appears in **Sing**. Click **Edit notes** on its row to fix it: drag a note to change its pitch or place, drag its ends to change its length, and right-click to delete it. Every fix is saved at once, and **Back to the program's notes** undoes them all. The same button is there for songs from USDB and songs you brought in: the original file does not change, and your corrections become an “edited” version with its own scoreboard.
 
 The first time, the program downloads the analysis models from [Hugging Face](https://huggingface.co/): 1.62 GB to hear the lyrics and 1.26 GB for each language. They stay on your computer, and the whole analysis runs there. With a graphics card it takes a few minutes per song. The notes come out good but not perfect: listen and fix them. **Analysis criteria** is for those who want to change the numbers behind the analysis.
 

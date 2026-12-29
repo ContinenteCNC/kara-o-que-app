@@ -10,10 +10,10 @@ pub const MIN_LEN: f64 = 0.01;
 /// 0,13 - 0,12 dá um pouco menos que 0,01.
 const ROUNDING: f64 = 1e-6;
 const MAX_NOTES: usize = 20_000;
-const MAX_TEXT: usize = 60;
+pub const MAX_TEXT: usize = 60;
 /// Maior música (s) e maior distância de C4 (semitons).
 const MAX_TIME: f64 = 7_200.0;
-const MAX_PITCH: i32 = 60;
+pub const MAX_PITCH: i32 = 60;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

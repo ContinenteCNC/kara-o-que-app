@@ -3468,6 +3468,41 @@ class TextsRu extends Texts {
   String get critOff => 'выкл.';
 
   @override
+  String get updateSongs => 'Обновить список песен';
+
+  @override
+  String get noNewSongs => 'Список обновлён. Новых песен нет.';
+
+  @override
+  String newSongs(String n) {
+    return 'Список обновлён. Новых песен: $n.';
+  }
+
+  @override
+  String get edMark => '(изменённая)';
+
+  @override
+  String get edOutsideWhat =>
+      'Исходный файл не меняется. Изменённая версия появляется в списке как отдельная песня со своей таблицей результатов.';
+
+  @override
+  String get edNoVoice =>
+      'Без отделённого голоса нет кривой голоса для сравнения.';
+
+  @override
+  String get edResetOriginal => 'Вернуть исходные ноты';
+
+  @override
+  String get edResetOriginalWhat =>
+      'Убирает изменённую версию из списка песен. Она сохраняется в папке .editadas песни.';
+
+  @override
+  String get edRestoreOriginal => 'Восстановить исходную ноту';
+
+  @override
+  String get edWhole => 'Песня';
+
+  @override
   String get edOpening => 'Открываю редактор…';
 
   @override

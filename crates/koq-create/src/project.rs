@@ -153,7 +153,6 @@ impl Project {
         })
     }
 
-    /// Cria a pasta da música em `root` e copia para ela os áudios escolhidos.
     /// A pasta da música criada aqui de que este `.txt` é o resultado.
     pub fn of_txt(txt: &Path) -> Option<PathBuf> {
         let dir = txt.parent()?;
@@ -161,6 +160,7 @@ impl Project {
         ours.then(|| dir.to_path_buf())
     }
 
+    /// Cria a pasta da música em `root` e copia para ela os áudios escolhidos.
     pub fn create(root: &Path, new: New) -> Result<Self> {
         let tidy = |t: &str| t.split_whitespace().collect::<Vec<_>>().join(" ");
         let (title, artist) = (tidy(&new.title), tidy(&new.artist));
@@ -466,7 +466,7 @@ fn free_folder(root: &Path, name: &str) -> PathBuf {
         .expect("sempre há um nome livre")
 }
 
-fn digest(bytes: &[u8]) -> String {
+pub(crate) fn digest(bytes: &[u8]) -> String {
     let hash = Sha256::digest(bytes);
     hash.iter().map(|b| format!("{b:02x}")).collect()
 }

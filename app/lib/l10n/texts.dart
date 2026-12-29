@@ -6144,6 +6144,66 @@ abstract class Texts {
   /// **'desligado'**
   String get critOff;
 
+  /// No description provided for @updateSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar a lista de músicas'**
+  String get updateSongs;
+
+  /// No description provided for @noNewSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista atualizada. Nenhuma música nova.'**
+  String get noNewSongs;
+
+  /// No description provided for @newSongs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista atualizada. Músicas novas: {n}.'**
+  String newSongs(String n);
+
+  /// No description provided for @edMark.
+  ///
+  /// In pt, this message translates to:
+  /// **'(editada)'**
+  String get edMark;
+
+  /// No description provided for @edOutsideWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo original não muda. A versão editada aparece na lista como outra música, com placar próprio.'**
+  String get edOutsideWhat;
+
+  /// No description provided for @edNoVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem a voz separada, não há a curva da voz para comparar.'**
+  String get edNoVoice;
+
+  /// No description provided for @edResetOriginal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar às notas originais'**
+  String get edResetOriginal;
+
+  /// No description provided for @edResetOriginalWhat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tira a versão editada da lista de músicas. Ela fica guardada na pasta .editadas da música.'**
+  String get edResetOriginalWhat;
+
+  /// No description provided for @edRestoreOriginal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar a nota original'**
+  String get edRestoreOriginal;
+
+  /// No description provided for @edWhole.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música'**
+  String get edWhole;
+
   /// No description provided for @edOpening.
   ///
   /// In pt, this message translates to:

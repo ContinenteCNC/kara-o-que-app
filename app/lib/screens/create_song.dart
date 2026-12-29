@@ -9,6 +9,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'create.dart';
 import 'criteria.dart';
+import 'song_player.dart';
 
 /// Contorno discreto dos campos de texto.
 final softBorder = OutlineInputBorder(
@@ -396,6 +397,7 @@ class _CreatedSongScreenState extends State<CreatedSongScreen> {
         style: inter(14, color: Palco.secondary),
       ),
       if (s.otherLanguage case final other?) _otherLanguage(other),
+      SongPlayer(dir: s.dir),
       Expanded(
         child: Row(
           spacing: 20,

@@ -385,6 +385,27 @@ class NotesPainter extends CustomPainter {
       old.greenHits != greenHits;
 }
 
+/// O contorno de uma forma de onda (picos de 0 a 1).
+Path waveShape(List<double> wave, double space, double height) {
+  final path = Path();
+  if (wave.isEmpty) return path;
+  final middle = height / 2;
+  final width = space.floor();
+  for (var i = 0; i < width; i++) {
+    final from = i * wave.length ~/ width;
+    final to = math.max(from + 1, (i + 1) * wave.length ~/ width);
+    var peak = 0.0;
+    for (var k = from; k < to; k++) {
+      peak = math.max(peak, wave[k]);
+    }
+    final half = math.max(.5, peak * middle);
+    path.addRect(
+      Rect.fromLTRB(i.toDouble(), middle - half, i + 1, middle + half),
+    );
+  }
+  return path;
+}
+
 /// Forma de onda da música com a da voz por cima, a precisão de cada frase e o ponto atual.
 class WavePainter extends CustomPainter {
   WavePainter(this.song, this.frame, {required this.voice})
@@ -402,25 +423,8 @@ class WavePainter extends CustomPainter {
   Size? _size;
   late Path _music, _voice;
 
-  Path _shape(List<double> wave, Size size) {
-    final path = Path();
-    if (wave.isEmpty) return path;
-    final middle = (size.height - _strip - 3) / 2;
-    final width = size.width.floor();
-    for (var i = 0; i < width; i++) {
-      final from = i * wave.length ~/ width;
-      final to = math.max(from + 1, (i + 1) * wave.length ~/ width);
-      var peak = 0.0;
-      for (var k = from; k < to; k++) {
-        peak = math.max(peak, wave[k]);
-      }
-      final half = math.max(.5, peak * middle);
-      path.addRect(
-        Rect.fromLTRB(i.toDouble(), middle - half, i + 1, middle + half),
-      );
-    }
-    return path;
-  }
+  Path _shape(List<double> wave, Size size) =>
+      waveShape(wave, size.width, size.height - _strip - 3);
 
   static Color _quality(double precision) => switch (precision) {
     < .5 => Palco.bad,

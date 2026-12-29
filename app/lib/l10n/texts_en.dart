@@ -3469,6 +3469,41 @@ class TextsEn extends Texts {
   String get critOff => 'off';
 
   @override
+  String get updateSongs => 'Refresh the song list';
+
+  @override
+  String get noNewSongs => 'List refreshed. No new songs.';
+
+  @override
+  String newSongs(String n) {
+    return 'List refreshed. New songs: $n.';
+  }
+
+  @override
+  String get edMark => '(edited)';
+
+  @override
+  String get edOutsideWhat =>
+      'The original file does not change. The edited version shows up in the list as another song, with its own scoreboard.';
+
+  @override
+  String get edNoVoice =>
+      'Without the separated voice, there is no voice curve to compare with.';
+
+  @override
+  String get edResetOriginal => 'Back to the original notes';
+
+  @override
+  String get edResetOriginalWhat =>
+      'Takes the edited version out of the song list. It is kept in the .editadas folder of the song.';
+
+  @override
+  String get edRestoreOriginal => 'Restore the original note';
+
+  @override
+  String get edWhole => 'Song';
+
+  @override
   String get edOpening => 'Opening the editor…';
 
   @override

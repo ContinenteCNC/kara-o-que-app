@@ -3495,6 +3495,41 @@ class TextsNl extends Texts {
   String get critOff => 'uit';
 
   @override
+  String get updateSongs => 'Lijst met nummers vernieuwen';
+
+  @override
+  String get noNewSongs => 'Lijst vernieuwd. Geen nieuwe nummers.';
+
+  @override
+  String newSongs(String n) {
+    return 'Lijst vernieuwd. Nieuwe nummers: $n.';
+  }
+
+  @override
+  String get edMark => '(bewerkt)';
+
+  @override
+  String get edOutsideWhat =>
+      'Het originele bestand verandert niet. De bewerkte versie staat in de lijst als een ander nummer, met een eigen scorebord.';
+
+  @override
+  String get edNoVoice =>
+      'Zonder de gescheiden stem is er geen stemcurve om mee te vergelijken.';
+
+  @override
+  String get edResetOriginal => 'Terug naar de originele noten';
+
+  @override
+  String get edResetOriginalWhat =>
+      'Haalt de bewerkte versie uit de lijst met nummers. Ze blijft bewaard in de map .editadas van het nummer.';
+
+  @override
+  String get edRestoreOriginal => 'Originele noot herstellen';
+
+  @override
+  String get edWhole => 'Nummer';
+
+  @override
   String get edOpening => 'Editor openen…';
 
   @override

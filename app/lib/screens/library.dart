@@ -90,7 +90,7 @@ class LibraryScreen extends StatefulWidget {
   /// Adicionar músicas: baixar prontas ou criar.
   final VoidCallback onAdd;
 
-  /// Editar as notas de uma criada aqui.
+  /// Editar as notas: as de uma criada aqui, ou uma versão editada de qualquer outra.
   final void Function(SongCard) onEdit;
 
   @override
@@ -157,6 +157,27 @@ class _LibraryScreenState extends State<LibraryScreen> {
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
+  }
+
+  /// Procurando de novo nas pastas, a pedido.
+  bool _updating = false;
+
+  /// Lê as pastas de novo, sem mexer na busca, no filtro nem na música escolhida.
+  Future<void> _update() async {
+    if (_updating) return;
+    _lastTxt = _shown.elementAtOrNull(_selected)?.txt ?? _lastTxt;
+    final had = {for (final s in _data!.songs) s.txt};
+    setState(() => _updating = true);
+    // Rápido demais, pareceria que nada aconteceu.
+    await (
+      _load(),
+      Future<void>.delayed(const Duration(milliseconds: 500)),
+    ).wait;
+    if (!mounted) return;
+    setState(() => _updating = false);
+    if (_error != null) return;
+    final fresh = _data!.songs.where((s) => !had.contains(s.txt)).length;
+    tell(context, fresh == 0 ? tr.noNewSongs : tr.newSongs('$fresh'));
   }
 
   /// Daqui em diante, na lista, as achadas só pela letra.
@@ -273,6 +294,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
         const SingleActivator(LogicalKeyboardKey.keyF, control: true):
             _searchFocus.requestFocus,
         const SingleActivator(LogicalKeyboardKey.keyN, control: true): _add,
+        const SingleActivator(LogicalKeyboardKey.f5, includeRepeats: false):
+            _update,
         const SingleActivator(LogicalKeyboardKey.keyE, control: true):
             _createScale,
       },
@@ -291,12 +314,26 @@ class _LibraryScreenState extends State<LibraryScreen> {
             const SizedBox(height: 22),
             Row(
               children: [
-                Expanded(
-                  child: Text(
-                    tr.sectionLibrary,
-                    style: sora(36, FontWeight.w800),
+                Text(tr.sectionLibrary, style: sora(36, FontWeight.w800)),
+                const SizedBox(width: 10),
+                // O foco fica na busca.
+                ExcludeFocus(
+                  child: SizedBox.square(
+                    dimension: 40,
+                    child: _updating
+                        ? const Padding(
+                            padding: EdgeInsets.all(10),
+                            child: CircularProgressIndicator(strokeWidth: 2.5),
+                          )
+                        : IconButton(
+                            tooltip: tr.updateSongs,
+                            onPressed: _update,
+                            color: Palco.secondary,
+                            icon: const Icon(Icons.sync_rounded),
+                          ),
                   ),
                 ),
+                const Spacer(),
                 StageButton(
                   tr.createScale,
                   icon: Icons.piano_rounded,
@@ -444,7 +481,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     found: s.found(_words),
                   ),
                 ),
-                if (s.created != null)
+                if (s.created != null ||
+                    s.situation == Situation.ready ||
+                    s.situation == Situation.noSplit)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: ExcludeFocus(

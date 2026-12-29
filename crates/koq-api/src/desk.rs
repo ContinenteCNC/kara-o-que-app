@@ -42,6 +42,9 @@ pub struct Sound {
     _listening: Listening,
     orders: Option<Sender<Order>>,
     heard: Arc<Mutex<Heard>>,
+    /// Voz e instrumentos, para desenhar.
+    pub waves: [Vec<f32>; 2],
+    pub seconds: f64,
     thread: Option<JoinHandle<()>>,
 }
 
@@ -65,12 +68,12 @@ impl Sound {
             voice: 1.0,
             ..Volumes::default()
         };
-        let desk = Desk::new(
-            output.rate,
-            load(voice)?,
-            music.map(load).transpose()?,
-            volumes,
-        );
+        let (voice, music) = (load(voice)?, music.map(load).transpose()?);
+        let other: &[f32] = music.as_ref().map_or(&[], |m| &m.samples);
+        let waves = crate::stage::waves([&voice.samples, other]);
+        let longest = voice.samples.len().max(other.len()) / 2;
+        let seconds = longest as f64 / f64::from(output.rate);
+        let desk = Desk::new(output.rate, voice, music, volumes);
         let heard = Arc::new(Mutex::new(Heard {
             at: Instant::now(),
             t: at,
@@ -98,6 +101,8 @@ impl Sound {
             _listening: listening,
             orders: Some(tx),
             heard,
+            waves,
+            seconds,
             thread: Some(thread),
         })
     }

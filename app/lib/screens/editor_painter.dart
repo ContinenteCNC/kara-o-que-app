@@ -162,7 +162,7 @@ class EditorPainter extends CustomPainter {
     _keys(canvas, size);
     if (options.doubts) _doubts(canvas, bottom);
     if (options.recognised) _recognised(canvas, size, bottom);
-    if (options.volume) _volume(canvas, size, bottom);
+    if (options.volume && data.hasVoice) _volume(canvas, size, bottom);
     _notes(canvas, bottom);
     _curve(canvas);
     for (final n in sheet.replaced) {

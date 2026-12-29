@@ -3475,6 +3475,41 @@ class TextsPl extends Texts {
   String get critOff => 'wył.';
 
   @override
+  String get updateSongs => 'Odśwież listę piosenek';
+
+  @override
+  String get noNewSongs => 'Lista odświeżona. Brak nowych piosenek.';
+
+  @override
+  String newSongs(String n) {
+    return 'Lista odświeżona. Nowe piosenki: $n.';
+  }
+
+  @override
+  String get edMark => '(edytowana)';
+
+  @override
+  String get edOutsideWhat =>
+      'Oryginalny plik się nie zmienia. Edytowana wersja pojawia się na liście jako osobna piosenka z własną tabelą wyników.';
+
+  @override
+  String get edNoVoice =>
+      'Bez oddzielonego głosu nie ma krzywej głosu do porównania.';
+
+  @override
+  String get edResetOriginal => 'Wróć do oryginalnych nut';
+
+  @override
+  String get edResetOriginalWhat =>
+      'Usuwa edytowaną wersję z listy piosenek. Pozostaje zachowana w folderze .editadas piosenki.';
+
+  @override
+  String get edRestoreOriginal => 'Przywróć oryginalną nutę';
+
+  @override
+  String get edWhole => 'Piosenka';
+
+  @override
   String get edOpening => 'Otwieranie edytora…';
 
   @override

@@ -21,12 +21,17 @@ import 'scale.dart' show noteName, noteNames;
 class EditorScreen extends StatefulWidget {
   const EditorScreen({
     super.key,
-    required this.dir,
+    this.dir,
+    this.txt,
     required this.title,
     required this.onBack,
-  });
+  }) : assert((dir == null) != (txt == null));
 
-  final String dir;
+  /// A pasta de uma música criada aqui.
+  final String? dir;
+
+  /// Ou o `.txt` de uma de fora: o original não muda, e a versão editada é outra música.
+  final String? txt;
   final String title;
   final VoidCallback onBack;
 
@@ -121,7 +126,9 @@ class _EditorScreenState extends State<EditorScreen>
     try {
       final options = await editorOptions();
       if (options != null) _options.read(jsonDecode(options));
-      final editor = await Editor.open(dir: widget.dir);
+      final editor = widget.dir != null
+          ? await Editor.open(dir: widget.dir!)
+          : await Editor.openTxt(txt: widget.txt!, mark: tr.edMark);
       if (!mounted) return editor.dispose();
       _editor = editor;
       await _reload(first: true);
@@ -148,6 +155,11 @@ class _EditorScreenState extends State<EditorScreen>
             ? d.needle
             : math.max(0, (d.program.firstOrNull?.start ?? 0) - 1);
         _editor!.seek(t: _t);
+        if (d.outside) {
+          _message = d.hasVoice
+              ? tr.edOutsideWhat
+              : '${tr.edOutsideWhat} ${tr.edNoVoice}';
+        }
         if (d.silent case final why?) _message = problemText(why).$1;
       }
     });
@@ -331,13 +343,15 @@ class _EditorScreenState extends State<EditorScreen>
     }
   }
 
+  String get _resetText => _data!.outside ? tr.edResetOriginal : tr.edReset;
+
   Future<void> _reset() async {
     _pause();
     final yes = await confirm(
       context,
-      title: tr.edReset,
-      detail: tr.edResetWhat,
-      yes: tr.edReset,
+      title: _resetText,
+      detail: _data!.outside ? tr.edResetOriginalWhat : tr.edResetWhat,
+      yes: _resetText,
     );
     if (!yes || !mounted) return;
     _saving?.cancel();
@@ -628,7 +642,7 @@ class _EditorScreenState extends State<EditorScreen>
         if (i >= 0) (tr.delete, () => _edit(sheet.remove)),
         if (original != null)
           (
-            tr.edRestore,
+            _data!.outside ? tr.edRestoreOriginal : tr.edRestore,
             () {
               final before = sheet.snapshot();
               sheet.restore(original);
@@ -820,7 +834,7 @@ class _EditorScreenState extends State<EditorScreen>
                 ('Del', tr.edKeyDelete),
                 ('Ctrl+Z', tr.edKeyUndo),
                 ('Ctrl+Y', tr.edKeyRedo),
-                ('D', tr.edKeyDoubt),
+                if (!data.outside) ('D', tr.edKeyDoubt),
                 ('O', tr.edKeyHear),
                 ('Esc', tr.keyBack),
               ]),
@@ -867,7 +881,7 @@ class _EditorScreenState extends State<EditorScreen>
         Text(_saved!, style: inter(12, color: Palco.secondary)),
       _small(tr.edUndo, sheet.canUndo ? _back : null),
       _small(tr.edRedo, sheet.canRedo ? () => _back(forward: true) : null),
-      _small(tr.edReset, sheet.corrected ? _reset : null),
+      _small(_resetText, sheet.corrected ? _reset : null),
       IconButton(
         tooltip: tr.edHelp,
         onPressed: _help,
@@ -1049,14 +1063,20 @@ class _EditorScreenState extends State<EditorScreen>
               _focus.requestFocus();
             },
           ),
-          _small(tr.edNextDoubt, () => _nextDoubt(1)),
-          _check(tr.edVoice, o.voice, (v) => o.voice = v),
+          if (!data.outside) _small(tr.edNextDoubt, () => _nextDoubt(1)),
+          _check(
+            data.hasVoice ? tr.edVoice : tr.edWhole,
+            o.voice,
+            (v) => o.voice = v,
+          ),
           _check(tr.edNotes, o.notes, (v) => o.notes = v),
           if (data.hasMusic) _check(tr.edMusic, o.music, (v) => o.music = v),
           const SizedBox(width: 6),
-          _check(tr.edDoubts, o.doubts, (v) => o.doubts = v),
-          _check(tr.edRecognised, o.recognised, (v) => o.recognised = v),
-          _check(tr.edVolume, o.volume, (v) => o.volume = v),
+          if (!data.outside) ...[
+            _check(tr.edDoubts, o.doubts, (v) => o.doubts = v),
+            _check(tr.edRecognised, o.recognised, (v) => o.recognised = v),
+          ],
+          if (data.hasVoice) _check(tr.edVolume, o.volume, (v) => o.volume = v),
           _check(
             key == null ? tr.edScale : tr.edScaleOf(key),
             o.scale,

@@ -224,6 +224,15 @@ class _Rust extends Fake implements RustLibApi {
   Future<String?> crateApiCreateEditorOptions() async => null;
 
   @override
+  Future<Editor> crateApiCreateEditorOpenTxt({
+    required String txt,
+    required String mark,
+  }) {
+    asked.add('editar de fora $txt');
+    throw const AppError(problem: Problem.noNotes, detail: '');
+  }
+
+  @override
   Future<Editor> crateApiCreateEditorOpen({required String dir}) {
     asked.add('editar $dir');
     throw const AppError(problem: Problem.noNotes, detail: '');
@@ -723,8 +732,12 @@ class _Rust extends Fake implements RustLibApi {
       _song('b', 'Mar de Setembro', Situation.noAudio),
       _song('c', 'Canção do Céu', Situation.noSplit),
       for (final t in scales) _song(t, t, Situation.exercise),
+      for (final t in dropped) _song(t, t, Situation.ready),
     ],
   );
+
+  /// Postas na pasta com o programa aberto.
+  final dropped = <String>[];
 
   /// Escalas de treino criadas (o título é também o `.txt`).
   final scales = <String>[];
@@ -1775,6 +1788,29 @@ void main() {
     await tester.tap(find.text(tr.crEditNotes).first);
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'editar feita');
+    await tester.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('cantar: atualizar a lista e editar uma de fora', (tester) async {
+    await start(tester);
+    // As duas com áudio; a que não tem e as escalas ficam sem.
+    expect(find.text(tr.crEditNotes), findsNWidgets(2));
+    await key(tester, LogicalKeyboardKey.arrowDown);
+    await tester.enterText(find.byType(TextField), 'o');
+    await tester.pump();
+    rust.dropped.add('Oceano novo');
+    await tester.tap(find.byTooltip(tr.updateSongs));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+    await _see('lista-atualizada');
+    expect(find.text('Oceano novo'), findsOneWidget);
+    expect(find.text(tr.newSongs('1')), findsOneWidget);
+    expect(find.text('o'), findsOneWidget);
+    await tester.tap(find.text(tr.crEditNotes).first);
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'editar de fora Oceano novo');
     await tester.pump(const Duration(seconds: 10));
   });
 

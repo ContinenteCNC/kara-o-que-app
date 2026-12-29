@@ -3484,6 +3484,41 @@ class TextsEs extends Texts {
   String get critOff => 'no';
 
   @override
+  String get updateSongs => 'Actualizar la lista de canciones';
+
+  @override
+  String get noNewSongs => 'Lista actualizada. Ninguna canción nueva.';
+
+  @override
+  String newSongs(String n) {
+    return 'Lista actualizada. Canciones nuevas: $n.';
+  }
+
+  @override
+  String get edMark => '(editada)';
+
+  @override
+  String get edOutsideWhat =>
+      'El archivo original no cambia. La versión editada aparece en la lista como otra canción, con su propia clasificación.';
+
+  @override
+  String get edNoVoice =>
+      'Sin la voz separada, no hay curva de la voz para comparar.';
+
+  @override
+  String get edResetOriginal => 'Volver a las notas originales';
+
+  @override
+  String get edResetOriginalWhat =>
+      'Quita la versión editada de la lista de canciones. Se guarda en la carpeta .editadas de la canción.';
+
+  @override
+  String get edRestoreOriginal => 'Restaurar la nota original';
+
+  @override
+  String get edWhole => 'Canción';
+
+  @override
   String get edOpening => 'Abriendo el editor…';
 
   @override

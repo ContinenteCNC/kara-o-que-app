@@ -10,8 +10,9 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'prepare.dart';
 
-// These functions are ignored because they are not marked as `pub`: `create_uvr`, `criteria_of`, `db`, `free`, `melodies`, `place`, `project`, `queue`, `reason`, `recognised`, `separating`, `shown`, `stage`, `tones`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`
+// These functions are ignored because they are not marked as `pub`: `create_uvr`, `criteria_of`, `db`, `free`, `melodies`, `near_the_notes`, `outside_curve`, `outside`, `place`, `project`, `queue`, `reason`, `recognised`, `separating`, `shown`, `stage`, `tones`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Of`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`
 
 /// Há música sendo analisada ou esperando.
 bool creating() => RustLib.instance.api.crateApiCreateCreating();
@@ -116,11 +117,21 @@ abstract class Editor implements RustOpaqueInterface {
   /// Onde a pessoa parou, para a próxima vez.
   Future<void> keepNeedle({required double t});
 
+  /// Só para ouvir uma criada aqui, antes de as notas existirem: a voz com os instrumentos ou, sem a separação, a
+  /// música inteira. `MusicMissing` = ainda não há áudio.
+  static Future<Editor> listen({required String dir}) =>
+      RustLib.instance.api.crateApiCreateEditorListen(dir: dir);
+
   /// `None` = sem som.
   EditorNow? now();
 
   static Future<Editor> open({required String dir}) =>
       RustLib.instance.api.crateApiCreateEditorOpen(dir: dir);
+
+  /// Uma música que não foi criada aqui, pelo original ou pela versão editada. O original nunca muda.
+  /// `mark` vai no fim do título da versão editada, se ela ainda não existe.
+  static Future<Editor> openTxt({required String txt, required String mark}) =>
+      RustLib.instance.api.crateApiCreateEditorOpenTxt(txt: txt, mark: mark);
 
   void pause();
 
@@ -131,7 +142,7 @@ abstract class Editor implements RustOpaqueInterface {
 
   void seek({required double t});
 
-  /// De 0,1 a 1 (normal), sem mudar a altura.
+  /// De 0,1 a 3 (1 = normal), sem mudar a altura.
   void setSpeed({required double speed});
 
   /// De 0 a 1.
@@ -140,6 +151,9 @@ abstract class Editor implements RustOpaqueInterface {
     required double music,
     required double notes,
   });
+
+  /// Para desenhar a música inteira numa barra; `None` = sem som.
+  Future<EditorWave?> wave();
 }
 
 enum BoxKind { normal, golden, freestyle, rap }
@@ -613,6 +627,12 @@ class EditorData {
   final double needle;
   final bool hasMusic;
 
+  /// O som é o da voz separada; senão, é a música inteira, sem curva.
+  final bool hasVoice;
+
+  /// Música de fora: as notas "do programa" são as do `.txt` original, que não muda.
+  final bool outside;
+
   /// Por que não há som, se não abriu.
   final AppError? silent;
 
@@ -630,6 +650,8 @@ class EditorData {
     required this.melodies,
     required this.needle,
     required this.hasMusic,
+    required this.hasVoice,
+    required this.outside,
     this.silent,
   });
 
@@ -648,6 +670,8 @@ class EditorData {
       melodies.hashCode ^
       needle.hashCode ^
       hasMusic.hashCode ^
+      hasVoice.hashCode ^
+      outside.hashCode ^
       silent.hashCode;
 
   @override
@@ -668,6 +692,8 @@ class EditorData {
           melodies == other.melodies &&
           needle == other.needle &&
           hasMusic == other.hasMusic &&
+          hasVoice == other.hasVoice &&
+          outside == other.outside &&
           silent == other.silent;
 }
 
@@ -689,6 +715,31 @@ class EditorNow {
           t == other.t &&
           playing == other.playing &&
           lost == other.lost;
+}
+
+/// Picos (0 a 1) da voz e dos instrumentos em pedaços iguais, na mesma escala.
+class EditorWave {
+  final double seconds;
+  final Float32List voice;
+  final Float32List music;
+
+  const EditorWave({
+    required this.seconds,
+    required this.voice,
+    required this.music,
+  });
+
+  @override
+  int get hashCode => seconds.hashCode ^ voice.hashCode ^ music.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is EditorWave &&
+          runtimeType == other.runtimeType &&
+          seconds == other.seconds &&
+          voice == other.voice &&
+          music == other.music;
 }
 
 class FoundLyrics {

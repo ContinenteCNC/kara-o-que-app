@@ -3472,6 +3472,41 @@ class TextsUk extends Texts {
   String get critOff => 'вимк.';
 
   @override
+  String get updateSongs => 'Оновити список пісень';
+
+  @override
+  String get noNewSongs => 'Список оновлено. Нових пісень немає.';
+
+  @override
+  String newSongs(String n) {
+    return 'Список оновлено. Нових пісень: $n.';
+  }
+
+  @override
+  String get edMark => '(змінена)';
+
+  @override
+  String get edOutsideWhat =>
+      'Оригінальний файл не змінюється. Змінена версія з’являється у списку як окрема пісня з власною таблицею результатів.';
+
+  @override
+  String get edNoVoice =>
+      'Без відокремленого голосу немає кривої голосу для порівняння.';
+
+  @override
+  String get edResetOriginal => 'Повернути оригінальні ноти';
+
+  @override
+  String get edResetOriginalWhat =>
+      'Прибирає змінену версію зі списку пісень. Вона зберігається в папці .editadas пісні.';
+
+  @override
+  String get edRestoreOriginal => 'Відновити оригінальну ноту';
+
+  @override
+  String get edWhole => 'Пісня';
+
+  @override
   String get edOpening => 'Відкриваю редактор…';
 
   @override

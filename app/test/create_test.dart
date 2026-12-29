@@ -12,6 +12,7 @@ import 'package:kara_o_que/screens/create_song.dart';
 import 'package:kara_o_que/screens/criteria.dart';
 import 'package:kara_o_que/screens/editor.dart';
 import 'package:kara_o_que/screens/editor_model.dart';
+import 'package:kara_o_que/src/rust/api.dart';
 import 'package:kara_o_que/src/rust/api/create.dart';
 import 'package:kara_o_que/src/rust/frb_generated.dart';
 import 'package:kara_o_que/texts.dart';
@@ -56,6 +57,9 @@ class _Editor extends Fake implements Editor {
   double speed = 1;
   double? kept;
 
+  /// Uma música de fora, só com a música inteira.
+  bool outside = false;
+
   @override
   void dispose() {}
 
@@ -94,6 +98,20 @@ class _Editor extends Fake implements Editor {
       melodies: const [MelodyLine(start: 1, end: 2.4, group: 1, voted: 1)],
       needle: 0,
       hasMusic: true,
+      hasVoice: !outside,
+      outside: outside,
+    );
+  }
+
+  @override
+  Future<EditorWave?> wave() async {
+    List<double> bars(double by) => [
+      for (var i = 0; i < 600; i++) .5 + .5 * math.sin(i / by),
+    ];
+    return EditorWave(
+      seconds: 200,
+      voice: Float32List.fromList([for (final v in bars(9)) v * .6]),
+      music: Float32List.fromList(bars(31)),
     );
   }
 
@@ -150,6 +168,25 @@ class _Rust extends Fake implements RustLibApi {
   @override
   Future<Editor> crateApiCreateEditorOpen({required String dir}) async =>
       editor;
+
+  @override
+  Future<Editor> crateApiCreateEditorOpenTxt({
+    required String txt,
+    required String mark,
+  }) async {
+    done.add('open $txt $mark');
+    return editor..outside = true;
+  }
+
+  /// Falso = o vídeo ainda não foi baixado.
+  bool hasAudio = true;
+
+  @override
+  Future<Editor> crateApiCreateEditorListen({required String dir}) async {
+    if (!hasAudio) throw const AppError(problem: Problem.musicMissing);
+    done.add('listen $dir');
+    return editor;
+  }
 
   @override
   Future<String?> crateApiCreateEditorOptions() async => options;
@@ -519,6 +556,77 @@ void main() {
     await tester.pump(const Duration(milliseconds: 800));
     expect(rust.editor.saved.last!.length, program.length + 1);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('editor: música de fora, sem a voz separada', (tester) async {
+    for (final (language, _) in languages) {
+      setLanguage(language);
+      await tester.pumpWidget(const SizedBox());
+      await show(
+        tester,
+        EditorScreen(
+          txt: 'b.txt',
+          title: 'Banda - Lua cheia',
+          onBack: () => rust.done.add('back'),
+        ),
+      );
+      await see(tester, 'de-fora-$language');
+      expect(tester.takeException(), isNull, reason: language);
+      expect(rust.done.last, 'open b.txt ${tr.edMark}');
+      expect(find.textContaining(tr.edOutsideWhat), findsOneWidget);
+      expect(find.textContaining(tr.edNoVoice), findsOneWidget);
+      expect(find.text(tr.edResetOriginal), findsOneWidget);
+      expect(find.text(tr.edNextDoubt), findsNothing);
+      expect(find.text(tr.edWhole), findsOneWidget);
+    }
+  });
+
+  testWidgets('conferir a letra: ouvir, velocidade e barra', (tester) async {
+    rust.stage = CreateStage.lyrics;
+    addTearDown(CreateScreen.forget);
+    await show(tester, list());
+    await tester.tap(find.text('Lua cheia'));
+    await tester.pumpAndSettle();
+    await see(tester, 'letra-pt');
+    expect(rust.done, ['listen a']);
+    final sound = rust.editor;
+
+    await tester.tap(find.byTooltip(tr.edPlay));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(sound.playing, isTrue);
+    final wave = tester.getRect(find.byKey(const ValueKey('song-wave')));
+    await tester.tapAt(wave.center);
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(sound.t, closeTo(100, 1));
+    await tester.dragFrom(wave.center, Offset(wave.width / 4, 0));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(sound.t, closeTo(150, 1));
+
+    await tester.tap(find.byType(DropdownButton<double>));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.text(tr.edSpeed('3x')).last);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(sound.speed, 3);
+    await tester.tap(find.byTooltip(tr.pause));
+    await tester.pumpAndSettle();
+    expect(sound.playing, isFalse);
+    // Sair para o som.
+    await tester.tap(find.byTooltip(tr.edPlay));
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    expect(sound.playing, isFalse);
+  });
+
+  testWidgets('conferir a letra sem áudio: sem o tocador', (tester) async {
+    rust
+      ..stage = CreateStage.lyrics
+      ..hasAudio = false;
+    addTearDown(CreateScreen.forget);
+    await show(tester, list());
+    await tester.tap(find.text('Lua cheia'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip(tr.edPlay), findsNothing);
+    expect(find.text(tr.crMakeNotes), findsOneWidget);
   });
 
   testWidgets('lista, música pronta e volta', (tester) async {

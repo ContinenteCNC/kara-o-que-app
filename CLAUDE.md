@@ -540,3 +540,15 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 - Ficaram fora, por decisão ainda NÃO confirmada pelo dono: critérios que estavam desligados ou em teste, pedido ao Claude por
   copiar e colar, comparar com outro `.txt`, e marcar à mão as estruturas vocais.
 - Ver as telas: `KOQ_SEE=PASTA flutter test test/create_test.dart --update-goldens` em `app/`.
+
+## Editar as músicas do USDB e de `.txt`, e ouvir a letra (0.36.0, pedidos do dono 2026-12-29)
+- `koq-create/edited.rs` (`Edited`): o `.txt` original NUNCA muda. A versão editada é outro `.txt` na mesma pasta (mesmos áudios), com
+  "(editada)" no título. DECIDIDO pelo dono: é outra música no placar, o que já sai do hash. As correções ficam em
+  `.editadas/<original>`; notas iguais às do original ou "Voltar às notas originais" tiram a versão da lista (guardada em `.editadas`).
+- A grade é um múltiplo do BPM original (batida de até 10 ms): nota que ninguém mexeu fica no lugar. Conferido em cópias das 123
+  músicas do dono: mesmas notas, tempos a menos de 1 ms, frases e palavras iguais. Só diferem: rap dourado vira rap (nenhum dos dois
+  vale pontos aqui), sílaba em branco vira "~", e altura impossível (erro de digitação) é limitada a 60.
+- A versão editada não tem número do USDB (`number_of`). Escalas de treino não têm "Editar notas".
+- A curva da voz (3 s para 4 min) fica em `cache/curvas`; é levada por oitavas inteiras para perto das notas, porque muitos `.txt`
+  estão uma oitava fora da voz. Sem a voz separada, não há curva.
+- `Editor::listen` e `screens/song_player.dart`: o som da tela da letra. `Desk::set_speed` vai de 0,1 a 3; o editor continua até 1.

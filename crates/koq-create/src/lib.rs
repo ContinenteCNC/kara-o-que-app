@@ -2,10 +2,12 @@
 //! das outras, e o que é só da criação fica na subpasta `.studio` dela, que a lista de músicas ignora.
 #![forbid(unsafe_code)]
 
+pub mod edited;
 mod files;
 pub mod project;
 pub mod work;
 
+pub use files::{curve_bytes, read_curve, save};
 pub use koq_hear::Model;
 pub use koq_prep::PrepError;
 pub use koq_studio as studio;

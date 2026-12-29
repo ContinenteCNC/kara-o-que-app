@@ -208,7 +208,7 @@ Em **Configurações > Músicas e separação > Modelo de separação** dá para
 
 1. Cole o **Link do YouTube** e clique em **Ler o vídeo**: o programa preenche o título e o artista e já busca a letra na base livre [LRCLIB](https://lrclib.net/). Se não achar, cole a letra, uma frase por linha. Também dá para usar um arquivo de áudio do seu computador.
 2. Clique em **Criar**. O programa separa a voz com o UVR, ouve o que é cantado e mostra a letra completa, com os refrões repetidos. Confira e clique em **Fazer as notas**.
-3. A música pronta aparece em **Cantar**. Clique em **Editar notas**, na linha dela, para corrigir: arraste uma nota para mudar a altura ou o lugar, arraste as pontas para mudar a duração, e clique com o botão direito para apagar. Cada correção é salva na hora, e **Voltar às notas do programa** desfaz tudo.
+3. A música pronta aparece em **Cantar**. Clique em **Editar notas**, na linha dela, para corrigir: arraste uma nota para mudar a altura ou o lugar, arraste as pontas para mudar a duração, e clique com o botão direito para apagar. Cada correção é salva na hora, e **Voltar às notas do programa** desfaz tudo. O mesmo botão aparece nas músicas do USDB e nas que você trouxe: o arquivo original não muda, e as correções viram uma versão “editada”, com placar próprio.
 
 Na primeira vez o programa baixa os modelos da análise do [Hugging Face](https://huggingface.co/): 1,62 GB para ouvir a letra e 1,26 GB para cada idioma. Eles ficam no computador, e a análise roda toda nele. Com uma placa de vídeo, leva alguns minutos por música. As notas saem boas, mas não perfeitas: vale ouvir e corrigir. **Critérios da análise** é para quem quer mexer nos números da análise.
 

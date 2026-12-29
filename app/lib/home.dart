@@ -127,7 +127,7 @@ class _HomeState extends State<Home> {
   bool _playingShared = false;
 
   /// Uma música criada aqui, aberta no editor de notas.
-  ({String dir, String title})? _editing;
+  ({String? dir, String? txt, String title})? _editing;
 
   /// Em Adicionar músicas; `null` = na lista de Cantar.
   _Adding? _adding;
@@ -521,7 +521,7 @@ class _HomeState extends State<Home> {
       _tell(tr.errSongBusy);
       return;
     }
-    setState(() => _editing = (dir: dir, title: '$artist - $title'));
+    setState(() => _editing = (dir: dir, txt: null, title: '$artist - $title'));
   }
 
   /// O andamento na barra lateral leva à música que está sendo criada.
@@ -877,8 +877,9 @@ class _HomeState extends State<Home> {
     void home() => _go(Section.library);
     if (_editing case final song?) {
       return EditorScreen(
-        key: ValueKey(song.dir),
+        key: ValueKey(song.dir ?? song.txt),
         dir: song.dir,
+        txt: song.txt,
         title: song.title,
         onBack: () => setState(() => _editing = null),
       );
@@ -889,7 +890,15 @@ class _HomeState extends State<Home> {
         null => LibraryScreen(
           onPick: _pick,
           onAdd: () => _add(_Adding.choose),
-          onEdit: (s) => _edit(s.created!, s.artist, s.title),
+          onEdit: (s) => s.created != null
+              ? _edit(s.created!, s.artist, s.title)
+              : setState(
+                  () => _editing = (
+                    dir: null,
+                    txt: s.txt,
+                    title: '${s.artist} - ${s.title}',
+                  ),
+                ),
         ),
         _Adding.choose => AddChoiceScreen(
           onReady: () => _add(_Adding.ready),

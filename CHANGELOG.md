@@ -1,5 +1,17 @@
 # Histórico
 
+## 0.36.0 (2026-12-29)
+
+Pedidos do dono:
+
+- **Editar notas em qualquer música**, também nas do USDB e nas trazidas por `.txt`. O arquivo original não muda: a primeira correção
+  faz uma versão "(editada)", que aparece na lista ao lado da original e tem placar próprio. "Voltar às notas originais" a tira da
+  lista. Sem a voz separada também dá para editar, só que sem a curva da voz.
+- **Ouvir a música ao conferir a letra**: tocar e pausar, velocidade de 0,5x a 3x sem mudar o tom, e a forma de onda, para clicar ou
+  arrastar até onde quiser.
+- **Atualizar a lista de músicas**: o botão ao lado do título, em Cantar, procura de novo nas pastas e diz quantas são novas. A busca,
+  o filtro e a música escolhida ficam como estavam.
+
 ## 0.35.4 (2026-12-29)
 
 - Criar músicas: a letra proposta não ganha mais uma linha que ninguém canta (achado do dono, numa música em que a letra aparecia

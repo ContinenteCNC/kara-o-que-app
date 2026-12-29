@@ -174,6 +174,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   EditorNow dco_decode_box_autoadd_editor_now(dynamic raw);
 
   @protected
+  EditorWave dco_decode_box_autoadd_editor_wave(dynamic raw);
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
 
   @protected
@@ -286,6 +289,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EditorNow dco_decode_editor_now(dynamic raw);
+
+  @protected
+  EditorWave dco_decode_editor_wave(dynamic raw);
 
   @protected
   double dco_decode_f_32(dynamic raw);
@@ -460,6 +466,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EditorNow? dco_decode_opt_box_autoadd_editor_now(dynamic raw);
+
+  @protected
+  EditorWave? dco_decode_opt_box_autoadd_editor_wave(dynamic raw);
 
   @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
@@ -819,6 +828,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   EditorNow sse_decode_box_autoadd_editor_now(SseDeserializer deserializer);
 
   @protected
+  EditorWave sse_decode_box_autoadd_editor_wave(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
@@ -941,6 +953,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EditorNow sse_decode_editor_now(SseDeserializer deserializer);
+
+  @protected
+  EditorWave sse_decode_editor_wave(SseDeserializer deserializer);
 
   @protected
   double sse_decode_f_32(SseDeserializer deserializer);
@@ -1125,6 +1140,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EditorNow? sse_decode_opt_box_autoadd_editor_now(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EditorWave? sse_decode_opt_box_autoadd_editor_wave(
     SseDeserializer deserializer,
   );
 
@@ -1526,6 +1546,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_editor_wave(
+    EditorWave self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
 
   @protected
@@ -1686,6 +1712,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_editor_now(EditorNow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_editor_wave(EditorWave self, SseSerializer serializer);
 
   @protected
   void sse_encode_f_32(double self, SseSerializer serializer);
@@ -1924,6 +1953,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_editor_now(
     EditorNow? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_editor_wave(
+    EditorWave? self,
     SseSerializer serializer,
   );
 
