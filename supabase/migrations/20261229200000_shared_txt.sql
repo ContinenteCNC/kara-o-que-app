@@ -43,7 +43,7 @@ as $$
                 l ~ '^[:*FRG] -?[0-9]{1,9} [0-9]{1,9} -?[0-9]{1,4} .*$'
                 or l ~ '^- -?[0-9]{1,9}( -?[0-9]{1,9})?$'
                 or l = 'E'
-                or l ~ '^#(TITLE|ARTIST|LANGUAGE|CREATOR|BPM|GAP):.{1,300}$'
+                or l ~ '^#(TITLE|ARTIST|LANGUAGE|CREATOR|BPM|GAP):.{1,255}$'
                 or l ~ '^#VIDEO:v=[A-Za-z0-9_-]{11}$') from lines)
         and (select count(*) = 1 from lines where l ~ '^#VIDEO:')
         and coalesce((select string_agg(kind || ' ' || at || ' ' || beats || ' ' || pitch || E'\n', '' order by n)
