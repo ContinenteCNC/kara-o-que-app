@@ -28,8 +28,8 @@ create function pg_temp.share(t text) returns text language sql as $$
     select pg_temp.try(format('select public.share_txt(%L, %L)', pg_temp.h(), t)) $$;
 insert into public.songs (hash, chart, bpm, starts, lengths, weights) values
  (pg_temp.h(), E'koq-song 1\nbpm 120\nN 0 4 0\nN 4 4 -2\nG 12 8 4\n', 120, '{0,4,12}', '{4,4,8}', '{1,1,2}');
-insert into public.scores (id, user_id, song_hash, points, tone, any_octave, summary) overriding system value values
- (-1, '00000000-0000-0000-0000-0000000000a1', pg_temp.h(), 8000, 0, true, '{"calc": 3}');
+insert into public.scores (id, user_id, song_hash, points, tone, any_octave, summary, program) overriding system value values
+ (-1, '00000000-0000-0000-0000-0000000000a1', pg_temp.h(), 8000, 0, true, '{}', '0.37.0');
 insert into public.shared_sessions (score_id, user_id, voice) values
  (-1, '00000000-0000-0000-0000-0000000000a1', repeat('1', 32));
 
