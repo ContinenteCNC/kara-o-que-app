@@ -46,7 +46,8 @@ do $$ begin
     assert pg_temp.share(pg_temp.txt()) = 'no_score', 'só quem está no placar da música';
     perform pg_temp.am('a1');
     assert (select count(*) from public.song_txt(pg_temp.h())) = 0, 'nada vai sem permissão';
-    assert pg_temp.share(replace(pg_temp.txt(), ': 7 4 -2', ': 7 4 -1')) = 'txt', 'outra altura';
+    assert pg_temp.share(replace(pg_temp.txt(), ': 7 4 -2', ': 7 4 -1')) = 'txt',
+        'outra altura: ' || pg_temp.share(replace(pg_temp.txt(), ': 7 4 -2', ': 7 4 -1'));
     assert pg_temp.share(replace(pg_temp.txt(), '* 15', ': 15')) = 'txt', 'dourada virou normal';
     assert pg_temp.share(replace(pg_temp.txt(), E'#VIDEO:v=abcDEF_-123\n', '')) = 'txt', 'sem vídeo';
     assert pg_temp.share(replace(pg_temp.txt(), 'v=abc', 'v=../')) = 'txt', 'vídeo inválido';
