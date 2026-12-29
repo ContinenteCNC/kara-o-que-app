@@ -2,11 +2,14 @@
 
 ## 0.37.0 (2026-12-29)
 
-Pedido do dono:
+Pedidos do dono:
 
-- **Compartilhar as notas e a letra das músicas que você criou**. Ao enviar uma sessão ao placar mundial, ou depois em Placar >
-  Mundial, o programa pergunta se outras pessoas podem cantar a música. Só com o seu sim, uma música por vez, e só as criadas aqui
-  com um link do YouTube. O áudio nunca vai. "Parar de compartilhar" tira do ar na hora.
+- **Menos cliques no fim da música**: o resultado tem "Salvar e enviar ao placar mundial" (o botão principal) e "Só salvar", e os dois
+  já voltam às músicas. Quando a nota não pode ir, há só "Salvar", com o motivo escrito.
+- **Uma janela só para compartilhar**, com "Compartilhar" como botão principal. Quem marcar "Não perguntar de novo"
+  tem a resposta lembrada na sua conta; "Voltar a perguntar", em Configurações > Placar mundial, desfaz.
+- **Compartilhar as notas e a letra das músicas que você criou**: uma caixa, já marcada, na mesma janela, ou depois em Placar >
+  Mundial. Só as criadas aqui com um link do YouTube. O áudio nunca vai. "Parar de compartilhar" tira do ar na hora.
 - **Ouvir a sessão de uma música criada por outra pessoa**: se quem criou compartilhou, o programa baixa o som do YouTube, separa a
   voz e abre a sessão no fim. Sem isso, continua dando para ouvir só a voz.
 - Precisa do SQL `20261229200000_shared_txt.sql` no Supabase; sem ele, tudo segue como na 0.36.

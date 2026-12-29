@@ -129,8 +129,8 @@ Dopo **Continua**, l'ultima schermata prima del canto chiede chi canta, per ogni
 
 Alla fine compaiono il punteggio, le note d'oro, l'intonazione media (quanto sei rimasto vicino al centro delle note), la riga migliore e la classifica della canzone.
 
-- **Salva** mette il punteggio in classifica. **Scarta** butta via la sessione. Se hai saltato delle parti, puoi scegliere **Salva in classifica** o **Salva fuori classifica** (solo nella cronologia).
-- **Invia alla classifica mondiale** compare quando l'utente ha un account. Il punteggio va insieme alla tua voce registrata e alla curva di ciò che hai cantato, e il programma chiede prima; senza la voce, il punteggio non va. Se lì hai già un punteggio uguale o più alto, il pulsante è grigio.
+- **Salva e invia alla classifica mondiale** è il pulsante principale quando il punteggio può andare alla classifica mondiale (l'utente ha un account e supera il punteggio che ha già lì). Il punteggio va insieme alla tua voce registrata e alla curva di ciò che hai cantato. Prima, una finestra spiega cosa viene inviato e, se la canzone è stata creata qui, propone di condividere anche le note e il testo. Con **Non chiedere più** spuntata, la volta dopo va subito; per tornare indietro, usa **Chiedi di nuovo** in Impostazioni > Classifica mondiale.
+- **Salva soltanto** (o **Salva**, quando il punteggio non può andare alla classifica mondiale) conserva il punteggio solo sul tuo computer. **Scarta** butta via la sessione. Se hai saltato delle parti, puoi scegliere **Salva in classifica** o **Salva fuori classifica** (solo nella cronologia).
 - **Canta di nuovo** ricomincia la stessa canzone, con la stessa persona.
 - **Progressi** mostra il grafico dei tuoi punteggi in quella canzone (vedi il passo 8).
 

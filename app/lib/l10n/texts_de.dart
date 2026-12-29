@@ -2707,9 +2707,6 @@ class TextsDe extends Texts {
       'Die Punkte gehen zusammen mit deiner aufgenommenen Stimme und der Kurve deines Gesangs. Wer ein Konto hat, kann sie anhören. Das Lied wird nicht gesendet. Ohne die Stimme gehen auch die Punkte nicht. In der Rangliste bleibt nur deine beste Sitzung pro Lied, und du kannst sie jederzeit unter Punkte > Welt entfernen; wer sie schon gehört hat, hat vielleicht noch eine Kopie.';
 
   @override
-  String get shareYes => 'Punkte und Stimme senden';
-
-  @override
   String get shareWorking => 'Punkte und Stimme werden gesendet…';
 
   @override
@@ -2827,6 +2824,61 @@ class TextsDe extends Texts {
       'Wer dieses Lied erstellt hat, hat Noten und Text geteilt. Das Programm kann jetzt den Ton von YouTube herunterladen und die Stimme trennen. Am Ende öffnet sich die Sitzung von selbst. Oder hör jetzt schon nur die Stimme, mit der Kurve.';
 
   @override
+  String get saveSend => 'Speichern und an die Weltrangliste senden';
+
+  @override
+  String get saveOnly => 'Nur speichern';
+
+  @override
+  String get keySaveSend => 'speichern und senden';
+
+  @override
+  String get keySaveOnly => 'nur speichern';
+
+  @override
+  String get shareTxtToo => 'Auch Noten und Text teilen';
+
+  @override
+  String get shareTxtWhy =>
+      'Du hast dieses Lied hier erstellt: So können es andere singen. Gesendet werden Noten, Text, Titel, Interpret und der YouTube-Link, nicht der Ton. Nur ankreuzen, wenn du diesen Text veröffentlichen darfst.';
+
+  @override
+  String get shareNoAsk => 'Nicht mehr fragen';
+
+  @override
+  String shareNoAskHint(String name) {
+    return 'Merkt sich diese Antwort für das Konto $name. Zum Ändern: Einstellungen > Weltrangliste.';
+  }
+
+  @override
+  String get shareNoAskLine =>
+      'Geht mit deiner Stimme an die Weltrangliste, ohne zu fragen.';
+
+  @override
+  String get shareSettings => 'Anpassen';
+
+  @override
+  String get shareKeptVoice =>
+      '„Speichern und senden“ schickt Punkte und Stimme ohne Nachfrage.';
+
+  @override
+  String get shareKeptTxt => 'Noten und Text hier erstellter Lieder gehen mit.';
+
+  @override
+  String get shareKeptNoTxt =>
+      'Noten und Text hier erstellter Lieder werden nicht gesendet.';
+
+  @override
+  String get shareAskAgain => 'Wieder fragen';
+
+  @override
+  String get sentWithTxt => 'An die Weltrangliste gesendet, mit Noten und Text';
+
+  @override
+  String get txtLater =>
+      'Noten und Text wurden nicht gesendet: teile sie später unter Punkte > Welt';
+
+  @override
   String get withdrawThis => 'Aus der Weltrangliste entfernen';
 
   @override
@@ -2867,9 +2919,6 @@ class TextsDe extends Texts {
 
   @override
   String get autoVoiceYes => 'Erlauben';
-
-  @override
-  String get autoVoiceSettings => 'Automatisches Senden einstellen';
 
   @override
   String get withdrawWho => 'Welche Sitzung entfernen?';

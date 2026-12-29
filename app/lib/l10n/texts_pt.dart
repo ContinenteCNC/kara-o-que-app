@@ -2680,9 +2680,6 @@ class TextsPt extends Texts {
       'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode tirá-la quando quiser, em Placar > Mundial; quem já ouviu pode ter ficado com uma cópia.';
 
   @override
-  String get shareYes => 'Enviar nota e voz';
-
-  @override
   String get shareWorking => 'Enviando a nota e a voz…';
 
   @override
@@ -2798,6 +2795,62 @@ class TextsPt extends Texts {
       'Quem criou esta música compartilhou as notas e a letra. O programa pode baixar o som do YouTube e separar a voz agora. A sessão abre sozinha no fim. Ou ouça já só a voz, com a curva.';
 
   @override
+  String get saveSend => 'Salvar e enviar ao placar mundial';
+
+  @override
+  String get saveOnly => 'Só salvar';
+
+  @override
+  String get keySaveSend => 'salvar e enviar';
+
+  @override
+  String get keySaveOnly => 'só salvar';
+
+  @override
+  String get shareTxtToo => 'Compartilhar também as notas e a letra';
+
+  @override
+  String get shareTxtWhy =>
+      'Você criou esta música aqui: assim outras pessoas podem cantá-la. Vão as notas, a letra, o título, o artista e o link do YouTube; o áudio, não. Marque só se puder divulgar essa letra.';
+
+  @override
+  String get shareNoAsk => 'Não perguntar de novo';
+
+  @override
+  String shareNoAskHint(String name) {
+    return 'Lembra esta resposta para a conta $name. Para mudar: Configurações > Placar mundial.';
+  }
+
+  @override
+  String get shareNoAskLine =>
+      'Vai ao placar mundial com a sua voz, sem perguntar.';
+
+  @override
+  String get shareSettings => 'Ajustar';
+
+  @override
+  String get shareKeptVoice =>
+      '\"Salvar e enviar\" manda a nota e a voz sem perguntar.';
+
+  @override
+  String get shareKeptTxt =>
+      'As notas e a letra das músicas criadas aqui vão junto.';
+
+  @override
+  String get shareKeptNoTxt =>
+      'As notas e a letra das músicas criadas aqui não vão.';
+
+  @override
+  String get shareAskAgain => 'Voltar a perguntar';
+
+  @override
+  String get sentWithTxt => 'Enviada ao placar mundial, com as notas e a letra';
+
+  @override
+  String get txtLater =>
+      'As notas e a letra não foram: compartilhe depois em Placar > Mundial';
+
+  @override
   String get withdrawThis => 'Tirar do placar mundial';
 
   @override
@@ -2837,9 +2890,6 @@ class TextsPt extends Texts {
 
   @override
   String get autoVoiceYes => 'Autorizar';
-
-  @override
-  String get autoVoiceSettings => 'Ajustar o envio automático';
 
   @override
   String get withdrawWho => 'Tirar qual sessão?';

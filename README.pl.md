@@ -129,8 +129,8 @@ Po **Dalej** ostatni ekran przed śpiewaniem pyta przy każdej piosence, kto śp
 
 Na końcu widać wynik, złote nuty, średnią czystość (jak blisko środka nut byłeś), najlepszą linię i tabelę piosenki.
 
-- **Zapisz** zapisuje wynik w rankingu. **Odrzuć** wyrzuca sesję. Jeśli pominięto fragmenty, można wybrać **Zapisz w rankingu** albo **Zapisz poza rankingiem** (tylko w historii).
-- **Wyślij do rankingu światowego** pojawia się, gdy użytkownik ma konto. Wynik idzie razem z nagraniem twojego głosu i krzywą tego, co zostało zaśpiewane, a program najpierw pyta; bez głosu wynik nie idzie. Jeśli masz tam już taki sam lub wyższy wynik, przycisk jest szary.
+- **Zapisz i wyślij do rankingu światowego** to główny przycisk, gdy wynik może trafić do rankingu światowego (użytkownik ma konto, a wynik jest lepszy od tego, który już tam ma). Wynik idzie razem z nagraniem twojego głosu i krzywą tego, co zostało zaśpiewane. Najpierw okno wyjaśnia, co jest wysyłane, a przy piosence stworzonej tutaj proponuje udostępnić też nuty i tekst. Gdy **Nie pytaj ponownie** jest zaznaczone, następnym razem wynik idzie od razu; aby to cofnąć, użyj **Pytaj znowu** w Ustawienia > Ranking światowy.
+- **Tylko zapisz** (albo **Zapisz**, gdy wynik nie może trafić do rankingu światowego) zachowuje wynik tylko na twoim komputerze. **Odrzuć** wyrzuca sesję. Jeśli pominięto fragmenty, można wybrać **Zapisz w rankingu** albo **Zapisz poza rankingiem** (tylko w historii).
 - **Zaśpiewaj ponownie** zaczyna tę samą piosenkę od nowa, z tą samą osobą.
 - **Postępy** pokazuje wykres twoich wyników w tej piosence (zobacz krok 8).
 

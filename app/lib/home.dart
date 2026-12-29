@@ -26,7 +26,8 @@ import 'screens/update.dart';
 import 'screens/uvr_setup.dart';
 import 'src/rust/api/create.dart';
 import 'src/rust/api/library.dart';
-import 'src/rust/api/online.dart' show UploadStatus, uploadStatus;
+import 'src/rust/api/online.dart'
+    show UploadStatus, autoVoice, sharing, uploadStatus;
 import 'src/rust/api/prepare.dart';
 import 'src/rust/api/recordings.dart' show Playback;
 import 'src/rust/api/app.dart';
@@ -104,8 +105,11 @@ class OpenSong {
   /// A nota igual ou maior que a pessoa já tem no placar mundial nesta música: esta não entraria.
   int? better;
 
-  /// Foi para o placar mundial sozinha (envio automático).
-  bool autoSent = false;
+  /// O `.txt` a oferecer junto com a nota (`txtToOffer`), pedido assim que o resultado aparece.
+  Future<String?>? offer;
+
+  /// "Salvar e enviar" vai sem perguntar nada da voz.
+  bool noAsk = false;
 }
 
 class Home extends StatefulWidget {
@@ -548,21 +552,25 @@ class _HomeState extends State<Home> {
   /// Termina quando a última sessão estiver guardada.
   Future<void> _saved = Future.value();
 
-  Future<void> _save(OpenSong open, {required bool ranked}) async {
-    if (open.saved) return;
+  /// [auto]: com o envio automático ligado, a nota já entra na fila. `false` = falhou, e o motivo já foi mostrado.
+  Future<bool> _save(
+    OpenSong open, {
+    required bool ranked,
+    bool auto = true,
+  }) async {
+    if (open.saved) return true;
     final outcome = open.outcome;
     open.saved = true;
     try {
-      final job = open.stage!.save(ranked: ranked);
+      final job = open.stage!.save(ranked: ranked, auto: auto);
       _saved = job.then((_) {}, onError: (_) {});
       // Comprimir a gravação leva alguns segundos; o resultado volta já com tudo no lugar.
       final saved = await whileSaving(context, tr.saving, job);
       // Já está cantando de novo: o que chegou é da sessão anterior.
-      if (!identical(open.outcome, outcome)) return;
+      if (!identical(open.outcome, outcome)) return true;
       open
         ..session = saved.session
-        ..upload = saved.upload
-        ..autoSent = saved.upload == UploadStatus.pending;
+        ..upload = saved.upload;
       if (saved.removed > 0 && mounted) {
         _tell(tr.removedOld('${saved.removed}'));
       }
@@ -571,10 +579,73 @@ class _HomeState extends State<Home> {
     } catch (e) {
       final (title, detail) = problemText(e);
       if (mounted) _tell('$title. $detail');
+      return false;
     } finally {
       if (mounted) setState(() {});
     }
     unawaited(_checkBetter(open));
+    return true;
+  }
+
+  /// "Só salvar": guarda e volta às músicas. Com [section], vai para lá.
+  Future<void> _justSave(
+    OpenSong open, {
+    bool ranked = true,
+    Section section = Section.library,
+  }) async {
+    if (open.saved || !await _save(open, ranked: ranked, auto: false)) return;
+    if (!mounted || _open != open || open.singing) return;
+    _tell(open.outcome!.recorded ? tr.savedBoth : tr.savedScore);
+    await _go(section);
+  }
+
+  bool _asking = false;
+
+  /// "Salvar e enviar ao placar mundial": pergunta (se falta perguntar), guarda, volta às músicas e manda enquanto isso.
+  Future<void> _saveAndSend(OpenSong open) async {
+    final target = open.outcome?.target;
+    if (target == null || open.saved || _asking) return;
+    _asking = true;
+    final Object plan;
+    try {
+      plan = await askShare(context, target, atResult: true, offer: open.offer);
+    } catch (e) {
+      if (mounted) _tell(problemText(e).$1);
+      return;
+    } finally {
+      _asking = false;
+    }
+    if (!mounted || _open != open || open.saved) return;
+    if (plan == Declined.onlySave) return _justSave(open);
+    if (plan is! SendPlan) return;
+    if (!await _save(open, ranked: true, auto: false)) return;
+    final id = open.session;
+    if (!mounted || _open != open) return;
+    if (id == null || open.upload != UploadStatus.ready) {
+      return _tell(uploadText(open.upload));
+    }
+    await _go(Section.library);
+    if (mounted) await sendPlan(context, id, plan);
+  }
+
+  /// Quando o resultado aparece: a nota entraria no placar mundial? Vai perguntar algo?
+  Future<void> _prepareToSend(OpenSong open) async {
+    final outcome = open.outcome;
+    final target = outcome?.target;
+    if (target == null || outcome!.upload != UploadStatus.ready) return;
+    open.offer = txtToOffer(target);
+    bool here() => mounted && _open == open && open.outcome == outcome;
+    try {
+      final (known, always) = await (
+        sharing(account: target.account),
+        autoVoice(),
+      ).wait;
+      if (here()) setState(() => open.noAsk = known.voice || always);
+    } catch (_) {}
+    final better = await Online.instance.betterThan([target]);
+    if (here() && !open.saved) {
+      setState(() => open.better = better[target.session]);
+    }
   }
 
   /// O botão de enviar fica cinza se a pessoa já tem nota igual ou maior no placar mundial.
@@ -772,7 +843,8 @@ class _HomeState extends State<Home> {
         ..session = null
         ..upload = UploadStatus.notEligible
         ..better = null
-        ..autoSent = false;
+        ..offer = null
+        ..noAsk = false;
     });
   }
 
@@ -784,6 +856,7 @@ class _HomeState extends State<Home> {
           open.stage!.pause();
           final outcome = await open.stage!.outcome();
           if (mounted) setState(() => open.outcome = outcome);
+          unawaited(_prepareToSend(open));
         } catch (e) {
           if (mounted) _tell(problemText(e).$1);
         }
@@ -832,11 +905,12 @@ class _HomeState extends State<Home> {
         return ResultScreen(
           open: open,
           outcome: outcome,
-          onSave: (ranked) => _save(open, ranked: ranked),
+          onSave: (ranked) => _justSave(open, ranked: ranked),
+          onSaveAndSend: () => _saveAndSend(open),
           onSendOnline: () => _sendOnline(open),
-          onAutoSettings: () {
+          onSettings: () {
             SettingsScreen.startAtOnline();
-            _go(Section.settings);
+            _justSave(open, section: Section.settings);
           },
           onDiscard: () async {
             open.saved = true;

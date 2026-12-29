@@ -129,8 +129,8 @@ After **Continue**, the last screen before singing asks who is singing, for ever
 
 At the end you see the score, the golden notes, the average tuning (how close you stayed to the center of the notes), the best line and the song's scoreboard.
 
-- **Save** keeps the score on the scoreboard. **Discard** throws the session away. If you skipped parts, you can choose **Save on the scoreboard** or **Save off the scoreboard** (history only).
-- **Send to the world ranking** appears when the user has an account. The score goes together with your recorded voice and the curve of what you sang, and the program asks first; without the voice, the score doesn't go. If you already have an equal or higher score there, the button is grey.
+- **Save and send to the world ranking** is the main button when the score can go to the world ranking (the user has an account and the score beats the one already there). The score goes together with your recorded voice and the curve of what you sang. First, a window explains what is sent and, if the song was created here, offers to share the notes and lyrics too. With **Don’t ask again** checked, next time it goes straight away; to undo that, use **Ask again** in Settings > World ranking.
+- **Save only** (or **Save**, when the score can’t go to the world ranking) keeps the score only on your computer. **Discard** throws the session away. If you skipped parts, you can choose **Save on the scoreboard** or **Save off the scoreboard** (history only).
 - **Sing again** starts the same song again, with the same person.
 - **Progress** shows the chart of your scores on this song (see step 8).
 

@@ -166,6 +166,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError dco_decode_box_autoadd_app_error(dynamic raw);
 
   @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw);
+
+  @protected
   CreateStep dco_decode_box_autoadd_create_step(dynamic raw);
 
   @protected
@@ -214,7 +217,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ScaleRequest dco_decode_box_autoadd_scale_request(dynamic raw);
 
   @protected
+  ShareTarget dco_decode_box_autoadd_share_target(dynamic raw);
+
+  @protected
   SharedSession dco_decode_box_autoadd_shared_session(dynamic raw);
+
+  @protected
+  Sharing dco_decode_box_autoadd_sharing(dynamic raw);
 
   @protected
   int dco_decode_box_autoadd_u_32(dynamic raw);
@@ -460,6 +469,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError? dco_decode_opt_box_autoadd_app_error(dynamic raw);
 
   @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
   CreateStep? dco_decode_opt_box_autoadd_create_step(dynamic raw);
 
   @protected
@@ -503,6 +515,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ScaleRequest? dco_decode_opt_box_autoadd_scale_request(dynamic raw);
+
+  @protected
+  ShareTarget? dco_decode_opt_box_autoadd_share_target(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
@@ -608,6 +623,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SharedSession dco_decode_shared_session(dynamic raw);
+
+  @protected
+  Sharing dco_decode_sharing(dynamic raw);
 
   @protected
   Singer dco_decode_singer(dynamic raw);
@@ -820,6 +838,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError sse_decode_box_autoadd_app_error(SseDeserializer deserializer);
 
   @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   CreateStep sse_decode_box_autoadd_create_step(SseDeserializer deserializer);
 
   @protected
@@ -872,9 +893,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  ShareTarget sse_decode_box_autoadd_share_target(SseDeserializer deserializer);
+
+  @protected
   SharedSession sse_decode_box_autoadd_shared_session(
     SseDeserializer deserializer,
   );
+
+  @protected
+  Sharing sse_decode_box_autoadd_sharing(SseDeserializer deserializer);
 
   @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
@@ -1132,6 +1159,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppError? sse_decode_opt_box_autoadd_app_error(SseDeserializer deserializer);
 
   @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   CreateStep? sse_decode_opt_box_autoadd_create_step(
     SseDeserializer deserializer,
   );
@@ -1191,6 +1221,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ScaleRequest? sse_decode_opt_box_autoadd_scale_request(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ShareTarget? sse_decode_opt_box_autoadd_share_target(
     SseDeserializer deserializer,
   );
 
@@ -1302,6 +1337,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SharedSession sse_decode_shared_session(SseDeserializer deserializer);
+
+  @protected
+  Sharing sse_decode_sharing(SseDeserializer deserializer);
 
   @protected
   Singer sse_decode_singer(SseDeserializer deserializer);
@@ -1532,6 +1570,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_create_step(
     CreateStep self,
     SseSerializer serializer,
@@ -1616,10 +1657,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_share_target(
+    ShareTarget self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_shared_session(
     SharedSession self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_box_autoadd_sharing(Sharing self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
@@ -1943,6 +1993,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_create_step(
     CreateStep? self,
     SseSerializer serializer,
@@ -2023,6 +2076,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_scale_request(
     ScaleRequest? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_share_target(
+    ShareTarget? self,
     SseSerializer serializer,
   );
 
@@ -2148,6 +2207,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_shared_session(SharedSession self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sharing(Sharing self, SseSerializer serializer);
 
   @protected
   void sse_encode_singer(Singer self, SseSerializer serializer);

@@ -27,7 +27,9 @@ das sessões que você mandar ao placar mundial (abaixo).
   da música e quão acima ou abaixo cantou), para o servidor conferir que a nota é possível.
 - **A música**: artista, título e as notas que valem pontos (alturas, tempos, BPM). A letra não vai.
 - **As notas com a letra, só se você compartilhar**: nas músicas que você criou no programa, dá para deixar que outras
-  pessoas as cantem. O programa pergunta à parte, uma música por vez, e nunca manda sozinho. Vão o título, o artista, o
+  pessoas as cantem. A janela de enviar a nota traz essa opção já marcada: desmarque se não quiser. Com "Não perguntar de
+  novo", a sua resposta vale para as próximas músicas criadas aqui, até você clicar em "Voltar a perguntar", em
+  Configurações > Placar mundial. O envio automático de notas nunca manda isto. Vão o título, o artista, o
   idioma, as notas, a letra com os tempos e o link do YouTube; o áudio, não. Qualquer pessoa com conta que ouvir uma sessão
   dessa música pode baixar. Compartilhe só letras que você pode divulgar. Você para quando quiser, em Placar > Mundial;
   quem já baixou fica com a cópia. Retirar a sua sessão dessa música também tira do ar.
@@ -93,7 +95,9 @@ voice of the sessions you send to the world ranking (below).
   note you hit and how far above or below you sang), so the server can check the score is possible.
 - **The song**: artist, title and the notes that score (pitches, timing, BPM). The lyrics are not sent.
 - **The notes with the lyrics, only if you share them**: for songs you created in the program, you can let other people sing
-  them. The program asks separately, one song at a time, and never sends them by itself. It sends the title, the artist, the
+  them. The window for sending the score has this option already checked: uncheck it if you don't want it. With "Don't ask
+  again", your answer applies to the next songs created here, until you click "Ask again" in Settings > World ranking. The
+  automatic sending of scores never sends this. It sends the title, the artist, the
   language, the notes, the timed lyrics and the YouTube link; not the audio. Anyone with an account who listens to a session
   of that song can download them. Share only lyrics you are allowed to publish. You can stop at any time, in Scores > World;
   people who already downloaded them keep their copy. Withdrawing your session of that song also takes them down.

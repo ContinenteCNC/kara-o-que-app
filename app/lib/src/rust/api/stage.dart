@@ -44,8 +44,9 @@ abstract class Stage implements RustOpaqueInterface {
   /// Reabre os mesmos dispositivos depois de `lost`. Volta ao começo da frase, em pausa.
   Future<void> reconnect();
 
-  /// Guarda a sessão e a gravação, se houver.
-  Future<Saved> save({required bool ranked});
+  /// Guarda a sessão e a gravação, se houver. `auto`: com o envio automático ligado, já entra na fila; "Só salvar"
+  /// manda `false`.
+  Future<Saved> save({required bool ranked, required bool auto});
 
   void seek({required double t});
 
@@ -438,6 +439,10 @@ class Outcome {
   /// Convidado: a nota fica só no histórico, fora do placar.
   final bool guest;
   final bool recorded;
+
+  /// O estado no placar mundial se for salva agora, e de quem ela é lá (`session` 0: ainda não existe).
+  final UploadStatus upload;
+  final ShareTarget? target;
   final PlatformInt64? previousBest;
   final List<Place> places;
 
@@ -465,6 +470,8 @@ class Outcome {
     required this.exercise,
     required this.guest,
     required this.recorded,
+    required this.upload,
+    this.target,
     this.previousBest,
     required this.places,
   });
@@ -494,6 +501,8 @@ class Outcome {
       exercise.hashCode ^
       guest.hashCode ^
       recorded.hashCode ^
+      upload.hashCode ^
+      target.hashCode ^
       previousBest.hashCode ^
       places.hashCode;
 
@@ -525,6 +534,8 @@ class Outcome {
           exercise == other.exercise &&
           guest == other.guest &&
           recorded == other.recorded &&
+          upload == other.upload &&
+          target == other.target &&
           previousBest == other.previousBest &&
           places == other.places;
 }

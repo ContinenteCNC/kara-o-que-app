@@ -129,8 +129,8 @@ Na **Doorgaan** vraagt het laatste scherm voor het zingen bij elk nummer wie er 
 
 Aan het eind zie je de score, de gouden noten, de gemiddelde zuiverheid (hoe dicht je bij het midden van de noten bleef), de beste regel en het scorebord van het nummer.
 
-- **Opslaan** zet de score op het scorebord. **Weggooien** gooit de sessie weg. Heb je stukken overgeslagen, dan kun je **Op het scorebord opslaan** of **Buiten het scorebord opslaan** (alleen in de geschiedenis) kiezen.
-- **Naar de wereldranglijst sturen** verschijnt als de gebruiker een account heeft. De score gaat samen met je opgenomen stem en de curve van wat je zong, en het programma vraagt het eerst; zonder de stem gaat de score niet. Heb je daar al een gelijke of hogere score, dan is de knop grijs.
+- **Opslaan en naar de wereldranglijst sturen** is de hoofdknop als de score naar de wereldranglijst kan (de gebruiker heeft een account en verbetert zijn score daar). De score gaat samen met je opgenomen stem en de curve van wat je zong. Eerst legt een venster uit wat er wordt verstuurd en biedt het bij hier gemaakte nummers aan om ook de noten en de tekst te delen. Met **Niet meer vragen** aangevinkt gaat het de volgende keer meteen; terugdraaien kan met **Weer vragen** in Instellingen > Wereldranglijst.
+- **Alleen opslaan** (of **Opslaan**, als de score niet naar de wereldranglijst kan) bewaart de score alleen op je computer. **Weggooien** gooit de sessie weg. Heb je stukken overgeslagen, dan kun je **Op het scorebord opslaan** of **Buiten het scorebord opslaan** (alleen in de geschiedenis) kiezen.
 - **Opnieuw zingen** begint hetzelfde nummer opnieuw, met dezelfde persoon.
 - **Verloop** toont de grafiek van je scores bij dit nummer (zie stap 8).
 

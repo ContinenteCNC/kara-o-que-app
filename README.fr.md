@@ -129,8 +129,8 @@ Après **Continuer**, le dernier écran avant de chanter demande qui chante, pou
 
 À la fin s’affichent le score, les notes dorées, la justesse moyenne (à quel point vous êtes resté près du centre des notes), la meilleure ligne et le classement de la chanson.
 
-- **Enregistrer** met le score au classement. **Abandonner** jette la session. Si vous avez sauté des passages, vous pouvez choisir **Enregistrer au classement** ou **Enregistrer hors classement** (seulement dans l’historique).
-- **Envoyer au classement mondial** apparaît quand l’utilisateur a un compte. Le score part avec votre voix enregistrée et la courbe de ce que vous avez chanté, et le programme demande avant ; sans la voix, le score ne part pas. Si vous y avez déjà un score égal ou supérieur, le bouton est gris.
+- **Enregistrer et envoyer au classement mondial** est le bouton principal quand le score peut aller au classement mondial (l’utilisateur a un compte et dépasse son score déjà présent). Le score part avec votre voix enregistrée et la courbe de ce que vous avez chanté. Avant, une fenêtre explique ce qui part et, si la chanson a été créée ici, propose de partager aussi les notes et les paroles. Avec **Ne plus demander** cochée, la prochaine fois l’envoi est direct ; pour revenir en arrière, utilisez **Redemander** dans Réglages > Classement mondial.
+- **Enregistrer seulement** (ou **Enregistrer**, quand le score ne peut pas aller au classement mondial) garde le score seulement sur votre ordinateur. **Abandonner** jette la session. Si vous avez sauté des passages, vous pouvez choisir **Enregistrer au classement** ou **Enregistrer hors classement** (seulement dans l’historique).
 - **Rechanter** recommence la même chanson, avec la même personne.
 - **Progression** montre le graphique de vos scores sur cette chanson (voir l’étape 8).
 

@@ -115,6 +115,7 @@ List<Widget> onlineRows(
   BuildContext context, {
   required bool auto,
   required ValueChanged<bool> onAuto,
+  required Map<String, Sharing> remembered,
   required VoidCallback changed,
 }) {
   final online = Online.instance;
@@ -134,6 +135,24 @@ List<Widget> onlineRows(
         onChanged: onAuto,
         autofocus: true,
       ),
+    // "Não perguntar de novo", na janela de enviar: aqui se volta atrás.
+    for (final a in online.accounts.value)
+      if (remembered[a.id] case final r? when r.voice || r.txt != null)
+        ActionRow(
+          a.username,
+          hint: [
+            if (r.voice) tr.shareKeptVoice,
+            if (r.txt case final on?) on ? tr.shareKeptTxt : tr.shareKeptNoTxt,
+          ].join(' '),
+          action: tr.shareAskAgain,
+          onPressed: () async {
+            await setSharing(
+              account: a.id,
+              answer: const Sharing(voice: false),
+            );
+            changed();
+          },
+        ),
     ActionRow(
       tr.onlineQueue,
       hint: tr.onlineQueueHint(total),

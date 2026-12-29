@@ -129,8 +129,8 @@ Después de **Continuar**, la última pantalla antes de cantar pregunta quién c
 
 Al final aparecen la nota, las doradas, la afinación media (lo cerca que estuviste del centro de las notas), la mejor línea y el marcador de esa canción.
 
-- **Guardar** guarda la nota en el marcador. **Descartar** desecha la sesión. Si saltaste partes, puedes elegir **Guardar en el marcador** o **Guardar fuera del marcador** (solo en el historial).
-- **Enviar a la clasificación mundial** aparece cuando el usuario tiene cuenta. La nota va junto con tu voz grabada y la curva de lo que cantaste, y el programa pregunta antes; sin la voz, la nota no va. Si ya tienes allí una nota igual o mayor, el botón queda gris.
+- **Guardar y enviar a la clasificación mundial** es el botón principal cuando la nota puede ir a la clasificación mundial (el usuario tiene cuenta y supera la nota que ya tiene allí). La nota va junto con tu voz grabada y la curva de lo que cantaste. Antes, una ventana explica qué se envía y, si la canción se creó aquí, ofrece compartir también las notas y la letra. Con **No volver a preguntar** marcada, la próxima vez va directo; para deshacerlo, usa **Volver a preguntar** en Ajustes > Clasificación mundial.
+- **Solo guardar** (o **Guardar**, cuando la nota no puede ir a la clasificación mundial) guarda la nota solo en tu ordenador. **Descartar** desecha la sesión. Si saltaste partes, puedes elegir **Guardar en el marcador** o **Guardar fuera del marcador** (solo en el historial).
 - **Cantar de nuevo** empieza otra vez la misma canción, con la misma persona.
 - **Evolución** muestra el gráfico de tus notas en esa canción (mira el paso 8).
 

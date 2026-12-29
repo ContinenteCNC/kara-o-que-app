@@ -83,6 +83,18 @@ pub(crate) fn status_of(s: &Session, linked: &[i64]) -> UploadStatus {
     UploadStatus::Ready
 }
 
+/// O estado que uma sessão terá ao ser salva, com a gravação que está sendo feita ou sem ela.
+pub(crate) fn status_before(s: &Session, linked: &[i64], recorded: bool) -> UploadStatus {
+    match s.user_id {
+        Some(user) if s.counts_online() => match (recorded, linked.contains(&user)) {
+            (false, _) => UploadStatus::NoRecording,
+            (true, false) => UploadStatus::NoAccount,
+            (true, true) => UploadStatus::Ready,
+        },
+        _ => UploadStatus::NotEligible,
+    }
+}
+
 /// O estado de uma sessão.
 pub fn upload_status(session: i64) -> Result<UploadStatus, AppError> {
     let d = data()?;
@@ -248,6 +260,24 @@ pub fn set_auto_voice(on: bool) -> Result<(), AppError> {
     Ok(data()?.db.set_auto_voice(on)?)
 }
 
+/// O que a conta mandou lembrar com "Não perguntar de novo".
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Sharing {
+    /// Mandar a nota com a voz, em "Salvar e enviar".
+    pub voice: bool,
+    /// E as notas com a letra das músicas criadas aqui; `None` = ainda não respondeu.
+    pub txt: Option<bool>,
+}
+
+pub fn sharing(account: String) -> Result<Sharing, AppError> {
+    let (voice, txt) = data()?.db.sharing(&account)?;
+    Ok(Sharing { voice, txt })
+}
+
+pub fn set_sharing(account: String, answer: Sharing) -> Result<(), AppError> {
+    Ok(data()?.db.set_sharing(&account, answer.voice, answer.txt)?)
+}
+
 /// O servidor recusou de vez (`code` = o `hint` do erro). Falta de rede NÃO chama isto: a nota fica na fila.
 pub fn upload_refused(session: i64, code: String) -> Result<(), AppError> {
     Ok(data()?
@@ -378,6 +408,14 @@ mod tests {
         assert_eq!(status_of(&full, &[1]), UploadStatus::NoCurve);
         std::fs::write(dir.join("a.curva"), "").unwrap();
         assert_eq!(status_of(&full, &[1]), UploadStatus::Ready);
+        assert_eq!(status_before(&full, &[1], true), UploadStatus::Ready);
+        assert_eq!(status_before(&full, &[2], true), UploadStatus::NoAccount);
+        assert_eq!(status_before(&full, &[1], false), UploadStatus::NoRecording);
+        let toned = Session {
+            transpose: 2,
+            ..full.clone()
+        };
+        assert_eq!(status_before(&toned, &[1], true), UploadStatus::NotEligible);
         let silent = Session {
             recording_json: None,
             ..full.clone()

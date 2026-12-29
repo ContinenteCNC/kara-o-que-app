@@ -2707,9 +2707,6 @@ class TextsNl extends Texts {
       'De score gaat samen met je opgenomen stem en de curve van wat je zong. Iedereen met een account kan ernaar luisteren. Het nummer wordt niet verstuurd. Zonder de stem gaat de score niet. Op de ranglijst blijft alleen je beste sessie per nummer staan, en je kunt die altijd weghalen in Scores > Wereld; wie al geluisterd heeft, kan een kopie hebben bewaard.';
 
   @override
-  String get shareYes => 'Score en stem versturen';
-
-  @override
   String get shareWorking => 'Score en stem versturen…';
 
   @override
@@ -2826,6 +2823,63 @@ class TextsNl extends Texts {
       'De maker van dit nummer heeft de noten en de tekst gedeeld. Het programma kan nu het geluid van YouTube downloaden en de stem scheiden. Aan het eind gaat de sessie vanzelf open. Of luister nu al naar alleen de stem, met de curve.';
 
   @override
+  String get saveSend => 'Opslaan en naar de wereldranglijst sturen';
+
+  @override
+  String get saveOnly => 'Alleen opslaan';
+
+  @override
+  String get keySaveSend => 'opslaan en versturen';
+
+  @override
+  String get keySaveOnly => 'alleen opslaan';
+
+  @override
+  String get shareTxtToo => 'Ook de noten en de tekst delen';
+
+  @override
+  String get shareTxtWhy =>
+      'Je hebt dit nummer hier gemaakt: zo kunnen anderen het zingen. Verstuurd worden de noten, de tekst, de titel, de artiest en de YouTube-link, niet het geluid. Vink dit alleen aan als je deze tekst mag publiceren.';
+
+  @override
+  String get shareNoAsk => 'Niet meer vragen';
+
+  @override
+  String shareNoAskHint(String name) {
+    return 'Onthoudt dit antwoord voor het account $name. Wijzigen: Instellingen > Wereldranglijst.';
+  }
+
+  @override
+  String get shareNoAskLine =>
+      'Gaat met je stem naar de wereldranglijst, zonder te vragen.';
+
+  @override
+  String get shareSettings => 'Aanpassen';
+
+  @override
+  String get shareKeptVoice =>
+      '“Opslaan en versturen” stuurt de score en de stem zonder te vragen.';
+
+  @override
+  String get shareKeptTxt =>
+      'De noten en de tekst van hier gemaakte nummers gaan mee.';
+
+  @override
+  String get shareKeptNoTxt =>
+      'De noten en de tekst van hier gemaakte nummers gaan niet mee.';
+
+  @override
+  String get shareAskAgain => 'Weer vragen';
+
+  @override
+  String get sentWithTxt =>
+      'Naar de wereldranglijst gestuurd, met de noten en de tekst';
+
+  @override
+  String get txtLater =>
+      'De noten en de tekst zijn niet verstuurd: deel ze later in Scores > Wereld';
+
+  @override
   String get withdrawThis => 'Van de wereldranglijst halen';
 
   @override
@@ -2866,9 +2920,6 @@ class TextsNl extends Texts {
 
   @override
   String get autoVoiceYes => 'Toestaan';
-
-  @override
-  String get autoVoiceSettings => 'Automatisch versturen instellen';
 
   @override
   String get withdrawWho => 'Welke sessie weghalen?';

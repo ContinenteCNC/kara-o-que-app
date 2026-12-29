@@ -556,8 +556,13 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
 ## Compartilhar o `.txt` das músicas criadas (0.37.0, pedido do dono 2026-12-29)
 - DECIDIDO pelo dono (2026-12-28): só músicas criadas no programa (`Project::of_txt`; nunca as do USDB, as trazidas por `.txt` nem as
   "(editada)"), só com a permissão de quem criou e com como tirar do ar. Sem link do YouTube, quem ouve fica só com a voz.
-- Pergunta à parte depois de enviar a sessão (`_offerTxt`), com o não como padrão, e em Placar > Mundial. O envio automático nunca
-  compartilha o `.txt`.
+- DECIDIDO pelo dono (2026-12-29), o programa inclinado a compartilhar: uma janela só (`askShare`, `share.dart`) para a voz e o `.txt`,
+  com "Compartilhar" com o foco e a caixa do `.txt` já marcada. "Não perguntar de novo" vem DESMARCADA (decisão dele, no mesmo dia).
+- A resposta é lembrada por conta (`share_voice:`, `share_txt:` em `settings`; `Sharing`) e só quando a pessoa compartilha. `txt` nulo =
+  ainda não perguntado: a janela volta na primeira música criada aqui. "Voltar a perguntar" em Configurações apaga as duas.
+- O resultado: "Salvar e enviar" (`_saveAndSend`) ou "Só salvar" (`_justSave`, nunca manda, nem com o envio automático). `Outcome.upload`
+  e `target` dizem antes de salvar se a nota pode ir. Esc e sair pelo menu salvam sem mandar, a não ser com o envio automático ligado,
+  que nunca compartilha o `.txt`.
 - `only_the_song` (`api/share.rs`) filtra o que sai e o que chega: etiquetas conhecidas, vídeo e notas; nunca nome de arquivo. O
   servidor confere de novo contra o `chart` (`txt_matches`). O recebido entra na pasta de entrada e é preparado como os outros; não
   tem `.studio`, então não pode ser recompartilhado.

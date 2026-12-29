@@ -84,6 +84,7 @@ enum Order {
     },
     Save {
         ranked: bool,
+        auto: bool,
         reply: Sender<Result<Saved, AppError>>,
     },
     /// Reabre os mesmos dispositivos depois que um deles foi desligado.
@@ -415,14 +416,18 @@ impl Running {
         Ok(())
     }
 
-    pub fn save(&self, ranked: bool) -> Result<Saved, AppError> {
+    pub fn save(&self, ranked: bool, auto: bool) -> Result<Saved, AppError> {
         if lock(&self.opened.voice_in).is_some() {
             // Teste com a voz de um arquivo: nada vai para o histórico nem para o placar.
             self.discard();
             return Ok(Saved::nothing());
         }
         let (reply, answer) = channel();
-        self.send(Order::Save { ranked, reply });
+        self.send(Order::Save {
+            ranked,
+            auto,
+            reply,
+        });
         let stopped = |_| Problem::Storage.with("o canto já foi fechado");
         answer.recv().map_err(stopped)?
     }
@@ -617,7 +622,7 @@ impl Running {
 
     pub fn outcome(&self) -> Result<Outcome, AppError> {
         let o = &self.opened;
-        let (mut places, previous_best, best_momentum, name) = {
+        let (mut places, previous_best, best_momentum, name, linked, account) = {
             let d = data()?;
             let best = o.singer().map(|u| d.db.best(u, o.board())).transpose()?;
             (
@@ -628,6 +633,8 @@ impl Running {
                     .transpose()?
                     .flatten(),
                 d.singer_name(o.singer())?,
+                d.db.linked_users()?,
+                o.singer().and_then(|u| d.db.accounts().ok()?.remove(&u)),
             )
         };
         let original = o.tone.load(Relaxed) == 0 && o.speed.load(Relaxed) == tone::NORMAL;
@@ -655,6 +662,29 @@ impl Running {
             places.insert(at, record);
             now = Some(at);
         }
+        let hash = koq_core::summary::song_hash(&o.song);
+        // Teste com a voz de um arquivo: nada é salvo.
+        let real = lock(&o.voice_in).is_none();
+        let session = Session {
+            user_id: o.singer().filter(|_| real),
+            score: Some(points),
+            coverage: Some(score.coverage),
+            calc: CALC,
+            completed,
+            ranked: !o.guest(),
+            seeks: i64::from(v.seeks),
+            transpose: i64::from(o.tone.load(Relaxed)),
+            speed: Some(i64::from(speed)),
+            ..Session::default()
+        };
+        let upload = online::status_before(&session, &linked, v.recording);
+        let target = account.map(|a| online::ShareTarget {
+            session: 0,
+            account: a.id,
+            username: a.username,
+            song_hash: hash,
+            points,
+        });
         // Frase curta demais acerta por sorte.
         let long = |l: &&Range<usize>| {
             let notes = &o.song.notes[(*l).clone()];
@@ -701,6 +731,8 @@ impl Running {
             exercise,
             guest: o.guest(),
             recorded: v.recording,
+            upload,
+            target,
             previous_best,
             places: places.collect(),
         })
@@ -1050,9 +1082,13 @@ impl Thread {
                 self.change_tone(tone, speed, loaded);
                 let _ = reply.send(());
             }
-            Order::Save { ranked, reply } => {
+            Order::Save {
+                ranked,
+                auto,
+                reply,
+            } => {
                 self.finish_tail();
-                let result = self.save(ranked);
+                let result = self.save(ranked, auto);
                 let _ = reply.send(result);
             }
             Order::Reconnect { reply } => {
@@ -1325,7 +1361,7 @@ impl Thread {
     }
 
     /// Guarda a sessão e a gravação. Se a gravação falhar, o WAV bruto fica na pasta dela.
-    fn save(&mut self, ranked: bool) -> Result<Saved, AppError> {
+    fn save(&mut self, ranked: bool, auto: bool) -> Result<Saved, AppError> {
         let Some(take) = self.take.take() else {
             return Ok(Saved::nothing());
         };
@@ -1379,7 +1415,7 @@ impl Thread {
         // Vale para o placar mundial e o resumo confere: vai sozinha, com a voz, só com o envio automático
         // ligado; senão espera a pessoa escolher ("Enviar ao placar mundial").
         let ready = online::status_of(&session, &linked) == UploadStatus::Ready;
-        if ready && d.db.auto_voice()? && summary.check(&o.song).is_ok() {
+        if ready && auto && d.db.auto_voice()? && summary.check(&o.song).is_ok() {
             (session.upload, session.shared) = (Some(Upload::Pending), true);
         }
         let id = d.db.add_session(&session)?;

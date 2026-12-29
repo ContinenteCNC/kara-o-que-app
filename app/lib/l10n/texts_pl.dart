@@ -2692,9 +2692,6 @@ class TextsPl extends Texts {
       'Wynik idzie razem z nagraniem twojego głosu i krzywą tego, co zostało zaśpiewane. Każdy, kto ma konto, będzie mógł posłuchać. Piosenka nie jest wysyłana. Bez głosu wynik nie idzie. W rankingu zostaje tylko twoja najlepsza sesja z każdej piosenki i możesz ją usunąć w każdej chwili w Wyniki > Świat; kto już słuchał, mógł zachować kopię.';
 
   @override
-  String get shareYes => 'Wyślij wynik i głos';
-
-  @override
   String get shareWorking => 'Wysyłanie wyniku i głosu…';
 
   @override
@@ -2811,6 +2808,63 @@ class TextsPl extends Texts {
       'Osoba, która stworzyła tę piosenkę, udostępniła nuty i tekst. Program może teraz pobrać dźwięk z YouTube i oddzielić głos. Na koniec sesja otworzy się sama. Możesz też od razu posłuchać samego głosu, z krzywą.';
 
   @override
+  String get saveSend => 'Zapisz i wyślij do rankingu światowego';
+
+  @override
+  String get saveOnly => 'Tylko zapisz';
+
+  @override
+  String get keySaveSend => 'zapisz i wyślij';
+
+  @override
+  String get keySaveOnly => 'tylko zapisz';
+
+  @override
+  String get shareTxtToo => 'Udostępnij też nuty i tekst';
+
+  @override
+  String get shareTxtWhy =>
+      'Ta piosenka powstała tutaj: dzięki temu inni mogą ją śpiewać. Wysyłane są nuty, tekst, tytuł, wykonawca i link do YouTube, bez dźwięku. Zaznacz tylko wtedy, gdy wolno ci opublikować ten tekst.';
+
+  @override
+  String get shareNoAsk => 'Nie pytaj ponownie';
+
+  @override
+  String shareNoAskHint(String name) {
+    return 'Zapamiętuje tę odpowiedź dla konta $name. Zmiana: Ustawienia > Ranking światowy.';
+  }
+
+  @override
+  String get shareNoAskLine =>
+      'Trafi do rankingu światowego z twoim głosem, bez pytania.';
+
+  @override
+  String get shareSettings => 'Dostosuj';
+
+  @override
+  String get shareKeptVoice =>
+      '„Zapisz i wyślij” wysyła wynik i głos bez pytania.';
+
+  @override
+  String get shareKeptTxt =>
+      'Nuty i tekst piosenek stworzonych tutaj też są wysyłane.';
+
+  @override
+  String get shareKeptNoTxt =>
+      'Nuty i tekst piosenek stworzonych tutaj nie są wysyłane.';
+
+  @override
+  String get shareAskAgain => 'Pytaj znowu';
+
+  @override
+  String get sentWithTxt =>
+      'Wysłano do rankingu światowego, z nutami i tekstem';
+
+  @override
+  String get txtLater =>
+      'Nuty i tekst nie zostały wysłane: udostępnij je później w Wyniki > Świat';
+
+  @override
   String get withdrawThis => 'Usuń z rankingu światowego';
 
   @override
@@ -2851,9 +2905,6 @@ class TextsPl extends Texts {
 
   @override
   String get autoVoiceYes => 'Zezwól';
-
-  @override
-  String get autoVoiceSettings => 'Ustaw automatyczne wysyłanie';
 
   @override
   String get withdrawWho => 'Którą sesję usunąć?';

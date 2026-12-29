@@ -2703,9 +2703,6 @@ class TextsFr extends Texts {
       'Le score part avec votre voix enregistrée et la courbe de ce que vous avez chanté. Toute personne ayant un compte pourra l’écouter. La chanson n’est pas envoyée. Sans la voix, le score ne part pas. Seule votre meilleure session de chaque chanson reste au classement, et vous pouvez la retirer à tout moment dans Scores > Mondial ; ceux qui l’ont déjà écoutée peuvent en avoir gardé une copie.';
 
   @override
-  String get shareYes => 'Envoyer le score et la voix';
-
-  @override
   String get shareWorking => 'Envoi du score et de la voix…';
 
   @override
@@ -2823,6 +2820,63 @@ class TextsFr extends Texts {
       'La personne qui a créé cette chanson a partagé les notes et les paroles. Le programme peut télécharger le son depuis YouTube et séparer la voix maintenant. La session s’ouvre toute seule à la fin. Ou écoutez dès maintenant la voix seule, avec la courbe.';
 
   @override
+  String get saveSend => 'Enregistrer et envoyer au classement mondial';
+
+  @override
+  String get saveOnly => 'Enregistrer seulement';
+
+  @override
+  String get keySaveSend => 'enregistrer et envoyer';
+
+  @override
+  String get keySaveOnly => 'enregistrer seulement';
+
+  @override
+  String get shareTxtToo => 'Partager aussi les notes et les paroles';
+
+  @override
+  String get shareTxtWhy =>
+      'Vous avez créé cette chanson ici : d’autres personnes pourront ainsi la chanter. Sont envoyés les notes, les paroles, le titre, l’artiste et le lien YouTube, pas le son. Ne cochez que si vous avez le droit de publier ces paroles.';
+
+  @override
+  String get shareNoAsk => 'Ne plus demander';
+
+  @override
+  String shareNoAskHint(String name) {
+    return 'Retient cette réponse pour le compte $name. Pour changer : Réglages > Classement mondial.';
+  }
+
+  @override
+  String get shareNoAskLine =>
+      'Part au classement mondial avec votre voix, sans demander.';
+
+  @override
+  String get shareSettings => 'Régler';
+
+  @override
+  String get shareKeptVoice =>
+      '« Enregistrer et envoyer » envoie le score et la voix sans demander.';
+
+  @override
+  String get shareKeptTxt =>
+      'Les notes et les paroles des chansons créées ici partent aussi.';
+
+  @override
+  String get shareKeptNoTxt =>
+      'Les notes et les paroles des chansons créées ici ne partent pas.';
+
+  @override
+  String get shareAskAgain => 'Redemander';
+
+  @override
+  String get sentWithTxt =>
+      'Envoyée au classement mondial, avec les notes et les paroles';
+
+  @override
+  String get txtLater =>
+      'Les notes et les paroles ne sont pas parties : partagez-les plus tard dans Scores > Mondial';
+
+  @override
   String get withdrawThis => 'Retirer du classement mondial';
 
   @override
@@ -2863,9 +2917,6 @@ class TextsFr extends Texts {
 
   @override
   String get autoVoiceYes => 'Autoriser';
-
-  @override
-  String get autoVoiceSettings => 'Régler l’envoi automatique';
 
   @override
   String get withdrawWho => 'Retirer quelle session ?';

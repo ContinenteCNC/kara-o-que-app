@@ -40,7 +40,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// O lado Rust, de mentira: uma música de duas frases.
 class _Rust extends Fake implements RustLibApi {
-  final stage = _Stage();
+  _Stage stage = _Stage();
   List<Singer> all = [
     const Singer(id: 1, name: 'Ana', sessions: 12, best: 8940, guest: false),
     const Singer(id: 2, name: 'Tio Zé', sessions: 0, guest: false),
@@ -665,6 +665,19 @@ class _Rust extends Fake implements RustLibApi {
     required String hash,
     int? restMs,
   }) async => songOfHash;
+
+  /// "Não perguntar de novo", por conta.
+  final kept = <String, Sharing>{};
+
+  @override
+  Future<Sharing> crateApiOnlineSharing({required String account}) async =>
+      kept[account] ?? const Sharing(voice: false);
+
+  @override
+  Future<void> crateApiOnlineSetSharing({
+    required String account,
+    required Sharing answer,
+  }) async => kept[account] = answer;
 
   /// O `.txt` a compartilhar, se a música foi criada aqui.
   String? made;
@@ -1316,6 +1329,9 @@ class _Stage extends Fake implements Stage {
     clipped: 0,
   );
 
+  /// A nota comparada com a do placar mundial.
+  int points = 9215;
+
   @override
   Future<Outcome> outcome() async => Outcome(
     guest: false,
@@ -1341,6 +1357,16 @@ class _Stage extends Fake implements Stage {
     cents: 18,
     seconds: 20,
     recorded: recorded,
+    upload: saveUpload == UploadStatus.pending
+        ? UploadStatus.ready
+        : saveUpload,
+    target: ShareTarget(
+      session: 0,
+      account: 'u-1',
+      username: 'ana_canta',
+      songHash: 'h-a',
+      points: points,
+    ),
     previousBest: 8940,
     places: const [Place(name: 'Ana', tone: 0, points: 9215, now: true)],
   );
@@ -1376,8 +1402,9 @@ class _Stage extends Fake implements Stage {
   Duration saveTime = Duration.zero;
 
   @override
-  Future<Saved> save({required bool ranked}) async {
+  Future<Saved> save({required bool ranked, required bool auto}) async {
     done.add('save $ranked');
+    if (!auto) done.add('sem envio automático');
     if (saveTime > Duration.zero) await Future<void>.delayed(saveTime);
     return Saved(removed: 0, session: 7, upload: saveUpload);
   }
@@ -1479,6 +1506,7 @@ void main() {
       RustLib.initMock(api: rust);
       rust.stage
         ..showOff()
+        ..saveUpload = UploadStatus.ready
         ..t = 0;
       await tester.pumpWidget(const SizedBox());
       await sing(tester, check: false);
@@ -1500,7 +1528,6 @@ void main() {
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      await key(tester, LogicalKeyboardKey.keyS);
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('../../docs/img/resultado-$lang.png'),
@@ -1632,10 +1659,10 @@ void main() {
     }
     expect(find.text('9.215'), findsWidgets);
     expect(find.text('+275 sobre o recorde anterior (8.940)'), findsOneWidget);
+    // Salvar já volta às músicas.
     await key(tester, LogicalKeyboardKey.keyS);
-    expect(rust.stage.done.last, 'save true');
+    await tester.pumpAndSettle();
     expect(find.text('Nota salva.'), findsOneWidget);
-    await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Músicas'), findsWidgets);
     expect(rust.stage.done.where((d) => d.startsWith('save')).length, 1);
     expect(rust.stage.done.last, 'close');
@@ -2998,9 +3025,10 @@ void main() {
     await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Incompleta'), findsOneWidget);
     // A sessão da Ana pode ir ao placar mundial: O envia (a primeira linha está escolhida).
+    rust.target = 10;
     expect(find.byIcon(Icons.cloud_upload_outlined), findsOneWidget);
     await key(tester, LogicalKeyboardKey.keyO);
-    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.tap(find.text('Compartilhar'));
     await tester.pumpAndSettle();
     expect(rust.asked.last, 'envia 1');
     expect(
@@ -3242,7 +3270,9 @@ void main() {
     expect(find.textContaining('tom +2'), findsOneWidget);
   });
 
-  testWidgets('enviar a nota ao placar mundial pelo resultado', (tester) async {
+  testWidgets('salvar e enviar: uma tela, uma janela e de volta às músicas', (
+    tester,
+  ) async {
     rust.stage.saveUpload = UploadStatus.ready;
     await sing(tester);
     rust.stage
@@ -3251,25 +3281,221 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Enviar ao placar mundial'), findsNothing);
-    await key(tester, LogicalKeyboardKey.keyS);
-    expect(find.text('Enviar ao placar mundial'), findsOneWidget);
+    // O botão principal, com o foco: o Enter abre a janela, e outro Enter manda.
+    expect(find.text('Salvar e enviar ao placar mundial'), findsOneWidget);
+    expect(find.text('Só salvar'), findsOneWidget);
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Enviar esta sessão ao placar mundial?'), findsOneWidget);
+    // A música não foi criada aqui.
+    expect(find.text('Compartilhar também as notas e a letra'), findsNothing);
+    // O Esc fecha a janela sem fazer nada.
+    await key(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Só salvar'), findsOneWidget);
+    expect(rust.stage.done, isNot(contains('save true')));
     await key(tester, LogicalKeyboardKey.keyO);
-    await tester.tap(find.text('Enviar nota e voz'));
+    await key(tester, LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
+    expect(rust.stage.done, contains('save true'));
     expect(rust.asked.last, 'envia 7');
-    // Deu certo: volta a Músicas, com o aviso.
     expect(
       find.text('Na fila do placar mundial: vai quando houver internet'),
       findsOneWidget,
     );
     expect(find.text('Mar de Setembro'), findsOneWidget);
     expect(find.text('Cantar de novo'), findsNothing);
+    // Sem marcar "Não perguntar de novo", pergunta na próxima.
+    expect(rust.kept, isEmpty);
   });
 
-  testWidgets('salvando: só a roda, até o resultado voltar pronto', (
+  testWidgets('só salvar, no resultado ou na janela: não manda nada', (
     tester,
   ) async {
+    rust
+      ..auto = true
+      ..stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    // Com o envio automático ligado, "Só salvar" também não manda.
+    await key(tester, LogicalKeyboardKey.keyS);
+    await tester.pumpAndSettle();
+    expect(
+      rust.stage.done,
+      containsAllInOrder(['save true', 'sem envio automático']),
+    );
+    expect(find.text('Mar de Setembro'), findsOneWidget);
+    expect(find.text('Nota salva.'), findsOneWidget);
+    expect(rust.asked, isNot(contains('envia 7')));
+    await tester.pumpWidget(const SizedBox());
+    rust
+      ..auto = false
+      ..stage = _Stage()
+      ..stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.tap(find.text('Só salvar').last);
+    await tester.pumpAndSettle();
+    expect(rust.stage.done, contains('save true'));
+    expect(find.text('Mar de Setembro'), findsOneWidget);
+    expect(rust.asked, isNot(contains('envia 7')));
+    // Não mandar não vira um "não" para sempre.
+    expect(rust.kept, isEmpty);
+  });
+
+  testWidgets('música criada aqui: as notas e a letra vão juntas, e lembra', (
+    tester,
+  ) async {
+    final board = _Board();
+    Online.instance.reader = board;
+    addTearDown(() => Online.instance.reader = null);
+    rust
+      ..made = 'notas'
+      ..afterSend = UploadStatus.sent
+      ..stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Compartilhar também as notas e a letra'), findsOneWidget);
+    // Já marcada; "Não perguntar de novo", não.
+    List<bool?> boxes() => [
+      for (final c in tester.widgetList<CheckboxListTile>(
+        find.byType(CheckboxListTile),
+      ))
+        c.value,
+    ];
+    expect(boxes(), [true, false]);
+    await tester.tap(find.text('Não perguntar de novo'));
+    await tester.pumpAndSettle();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Compartilhar'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'envia 7');
+    expect(board.asked, ['notas u-1 h-a']);
+    expect(
+      find.text('Enviada ao placar mundial, com as notas e a letra'),
+      findsOneWidget,
+    );
+    expect(rust.kept, {'u-1': const Sharing(voice: true, txt: true)});
+    // Na próxima, um botão só.
+    await tester.pumpWidget(const SizedBox());
+    board
+      ..asked.clear()
+      ..txts = {};
+    rust
+      ..asked.clear()
+      ..stage = _Stage()
+      ..stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(
+      find.text('Vai ao placar mundial com a sua voz, sem perguntar.'),
+      findsOneWidget,
+    );
+    await key(tester, LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(rust.asked, contains('envia 7'));
+    expect(board.asked, ['notas u-1 h-a']);
+  });
+
+  testWidgets('lembrou só a voz: na música criada aqui pergunta o resto', (
+    tester,
+  ) async {
+    final board = _Board();
+    Online.instance.reader = board;
+    addTearDown(() => Online.instance.reader = null);
+    rust
+      ..made = 'notas'
+      ..afterSend = UploadStatus.sent
+      ..kept['u-1'] = const Sharing(voice: true)
+      ..stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await key(tester, LogicalKeyboardKey.enter);
+    expect(
+      find.text('Deixar outras pessoas cantarem esta música?'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Compartilhar também as notas e a letra'));
+    await tester.tap(find.text('Não perguntar de novo'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Compartilhar'));
+    await tester.pumpAndSettle();
+    expect(rust.asked.last, 'envia 7');
+    expect(board.asked, isEmpty);
+    expect(rust.kept['u-1'], const Sharing(voice: true, txt: false));
+  });
+
+  testWidgets('o fim da música cabe nos 10 idiomas', (tester) async {
+    Online.instance.reader = _Board();
+    addTearDown(() {
+      Online.instance.reader = null;
+      setLanguage('pt');
+    });
+    rust
+      ..made = 'notas'
+      ..stage.saveUpload = UploadStatus.ready;
+    await sing(tester);
+    rust.stage
+      ..t = 20
+      ..ended = true;
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    for (final (language, _) in languages) {
+      setLanguage(language);
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining(tr.saveSend),
+        findsOneWidget,
+        reason: language,
+      );
+      await key(tester, LogicalKeyboardKey.keyO);
+      expect(find.text(tr.shareTxtToo), findsOneWidget, reason: language);
+      expect(tester.takeException(), isNull, reason: language);
+      final see = Platform.environment['KOQ_SEE'];
+      if (see != null) {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile(Uri.file('$see/janela-$language.png')),
+        );
+      }
+      await key(tester, LogicalKeyboardKey.escape);
+      if (see != null) {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile(Uri.file('$see/fim-$language.png')),
+        );
+      }
+    }
+  });
+
+  testWidgets('salvando: só a roda, até voltar às músicas', (tester) async {
     rust.stage
       ..saveUpload = UploadStatus.ready
       ..recorded = true
@@ -3301,15 +3527,11 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     expect(find.text('Salvando…'), findsNothing);
-    final send = find.widgetWithText(StageButton, 'Enviar ao placar mundial');
-    expect(tester.widget<StageButton>(send).dimmed, isFalse);
     expect(rust.stage.done.where((d) => d.startsWith('save')), ['save true']);
-    // O teclado volta para o resultado.
-    await key(tester, LogicalKeyboardKey.escape);
     expect(find.text('Mar de Setembro'), findsOneWidget);
   });
 
-  testWidgets('nota maior no placar mundial: o botão cinza explica', (
+  testWidgets('nota maior no placar mundial: só salva, e explica', (
     tester,
   ) async {
     const better =
@@ -3319,6 +3541,7 @@ void main() {
     addTearDown(() => Online.instance.reader = null);
     rust
       ..target = 5012
+      ..stage.points = 5012
       ..stage.saveUpload = UploadStatus.ready;
     await sing(tester);
     rust.stage
@@ -3327,17 +3550,10 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    await key(tester, LogicalKeyboardKey.keyS);
-    StageButton send() => tester.widget(
-      find.widgetWithText(StageButton, 'Enviar ao placar mundial'),
-    );
-    expect(send().dimmed, isTrue);
-    expect(find.byTooltip(better), findsOneWidget);
-    expect(find.text(better), findsNothing);
-    await tester.tap(find.text('Enviar ao placar mundial'));
-    await tester.pumpAndSettle();
+    // Só dá para salvar, e o motivo está escrito.
+    expect(find.text('Salvar e enviar ao placar mundial'), findsNothing);
+    expect(find.text('Salvar'), findsOneWidget);
     expect(find.text(better), findsOneWidget);
-    expect(find.byType(AlertDialog), findsNothing);
     // No Histórico, a nuvem cortada, com a mesma explicação.
     await tester.pumpWidget(const SizedBox());
     await start(tester);
@@ -3360,7 +3576,7 @@ void main() {
     expect(await online.better([1]), isEmpty);
   });
 
-  testWidgets('envio recusado: fica no resultado e diz', (tester) async {
+  testWidgets('envio recusado: a sessão fica salva e ele diz', (tester) async {
     rust
       ..afterSend = UploadStatus.refused
       ..stage.saveUpload = UploadStatus.ready;
@@ -3371,11 +3587,11 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    await key(tester, LogicalKeyboardKey.keyS);
     await key(tester, LogicalKeyboardKey.keyO);
-    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.tap(find.text('Compartilhar'));
     await tester.pumpAndSettle();
-    expect(find.text('Cantar de novo'), findsOneWidget);
+    expect(rust.stage.done, contains('save true'));
+    expect(rust.kept, isEmpty);
     expect(find.text('O placar mundial não aceitou esta nota'), findsWidgets);
   });
 
@@ -4253,9 +4469,7 @@ void main() {
     await key(tester, LogicalKeyboardKey.escape);
   });
 
-  testWidgets('compartilhar o .txt só com um sim, e tirar do ar', (
-    tester,
-  ) async {
+  testWidgets('compartilhar o .txt depois, e tirar do ar', (tester) async {
     const ask = 'Deixar outras pessoas cantarem esta música?';
     Online.instance.accounts.value = const [
       OnlineAccount('u-1', 'ze_voz', 'ze@teste'),
@@ -4269,21 +4483,22 @@ void main() {
     await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.tab);
-    // Depois de enviar a nota, pergunta à parte; o Enter cai no não.
+    // Pelo Histórico, a mesma janela; sem a caixa marcada, só a nota.
     await key(tester, LogicalKeyboardKey.keyO);
-    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.tap(find.text('Compartilhar também as notas e a letra'));
     await tester.pumpAndSettle();
-    expect(find.text(ask), findsOneWidget);
-    await key(tester, LogicalKeyboardKey.enter);
+    await tester.tap(find.text('Compartilhar'));
+    await tester.pumpAndSettle();
+    expect(rust.asked, ['envia 1']);
     expect(board.asked, isEmpty);
-    // Mudou de ideia: no placar mundial.
+    // Mudou de ideia: no placar mundial. O Enter compartilha.
     await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.keyO);
     expect(find.text('Notas e letra'), findsOneWidget);
     await tester.tap(find.text('Compartilhar'));
     await tester.pumpAndSettle();
     expect(find.text(ask), findsOneWidget);
-    await tester.tap(find.text('Compartilhar').last);
+    await key(tester, LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(board.asked, ['notas u-1 h-a']);
     expect(find.text('Compartilhar'), findsNothing);
@@ -4301,18 +4516,20 @@ void main() {
   });
 
   testWidgets('enviar pelo Histórico pede autorização', (tester) async {
+    rust.target = 10;
     await start(tester);
     await go(tester, LogicalKeyboardKey.digit3);
     await key(tester, LogicalKeyboardKey.tab);
     await key(tester, LogicalKeyboardKey.tab);
-    // O Enter cai no "Cancelar": sem autorizar, não vai nada.
+    // Sem o sim, não vai nada.
     await key(tester, LogicalKeyboardKey.keyO);
     expect(find.text('Enviar esta sessão ao placar mundial?'), findsOneWidget);
-    await key(tester, LogicalKeyboardKey.enter);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
     expect(rust.asked, isEmpty);
     rust.afterSend = UploadStatus.sent;
     await key(tester, LogicalKeyboardKey.keyO);
-    await tester.tap(find.text('Enviar nota e voz'));
+    await tester.tap(find.text('Compartilhar'));
     await tester.pumpAndSettle();
     expect(rust.asked, ['envia 1']);
     expect(find.byIcon(Icons.cloud_done_outlined), findsOneWidget);
@@ -4363,7 +4580,7 @@ void main() {
     expect(find.text('Tirar'), findsNothing);
   });
 
-  /// Do cantor com conta ao resultado, com a sessão salva.
+  /// Do cantor com conta ao resultado.
   Future<void> resultOfBia(WidgetTester tester) async {
     rust.all = [
       const Singer(
@@ -4385,19 +4602,33 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    await key(tester, LogicalKeyboardKey.keyS);
   }
 
-  testWidgets('sessão enviada sozinha: avisa e leva à opção', (tester) async {
+  testWidgets('vai sem perguntar: avisa e leva às opções', (tester) async {
     rust
-      ..upload = UploadStatus.sent
-      ..stage.saveUpload = UploadStatus.pending;
+      ..auto = true
+      ..kept['u-1'] = const Sharing(voice: true, txt: true)
+      ..stage.saveUpload = UploadStatus.ready;
     await resultOfBia(tester);
-    expect(find.text('Enviada ao placar mundial'), findsOneWidget);
-    expect(find.text('Tirar do placar mundial'), findsNothing);
+    expect(
+      find.text('Vai ao placar mundial com a sua voz, sem perguntar.'),
+      findsOneWidget,
+    );
+    // Quem foi mudar isso não quer mandar esta: só salva.
     await key(tester, LogicalKeyboardKey.keyA);
-    // Abre direto a opção, uma só para todas as contas; ligar pede a autorização e liga a gravação.
+    await tester.pumpAndSettle();
+    expect(rust.stage.done, contains('sem envio automático'));
+    expect(rust.asked, isNot(contains('envia 7')));
+    // O que a conta mandou lembrar sai com um clique.
+    await tester.tap(find.text('Voltar a perguntar'));
+    await tester.pumpAndSettle();
+    expect(rust.kept['u-1'], const Sharing(voice: false));
+    expect(find.text('Voltar a perguntar'), findsNothing);
+    // Uma opção só para todas as contas; ligar pede a autorização e liga a gravação.
     expect(find.text('Enviar todas as notas sozinho'), findsOneWidget);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(rust.auto, isFalse);
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     await key(tester, LogicalKeyboardKey.enter);

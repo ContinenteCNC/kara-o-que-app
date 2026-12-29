@@ -700,6 +700,7 @@ Future<bool> confirm(
   required String detail,
   required String yes,
   String? no,
+  bool yesFirst = false,
 }) async =>
     await showDialog<bool>(
       context: context,
@@ -711,13 +712,21 @@ Future<bool> confirm(
           child: Text(detail, style: inter(15, color: Palco.secondary)),
         ),
         actions: [
-          StageButton(yes, onPressed: () => Navigator.pop(context, true)),
+          if (!yesFirst)
+            StageButton(yes, onPressed: () => Navigator.pop(context, true)),
           StageButton(
             no ?? tr.cancel,
-            primary: true,
-            autofocus: true,
+            primary: !yesFirst,
+            autofocus: !yesFirst,
             onPressed: () => Navigator.pop(context, false),
           ),
+          if (yesFirst)
+            StageButton(
+              yes,
+              primary: true,
+              autofocus: true,
+              onPressed: () => Navigator.pop(context, true),
+            ),
         ],
       ),
     ) ??

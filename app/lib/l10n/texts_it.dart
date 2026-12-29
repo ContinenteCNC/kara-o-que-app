@@ -2699,9 +2699,6 @@ class TextsIt extends Texts {
       'Il punteggio va insieme alla tua voce registrata e alla curva di ciò che hai cantato. Chi ha un account potrà ascoltarla. La canzone non viene inviata. Senza la voce, il punteggio non va. In classifica resta solo la tua sessione migliore per ogni canzone, e puoi toglierla quando vuoi in Punteggi > Mondiale; chi l’ha già ascoltata può averne tenuto una copia.';
 
   @override
-  String get shareYes => 'Invia punteggio e voce';
-
-  @override
   String get shareWorking => 'Invio del punteggio e della voce…';
 
   @override
@@ -2819,6 +2816,63 @@ class TextsIt extends Texts {
       'Chi ha creato questa canzone ha condiviso le note e il testo. Il programma può scaricare ora l’audio da YouTube e separare la voce. Alla fine la sessione si apre da sola. Oppure ascolta subito solo la voce, con la curva.';
 
   @override
+  String get saveSend => 'Salva e invia alla classifica mondiale';
+
+  @override
+  String get saveOnly => 'Salva soltanto';
+
+  @override
+  String get keySaveSend => 'salva e invia';
+
+  @override
+  String get keySaveOnly => 'salva soltanto';
+
+  @override
+  String get shareTxtToo => 'Condividi anche le note e il testo';
+
+  @override
+  String get shareTxtWhy =>
+      'Hai creato questa canzone qui: così altri possono cantarla. Vengono inviati le note, il testo, il titolo, l’artista e il link di YouTube, non l’audio. Spunta solo se puoi pubblicare questo testo.';
+
+  @override
+  String get shareNoAsk => 'Non chiedere più';
+
+  @override
+  String shareNoAskHint(String name) {
+    return 'Ricorda questa risposta per l’account $name. Per cambiarla: Impostazioni > Classifica mondiale.';
+  }
+
+  @override
+  String get shareNoAskLine =>
+      'Va alla classifica mondiale con la tua voce, senza chiedere.';
+
+  @override
+  String get shareSettings => 'Regola';
+
+  @override
+  String get shareKeptVoice =>
+      '“Salva e invia” manda il punteggio e la voce senza chiedere.';
+
+  @override
+  String get shareKeptTxt =>
+      'Le note e il testo delle canzoni create qui vanno insieme.';
+
+  @override
+  String get shareKeptNoTxt =>
+      'Le note e il testo delle canzoni create qui non vengono inviati.';
+
+  @override
+  String get shareAskAgain => 'Chiedi di nuovo';
+
+  @override
+  String get sentWithTxt =>
+      'Inviata alla classifica mondiale, con le note e il testo';
+
+  @override
+  String get txtLater =>
+      'Le note e il testo non sono partiti: condividili dopo in Punteggi > Mondiale';
+
+  @override
   String get withdrawThis => 'Togli dalla classifica mondiale';
 
   @override
@@ -2860,9 +2914,6 @@ class TextsIt extends Texts {
 
   @override
   String get autoVoiceYes => 'Autorizza';
-
-  @override
-  String get autoVoiceSettings => 'Regola l’invio automatico';
 
   @override
   String get withdrawWho => 'Quale sessione togliere?';

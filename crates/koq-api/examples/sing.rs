@@ -68,6 +68,8 @@ fn main() {
         "nota {} precisão {:.4} cobertura {:.4} pulos {} douradas {}/{} desvio {:?}",
         o.points, o.precision, o.coverage, o.jumps, o.golden, o.golden_total, o.cents
     );
-    let saved = stage.save(true).map(|s| (s.removed, s.session, s.upload));
+    let saved = stage
+        .save(true, true)
+        .map(|s| (s.removed, s.session, s.upload));
     println!("gravações antigas apagadas, sessão, ranking online: {saved:?}");
 }

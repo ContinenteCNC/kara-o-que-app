@@ -683,6 +683,29 @@ impl Db {
         self.set_flag("auto_voice", on)
     }
 
+    /// "Não perguntar de novo" ao enviar pelo resultado, por conta (a voz é de cada pessoa): mandar a nota com a voz, e
+    /// as notas com a letra das músicas criadas aqui (`None` = ainda não respondeu).
+    pub fn sharing(&self, account: &str) -> Result<(bool, Option<bool>)> {
+        let voice = self.flag(&format!("share_voice:{account}"))?;
+        Ok((
+            voice == Some(true),
+            self.flag(&format!("share_txt:{account}"))?,
+        ))
+    }
+
+    pub fn set_sharing(&self, account: &str, voice: bool, txt: Option<bool>) -> Result<()> {
+        self.set_flag(&format!("share_voice:{account}"), voice)?;
+        let key = format!("share_txt:{account}");
+        match txt {
+            Some(on) => self.set_flag(&key, on),
+            None => {
+                self.sql
+                    .execute("DELETE FROM settings WHERE key = ?1", [key])?;
+                Ok(())
+            }
+        }
+    }
+
     fn flag(&self, key: &str) -> Result<Option<bool>> {
         let value: Option<String> = self
             .sql
@@ -1756,6 +1779,12 @@ mod tests {
             }
             assert_eq!(db.auto_voice().unwrap(), starts, "{old:?}");
             db.set_auto_voice(!starts).unwrap();
+            assert_eq!(db.sharing("u-0").unwrap(), (false, None));
+            db.set_sharing("u-0", true, Some(false)).unwrap();
+            assert_eq!(db.sharing("u-0").unwrap(), (true, Some(false)));
+            assert_eq!(db.sharing("u-1").unwrap(), (false, None), "por conta");
+            db.set_sharing("u-0", false, None).unwrap();
+            assert_eq!(db.sharing("u-0").unwrap(), (false, None));
             assert_eq!(db.auto_voice().unwrap(), !starts);
         }
     }

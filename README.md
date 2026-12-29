@@ -129,8 +129,8 @@ Depois de **Continuar**, a última tela antes do canto pergunta quem vai cantar,
 
 No fim aparecem a nota, as douradas, a afinação média (o quanto você ficou perto do centro das notas), a melhor frase e o placar daquela música.
 
-- **Salvar** guarda a nota no placar. **Descartar** joga a sessão fora. Se você pulou trechos, dá para escolher **Salvar no placar** ou **Salvar fora do placar** (só no histórico).
-- **Enviar ao placar mundial** aparece quando o usuário tem conta. A nota vai junto com a sua voz gravada e a curva do que você cantou, e o programa pergunta antes; sem a voz, a nota não vai. Se você já tem lá uma nota igual ou maior, o botão fica cinza.
+- **Salvar e enviar ao placar mundial** é o botão principal quando a nota pode ir ao placar mundial (o usuário tem conta e a nota passa da que ele já tem lá). A nota vai junto com a sua voz gravada e a curva do que você cantou. Antes, uma janela explica o que vai e, se a música foi criada aqui, oferece compartilhar também as notas e a letra. Com **Não perguntar de novo** marcada, da próxima vez vai direto; para voltar atrás, use **Voltar a perguntar**, em Configurações > Placar mundial.
+- **Só salvar** (ou **Salvar**, quando a nota não pode ir ao placar mundial) guarda a nota só no seu computador. **Descartar** joga a sessão fora. Se você pulou trechos, dá para escolher **Salvar no placar** ou **Salvar fora do placar** (só no histórico).
 - **Cantar de novo** recomeça a mesma música, com a mesma pessoa.
 - **Evolução** mostra o gráfico das suas notas nessa música (veja o passo 8).
 

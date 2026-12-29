@@ -5,7 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import '../online.dart';
 import '../rows.dart';
 import '../src/rust/api/exercise.dart' show ScaleRequest, scaleOfChart;
-import '../src/rust/api/online.dart' show UploadStatus, shareTargets;
+import '../src/rust/api/online.dart'
+    show
+        ShareTarget,
+        Sharing,
+        UploadStatus,
+        autoVoice,
+        setSharing,
+        shareTargets,
+        sharing;
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/share.dart';
 import '../texts.dart';
@@ -19,9 +27,169 @@ import 'scores.dart' show uploadText;
 String _why(Object e) =>
     e is OnlineError ? onlineProblemText(e) : problemText(e).$1;
 
-/// Manda uma sessão ao placar mundial. Pergunta sempre: a nota vai com a voz da pessoa. Devolve o estado depois da
-/// tentativa; `null` = desistiu, não dava ou falhou (o motivo já foi mostrado). [better] = a nota igual ou maior que a
-/// pessoa já tem lá nesta música: só diz isso.
+/// O que vai ao placar mundial além da nota e da voz: o `.txt` da música, se foi criada aqui e a pessoa deixou.
+typedef SendPlan = ({ShareTarget target, String? txt});
+
+/// Os botões de [askShare] que não mandam nada.
+enum Declined { onlySave, cancel }
+
+/// Pergunta o que mandar, numa janela só: a nota com a voz e, se a música foi criada aqui, as notas e a letra. O que a
+/// pessoa mandou lembrar não é perguntado de novo; sem nada a perguntar, nem abre. [atResult] = o outro botão é "Só
+/// salvar"; [offer] = o [txtToOffer] já pedido. Devolve um [SendPlan] ou um [Declined].
+Future<Object> askShare(
+  BuildContext context,
+  ShareTarget target, {
+  required bool atResult,
+  Future<String?>? offer,
+}) async {
+  final (known, always, made) = await (
+    sharing(account: target.account),
+    autoVoice(),
+    offer ?? txtToOffer(target),
+  ).wait;
+  final voice = known.voice || always;
+  final txt = known.txt;
+  if (voice && (made == null || txt != null)) {
+    return (target: target, txt: txt == true ? made : null);
+  }
+  if (!context.mounted) return Declined.cancel;
+  final answer = await showDialog<Object>(
+    context: context,
+    builder: (_) => _ShareDialog(
+      username: target.username,
+      voice: !voice,
+      txt: made == null ? null : txt ?? true,
+      atResult: atResult,
+    ),
+  );
+  if (answer is! _Answer) return answer ?? Declined.cancel;
+  if (answer.remember) {
+    await setSharing(
+      account: target.account,
+      answer: Sharing(
+        voice: known.voice || !voice,
+        txt: made == null ? txt : answer.txt,
+      ),
+    );
+  }
+  return (target: target, txt: answer.txt ? made : null);
+}
+
+/// O `.txt` a oferecer: de uma música criada aqui, que a conta ainda não compartilha.
+Future<String?> txtToOffer(ShareTarget t) async {
+  try {
+    final txt = await txtToShare(hash: t.songHash);
+    if (txt == null) return null;
+    final shared = await Online.instance
+        .sharedTxts(t.account)
+        .timeout(const Duration(seconds: 4));
+    return shared == null || shared.contains(t.songHash) ? null : txt;
+  } catch (_) {
+    // Sem internet: dá para compartilhar depois, em Placar > Mundial.
+    return null;
+  }
+}
+
+typedef _Answer = ({bool txt, bool remember});
+
+class _ShareDialog extends StatefulWidget {
+  const _ShareDialog({
+    required this.username,
+    required this.voice,
+    required this.txt,
+    required this.atResult,
+  });
+
+  final String username;
+
+  /// Falta autorizar a nota com a voz (senão, só as notas e a letra).
+  final bool voice;
+
+  /// A caixa das notas e da letra, marcada ou não; `null` = a música não foi criada aqui.
+  final bool? txt;
+  final bool atResult;
+
+  @override
+  State<_ShareDialog> createState() => _ShareDialogState();
+}
+
+class _ShareDialogState extends State<_ShareDialog> {
+  late bool _txt = widget.txt ?? false;
+
+  /// Só vale se a pessoa compartilhar.
+  bool _remember = false;
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    backgroundColor: Palco.surface,
+    title: Text(
+      widget.voice ? tr.shareAsk : tr.txtAsk,
+      style: sora(22, FontWeight.w700),
+    ),
+    content: SizedBox(
+      width: 500,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (widget.voice)
+              Text(tr.shareDetail, style: inter(15, color: Palco.secondary)),
+            const SizedBox(height: 10),
+            if (widget.txt != null)
+              _check(
+                tr.shareTxtToo,
+                tr.shareTxtWhy,
+                _txt,
+                (on) => setState(() => _txt = on),
+              ),
+            _check(
+              tr.shareNoAsk,
+              tr.shareNoAskHint(widget.username),
+              _remember,
+              (on) => setState(() => _remember = on),
+            ),
+          ],
+        ),
+      ),
+    ),
+    actions: [
+      StageButton(
+        widget.atResult ? tr.saveOnly : tr.cancel,
+        onPressed: () => Navigator.pop(
+          context,
+          widget.atResult ? Declined.onlySave : Declined.cancel,
+        ),
+      ),
+      StageButton(
+        tr.txtYes,
+        icon: Icons.cloud_upload_outlined,
+        primary: true,
+        autofocus: true,
+        onPressed: () =>
+            Navigator.pop(context, (txt: _txt, remember: _remember)),
+      ),
+    ],
+  );
+
+  Widget _check(
+    String title,
+    String hint,
+    bool value,
+    ValueChanged<bool> onChanged,
+  ) => CheckboxListTile(
+    value: value,
+    onChanged: (on) => onChanged(on ?? false),
+    controlAffinity: ListTileControlAffinity.leading,
+    contentPadding: EdgeInsets.zero,
+    activeColor: Palco.coral,
+    title: Text(title, style: inter(15, weight: FontWeight.w600)),
+    subtitle: Text(hint, style: inter(13, color: Palco.secondary)),
+  );
+}
+
+/// Manda uma sessão já salva ao placar mundial. Devolve o estado depois da tentativa; `null` = desistiu, não dava ou
+/// falhou (o motivo já foi mostrado). [better] = a nota igual ou maior que a pessoa já tem lá nesta música: só diz isso.
 Future<UploadStatus?> sendOnline(
   BuildContext context,
   int session,
@@ -36,20 +204,33 @@ Future<UploadStatus?> sendOnline(
     tell(context, tr.shareBetter(points(better)));
     return null;
   }
-  final yes = await confirm(
-    context,
-    title: tr.shareAsk,
-    detail: tr.shareDetail,
-    yes: tr.shareYes,
-  );
-  if (!yes || !context.mounted) return null;
+  try {
+    final targets = await shareTargets(sessions: Int64List.fromList([session]));
+    if (!context.mounted) return null;
+    if (targets.isEmpty) {
+      tell(context, uploadText(UploadStatus.noAccount));
+      return null;
+    }
+    final plan = await askShare(context, targets.first, atResult: false);
+    if (plan is! SendPlan || !context.mounted) return null;
+    return await sendPlan(context, session, plan);
+  } catch (e) {
+    if (context.mounted) tell(context, _why(e));
+    return null;
+  }
+}
+
+/// Manda a sessão e o que mais a pessoa deixou, dizendo o resultado. `null` = falhou.
+Future<UploadStatus?> sendPlan(
+  BuildContext context,
+  int session,
+  SendPlan plan,
+) async {
   tell(context, tr.shareWorking);
   try {
     final after = await Online.instance.send(session);
-    if (context.mounted) tell(context, uploadText(after));
-    if (after == UploadStatus.sent && context.mounted) {
-      await _offerTxt(context, session);
-    }
+    final said = await sendTxt(plan, after);
+    if (context.mounted) tell(context, said);
     return after;
   } catch (e) {
     if (context.mounted) tell(context, _why(e));
@@ -57,28 +238,17 @@ Future<UploadStatus?> sendOnline(
   }
 }
 
-/// Depois de mandar a sessão de uma música criada aqui: a pessoa quer compartilhar também o `.txt` dela?
-Future<void> _offerTxt(BuildContext context, int session) async {
-  try {
-    final targets = await shareTargets(sessions: Int64List.fromList([session]));
-    final t = targets.firstOrNull;
-    if (t == null || await txtToShare(hash: t.songHash) == null) return;
-    final shared = await Online.instance.sharedTxts(t.account);
-    if (shared == null || shared.contains(t.songHash)) return;
-    if (!context.mounted) return;
-    await shareSongTxt(context, t.account, t.songHash);
-  } catch (_) {
-    // A nota já foi: dá para compartilhar depois, em Placar > Mundial.
+/// Depois da nota, as notas e a letra, se a pessoa deixou. O servidor só as aceita com a sessão lá. Devolve o que dizer.
+Future<String> sendTxt(SendPlan plan, UploadStatus after) async {
+  final (:target, :txt) = plan;
+  if (txt == null) return uploadText(after);
+  if (after == UploadStatus.sent) {
+    try {
+      await Online.instance.shareTxt(target.account, target.songHash, txt);
+      return tr.sentWithTxt;
+    } catch (_) {}
   }
-}
-
-/// O `.txt` que quem criou a música compartilhou; sem ele ainda dá para ouvir a voz.
-Future<String?> _sharedTxt(String hash) async {
-  try {
-    return await Online.instance.songTxt(hash);
-  } catch (_) {
-    return null;
-  }
+  return '${uploadText(after)}. ${tr.txtLater}';
 }
 
 /// Compartilha o `.txt` da música com estas notas, se a pessoa autorizar. `true` = foi.
@@ -93,6 +263,7 @@ Future<bool> shareSongTxt(
     detail: tr.txtDetail,
     yes: tr.txtYes,
     no: tr.txtNo,
+    yesFirst: true,
   );
   if (!yes || !context.mounted) return false;
   return _changeTxt(context, tr.txtDone, () async {
@@ -100,6 +271,15 @@ Future<bool> shareSongTxt(
     if (txt == null) throw const OnlineError(OnlineProblem.other);
     await Online.instance.shareTxt(account, hash, txt);
   });
+}
+
+/// O `.txt` que quem criou a música compartilhou; sem ele ainda dá para ouvir a voz.
+Future<String?> _sharedTxt(String hash) async {
+  try {
+    return await Online.instance.songTxt(hash);
+  } catch (_) {
+    return null;
+  }
 }
 
 /// Tira do ar o `.txt` compartilhado. `true` = saiu.

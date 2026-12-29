@@ -7,7 +7,8 @@ import '../rows.dart';
 import '../online.dart';
 import '../src/rust/api.dart';
 import '../src/rust/api/library.dart';
-import '../src/rust/api/online.dart' show autoVoice, setAutoVoice;
+import '../src/rust/api/online.dart'
+    show Sharing, autoVoice, setAutoVoice, sharing;
 import '../src/rust/api/prepare.dart';
 import '../src/rust/api/recordings.dart';
 import '../src/rust/api/settings.dart';
@@ -163,8 +164,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         voiceSettings(),
         autoVoice(),
       ).wait;
+      final kept = {
+        for (final a in Online.instance.accounts.value)
+          a.id: await sharing(account: a.id),
+      };
       if (!mounted) return;
       setState(() {
+        _kept = kept;
         _s = s;
         _devices = devs;
         _singers = people.all;
@@ -528,6 +534,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context,
       auto: _auto,
       onAuto: _setAuto,
+      remembered: _kept,
       changed: _load,
     ),
     _Category.singers => [
@@ -553,6 +560,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   /// O envio automático, com a voz, de todas as contas.
   bool _auto = false;
+
+  /// O que cada conta mandou lembrar ao enviar pelo resultado.
+  Map<String, Sharing> _kept = const {};
 
   Future<void> _setAuto(bool on) async {
     if (on && !await askAutoVoice(context)) return;

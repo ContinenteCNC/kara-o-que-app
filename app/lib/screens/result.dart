@@ -17,8 +17,9 @@ class ResultScreen extends StatelessWidget {
     required this.open,
     required this.outcome,
     required this.onSave,
+    required this.onSaveAndSend,
     required this.onSendOnline,
-    required this.onAutoSettings,
+    required this.onSettings,
     required this.onDiscard,
     required this.onAgain,
     required this.onLibrary,
@@ -27,13 +28,18 @@ class ResultScreen extends StatelessWidget {
 
   final OpenSong open;
   final Outcome outcome;
+
+  /// Só salva, sem mandar a lugar nenhum.
   final void Function(bool ranked) onSave;
 
-  /// Enviar ao placar mundial, depois de salvar.
+  /// Salva e manda ao placar mundial.
+  final VoidCallback onSaveAndSend;
+
+  /// Tentar de novo o envio de uma sessão salva.
   final VoidCallback onSendOnline;
 
-  /// Abre a opção do envio automático em Configurações.
-  final VoidCallback onAutoSettings;
+  /// Salva sem mandar e abre as opções do placar mundial em Configurações.
+  final VoidCallback onSettings;
   final VoidCallback onDiscard;
   final VoidCallback onAgain;
   final VoidCallback onLibrary;
@@ -53,10 +59,14 @@ class ResultScreen extends StatelessWidget {
 
   bool get _dimSend => open.better != null;
 
-  bool get _autoSent =>
-      open.saved &&
-      open.autoSent &&
-      (open.upload == UploadStatus.sent || open.upload == UploadStatus.pending);
+  /// "Salvar e enviar" é o botão principal; senão, só dá para salvar.
+  bool get _saveAndSend =>
+      !open.saved &&
+      outcome.upload == UploadStatus.ready &&
+      open.better == null;
+
+  /// Vai sem perguntar: o envio automático está ligado ou a pessoa mandou lembrar a resposta.
+  bool get _noAsk => _saveAndSend && open.noAsk;
 
   @override
   Widget build(BuildContext context) {
@@ -69,9 +79,10 @@ class ResultScreen extends StatelessWidget {
           on(LogicalKeyboardKey.keyS): () => onSave(true),
           if (_choose) on(LogicalKeyboardKey.keyF): () => onSave(false),
           on(LogicalKeyboardKey.keyD): onDiscard,
+          if (_saveAndSend) on(LogicalKeyboardKey.keyO): onSaveAndSend,
+          if (_noAsk) on(LogicalKeyboardKey.keyA): onSettings,
         },
         if (_canSend) on(LogicalKeyboardKey.keyO): onSendOnline,
-        if (_autoSent) on(LogicalKeyboardKey.keyA): onAutoSettings,
         on(LogicalKeyboardKey.keyC): onAgain,
         on(LogicalKeyboardKey.keyE): ?onEvolution,
         on(LogicalKeyboardKey.escape): onLibrary,
@@ -79,7 +90,8 @@ class ResultScreen extends StatelessWidget {
       child: StagePage(
         keys: [
           if (!saved) ...[
-            ('S', tr.keySave),
+            if (_saveAndSend) ('O', tr.keySaveSend),
+            ('S', _saveAndSend ? tr.keySaveOnly : tr.keySave),
             if (_choose) ('F', tr.keySaveOff),
             ('D', tr.keyDiscard),
           ],
@@ -208,14 +220,28 @@ class ResultScreen extends StatelessWidget {
                   onPressed: onLibrary,
                 )
               else ...[
+                // O mesmo botão, com o foco, quando se descobre que a nota não entraria.
                 StageButton(
-                  _choose ? tr.saveOn : tr.save,
-                  letter: 'S',
-                  icon: Icons.check_rounded,
+                  _saveAndSend
+                      ? tr.saveSend
+                      : _choose
+                      ? tr.saveOn
+                      : tr.save,
+                  key: const ValueKey('salvar'),
+                  letter: _saveAndSend ? 'O' : 'S',
+                  icon: _saveAndSend
+                      ? Icons.cloud_upload_outlined
+                      : Icons.check_rounded,
                   primary: true,
                   autofocus: true,
-                  onPressed: () => onSave(true),
+                  onPressed: _saveAndSend ? onSaveAndSend : () => onSave(true),
                 ),
+                if (_saveAndSend)
+                  StageButton(
+                    tr.saveOnly,
+                    letter: 'S',
+                    onPressed: () => onSave(true),
+                  ),
                 if (_choose)
                   StageButton(
                     tr.saveOff,
@@ -255,7 +281,7 @@ class ResultScreen extends StatelessWidget {
                 : (outcome.recorded ? tr.saveBothHint : tr.saveScoreHint),
             style: inter(13, color: Palco.secondary),
           ),
-          if (saved ? _onlineLine() : null case (final text, final color))
+          if (_onlineLine() case (final text, final color))
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Row(
@@ -264,12 +290,12 @@ class ResultScreen extends StatelessWidget {
                   Flexible(
                     child: Text(text, style: inter(13, color: color)),
                   ),
-                  if (_autoSent)
+                  if (_noAsk)
                     InkWell(
                       canRequestFocus: false,
-                      onTap: onAutoSettings,
+                      onTap: onSettings,
                       child: Mnemonic(
-                        tr.autoVoiceSettings,
+                        tr.shareSettings,
                         letter: 'A',
                         style: inter(13, color: Palco.secondary),
                       ),
@@ -316,28 +342,34 @@ class ResultScreen extends StatelessWidget {
     );
   }
 
-  /// Onde a nota está no ranking online, depois de salva.
-  (String, Color)? _onlineLine() => switch (open.upload) {
-    UploadStatus.pending => (tr.uploadPending, Palco.secondary),
-    UploadStatus.sent => (tr.uploadSent, Palco.good),
-    UploadStatus.refused => (tr.uploadRefused, Palco.secondary),
-    UploadStatus.noSummary => (tr.uploadNoSummary, Palco.secondary),
-    // Só para quem tem conta: aos outros o placar mundial não interessa.
-    UploadStatus.noRecording when open.singer.account != null => (
-      tr.uploadNoRecording,
-      Palco.secondary,
-    ),
-    UploadStatus.noCurve => (tr.uploadNoCurve, Palco.secondary),
-    UploadStatus.notEligible when _jumped && !_offBoard => (
-      tr.whyJumped,
-      Palco.secondary,
-    ),
-    UploadStatus.noAccount when Online.instance.available => (
-      tr.uploadNoAccount,
-      Palco.secondary,
-    ),
-    _ => null,
-  };
+  /// Onde a nota está no ranking online, ou o que falta para ela ir.
+  (String, Color)? _onlineLine() =>
+      switch (open.saved ? open.upload : outcome.upload) {
+        _ when _noAsk => (tr.shareNoAskLine, Palco.secondary),
+        UploadStatus.ready when !open.saved && open.better != null => (
+          tr.shareBetter(points(open.better!)),
+          Palco.secondary,
+        ),
+        UploadStatus.pending => (tr.uploadPending, Palco.secondary),
+        UploadStatus.sent => (tr.uploadSent, Palco.good),
+        UploadStatus.refused => (tr.uploadRefused, Palco.secondary),
+        UploadStatus.noSummary => (tr.uploadNoSummary, Palco.secondary),
+        // Só para quem tem conta: aos outros o placar mundial não interessa.
+        UploadStatus.noRecording when open.singer.account != null => (
+          tr.uploadNoRecording,
+          Palco.secondary,
+        ),
+        UploadStatus.noCurve => (tr.uploadNoCurve, Palco.secondary),
+        UploadStatus.notEligible when _jumped && !_offBoard => (
+          tr.whyJumped,
+          Palco.secondary,
+        ),
+        UploadStatus.noAccount when Online.instance.available => (
+          tr.uploadNoAccount,
+          Palco.secondary,
+        ),
+        _ => null,
+      };
 
   Widget _bar(String label, double value, Color color) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 7),

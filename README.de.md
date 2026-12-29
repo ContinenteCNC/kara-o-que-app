@@ -129,8 +129,8 @@ Nach **Weiter** fragt der letzte Bildschirm vor dem Singen bei jedem Lied, wer s
 
 Am Ende siehst du Punkte, goldene Noten, die durchschnittliche Intonation (wie nah du an der Mitte der Noten warst), die beste Zeile und die Bestenliste des Lieds.
 
-- **Speichern** nimmt die Punkte in die Wertung auf. **Verwerfen** wirft die Sitzung weg. Hast du Stellen übersprungen, kannst du **In der Wertung speichern** oder **Außerhalb der Wertung speichern** (nur im Verlauf) wählen.
-- **An die Weltrangliste senden** erscheint, wenn der Benutzer ein Konto hat. Die Punkte gehen zusammen mit deiner aufgenommenen Stimme und der Kurve deines Gesangs, und das Programm fragt vorher; ohne die Stimme gehen die Punkte nicht. Hast du dort schon gleich viele oder mehr Punkte, ist der Knopf grau.
+- **Speichern und an die Weltrangliste senden** ist der Hauptknopf, wenn die Punkte an die Weltrangliste gehen können (der Benutzer hat ein Konto und übertrifft seine Punkte dort). Die Punkte gehen zusammen mit deiner aufgenommenen Stimme und der Kurve deines Gesangs. Vorher erklärt ein Fenster, was gesendet wird, und bietet bei hier erstellten Liedern an, auch Noten und Text zu teilen. Ist **Nicht mehr fragen** angekreuzt, geht es beim nächsten Mal direkt; rückgängig mit **Wieder fragen** unter Einstellungen > Weltrangliste.
+- **Nur speichern** (oder **Speichern**, wenn die Punkte nicht an die Weltrangliste gehen können) behält die Punkte nur auf deinem Computer. **Verwerfen** wirft die Sitzung weg. Hast du Stellen übersprungen, kannst du **In der Wertung speichern** oder **Außerhalb der Wertung speichern** (nur im Verlauf) wählen.
 - **Nochmal singen** beginnt dasselbe Lied mit derselben Person von vorn.
 - **Entwicklung** zeigt das Diagramm deiner Punkte bei diesem Lied (siehe Schritt 8).
 

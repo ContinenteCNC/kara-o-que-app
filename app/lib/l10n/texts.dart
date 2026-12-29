@@ -4794,12 +4794,6 @@ abstract class Texts {
   /// **'A nota vai junto com a sua voz gravada e a curva do que você cantou. Quem tiver uma conta poderá ouvir. A música não é enviada. Sem a voz, a nota não vai. Fica no placar só a sua melhor sessão em cada música, e você pode tirá-la quando quiser, em Placar > Mundial; quem já ouviu pode ter ficado com uma cópia.'**
   String get shareDetail;
 
-  /// No description provided for @shareYes.
-  ///
-  /// In pt, this message translates to:
-  /// **'Enviar nota e voz'**
-  String get shareYes;
-
   /// No description provided for @shareWorking.
   ///
   /// In pt, this message translates to:
@@ -5004,6 +4998,102 @@ abstract class Texts {
   /// **'Quem criou esta música compartilhou as notas e a letra. O programa pode baixar o som do YouTube e separar a voz agora. A sessão abre sozinha no fim. Ou ouça já só a voz, com a curva.'**
   String get hearMissingMade;
 
+  /// No description provided for @saveSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar e enviar ao placar mundial'**
+  String get saveSend;
+
+  /// No description provided for @saveOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só salvar'**
+  String get saveOnly;
+
+  /// No description provided for @keySaveSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'salvar e enviar'**
+  String get keySaveSend;
+
+  /// No description provided for @keySaveOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'só salvar'**
+  String get keySaveOnly;
+
+  /// No description provided for @shareTxtToo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar também as notas e a letra'**
+  String get shareTxtToo;
+
+  /// No description provided for @shareTxtWhy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você criou esta música aqui: assim outras pessoas podem cantá-la. Vão as notas, a letra, o título, o artista e o link do YouTube; o áudio, não. Marque só se puder divulgar essa letra.'**
+  String get shareTxtWhy;
+
+  /// No description provided for @shareNoAsk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não perguntar de novo'**
+  String get shareNoAsk;
+
+  /// No description provided for @shareNoAskHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembra esta resposta para a conta {name}. Para mudar: Configurações > Placar mundial.'**
+  String shareNoAskHint(String name);
+
+  /// No description provided for @shareNoAskLine.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vai ao placar mundial com a sua voz, sem perguntar.'**
+  String get shareNoAskLine;
+
+  /// No description provided for @shareSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajustar'**
+  String get shareSettings;
+
+  /// No description provided for @shareKeptVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'\"Salvar e enviar\" manda a nota e a voz sem perguntar.'**
+  String get shareKeptVoice;
+
+  /// No description provided for @shareKeptTxt.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas e a letra das músicas criadas aqui vão junto.'**
+  String get shareKeptTxt;
+
+  /// No description provided for @shareKeptNoTxt.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas e a letra das músicas criadas aqui não vão.'**
+  String get shareKeptNoTxt;
+
+  /// No description provided for @shareAskAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar a perguntar'**
+  String get shareAskAgain;
+
+  /// No description provided for @sentWithTxt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviada ao placar mundial, com as notas e a letra'**
+  String get sentWithTxt;
+
+  /// No description provided for @txtLater.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notas e a letra não foram: compartilhe depois em Placar > Mundial'**
+  String get txtLater;
+
   /// No description provided for @withdrawThis.
   ///
   /// In pt, this message translates to:
@@ -5075,12 +5165,6 @@ abstract class Texts {
   /// In pt, this message translates to:
   /// **'Autorizar'**
   String get autoVoiceYes;
-
-  /// No description provided for @autoVoiceSettings.
-  ///
-  /// In pt, this message translates to:
-  /// **'Ajustar o envio automático'**
-  String get autoVoiceSettings;
 
   /// No description provided for @withdrawWho.
   ///

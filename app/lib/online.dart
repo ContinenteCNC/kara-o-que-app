@@ -732,15 +732,19 @@ class Online {
   /// Das [sessions], as que não entrariam no placar mundial porque a pessoa já tem lá uma nota igual ou maior na
   /// música, com essa nota. Sem internet, a sessão fica de fora: quem decide é o servidor, no envio.
   Future<Map<int, int>> better(Iterable<int> sessions) async {
-    final songs = <String, List<local.ShareTarget>>{};
     try {
-      for (final t in await local.shareTargets(
-        sessions: bridge.Int64List.fromList([...sessions]),
-      )) {
-        songs.putIfAbsent(t.songHash, () => []).add(t);
-      }
+      final all = bridge.Int64List.fromList([...sessions]);
+      return await betterThan(await local.shareTargets(sessions: all));
     } catch (_) {
       return const {};
+    }
+  }
+
+  /// [better], para quem já tem os dados das sessões (a que ainda não foi salva tem o número 0).
+  Future<Map<int, int>> betterThan(List<local.ShareTarget> targets) async {
+    final songs = <String, List<local.ShareTarget>>{};
+    for (final t in targets) {
+      songs.putIfAbsent(t.songHash, () => []).add(t);
     }
     final found = <int, int>{};
     Future<void> look(String hash, List<local.ShareTarget> all) async {

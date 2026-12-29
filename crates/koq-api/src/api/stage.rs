@@ -219,6 +219,9 @@ pub struct Outcome {
     /// Convidado: a nota fica só no histórico, fora do placar.
     pub guest: bool,
     pub recorded: bool,
+    /// O estado no placar mundial se for salva agora, e de quem ela é lá (`session` 0: ainda não existe).
+    pub upload: super::online::UploadStatus,
+    pub target: Option<super::online::ShareTarget>,
     pub previous_best: Option<i64>,
     pub places: Vec<Place>,
 }
@@ -347,9 +350,10 @@ impl Stage {
         self.0.outcome()
     }
 
-    /// Guarda a sessão e a gravação, se houver.
-    pub fn save(&self, ranked: bool) -> Result<Saved, AppError> {
-        self.0.save(ranked)
+    /// Guarda a sessão e a gravação, se houver. `auto`: com o envio automático ligado, já entra na fila; "Só salvar"
+    /// manda `false`.
+    pub fn save(&self, ranked: bool, auto: bool) -> Result<Saved, AppError> {
+        self.0.save(ranked, auto)
     }
 
     pub fn discard(&self) {

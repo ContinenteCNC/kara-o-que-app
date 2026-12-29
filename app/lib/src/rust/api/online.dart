@@ -8,8 +8,8 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `logins_file`, `status_of`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `eq`, `fmt`
+// These functions are ignored because they are not marked as `pub`: `logins_file`, `status_before`, `status_of`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
 
 /// Liga o cantor à conta em que se entrou. Daqui em diante as notas dele que valem vão para a fila.
 Future<void> linkSinger({
@@ -75,6 +75,15 @@ Future<bool> autoVoice() => RustLib.instance.api.crateApiOnlineAutoVoice();
 
 Future<void> setAutoVoice({required bool on_}) =>
     RustLib.instance.api.crateApiOnlineSetAutoVoice(on_: on_);
+
+Future<Sharing> sharing({required String account}) =>
+    RustLib.instance.api.crateApiOnlineSharing(account: account);
+
+Future<void> setSharing({required String account, required Sharing answer}) =>
+    RustLib.instance.api.crateApiOnlineSetSharing(
+      account: account,
+      answer: answer,
+    );
 
 /// O servidor recusou de vez (`code` = o `hint` do erro). Falta de rede NÃO chama isto: a nota fica na fila.
 Future<void> uploadRefused({
@@ -169,6 +178,28 @@ class ShareTarget {
           username == other.username &&
           songHash == other.songHash &&
           points == other.points;
+}
+
+/// O que a conta mandou lembrar com "Não perguntar de novo".
+class Sharing {
+  /// Mandar a nota com a voz, em "Salvar e enviar".
+  final bool voice;
+
+  /// E as notas com a letra das músicas criadas aqui; `None` = ainda não respondeu.
+  final bool? txt;
+
+  const Sharing({required this.voice, this.txt});
+
+  @override
+  int get hashCode => voice.hashCode ^ txt.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Sharing &&
+          runtimeType == other.runtimeType &&
+          voice == other.voice &&
+          txt == other.txt;
 }
 
 /// Uma nota esperando envio, pronta para `submit_session`. A voz vem de [`super::share::share_files`].

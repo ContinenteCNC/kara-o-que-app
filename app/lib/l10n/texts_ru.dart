@@ -2688,9 +2688,6 @@ class TextsRu extends Texts {
       'Результат уходит вместе с записью вашего голоса и кривой того, что вы спели. Послушать сможет любой, у кого есть учётная запись. Песня не отправляется. Без голоса результат не уходит. В рейтинге остаётся только ваша лучшая сессия по каждой песне, и её можно убрать в любой момент в Очки > Мир; у тех, кто уже слушал, могла остаться копия.';
 
   @override
-  String get shareYes => 'Отправить результат и голос';
-
-  @override
   String get shareWorking => 'Отправка результата и голоса…';
 
   @override
@@ -2807,6 +2804,62 @@ class TextsRu extends Texts {
       'Автор этой песни поделился нотами и текстом. Программа может сейчас скачать звук с YouTube и отделить голос. В конце сессия откроется сама. Или послушайте сразу только голос, с кривой.';
 
   @override
+  String get saveSend => 'Сохранить и отправить в мировой рейтинг';
+
+  @override
+  String get saveOnly => 'Только сохранить';
+
+  @override
+  String get keySaveSend => 'сохранить и отправить';
+
+  @override
+  String get keySaveOnly => 'только сохранить';
+
+  @override
+  String get shareTxtToo => 'Поделиться также нотами и текстом';
+
+  @override
+  String get shareTxtWhy =>
+      'Эта песня создана здесь: так её смогут петь другие. Отправляются ноты, текст, название, исполнитель и ссылка на YouTube, но не звук. Отмечайте, только если вам можно публиковать этот текст.';
+
+  @override
+  String get shareNoAsk => 'Больше не спрашивать';
+
+  @override
+  String shareNoAskHint(String name) {
+    return 'Запомнит ответ для учётной записи $name. Изменить: Настройки > Мировой рейтинг.';
+  }
+
+  @override
+  String get shareNoAskLine =>
+      'Уйдёт в мировой рейтинг с вашим голосом, без вопросов.';
+
+  @override
+  String get shareSettings => 'Настроить';
+
+  @override
+  String get shareKeptVoice =>
+      '«Сохранить и отправить» отправляет результат и голос без вопросов.';
+
+  @override
+  String get shareKeptTxt =>
+      'Ноты и текст созданных здесь песен отправляются тоже.';
+
+  @override
+  String get shareKeptNoTxt =>
+      'Ноты и текст созданных здесь песен не отправляются.';
+
+  @override
+  String get shareAskAgain => 'Снова спрашивать';
+
+  @override
+  String get sentWithTxt => 'Отправлено в мировой рейтинг, с нотами и текстом';
+
+  @override
+  String get txtLater =>
+      'Ноты и текст не отправлены: поделитесь позже в «Очки > Мир»';
+
+  @override
   String get withdrawThis => 'Убрать из мирового рейтинга';
 
   @override
@@ -2847,9 +2900,6 @@ class TextsRu extends Texts {
 
   @override
   String get autoVoiceYes => 'Разрешить';
-
-  @override
-  String get autoVoiceSettings => 'Настроить автоматическую отправку';
 
   @override
   String get withdrawWho => 'Какую сессию убрать?';

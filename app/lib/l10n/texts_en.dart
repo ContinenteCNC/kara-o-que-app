@@ -2686,9 +2686,6 @@ class TextsEn extends Texts {
       'The score goes together with your recorded voice and the curve of what you sang. Anyone with an account will be able to listen. The song is not sent. Without the voice, the score does not go. Only your best session in each song stays in the ranking, and you can remove it at any time, in Scores > World; people who already listened may have kept a copy.';
 
   @override
-  String get shareYes => 'Send score and voice';
-
-  @override
   String get shareWorking => 'Sending the score and the voice…';
 
   @override
@@ -2805,6 +2802,63 @@ class TextsEn extends Texts {
       'The person who created this song shared its notes and lyrics. The program can download the sound from YouTube and separate the voice now. The session opens by itself at the end. Or listen now to the voice only, with the curve.';
 
   @override
+  String get saveSend => 'Save and send to the world ranking';
+
+  @override
+  String get saveOnly => 'Save only';
+
+  @override
+  String get keySaveSend => 'save and send';
+
+  @override
+  String get keySaveOnly => 'save only';
+
+  @override
+  String get shareTxtToo => 'Also share the notes and lyrics';
+
+  @override
+  String get shareTxtWhy =>
+      'You created this song here: this lets other people sing it. It sends the notes, the lyrics, the title, the artist and the YouTube link, not the audio. Check it only if you are allowed to publish these lyrics.';
+
+  @override
+  String get shareNoAsk => 'Don’t ask again';
+
+  @override
+  String shareNoAskHint(String name) {
+    return 'Remembers this answer for the account $name. To change it: Settings > World ranking.';
+  }
+
+  @override
+  String get shareNoAskLine =>
+      'It goes to the world ranking with your voice, without asking.';
+
+  @override
+  String get shareSettings => 'Adjust';
+
+  @override
+  String get shareKeptVoice =>
+      '“Save and send” sends the score and the voice without asking.';
+
+  @override
+  String get shareKeptTxt =>
+      'The notes and lyrics of songs created here go along.';
+
+  @override
+  String get shareKeptNoTxt =>
+      'The notes and lyrics of songs created here are not sent.';
+
+  @override
+  String get shareAskAgain => 'Ask again';
+
+  @override
+  String get sentWithTxt =>
+      'Sent to the world ranking, with the notes and lyrics';
+
+  @override
+  String get txtLater =>
+      'The notes and lyrics were not sent: share them later in Scores > World';
+
+  @override
   String get withdrawThis => 'Remove from the world ranking';
 
   @override
@@ -2845,9 +2899,6 @@ class TextsEn extends Texts {
 
   @override
   String get autoVoiceYes => 'Allow';
-
-  @override
-  String get autoVoiceSettings => 'Automatic sending settings';
 
   @override
   String get withdrawWho => 'Remove which session?';
