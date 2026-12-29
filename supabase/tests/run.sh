@@ -21,3 +21,6 @@ psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f tests/voice_required_test.sql
 psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f tests/swiftf0_before.sql
 for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_swiftf0.sql 2>/dev/null; done
 psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f tests/swiftf0_test.sql
+# O .txt de quem criou a música (0.37).
+for i in 1 2; do psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f migrations/*_shared_txt.sql 2>/dev/null; done
+psql -U postgres -q -v ON_ERROR_STOP=1 -d $db -f tests/shared_txt_test.sql

@@ -1,0 +1,26 @@
+name: Supabase
+
+# O SQL do placar mundial num Postgres comum (supabase/tests/run.sh).
+on:
+  push:
+    paths: ['supabase/**', '.github/workflows/supabase.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    env:
+      PGHOST: localhost
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh supabase/tests/run.sh
