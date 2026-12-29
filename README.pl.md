@@ -31,13 +31,14 @@ W zwykłych grach karaoke każda nuta to tak albo nie: trafiłeś w ramkę albo 
 - 🔊 **Ta sama głośność dla każdej piosenki** i **odsłuch głosu na żywo** w głośnikach.
 - 🎹 **Gamy do ćwiczeń**: program tworzy gamy (durową, molowe, pentatoniki, chromatyczną i skale modalne) od dowolnego dźwięku i w dowolnej oktawie, grane na nagranym fortepianie koncertowym, i dodaje je do twoich piosenek. Wyniki liczą się w rankingu lokalnym i światowym.
 - ✂️ **Nowe piosenki**: oddziela głos od podkładu za pomocą [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
+- 🎼 **Twórz własne piosenki**: z filmu YouTube albo z pliku, plus tekst, program oddziela głos, dopasowuje każdą sylabę, mierzy wysokość i robi nuty. Potem poprawiasz, co chcesz, w edytorze nut. Dla piosenek po portugalsku i angielsku.
 - 🌐 **W 10 językach**: portugalskim, angielskim, hiszpańskim, francuskim, niemieckim, włoskim, niderlandzkim, polskim, rosyjskim i ukraińskim.
 
 ![Wynik: punkty, złote nuty, średnia czystość i tabela piosenki](docs/img/resultado-en.png)
 
 ## Instalacja
 
-Instalator dla Windows (`Kara-o-que-Setup.exe`, ~18 MB) nie wymaga uprawnień administratora i proponuje instalację Ultimate Vocal Remover, który oddziela głos i zmienia tonację. **Nie zawiera piosenek**: użyj własnych. Najnowszy instalator pobierzesz z [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+Instalator dla Windows (`Kara-o-que-Setup.exe`, ~33 MB) nie wymaga uprawnień administratora i proponuje instalację Ultimate Vocal Remover, który oddziela głos i zmienia tonację. **Nie zawiera piosenek**: użyj własnych. Najnowszy instalator pobierzesz z [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Poradnik
 
@@ -177,7 +178,11 @@ W sekcji **Nagrania** kliknij nagranie (albo wiersz na karcie Historia), aby go 
 
 ### 10. Nowe piosenki
 
-W sekcji **Śpiewaj** kliknij **Dodaj piosenki**:
+W sekcji **Śpiewaj** kliknij **Dodaj piosenki**. Są dwie drogi: **Mam już piosenkę albo chcę pobrać gotową**, dla piosenek UltraStar, które już istnieją, i **Utwórz od zera**, aby zrobić piosenkę, której nikt jeszcze nie zrobił (patrz niżej).
+
+![Dodaj piosenki: dwie drogi](docs/img/tutorial-en/13-adicionar-caminhos.png)
+
+W **Mam już piosenkę albo chcę pobrać gotową**:
 
 1. **Szukaj w USDB** szuka w [USDB](https://usdb.animux.de/), stronie z nutami i tekstami UltraStar, bez wychodzenia z programu (wymaga darmowego konta na stronie; można je założyć w programie). **Otwórz USDB** otwiera stronę w przeglądarce, jeśli wolisz pobrać `.txt` tam.
 2. **Otwórz folder** otwiera folder wejściowy. Umieść tam `.txt`.
@@ -198,6 +203,18 @@ Za pierwszym razem prosi o pobranie **yt-dlp** i **Deno** (68 MB, do czytania Yo
 W **Ustawienia > Piosenki i separacja > Model separacji** możesz zmienić model UVR. Domyślny to MB-Roformer-Kim; inne modele instaluje się przez sam UVR. Z kartą graficzną NVIDIA 4-minutowa piosenka zajmuje około półtorej minuty; na samym procesorze znacznie dłużej.
 
 ![Ustawienia > Piosenki i separacja: foldery, UVR i konto YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Utwórz od zera**: kliknij **Utwórz piosenkę** i wypełnij:
+
+1. Wklej **Link YouTube** i kliknij **Odczytaj film**: program wpisuje tytuł i wykonawcę i od razu szuka tekstu w wolnej bazie [LRCLIB](https://lrclib.net/). Jeśli go tam nie ma, wklej tekst, jedna fraza w wierszu. Możesz też użyć pliku dźwiękowego z komputera.
+2. Kliknij **Utwórz**. Program oddziela głos za pomocą UVR, słucha, co jest śpiewane, i pokazuje pełny tekst z powtórzonymi refrenami. Sprawdź go i kliknij **Zrób nuty**.
+3. Gotowa piosenka pojawia się w sekcji **Śpiewaj**. Kliknij **Edytuj nuty** w jej wierszu, aby ją poprawić: przeciągnij nutę, aby zmienić wysokość lub miejsce, przeciągnij jej końce, aby zmienić długość, i kliknij prawym przyciskiem, aby usunąć. Każda poprawka zapisuje się od razu, a **Wróć do nut programu** cofa wszystkie.
+
+Za pierwszym razem program pobiera modele analizy z [Hugging Face](https://huggingface.co/): 1,62 GB do słuchania tekstu i 1,26 GB dla każdego języka. Zostają na komputerze i cała analiza odbywa się na nim. Z kartą graficzną trwa to kilka minut na piosenkę. Nuty wychodzą dobre, ale nie idealne: posłuchaj i popraw. **Kryteria analizy** są dla osób, które chcą zmieniać liczby analizy.
+
+![Utwórz piosenkę: link, tekst i język](docs/img/tutorial-en/14-criar-musica.png)
+
+![Edytor nut: pola, krzywa głosu i tekst](docs/img/tutorial-en/15-editor-de-notas.png)
 
 **Gamy do ćwiczeń**: w sekcji **Śpiewaj** kliknij **Utwórz gamę** i wybierz gamę (durową, molową naturalną, harmoniczną lub melodyczną, pentatonikę durową lub molową, chromatyczną albo skale dorycką, frygijską, lidyjską, miksolidyjską i lokrycką), tonikę, oktawę, zakres (1 lub 2 oktawy), kierunek (w górę, w dół albo w górę i w dół), długość każdej nuty, odstęp między nutami, powtórzenia, **przerwę na oddech** między nimi (od 0,5 do 5 sekund) i dźwięk: **Fortepian** ([Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) Alexandra Holma, CC-BY 3.0, nastrojony przez program w stroju równomiernie temperowanym) lub **Syntetyczny**. Ekran pokazuje nuty i łączny czas. **Utwórz i otwórz** robi resztę: program zapisuje `.txt` UltraStar i dźwięk w `Gamy do ćwiczeń`, w twoim folderze piosenek, i otwiera gamę do śpiewania. Gama z tymi samymi nutami i czasami nie jest tworzona ponownie: otwiera się istniejąca. Gamy, które różnią się tylko przerwą, mają wspólny ranking. Wyniki na gamach liczą się w rankingu lokalnym i mogą trafić do światowego, jak w każdej piosence.
 
@@ -253,6 +270,7 @@ Instalator powstaje z `installer\build.ps1` (wymaga [Inno Setup 6](https://jrsof
 | `crates/koq-core` | UltraStar, wykrywanie wysokości (SwiftF0), punktacja, efekty głosu. Bez I/O. |
 | `crates/koq-audio` | Silnik dźwięku (WASAPI), nagrywanie, odsłuch na żywo, opóźnienie. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Dekodowanie i głośność, baza SQLite i nagrania, nowe piosenki. |
+| `crates/koq-studio`, `koq-hear`, `koq-create` | Tworzenie piosenek: analiza, która robi nuty, sieci, które słuchają głosu, i kolejka. |
 | `crates/koq-api` | Jedyna część widoczna dla Fluttera ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | Interfejs we Flutterze. |
 | `supabase/` | Ranking światowy: baza danych, zasady dostępu i funkcja sprawdzająca każdy wynik. |

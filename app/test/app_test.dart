@@ -2453,6 +2453,7 @@ void main() {
     await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
     await key(tester, LogicalKeyboardKey.keyN);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await shot('13-adicionar-caminhos');
     await key(tester, LogicalKeyboardKey.enter);
     await shot('05-adicionar-musicas');
     await key(tester, LogicalKeyboardKey.escape);

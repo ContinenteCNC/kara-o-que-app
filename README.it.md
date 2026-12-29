@@ -31,13 +31,14 @@ Nei karaoke di sempre ogni nota diventa un sì o un no: hai preso il riquadro o 
 - 🔊 **Stesso volume per tutte le canzoni** e **la tua voce nelle casse**, dal vivo.
 - 🎹 **Scale di esercizio**: il programma crea scale (maggiore, minori, pentatoniche, cromatica e modi) in qualsiasi tonalità e ottava, suonate con un pianoforte a coda registrato, e le aggiunge alle tue canzoni. I punteggi contano nella classifica locale e in quella mondiale.
 - ✂️ **Canzoni nuove**: separa la voce dalla base con [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
+- 🎼 **Crea le tue canzoni**: da un video di YouTube o da un file, più il testo, il programma separa la voce, allinea ogni sillaba, misura l’altezza e fa le note. Poi correggi quello che vuoi in un editor di note. Per canzoni in portoghese e inglese.
 - 🌐 **In 10 lingue**: portoghese, inglese, spagnolo, francese, tedesco, italiano, olandese, polacco, russo e ucraino.
 
 ![Risultato: punteggio, note d'oro, intonazione media e classifica della canzone](docs/img/resultado-en.png)
 
 ## Installare
 
-L'installer per Windows (`Kara-o-que-Setup.exe`, ~18 MB) non chiede i diritti di amministratore e propone di installare Ultimate Vocal Remover, che separa la voce e cambia tonalità. **Nessuna canzone inclusa**: usa le tue. Scarica l'installer più recente da [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+L'installer per Windows (`Kara-o-que-Setup.exe`, ~33 MB) non chiede i diritti di amministratore e propone di installare Ultimate Vocal Remover, che separa la voce e cambia tonalità. **Nessuna canzone inclusa**: usa le tue. Scarica l'installer più recente da [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Guida
 
@@ -177,7 +178,11 @@ Nella sezione **Registrazioni** (o facendo clic su una riga della Cronologia), f
 
 ### 10. Canzoni nuove
 
-In **Canta**, fai clic su **Aggiungi canzoni**:
+In **Canta**, fai clic su **Aggiungi canzoni**. Ci sono due strade: **Ce l’ho già o voglio scaricarla pronta**, per le canzoni UltraStar che esistono già, e **Crea da zero**, per fare una canzone che nessuno ha ancora fatto (vedi sotto).
+
+![Aggiungi canzoni: le due strade](docs/img/tutorial-en/13-adicionar-caminhos.png)
+
+In **Ce l’ho già o voglio scaricarla pronta**:
 
 1. **Cerca su USDB** cerca su [USDB](https://usdb.animux.de/), il sito con note e testi di UltraStar, dentro il programma (serve un account gratuito del sito; si può creare dal programma). **Apri USDB** apre il sito nel browser, se preferisci scaricare lì il `.txt`.
 2. **Apri la cartella** apre la cartella di ingresso. Metti lì il `.txt`.
@@ -198,6 +203,18 @@ La prima volta chiede di scaricare **yt-dlp** e **Deno** (68 MB, per leggere You
 In **Impostazioni > Canzoni e separazione > Modello di separazione** puoi cambiare il modello di UVR. Quello predefinito è MB-Roformer-Kim; altri modelli si installano dallo stesso UVR. Con una scheda video NVIDIA, una canzone di 4 minuti richiede circa un minuto e mezzo; solo con il processore, molto di più.
 
 ![Impostazioni > Canzoni e separazione: cartelle, UVR e account YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Crea da zero**: fai clic su **Crea una canzone** e compila:
+
+1. Incolla il **Link di YouTube** e fai clic su **Leggi il video**: il programma compila il titolo e l’artista e cerca già il testo nel database libero [LRCLIB](https://lrclib.net/). Se non c’è, incolla il testo, una frase per riga. Puoi usare anche un file audio del tuo computer.
+2. Fai clic su **Crea**. Il programma separa la voce con UVR, ascolta quello che viene cantato e mostra il testo completo, con i ritornelli ripetuti. Controllalo e fai clic su **Fai le note**.
+3. La canzone pronta appare in **Canta**. Fai clic su **Modifica le note**, nella sua riga, per correggerla: trascina una nota per cambiarne l’altezza o la posizione, trascina le estremità per cambiarne la durata e fai clic destro per eliminarla. Ogni correzione viene salvata subito, e **Torna alle note del programma** le annulla tutte.
+
+La prima volta il programma scarica i modelli di analisi da [Hugging Face](https://huggingface.co/): 1,62 GB per ascoltare il testo e 1,26 GB per ogni lingua. Restano sul tuo computer, e tutta l’analisi avviene lì. Con una scheda video servono alcuni minuti per canzone. Le note vengono bene, ma non perfette: ascoltale e correggile. **Criteri dell’analisi** è per chi vuole cambiare i numeri dell’analisi.
+
+![Crea una canzone: il link, il testo e la lingua](docs/img/tutorial-en/14-criar-musica.png)
+
+![Editor di note: i riquadri, la curva della voce e il testo](docs/img/tutorial-en/15-editor-de-notas.png)
 
 **Scale di esercizio**: in **Canta**, fai clic su **Crea scala** e scegli la scala (maggiore, minore naturale, armonica o melodica, pentatonica maggiore o minore, cromatica, o i modi dorico, frigio, lidio, misolidio e locrio), la tonica, l’ottava, l’estensione (1 o 2 ottave), la direzione (sale, scende, o sale e scende), la durata di ogni nota, lo spazio tra le note, le ripetizioni, la **pausa per respirare** tra l’una e l’altra (da 0,5 a 5 secondi) e il suono: **Pianoforte** (il [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) di Alexander Holm, CC-BY 3.0, accordato dal programma in temperamento equabile) o **Sintetizzato**. Lo schermo mostra le note e la durata totale. **Crea e apri** fa il resto: il programma scrive il `.txt` UltraStar e l’audio in `Scale di esercizio`, nella tua cartella delle canzoni, e apre la scala per cantare. Una scala con le stesse note e gli stessi tempi non viene ricreata: si apre quella esistente. Le scale che cambiano solo nella pausa condividono la stessa classifica. I punteggi sulle scale contano nella classifica locale e possono andare in quella mondiale, come per qualsiasi canzone.
 
@@ -253,6 +270,7 @@ L'installer nasce da `installer\build.ps1` (serve [Inno Setup 6](https://jrsoftw
 | `crates/koq-core` | UltraStar, rilevamento dell'altezza (SwiftF0), punteggio, effetti voce. Senza I/O. |
 | `crates/koq-audio` | Motore audio (WASAPI), registrazione, ascolto dal vivo, latenza. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decodifica e volume, database SQLite e registrazioni, canzoni nuove. |
+| `crates/koq-studio`, `koq-hear`, `koq-create` | Creare canzoni: l’analisi che fa le note, le reti che ascoltano la voce e la coda. |
 | `crates/koq-api` | L'unica parte che Flutter vede ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | L'interfaccia in Flutter. |
 | `supabase/` | La classifica mondiale: database, regole di accesso e la funzione che controlla ogni punteggio. |

@@ -3249,11 +3249,11 @@ class TextsEn extends Texts {
 
   @override
   String get crExitDo =>
-      'If you close now, the analysis of the song being created stops. Next time, you can run it again in Create songs.';
+      'If you close now, the analysis of the song being created stops. Next time, you can run it again in Add songs, Create from scratch.';
 
   @override
   String get updateWaitCreate =>
-      'Let the analysis in Create songs finish before updating.';
+      'Let the analysis of the song being created finish before updating.';
 
   @override
   String get crStop => 'Stop';

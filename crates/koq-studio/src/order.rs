@@ -15,6 +15,10 @@ pub struct Heard {
     pub text: String,
 }
 
+/// Palavras por segundo que ninguém canta: em trechos curtos ou sem palavras a transcrição às vezes inventa ou repete texto.
+/// Medido em 18 músicas: o canto de verdade chega a 5,1 (rap); o inventado começa em 7,9.
+const TOO_FAST: f64 = 7.0;
+
 /// Corta a voz (mono a 16 kHz) nos silêncios, em trechos de até `hear_max` segundos: começo e fim.
 pub fn phrases(voice: &[f32], c: &Criteria) -> Vec<(f64, f64)> {
     const STEP: f64 = crate::curve::STEP;
@@ -87,7 +91,9 @@ pub fn guess(heard: &[Heard], lines: &[String], c: &Criteria) -> Vec<(usize, Opt
     };
     let said: Vec<(String, f64)> = heard
         .iter()
-        .flat_map(|h| split(&h.text).into_iter().map(|w| (w, h.start)))
+        .map(|h| (h, split(&h.text)))
+        .filter(|(h, words)| words.len() as f64 <= TOO_FAST * (h.end - h.start))
+        .flat_map(|(h, words)| words.into_iter().map(|w| (w, h.start)))
         .collect();
     let mut flat: Vec<String> = Vec::new();
     // Onde cada linha começa em `flat`, e o fim da última.
@@ -231,6 +237,30 @@ mod tests {
             "bem alto sem para",
         ];
         assert_eq!(order(&said), [0, 1, 2, 3, 4, 2, 3]);
+    }
+
+    #[test]
+    fn made_up_words_add_no_line() {
+        let lines = LINES.map(str::to_owned);
+        let said = |start: f64, end: f64, text: &str| Heard {
+            start,
+            end,
+            text: text.into(),
+        };
+        let mut heard: Vec<Heard> = (0..5)
+            .map(|i| said(i as f64 * 3.0, i as f64 * 3.0 + 2.5, LINES[i]))
+            .collect();
+        // 10 palavras em 1 s, entre a terceira linha e a quarta.
+        let invented = "canta a lua ficou olhando o gato subiu no telhado";
+        heard.insert(3, said(8.5, 9.5, invented));
+        let order = |heard: &[Heard]| -> Vec<usize> {
+            let got = guess(heard, &lines, &Criteria::default());
+            got.iter().map(|g| g.0).collect()
+        };
+        assert_eq!(order(&heard), [0, 1, 2, 3, 4]);
+        // Com tempo para serem cantadas, as mesmas palavras valem.
+        heard[3].end = 12.0;
+        assert_ne!(order(&heard), [0, 1, 2, 3, 4]);
     }
 
     #[test]

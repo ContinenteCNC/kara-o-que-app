@@ -31,13 +31,14 @@ In de gewone karaokespellen wordt elke noot een ja of nee: je raakt het vakje of
 - 🔊 **Hetzelfde volume voor elk nummer** en **je stem live meeluisteren** via de luidsprekers.
 - 🎹 **Oefentoonladders**: het programma maakt toonladders (majeur, mineur, pentatonisch, chromatisch en kerktoonladders) in elke toonsoort en elk octaaf, gespeeld op een opgenomen vleugel, en zet ze bij je nummers. De scores tellen mee in de lokale ranglijst en de wereldranglijst.
 - ✂️ **Nieuwe nummers**: scheidt de stem van de instrumentale versie met [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
+- 🎼 **Maak je eigen nummers**: met een YouTube-video of een bestand, plus de tekst, scheidt het programma de stem, plaatst het elke lettergreep, meet het de toonhoogte en maakt het de noten. Daarna verbeter je wat je wilt in een noteneditor. Voor nummers in het Portugees en Engels.
 - 🌐 **In 10 talen**: Portugees, Engels, Spaans, Frans, Duits, Italiaans, Nederlands, Pools, Russisch en Oekraïens.
 
 ![Resultaat: score, gouden noten, gemiddelde zuiverheid en het scorebord van het nummer](docs/img/resultado-en.png)
 
 ## Installeren
 
-Het Windows-installatieprogramma (`Kara-o-que-Setup.exe`, ~18 MB) heeft geen beheerdersrechten nodig en biedt aan om Ultimate Vocal Remover te installeren, dat de stem scheidt en de toonsoort verandert. **Er zitten geen nummers bij**: gebruik je eigen. Download het nieuwste installatieprogramma via [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+Het Windows-installatieprogramma (`Kara-o-que-Setup.exe`, ~33 MB) heeft geen beheerdersrechten nodig en biedt aan om Ultimate Vocal Remover te installeren, dat de stem scheidt en de toonsoort verandert. **Er zitten geen nummers bij**: gebruik je eigen. Download het nieuwste installatieprogramma via [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Handleiding
 
@@ -177,7 +178,11 @@ Klik in het onderdeel **Opnames** op een opname (of in de Geschiedenis op een re
 
 ### 10. Nieuwe nummers
 
-Klik bij **Zingen** op **Nummers toevoegen**:
+Klik bij **Zingen** op **Nummers toevoegen**. Er zijn twee wegen: **Ik heb het al of wil het kant-en-klaar downloaden**, voor UltraStar-nummers die al bestaan, en **Zelf maken**, voor een nummer dat nog niemand heeft gemaakt (zie verderop).
+
+![Nummers toevoegen: de twee wegen](docs/img/tutorial-en/13-adicionar-caminhos.png)
+
+Bij **Ik heb het al of wil het kant-en-klaar downloaden**:
 
 1. **Zoeken in USDB** zoekt in [USDB](https://usdb.animux.de/), de site met noten en teksten voor UltraStar, binnen het programma (gratis account van de site nodig; je kunt het in het programma aanmaken). **USDB openen** opent de site in de browser, als je de `.txt` liever daar downloadt.
 2. **De map openen** opent de invoermap. Zet de `.txt` daarin.
@@ -198,6 +203,18 @@ De eerste keer vraagt het om **yt-dlp** en **Deno** (68 MB, om YouTube te lezen)
 In **Instellingen > Nummers en scheiding > Scheidingsmodel** kun je het UVR-model wisselen. De standaard is MB-Roformer-Kim; andere modellen installeer je via UVR zelf. Met een NVIDIA-videokaart duurt een nummer van 4 minuten ongeveer anderhalve minuut; alleen met de processor veel langer.
 
 ![Instellingen > Nummers en scheiding: mappen, UVR en YouTube-account](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Zelf maken**: klik op **Een nummer maken** en vul in:
+
+1. Plak de **YouTube-link** en klik op **Video lezen**: het programma vult de titel en de artiest in en zoekt meteen de tekst in de vrije database [LRCLIB](https://lrclib.net/). Staat die er niet in, plak dan de tekst, één zin per regel. Een geluidsbestand van je computer kan ook.
+2. Klik op **Maken**. Het programma scheidt de stem met UVR, luistert naar wat er wordt gezongen en toont de volledige tekst, met de herhaalde refreinen. Controleer die en klik op **Noten maken**.
+3. Het nummer verschijnt bij **Zingen**. Klik op **Noten bewerken** op de regel van het nummer om het te verbeteren: sleep een noot om de toonhoogte of plaats te wijzigen, sleep de uiteinden om de lengte te wijzigen en klik met rechts om te verwijderen. Elke verbetering wordt meteen opgeslagen, en **Terug naar de noten van het programma** maakt alles ongedaan.
+
+De eerste keer downloadt het programma de analysemodellen van [Hugging Face](https://huggingface.co/): 1,62 GB om de tekst te horen en 1,26 GB per taal. Ze blijven op je computer, en de hele analyse gebeurt daar. Met een videokaart duurt het een paar minuten per nummer. De noten zijn goed, maar niet perfect: luister ernaar en verbeter ze. **Criteria van de analyse** is voor wie de getallen achter de analyse wil wijzigen.
+
+![Een nummer maken: de link, de tekst en de taal](docs/img/tutorial-en/14-criar-musica.png)
+
+![Noteneditor: de vakken, de stemcurve en de tekst](docs/img/tutorial-en/15-editor-de-notas.png)
 
 **Oefentoonladders**: klik bij **Zingen** op **Toonladder maken** en kies de toonladder (majeur, natuurlijk, harmonisch of melodisch mineur, majeur- of mineur-pentatonisch, chromatisch, of de modi Dorisch, Frygisch, Lydisch, Mixolydisch en Locrisch), de grondtoon, het octaaf, de omvang (1 of 2 octaven), de richting (omhoog, omlaag, of omhoog en omlaag), de duur van elke noot, de ruimte tussen noten, de herhalingen, de **adempauze** ertussen (0,5 tot 5 seconden) en de klank: **Piano** (de [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) van Alexander Holm, CC-BY 3.0, door het programma gelijkzwevend gestemd) of **Synthetisch**. Het scherm toont de noten en de totale duur. **Maken en openen** doet de rest: het programma schrijft de UltraStar-`.txt` en de audio naar `Oefentoonladders` in je nummermap en opent de toonladder om te zingen. Een toonladder met dezelfde noten en tijden wordt niet opnieuw gemaakt: de bestaande gaat open. Toonladders die alleen in de pauze verschillen, delen hetzelfde scorebord. Scores op toonladders tellen mee in het lokale scorebord en kunnen naar de wereldranglijst, zoals bij elk nummer.
 
@@ -253,6 +270,7 @@ Het installatieprogramma komt uit `installer\build.ps1` (vereist [Inno Setup 6](
 | `crates/koq-core` | UltraStar, toonhoogtedetectie (SwiftF0), score, stemeffecten. Geen I/O. |
 | `crates/koq-audio` | Audio-engine (WASAPI), opnemen, live meeluisteren, latentie. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decoderen en luidheid, SQLite-database en opnames, nieuwe nummers. |
+| `crates/koq-studio`, `koq-hear`, `koq-create` | Nummers maken: de analyse die de noten maakt, de netwerken die de stem horen en de wachtrij. |
 | `crates/koq-api` | Het enige deel dat Flutter ziet ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | De Flutter-interface. |
 | `supabase/` | De wereldranglijst: database, toegangsregels en de functie die elke score controleert. |

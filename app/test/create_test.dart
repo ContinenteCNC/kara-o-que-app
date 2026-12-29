@@ -584,6 +584,43 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  // Como o de app_test.dart: KOQ_SHOTS=1 flutter test test/create_test.dart --plain-name "tutorial do README"
+  // --update-goldens, e com KOQ_SHOTS_LANG=en.
+  testWidgets('tutorial do README', (tester) async {
+    final fonts =
+        '${Platform.environment['FLUTTER_ROOT'] ?? r'D:\dev\flutter'}'
+        '/bin/cache/artifacts/material_fonts';
+    final bytes = File('$fonts/materialicons-regular.otf').readAsBytesSync();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    final lang = Platform.environment['KOQ_SHOTS_LANG'] ?? 'pt';
+    final dir = lang == 'pt' ? 'tutorial' : 'tutorial-$lang';
+    setLanguage(lang);
+    Future<void> shot(String name) async {
+      tester.view
+        ..physicalSize = const Size(2560, 1520)
+        ..devicePixelRatio = 2;
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../../docs/img/$dir/$name.png'),
+      );
+    }
+
+    await editor(tester);
+    await tester.tapAt(at(tester, 1.8, 2));
+    await shot('15-editor-de-notas');
+    await tester.pumpWidget(const SizedBox());
+    await show(tester, list());
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'https://youtu.be/x');
+    await tester.pump();
+    await tester.tap(find.text(tr.crReadVideo));
+    await shot('14-criar-musica');
+  }, skip: Platform.environment['KOQ_SHOTS'] == null);
+
   testWidgets('música nova: letra que não está na base pede para colar', (
     tester,
   ) async {
@@ -678,6 +715,42 @@ void main() {
     expect(find.text(tr.crEdit), findsOneWidget);
   });
 
+  testWidgets('criar e editar: tudo cabe em todas as línguas', (tester) async {
+    addTearDown(CreateScreen.forget);
+    for (final (language, _) in languages) {
+      setLanguage(language);
+      void fits(String what) =>
+          expect(tester.takeException(), isNull, reason: '$language $what');
+      CreateScreen.forget();
+      await tester.pumpWidget(const SizedBox());
+      await editor(tester);
+      fits('editor');
+      await tester.tapAt(at(tester, 1.8, 2));
+      await tester.pumpAndSettle();
+      await see(tester, 'editor-$language');
+      fits('nota');
+      await tester.tap(find.byIcon(Icons.help_outline_rounded));
+      await tester.pumpAndSettle();
+      await see(tester, 'ajuda-$language');
+      fits('ajuda');
+      await tester.pumpWidget(const SizedBox());
+      await show(tester, list());
+      await see(tester, 'lista-$language');
+      fits('lista');
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextField).first,
+        'https://youtu.be/x',
+      );
+      await tester.pump();
+      await tester.tap(find.text(tr.crReadVideo));
+      await tester.pumpAndSettle();
+      await see(tester, 'nova-$language');
+      fits('nova');
+    }
+  });
+
   testWidgets('critérios: volta com Esc, no rodapé e pela seta', (
     tester,
   ) async {
@@ -703,7 +776,7 @@ void main() {
     expect(rust.done, isEmpty);
   });
 
-  testWidgets('critérios: todos com nome, nas duas línguas', (tester) async {
+  testWidgets('critérios: todos com nome, em todas as línguas', (tester) async {
     // Os códigos vêm do Rust: a lista está em `koq-studio/src/criteria.rs`.
     final source = File('../crates/koq-studio/src/criteria.rs')
         .readAsStringSync();
@@ -733,7 +806,7 @@ void main() {
           step: number(m[8]!),
         ),
     ];
-    for (final language in ['pt', 'en']) {
+    for (final (language, _) in languages) {
       setLanguage(language);
       for (final c in rust.criteria) {
         expect(criterionText(c.group, c.key).name, isNot(c.key), reason: c.key);

@@ -31,13 +31,14 @@ In üblichen Karaoke-Spielen wird jede Note zu Ja oder Nein: Box getroffen oder 
 - 🔊 **Gleiche Lautstärke für alle Songs** und **deine Stimme live über die Lautsprecher**.
 - 🎹 **Übungstonleitern**: Das Programm erzeugt Tonleitern (Dur, Moll, Pentatonik, chromatisch und Kirchentonarten) in jeder Tonart und Oktave, gespielt auf einem aufgenommenen Flügel, und fügt sie deinen Liedern hinzu. Die Punkte zählen in der lokalen und der Weltrangliste.
 - ✂️ **Neue Songs**: trennt Gesang und Instrumental mit [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
+- 🎼 **Eigene Lieder erstellen**: Aus einem YouTube-Video oder einer Datei und dem Text trennt das Programm die Stimme, passt jede Silbe ein, misst die Tonhöhe und macht die Noten. Danach korrigierst du in einem Noteneditor, was du willst. Für Lieder auf Portugiesisch und Englisch.
 - 🌐 **In 10 Sprachen**: Portugiesisch, Englisch, Spanisch, Französisch, Deutsch, Italienisch, Niederländisch, Polnisch, Russisch und Ukrainisch.
 
 ![Ergebnis: Punkte, goldene Noten, mittlere Intonation und Bestenliste des Songs](docs/img/resultado-en.png)
 
 ## Installieren
 
-Der Windows-Installer (`Kara-o-que-Setup.exe`, ~18 MB) braucht keine Administratorrechte und bietet an, Ultimate Vocal Remover zu installieren, der Gesang trennt und die Tonart ändert. **Es sind keine Songs dabei**: Nimm deine eigenen. Den neuesten Installer gibt es unter [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+Der Windows-Installer (`Kara-o-que-Setup.exe`, ~33 MB) braucht keine Administratorrechte und bietet an, Ultimate Vocal Remover zu installieren, der Gesang trennt und die Tonart ändert. **Es sind keine Songs dabei**: Nimm deine eigenen. Den neuesten Installer gibt es unter [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Anleitung
 
@@ -177,7 +178,11 @@ Klicke im Bereich **Aufnahmen** auf eine Aufnahme (oder im Verlauf auf eine Zeil
 
 ### 10. Neue Lieder
 
-Klicke unter **Singen** auf **Lieder hinzufügen**:
+Klicke unter **Singen** auf **Lieder hinzufügen**. Es gibt zwei Wege: **Ich habe es schon oder will es fertig herunterladen** für UltraStar-Lieder, die es schon gibt, und **Neu erstellen** für ein Lied, das noch niemand gemacht hat (siehe unten).
+
+![Lieder hinzufügen: die zwei Wege](docs/img/tutorial-en/13-adicionar-caminhos.png)
+
+Unter **Ich habe es schon oder will es fertig herunterladen**:
 
 1. **Im USDB suchen** sucht in [USDB](https://usdb.animux.de/), der Seite mit UltraStar-Noten und -Texten, direkt im Programm (kostenloses Konto der Seite nötig; es lässt sich im Programm anlegen). **USDB öffnen** öffnet die Seite im Browser, falls du die `.txt` lieber dort herunterlädst.
 2. **Ordner öffnen** öffnet den Eingangsordner. Lege die `.txt` dort ab.
@@ -198,6 +203,18 @@ Beim ersten Mal fragt es, ob es **yt-dlp** und **Deno** (68 MB, um YouTube zu le
 Unter **Einstellungen > Lieder und Trennung > Trennungsmodell** kannst du das UVR-Modell wechseln. Standard ist MB-Roformer-Kim; andere Modelle installierst du über UVR selbst. Mit einer NVIDIA-Grafikkarte braucht ein 4-Minuten-Lied etwa anderthalb Minuten; nur mit dem Prozessor viel länger.
 
 ![Einstellungen > Lieder und Trennung: Ordner, UVR und YouTube-Konto](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Neu erstellen**: Klicke auf **Ein Lied erstellen** und fülle aus:
+
+1. Füge den **YouTube-Link** ein und klicke auf **Video lesen**: Das Programm trägt Titel und Künstler ein und sucht den Text gleich in der freien Datenbank [LRCLIB](https://lrclib.net/). Ist er nicht dort, füge ihn ein, eine Zeile pro Phrase. Eine Audiodatei von deinem Computer geht auch.
+2. Klicke auf **Erstellen**. Das Programm trennt die Stimme mit UVR, hört, was gesungen wird, und zeigt den vollständigen Text mit den wiederholten Refrains. Prüfe ihn und klicke auf **Noten machen**.
+3. Das fertige Lied erscheint unter **Singen**. Klicke in seiner Zeile auf **Noten bearbeiten**, um es zu korrigieren: Ziehe eine Note, um Tonhöhe oder Platz zu ändern, ziehe ihre Enden, um die Länge zu ändern, und lösche sie mit einem Rechtsklick. Jede Korrektur wird sofort gespeichert, und **Zurück zu den Noten des Programms** macht alle rückgängig.
+
+Beim ersten Mal lädt das Programm die Analysemodelle von [Hugging Face](https://huggingface.co/) herunter: 1,62 GB, um den Text zu hören, und 1,26 GB für jede Sprache. Sie bleiben auf deinem Computer, und die ganze Analyse läuft dort. Mit einer Grafikkarte dauert es ein paar Minuten pro Lied. Die Noten werden gut, aber nicht perfekt: Hör sie dir an und korrigiere sie. **Kriterien der Analyse** ist für alle, die die Zahlen hinter der Analyse ändern wollen.
+
+![Ein Lied erstellen: Link, Text und Sprache](docs/img/tutorial-en/14-criar-musica.png)
+
+![Noteneditor: die Kästen, die Stimmkurve und der Text](docs/img/tutorial-en/15-editor-de-notas.png)
 
 **Übungstonleitern**: Klicke unter **Singen** auf **Tonleiter erstellen** und wähle die Tonleiter (Dur, natürliches, harmonisches oder melodisches Moll, Dur- oder Moll-Pentatonik, chromatisch oder die Modi Dorisch, Phrygisch, Lydisch, Mixolydisch und Lokrisch), den Grundton, die Oktave, den Umfang (1 oder 2 Oktaven), die Richtung (auf, ab oder auf und ab), die Dauer jedes Tons, den Abstand zwischen den Tönen, die Wiederholungen, die **Atempause** dazwischen (0,5 bis 5 Sekunden) und den Klang: **Klavier** (das [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) von Alexander Holm, CC-BY 3.0, vom Programm gleichstufig gestimmt) oder **Synthetisch**. Der Bildschirm zeigt die Töne und die Gesamtdauer. **Erstellen und öffnen** erledigt den Rest: Das Programm schreibt die UltraStar-`.txt` und das Audio nach `Übungstonleitern` in deinem Liederordner und öffnet die Tonleiter zum Singen. Eine Tonleiter mit denselben Tönen und Zeiten wird nicht noch einmal erstellt: Die vorhandene öffnet sich. Tonleitern, die sich nur in der Pause unterscheiden, teilen sich dieselbe Rangliste. Punkte auf Tonleitern zählen in der lokalen Rangliste und können wie bei jedem Lied in die Weltrangliste.
 
@@ -253,6 +270,7 @@ Der Installer entsteht mit `installer\build.ps1` (braucht [Inno Setup 6](https:/
 | `crates/koq-core` | UltraStar, Tonhöhenerkennung (SwiftF0), Bewertung, Stimmeffekte. Keine Ein-/Ausgabe. |
 | `crates/koq-audio` | Audio-Engine (WASAPI), Aufnahme, Live-Monitoring, Latenz. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Dekodierung und Lautheit, SQLite-Datenbank und Aufnahmen, neue Songs. |
+| `crates/koq-studio`, `koq-hear`, `koq-create` | Lieder erstellen: die Analyse, die die Noten macht, die Netze, die die Stimme hören, und die Warteschlange. |
 | `crates/koq-api` | Der einzige Teil, den Flutter sieht ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | Die Flutter-Oberfläche. |
 | `supabase/` | Die Weltrangliste: Datenbank, Zugriffsregeln und die Funktion, die jedes Ergebnis prüft. |

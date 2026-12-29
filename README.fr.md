@@ -31,13 +31,14 @@ Dans les karaokés habituels, chaque note devient un oui ou un non : dans la cas
 - 🔊 **Même volume pour toutes les chansons** et **retour de votre voix dans les enceintes**, en direct.
 - 🎹 **Gammes d’entraînement** : le programme crée des gammes (majeure, mineures, pentatoniques, chromatique et modes) dans n’importe quelle tonalité et octave, jouées sur un piano à queue enregistré, et les ajoute à vos chansons. Les scores comptent dans le classement local et mondial.
 - ✂️ **Nouvelles chansons** : sépare la voix de l'instrumental avec [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
+- 🎼 **Créez vos propres chansons** : à partir d’une vidéo YouTube ou d’un fichier, plus les paroles, le programme sépare la voix, cale chaque syllabe, mesure la hauteur et fait les notes. Ensuite, vous corrigez ce que vous voulez dans un éditeur de notes. Pour les chansons en portugais et en anglais.
 - 🌐 **En 10 langues** : portugais, anglais, espagnol, français, allemand, italien, néerlandais, polonais, russe et ukrainien.
 
 ![Résultat : score, notes dorées, justesse moyenne et classement de la chanson](docs/img/resultado-en.png)
 
 ## Installer
 
-L'installateur Windows (`Kara-o-que-Setup.exe`, ~18 Mo) ne demande pas les droits d'administrateur et propose d'installer Ultimate Vocal Remover, qui sépare la voix et change la tonalité. **Aucune chanson n'est fournie** : utilisez les vôtres. Téléchargez le dernier installateur dans [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+L'installateur Windows (`Kara-o-que-Setup.exe`, ~33 Mo) ne demande pas les droits d'administrateur et propose d'installer Ultimate Vocal Remover, qui sépare la voix et change la tonalité. **Aucune chanson n'est fournie** : utilisez les vôtres. Téléchargez le dernier installateur dans [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Tutoriel
 
@@ -177,7 +178,11 @@ Dans la section **Enregistrements** (ou en cliquant sur une ligne de l’Histori
 
 ### 10. Nouvelles chansons
 
-Dans **Chanter**, cliquez sur **Ajouter des chansons** :
+Dans **Chanter**, cliquez sur **Ajouter des chansons**. Il y a deux chemins : **Je l’ai déjà ou je veux la télécharger toute prête**, pour les chansons UltraStar qui existent déjà, et **Créer de zéro**, pour faire une chanson que personne n’a encore faite (voir plus bas).
+
+![Ajouter des chansons : les deux chemins](docs/img/tutorial-en/13-adicionar-caminhos.png)
+
+Dans **Je l’ai déjà ou je veux la télécharger toute prête** :
 
 1. **Chercher sur USDB** cherche dans [USDB](https://usdb.animux.de/), le site des notes et paroles UltraStar, sans quitter le programme (compte gratuit du site nécessaire ; on peut le créer depuis le programme). **Ouvrir USDB** ouvre le site dans le navigateur, si vous préférez y télécharger le `.txt`.
 2. **Ouvrir le dossier** ouvre le dossier d’entrée. Mettez-y le `.txt`.
@@ -198,6 +203,18 @@ La première fois, il demande à télécharger **yt-dlp** et **Deno** (68 Mo, po
 Dans **Réglages > Chansons et séparation > Modèle de séparation**, vous pouvez changer le modèle UVR. Celui par défaut est MB-Roformer-Kim ; les autres modèles s’installent par UVR lui-même. Avec une carte graphique NVIDIA, une chanson de 4 minutes prend environ une minute et demie ; avec le processeur seul, beaucoup plus.
 
 ![Réglages > Chansons et séparation : dossiers, UVR et compte YouTube](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Créer de zéro** : cliquez sur **Créer une chanson** et remplissez :
+
+1. Collez le **Lien YouTube** et cliquez sur **Lire la vidéo** : le programme remplit le titre et l’artiste et cherche déjà les paroles dans la base libre [LRCLIB](https://lrclib.net/). Si elles n’y sont pas, collez-les, une phrase par ligne. Vous pouvez aussi utiliser un fichier audio de votre ordinateur.
+2. Cliquez sur **Créer**. Le programme sépare la voix avec UVR, écoute ce qui est chanté et montre les paroles complètes, avec les refrains répétés. Vérifiez-les et cliquez sur **Faire les notes**.
+3. La chanson prête apparaît dans **Chanter**. Cliquez sur **Modifier les notes**, sur sa ligne, pour la corriger : faites glisser une note pour changer sa hauteur ou sa place, faites glisser ses extrémités pour changer sa durée, et faites un clic droit pour la supprimer. Chaque correction est enregistrée aussitôt, et **Revenir aux notes du programme** les annule toutes.
+
+La première fois, le programme télécharge les modèles d’analyse depuis [Hugging Face](https://huggingface.co/) : 1,62 Go pour écouter les paroles et 1,26 Go par langue. Ils restent sur votre ordinateur, et toute l’analyse s’y fait. Avec une carte graphique, il faut quelques minutes par chanson. Les notes sont bonnes, mais pas parfaites : écoutez-les et corrigez-les. **Critères de l’analyse** est pour ceux qui veulent changer les nombres de l’analyse.
+
+![Créer une chanson : le lien, les paroles et la langue](docs/img/tutorial-en/14-criar-musica.png)
+
+![Éditeur de notes : les cases, la courbe de la voix et les paroles](docs/img/tutorial-en/15-editor-de-notas.png)
 
 **Gammes d’entraînement** : dans **Chanter**, cliquez sur **Créer une gamme** et choisissez la gamme (majeure, mineure naturelle, harmonique ou mélodique, pentatonique majeure ou mineure, chromatique, ou les modes dorien, phrygien, lydien, mixolydien et locrien), la tonique, l’octave, l’étendue (1 ou 2 octaves), le sens (montante, descendante, ou monte et descend), la durée de chaque note, l’espace entre les notes, les répétitions, la **pause pour respirer** entre elles (de 0,5 à 5 secondes) et le son : **Piano** (le [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) d’Alexander Holm, CC-BY 3.0, accordé par le programme au tempérament égal) ou **Synthétique**. L’écran montre les notes et la durée totale. **Créer et ouvrir** fait le reste : le programme écrit le `.txt` UltraStar et l’audio dans `Gammes d’entraînement`, dans votre dossier de chansons, et ouvre la gamme pour chanter. Une gamme avec les mêmes notes et durées n’est pas recréée : celle qui existe s’ouvre. Les gammes qui ne diffèrent que par la pause partagent le même classement. Les scores sur une gamme comptent dans le classement local et peuvent aller au classement mondial, comme pour toute chanson.
 
@@ -253,6 +270,7 @@ L'installateur sort de `installer\build.ps1` (nécessite [Inno Setup 6](https://
 | `crates/koq-core` | UltraStar, détection de hauteur (SwiftF0), score, effets de voix. Sans E/S. |
 | `crates/koq-audio` | Moteur audio (WASAPI), enregistrement, retour en direct, latence. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Décodage et volume, base SQLite et enregistrements, nouvelles chansons. |
+| `crates/koq-studio`, `koq-hear`, `koq-create` | Créer des chansons : l’analyse qui fait les notes, les réseaux qui écoutent la voix et la file. |
 | `crates/koq-api` | La seule partie visible par Flutter ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | L'interface Flutter. |
 | `supabase/` | Le classement mondial : base, règles d'accès et la fonction qui vérifie chaque score. |

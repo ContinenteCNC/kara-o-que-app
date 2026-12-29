@@ -31,13 +31,14 @@ Nos karaokês de sempre, cada nota vira um sim ou não: acertou a caixa ou não 
 - 🔊 **Mesmo volume em todas as músicas** e **retorno da sua voz na caixa de som**, ao vivo.
 - 🎹 **Escalas de treino**: o programa gera escalas (maior, menores, pentatônicas, cromática e modos) em qualquer tom e oitava, tocadas num piano de cauda gravado, e elas entram na sua lista de músicas. As notas valem no placar local e no mundial.
 - ✂️ **Músicas novas**: separa a voz do instrumental com o [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
+- 🎼 **Crie as suas próprias músicas**: de um vídeo do YouTube ou de um arquivo, mais a letra, o programa separa a voz, encaixa cada sílaba, mede a altura e faz as notas. Depois você corrige o que quiser num editor de notas. Para músicas em português e inglês.
 - 🌐 **Em 10 idiomas**: português, inglês, espanhol, francês, alemão, italiano, holandês, polonês, russo e ucraniano.
 
 ![Resultado: nota, douradas, afinação média e placar da música](docs/img/resultado-pt.png)
 
 ## Instalar
 
-O instalador para Windows (`Kara-o-que-Setup.exe`, ~18 MB) instala sem pedir administrador e oferece instalar o Ultimate Vocal Remover, que separa a voz e muda o tom. **Nenhuma música vem junto**: use as suas. Baixe o instalador mais recente em [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+O instalador para Windows (`Kara-o-que-Setup.exe`, ~33 MB) instala sem pedir administrador e oferece instalar o Ultimate Vocal Remover, que separa a voz e muda o tom. **Nenhuma música vem junto**: use as suas. Baixe o instalador mais recente em [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Tutorial
 
@@ -177,7 +178,11 @@ Na seção **Gravações** (ou clicando numa linha do Histórico), clique numa g
 
 ### 10. Músicas novas
 
-Em **Cantar**, clique em **Adicionar músicas**:
+Em **Cantar**, clique em **Adicionar músicas**. Há dois caminhos: **Já tenho ou quero baixar pronta**, para músicas do UltraStar que já existem, e **Criar do zero**, para fazer uma música que ninguém fez ainda (veja mais abaixo).
+
+![Adicionar músicas: os dois caminhos](docs/img/tutorial/13-adicionar-caminhos.png)
+
+Em **Já tenho ou quero baixar pronta**:
 
 1. **Buscar no USDB** procura no [USDB](https://usdb.animux.de/), o site com as notas e letras do UltraStar, dentro do programa (precisa de uma conta grátis do site; dá para criar pelo programa). **Abrir o USDB** abre o site no navegador, se preferir baixar o `.txt` por lá.
 2. **Abrir a pasta** abre a pasta de entrada. Ponha o `.txt` lá.
@@ -198,6 +203,18 @@ Na primeira vez ele pede para baixar o **yt-dlp** e o **Deno** (68 MB, para ler 
 Em **Configurações > Músicas e separação > Modelo de separação** dá para trocar o modelo do UVR. O padrão é o MB-Roformer-Kim; outros modelos se instalam pelo próprio UVR. Com placa de vídeo NVIDIA, uma música de 4 minutos leva perto de um minuto e meio; só com o processador, bem mais.
 
 ![Configurações > Músicas e separação: pastas, UVR e conta do YouTube](docs/img/tutorial/12-configuracoes-musicas.png)
+
+**Criar do zero**: clique em **Criar uma música** e preencha:
+
+1. Cole o **Link do YouTube** e clique em **Ler o vídeo**: o programa preenche o título e o artista e já busca a letra na base livre [LRCLIB](https://lrclib.net/). Se não achar, cole a letra, uma frase por linha. Também dá para usar um arquivo de áudio do seu computador.
+2. Clique em **Criar**. O programa separa a voz com o UVR, ouve o que é cantado e mostra a letra completa, com os refrões repetidos. Confira e clique em **Fazer as notas**.
+3. A música pronta aparece em **Cantar**. Clique em **Editar notas**, na linha dela, para corrigir: arraste uma nota para mudar a altura ou o lugar, arraste as pontas para mudar a duração, e clique com o botão direito para apagar. Cada correção é salva na hora, e **Voltar às notas do programa** desfaz tudo.
+
+Na primeira vez o programa baixa os modelos da análise do [Hugging Face](https://huggingface.co/): 1,62 GB para ouvir a letra e 1,26 GB para cada idioma. Eles ficam no computador, e a análise roda toda nele. Com uma placa de vídeo, leva alguns minutos por música. As notas saem boas, mas não perfeitas: vale ouvir e corrigir. **Critérios da análise** é para quem quer mexer nos números da análise.
+
+![Criar uma música: o link, a letra e o idioma](docs/img/tutorial/14-criar-musica.png)
+
+![Editor de notas: as caixas, a curva da voz e a letra](docs/img/tutorial/15-editor-de-notas.png)
 
 **Escalas de treino**: em **Cantar**, clique em **Criar escala** e escolha a escala (maior, menor natural, harmônica ou melódica, pentatônica maior ou menor, cromática, ou os modos dórico, frígio, lídio, mixolídio e lócrio), o tom, a oitava, a extensão (1 ou 2 oitavas), o sentido (sobe, desce, ou sobe e desce), a duração de cada nota, o espaço entre as notas, as repetições, a **pausa para respirar** entre elas (de 0,5 a 5 segundos) e o som: **Piano** (o [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3), de Alexander Holm, CC-BY 3.0, afinado pelo programa no temperamento igual) ou **Sintetizado**. A tela mostra as notas e a duração total. **Criar e abrir** faz o resto: o programa grava o `.txt` do UltraStar e o áudio em `Escalas de treino`, dentro da sua pasta de músicas, e abre a escala para cantar. Uma escala com as mesmas notas e tempos não é criada de novo: abre a que já existe. Escalas que só mudam na pausa ficam no mesmo placar. A nota de uma escala vale no placar local e pode ir para o mundial, como a de qualquer música.
 
@@ -253,6 +270,7 @@ O instalador sai de `installer\build.ps1` (precisa do [Inno Setup 6](https://jrs
 | `crates/koq-core` | UltraStar, detecção de altura (SwiftF0), pontuação, efeitos de voz. Sem E/S. |
 | `crates/koq-audio` | Motor de áudio (WASAPI), gravação, retorno ao vivo, latência. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decodificação e volume, banco SQLite e gravações, músicas novas. |
+| `crates/koq-studio`, `koq-hear`, `koq-create` | Criar músicas: a análise que faz as notas, as redes que ouvem a voz, e a fila. |
 | `crates/koq-api` | A única parte que o Flutter enxerga ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | A interface em Flutter. |
 | `supabase/` | O placar mundial: banco, regras de acesso e a função que confere cada nota. |

@@ -3134,741 +3134,741 @@ class TextsUk extends Texts {
   }
 
   @override
-  String get sectionCreate => 'Criar músicas';
+  String get sectionCreate => 'Створення пісень';
 
   @override
-  String get addReady => 'Já tenho ou quero baixar pronta';
+  String get addReady => 'Пісня вже є або хочу завантажити готову';
 
   @override
   String get addReadyWhat =>
-      'Músicas do UltraStar já feitas: buscar no USDB, preparar os arquivos baixados ou juntar uma pasta sua.';
+      'Готові пісні UltraStar: шукати в USDB, підготувати завантажені файли або додати свою папку.';
 
   @override
-  String get addCreate => 'Criar do zero';
+  String get addCreate => 'Створити з нуля';
 
   @override
   String get addCreateWhat =>
-      'Do link do YouTube ou de um arquivo, mais a letra. O programa separa a voz e faz as notas.';
+      'З посилання YouTube або файлу, плюс текст. Програма відокремлює голос і робить ноти.';
 
   @override
-  String get addGoOn => 'Continuar de onde parou';
+  String get addGoOn => 'Продовжити з того ж місця';
 
   @override
-  String get addDraft => 'Música nova, ainda não criada';
+  String get addDraft => 'Нова пісня, ще не створена';
 
   @override
-  String get crEditNotes => 'Editar notas';
+  String get crEditNotes => 'Редагувати ноти';
 
   @override
   String get crModelOnceLang =>
-      'Este download só acontece na primeira música de cada idioma. O modelo fica guardado no PC para as próximas.';
+      'Це завантаження потрібне лише для першої пісні кожною мовою. Модель лишається на комп’ютері для наступних.';
 
   @override
   String get crIntro =>
-      'Transforma uma gravação e a letra numa música para cantar. O programa separa a voz, encaixa cada sílaba e ouve a altura; depois você pode corrigir as notas.';
+      'Перетворює запис і текст на пісню для співу. Програма відокремлює голос, розставляє кожен склад і чує висоту; потім ноти можна виправити.';
 
   @override
-  String get crNew => 'Criar uma música';
+  String get crNew => 'Створити пісню';
 
   @override
-  String get crEmpty => 'Nenhuma música criada ainda';
+  String get crEmpty => 'Створених пісень поки немає';
 
   @override
-  String get crEmptyDo => 'Clique em Criar uma música para começar.';
+  String get crEmptyDo => 'Натисни «Створити пісню», щоб почати.';
 
   @override
-  String get crOpen => 'Abrir';
+  String get crOpen => 'Відкрити';
 
   @override
-  String get criteria => 'Critérios da análise';
+  String get criteria => 'Критерії аналізу';
 
   @override
   String crCriteriaChanged(String n) {
-    return 'Critérios da análise ($n fora do padrão)';
+    return 'Критерії аналізу (змінено: $n)';
   }
 
   @override
-  String get crStageNew => 'Ainda sem letra conferida';
+  String get crStageNew => 'Текст ще не перевірено';
 
   @override
-  String get crStageLyrics => 'Conferir a letra';
+  String get crStageLyrics => 'Перевірити текст';
 
   @override
-  String get crStageReady => 'Pronta para cantar';
+  String get crStageReady => 'Готова до співу';
 
   @override
-  String get crCorrected => 'Corrigida à mão';
+  String get crCorrected => 'Виправлена вручну';
 
   @override
-  String get crOutdated => 'Desatualizada';
+  String get crOutdated => 'Застаріла';
 
   @override
   String crRedoAll(String n) {
-    return 'Refazer as desatualizadas ($n)';
+    return 'Переробити застарілі ($n)';
   }
 
   @override
   String crRedoing(String n) {
-    return 'Músicas na fila para refazer: $n';
+    return 'Пісні в черзі на переробку: $n';
   }
 
   @override
-  String get crQueued => 'Na fila';
+  String get crQueued => 'У черзі';
 
   @override
-  String get crModelFit => 'Baixando o modelo que encaixa a letra';
+  String get crModelFit => 'Завантажую модель, що розставляє текст';
 
   @override
-  String get crModelListen => 'Baixando o modelo que ouve a voz';
+  String get crModelListen => 'Завантажую модель, що слухає голос';
 
   @override
   String get crModelOnce =>
-      'Este download só acontece na primeira vez. O modelo fica guardado no PC para as próximas músicas.';
+      'Це завантаження потрібне лише першого разу. Модель лишається на комп’ютері для наступних пісень.';
 
   @override
-  String get crClear => 'Limpar tudo';
+  String get crClear => 'Очистити все';
 
   @override
-  String get crOpening => 'Abrindo o modelo';
+  String get crOpening => 'Завантажую модель';
 
   @override
-  String get crLanguage => 'Reconhecendo o idioma';
+  String get crLanguage => 'Розпізнаю мову';
 
   @override
-  String get crListening => 'Ouvindo a letra';
+  String get crListening => 'Слухаю текст';
 
   @override
-  String get crAligning => 'Encaixando as sílabas';
+  String get crAligning => 'Розставляю склади';
 
   @override
-  String get crPitch => 'Medindo a altura da voz';
+  String get crPitch => 'Вимірюю висоту голосу';
 
   @override
-  String get crNotes => 'Fazendo as notas';
+  String get crNotes => 'Роблю ноти';
 
   @override
   String crEnded(String n) {
-    return 'Análises terminadas: $n. Estão em Adicionar músicas, Criar do zero';
+    return 'Аналізів завершено: $n. Вони в розділі «Додати пісні», «Створити з нуля»';
   }
 
   @override
   String get crExitDo =>
-      'Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Adicionar músicas, Criar do zero.';
+      'Якщо закрити зараз, аналіз пісні, що створюється, зупиниться. Наступного разу його можна повторити в розділі «Додати пісні», «Створити з нуля».';
 
   @override
   String get updateWaitCreate =>
-      'Termine a análise da música que está sendo criada antes de atualizar.';
+      'Перед оновленням дочекайся кінця аналізу пісні, що створюється.';
 
   @override
-  String get crStop => 'Parar';
+  String get crStop => 'Зупинити';
 
   @override
-  String get crReading => 'Lendo os dados do vídeo…';
+  String get crReading => 'Читаю дані відео…';
 
   @override
   String crRead(String title, String length) {
-    return 'Vídeo: $title ($length). Confira o título e o artista.';
+    return 'Відео: $title ($length). Перевір назву й виконавця.';
   }
 
   @override
-  String get crReadVideo => 'Ler o vídeo';
+  String get crReadVideo => 'Прочитати відео';
 
   @override
-  String get crSearching => 'Procurando a letra…';
+  String get crSearching => 'Шукаю текст…';
 
   @override
   String get crNoLyrics =>
-      'Não encontrei a letra na base de dados (LRCLIB). Cole a letra aqui, uma frase por linha. Se o título ou o artista estiver errado, corrija e clique em Buscar a letra.';
+      'Тексту немає в базі даних (LRCLIB). Встав його сюди, по одній фразі в рядку. Якщо назва чи виконавець неправильні, виправ і натисни «Знайти текст».';
 
   @override
   String crFoundLyrics(String song, String album) {
-    return 'Letra achada no LRCLIB: $song ($album).';
+    return 'Текст знайдено в LRCLIB: $song ($album).';
   }
 
   @override
   String crOtherLength(String theirs, String yours) {
-    return 'Atenção: a gravação de lá tem $theirs e a sua tem $yours; pode ser outra versão.';
+    return 'Увага: той запис триває $theirs, а твій $yours; можливо, це інша версія.';
   }
 
   @override
-  String get crCreating => 'Copiando os arquivos…';
+  String get crCreating => 'Копіюю файли…';
 
   @override
-  String get crCreate => 'Criar';
+  String get crCreate => 'Створити';
 
   @override
-  String get crTitle => 'Título';
+  String get crTitle => 'Назва';
 
   @override
-  String get crArtist => 'Artista';
+  String get crArtist => 'Виконавець';
 
   @override
-  String get crLink => 'Link do YouTube';
+  String get crLink => 'Посилання YouTube';
 
   @override
-  String get crOrFiles => 'Ou escolha arquivos deste computador:';
+  String get crOrFiles => 'Або вибери файли на цьому комп’ютері:';
 
   @override
-  String get crMusicFile => 'Música completa';
+  String get crMusicFile => 'Уся пісня';
 
   @override
-  String get crVoiceFile => 'Só a voz, se já tiver separada';
+  String get crVoiceFile => 'Лише голос, якщо він уже відокремлений';
 
   @override
-  String get crBandFile => 'Só os instrumentos';
+  String get crBandFile => 'Лише інструменти';
 
   @override
-  String get crTakeOff => 'Tirar o arquivo';
+  String get crTakeOff => 'Прибрати файл';
 
   @override
-  String get crNextField => 'próximo campo';
+  String get crNextField => 'наступне поле';
 
   @override
-  String get crSongLanguage => 'Idioma da música';
+  String get crSongLanguage => 'Мова пісні';
 
   @override
-  String get crLangAuto => 'Descobrir';
+  String get crLangAuto => 'Визначити';
 
   @override
-  String get crLangPt => 'Português';
+  String get crLangPt => 'Португальська';
 
   @override
-  String get crLangEn => 'Inglês';
+  String get crLangEn => 'Англійська';
 
   @override
-  String get crOrder => 'Conferir a ordem da letra pela voz';
+  String get crOrder => 'Перевірити порядок тексту за голосом';
 
   @override
   String get crOrderHint =>
-      'O programa ouve a voz e propõe a letra completa, com os refrões repetidos, para você conferir antes das notas';
+      'Програма слухає голос і пропонує повний текст із повторами приспіву, щоб перевірити його до нот';
 
   @override
-  String get crLyrics => 'Letra';
+  String get crLyrics => 'Текст';
 
   @override
-  String get crFindLyrics => 'Buscar a letra';
+  String get crFindLyrics => 'Знайти текст';
 
   @override
   String get crLyricsHint =>
-      'Ao ler o vídeo, o programa já busca a letra. Também dá para colar aqui, uma frase por linha, ou clicar em Buscar a letra. A busca manda só o artista e o título ao LRCLIB.';
+      'Читаючи відео, програма одразу шукає й текст. Можна також вставити його сюди, по одній фразі в рядку, або натиснути «Знайти текст». Пошук надсилає до LRCLIB лише виконавця й назву.';
 
   @override
   String get crNeedsUvr =>
-      'Para separar a voz da música é preciso o UVR. Com a voz já separada, escolha o arquivo dela.';
+      'Щоб відокремити голос від пісні, потрібен UVR. Якщо голос уже відокремлений, вибери його файл.';
 
   @override
   String crDownload(String size) {
-    return 'Só na primeira vez o programa baixa os modelos de análise: $size. Eles ficam guardados no PC.';
+    return 'Лише першого разу програма завантажує моделі аналізу: $size. Вони лишаються на комп’ютері.';
   }
 
   @override
-  String get crStart => 'Analisar';
+  String get crStart => 'Аналізувати';
 
   @override
-  String get crChange => 'Mudar a letra ou o idioma';
+  String get crChange => 'Змінити текст або мову';
 
   @override
-  String get crListen => 'Propor a letra pela voz';
+  String get crListen => 'Запропонувати текст за голосом';
 
   @override
   String get crListenWhat =>
-      'O programa ouve a voz de novo e propõe a letra completa. Você confere antes de refazer as notas.';
+      'Програма знову слухає голос і пропонує повний текст. Ти перевіряєш його до переробки нот.';
 
   @override
   String get crListenCorrected =>
-      'O programa ouve a voz de novo e propõe a letra completa. Você confere antes de refazer as notas, e as suas correções à mão são mantidas onde ainda couberem.';
+      'Програма знову слухає голос і пропонує повний текст. Ти перевіряєш його до переробки нот, а твої ручні виправлення лишаються там, де ще підходять.';
 
   @override
-  String get crDiscard => 'Descartar';
+  String get crDiscard => 'Відкинути';
 
   @override
   String get crDiscardWhat =>
-      'Apaga esta música ainda sem notas, com os arquivos que o programa baixou ou copiou para ela.';
+      'Видаляє цю пісню, поки без нот, разом із файлами, які програма для неї завантажила чи скопіювала.';
 
   @override
-  String get crGoOn =>
-      'Pode continuar usando o programa: a análise segue sozinha.';
+  String get crGoOn => 'Програмою можна користуватися далі: аналіз іде сам.';
 
   @override
   String get crCheckWhat =>
-      'Confira a letra completa que o programa ouviu: cada frase numa linha, na ordem em que é cantada. Corrija o que precisar e faça as notas.';
+      'Перевір повний текст, який почула програма: кожна фраза у своєму рядку, у тому порядку, як співається. Виправ що треба й зроби ноти.';
 
   @override
   String get crChangeWhat =>
-      'Mude a letra ou o idioma e faça as notas de novo. As correções à mão são mantidas onde ainda couberem.';
+      'Зміни текст або мову й зроби ноти знову. Ручні виправлення лишаються там, де ще підходять.';
 
   @override
-  String get crFull => 'Letra completa, como é cantada';
+  String get crFull => 'Повний текст, як співається';
 
   @override
-  String get crWritten => 'Letra colada por você';
+  String get crWritten => 'Вставлений тобою текст';
 
   @override
-  String get crMakeNotes => 'Fazer as notas';
+  String get crMakeNotes => 'Зробити ноти';
 
   @override
   String crOtherLanguage(String language) {
-    return 'A voz parece estar em outro idioma: $language. Confira o idioma da música.';
+    return 'Схоже, голос іншою мовою: $language. Перевір мову пісні.';
   }
 
   @override
-  String get crEdit => 'Editar as notas';
+  String get crEdit => 'Редагувати ноти';
 
   @override
-  String get crFolder => 'Abrir a pasta';
+  String get crFolder => 'Відкрити папку';
 
   @override
   String crKept(String kept, String dropped) {
-    return 'Análise refeita mantendo as notas corrigidas à mão: $kept. Notas novas que saíram porque encostavam nelas: $dropped.';
+    return 'Аналіз перероблено, ноти з ручними виправленнями збережено: $kept. Нові ноти прибрано, бо торкалися їх: $dropped.';
   }
 
   @override
   String crLyricsFrom(String song) {
-    return 'Letra do LRCLIB: $song';
+    return 'Текст із LRCLIB: $song';
   }
 
   @override
-  String get crUpToDate => 'Feita com os critérios de hoje';
+  String get crUpToDate => 'Зроблена за нинішніми критеріями';
 
   @override
-  String get crOutdatedWhat => 'Feita com outros critérios. O que mudou:';
+  String get crOutdatedWhat => 'Зроблена за іншими критеріями. Що змінилося:';
 
   @override
   String crWas(String name, String was, String now) {
-    return '$name: era $was, agora $now';
+    return '$name: було $was, тепер $now';
   }
 
   @override
-  String get crModelName => 'Modelo que separa a voz';
+  String get crModelName => 'Модель, що відокремлює голос';
 
   @override
-  String get crRules => 'Regras do programa: versão nova';
+  String get crRules => 'Правила програми: нова версія';
 
   @override
-  String get crAgain => 'Refazer as notas';
+  String get crAgain => 'Переробити ноти';
 
   @override
-  String get crSeparate => 'Separar a voz de novo';
+  String get crSeparate => 'Відокремити голос знову';
 
   @override
   String get crAgainWhat =>
-      'Refazer usa os critérios de hoje e mantém as notas corrigidas à mão.';
+      'Переробка йде за нинішніми критеріями й зберігає ноти з ручними виправленнями.';
 
   @override
   String get critIntro =>
-      'Os números que o programa usa para fazer as notas. Mudar aqui não mexe nas músicas prontas: elas aparecem como desatualizadas e só mudam se você refizer.';
+      'Числа, за якими програма робить ноти. Їх зміна не чіпає готових пісень: вони позначаються як застарілі й змінюються, лише якщо їх переробити.';
 
   @override
-  String get critReset => 'Voltar tudo ao padrão';
+  String get critReset => 'Повернути все до типового';
 
   @override
   String critUsual(String value) {
-    return 'Padrão: $value';
+    return 'Типово: $value';
   }
 
   @override
-  String get critOn => 'ligado';
+  String get critOn => 'увімк.';
 
   @override
-  String get critOff => 'desligado';
+  String get critOff => 'вимк.';
 
   @override
-  String get edOpening => 'Abrindo o editor…';
+  String get edOpening => 'Відкриваю редактор…';
 
   @override
-  String get edSaved => 'Correções salvas';
+  String get edSaved => 'Виправлення збережено';
 
   @override
-  String get edUndo => 'Desfazer';
+  String get edUndo => 'Скасувати';
 
   @override
-  String get edRedo => 'Refazer';
+  String get edRedo => 'Повторити';
 
   @override
-  String get edReset => 'Voltar às notas do programa';
+  String get edReset => 'Повернути ноти програми';
 
   @override
   String get edResetWhat =>
-      'Descarta todas as correções à mão desta música. A versão corrigida fica guardada na pasta .studio da música.';
+      'Відкидає всі ручні виправлення цієї пісні. Виправлена версія лишається в папці .studio пісні.';
 
   @override
-  String get edHelp => 'Como usar o editor';
+  String get edHelp => 'Як користуватися редактором';
 
   @override
   String get edIntro =>
-      'Clique numa nota para corrigir. Arraste-a para mudar a altura ou o lugar, e as pontas para mudar o começo e o fim. Dois cliques num espaço vazio criam uma nota.';
+      'Натисни на ноту, щоб виправити її. Перетягни її, щоб змінити висоту чи місце, а її краї, щоб змінити початок і кінець. Подвійне клацання на порожньому місці створює ноту.';
 
   @override
   String get edHelpText =>
-      'Clique numa nota para escolher. Arraste a nota para mudar a altura ou o lugar; arraste as pontas para mudar o começo e o fim. Dois cliques num espaço vazio criam uma nota; um clique leva a agulha até ali.\n\nPara andar na música, segure Shift e arraste, ou use Shift com a roda do mouse. A barra de cima mostra a música inteira.\n\nBotão direito numa nota: apagar. No contorno pontilhado, que mostra onde estava a nota do programa: restaurar a original.\n\nMáscara, para repetir um trecho igual: arraste num espaço vazio em volta das notas, clique com o botão direito numa delas e copie. Depois clique com o botão direito na nota de destino e cole. A máscara é só um desenho até você clicar nela com o botão direito e aplicar.\n\n“~” no lugar da sílaba continua a sílaba anterior. As faixas amarelas são trechos para conferir; quando há opções de altura, elas aparecem embaixo ao escolher a nota. A área verde embaixo da letra é o volume da voz.';
+      'Натисни на ноту, щоб вибрати її. Перетягни ноту, щоб змінити висоту чи місце; перетягни краї, щоб змінити початок і кінець. Подвійне клацання на порожньому місці створює ноту; одне клацання переносить туди голку.\n\nЩоб рухатися піснею, утримуй Shift і тягни або використовуй Shift із коліщатком миші. Смуга вгорі показує всю пісню.\n\nПрава кнопка на ноті: видалити. На пунктирному контурі, що показує, де була нота програми: повернути початкову.\n\nМаска, щоб повторити такий самий уривок: обведи ноти, почавши з порожнього місця, натисни на одну з них правою кнопкою і скопіюй. Потім натисни правою кнопкою на потрібну ноту і встав. Маска лишається малюнком, доки ти не натиснеш на неї правою кнопкою й не застосуєш.\n\n«~» замість складу продовжує попередній склад. Жовті смуги — місця для перевірки; якщо можливі різні висоти, вони з’являються внизу, коли вибрати ноту. Зелена область під текстом — гучність голосу.';
 
   @override
-  String get edLegendSure => 'curva: altura confiável';
+  String get edLegendSure => 'крива: надійна висота';
 
   @override
-  String get edLegendUnsure => 'curva: altura incerta';
+  String get edLegendUnsure => 'крива: ненадійна висота';
 
   @override
-  String get edLegendHand => 'nota corrigida à mão';
+  String get edLegendHand => 'нота з ручним виправленням';
 
   @override
-  String get edLegendGolden => 'nota dourada';
+  String get edLegendGolden => 'золота нота';
 
   @override
-  String get edVibrato => 'vibrato';
+  String get edVibrato => 'вібрато';
 
   @override
-  String get edSlideIn => 'entrada deslizando';
+  String get edSlideIn => 'під’їзд до ноти';
 
   @override
-  String get edSlideOut => 'saída deslizando';
+  String get edSlideOut => 'з’їзд із ноти';
 
   @override
-  String get edSlide => 'deslize entre notas';
+  String get edSlide => 'ковзання між нотами';
 
   @override
-  String get edMelisma => 'melisma';
+  String get edMelisma => 'мелізм';
 
   @override
-  String get edSteady => 'patamar';
+  String get edSteady => 'рівна висота';
 
   @override
-  String get edRamp => 'rampa';
+  String get edRamp => 'нахил';
 
   @override
-  String get edOutside => 'consoante, ataque ou cauda';
+  String get edOutside => 'приголосний, атака або хвіст';
 
   @override
-  String get edNoPitch => 'sem afinação';
+  String get edNoPitch => 'без висоти';
 
   @override
-  String get edGap => 'falha na vogal';
+  String get edGap => 'розрив у голосному';
 
   @override
-  String get edBorrowed => 'altura emprestada';
+  String get edBorrowed => 'запозичена висота';
 
   @override
   String edMelody(String name) {
-    return 'melodia $name';
+    return 'мелодія $name';
   }
 
   @override
   String edVoted(String n) {
-    return 'notas pela votação: $n';
+    return 'ноти за голосуванням: $n';
   }
 
   @override
-  String get edPlay => 'Tocar';
+  String get edPlay => 'Грати';
 
   @override
   String edSpeed(String value) {
-    return 'Velocidade $value';
+    return 'Швидкість $value';
   }
 
   @override
-  String get edNextDoubt => 'Próximo ponto a conferir';
+  String get edNextDoubt => 'Наступне місце для перевірки';
 
   @override
-  String get edNoDoubts => 'Nenhum ponto a conferir nesta música.';
+  String get edNoDoubts => 'У цій пісні нема чого перевіряти.';
 
   @override
-  String get edVoice => 'Voz';
+  String get edVoice => 'Голос';
 
   @override
-  String get edNotes => 'Notas';
+  String get edNotes => 'Ноти';
 
   @override
-  String get edMusic => 'Instrumentos';
+  String get edMusic => 'Інструменти';
 
   @override
-  String get edDoubts => 'A conferir';
+  String get edDoubts => 'Перевірити';
 
   @override
-  String get edRecognised => 'Reconhecido';
+  String get edRecognised => 'Розпізнано';
 
   @override
-  String get edVolume => 'Volume da voz';
+  String get edVolume => 'Гучність голосу';
 
   @override
-  String get edScale => 'Notas da escala';
+  String get edScale => 'Ноти гами';
 
   @override
   String edScaleOf(String key) {
-    return 'Escala de $key';
+    return 'Гама $key';
   }
 
   @override
-  String get edMajor => 'maior';
+  String get edMajor => 'мажор';
 
   @override
-  String get edMinor => 'menor';
+  String get edMinor => 'мінор';
 
   @override
-  String get edSyllable => 'Sílaba';
+  String get edSyllable => 'Склад';
 
   @override
-  String get edWordEnd => 'fim de palavra';
+  String get edWordEnd => 'кінець слова';
 
   @override
-  String get edLineStart => 'começa frase';
+  String get edLineStart => 'починає фразу';
 
   @override
-  String get edNormal => 'Normal';
+  String get edNormal => 'Звичайна';
 
   @override
-  String get edGolden => 'Dourada';
+  String get edGolden => 'Золота';
 
   @override
-  String get edFreestyle => 'Livre';
+  String get edFreestyle => 'Вільна';
 
   @override
-  String get edRap => 'Rap';
+  String get edRap => 'Реп';
 
   @override
-  String get edHear => 'Ouvir a nota';
+  String get edHear => 'Послухати ноту';
 
   @override
-  String get edSemitoneDown => '− semitom';
+  String get edSemitoneDown => '− півтон';
 
   @override
-  String get edSemitoneUp => '+ semitom';
+  String get edSemitoneUp => '+ півтон';
 
   @override
-  String get edOctaveDown => '− oitava';
+  String get edOctaveDown => '− октава';
 
   @override
-  String get edOctaveUp => '+ oitava';
+  String get edOctaveUp => '+ октава';
 
   @override
-  String get edOptions => 'Altura em dúvida. Opções:';
+  String get edOptions => 'Висота під сумнівом. Варіанти:';
 
   @override
-  String get edOwn => 'A do programa';
+  String get edOwn => 'Варіант програми';
 
   @override
   String edCheck(String why) {
-    return 'Para conferir: $why.';
+    return 'Перевірити: $why.';
   }
 
   @override
-  String get edGuessed => 'altura emprestada de outra nota';
+  String get edGuessed => 'висоту взято з іншої ноти';
 
   @override
-  String get edPlacement => 'encaixe incerto da sílaba';
+  String get edPlacement => 'склад розставлено невпевнено';
 
   @override
-  String get edOctave => 'a oitava pode estar errada';
+  String get edOctave => 'октава може бути неправильною';
 
   @override
-  String get edUnsure => 'pouca afinação neste trecho';
+  String get edUnsure => 'мало чіткої висоти в цьому місці';
 
   @override
   String edGroup(String n) {
-    return 'Notas na seleção: $n. Clique com o botão direito numa delas para copiar como máscara.';
+    return 'Нот у виділенні: $n. Натисни на одну з них правою кнопкою, щоб скопіювати як маску.';
   }
 
   @override
   String edMaskCopy(String n) {
-    return 'Copiar como máscara ($n)';
+    return 'Скопіювати як маску ($n)';
   }
 
   @override
   String edMaskCopied(String n) {
-    return 'Notas na máscara: $n. Clique com o botão direito na nota de destino para colar.';
+    return 'Нот у масці: $n. Натисни правою кнопкою на потрібну ноту, щоб вставити.';
   }
 
   @override
-  String get edMaskPaste => 'Colar máscara aqui';
+  String get edMaskPaste => 'Вставити маску сюди';
 
   @override
-  String get edMaskPitches => 'Aplicar alturas';
+  String get edMaskPitches => 'Застосувати висоти';
 
   @override
-  String get edMaskAll => 'Aplicar alturas e durações';
+  String get edMaskAll => 'Застосувати висоти й тривалості';
 
   @override
-  String get edMaskKeep => 'Manter as alturas originais';
+  String get edMaskKeep => 'Лишити початкові висоти';
 
   @override
-  String get edMaskFollow => 'Acompanhar a altura do destino';
+  String get edMaskFollow => 'Іти за висотою цього місця';
 
   @override
-  String get edMaskRemove => 'Tirar a máscara';
+  String get edMaskRemove => 'Прибрати маску';
 
   @override
   String edMaskApplied(String n) {
-    return 'Máscara aplicada. Notas: $n.';
+    return 'Маску застосовано. Нот: $n.';
   }
 
   @override
-  String get edRestore => 'Restaurar a original do programa';
+  String get edRestore => 'Повернути початкову ноту програми';
 
   @override
-  String get edTooShort => 'Nota curta demais para dividir.';
+  String get edTooShort => 'Нота закоротка, її не поділити.';
 
   @override
-  String get edIsLast => 'Esta é a última nota.';
+  String get edIsLast => 'Це остання нота.';
 
   @override
-  String get edIsFirst => 'Esta é a primeira nota.';
+  String get edIsFirst => 'Це перша нота.';
 
   @override
   String get edNextPhrase =>
-      'A próxima nota começa outra frase. Desmarque “começa frase” nela antes.';
+      'Наступна нота починає іншу фразу. Спершу зніми на ній позначку «починає фразу».';
 
   @override
   String get edThisPhrase =>
-      'Esta nota começa outra frase. Desmarque “começa frase” nela antes.';
+      'Ця нота починає іншу фразу. Спершу зніми на ній позначку «починає фразу».';
 
   @override
-  String get edNeedsOne => 'A música precisa de pelo menos uma nota.';
+  String get edNeedsOne => 'У пісні має бути хоча б одна нота.';
 
   @override
-  String get edNoRoom => 'Não há espaço livre aqui para uma nota.';
+  String get edNoRoom => 'Тут немає місця для ноти.';
 
   @override
-  String get edSplit => 'dividir';
+  String get edSplit => 'поділити';
 
   @override
-  String get edKeyPlay => 'tocar';
+  String get edKeyPlay => 'грати';
 
   @override
-  String get edKeyPhrase => 'frase';
+  String get edKeyPhrase => 'фраза';
 
   @override
-  String get edKeyNote => 'nota';
+  String get edKeyNote => 'нота';
 
   @override
-  String get edKeyPitch => 'altura';
+  String get edKeyPitch => 'висота';
 
   @override
-  String get edKeyPrevious => 'juntar antes';
+  String get edKeyPrevious => 'з’єднати з попередньою';
 
   @override
-  String get edKeyNext => 'juntar depois';
+  String get edKeyNext => 'з’єднати з наступною';
 
   @override
-  String get edKeyDoubt => 'conferir';
+  String get edKeyDoubt => 'перевірити';
 
   @override
-  String get edKeyHear => 'ouvir';
+  String get edKeyHear => 'послухати';
 
   @override
-  String get errCreateText => 'Faltam dados da música';
+  String get errCreateText => 'Бракує даних про пісню';
 
   @override
-  String get errCreateTextDo => 'Preencha o título, o artista e a letra.';
+  String get errCreateTextDo => 'Заповни назву, виконавця й текст.';
 
   @override
-  String get errCreateAudio => 'Falta o áudio';
+  String get errCreateAudio => 'Бракує звуку';
 
   @override
   String get errCreateAudioDo =>
-      'Cole o link do YouTube ou escolha um arquivo de áudio.';
+      'Встав посилання YouTube або вибери звуковий файл.';
 
   @override
-  String get errNotAVideo => 'Link não reconhecido';
+  String get errNotAVideo => 'Посилання не розпізнано';
 
   @override
-  String get errNotAVideoDo => 'Use o link de um vídeo do YouTube.';
+  String get errNotAVideoDo => 'Потрібне посилання на відео YouTube.';
 
   @override
-  String get errLanguage => 'Não reconheci o idioma';
+  String get errLanguage => 'Мову не розпізнано';
 
   @override
-  String get errLanguageDo => 'Escolha português ou inglês e tente de novo.';
+  String get errLanguageDo =>
+      'Вибери португальську або англійську й спробуй знову.';
 
   @override
-  String get errNoNotes => 'Nenhuma nota encontrada';
+  String get errNoNotes => 'Нот не знайдено';
 
   @override
   String get errNoNotesDo =>
-      'Confira se a letra é a desta gravação e se há voz cantada no áudio.';
+      'Перевір, що текст від цього запису і що в ньому є спів.';
 
   @override
-  String get errBadNotes => 'As notas não podem ser salvas assim';
+  String get errBadNotes => 'Так ноти зберегти не можна';
 
   @override
   String errBadNotesDo(String detail) {
-    return 'Desfaça a última mudança e tente de novo. ($detail)';
+    return 'Скасуй останню зміну й спробуй знову. ($detail)';
   }
 
   @override
-  String get errSongBusy => 'O programa já está trabalhando numa música';
+  String get errSongBusy => 'Програма вже працює над піснею';
 
   @override
-  String get errSongBusyDo => 'Espere terminar, ou pare, e tente de novo.';
+  String get errSongBusyDo => 'Дочекайся кінця або зупини її й спробуй знову.';
 
   @override
-  String get errAnalysis => 'A análise falhou';
+  String get errAnalysis => 'Аналіз не вдався';
 
   @override
   String errAnalysisDo(String detail) {
-    return 'Tente de novo. ($detail)';
+    return 'Спробуй знову. ($detail)';
   }
 
   @override
   String get critOrder =>
-      'Ordem da letra\nhear_level|Volume mínimo da voz|x típico|Abaixo disto é silêncio, para cortar a gravação em trechos\nhear_pause|Pausa que separa trechos|s|\nhear_min|Trecho mínimo|s|Trechos de voz mais curtos são ignorados\nhear_join|Juntar trechos próximos|s|Separados por menos que isto viram um só\nhear_max|Trecho máximo|s|A transcrição ouve até 30 s por vez\nhear_cut|Onde cortar um trecho longo||No ponto mais baixo depois desta fração do máximo\nhear_pad|Folga em cada trecho|s|\norder_jump|Preço de sair da ordem|palavras|De pular para outra linha em vez de seguir a escrita\norder_extra|Preço de palavra ouvida fora da letra|palavras|\norder_miss|Preço de palavra da letra não ouvida|palavras|\norder_unlike|Rigor na comparação de palavras||Maior = mais rígido';
+      'Порядок тексту\nhear_level|Мінімальна гучність голосу|x звичайної|Нижче цього — тиша, щоб різати запис на уривки\nhear_pause|Пауза, що розділяє уривки|с|\nhear_min|Найкоротший уривок|с|Коротші уривки голосу пропускаються\nhear_join|З’єднувати близькі уривки|с|Якщо між ними менше цього, вони стають одним\nhear_max|Найдовший уривок|с|Розпізнавання слухає до 30 с за раз\nhear_cut|Де різати довгий уривок||У найтихішому місці після цієї частки максимуму\nhear_pad|Запас навколо уривка|с|\norder_jump|Ціна виходу з порядку|слів|Стрибка на інший рядок замість іти за текстом\norder_extra|Ціна почутого слова не з тексту|слів|\norder_miss|Ціна непочутого слова з тексту|слів|\norder_unlike|Суворість порівняння слів||Більше = суворіше';
 
   @override
   String get critSyllables =>
-      'Sílabas\nsyl_moby|Inglês: dicionário Moby||Divide como dicionário de pronúncia (a-lone)\nsyl_plural|Inglês: plural pelo Moby||Palavra que só existe sem o s final divide como a base (a-toms)\nsyl_cmu|Inglês: contagem do CMUdict||Corrige a hifenização pela pronúncia (wan-ted)\nsyl_suffix|Inglês: es, ed, e no fim juntam||O pedaço final sem som de vogal gruda na sílaba anterior\nsyl_left|Mínimo no começo da palavra|letras|Na hifenização\nsyl_right|Mínimo no fim da palavra|letras|Na hifenização';
+      'Склади\nsyl_moby|Англійська: словник Moby||Ділить як словник вимови (a-lone)\nsyl_plural|Англійська: множина через Moby||Слово, яке є лише без s наприкінці, ділиться як основа (a-toms)\nsyl_cmu|Англійська: лічба складів CMUdict||Виправляє переноси за вимовою (wan-ted)\nsyl_suffix|Англійська: кінцеві es, ed, e з’єднуються||Останній шматок без голосного звука приєднується до попереднього складу\nsyl_left|Мінімум на початку слова|літер|Під час поділу на склади\nsyl_right|Мінімум наприкінці слова|літер|Під час поділу на склади';
 
   @override
   String get critAlign =>
-      'Encaixe\nalign_filler|Preço da voz fora da letra||Maior = resiste mais a deixar voz sem letra (gritos, coro)\nalign_loud|Volume para normalizar|x pico|\nalign_chunk|Pedaço de áudio por vez|s|Maior usa mais memória da placa de vídeo\nalign_pad|Sobra em cada pedaço|s|';
+      'Розставлення\nalign_filler|Ціна голосу поза текстом||Більше = неохочіше лишає голос без тексту (вигуки, хор)\nalign_loud|Гучність для нормалізації|x піка|\nalign_chunk|Звук за один раз|с|Більше займає більше пам’яті відеокарти\nalign_pad|Запас з кожного боку|с|';
 
   @override
   String get critPitch =>
-      'Volume e detectores\nvoice_level|Volume mínimo da voz|x típico|Abaixo disto é silêncio\nlevel_window|Janela do volume|amostras|A 16 kHz\nlevel_typical|Volume típico (percentil)|%|\nyin_threshold|Limiar do YIN||Segundo detector. Maior = mais cobertura e mais erro de oitava\nyin_window|Janela do YIN|amostras|A 16 kHz';
+      'Гучність і детектори\nvoice_level|Мінімальна гучність голосу|x звичайної|Нижче цього — тиша\nlevel_window|Вікно гучності|відліків|При 16 кГц\nlevel_typical|Звичайна гучність (процентиль)|%|\nyin_threshold|Поріг YIN||Другий детектор. Більше = більше охоплення й більше помилок октави\nyin_window|Вікно YIN|відліків|При 16 кГц';
 
   @override
   String get critEdges =>
-      'Começo e fim\nonset|Adiantar a nota|s|Negativo adianta: a rede marca a letra um pouco depois de a voz começar\ncoda_keep|Consoante final afinada conta||m, n, l cantados entram na altura\ncoda_tone|Tom depois da consoante final||Fração mínima com tom confiável\ncoda_min|Vogal mínima antes da consoante final|s|\nquiet_len|Silêncio que fecha a nota|s|\nquiet_rel|Silêncio relativo|x pico|Volume abaixo desta fração do pico da sílaba também é silêncio\nquiet_after|Vogal mínima antes do silêncio|s|\ndip_db|Volta mais baixa depois de um vale|dB|Voz que volta este tanto mais baixa é voz de fundo. 0 = desligado\ndip_rel|Fundo do vale|x pico|\ndip_window|Janela depois do vale|s|';
+      'Початок і кінець\nonset|Зсунути початок ноти|с|Мінус зсуває раніше: мережа позначає текст трохи пізніше вступу голосу\ncoda_keep|Проспіваний кінцевий приголосний рахується||Проспівані m, n, l входять у висоту\ncoda_tone|Тон після кінцевого приголосного||Мінімальна частка з надійним тоном\ncoda_min|Найкоротший голосний перед кінцевим приголосним|с|\nquiet_len|Тиша, що закриває ноту|с|\nquiet_rel|Відносна тиша|x піка|Гучність нижче цієї частки піка складу — теж тиша\nquiet_after|Найкоротший голосний перед тишею|с|\ndip_db|Тихіше повернення після провалу|дБ|Голос, що повернувся настільки тихішим, — фоновий. 0 = вимкнено\ndip_rel|Дно провалу|x піка|\ndip_window|Вікно після провалу|с|';
 
   @override
   String get critHeight =>
-      'Altura\nconf|Certeza mínima do detector||Só pontos com esta certeza entram na altura\nsmooth|Suavização da curva|quadros|Mediana, em quadros de 10 ms\nattack|Ataque ignorado|s|Começo da vogal que não entra na altura\nattack_min|Vogal mínima para ignorar o ataque|s|\nmin_voiced|Afinação mínima na sílaba|s|Com menos tom que isto ela fica sem afinação\nquantile|Quantil da altura||A altura da nota é este quantil dos pontos (0,5 = mediana)\nsnap|Preferência pela escala da música|semitom|Preço de uma nota fora da escala. 0 = sem preferência\nfuse|Fusão dos detectores||A nossa nota, a do SwiftF0 e a do YIN disputam em cada pedaço';
+      'Висота\nconf|Мінімальна впевненість детектора||У висоту входять лише точки з такою впевненістю\nsmooth|Згладжування кривої|кадрів|Медіана, у кадрах по 10 мс\nattack|Пропущена атака|с|Початок голосного, що не входить у висоту\nattack_min|Найкоротший голосний, щоб пропустити атаку|с|\nmin_voiced|Мінімум тону в складі|с|Якщо тону менше, склад лишається без висоти\nquantile|Квантиль висоти||Висота ноти — цей квантиль точок (0,5 = медіана)\nsnap|Перевага гами пісні|півтон|Ціна ноти поза гамою. 0 = без переваги\nfuse|Поєднувати детектори||Наша нота, нота SwiftF0 і нота YIN змагаються в кожному шматку';
 
   @override
   String get critSplit =>
-      'Dividir e juntar\nsplit_cost|Preço por nota extra||Maior = menos divisões\nmin_piece|Duração mínima de cada pedaço|s|\nmin_diff|Diferença mínima entre pedaços|semitom|Vizinhos mais próximos que isto viram um só\nflat|Balanço máximo de um patamar|semitom|O que balança mais é rampa e junta com um vizinho\nmax_join|Salto que nunca junta|semitom|';
+      'Поділ і з’єднання\nsplit_cost|Ціна зайвої ноти||Більше = менше поділів\nmin_piece|Мінімальна довжина шматка|с|\nmin_diff|Мінімальна різниця між шматками|півтон|Сусіди, ближчі за це, стають одним\nflat|Найбільше коливання рівної висоти|півтон|Що коливається сильніше — нахил, він з’єднується із сусідом\nmax_join|Стрибок, що не з’єднується ніколи|півтон|';
 
   @override
   String get critVibrato =>
-      'Vibrato\nvibrato|Reconhecer vibrato||Oscilação rápida em volta de uma média vira a média\nvib_min_hz|Frequência mínima|Hz|\nvib_max_hz|Frequência máxima|Hz|\nvib_window|Janela de análise|s|\nvib_cycles|Oscilações mínimas|ciclos|\nvib_share|Parte da oscilação na faixa||Fração da energia entre as duas frequências\nvib_min|Amplitude mínima|semitom|Abaixo disto é ruído do detector\nvib_max|Amplitude máxima|semitom|Acima disto é trinado ou troca de nota';
+      'Вібрато\nvibrato|Розпізнавати вібрато||Швидке коливання навколо середнього стає середнім\nvib_min_hz|Мінімальна частота|Гц|\nvib_max_hz|Максимальна частота|Гц|\nvib_window|Вікно аналізу|с|\nvib_cycles|Мінімум коливань|циклів|\nvib_share|Частка коливання в смузі||Частка енергії між двома частотами\nvib_min|Мінімальна амплітуда|півтон|Нижче цього — шум детектора\nvib_max|Максимальна амплітуда|півтон|Вище цього — трель або зміна ноти';
 
   @override
   String get critRepeats =>
-      'Linhas repetidas\nrep_vote|Votação entre linhas com a mesma melodia||A maioria corrige a nota que destoa\nrep_match|Contorno igual||Fração na mesma nota para duas linhas serem gêmeas\nrep_cover|Contorno com nota nas duas||Fração mínima do tempo\nrep_len|Durações parecidas||Razão mínima entre as durações das duas linhas\nrep_votes|Votos mínimos||Contando a própria linha';
+      'Повторювані рядки\nrep_vote|Голосування між рядками з однією мелодією||Більшість виправляє ноту, що вибивається\nrep_match|Однаковий контур||Частка на тій самій ноті, щоб два рядки вважалися близнюками\nrep_cover|Контур із нотою в обох||Мінімальна частка часу\nrep_len|Схожі тривалості||Мінімальне відношення тривалостей двох рядків\nrep_votes|Мінімум голосів||Рахуючи сам рядок';
 
   @override
   String get critSlides =>
-      'Deslizes e melisma\nslide_end|Ignorar a saída||A voz que cai ou sobe no fim da nota não entra na altura\nslide_rate|Velocidade mínima do deslize|semitons/s|\nslide_min|Tamanho mínimo do deslize|semitom|\nslide_max|Duração máxima do deslize|s|\nslide_edge|Borda da nota|s|Deslize a menos disto da ponta é entrada ou saída\nmel_len|Melisma: duração mínima|s|Só aparece no editor; não muda as notas\nmel_range|Melisma: faixa mínima de altura|semitons|';
+      'Ковзання й мелізм\nslide_end|Не враховувати з’їзд||Голос, що падає або росте наприкінці ноти, не входить у висоту\nslide_rate|Мінімальна швидкість ковзання|півтонів/с|\nslide_min|Мінімальний розмір ковзання|півтон|\nslide_max|Максимальна тривалість ковзання|с|\nslide_edge|Край ноти|с|Ковзання ближче цього до краю — під’їзд або з’їзд\nmel_len|Мелізм: мінімальна тривалість|с|Видно лише в редакторі; нот не змінює\nmel_range|Мелізм: мінімальний діапазон висоти|півтонів|';
 
   @override
   String get critFill =>
-      'Sem afinação\nfill_second|Usar o segundo detector (YIN)||\nfill_conf|Certeza mínima do YIN||\nfill_level|Volume mínimo para o YIN|x mínimo|Fração do volume mínimo da voz\nfill_min|Tom mínimo do YIN na sílaba|s|\nfill_spread|Espalhamento máximo do YIN|semitom|Entre os quartis da altura\nfill_repeat|Copiar de outra repetição da linha||Antes de copiar das vizinhas';
+      'Без висоти\nfill_second|Використовувати другий детектор (YIN)||\nfill_conf|Мінімальна впевненість YIN||\nfill_level|Мінімальна гучність для YIN|x мінімуму|Частка мінімальної гучності голосу\nfill_min|Мінімум тону YIN у складі|с|\nfill_spread|Найбільший розкид YIN|півтон|Між квартилями висоти\nfill_repeat|Копіювати з іншого повтору рядка||Перш ніж копіювати в сусідів';
 
   @override
   String get critOctave =>
-      'Oitava\noct_pair|Vizinhas parecidas|semitom|As duas precisam estar a menos disto uma da outra\noct_tol|Tolerância depois de mudar a oitava|semitom|\noct_far|Distância para suspeitar de oitava|semitom|';
+      'Октава\noct_pair|Схожі сусіди|півтон|Обидві мають бути ближче цього одна до одної\noct_tol|Допуск після зміни октави|півтон|\noct_far|Відстань, за якої октава сумнівна|півтон|';
 
   @override
   String get critFile =>
-      'Arquivo\nbpm|BPM do arquivo||Resolução do tempo: cada batida vale 15/BPM s (400 = 37,5 ms)';
+      'Файл\nbpm|BPM файлу||Точність часу: кожна доля триває 15/BPM с (400 = 37,5 мс)';
 
   @override
   String get critReview =>
-      'Pontos a conferir\nrev_conf|Pouca afinação na sílaba||Certeza abaixo disto vira ponto a conferir\nrev_align|Encaixe incerto||Confiança do encaixe abaixo disto vira ponto a conferir\nrev_bonus|Folga na confiança do encaixe||Somada a ela no cálculo da certeza\nrev_apart|Diferença da outra repetição|semitom|Só oferece opções se a nota diferir mais que isto\nrev_min|Sílaba mínima para ter opções|s|\nrev_low|Opção baixa (percentil)|%|\nrev_high|Opção alta (percentil)|%|\nrev_points|Pontos mínimos para uma opção|quadros|';
+      'Місця для перевірки\nrev_conf|Мало тону в складі||Впевненість нижче цього стає місцем для перевірки\nrev_align|Невпевнене розставлення||Впевненість розставлення нижче цього стає місцем для перевірки\nrev_bonus|Запас до впевненості розставлення||Додається до неї під час розрахунку впевненості\nrev_apart|Відмінність від іншого повтору|півтон|Пропонує варіанти, лише якщо нота відрізняється сильніше\nrev_min|Найкоротший склад із варіантами|с|\nrev_low|Низький варіант (процентиль)|%|\nrev_high|Високий варіант (процентиль)|%|\nrev_points|Мінімум точок для варіанта|кадрів|';
 
   @override
-  String get edKeyDelete => 'apagar';
+  String get edKeyDelete => 'видалити';
 
   @override
-  String get edKeyUndo => 'desfazer';
+  String get edKeyUndo => 'скасувати';
 
   @override
-  String get edKeyRedo => 'refazer';
+  String get edKeyRedo => 'повторити';
 }

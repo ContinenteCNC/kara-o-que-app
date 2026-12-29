@@ -3149,418 +3149,418 @@ class TextsIt extends Texts {
   }
 
   @override
-  String get sectionCreate => 'Criar músicas';
+  String get sectionCreate => 'Crea canzoni';
 
   @override
-  String get addReady => 'Já tenho ou quero baixar pronta';
+  String get addReady => 'Ce l’ho già o voglio scaricarla pronta';
 
   @override
   String get addReadyWhat =>
-      'Músicas do UltraStar já feitas: buscar no USDB, preparar os arquivos baixados ou juntar uma pasta sua.';
+      'Canzoni UltraStar già fatte: cerca su USDB, prepara i file scaricati o aggiungi una tua cartella.';
 
   @override
-  String get addCreate => 'Criar do zero';
+  String get addCreate => 'Crea da zero';
 
   @override
   String get addCreateWhat =>
-      'Do link do YouTube ou de um arquivo, mais a letra. O programa separa a voz e faz as notas.';
+      'Da un link di YouTube o da un file, più il testo. Il programma separa la voce e fa le note.';
 
   @override
-  String get addGoOn => 'Continuar de onde parou';
+  String get addGoOn => 'Continua da dove eri rimasto';
 
   @override
-  String get addDraft => 'Música nova, ainda não criada';
+  String get addDraft => 'Canzone nuova, non ancora creata';
 
   @override
-  String get crEditNotes => 'Editar notas';
+  String get crEditNotes => 'Modifica le note';
 
   @override
   String get crModelOnceLang =>
-      'Este download só acontece na primeira música de cada idioma. O modelo fica guardado no PC para as próximas.';
+      'Questo download avviene solo con la prima canzone di ogni lingua. Il modello resta sul PC per le prossime.';
 
   @override
   String get crIntro =>
-      'Transforma uma gravação e a letra numa música para cantar. O programa separa a voz, encaixa cada sílaba e ouve a altura; depois você pode corrigir as notas.';
+      'Trasforma una registrazione e il testo in una canzone da cantare. Il programma separa la voce, allinea ogni sillaba e ascolta l’altezza; poi puoi correggere le note.';
 
   @override
-  String get crNew => 'Criar uma música';
+  String get crNew => 'Crea una canzone';
 
   @override
-  String get crEmpty => 'Nenhuma música criada ainda';
+  String get crEmpty => 'Nessuna canzone creata finora';
 
   @override
-  String get crEmptyDo => 'Clique em Criar uma música para começar.';
+  String get crEmptyDo => 'Fai clic su Crea una canzone per iniziare.';
 
   @override
-  String get crOpen => 'Abrir';
+  String get crOpen => 'Apri';
 
   @override
-  String get criteria => 'Critérios da análise';
+  String get criteria => 'Criteri dell’analisi';
 
   @override
   String crCriteriaChanged(String n) {
-    return 'Critérios da análise ($n fora do padrão)';
+    return 'Criteri dell’analisi ($n modificati)';
   }
 
   @override
-  String get crStageNew => 'Ainda sem letra conferida';
+  String get crStageNew => 'Testo non ancora controllato';
 
   @override
-  String get crStageLyrics => 'Conferir a letra';
+  String get crStageLyrics => 'Controlla il testo';
 
   @override
-  String get crStageReady => 'Pronta para cantar';
+  String get crStageReady => 'Pronta da cantare';
 
   @override
-  String get crCorrected => 'Corrigida à mão';
+  String get crCorrected => 'Corretta a mano';
 
   @override
-  String get crOutdated => 'Desatualizada';
+  String get crOutdated => 'Non aggiornata';
 
   @override
   String crRedoAll(String n) {
-    return 'Refazer as desatualizadas ($n)';
+    return 'Rifai quelle non aggiornate ($n)';
   }
 
   @override
   String crRedoing(String n) {
-    return 'Músicas na fila para refazer: $n';
+    return 'Canzoni in coda da rifare: $n';
   }
 
   @override
-  String get crQueued => 'Na fila';
+  String get crQueued => 'In coda';
 
   @override
-  String get crModelFit => 'Baixando o modelo que encaixa a letra';
+  String get crModelFit => 'Download del modello che allinea il testo';
 
   @override
-  String get crModelListen => 'Baixando o modelo que ouve a voz';
+  String get crModelListen => 'Download del modello che ascolta la voce';
 
   @override
   String get crModelOnce =>
-      'Este download só acontece na primeira vez. O modelo fica guardado no PC para as próximas músicas.';
+      'Questo download avviene solo la prima volta. Il modello resta sul PC per le prossime canzoni.';
 
   @override
-  String get crClear => 'Limpar tudo';
+  String get crClear => 'Cancella tutto';
 
   @override
-  String get crOpening => 'Abrindo o modelo';
+  String get crOpening => 'Caricamento del modello';
 
   @override
-  String get crLanguage => 'Reconhecendo o idioma';
+  String get crLanguage => 'Riconoscimento della lingua';
 
   @override
-  String get crListening => 'Ouvindo a letra';
+  String get crListening => 'Ascolto del testo';
 
   @override
-  String get crAligning => 'Encaixando as sílabas';
+  String get crAligning => 'Allineamento delle sillabe';
 
   @override
-  String get crPitch => 'Medindo a altura da voz';
+  String get crPitch => 'Misura dell’altezza della voce';
 
   @override
-  String get crNotes => 'Fazendo as notas';
+  String get crNotes => 'Creazione delle note';
 
   @override
   String crEnded(String n) {
-    return 'Análises terminadas: $n. Estão em Adicionar músicas, Criar do zero';
+    return 'Analisi terminate: $n. Sono in Aggiungi canzoni, Crea da zero';
   }
 
   @override
   String get crExitDo =>
-      'Fechando agora, a análise da música que está sendo criada para. Ao abrir de novo, ela pode ser refeita em Adicionar músicas, Criar do zero.';
+      'Se chiudi ora, l’analisi della canzone in creazione si ferma. Alla prossima apertura puoi rifarla in Aggiungi canzoni, Crea da zero.';
 
   @override
   String get updateWaitCreate =>
-      'Termine a análise da música que está sendo criada antes de atualizar.';
+      'Lascia finire l’analisi della canzone in creazione prima di aggiornare.';
 
   @override
-  String get crStop => 'Parar';
+  String get crStop => 'Ferma';
 
   @override
-  String get crReading => 'Lendo os dados do vídeo…';
+  String get crReading => 'Lettura dei dati del video…';
 
   @override
   String crRead(String title, String length) {
-    return 'Vídeo: $title ($length). Confira o título e o artista.';
+    return 'Video: $title ($length). Controlla il titolo e l’artista.';
   }
 
   @override
-  String get crReadVideo => 'Ler o vídeo';
+  String get crReadVideo => 'Leggi il video';
 
   @override
-  String get crSearching => 'Procurando a letra…';
+  String get crSearching => 'Ricerca del testo…';
 
   @override
   String get crNoLyrics =>
-      'Não encontrei a letra na base de dados (LRCLIB). Cole a letra aqui, uma frase por linha. Se o título ou o artista estiver errado, corrija e clique em Buscar a letra.';
+      'Il testo non è nel database (LRCLIB). Incollalo qui, una frase per riga. Se il titolo o l’artista è sbagliato, correggilo e fai clic su Cerca il testo.';
 
   @override
   String crFoundLyrics(String song, String album) {
-    return 'Letra achada no LRCLIB: $song ($album).';
+    return 'Testo trovato su LRCLIB: $song ($album).';
   }
 
   @override
   String crOtherLength(String theirs, String yours) {
-    return 'Atenção: a gravação de lá tem $theirs e a sua tem $yours; pode ser outra versão.';
+    return 'Attenzione: la loro registrazione dura $theirs e la tua $yours; potrebbe essere un’altra versione.';
   }
 
   @override
-  String get crCreating => 'Copiando os arquivos…';
+  String get crCreating => 'Copia dei file…';
 
   @override
-  String get crCreate => 'Criar';
+  String get crCreate => 'Crea';
 
   @override
-  String get crTitle => 'Título';
+  String get crTitle => 'Titolo';
 
   @override
   String get crArtist => 'Artista';
 
   @override
-  String get crLink => 'Link do YouTube';
+  String get crLink => 'Link di YouTube';
 
   @override
-  String get crOrFiles => 'Ou escolha arquivos deste computador:';
+  String get crOrFiles => 'Oppure scegli dei file da questo computer:';
 
   @override
-  String get crMusicFile => 'Música completa';
+  String get crMusicFile => 'Canzone completa';
 
   @override
-  String get crVoiceFile => 'Só a voz, se já tiver separada';
+  String get crVoiceFile => 'Solo la voce, se è già separata';
 
   @override
-  String get crBandFile => 'Só os instrumentos';
+  String get crBandFile => 'Solo gli strumenti';
 
   @override
-  String get crTakeOff => 'Tirar o arquivo';
+  String get crTakeOff => 'Togli il file';
 
   @override
-  String get crNextField => 'próximo campo';
+  String get crNextField => 'campo successivo';
 
   @override
-  String get crSongLanguage => 'Idioma da música';
+  String get crSongLanguage => 'Lingua della canzone';
 
   @override
-  String get crLangAuto => 'Descobrir';
+  String get crLangAuto => 'Rileva';
 
   @override
-  String get crLangPt => 'Português';
+  String get crLangPt => 'Portoghese';
 
   @override
-  String get crLangEn => 'Inglês';
+  String get crLangEn => 'Inglese';
 
   @override
-  String get crOrder => 'Conferir a ordem da letra pela voz';
+  String get crOrder => 'Controlla l’ordine del testo dalla voce';
 
   @override
   String get crOrderHint =>
-      'O programa ouve a voz e propõe a letra completa, com os refrões repetidos, para você conferir antes das notas';
+      'Il programma ascolta la voce e propone il testo completo, con i ritornelli ripetuti, da controllare prima delle note';
 
   @override
-  String get crLyrics => 'Letra';
+  String get crLyrics => 'Testo';
 
   @override
-  String get crFindLyrics => 'Buscar a letra';
+  String get crFindLyrics => 'Cerca il testo';
 
   @override
   String get crLyricsHint =>
-      'Ao ler o vídeo, o programa já busca a letra. Também dá para colar aqui, uma frase por linha, ou clicar em Buscar a letra. A busca manda só o artista e o título ao LRCLIB.';
+      'Leggendo il video, il programma cerca già il testo. Puoi anche incollarlo qui, una frase per riga, o fare clic su Cerca il testo. La ricerca invia a LRCLIB solo l’artista e il titolo.';
 
   @override
   String get crNeedsUvr =>
-      'Para separar a voz da música é preciso o UVR. Com a voz já separada, escolha o arquivo dela.';
+      'Per separare la voce dalla canzone serve UVR. Se la voce è già separata, scegli il suo file.';
 
   @override
   String crDownload(String size) {
-    return 'Só na primeira vez o programa baixa os modelos de análise: $size. Eles ficam guardados no PC.';
+    return 'Solo la prima volta il programma scarica i modelli di analisi: $size. Restano sul PC.';
   }
 
   @override
-  String get crStart => 'Analisar';
+  String get crStart => 'Analizza';
 
   @override
-  String get crChange => 'Mudar a letra ou o idioma';
+  String get crChange => 'Cambia il testo o la lingua';
 
   @override
-  String get crListen => 'Propor a letra pela voz';
+  String get crListen => 'Proponi il testo dalla voce';
 
   @override
   String get crListenWhat =>
-      'O programa ouve a voz de novo e propõe a letra completa. Você confere antes de refazer as notas.';
+      'Il programma riascolta la voce e propone il testo completo. Lo controlli prima di rifare le note.';
 
   @override
   String get crListenCorrected =>
-      'O programa ouve a voz de novo e propõe a letra completa. Você confere antes de refazer as notas, e as suas correções à mão são mantidas onde ainda couberem.';
+      'Il programma riascolta la voce e propone il testo completo. Lo controlli prima di rifare le note, e le tue correzioni a mano restano dove vanno ancora bene.';
 
   @override
-  String get crDiscard => 'Descartar';
+  String get crDiscard => 'Scarta';
 
   @override
   String get crDiscardWhat =>
-      'Apaga esta música ainda sem notas, com os arquivos que o programa baixou ou copiou para ela.';
+      'Elimina questa canzone ancora senza note, con i file che il programma ha scaricato o copiato per lei.';
 
   @override
   String get crGoOn =>
-      'Pode continuar usando o programa: a análise segue sozinha.';
+      'Puoi continuare a usare il programma: l’analisi va avanti da sola.';
 
   @override
   String get crCheckWhat =>
-      'Confira a letra completa que o programa ouviu: cada frase numa linha, na ordem em que é cantada. Corrija o que precisar e faça as notas.';
+      'Controlla il testo completo sentito dal programma: ogni frase su una riga, nell’ordine in cui è cantata. Correggi quello che serve e poi fai le note.';
 
   @override
   String get crChangeWhat =>
-      'Mude a letra ou o idioma e faça as notas de novo. As correções à mão são mantidas onde ainda couberem.';
+      'Cambia il testo o la lingua e rifai le note. Le correzioni a mano restano dove vanno ancora bene.';
 
   @override
-  String get crFull => 'Letra completa, como é cantada';
+  String get crFull => 'Testo completo, come è cantato';
 
   @override
-  String get crWritten => 'Letra colada por você';
+  String get crWritten => 'Testo incollato da te';
 
   @override
-  String get crMakeNotes => 'Fazer as notas';
+  String get crMakeNotes => 'Fai le note';
 
   @override
   String crOtherLanguage(String language) {
-    return 'A voz parece estar em outro idioma: $language. Confira o idioma da música.';
+    return 'La voce sembra in un’altra lingua: $language. Controlla la lingua della canzone.';
   }
 
   @override
-  String get crEdit => 'Editar as notas';
+  String get crEdit => 'Modifica le note';
 
   @override
-  String get crFolder => 'Abrir a pasta';
+  String get crFolder => 'Apri la cartella';
 
   @override
   String crKept(String kept, String dropped) {
-    return 'Análise refeita mantendo as notas corrigidas à mão: $kept. Notas novas que saíram porque encostavam nelas: $dropped.';
+    return 'Analisi rifatta mantenendo le note corrette a mano: $kept. Note nuove tolte perché le toccavano: $dropped.';
   }
 
   @override
   String crLyricsFrom(String song) {
-    return 'Letra do LRCLIB: $song';
+    return 'Testo da LRCLIB: $song';
   }
 
   @override
-  String get crUpToDate => 'Feita com os critérios de hoje';
+  String get crUpToDate => 'Fatta con i criteri attuali';
 
   @override
-  String get crOutdatedWhat => 'Feita com outros critérios. O que mudou:';
+  String get crOutdatedWhat => 'Fatta con altri criteri. Cosa è cambiato:';
 
   @override
   String crWas(String name, String was, String now) {
-    return '$name: era $was, agora $now';
+    return '$name: era $was, ora $now';
   }
 
   @override
-  String get crModelName => 'Modelo que separa a voz';
+  String get crModelName => 'Modello che separa la voce';
 
   @override
-  String get crRules => 'Regras do programa: versão nova';
+  String get crRules => 'Regole del programma: nuova versione';
 
   @override
-  String get crAgain => 'Refazer as notas';
+  String get crAgain => 'Rifai le note';
 
   @override
-  String get crSeparate => 'Separar a voz de novo';
+  String get crSeparate => 'Separa di nuovo la voce';
 
   @override
   String get crAgainWhat =>
-      'Refazer usa os critérios de hoje e mantém as notas corrigidas à mão.';
+      'Rifare usa i criteri attuali e mantiene le note corrette a mano.';
 
   @override
   String get critIntro =>
-      'Os números que o programa usa para fazer as notas. Mudar aqui não mexe nas músicas prontas: elas aparecem como desatualizadas e só mudam se você refizer.';
+      'I numeri che il programma usa per fare le note. Cambiarli non tocca le canzoni finite: appaiono come non aggiornate e cambiano solo se le rifai.';
 
   @override
-  String get critReset => 'Voltar tudo ao padrão';
+  String get critReset => 'Riporta tutto ai valori predefiniti';
 
   @override
   String critUsual(String value) {
-    return 'Padrão: $value';
+    return 'Predefinito: $value';
   }
 
   @override
-  String get critOn => 'ligado';
+  String get critOn => 'sì';
 
   @override
-  String get critOff => 'desligado';
+  String get critOff => 'no';
 
   @override
-  String get edOpening => 'Abrindo o editor…';
+  String get edOpening => 'Apertura dell’editor…';
 
   @override
-  String get edSaved => 'Correções salvas';
+  String get edSaved => 'Correzioni salvate';
 
   @override
-  String get edUndo => 'Desfazer';
+  String get edUndo => 'Annulla';
 
   @override
-  String get edRedo => 'Refazer';
+  String get edRedo => 'Ripeti';
 
   @override
-  String get edReset => 'Voltar às notas do programa';
+  String get edReset => 'Torna alle note del programma';
 
   @override
   String get edResetWhat =>
-      'Descarta todas as correções à mão desta música. A versão corrigida fica guardada na pasta .studio da música.';
+      'Scarta tutte le correzioni a mano di questa canzone. La versione corretta resta nella cartella .studio della canzone.';
 
   @override
-  String get edHelp => 'Como usar o editor';
+  String get edHelp => 'Come usare l’editor';
 
   @override
   String get edIntro =>
-      'Clique numa nota para corrigir. Arraste-a para mudar a altura ou o lugar, e as pontas para mudar o começo e o fim. Dois cliques num espaço vazio criam uma nota.';
+      'Fai clic su una nota per correggerla. Trascinala per cambiarne l’altezza o la posizione, e le estremità per cambiare l’inizio e la fine. Un doppio clic in uno spazio vuoto crea una nota.';
 
   @override
   String get edHelpText =>
-      'Clique numa nota para escolher. Arraste a nota para mudar a altura ou o lugar; arraste as pontas para mudar o começo e o fim. Dois cliques num espaço vazio criam uma nota; um clique leva a agulha até ali.\n\nPara andar na música, segure Shift e arraste, ou use Shift com a roda do mouse. A barra de cima mostra a música inteira.\n\nBotão direito numa nota: apagar. No contorno pontilhado, que mostra onde estava a nota do programa: restaurar a original.\n\nMáscara, para repetir um trecho igual: arraste num espaço vazio em volta das notas, clique com o botão direito numa delas e copie. Depois clique com o botão direito na nota de destino e cole. A máscara é só um desenho até você clicar nela com o botão direito e aplicar.\n\n“~” no lugar da sílaba continua a sílaba anterior. As faixas amarelas são trechos para conferir; quando há opções de altura, elas aparecem embaixo ao escolher a nota. A área verde embaixo da letra é o volume da voz.';
+      'Fai clic su una nota per sceglierla. Trascina la nota per cambiarne l’altezza o la posizione; trascina le estremità per cambiare l’inizio e la fine. Un doppio clic in uno spazio vuoto crea una nota; un clic singolo porta lì la puntina.\n\nPer muoverti nella canzone, tieni premuto Maiusc e trascina, o usa Maiusc con la rotellina del mouse. La barra in alto mostra tutta la canzone.\n\nClic destro su una nota: elimina. Sul contorno punteggiato, che mostra dov’era la nota del programma: ripristina l’originale.\n\nMaschera, per ripetere un passaggio uguale: trascina in uno spazio vuoto intorno alle note, fai clic destro su una di esse e copia. Poi fai clic destro sulla nota di destinazione e incolla. La maschera è solo un disegno finché non ci fai clic destro e la applichi.\n\n“~” al posto della sillaba continua la sillaba precedente. Le fasce gialle sono punti da controllare; quando ci sono più altezze possibili, compaiono in basso scegliendo la nota. L’area verde sotto il testo è il volume della voce.';
 
   @override
-  String get edLegendSure => 'curva: altura confiável';
+  String get edLegendSure => 'curva: altezza affidabile';
 
   @override
-  String get edLegendUnsure => 'curva: altura incerta';
+  String get edLegendUnsure => 'curva: altezza incerta';
 
   @override
-  String get edLegendHand => 'nota corrigida à mão';
+  String get edLegendHand => 'nota corretta a mano';
 
   @override
-  String get edLegendGolden => 'nota dourada';
+  String get edLegendGolden => 'nota dorata';
 
   @override
   String get edVibrato => 'vibrato';
 
   @override
-  String get edSlideIn => 'entrada deslizando';
+  String get edSlideIn => 'entrata scivolata';
 
   @override
-  String get edSlideOut => 'saída deslizando';
+  String get edSlideOut => 'uscita scivolata';
 
   @override
-  String get edSlide => 'deslize entre notas';
+  String get edSlide => 'scivolata tra note';
 
   @override
   String get edMelisma => 'melisma';
 
   @override
-  String get edSteady => 'patamar';
+  String get edSteady => 'altezza stabile';
 
   @override
   String get edRamp => 'rampa';
 
   @override
-  String get edOutside => 'consoante, ataque ou cauda';
+  String get edOutside => 'consonante, attacco o coda';
 
   @override
-  String get edNoPitch => 'sem afinação';
+  String get edNoPitch => 'senza intonazione';
 
   @override
-  String get edGap => 'falha na vogal';
+  String get edGap => 'buco nella vocale';
 
   @override
-  String get edBorrowed => 'altura emprestada';
+  String get edBorrowed => 'altezza presa in prestito';
 
   @override
   String edMelody(String name) {
@@ -3569,183 +3569,183 @@ class TextsIt extends Texts {
 
   @override
   String edVoted(String n) {
-    return 'notas pela votação: $n';
+    return 'note per votazione: $n';
   }
 
   @override
-  String get edPlay => 'Tocar';
+  String get edPlay => 'Riproduci';
 
   @override
   String edSpeed(String value) {
-    return 'Velocidade $value';
+    return 'Velocità $value';
   }
 
   @override
-  String get edNextDoubt => 'Próximo ponto a conferir';
+  String get edNextDoubt => 'Prossimo punto da controllare';
 
   @override
-  String get edNoDoubts => 'Nenhum ponto a conferir nesta música.';
+  String get edNoDoubts => 'Niente da controllare in questa canzone.';
 
   @override
-  String get edVoice => 'Voz';
+  String get edVoice => 'Voce';
 
   @override
-  String get edNotes => 'Notas';
+  String get edNotes => 'Note';
 
   @override
-  String get edMusic => 'Instrumentos';
+  String get edMusic => 'Strumenti';
 
   @override
-  String get edDoubts => 'A conferir';
+  String get edDoubts => 'Da controllare';
 
   @override
-  String get edRecognised => 'Reconhecido';
+  String get edRecognised => 'Riconosciuto';
 
   @override
-  String get edVolume => 'Volume da voz';
+  String get edVolume => 'Volume della voce';
 
   @override
-  String get edScale => 'Notas da escala';
+  String get edScale => 'Note della scala';
 
   @override
   String edScaleOf(String key) {
-    return 'Escala de $key';
+    return 'Scala di $key';
   }
 
   @override
-  String get edMajor => 'maior';
+  String get edMajor => 'maggiore';
 
   @override
-  String get edMinor => 'menor';
+  String get edMinor => 'minore';
 
   @override
-  String get edSyllable => 'Sílaba';
+  String get edSyllable => 'Sillaba';
 
   @override
-  String get edWordEnd => 'fim de palavra';
+  String get edWordEnd => 'fine parola';
 
   @override
-  String get edLineStart => 'começa frase';
+  String get edLineStart => 'inizia una frase';
 
   @override
-  String get edNormal => 'Normal';
+  String get edNormal => 'Normale';
 
   @override
-  String get edGolden => 'Dourada';
+  String get edGolden => 'Dorata';
 
   @override
-  String get edFreestyle => 'Livre';
+  String get edFreestyle => 'Libera';
 
   @override
   String get edRap => 'Rap';
 
   @override
-  String get edHear => 'Ouvir a nota';
+  String get edHear => 'Ascolta la nota';
 
   @override
-  String get edSemitoneDown => '− semitom';
+  String get edSemitoneDown => '− semitono';
 
   @override
-  String get edSemitoneUp => '+ semitom';
+  String get edSemitoneUp => '+ semitono';
 
   @override
-  String get edOctaveDown => '− oitava';
+  String get edOctaveDown => '− ottava';
 
   @override
-  String get edOctaveUp => '+ oitava';
+  String get edOctaveUp => '+ ottava';
 
   @override
-  String get edOptions => 'Altura em dúvida. Opções:';
+  String get edOptions => 'Altezza dubbia. Opzioni:';
 
   @override
-  String get edOwn => 'A do programa';
+  String get edOwn => 'Quella del programma';
 
   @override
   String edCheck(String why) {
-    return 'Para conferir: $why.';
+    return 'Da controllare: $why.';
   }
 
   @override
-  String get edGuessed => 'altura emprestada de outra nota';
+  String get edGuessed => 'altezza presa da un’altra nota';
 
   @override
-  String get edPlacement => 'encaixe incerto da sílaba';
+  String get edPlacement => 'allineamento incerto della sillaba';
 
   @override
-  String get edOctave => 'a oitava pode estar errada';
+  String get edOctave => 'l’ottava potrebbe essere sbagliata';
 
   @override
-  String get edUnsure => 'pouca afinação neste trecho';
+  String get edUnsure => 'poca intonazione in questo punto';
 
   @override
   String edGroup(String n) {
-    return 'Notas na seleção: $n. Clique com o botão direito numa delas para copiar como máscara.';
+    return 'Note nella selezione: $n. Fai clic destro su una di esse per copiarle come maschera.';
   }
 
   @override
   String edMaskCopy(String n) {
-    return 'Copiar como máscara ($n)';
+    return 'Copia come maschera ($n)';
   }
 
   @override
   String edMaskCopied(String n) {
-    return 'Notas na máscara: $n. Clique com o botão direito na nota de destino para colar.';
+    return 'Note nella maschera: $n. Fai clic destro sulla nota di destinazione per incollare.';
   }
 
   @override
-  String get edMaskPaste => 'Colar máscara aqui';
+  String get edMaskPaste => 'Incolla qui la maschera';
 
   @override
-  String get edMaskPitches => 'Aplicar alturas';
+  String get edMaskPitches => 'Applica le altezze';
 
   @override
-  String get edMaskAll => 'Aplicar alturas e durações';
+  String get edMaskAll => 'Applica altezze e durate';
 
   @override
-  String get edMaskKeep => 'Manter as alturas originais';
+  String get edMaskKeep => 'Mantieni le altezze originali';
 
   @override
-  String get edMaskFollow => 'Acompanhar a altura do destino';
+  String get edMaskFollow => 'Segui l’altezza della destinazione';
 
   @override
-  String get edMaskRemove => 'Tirar a máscara';
+  String get edMaskRemove => 'Togli la maschera';
 
   @override
   String edMaskApplied(String n) {
-    return 'Máscara aplicada. Notas: $n.';
+    return 'Maschera applicata. Note: $n.';
   }
 
   @override
-  String get edRestore => 'Restaurar a original do programa';
+  String get edRestore => 'Ripristina l’originale del programma';
 
   @override
-  String get edTooShort => 'Nota curta demais para dividir.';
+  String get edTooShort => 'Questa nota è troppo corta per dividerla.';
 
   @override
-  String get edIsLast => 'Esta é a última nota.';
+  String get edIsLast => 'Questa è l’ultima nota.';
 
   @override
-  String get edIsFirst => 'Esta é a primeira nota.';
+  String get edIsFirst => 'Questa è la prima nota.';
 
   @override
   String get edNextPhrase =>
-      'A próxima nota começa outra frase. Desmarque “começa frase” nela antes.';
+      'La nota successiva inizia un’altra frase. Prima togli la spunta a “inizia una frase” su quella nota.';
 
   @override
   String get edThisPhrase =>
-      'Esta nota começa outra frase. Desmarque “começa frase” nela antes.';
+      'Questa nota inizia un’altra frase. Prima togli la spunta a “inizia una frase”.';
 
   @override
-  String get edNeedsOne => 'A música precisa de pelo menos uma nota.';
+  String get edNeedsOne => 'La canzone ha bisogno di almeno una nota.';
 
   @override
-  String get edNoRoom => 'Não há espaço livre aqui para uma nota.';
+  String get edNoRoom => 'Qui non c’è spazio per una nota.';
 
   @override
-  String get edSplit => 'dividir';
+  String get edSplit => 'dividi';
 
   @override
-  String get edKeyPlay => 'tocar';
+  String get edKeyPlay => 'riproduci';
 
   @override
   String get edKeyPhrase => 'frase';
@@ -3754,136 +3754,136 @@ class TextsIt extends Texts {
   String get edKeyNote => 'nota';
 
   @override
-  String get edKeyPitch => 'altura';
+  String get edKeyPitch => 'altezza';
 
   @override
-  String get edKeyPrevious => 'juntar antes';
+  String get edKeyPrevious => 'unisci alla precedente';
 
   @override
-  String get edKeyNext => 'juntar depois';
+  String get edKeyNext => 'unisci alla successiva';
 
   @override
-  String get edKeyDoubt => 'conferir';
+  String get edKeyDoubt => 'controlla';
 
   @override
-  String get edKeyHear => 'ouvir';
+  String get edKeyHear => 'ascolta';
 
   @override
-  String get errCreateText => 'Faltam dados da música';
+  String get errCreateText => 'Mancano dati della canzone';
 
   @override
-  String get errCreateTextDo => 'Preencha o título, o artista e a letra.';
+  String get errCreateTextDo => 'Compila il titolo, l’artista e il testo.';
 
   @override
-  String get errCreateAudio => 'Falta o áudio';
+  String get errCreateAudio => 'Manca l’audio';
 
   @override
   String get errCreateAudioDo =>
-      'Cole o link do YouTube ou escolha um arquivo de áudio.';
+      'Incolla il link di YouTube o scegli un file audio.';
 
   @override
-  String get errNotAVideo => 'Link não reconhecido';
+  String get errNotAVideo => 'Link non riconosciuto';
 
   @override
-  String get errNotAVideoDo => 'Use o link de um vídeo do YouTube.';
+  String get errNotAVideoDo => 'Usa il link di un video di YouTube.';
 
   @override
-  String get errLanguage => 'Não reconheci o idioma';
+  String get errLanguage => 'Lingua non riconosciuta';
 
   @override
-  String get errLanguageDo => 'Escolha português ou inglês e tente de novo.';
+  String get errLanguageDo => 'Scegli portoghese o inglese e riprova.';
 
   @override
-  String get errNoNotes => 'Nenhuma nota encontrada';
+  String get errNoNotes => 'Nessuna nota trovata';
 
   @override
   String get errNoNotesDo =>
-      'Confira se a letra é a desta gravação e se há voz cantada no áudio.';
+      'Controlla che il testo sia quello di questa registrazione e che nell’audio ci sia una voce che canta.';
 
   @override
-  String get errBadNotes => 'As notas não podem ser salvas assim';
+  String get errBadNotes => 'Le note non si possono salvare così';
 
   @override
   String errBadNotesDo(String detail) {
-    return 'Desfaça a última mudança e tente de novo. ($detail)';
+    return 'Annulla l’ultima modifica e riprova. ($detail)';
   }
 
   @override
-  String get errSongBusy => 'O programa já está trabalhando numa música';
+  String get errSongBusy => 'Il programma sta già lavorando a una canzone';
 
   @override
-  String get errSongBusyDo => 'Espere terminar, ou pare, e tente de novo.';
+  String get errSongBusyDo => 'Aspetta che finisca, o fermala, e riprova.';
 
   @override
-  String get errAnalysis => 'A análise falhou';
+  String get errAnalysis => 'L’analisi non è riuscita';
 
   @override
   String errAnalysisDo(String detail) {
-    return 'Tente de novo. ($detail)';
+    return 'Riprova. ($detail)';
   }
 
   @override
   String get critOrder =>
-      'Ordem da letra\nhear_level|Volume mínimo da voz|x típico|Abaixo disto é silêncio, para cortar a gravação em trechos\nhear_pause|Pausa que separa trechos|s|\nhear_min|Trecho mínimo|s|Trechos de voz mais curtos são ignorados\nhear_join|Juntar trechos próximos|s|Separados por menos que isto viram um só\nhear_max|Trecho máximo|s|A transcrição ouve até 30 s por vez\nhear_cut|Onde cortar um trecho longo||No ponto mais baixo depois desta fração do máximo\nhear_pad|Folga em cada trecho|s|\norder_jump|Preço de sair da ordem|palavras|De pular para outra linha em vez de seguir a escrita\norder_extra|Preço de palavra ouvida fora da letra|palavras|\norder_miss|Preço de palavra da letra não ouvida|palavras|\norder_unlike|Rigor na comparação de palavras||Maior = mais rígido';
+      'Ordine del testo\nhear_level|Volume minimo della voce|x tipico|Sotto questo valore è silenzio, per tagliare la registrazione in parti\nhear_pause|Pausa che separa le parti|s|\nhear_min|Parte minima|s|Le parti di voce più corte vengono ignorate\nhear_join|Unisci le parti vicine|s|Se tra loro c’è meno di questo, diventano una sola\nhear_max|Parte massima|s|La trascrizione ascolta fino a 30 s alla volta\nhear_cut|Dove tagliare una parte lunga||Nel punto più basso dopo questa frazione del massimo\nhear_pad|Margine intorno a ogni parte|s|\norder_jump|Costo di uscire dall’ordine|parole|Di saltare a un’altra riga invece di seguire il testo\norder_extra|Costo di una parola sentita fuori dal testo|parole|\norder_miss|Costo di una parola del testo non sentita|parole|\norder_unlike|Rigore nel confronto delle parole||Più alto = più severo';
 
   @override
   String get critSyllables =>
-      'Sílabas\nsyl_moby|Inglês: dicionário Moby||Divide como dicionário de pronúncia (a-lone)\nsyl_plural|Inglês: plural pelo Moby||Palavra que só existe sem o s final divide como a base (a-toms)\nsyl_cmu|Inglês: contagem do CMUdict||Corrige a hifenização pela pronúncia (wan-ted)\nsyl_suffix|Inglês: es, ed, e no fim juntam||O pedaço final sem som de vogal gruda na sílaba anterior\nsyl_left|Mínimo no começo da palavra|letras|Na hifenização\nsyl_right|Mínimo no fim da palavra|letras|Na hifenização';
+      'Sillabe\nsyl_moby|Inglese: dizionario Moby||Divide come un dizionario di pronuncia (a-lone)\nsyl_plural|Inglese: plurale con Moby||Una parola che esiste solo senza la s finale si divide come la base (a-toms)\nsyl_cmu|Inglese: conteggio di CMUdict||Corregge la sillabazione secondo la pronuncia (wan-ted)\nsyl_suffix|Inglese: es, ed, e finali uniti||L’ultimo pezzo senza suono di vocale si attacca alla sillaba precedente\nsyl_left|Minimo a inizio parola|lettere|Nella sillabazione\nsyl_right|Minimo a fine parola|lettere|Nella sillabazione';
 
   @override
   String get critAlign =>
-      'Encaixe\nalign_filler|Preço da voz fora da letra||Maior = resiste mais a deixar voz sem letra (gritos, coro)\nalign_loud|Volume para normalizar|x pico|\nalign_chunk|Pedaço de áudio por vez|s|Maior usa mais memória da placa de vídeo\nalign_pad|Sobra em cada pedaço|s|';
+      'Allineamento\nalign_filler|Costo della voce fuori dal testo||Più alto = resiste di più a lasciare voce senza testo (grida, coro)\nalign_loud|Volume per normalizzare|x picco|\nalign_chunk|Audio ascoltato alla volta|s|Più lungo usa più memoria della scheda video\nalign_pad|Margine extra su ogni lato|s|';
 
   @override
   String get critPitch =>
-      'Volume e detectores\nvoice_level|Volume mínimo da voz|x típico|Abaixo disto é silêncio\nlevel_window|Janela do volume|amostras|A 16 kHz\nlevel_typical|Volume típico (percentil)|%|\nyin_threshold|Limiar do YIN||Segundo detector. Maior = mais cobertura e mais erro de oitava\nyin_window|Janela do YIN|amostras|A 16 kHz';
+      'Volume e rilevatori\nvoice_level|Volume minimo della voce|x tipico|Sotto questo valore è silenzio\nlevel_window|Finestra del volume|campioni|A 16 kHz\nlevel_typical|Volume tipico (percentile)|%|\nyin_threshold|Soglia di YIN||Secondo rilevatore. Più alta = più copertura e più errori di ottava\nyin_window|Finestra di YIN|campioni|A 16 kHz';
 
   @override
   String get critEdges =>
-      'Começo e fim\nonset|Adiantar a nota|s|Negativo adianta: a rede marca a letra um pouco depois de a voz começar\ncoda_keep|Consoante final afinada conta||m, n, l cantados entram na altura\ncoda_tone|Tom depois da consoante final||Fração mínima com tom confiável\ncoda_min|Vogal mínima antes da consoante final|s|\nquiet_len|Silêncio que fecha a nota|s|\nquiet_rel|Silêncio relativo|x pico|Volume abaixo desta fração do pico da sílaba também é silêncio\nquiet_after|Vogal mínima antes do silêncio|s|\ndip_db|Volta mais baixa depois de um vale|dB|Voz que volta este tanto mais baixa é voz de fundo. 0 = desligado\ndip_rel|Fundo do vale|x pico|\ndip_window|Janela depois do vale|s|';
+      'Inizio e fine\nonset|Anticipa la nota|s|Negativo anticipa: la rete segna il testo poco dopo l’inizio della voce\ncoda_keep|La consonante finale intonata conta||m, n, l cantate entrano nell’altezza\ncoda_tone|Suono dopo la consonante finale||Frazione minima con altezza affidabile\ncoda_min|Vocale minima prima della consonante finale|s|\nquiet_len|Silenzio che chiude la nota|s|\nquiet_rel|Silenzio relativo|x picco|Anche un volume sotto questa frazione del picco della sillaba è silenzio\nquiet_after|Vocale minima prima del silenzio|s|\ndip_db|Ritorno più debole dopo un avvallamento|dB|Una voce che torna più debole di tanto è una voce di sottofondo. 0 = spento\ndip_rel|Fondo dell’avvallamento|x picco|\ndip_window|Finestra dopo l’avvallamento|s|';
 
   @override
   String get critHeight =>
-      'Altura\nconf|Certeza mínima do detector||Só pontos com esta certeza entram na altura\nsmooth|Suavização da curva|quadros|Mediana, em quadros de 10 ms\nattack|Ataque ignorado|s|Começo da vogal que não entra na altura\nattack_min|Vogal mínima para ignorar o ataque|s|\nmin_voiced|Afinação mínima na sílaba|s|Com menos tom que isto ela fica sem afinação\nquantile|Quantil da altura||A altura da nota é este quantil dos pontos (0,5 = mediana)\nsnap|Preferência pela escala da música|semitom|Preço de uma nota fora da escala. 0 = sem preferência\nfuse|Fusão dos detectores||A nossa nota, a do SwiftF0 e a do YIN disputam em cada pedaço';
+      'Altezza\nconf|Certezza minima del rilevatore||Solo i punti con questa certezza entrano nell’altezza\nsmooth|Levigatura della curva|frame|Mediana, in frame di 10 ms\nattack|Attacco ignorato|s|Inizio della vocale che non entra nell’altezza\nattack_min|Vocale minima per ignorare l’attacco|s|\nmin_voiced|Intonazione minima nella sillaba|s|Con meno di questo resta senza intonazione\nquantile|Quantile dell’altezza||L’altezza della nota è questo quantile dei punti (0,5 = mediana)\nsnap|Preferenza per la scala della canzone|semitono|Costo di una nota fuori scala. 0 = nessuna preferenza\nfuse|Combina i rilevatori||La nostra nota, quella di SwiftF0 e quella di YIN competono in ogni pezzo';
 
   @override
   String get critSplit =>
-      'Dividir e juntar\nsplit_cost|Preço por nota extra||Maior = menos divisões\nmin_piece|Duração mínima de cada pedaço|s|\nmin_diff|Diferença mínima entre pedaços|semitom|Vizinhos mais próximos que isto viram um só\nflat|Balanço máximo de um patamar|semitom|O que balança mais é rampa e junta com um vizinho\nmax_join|Salto que nunca junta|semitom|';
+      'Dividere e unire\nsplit_cost|Costo per nota in più||Più alto = meno divisioni\nmin_piece|Durata minima di ogni pezzo|s|\nmin_diff|Differenza minima tra pezzi|semitono|I vicini più vicini di così diventano uno\nflat|Oscillazione massima di un’altezza stabile|semitono|Ciò che oscilla di più è una rampa e si unisce a un vicino\nmax_join|Salto che non si unisce mai|semitono|';
 
   @override
   String get critVibrato =>
-      'Vibrato\nvibrato|Reconhecer vibrato||Oscilação rápida em volta de uma média vira a média\nvib_min_hz|Frequência mínima|Hz|\nvib_max_hz|Frequência máxima|Hz|\nvib_window|Janela de análise|s|\nvib_cycles|Oscilações mínimas|ciclos|\nvib_share|Parte da oscilação na faixa||Fração da energia entre as duas frequências\nvib_min|Amplitude mínima|semitom|Abaixo disto é ruído do detector\nvib_max|Amplitude máxima|semitom|Acima disto é trinado ou troca de nota';
+      'Vibrato\nvibrato|Riconosci il vibrato||Un’oscillazione rapida intorno a una media diventa la media\nvib_min_hz|Frequenza minima|Hz|\nvib_max_hz|Frequenza massima|Hz|\nvib_window|Finestra di analisi|s|\nvib_cycles|Oscillazioni minime|cicli|\nvib_share|Parte dell’oscillazione nella banda||Frazione dell’energia tra le due frequenze\nvib_min|Ampiezza minima|semitono|Sotto questo valore è rumore del rilevatore\nvib_max|Ampiezza massima|semitono|Sopra questo valore è un trillo o un cambio di nota';
 
   @override
   String get critRepeats =>
-      'Linhas repetidas\nrep_vote|Votação entre linhas com a mesma melodia||A maioria corrige a nota que destoa\nrep_match|Contorno igual||Fração na mesma nota para duas linhas serem gêmeas\nrep_cover|Contorno com nota nas duas||Fração mínima do tempo\nrep_len|Durações parecidas||Razão mínima entre as durações das duas linhas\nrep_votes|Votos mínimos||Contando a própria linha';
+      'Righe ripetute\nrep_vote|Votazione tra righe con la stessa melodia||La maggioranza corregge la nota che stona\nrep_match|Contorno uguale||Frazione sulla stessa nota perché due righe siano gemelle\nrep_cover|Contorno con nota in entrambe||Frazione minima del tempo\nrep_len|Durate simili||Rapporto minimo tra le durate delle due righe\nrep_votes|Voti minimi||Contando la riga stessa';
 
   @override
   String get critSlides =>
-      'Deslizes e melisma\nslide_end|Ignorar a saída||A voz que cai ou sobe no fim da nota não entra na altura\nslide_rate|Velocidade mínima do deslize|semitons/s|\nslide_min|Tamanho mínimo do deslize|semitom|\nslide_max|Duração máxima do deslize|s|\nslide_edge|Borda da nota|s|Deslize a menos disto da ponta é entrada ou saída\nmel_len|Melisma: duração mínima|s|Só aparece no editor; não muda as notas\nmel_range|Melisma: faixa mínima de altura|semitons|';
+      'Scivolate e melisma\nslide_end|Ignora l’uscita||La voce che scende o sale alla fine della nota non entra nell’altezza\nslide_rate|Velocità minima della scivolata|semitoni/s|\nslide_min|Ampiezza minima della scivolata|semitono|\nslide_max|Durata massima della scivolata|s|\nslide_edge|Bordo della nota|s|Una scivolata più vicina di così all’estremità è un’entrata o un’uscita\nmel_len|Melisma: durata minima|s|Si vede solo nell’editor; non cambia le note\nmel_range|Melisma: estensione minima|semitoni|';
 
   @override
   String get critFill =>
-      'Sem afinação\nfill_second|Usar o segundo detector (YIN)||\nfill_conf|Certeza mínima do YIN||\nfill_level|Volume mínimo para o YIN|x mínimo|Fração do volume mínimo da voz\nfill_min|Tom mínimo do YIN na sílaba|s|\nfill_spread|Espalhamento máximo do YIN|semitom|Entre os quartis da altura\nfill_repeat|Copiar de outra repetição da linha||Antes de copiar das vizinhas';
+      'Senza intonazione\nfill_second|Usa il secondo rilevatore (YIN)||\nfill_conf|Certezza minima di YIN||\nfill_level|Volume minimo per YIN|x minimo|Frazione del volume minimo della voce\nfill_min|Durata minima con altezza YIN nella sillaba|s|\nfill_spread|Dispersione massima di YIN|semitono|Tra i quartili dell’altezza\nfill_repeat|Copia da un’altra ripetizione della riga||Prima di copiare dalle vicine';
 
   @override
   String get critOctave =>
-      'Oitava\noct_pair|Vizinhas parecidas|semitom|As duas precisam estar a menos disto uma da outra\noct_tol|Tolerância depois de mudar a oitava|semitom|\noct_far|Distância para suspeitar de oitava|semitom|';
+      'Ottava\noct_pair|Vicine simili|semitono|Le due devono distare meno di questo l’una dall’altra\noct_tol|Tolleranza dopo il cambio di ottava|semitono|\noct_far|Distanza che fa sospettare dell’ottava|semitono|';
 
   @override
   String get critFile =>
-      'Arquivo\nbpm|BPM do arquivo||Resolução do tempo: cada batida vale 15/BPM s (400 = 37,5 ms)';
+      'File\nbpm|BPM del file||Risoluzione del tempo: ogni battito dura 15/BPM s (400 = 37,5 ms)';
 
   @override
   String get critReview =>
-      'Pontos a conferir\nrev_conf|Pouca afinação na sílaba||Certeza abaixo disto vira ponto a conferir\nrev_align|Encaixe incerto||Confiança do encaixe abaixo disto vira ponto a conferir\nrev_bonus|Folga na confiança do encaixe||Somada a ela no cálculo da certeza\nrev_apart|Diferença da outra repetição|semitom|Só oferece opções se a nota diferir mais que isto\nrev_min|Sílaba mínima para ter opções|s|\nrev_low|Opção baixa (percentil)|%|\nrev_high|Opção alta (percentil)|%|\nrev_points|Pontos mínimos para uma opção|quadros|';
+      'Punti da controllare\nrev_conf|Poca intonazione nella sillaba||Una certezza sotto questo valore diventa un punto da controllare\nrev_align|Allineamento incerto||Una fiducia nell’allineamento sotto questo valore diventa un punto da controllare\nrev_bonus|Margine sulla fiducia nell’allineamento||Le viene sommato nel calcolo della certezza\nrev_apart|Differenza dall’altra ripetizione|semitono|Offre opzioni solo se la nota differisce più di questo\nrev_min|Sillaba minima per avere opzioni|s|\nrev_low|Opzione bassa (percentile)|%|\nrev_high|Opzione alta (percentile)|%|\nrev_points|Punti minimi per un’opzione|frame|';
 
   @override
-  String get edKeyDelete => 'apagar';
+  String get edKeyDelete => 'elimina';
 
   @override
-  String get edKeyUndo => 'desfazer';
+  String get edKeyUndo => 'annulla';
 
   @override
-  String get edKeyRedo => 'refazer';
+  String get edKeyRedo => 'ripeti';
 }

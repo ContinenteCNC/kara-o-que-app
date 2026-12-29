@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.35.4 (2026-12-29)
+
+- Criar músicas: a letra proposta não ganha mais uma linha que ninguém canta (achado do dono, numa música em que a letra aparecia
+  sobreposta). O modelo que ouve a voz às vezes inventa uma frase inteira num trecho de 1 segundo; agora o programa ignora o que ele
+  escreve rápido demais para ser canto. As músicas já feitas não mudam sozinhas: tire a linha a mais em "Mudar a letra ou o idioma".
+- Criar músicas nos 10 idiomas do programa, e READMEs com a parte nova e imagens atualizadas.
+
 ## 0.35.3 (2026-12-28)
 
 - Criar músicas: saiu o botão "Trazer do Kara-o-que Studio" (pedido do dono). As que já vieram continuam aqui.

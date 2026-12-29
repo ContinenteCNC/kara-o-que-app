@@ -531,6 +531,10 @@ O dono é engenheiro mecânico (entende sinais, não teoria musical). Responda e
   outra usa `BackPage` (`widgets.dart`): sem ela, Esc se perde quando nada tem o foco.
 - DECIDIDO pelo dono (0.35.1): conferir a ordem da letra pela voz vem sempre ligado, então a primeira música baixa também o Whisper.
 - Importação do Studio antigo REMOVIDA na 0.35.3 (pedido do dono): era só para ele. As músicas já trazidas continuam abrindo.
+- Letra pela voz (0.35.4): o Whisper inventa frases em trechos curtos. `order::TOO_FAST` (7 palavras por segundo) ignora esses
+  trechos. Medido em 18 músicas: canto de verdade até 5,1; inventado a partir de 7,9. Só uma letra mudou, e ficou certa. Não subiu
+  `RULES`: refazer as notas de uma letra já conferida dá o mesmo resultado.
+- Imagens 14 e 15 do tutorial: o mesmo comando das outras, com `test/create_test.dart`.
 - Critérios: `koq-studio/criteria.rs`; nome, unidade e explicação nos `.arb`, um texto por grupo, uma linha por critério
   (`create_test.dart` confere que nenhum falta).
 - Ficaram fora, por decisão ainda NÃO confirmada pelo dono: critérios que estavam desligados ou em teste, pedido ao Claude por

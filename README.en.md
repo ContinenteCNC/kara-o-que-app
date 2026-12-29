@@ -31,13 +31,14 @@ In the usual karaoke games, each note becomes a yes or no: you hit the box or yo
 - 🔊 **Same loudness for every song** and **live monitoring of your voice** through the speakers.
 - 🎹 **Practice scales**: the program generates scales (major, minors, pentatonics, chromatic and modes) in any key and octave, played on a recorded grand piano, and adds them to your songs. Scores count on the local and world rankings.
 - ✂️ **New songs**: splits the voice from the instrumental with [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui).
+- 🎼 **Create your own songs**: from a YouTube video or a file, plus the lyrics, the program separates the voice, fits each syllable, measures the pitch and makes the notes. Then you fix whatever you like in a note editor. For songs in Portuguese and English.
 - 🌐 **In 10 languages**: Portuguese, English, Spanish, French, German, Italian, Dutch, Polish, Russian and Ukrainian.
 
 ![Result: score, golden notes, average tuning and the song's scoreboard](docs/img/resultado-en.png)
 
 ## Install
 
-The Windows installer (`Kara-o-que-Setup.exe`, ~18 MB) needs no administrator rights and offers to install Ultimate Vocal Remover, which splits the voice and changes the key. **No songs are included**: bring your own. Download the latest installer from [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
+The Windows installer (`Kara-o-que-Setup.exe`, ~33 MB) needs no administrator rights and offers to install Ultimate Vocal Remover, which splits the voice and changes the key. **No songs are included**: bring your own. Download the latest installer from [Releases](https://github.com/ContinenteCNC/kara-o-que-app/releases/latest).
 
 ## Tutorial
 
@@ -177,7 +178,11 @@ In the **Recordings** section (or by clicking a History line), click a recording
 
 ### 10. New songs
 
-In **Sing**, click **Add songs**:
+In **Sing**, click **Add songs**. There are two ways: **I have it or want to download it ready**, for UltraStar songs that already exist, and **Create from scratch**, to make a song nobody has made yet (see below).
+
+![Add songs: the two ways](docs/img/tutorial-en/13-adicionar-caminhos.png)
+
+In **I have it or want to download it ready**:
 
 1. **Search USDB** searches [USDB](https://usdb.animux.de/), the site with UltraStar notes and lyrics, inside the program (it needs a free account on the site; you can create one from the program). **Open USDB** opens the site in the browser, if you prefer to download the `.txt` there.
 2. **Open the folder** opens the input folder. Put the `.txt` there.
@@ -198,6 +203,18 @@ The first time, it asks to download **yt-dlp** and **Deno** (68 MB, to read YouT
 In **Settings > Songs and separation > Separation model** you can change the UVR model. The default is MB-Roformer-Kim; other models are installed through UVR itself. With an NVIDIA graphics card, a 4-minute song takes about a minute and a half; with the processor alone, much longer.
 
 ![Settings > Songs and separation: folders, UVR and YouTube account](docs/img/tutorial-en/12-configuracoes-musicas.png)
+
+**Create from scratch**: click **Create a song** and fill it in:
+
+1. Paste the **YouTube link** and click **Read the video**: the program fills in the title and the artist and looks for the lyrics in the free [LRCLIB](https://lrclib.net/) database. If they are not there, paste the lyrics, one phrase per line. You can also use an audio file from your computer.
+2. Click **Create**. The program separates the voice with UVR, listens to what is sung and shows the full lyrics, with the repeated choruses. Check them and click **Make the notes**.
+3. The finished song appears in **Sing**. Click **Edit notes** on its row to fix it: drag a note to change its pitch or place, drag its ends to change its length, and right-click to delete it. Every fix is saved at once, and **Back to the program's notes** undoes them all.
+
+The first time, the program downloads the analysis models from [Hugging Face](https://huggingface.co/): 1.62 GB to hear the lyrics and 1.26 GB for each language. They stay on your computer, and the whole analysis runs there. With a graphics card it takes a few minutes per song. The notes come out good but not perfect: listen and fix them. **Analysis criteria** is for those who want to change the numbers behind the analysis.
+
+![Create a song: the link, the lyrics and the language](docs/img/tutorial-en/14-criar-musica.png)
+
+![Note editor: the boxes, the voice curve and the lyrics](docs/img/tutorial-en/15-editor-de-notas.png)
 
 **Practice scales**: in **Sing**, click **Create scale** and choose the scale (major, natural, harmonic or melodic minor, major or minor pentatonic, chromatic, or the Dorian, Phrygian, Lydian, Mixolydian and Locrian modes), the key, the octave, the range (1 or 2 octaves), the direction (up, down, or up and down), the length of each note, the gap between notes, the repetitions, the **pause to breathe** between them (0.5 to 5 seconds) and the sound: **Piano** (the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC-BY 3.0, tuned by the program to equal temperament) or **Synthesized**. The screen shows the notes and the total length. **Create and open** does the rest: the program writes the UltraStar `.txt` and the audio to `Practice scales` inside your songs folder and opens the scale to sing. A scale with the same notes and timing is not created again: the existing one opens. Scales that differ only in the pause share the same scoreboard. Scores on a scale count on the local ranking and can go to the world one, like any song.
 
@@ -253,6 +270,7 @@ The installer comes from `installer\build.ps1` (needs [Inno Setup 6](https://jrs
 | `crates/koq-core` | UltraStar, pitch detection (SwiftF0), scoring, voice effects. No I/O. |
 | `crates/koq-audio` | Audio engine (WASAPI), recording, live monitoring, latency. |
 | `crates/koq-media`, `koq-store`, `koq-prep` | Decoding and loudness, SQLite database and recordings, new songs. |
+| `crates/koq-studio`, `koq-hear`, `koq-create` | Creating songs: the analysis that makes the notes, the networks that hear the voice, and the queue. |
 | `crates/koq-api` | The only part Flutter sees ([flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)). |
 | `app/` | The Flutter interface. |
 | `supabase/` | The world ranking: database, access rules and the function that checks each score. |
